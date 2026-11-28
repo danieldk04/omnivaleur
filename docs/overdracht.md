@@ -126,7 +126,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 
 ## Wat nu open staat (niemand hoeft te wachten op Daniel tenzij er "beslissing" staat)
 
-- Mailsjablonen (28-11): `docs/mailsjablonen.md` + Google Doc "Mailsjablonen" in Drive staan klaar. Open: Daniel zet ze in Zoho Mail (de koppeling kan dat niet). Zie team-notes 28-11.
+- Mailsjablonen (28-11): `docs/mailsjablonen.md` + Google Doc "Mailsjablonen" in Drive staan klaar. Ze staan ook als 9 sjablonen in Zoho Mail (via Chrome gezet, 28-11). Zie team-notes 28-11.
 
 - 22-11 ochtend (klantfouten): Marktplaats-herplaatsingen zoeken hun eigen rubriek ALLEEN bij het aanmaken (relist.py). Remt Marktplaats af tijdens de nachtelijke reeks, dan gaan ze stil met de geraden rubriek de deur uit (01:07: 33 stuks bij 1ba42900 en 31d28378, hersteld met scripts/herstel_herplaatsrubriek.py --schrijf, 4 nog zonder). Open codewerk: dezelfde opzoeking vlak voor uitgifte ook voor Marktplaats-herplaatsingen zonder mp_category (zoals jobs._zet_rubriek_van_marktplaats voor 2dehands). Extensie 1.0.434 (bevat 1.0.433) wacht op upload door Daniel. Op Daniels Mac staan weer 2.695 .git-bestanden dataless (iCloud): pushen ging via een verse kloon in de scratchpad.
 

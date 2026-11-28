@@ -20283,5 +20283,5 @@ Cloudflare Pages-project `revaleur` (directe upload), 614 pagina's uit de Revale
 
 ## 28-11-2026: Mailsjablonen (Claude, opdracht Daniel)
 - Daniel wil simpele klantmails (videomail na de koude mail, nee, kan nog niet, prijs, afspraak, reparatie, review) zelf kopiëren in plaats van aan Claude te vragen. Besluit: de teksten staan op drie plekken. Bron is `docs/mailsjablonen.md` in de repo; kopie als Google Doc "Mailsjablonen" in de Drive-map Omnivaleur (id 12wxEcmdl_BmBhs2xsnPZTzugwm2BtPvfrFIRp8Oftzg); en als sjablonen in Zoho Mail.
-- Zoho: de Zoho-koppeling in `scripts/zoho_mail_mcp.py` kan geen sjablonen aanmaken. Daniel zet ze zelf in Zoho (Instellingen, Sjablonen) of vraagt Claude dat via de browser te doen.
+- Zoho: de koppeling in `scripts/zoho_mail_mcp.py` kan geen sjablonen aanmaken, dus Claude heeft ze op 28-11 via Chrome in daniel@omnivaleur.nl gezet (9 stuks, namen beginnen met het nummer 1 t/m 9, dus ze staan op volgorde). Te vinden in een nieuwe mail: menu met de drie puntjes, Sjabloon. Wijzig je een sjabloon in de repo, pas dan ook Zoho aan (handmatig in datzelfde venster).
 - Claude schrijft conceptmails voortaan vanuit het passende sjabloon (regel in CLAUDE.md). Verandert een sjabloon, dan alle drie bijwerken. Geen nieuwe klanttekst in het dashboard, dus geen vertaling nodig.
