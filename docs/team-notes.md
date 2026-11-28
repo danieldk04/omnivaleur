@@ -20270,3 +20270,5 @@ Cloudflare Pages-project `revaleur` (directe upload), 614 pagina's uit de Revale
 - Gevolg: het §5-risico (Etsy alleen bij Ultra of 3 betalende vrienden) is kleiner, maar niet weg: het is een algemeen antwoord van een supportmedewerker, geen goedkeuring van onze prijsopzet. Bewaar de mail als bewijs.
 - Transparantie is nu de voorwaarde: de plangrens (Ultra of 3 vrienden) moet op site en dashboard duidelijk staan en Etsy mag niet als eigen/goedgekeurd product klinken. De Etsy-disclaimer staat al op etsy(.nl).html en terms(.nl).html.
 - Verder ongewijzigd: Personal Access = handvol verkopers, kanaal blijft dicht (etsy_open_voor_ultra uit) tot echte verkoop en tokenverversing gezien zijn. Geen nieuwe mail aan Etsy nodig.
+
+- 28-11-2026 (Claude, opdracht Daniel): JSN Modelautos (e00db84e) mailde over de tip "Publish your first item" die over de lijst stond en vroeg om bestand-import en of >1.500 artikelen kan. Fix: knop "Hide this tip" in frontend/poort.js (commit 5293595e, live). Antwoord: bestand laten inlezen door ons (tot 500, vanaf Pro), geen grens nu, Plus 1.500 / Ultra onbeperkt per 15-01-2027. Regel toegevoegd aan de te-bouwen-lijst.
