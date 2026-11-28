@@ -563,3 +563,10 @@ Supabase, Stripe, Resend, R2 (foto's), Cloudflare Pages (site) en Railway-dienst
 - Nieuwe geplande taken op de Mac: `omnivaleur-revaleur-sitecheck` (wekelijks, opdracht `docs/routines/revaleur-sitecheck.md`) en `revaleur-domeinoverdracht-check`. Bijlagen gesynchroniseerd (beide taken, `social/lessen.md`); sleutelpatronen gecontroleerd, geen treffers. 20 mappen in `~/.claude/scheduled-tasks`. LaunchAgents ongewijzigd. Het globale `~/CLAUDE.md` bestaat niet op deze Mac (bijlage ongewijzigd gelaten).
 - `export_kennisbank.py` NIET gecommit: de lokale geheugenmap van deze Mac heeft maar 14 lessen en zou kennisbank-overig.md uitdunnen. Eerst geheugen op deze Mac aanvullen of de export samenvoegen.
 - Open: [Daniel] Porkbun-overdracht afronden en daarna nameservers naar Cloudflare; `price_etsy.sql` in Supabase (zie 27-11, niet opnieuw gemeten).
+
+## Aanvulling 28-11-2026 (Etsy, Mieneke, derde ronde; Claude)
+- Etsy blijft dicht voor iedereen behalve `etsy_testgebruikers` (info@voordeelsieraden.nl); nooit `ETSY_OPEN_VOOR_ULTRA` zetten voor Daniel zegt dat het 1000% werkt.
+- Server op commit 1faa4e65. In backend/platforms/etsy.py: `juwelen_blad` (vaste Etsy-categorie voor "sieraden ..."), `us_ringmaat` (Ring size, US/CA), `etsy_prijs` (opslag, hele euro's), `kies_eigenschappen` (alle aanbevolen eigenschappen), `eigen_artikelnummer` (SKU = eigen nummer, geen REV-).
+- Per verkoper in platform_credentials.extra_data.etsy: `price_markup_pct` (Mieneke 25). Laatste plaatsing staat in extra_data.laatste_listing.
+- Nakijken kan zonder haar: haar token uit de database, sleutel `keystring:secret` uit developers.etsy.com (alleen tijdelijk als omgevingsvariabele, nooit opslaan).
+- Open: Mieneke test nog ketting en broche, wacht op haar reactie; `scripts/sql/price_etsy.sql` door Daniel in Supabase (status onbekend).
