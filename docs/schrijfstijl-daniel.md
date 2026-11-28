@@ -1,5 +1,7 @@
 # Schrijfstijl van Daniel (klantmails, vanuit daniel@omnivaleur.nl)
 
+Kant-en-klare teksten om te kopiëren staan in [mailsjablonen.md](mailsjablonen.md); dit bestand is de leerlog erachter.
+
 Dit bestand is de bron voor elk conceptantwoord. Lees het VOORDAT je een mail voor
 Daniel schrijft. De dagelijkse routine `omnivaleur-schrijfstijl-leren` scherpt het
 aan door te vergelijken wat Claude als concept schreef met wat Daniel echt

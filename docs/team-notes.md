@@ -20280,3 +20280,8 @@ Cloudflare Pages-project `revaleur` (directe upload), 614 pagina's uit de Revale
 - Prijs: opslag en daarna afgerond op hele euro's (`etsy_prijs`); een eigen Etsy-prijs per artikel blijft ongemoeid.
 - Live bewezen in Daniels winkel (concept, daarna verwijderd): 26-009.2 komt in 1240, Materials Gold+Silver, Ring size 7 1/4 (US/CA), Adjustable No, Style Art deco, Recipient Women, teruggelezen. Mieneke's listings 4626767553 (20-042.5) en 4627449273 (26-009.2) kregen alleen Ring size erbij (7 en 7 1/4); rest van haar zes advertenties gecontroleerd: categorie, SKU (eigen nummers) en 9-11 eigenschappen kloppen. Bestaande prijzen (bijv. 1498,75) niet aangepast: alleen nieuwe plaatsingen ronden af.
 - Tests: 35 groen in test_etsy_plaatsen/koppeling/pagina. Etsy blijft dicht voor anderen.
+
+## 28-11-2026: Mailsjablonen (Claude, opdracht Daniel)
+- Daniel wil simpele klantmails (videomail na de koude mail, nee, kan nog niet, prijs, afspraak, reparatie, review) zelf kopiëren in plaats van aan Claude te vragen. Besluit: de teksten staan op drie plekken. Bron is `docs/mailsjablonen.md` in de repo; kopie als Google Doc "Mailsjablonen" in de Drive-map Omnivaleur (id 12wxEcmdl_BmBhs2xsnPZTzugwm2BtPvfrFIRp8Oftzg); en als sjablonen in Zoho Mail.
+- Zoho: de Zoho-koppeling in `scripts/zoho_mail_mcp.py` kan geen sjablonen aanmaken. Daniel zet ze zelf in Zoho (Instellingen, Sjablonen) of vraagt Claude dat via de browser te doen.
+- Claude schrijft conceptmails voortaan vanuit het passende sjabloon (regel in CLAUDE.md). Verandert een sjabloon, dan alle drie bijwerken. Geen nieuwe klanttekst in het dashboard, dus geen vertaling nodig.

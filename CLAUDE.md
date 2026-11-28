@@ -160,6 +160,10 @@ commit het bestand.
 
 Brengt Daniel je een klantmail om te beantwoorden (sinds 02-10-2026):
 
+0. Past er een sjabloon uit [docs/mailsjablonen.md](docs/mailsjablonen.md) (videomail, nee, kan nog niet, prijs,
+   afspraak, reparatie, review), schrijf het concept dan vanuit dat sjabloon. Daniel plakt die zelf uit Zoho Mail of de
+   Google Doc "Mailsjablonen" in de Drive-map Omnivaleur (id 12wxEcmdl_BmBhs2xsnPZTzugwm2BtPvfrFIRp8Oftzg). Pas je een
+   sjabloon aan, werk dan alle drie bij: de repo is de bron, daarna de Google Doc, en meld Daniel dat Zoho mee moet.
 1. Lees eerst [docs/schrijfstijl-daniel.md](docs/schrijfstijl-daniel.md) en schrijf het
    concept in die stijl: aanhef, afsluiting, lengte, toon.
 2. Bewaar je concept meteen, zodat de nachtelijke routine het naast de echt verstuurde
