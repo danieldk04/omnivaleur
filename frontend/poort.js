@@ -317,6 +317,7 @@
   // ── Pijl en coachkaart ──────────────────────────────────────────────────────
   let wijsDoel = null;
   function pijl(selector, tekst, anker) {
+    if (verborgenStap && verborgenStap === faseSleutel) { wisPijl(); return; }
     let el = document.getElementById("ob-pijl");
     if (!el) { el = document.createElement("div"); el.id = "ob-pijl"; document.body.appendChild(el); }
     let doel = null;
@@ -354,9 +355,16 @@
     if (el) el.style.display = "none";
     if (wijsDoel) { wijsDoel.classList.remove("pt-wijs"); wijsDoel = null; }
   }
+  // Het tipvenster staat onderin over de artikellijst: een klant met honderden artikelen kan de
+  // onderste rijen dan niet zien (JSN Modelautos, 28-11-2026: "in het begin irritant"). Daarom een
+  // knop om het te verbergen, voor de rest van deze stap. Een nieuwe stap toont zijn eigen tip weer.
+  let verborgenStap = "";
+  P.verbergTip = function () { verborgenStap = faseSleutel; coach(null); wisPijl(); };
   function coach(html) {
+    if (html && verborgenStap && verborgenStap === faseSleutel) html = null;
     if (html && vastZit() && !hulpGevraagd) html += `<div class="pt-cb" style="margin-top:10px"><button class="btn btn-sm btn-outline" onclick="OBPoort.hulpVragen()">Stuck? Help me</button></div>`;
     else if (html && hulpGevraagd) html += `<p style="margin-top:8px"><b>Thanks, we got your request.</b></p>`;
+    if (html) html += `<div class="pt-cb" style="margin-top:8px"><button class="btn btn-sm btn-outline" onclick="OBPoort.verbergTip()">Hide this tip</button></div>`;
     let el = document.getElementById("ob-coach");
     if (!html) { if (el) el.style.display = "none"; return; }
     if (!el) { el = document.createElement("div"); el.id = "ob-coach"; document.body.appendChild(el); }
