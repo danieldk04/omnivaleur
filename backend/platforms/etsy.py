@@ -5,6 +5,7 @@ Requires ETSY_API_KEYSTRING + ETSY_SHARED_SECRET env vars and an OAuth2 user tok
 from __future__ import annotations
 import asyncio
 import base64
+import math
 import re
 import hashlib
 import hmac
@@ -193,8 +194,76 @@ _SYNONIEM = {"vest": "cardigan", "trui": "sweater", "jas": "jacket", "jack": "ja
 _KRALEN = re.compile(r"(kraal|kralen|bead|koraal|coral)", re.I)
 
 
+_JW_SOORT = (  # (soort, patroon); bij gelijke plek wint de eerste
+    ("hanger", r"ketting ?hanger|hanger"),
+    ("broche", r"broche"),
+    ("ring", r"(?<![a-z])(?:[a-z]*ring|ringen)(?![a-z])"),
+    ("armband", r"armband|bangle"),
+    ("ketting", r"ketting|collier"),
+    ("oorbel", r"oorbel|oorstekers?|oorknop|creool|creolen"),
+)
+_JW_CATEGORIE = {"ringen": "ring", "armbanden": "armband", "kettingen": "ketting",
+                 "kettinghangers": "hanger", "oorbellen": "oorbel", "broches": "broche"}
+_JW_KRALEN = re.compile(r"kraal|kralen|bolletjes|koraal|koralen|parel|edelsteen|granaa?t|amethist|lapis|toermalijn|agaat|"
+                        r"barnsteen|turkoois|jade|bead|coral|pearl")
+
+
+def etsy_prijs(prijs: float, pct: float) -> float:
+    """Prijs plus opslag, op hele euro's (Mieneke, 28-11-2026: 486,25 wordt 486)."""
+    return float(round(prijs * (1 + pct / 100)))
+
+
+def juwelen_blad(item: dict):
+    """Etsy-categorie voor een sieraad, rechtstreeks uit soort en kenmerken (Mieneke, 28-11-2026:
+    een ring kwam bij Art Objects en alle ringen bij Midi Rings). None als het geen sieraad is."""
+    titel = str(item.get("title") or "").lower()
+    cat = str(item.get("category") or "").lower().strip()
+    if not cat.startswith("sieraden"):
+        return None
+    soort = _JW_CATEGORIE.get(cat.replace("sieraden", "").strip())
+    if not soort:
+        if not cat.startswith("sieraden"):
+            return None
+        plek = []
+        for naam, pat in _JW_SOORT:
+            m = re.search(pat, titel)
+            if m:
+                plek.append((m.start(), len(plek), naam))
+        if not plek:
+            return None
+        soort = min(plek)[2]
+    tekst = f"{titel} {str(item.get('description') or '')[:400].lower()}"
+    if soort == "ring":
+        return 2152 if re.search(r"signet|zegel", titel) else 1238 if re.search(r"solitair|solitaire", titel) else 1240
+    if soort == "armband":
+        if _JW_KRALEN.search(titel):
+            return 1195
+        if re.search(r"bangle|slavenarmband|cuff|klemarmband", titel):
+            return 1198
+        return 1196
+    if soort == "ketting":
+        return 1218 if _JW_KRALEN.search(titel) else 1221
+    if soort == "hanger":
+        return 1229
+    if soort == "broche":
+        return 1201
+    # oorbellen
+    if re.search(r"creool|creolen|hoop", titel):
+        return 1212
+    if re.search(r"clip", titel):
+        return 1205
+    if re.search(r"schroef", titel):
+        return 1213
+    if re.search(r"hanger|druppel|dangle|bengel|slinger", titel):
+        return 1208
+    return 1214
+
+
 def kies_taxonomie(bladeren: list, item: dict):
     """Kiest het Etsy-blad dat het best bij categorie, titel en doelgroep past, of None."""
+    jw = juwelen_blad(item)
+    if jw:
+        return jw
     vraag = _woorden(f"{item.get('category') or ''} {item.get('title') or ''} {item.get('gender') or ''}")
     # Een kralenarmband zit onder "Beaded Bracelets"; "kraal" in titel, materiaal of
     # categorie is genoeg om dat blad voor te trekken.
@@ -212,6 +281,10 @@ def kies_taxonomie(bladeren: list, item: dict):
         # "Craft Supplies & Tools" (onder andere "Bracelet Blanks" = blanco armbanden)
         # is voor wie knutselt; een afgewerkt sieraad hoort daar nooit.
         if pad and pad[0].lower().startswith("craft supplies") and not item.get("is_supply"):
+            continue
+        if str(item.get("category") or "").lower().startswith("sieraden") and pad and pad[0] not in ("Jewelry", "Accessories"):
+            continue
+        if pad and pad[0] == "Weddings" and not re.search(r"bruid|bridal|wedding|trouw|bruiloft", f"{item.get('title') or ''} {item.get('category') or ''}".lower()):
             continue
         naam_w = _woorden(pad[-1])
         pad_w = _woorden(" ".join(pad[:-1]))
@@ -287,6 +360,39 @@ _NEP = re.compile(r"(imitatie|nep\b|glas|kunststof|plastic|synthet|faux|lab[- ]?
 
 def _norm_waarde(tekst: str) -> str:
     return re.sub(r"[^a-z0-9' ]", "", (tekst or "").lower()).strip()
+
+
+_BREUK = {"¼": "1/4", "½": "1/2", "¾": "3/4", "1/4": "1/4", "1/2": "1/2", "3/4": "3/4",
+          ".25": "1/4", ",25": "1/4", ".5": "1/2", ",5": "1/2", ".75": "3/4", ",75": "3/4"}
+
+
+def us_ringmaat(item: dict):
+    """Amerikaanse ringmaat als tekst zoals Etsy hem noemt ('7 1/4'), of None."""
+    tekst = f"{item.get('title') or ''}\n{item.get('description') or ''}"
+    m = re.search(r"\bUS\b[^0-9\n]{0,14}?(\d{1,2})\s?(¼|½|¾|1/4|1/2|3/4|[.,]25|[.,]5|[.,]75)?(?![0-9])", tekst, re.I) \
+        or re.search(r"(?<![0-9.,])(\d{1,2})\s?(¼|½|¾|1/4|1/2|3/4|[.,]25|[.,]5|[.,]75)?\s?\(?\bUS\b", tekst)
+    if m:
+        hele, breuk = int(m.group(1)), _BREUK.get(m.group(2) or "", "")
+        if 3 <= hele <= 13:
+            return f"{hele} {breuk}".strip()
+    m = re.search(r"ringmaat\D{0,12}?(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:\(\s*(\d{2}(?:[.,]\d)?)\s*\))?", tekst, re.I)
+    if not m:
+        return None
+    omtrek = None
+    if m.group(2):
+        omtrek = float(m.group(2).replace(",", "."))
+    else:
+        v = float(m.group(1).replace(",", "."))
+        omtrek = v * math.pi if v <= 25 else v if 40 <= v <= 75 else None
+    if not omtrek:
+        return None
+    us = (omtrek / math.pi - 11.63) / 0.8128
+    kw = round(us * 4) / 4
+    if not 3 <= kw <= 13:
+        return None
+    hele = int(kw)
+    breuk = {0.0: "", 0.25: "1/4", 0.5: "1/2", 0.75: "3/4"}[round(kw - hele, 2)]
+    return f"{hele} {breuk}".strip()
 
 
 def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
@@ -394,6 +500,17 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
         if m and sc:
             uit[pl["property_id"]] = {"property_id": pl["property_id"], "value_ids": [],
                                       "values": [m.group(1).replace(",", ".")], "scale_id": sc}
+
+    # Ringmaat: Amerikaanse maat (Mieneke, 28-11-2026: standaard VS), uit de omschrijving of
+    # uit de Nederlandse maat omgerekend.
+    prm = per_naam.get("Ring size")
+    if prm:
+        us = us_ringmaat(item)
+        sc = next((x["scale_id"] for x in prm.get("scales") or [] if str(x.get("display_name", "")).startswith("US")), None)
+        wv = waarde("Ring size", us) if us else None
+        if wv and sc:
+            uit[prm["property_id"]] = {"property_id": prm["property_id"], "value_ids": [wv[1]["value_id"]],
+                                       "values": [wv[1]["name"]], "scale_id": sc}
 
     # Verstelbaar: standaard Nee (Mieneke), Ja alleen als het er staat.
     zet("Adjustable", ["Yes" if re.search(r"verstelbaar|adjustable", tekst) else "No"])
@@ -770,7 +887,7 @@ class EtsyPlatform(PlatformBase):
             except (TypeError, ValueError):
                 pct = 0.0
             if pct and not item.get("price_etsy"):
-                prijs = round(prijs * (1 + pct / 100), 2)
+                prijs = etsy_prijs(prijs, pct)
 
             payload = {
                 "title": etsy_titel(tekst["title"]),

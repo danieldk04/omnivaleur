@@ -345,3 +345,43 @@ def test_eigen_artikelnummer_pakt_origineel(monkeypatch):
     assert etsy.eigen_artikelnummer({"id": "z", "sku": "24-001", "title": "t"}, "u") == "24-001"
     rijen.append({"id": "c", "sku": "24-099", "photo_urls": ["x"]})
     assert etsy.eigen_artikelnummer({"id": "b", "sku": "REV-B", "title": "t", "photo_urls": ["x"]}, "u") == "REV-B"
+
+
+# --- Mieneke, 28-11-2026: ringen, ringmaat, afgeronde prijs -----------------
+def test_ring_komt_bij_statement_rings_niet_bij_art_objects():
+    art_deco = {"title": "Art Deco Ring 8 Karaat Goud met Robijn en Markasiet | Voordeelsieraden", "category": "sieraden ringen"}
+    antiek = {"title": "Antieke ring met robijn", "category": "sieraden antiek"}
+    assert etsy.juwelen_blad(art_deco) == 1240          # Statement Rings
+    assert etsy.juwelen_blad(antiek) == 1240            # categorie "antiek": soort uit de titel
+    assert etsy.juwelen_blad({"title": "Signet 14k gouden zegel ring", "category": "sieraden ringen"}) == 2152
+    assert etsy.juwelen_blad({"title": "Diamant solitair ring", "category": "sieraden ringen"}) == 1238
+
+
+def test_oorbellen_en_kettingen_krijgen_eigen_categorie():
+    assert etsy.juwelen_blad({"title": "Parel set oorbellen", "category": "sieraden oorbellen"}) == 1214
+    assert etsy.juwelen_blad({"title": "Creolen antiek", "category": "sieraden oorbellen"}) == 1212
+    assert etsy.juwelen_blad({"title": "Bloedkoraal ketting", "category": "sieraden kettingen"}) == 1218
+    assert etsy.juwelen_blad({"title": "Anker schakel ketting 43cm", "category": "sieraden kettingen"}) == 1221
+    assert etsy.juwelen_blad({"title": "Kruis ketting hanger", "category": "sieraden kettinghangers"}) == 1229
+    assert etsy.juwelen_blad({"title": "Vest", "category": "kleding"}) is None
+
+
+def test_us_ringmaat():
+    assert etsy.us_ringmaat({"description": "Ringmaat: 17,5 (EU maat 55 / US maat 7¼)"}) == "7 1/4"
+    assert etsy.us_ringmaat({"description": "De ringmaat is 16,25(51), breedte"}) == "5 3/4"
+    assert etsy.us_ringmaat({"description": "Ringmaat: 17,75"}) == "7 1/2"
+    assert etsy.us_ringmaat({"description": "geen maat"}) is None
+
+
+def test_ringmaat_wordt_us_eigenschap():
+    props = [{"property_id": 54142602013, "name": "Ring size", "supports_attributes": True, "is_multivalued": False,
+              "scales": [{"scale_id": 20, "display_name": "US/CA"}, {"scale_id": 21, "display_name": "UK/AU"}],
+              "possible_values": [{"value_id": 7, "name": "7 1/4"}, {"value_id": 8, "name": "7 1/2"}]}]
+    keuze = etsy.kies_eigenschappen(props, {"title": "Ring", "description": "Ringmaat: 17,5 (EU maat 55 / US maat 7¼)"})
+    assert keuze == [{"property_id": 54142602013, "value_ids": [7], "values": ["7 1/4"], "scale_id": 20}]
+
+
+def test_etsy_prijs_hele_euros():
+    assert etsy.etsy_prijs(389, 25) == 486.0
+    assert etsy.etsy_prijs(299, 25) == 374.0
+    assert etsy.etsy_prijs(1199, 25) == 1499.0
