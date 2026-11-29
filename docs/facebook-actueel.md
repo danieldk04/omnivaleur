@@ -1,4 +1,4 @@
-# Facebook-actueel (bijgewerkt 27-11-2026)
+# Facebook-actueel (bijgewerkt 29-11-2026)
 
 Dit bestand wordt elke ochtend ververst door een routine en gaat voor op alles wat je eerder
 wist. Staat hier iets anders dan in je eigen kennis over een platform: dit bestand wint. Wat hier
@@ -6,7 +6,7 @@ niet staat en je niet zeker weet: zeg het als eigen ervaring of laat het weg. Zo
 (als dat aan staat) voor een vraag over regels of kosten, gebruik dan alleen bronnen van de
 laatste maanden en noem er niets uit als feit zonder dat de bron het zelf zegt.
 
-## Platformnieuws (laatst gecontroleerd 27-11-2026)
+## Platformnieuws (laatst gecontroleerd 29-11-2026)
 
 Vinted
 - Nieuwe voorwaarden sinds 8 oktober 2026: verkopers moeten ze accepteren om te blijven verkopen.
@@ -30,9 +30,11 @@ eBay
 - Onbevestigd (één secundaire bron, geen eBay-aankondiging gevonden): valutaomrekenkosten voor verkopers gaan met 0,25 procentpunt omhoog per 1-2 december (VK 2,5 naar 2,75%; Duitsland, Frankrijk, Italië, Spanje 3 naar 3,25%).
 - Nederland en België: geen wijziging gevonden (controle 17-11). Frankrijk, Italië en Spanje: een bron noemt wijzigingen per 16 oktober, inhoud onbevestigd.
 
-(Controle 27-11: geen nieuwe verkopersregels bij Vinted of Marktplaats/2dehands; Facebook-activiteitenlijst gelezen (tweede poging, Chrome was eerst niet verbonden): alle nieuwe reacties komen van de reageerbot of zijn groepsberichten, dus niets nieuws om van te leren. Controle 25-11: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay; activiteitenlijst Facebook gelezen (tweede poging, Chrome was eerst niet verbonden): alle nieuwe reacties komen van de reageerbot of zijn groepsberichten, dus niets nieuws om van te leren. Controle 23-11, 21-11, 19-11 en 17-11, geen nieuwe verkopersregels gevonden; activiteitenlijst Facebook gelezen, alle nieuwe reacties komen van de reageerbot of zijn groepsberichten, dus niets nieuws om van te leren. Eerder: geen nieuwe verkopersregels of kosten gevonden bij Vinted, Marktplaats/2dehands of eBay.)
+(Controle 29-11: geen nieuwe verkopersregels bij Vinted, Marktplaats/2dehands of eBay (eBay-valutakosten per 1-2 december staan nu ook in een tweede bron, nog geen eBay-aankondiging); Facebook-activiteitenlijst niet gelezen, Chrome niet verbonden. Controle 27-11: geen nieuwe verkopersregels bij Vinted of Marktplaats/2dehands; Facebook-activiteitenlijst gelezen (tweede poging, Chrome was eerst niet verbonden): alle nieuwe reacties komen van de reageerbot of zijn groepsberichten, dus niets nieuws om van te leren. Controle 25-11: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay; activiteitenlijst Facebook gelezen (tweede poging, Chrome was eerst niet verbonden): alle nieuwe reacties komen van de reageerbot of zijn groepsberichten, dus niets nieuws om van te leren. Controle 23-11, 21-11, 19-11 en 17-11, geen nieuwe verkopersregels gevonden; activiteitenlijst Facebook gelezen, alle nieuwe reacties komen van de reageerbot of zijn groepsberichten, dus niets nieuws om van te leren. Eerder: geen nieuwe verkopersregels of kosten gevonden bij Vinted, Marktplaats/2dehands of eBay.)
 
 ## Wat er bij Omnivaleur de afgelopen weken veranderde (alleen wat verkopers merken)
+- 28-11: tipvenster in het dashboard kan verborgen worden (Hide this tip); Etsy-koppeling verder uitgebreid (alleen voor de eigenaar).
+- 27-11: Vinted: fleecejack komt in de juiste rubriek (extensie 1.0.436); prijskop op de site toont vier plannen, Plus en Ultra starten op 1 januari.
 - 26-11: Vinted-verkoopmelding toont nu de titel uit de mail en het aantal artikelen; Etsy-koppeling uitgebreid (alleen voor de eigenaar, nog niet open voor klanten).
 - 24-11: nieuwe rubrieken wandlampen, kinderkamer decoratie en paraplu's (extensie 1.0.435); een storing waarbij plaatsingen een serverfout gaven is dezelfde dag hersteld.
 - 22-11: Vinted-tabblad in Voorkeuren met alle Vinted-keuzes bij elkaar; CSV-export van Wix en Magento inlezen; webshop zonder koppeling wordt voor je ingelezen (inleesservice).
