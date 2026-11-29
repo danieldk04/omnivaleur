@@ -51,6 +51,21 @@ domein verstuurt klantmails, dus voorzichtig. Start 30-11-2026:
    (`mail_zoek` op het adres). Staat het adres daar al: overslaan, ook als het logboek het niet kent. In de repo
    staat dat 20 creators in oktober al een mail (en 9 een opvolging) kregen met 25%.
 
+## Stap 1b: nooit dubbel benaderen, ook niet via andere kanalen (HARD, Daniel 29-11-2026)
+Daniel benadert creators ook zelf, via Instagram-DM, andere mail en op andere manieren, en dat staat nergens
+volledig vastgelegd. Een creator twee keer benaderen is dodelijk voor de indruk. Daarom, voor elke kandidaat en
+voor de mail klaarstaat, alle vier:
+1. Zoho Verzonden en Inbox doorzoeken op adres, domein, naam en handle (niet alleen het exacte adres).
+2. Het tabblad Creators in "Omnivaleur E-mail outreach" en `creator_outreach_meting.py stand`.
+3. De Instagram-DM's van Daniel in Claude in Chrome (ingelogd): zoek het handle of de naam in Berichten, ook
+   in berichtverzoeken. Staat er een gesprek, hoe oud ook: overslaan en in het leerlog noteren.
+4. Is Chrome of Instagram niet bereikbaar in jouw sessie, of kun je niet uitsluiten dat Daniel de persoon al
+   kent: NIET mailen. Zet de kandidaat in je rapport als "check bij Daniel" en ga door met de volgende.
+Daarnaast een vaste uitsluitlijst (geen opvolging, geen nieuwe mail): geldkwebbel (Tiffany, door Daniel op
+Instagram benaderd; per ongeluk toch gemaild op 29-11).
+Brengt Daniel je een kandidaat of noemt hij dat hij iemand al sprak: zet de handle meteen op deze lijst, in
+dezelfde beurt. Een reactie van iemand die we via twee kanalen benaderden beantwoord je niet zelf: melden aan Daniel.
+
 ## Stap 2: reacties eerst (altijd voor nieuwe mails)
 Lees ook de inbox op mensen die zelf vragen om affiliate te worden of een samenwerking voorstellen (een aanvraag zonder
 dat wij mailden): behandel die als een ja-kans en antwoord binnen de regels hieronder.

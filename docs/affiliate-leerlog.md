@@ -20,3 +20,4 @@ verkopers met een publiek en een sterker aanbod.
 
 ## Notities
 - 29-11: creator_zoek.py gaf 0 kandidaten. Blogs over Vinted-verdienen (geldkwebbel, sidehustlesnederland, mijnpassiefinkomen) hebben openbare info@-adressen; alleen geldkwebbel had een samenwerkadres. Gekozen artikel was bijgewerkt op 27-07, dus buiten de 30-dagenregel: volgende keer een post van de laatste 30 dagen vinden. Mail was 185 woorden, boven de 150: kortere persoonlijke zinnen.
+- 29-11 FOUT: Tiffany van Geldkwebbel was al door Daniel via Instagram benaderd; mijn mail was dubbel contact. Oorzaak: ik controleerde alleen Zoho en het eigen logboek. Nu verplicht: ook Instagram-DM's (Chrome) en 'bij twijfel niet mailen', zie routine stap 1b. Geen opvolging naar haar.
