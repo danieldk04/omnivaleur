@@ -20,9 +20,19 @@ kort, geen gedachtestreepjes. Stijl van de mails: `docs/schrijfstijl-daniel.md`.
   niet beantwoorden, melden aan Daniel.
 - Wie zijn we: Daniel bouwt Omnivaleur (een artikel een keer klaarzetten, staat op Vinted, Marktplaats, 2dehands,
   Facebook, eBay en in de eigen webshop; verkocht op de ene plek, weg op de andere). Nog jong, dat zeg je eerlijk.
-- Commissie technisch: de link en de 25% staan in de code (backend/api/referrals.py, scripts/creator_commissie.py).
-  70% en 3 maanden / 30%+ staan er nog NIET in en het lifetime Ultra-account ook niet. Daniel komt daar later op
-  terug. Blijf het aanbod doen; bij een ja handel je volgens "Bij een ja" hieronder.
+- Commissie technisch (gebouwd 29-11-2026): `scripts/creator_outreach_meting.py log --link` maakt codes met
+  commission_pct 70 = trapafspraak: de server (backend/services/creator_commissie.py) boekt 70% over de eerste 3
+  maanden van elke aangebrachte klant en daarna 30%, 40% vanaf 5 en 50% vanaf 15 betalende klanten. Oude 25%-codes
+  blijven 25%. Uitbetaalbaar pas 60 dagen na betaling; Daniel maakt zelf over (`scripts/creator_commissie.py stand`).
+  Een groot-creator-uitzondering (hoger dan 30% na maand 3) spreekt Daniel zelf af, niet jij.
+  Het lifetime Ultra-account is NOG NIET automatisch: bij een ja geeft Daniel het account (zie "Bij een ja").
+
+## Verspreid over de dag (menselijk gedrag)
+De taak draait drie keer per dag: 10:30, 13:30 en 16:30 (werkdagen en weekend). Elke run verstuurt hooguit een derde
+van het dagmaximum (`--limit`, afgerond naar boven), met minstens 10 minuten tussen twee mails (`sleep` tussen de
+verzendingen; het script verstuurt in een keer, dus roep hem per mail aan met `--limit 1`). De eerste run van de
+dag doet ook de volledige reactieronde en het leren; de tweede en derde kijken alleen of er nieuwe reacties zijn.
+Verstuur niet voor 09:00 en niet na 19:00, en op zondag niet.
 
 ## Aantallen en opbouw (spamveiligheid)
 Mail gaat vanaf daniel@omnivaleur.nl via Zoho (`scripts/creator_outreach_verstuur.py`), nooit via Resend. Hetzelfde
@@ -42,6 +52,8 @@ domein verstuurt klantmails, dus voorzichtig. Start 30-11-2026:
    staat dat 20 creators in oktober al een mail (en 9 een opvolging) kregen met 25%.
 
 ## Stap 2: reacties eerst (altijd voor nieuwe mails)
+Lees ook de inbox op mensen die zelf vragen om affiliate te worden of een samenwerking voorstellen (een aanvraag zonder
+dat wij mailden): behandel die als een ja-kans en antwoord binnen de regels hieronder.
 Zoek in Zoho de reacties op eerder verstuurde mails (inbox, op afzender). Per reactie:
 - Vraag of twijfel: beantwoord kort vanuit het aanbod hierboven. Geen feiten verzinnen die niet in de repo staan.
 - Ja: log `reactie HANDLE ja`, maak de link `creator_outreach_meting.py log --handle H --naam N --link`, mail de link
@@ -59,6 +71,11 @@ Doelgroep: mensen met een betrokken publiek van verkopers, ruim opgevat: tweedeh
 resellers, mensen die Vinted/Marktplaats-tips delen, kleine webshopeigenaren, TikTok, YouTube, Pinterest en
 Instagram. Niet: bureaus, grote accounts (boven ~100.000 volgers, dan meldt je het aan Daniel), accounts zonder echte
 inhoud. Brand-UGC-creators vragen meestal een vast bedrag (zie team-notes 02-11); liever echte verkopers.
+Kijk breed, op alle plekken waar creators met bereik in deze doelgroep zitten, en wissel per dag van kanaal:
+Instagram, TikTok, YouTube (ook de "over"-pagina met zakelijk adres), Pinterest, Facebook-groepen en pagina's (alleen
+lezen, niet in groepen mailen), Vinted-community en forums, blogs en nieuwsbrieven van verkopers, podcasts over
+reselling, Linktree- en bio-link-pagina's, en gewoon Google. Eerst de zoekopdracht per kanaal, dan het profiel zelf.
+Kijk ook naar wie reageert onder posts van grote accounts (betrokken mensen, niet het bereik zelf).
 Bronnen, in volgorde van betrouwbaarheid:
 1. `python3.13 scripts/creator_zoek.py` (Google via Serper, alleen e-mail die letterlijk in de bio staat).
 2. Zoeken met WebSearch en Claude in Chrome op profielen en sites van verkopers met een publiek (TikTok, YouTube,
@@ -128,7 +145,18 @@ Opvolging na 7 dagen (een keer):
     Groetjes,
     Daniel
 
-## Wat je leert (elke ronde, kort)
+## Leren en kennis opbouwen (elke dag, verplicht)
+Het leerlog `docs/affiliate-leerlog.md` (in git, zonder adressen) is je geheugen. Lees het aan het begin van elke eerste
+run van de dag en werk het bij aan het eind: per verzonden mail de variant (onderwerp A/B/C, kanaal van herkomst,
+type, groottecategorie, tijdstip, lengte), de uitkomst (ja, nee, geen, vraag) en daaruit wat je ziet. Bouw per week
+een regel "wat werkt". Je mag je aanpak zelf bijsturen op wat het log laat zien, ook in de mailtekst:
+onderwerpregel, openingszin-stijl, tijdstip, lengte, kanaalkeuze, het type creator waar je op mikt, en de
+zin die de vraag stelt. Wijzig NOOIT het aanbod (percentages, toegang, bedragen) en nooit iets wat de afspraken
+hierboven raakt, en houd het menselijk, persoonlijk en kort. Bij minder dan ~30 mails per variant: pas voorzichtig aan
+en noem de steekproef klein. Laat een slechte variant (0 reacties na 15 mails) vallen en probeer een nieuwe, zodat je
+altijd test. Zet grote wijzigingen in je rapport.
+
+## Wat je ziet in de cijfers
 `stand` toont verstuurd, gereageerd, ja, nee en per type. Pas conclusies trekken bij ongeveer 30 mails, en zeg dat de
 steekproef klein is zolang dat zo is. Patroon (bijvoorbeeld verkopers zeggen ja, UGC wil geld, onderwerpvariant B wint)
 zet je als voorstel aan Daniel; pas de mailtekst nooit zelf aan, behalve een kleine fout. Reactiecijfer en opens meten
@@ -137,7 +165,7 @@ we op antwoorden, niet op opens (Apple Mail Privacy verstoort opens).
 ## Wat Daniel hoort
 Een rapport in de vier blokjes: verstuurd vandaag en totaal, reacties (ja/nee/open), wat Daniel moet doen (account
 geven, een besluit, een groot account), en of er een bounce of klacht was. Kort. Een duidelijke uitkomst komt als
-dagboekregel in `docs/team-notes.md`, en een ja-creator in de Google Sheet "Omnivaleur te bouwen" onder de regel van
+dagboekregel in `docs/team-notes.md` (maximaal een keer per week, geen dagelijkse ruis), en een ja-creator in de Google Sheet "Omnivaleur te bouwen" onder de regel van
 het affiliate-programma (`scripts/te_bouwen.py`). Push wijzigingen aan dit bestand.
 
 ## Bronnen waarop de aanpak rust (leveranciersblogs, richting en geen bewijs)

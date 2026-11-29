@@ -169,3 +169,45 @@ def test_leest_echte_stripe_objecten_van_beide_sdkversies(cc):
     import stripe
     f = stripe.Invoice.construct_from(_factuur("in_9"), "sk_test")
     assert cc.netto_van_factuur(f) == (1999, 1652)
+
+
+# ── 4. Trapafspraak (29-11-2026): 70% eerste 3 maanden, daarna minimaal 30% ──
+
+def test_trapcode_geeft_70_procent_op_de_eerste_drie_facturen(cc, monkeypatch):
+    db = _db(pct=70)
+    facturen = [_factuur("in_1", dagen_geleden=62), _factuur("in_2", dagen_geleden=31),
+                _factuur("in_3", dagen_geleden=1)]
+    _ronde(cc, monkeypatch, db, NepStripe(facturen))
+    assert {r["commission_pct"] for r in db.data["creator_commissie"]} == {70}
+
+
+def test_trapcode_daarna_30_procent_bij_weinig_klanten(cc, monkeypatch):
+    db = _db(pct=70)
+    facturen = [_factuur("in_1", dagen_geleden=92), _factuur("in_2", dagen_geleden=62),
+                _factuur("in_3", dagen_geleden=31), _factuur("in_4", dagen_geleden=1)]
+    _ronde(cc, monkeypatch, db, NepStripe(facturen))
+    pct = {r["invoice_id"]: r["commission_pct"] for r in db.data["creator_commissie"]}
+    assert pct == {"in_1": 70, "in_2": 70, "in_3": 70, "in_4": 30}
+
+
+def test_trap_groeit_mee_met_aantal_betalende_klanten(cc):
+    nu = NU
+    eerste = nu - timedelta(days=100)
+    assert cc.percentage_voor_factuur(70, nu, eerste, 1) == 30
+    assert cc.percentage_voor_factuur(70, nu, eerste, 5) == 40
+    assert cc.percentage_voor_factuur(70, nu, eerste, 15) == 50
+    assert cc.percentage_voor_factuur(70, eerste + timedelta(days=61), eerste, 15) == 70
+
+
+def test_oude_25_procent_afspraak_blijft_vast(cc):
+    eerste = NU - timedelta(days=400)
+    assert cc.percentage_voor_factuur(25, NU, eerste, 99) == 25
+
+
+def test_eenmaal_geboekt_percentage_verandert_niet_meer(cc, monkeypatch):
+    db = _db(pct=70)
+    _ronde(cc, monkeypatch, db, NepStripe([_factuur("in_1", dagen_geleden=1)]))
+    # later wordt de code anders ingesteld: de geboekte regel houdt zijn percentage
+    db.data["referral_codes"][0]["commission_pct"] = 25
+    _ronde(cc, monkeypatch, db, NepStripe([_factuur("in_1", dagen_geleden=1)]))
+    assert db.data["creator_commissie"][0]["commission_pct"] == 70

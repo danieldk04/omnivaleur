@@ -14,7 +14,7 @@ service-sleutel). Aanmeldingen en betalingen zijn daarna te zien via
 
 Reacties zoekt Claude op in de Zoho-inbox (mail_zoek op het adres van de creator) en legt
 ze hier vast. bounty_cents staat op 0: de oude teller rekent een vaste 25 euro, de afspraak
-is 25% commissie."""
+is 70% de eerste 3 maanden en daarna minimaal 30%."""
 import argparse
 import csv
 import sys
@@ -76,9 +76,10 @@ def maak_code(code: str, naam: str, handle: str) -> int:
         "fee_paid_cents": 0, "kind": "creator", "active": True,
     }
     try:
-        # 25% commissie, uitbetaald via scripts/creator_commissie.py.
+        # 70% de eerste 3 maanden, daarna minimaal 30% (trapafspraak, zie
+        # backend/services/creator_commissie.py), uitbetaald via scripts/creator_commissie.py.
         execute_with_retry(db.table("referral_codes").upsert(
-            {**rij, "commission_pct": 25}, on_conflict="code"))
+            {**rij, "commission_pct": 70}, on_conflict="code"))
     except Exception:
         # Kolom ontbreekt: scripts/sql/creator_commissie.sql is nog niet gedraaid.
         # De link moet blijven werken, maar zonder percentage telt er niets mee.

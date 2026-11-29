@@ -1,7 +1,7 @@
 """Commissie voor creators: een percentage van wat hun klanten echt betalen.
 
-De afspraak in de creatormail is "25% van wat klanten betalen die via jouw link
-komen". Dit bestand legt per betaalde factuur vast wat dat is, zodat Daniel op
+De afspraak in de creatormail is sinds 29-11-2026 "70% de eerste 3 maanden, daarna minimaal 30%"
+(zie TRAP_VANAF); eerder was het 25% van wat klanten betalen die via jouw link komen. Dit bestand legt per betaalde factuur vast wat dat is, zodat Daniel op
 elk moment kan zien wat hij wie verschuldigd is. Het maakt zelf nooit geld over.
 
 Drie keuzes die je niet moet omdraaien:
@@ -31,6 +31,29 @@ logger = logging.getLogger(__name__)
 
 WACHT_DAGEN = 60
 TABEL = "creator_commissie"
+
+# Trapafspraak (Daniel, 29-11-2026): 70% de eerste 3 maanden van elke aangebrachte klant, daarna
+# minimaal 30%, dat meegroeit met het aantal betalende klanten dat de creator aandraagt. Een
+# creatorcode met commission_pct >= TRAP_VANAF krijgt dat trapje; het getal zelf is dan het
+# percentage van de eerste fase. Een lager percentage (de oude 25%-afspraak) blijft vast, zodat
+# bestaande afspraken niet veranderen. Zonder databasewijziging: het percentage wordt per factuur
+# vastgelegd op het moment van boeken (zie verwerk_commissie).
+TRAP_VANAF = 70
+EERSTE_FASE_DAGEN = 85   # een maandfactuur op dag ~0, ~30 en ~61 telt mee, die op dag ~91 niet
+NA_FASE_TRAP = ((15, 50), (5, 40), (0, 30))  # (vanaf zoveel betalende klanten, percentage)
+
+
+def percentage_voor_factuur(code_pct: int, betaald_op: datetime, eerste_betaling: datetime,
+                            aantal_betalend: int) -> int:
+    """Percentage voor een nieuwe factuur van een aangebrachte klant."""
+    if code_pct < TRAP_VANAF:
+        return code_pct
+    if betaald_op - eerste_betaling < timedelta(days=EERSTE_FASE_DAGEN):
+        return code_pct
+    for vanaf, pct in NA_FASE_TRAP:
+        if aantal_betalend >= vanaf:
+            return pct
+    return NA_FASE_TRAP[-1][1]
 
 
 def _g(obj, sleutel, standaard=None):
@@ -126,7 +149,11 @@ async def verwerk_commissie() -> dict:
         verwijzingen = [v for v in (execute_with_retry(
             db.table("referrals").select("user_id, code")).data or []) if v.get("code") in codes]
         bestaand = {r["invoice_id"]: r for r in (execute_with_retry(
-            db.table(TABEL).select("invoice_id, status, commission_pct")).data or [])}
+            db.table(TABEL).select("invoice_id, status, commission_pct, code, referred_user_id")).data or [])}
+        betalend_per_code: dict[str, set] = {}
+        for r in bestaand.values():
+            if r.get("code") and r.get("referred_user_id"):
+                betalend_per_code.setdefault(r["code"], set()).add(r["referred_user_id"])
     except Exception as e:
         # Niet stil: zolang scripts/sql/creator_commissie.sql niet gedraaid is
         # hoort dat hier te staan.
@@ -149,6 +176,9 @@ async def verwerk_commissie() -> dict:
             facturen = _g(stripe.Invoice.list(customer=klant_id, status="paid", limit=100),
                           "data", []) or []
             teruggaven = _terugbetaald_per_factuur(klant_id)
+            eerste = min((d for d in (_ts(_g(_g(f, "status_transitions", {}), "paid_at"))
+                                      or _ts(_g(f, "created")) for f in facturen
+                                      if int(_g(f, "amount_paid", 0) or 0) > 0) if d), default=None)
             for f in facturen:
                 factuur_id = _g(f, "id")
                 bruto, netto = netto_van_factuur(f)
@@ -157,10 +187,16 @@ async def verwerk_commissie() -> dict:
                 oud = bestaand.get(factuur_id)
                 if oud and oud.get("status") != "open":
                     continue  # uitbetaald is bevroren
-                pct = int(oud["commission_pct"]) if oud else codes[v["code"]]
                 terug = teruggaven.get(factuur_id, 0)
                 betaald_op = (_ts(_g(_g(f, "status_transitions", {}), "paid_at"))
                               or _ts(_g(f, "created")) or datetime.now(timezone.utc))
+                if oud:
+                    pct = int(oud["commission_pct"])
+                else:
+                    betalende = betalend_per_code.setdefault(v["code"], set())
+                    betalende.add(v["user_id"])
+                    pct = percentage_voor_factuur(codes[v["code"]], betaald_op,
+                                                  eerste or betaald_op, len(betalende))
                 rij = {
                     "invoice_id": factuur_id, "code": v["code"],
                     "referred_user_id": v["user_id"], "paid_at": betaald_op.isoformat(),
