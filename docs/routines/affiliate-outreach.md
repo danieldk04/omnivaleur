@@ -66,6 +66,12 @@ Instagram benaderd; per ongeluk toch gemaild op 29-11).
 Brengt Daniel je een kandidaat of noemt hij dat hij iemand al sprak: zet de handle meteen op deze lijst, in
 dezelfde beurt. Een reactie van iemand die we via twee kanalen benaderden beantwoord je niet zelf: melden aan Daniel.
 
+## Toestemming om te verkennen (Daniel, 29-11-2026)
+Je mag Instagram (profielen, hashtags, reacties onder posts) en alle andere kanalen verkennen en daarvoor de pc van
+Daniel gebruiken (Claude in Chrome, ingelogd). Alleen lezen: geen volgen, liken of reageren, en alle limieten
+hierboven (dagmax, DM's hooguit 3 per dag, stap 1b) blijven gelden. Verken rustig en niet in bulk, zodat Instagram
+het account niet blokkeert.
+
 ## Stap 2: reacties eerst (altijd voor nieuwe mails)
 Lees ook de inbox op mensen die zelf vragen om affiliate te worden of een samenwerking voorstellen (een aanvraag zonder
 dat wij mailden): behandel die als een ja-kans en antwoord binnen de regels hieronder.
