@@ -80,6 +80,10 @@ def main() -> None:
         from datetime import date
         _stap("scripts/leadgen_serper.py", "--ronde", f"auto {date.today():%d-%m}",
               "--max", "60", "--schrijf")
+        wacht = len(lm._wachtrij(lm._db_lees("mail_state", {}) or {}, 10 ** 6))
+        if wacht < DREMPEL:
+            _stap("scripts/leadgen_serper.py", "--ronde", f"auto-steden {date.today():%d-%m}",
+                  "--steden", "--max", "60", "--schrijf")
 
 
 if __name__ == "__main__":

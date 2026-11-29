@@ -44,6 +44,15 @@ TERMEN = [
     "verzamelkaarten en retro games webshop", "vintage munten en postzegels webshop",
     "tweedehands modelauto's webshop", "vintage jurken webshop",
 ]
+STEDEN = ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groningen", "Tilburg",
+          "Almere", "Breda", "Nijmegen", "Arnhem", "Haarlem", "Enschede", "Apeldoorn",
+          "Amersfoort", "Zwolle", "Leiden", "Maastricht", "Dordrecht", "Zoetermeer",
+          "Deventer", "Delft", "Alkmaar", "Leeuwarden", "Den Bosch", "Venlo", "Roermond",
+          "Haarlemmermeer", "Gouda", "Hilversum", "Antwerpen", "Gent", "Brussel", "Brugge",
+          "Leuven", "Mechelen", "Hasselt", "Kortrijk", "Oostende", "Aalst", "Sint-Niklaas",
+          "Genk", "Turnhout", "Luik", "Namen"]
+STAD_TERMEN = ["vintage winkel {s}", "tweedehands kledingwinkel {s}", "antiekwinkel {s}",
+               "tweedehands sieraden winkel {s}", "brocante winkel {s}"]
 BLOK_DOMEINEN = re.compile(
     r"marktplaats|2dehands|vinted|ebay|bol\.com|amazon|etsy|facebook|instagram|"
     r"pinterest|youtube|wikipedia|tiktok|linkedin|reddit|catawiki|vindz|kringloop|"
@@ -55,6 +64,14 @@ SCHRAP_WOORDEN = re.compile(
     r"meubel|bank\b|banken|fiets|camera|goudkop|goud verkopen|kringloop|goededoel|"
     r"leger des heils|auto's|occasion|tweedehands auto|brommer|motor\b|vacature|"
     r"veiling|woningontruiming|ontruiming|sloop|bouwmateriaal", re.I)
+RUIS = re.compile(
+    r"juwelier|juwelery|joaillerie|goud|gold|edelmetaal|oxfam|vzw|stichting|toerism|visit|"
+    r"uitjes|citymarketing|discover|explore|vvv|ontdek|kunstroute|gids|route|hotel|reis|"
+    r"wandel|vogue|elle\.com|marieclaire|linktr|mapquest|polomaps|gemeente|city|"
+    r"restaur|cafe|horeca|museum|kringloop|atelier|restauratie|stoffen|fabrics|"
+    r"labels4all|goodlife|zorg|sellgold|handelsgids|\.info$|iamsterdam|thisis|jongin|"
+    r"in[a-z]+\.(nl|com)$|weare|welkom|verkoopzaal|hobby|voc-|vivre|giftcard|cava-", re.I)
+WINKELWOORD = re.compile(r"winkel|shop|store|webshop|boutique|kopen|collectie|assortiment", re.I)
 SIGNAAL = re.compile(r"tweedehands|second.?hand|vintage|pre.?loved|brocante|retro|antiek|"
                      r"antique|refurbished|gebruikt", re.I)
 SHOPSYSTEMEN = [("Shopify", r"cdn\.shopify|myshopify|Shopify\.theme"),
@@ -77,7 +94,24 @@ def _env():
     return lm
 
 
+CACHE = Path.home() / ".omnivaleur" / "serper-cache.json"
+
+
 def serper(term: str, sleutel: str) -> list[dict]:
+    """Met cache op schijf: een herstart kost geen zoekopdrachten opnieuw."""
+    try:
+        cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    except Exception:  # noqa: BLE001
+        cache = {}
+    if term in cache:
+        return cache[term]
+    uit = _serper(term, sleutel)
+    cache[term] = uit
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False))
+    return uit
+
+
+def _serper(term: str, sleutel: str) -> list[dict]:
     r = httpx.post("https://google.serper.dev/search",
                    json={"q": term, "gl": "nl", "hl": "nl", "num": 20},
                    headers={"X-API-KEY": sleutel}, timeout=30.0)
@@ -111,7 +145,7 @@ def lees_site(domein: str) -> dict | None:
                 if eigen:
                     mail = eigen[0]
                     break
-            return {"domein": host, "systeem": systeem, "tekst": tekst, "email": mail,
+            return {"orig": domein, "domein": host, "systeem": systeem, "tekst": tekst, "email": mail,
                     "titel": (titel.group(1).strip()[:80] if titel else host)}
     except Exception:  # noqa: BLE001
         return None
@@ -122,6 +156,8 @@ def main() -> None:
     ap.add_argument("--ronde", default="4")
     ap.add_argument("--max", type=int, default=60)
     ap.add_argument("--schrijf", action="store_true")
+    ap.add_argument("--steden", action="store_true",
+                    help="winkels per stad (fysiek, met eigen website en e-mail); geen shopsysteem nodig")
     a = ap.parse_args()
 
     lm = _env()
@@ -142,8 +178,9 @@ def main() -> None:
         if "@" in e:
             bekend_dom.add(e.split("@")[-1])
 
+    termen = ([t.format(s=st_) for st_ in STEDEN for t in STAD_TERMEN] if a.steden else TERMEN)
     dom: dict[str, str] = {}
-    for t in TERMEN:
+    for t in termen:
         try:
             for o in serper(t, sl):
                 h = urlparse(o.get("link", "")).netloc.replace("www.", "")
@@ -151,7 +188,7 @@ def main() -> None:
                     dom.setdefault(h, (o.get("title") or "") + " " + (o.get("snippet") or ""))
         except Exception as e:  # noqa: BLE001
             print("serper fout:", t, e)
-    print(f"{len(TERMEN)} zoekopdrachten, {len(dom)} nieuwe domeinen")
+    print(f"{len(termen)} zoekopdrachten, {len(dom)} nieuwe domeinen")
 
     with ThreadPoolExecutor(8) as pool:
         sites = [s for s in pool.map(lees_site, list(dom)) if s]
@@ -159,28 +196,34 @@ def main() -> None:
 
     keuze = []
     for s in sites:
-        if not s["email"] or s["email"] in bekend_mail or not s["systeem"]:
+        if not s["email"] or s["email"] in bekend_mail or (not s["systeem"] and not a.steden):
             continue
-        ctx = dom[s["domein"]] + " " + s["tekst"]
-        kop = dom[s["domein"]] + " " + s["titel"]
+        ctx = dom[s["orig"]] + " " + s["tekst"]
+        kop = dom[s["orig"]] + " " + s["titel"]
+        if a.steden and (RUIS.search(s["domein"]) or not WINKELWOORD.search(kop)):
+            continue
+        # zonder shopsysteem is de winkel alleen betrouwbaar als de eigen paginatitel
+        # of de domeinnaam het zelf zegt (geen stadsgids, geen toeristensite)
+        if not s["systeem"] and not SIGNAAL.search(s["titel"] + " " + s["domein"]):
+            continue
         if SCHRAP_WOORDEN.search(ctx[:1500]) or not SIGNAAL.search(kop):
             continue
         bekend_mail.add(s["email"])
         keuze.append(s)
     keuze = keuze[:a.max]
-    print(f"{len(keuze)} geschikt:", dict(Counter(s['systeem'] for s in keuze)))
+    print(f"{len(keuze)} geschikt:", dict(Counter(s['systeem'] or 'site' for s in keuze)))
     for s in keuze:
-        print(" ", s["domein"], s["systeem"])
+        print(" ", s["domein"], s["systeem"] or "site")
 
     if not (a.schrijf and keuze):
         return
     nieuw = [{"ads": 0, "bron": f"Google (Serper) ronde {a.ronde}", "name": s["domein"],
               "site": f"https://{s['domein']}", "email": s["email"],
               "ig_url": f"https://{s['domein']}", "plaats": "",
-              "website": f"https://{s['domein']}", "platform": "webshop",
+              "website": f"https://{s['domein']}", "platform": "webshop" if s["systeem"] else "winkel",
               "je_jullie": "Jullie", "toegevoegd": date.today().isoformat(),
-              "handelsnaam": s["domein"], "shopsysteem": s["systeem"]} for s in keuze]
-    kopie = Path.home() / ".omnivaleur" / "backups" / f"extra_leads-voor-ronde-{a.ronde}.json"
+              "handelsnaam": s["domein"], "shopsysteem": s["systeem"] or "eigen site"} for s in keuze]
+    kopie = Path.home() / ".omnivaleur" / "backups" / f"extra_leads-voor-ronde-{a.ronde.replace(' ', '-')}.json"
     kopie.write_text(json.dumps(ex, ensure_ascii=False))
     lm._db_schrijf("extra_leads", ex + nieuw)
     wacht = len(lm._wachtrij(lm._db_lees("mail_state", {}) or {}, 10 ** 6))
