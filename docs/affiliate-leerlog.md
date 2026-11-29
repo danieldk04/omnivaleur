@@ -9,8 +9,8 @@ elke eerste run van de dag. Startdatum 30-11-2026.
 
 ## Varianten en uitkomsten (een regel per mail)
 datum | kanaal van herkomst | type | grootte | onderwerp A/B/C | tijdstip | woorden | uitkomst (open/ja/nee/vraag/geen)
-29-11 (zondag, op verzoek van Daniel) | Google, Vinted-verdienblog | verkoper-blog (geldkwebbel) | onbekend | B | 10:50 | 185 | open (DUBBEL: Daniel sprak haar al via Instagram)
-29-11 (zondag) | Google, Vinted-verdienblog | verkoper-blog (mijnpassiefinkomen) | onbekend | C | 11:55 | 187 | open
+29-11 (zondag, op verzoek van Daniel) | Google, Vinted-verdienblog | verkoper-blog (geldkwebbel) | onbekend | B | ~10:30 | 185 | open (DUBBEL: Daniel sprak haar al via Instagram)
+29-11 (zondag) | Google, Vinted-verdienblog | verkoper-blog (mijnpassiefinkomen) | onbekend | C | ~11:00 | 187 | open
 
 ## Wat al geprobeerd en laten vallen is
 (nog niets)
