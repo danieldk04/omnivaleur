@@ -3,11 +3,14 @@
 op dezelfde manier als leadgen_creators_mail.py voor koude leads.
 
   python3.13 scripts/creator_outreach_verstuur.py                 dry-run: toont wat er zou gaan
-  python3.13 scripts/creator_outreach_verstuur.py --echt          verstuurt echt (max 10 per dag)
+  python3.13 scripts/creator_outreach_verstuur.py --echt --dagmax 5   verstuurt echt (standaard max 10 per dag;
+                                                                  de affiliate-routine geeft de opbouw mee, zie
+                                                                  docs/routines/affiliate-outreach.md)
   python3.13 scripts/creator_outreach_verstuur.py --echt --test ADRES   proefmail naar ADRES,
                                                                   de creator wordt niet gelogd
 
-Een rij komt pas in de wachtrij met status 'klaar' en een concept dat een mens heeft gelezen.
+Een rij komt pas in de wachtrij met status 'klaar'. Sinds 29-11-2026 mag de affiliate-routine zelf concepten
+klaarzetten en versturen (Daniel akkoord); de opener moet dan uit het echte profiel komen.
 Geen tekst verzinnen: de opener moet uit het echte profiel komen (zie kennisbank, Hermes-tas).
 Verstuurd wordt alleen naar een adres dat nog niet in het logboek staat. Het wachtwoord komt uit
 MAIL_PASS in de omgeving of in .env en wordt nooit getoond."""
@@ -71,9 +74,10 @@ def run(a: argparse.Namespace) -> int:
     log = meting.lees()
     bekend = {r["email"].lower() for r in log}
     vandaag = sum(1 for r in log if r["datum"] == str(date.today()))
-    ruimte = DAGMAX - vandaag
+    dagmax = a.dagmax
+    ruimte = dagmax - vandaag
     if ruimte <= 0:
-        print(f"Dagmaximum van {DAGMAX} is al bereikt vandaag.")
+        print(f"Dagmaximum van {dagmax} is al bereikt vandaag.")
         return 0
     kandidaten = [r for r in rijen if r["status"] == "klaar"][: min(a.limit, ruimte)]
     if not kandidaten:
@@ -105,6 +109,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--echt", action="store_true", help="echt versturen, anders alleen tonen")
     p.add_argument("--limit", type=int, default=10, help="maximaal N per beurt")
+    p.add_argument("--dagmax", type=int, default=DAGMAX, help="maximaal N per dag (standaard 10)")
     p.add_argument("--test", default="", help="stuur de mail naar dit adres in plaats van de creator")
     return run(p.parse_args())
 

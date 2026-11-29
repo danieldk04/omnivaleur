@@ -271,7 +271,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 | Kosten en doelen (Drive-sheet "Kosten en doelen (Omnivaleur en Revaleur)") | Alleen Daniels Mac, 1e van de maand | `docs/routines/kosten-bijhouden.md` |
 | Schrijfstijl leren uit Daniels mail | Alleen Daniels Mac (Zoho), 07:15 |
 | Nachtelijke Dreaming (geheugen bijwerken), BTW-herinnering, SEO-nameting 26-11, plannen 1-1 | Alleen Daniels Mac, zie de laatste sectie voor de volledige lijst | `docs/bijlagen-buiten-git/geplande-taken/` | `docs/schrijfstijl-daniel.md` |
-| Creator-outreach status | Alleen Daniels Mac, ma en do 09:00 | `.claude/skills/creator-outreach/SKILL.md` |
+| Affiliate-outreach (vervangt creator-outreach status, 29-11) | Daniels Mac, dagelijks 10:30, taak `omnivaleur-affiliate-outreach` | `docs/routines/affiliate-outreach.md` |
 | Facebook-reactiebot bijwerken (alleen lezen) | Alleen Daniels Mac, om de dag 07:30 | `docs/routines/facebook-reactiebot.md` |
 | Social video's | Alleen Daniels Mac, dinsdag 09:30 | `docs/routines/social-videos.md` |
 | Reageren op X, Indie Hackers, Facebook, Instagram | Alleen Daniels vastgepinde gesprek | `docs/routines/social-reageren.md` |

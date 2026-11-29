@@ -21,14 +21,16 @@ UIT = ROOT / "data" / "creator_outreach" / "kandidaten.csv"
 LOG = ROOT / "data" / "creator_outreach" / "instagram.csv"
 KOP = ["handle", "bio", "email", "zoekterm"]
 ZOEKTERMEN = [
+    # Doelgroep sinds 29-11-2026: mensen met een publiek van verkopers (thrift, vintage, reselling, Vinted),
+    # niet de brand-UGC-creators (die vragen een vast bedrag, zie team-notes 02-11-2026).
+    'site:instagram.com vinted tips verkopen nederland email samenwerking',
+    'site:instagram.com thrift vintage reseller nederland "samenwerking" email bio',
+    'site:instagram.com tweedehands verkopen vinted marktplaats tips "contact" "@"',
+    'site:instagram.com vintage webshop eigenaar nederland "info@" OR "contact@" vinted',
+    'site:instagram.com reselling nederland "zakelijk" email vinted',
+    'site:instagram.com kringloop vondsten verkopen nederland "samenwerkingen" email',
     'site:instagram.com ugc creator nederland email samenwerking',
-    'site:instagram.com ugc creator nederland "zakelijk" email',
-    'site:instagram.com creator nederland "samenwerkingen" email bio',
-    'site:instagram.com ugc creator nederland "contact" "@" samenwerken',
-    'site:instagram.com nederlandse content creator "collabs" email',
-    'ugc creator nederland instagram bio "email" samenwerking',
-    'nederlandse ugc creator instagram "zakelijk" "@" bio',
-    'instagram ugc creator nl "samenwerkingen" "info@" OR "contact@"',
+    'site:instagram.com thrift haul nederland vinted verkoper "collabs" email',
 ]
 PROFIEL = re.compile(r"^https://www\.instagram\.com/([A-Za-z0-9._]+)/?$")
 MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")

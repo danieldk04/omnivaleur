@@ -1,5 +1,7 @@
 # Standaardmail aan creators die Daniel op Instagram vindt
 
+**Vervangen op 29-11-2026** door `docs/routines/affiliate-outreach.md` (70% de eerste 3 maanden, daarna minimaal 30%, lifetime Ultra). Onderstaande 25%-versie is alleen nog historie van de oktoberronde.
+
 Vastgelegd 24-10-2026, door Daniel aangepast op dezelfde dag (onderwerp, kanalen, afsluiting). Versie A. Verstuurd door Daniel zelf vanaf daniel@omnivaleur.nl
 (Zoho), nooit via Resend. Platte tekst, geen opmaaktekens, geen gedachtestreepjes.
 

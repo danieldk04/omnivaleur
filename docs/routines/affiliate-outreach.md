@@ -1,0 +1,146 @@
+# Routine: affiliate-outreach (creators en micro-influencers)
+
+Daniel, 29-11-2026: elke dag mensen benaderen die affiliate willen worden voor Omnivaleur. Betrokken mensen met een
+publiek van verkopers (tweedehands, thrift, vintage, reselling, Vinted/Marktplaats-tips, kleine webshops). Breed mag,
+want de doelgroep is specifiek. Alleen commissie. De routine verstuurt zelf (Daniel akkoord) en beantwoordt reacties.
+De geplande taak `omnivaleur-affiliate-outreach` zegt alleen "volg dit bestand". Rondenaam: `affiliate-outreach`.
+
+Je werkt voor Daniel aan Omnivaleur in jouw eigen kopie van de repo. Volg CLAUDE.md. Rapport in de vier blokjes,
+kort, geen gedachtestreepjes. Stijl van de mails: `docs/schrijfstijl-daniel.md`. Geen schuld aantrekken.
+
+## Het aanbod (vast, niets anders beloven)
+- 70% commissie de eerste 3 maanden over wat iemand betaalt die via de link binnenkomt, daarna minimaal 30%, dat
+  meegroeit met het aantal klanten dat de creator aandraagt en de grootte van de creator. Noem in de eerste mail alleen
+  "daarna minimaal 30%, meegroeiend". Het exacte trapje (voorstel, Daniel mag het wijzigen): 30% standaard, 40% vanaf
+  5 betalende klanten, 50% vanaf 15, of hoger bij een grote creator in overleg met Daniel.
+- Gratis volledige toegang, een Ultra-account ter waarde van EUR 49 per maand, "lifetime". Nu is alles nog niet live
+  en krijgt iedereen volledige toegang; prijzen en plannen gaan per 1 januari 2027 in. Noem geen AI-functies als live.
+- Geen verplichte posts. Betaald per video: nooit in de eerste mail. Alleen als de creator er zelf om vraagt, de
+  audience duidelijk uit onze doelgroep komt en het bedrag EUR 100 of lager is (Daniels grens). Meer of onduidelijk:
+  niet beantwoorden, melden aan Daniel.
+- Wie zijn we: Daniel bouwt Omnivaleur (een artikel een keer klaarzetten, staat op Vinted, Marktplaats, 2dehands,
+  Facebook, eBay en in de eigen webshop; verkocht op de ene plek, weg op de andere). Nog jong, dat zeg je eerlijk.
+- Commissie technisch: de link en de 25% staan in de code (backend/api/referrals.py, scripts/creator_commissie.py).
+  70% en 3 maanden / 30%+ staan er nog NIET in en het lifetime Ultra-account ook niet. Daniel komt daar later op
+  terug. Blijf het aanbod doen; bij een ja handel je volgens "Bij een ja" hieronder.
+
+## Aantallen en opbouw (spamveiligheid)
+Mail gaat vanaf daniel@omnivaleur.nl via Zoho (`scripts/creator_outreach_verstuur.py`), nooit via Resend. Hetzelfde
+domein verstuurt klantmails, dus voorzichtig. Start 30-11-2026:
+- dag 1 tot 7: 5 per dag; dag 8 tot 14: 8; vanaf dag 15: 12 (`--dagmax`). Per dag hooguit dat aantal, ook als er meer
+  kandidaten zijn. Verdubbel nooit in een keer.
+- Stop meteen en meld aan Daniel als een bounce of spamklacht binnenkomt (meer dan 1 harde bounce op 5 mails, of een
+  klacht), of als Zoho iets blokkeert.
+- Wees zuinig met Instagram-DM's: handmatig of niet. Geen automatische DM's (Instagram blokkeert accounts). DM
+  alleen als er echt geen mailadres is, en dan hooguit 3 per dag, in Daniels eigen ingelogde Chrome.
+
+## Stap 1: lees eerst
+1. `git log --since="30 hours ago"`, laatste regels `docs/team-notes.md`, deze file.
+2. Logboek: `python3.13 scripts/creator_outreach_meting.py stand` (data/creator_outreach/, buiten git). Op een nieuwe
+   Mac is dat logboek leeg: daarom NOOIT mailen naar een adres zonder eerst in Zoho Verzonden te zoeken
+   (`mail_zoek` op het adres). Staat het adres daar al: overslaan, ook als het logboek het niet kent. In de repo
+   staat dat 20 creators in oktober al een mail (en 9 een opvolging) kregen met 25%.
+
+## Stap 2: reacties eerst (altijd voor nieuwe mails)
+Zoek in Zoho de reacties op eerder verstuurde mails (inbox, op afzender). Per reactie:
+- Vraag of twijfel: beantwoord kort vanuit het aanbod hierboven. Geen feiten verzinnen die niet in de repo staan.
+- Ja: log `reactie HANDLE ja`, maak de link `creator_outreach_meting.py log --handle H --naam N --link`, mail de link
+  met een korte uitleg, en zeg in je rapport dat Daniel het account (volledige toegang) moet geven en dat 70% nog niet
+  gebouwd is. Beloof de creator niets over uitbetaling, behalve dat Daniel het persoonlijk afspreekt.
+- Nee: vriendelijk bedanken, `reactie HANDLE nee`, nooit meer mailen.
+- Wil een vast bedrag: zie "Het aanbod". Groot account of bureau, boos, juridisch, of verwijzing naar iets wat je niet
+  weet: niet beantwoorden, melden aan Daniel.
+- Vraagt iemand om geen mail meer: nooit meer mailen, loggen als nee.
+- Opvolging: een creator die na 7 dagen niet reageerde krijgt hooguit een keer een korte opvolging (tekst onder
+  "Mailteksten"), daarna nooit meer.
+
+## Stap 3: nieuwe mensen vinden
+Doelgroep: mensen met een betrokken publiek van verkopers, ruim opgevat: tweedehands- en thrift-creators, vintage- en
+resellers, mensen die Vinted/Marktplaats-tips delen, kleine webshopeigenaren, TikTok, YouTube, Pinterest en
+Instagram. Niet: bureaus, grote accounts (boven ~100.000 volgers, dan meldt je het aan Daniel), accounts zonder echte
+inhoud. Brand-UGC-creators vragen meestal een vast bedrag (zie team-notes 02-11); liever echte verkopers.
+Bronnen, in volgorde van betrouwbaarheid:
+1. `python3.13 scripts/creator_zoek.py` (Google via Serper, alleen e-mail die letterlijk in de bio staat).
+2. Zoeken met WebSearch en Claude in Chrome op profielen en sites van verkopers met een publiek (TikTok, YouTube,
+   Pinterest, eigen blog). Alleen een zakelijk mailadres dat openbaar bij het profiel of de contactpagina staat.
+   Geen privéadressen raden, nooit een adres verzinnen.
+3. Contactformulier van een site, alleen als er geen mailadres is: zelfde tekst, max 2 per dag.
+Per kandidaat noteer je type (verkoper, ugc, bureau), volgers en een betrokkenheidssignaal (reacties onder posts).
+Betrokken is belangrijker dan groot.
+
+## Stap 4: persoonlijk schrijven (maximale personalisatie)
+Open per persoon echt het profiel of de site. Kies een post of pagina van de laatste 30 dagen. Schrijf:
+- zin 1: iets echts en recents dat je zag, met wat je er zelf van vond. Alleen wat je letterlijk zag, nooit iets
+  verzinnen (Hermes-tas, team-notes 11-09-2026 en kennisbank).
+- zin 2: waarom juist zij (hun publiek verkoopt zelf tweedehands, Vinted-tips, enzovoort).
+Kun je geen echt, recent detail vinden: sla die persoon over. Liever 3 echte mails dan 10 matige. Geen opmaaktekens,
+geen gedachtestreepjes, platte tekst, 100 tot 150 woorden, een duidelijke vraag aan het eind. Eerste regel van de
+mail wordt nooit "Ik hoop dat het goed met je gaat". Taal volgt het account (Nederlands, anders Engels, afsluiting
+"Best,").
+
+Zet de rij in `data/creator_outreach/wachtrij.csv` (kolommen handle, naam, email, type, volgers, onderwerp, concept,
+status=klaar). Verstuur met `python3.13 scripts/creator_outreach_verstuur.py --echt --dagmax N` (N volgens de opbouw).
+Het script mailt alleen naar adressen die nog niet in het logboek staan en logt zelf.
+
+## Mailteksten
+
+Onderwerp: kort en persoonlijk, 36 tot 50 tekens. Wissel per mail tussen drie varianten en noteer welke je gebruikte
+(in het logboekveld versie of in het rapport) zodat je na ~30 mails kunt leren:
+- A: `VOORNAAM, een idee voor je volgers`
+- B: `Over je [echt onderwerp uit hun laatste post]`
+- C: `Samenwerking voor verkopers, VOORNAAM`
+
+Mail:
+
+    Hi VOORNAAM,
+
+    [ZIN 1: iets echts en recents uit hun account, met wat jij er zelf van vond.]
+
+    [ZIN 2: waarom juist zij.]
+
+    Ik ben Daniel en ik bouw Omnivaleur: een artikel een keer klaarzetten, en het staat op Vinted, Marktplaats,
+    2dehands, Facebook, eBay en in je webshop. Verkocht op de ene plek, dan gaat het op de andere weg.
+
+    Mijn voorstel: je krijgt 3 maanden lang 70% van wat iedereen betaalt die via jouw link binnenkomt, daarna minimaal
+    30%, en dat groeit mee met wat je aandraagt. Zelf krijg je volledige toegang, een Ultra-account ter waarde van
+    EUR 49 per maand, gratis en voor altijd. Geen verplichte posts, jij bepaalt wat bij je past.
+
+    We zijn nog jong, en juist daarom luister ik naar wat er voor jouw volgers beter kan.
+
+    Zal ik je account en persoonlijke link klaarzetten?
+
+    Groetjes,
+    Daniel
+
+    PS Ook als het niet past bij je hoor ik het graag!
+
+DM (alleen zonder mailadres):
+
+    Hi VOORNAAM, [echte zin over hun laatste post]. Ik bouw Omnivaleur, waarmee verkopers een keer plaatsen en op alle
+    kanalen staan. Ik zou je graag een commissie van 70% willen geven en lifetime Ultra-toegang voor jouw account.
+    Mag ik de details mailen?
+
+Opvolging na 7 dagen (een keer):
+
+    Hi VOORNAAM, even een kleine reminder, het aanbod staat nog: 70% commissie en lifetime Ultra-toegang. Ook als het
+    niet past bij je hoor ik het graag!
+
+    Groetjes,
+    Daniel
+
+## Wat je leert (elke ronde, kort)
+`stand` toont verstuurd, gereageerd, ja, nee en per type. Pas conclusies trekken bij ongeveer 30 mails, en zeg dat de
+steekproef klein is zolang dat zo is. Patroon (bijvoorbeeld verkopers zeggen ja, UGC wil geld, onderwerpvariant B wint)
+zet je als voorstel aan Daniel; pas de mailtekst nooit zelf aan, behalve een kleine fout. Reactiecijfer en opens meten
+we op antwoorden, niet op opens (Apple Mail Privacy verstoort opens).
+
+## Wat Daniel hoort
+Een rapport in de vier blokjes: verstuurd vandaag en totaal, reacties (ja/nee/open), wat Daniel moet doen (account
+geven, een besluit, een groot account), en of er een bounce of klacht was. Kort. Een duidelijke uitkomst komt als
+dagboekregel in `docs/team-notes.md`, en een ja-creator in de Google Sheet "Omnivaleur te bouwen" onder de regel van
+het affiliate-programma (`scripts/te_bouwen.py`). Push wijzigingen aan dit bestand.
+
+## Bronnen waarop de aanpak rust (leveranciersblogs, richting en geen bewijs)
+Persoonlijk onderwerp en tekst geven meer reactie (Backlinko, 12 miljoen mails), korte mails van 100 tot 150 woorden,
+onderwerpregel 36 tot 50 tekens, een duidelijke vraag, opvolging na 7 tot 10 dagen een keer, DM's onder 4 zinnen, spamklachten
+onder 0,1% en volume langzaam opbouwen (Google en Yahoo-regels).

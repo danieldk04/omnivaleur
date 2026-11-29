@@ -5,6 +5,14 @@ description: Mail aan Nederlandse creators die Omnivaleur op hun eigen Instagram
 
 # Creator-outreach (sinds 24-10-2026)
 
+**Samengevoegd op 29-11-2026 (Daniel):** de dagelijkse routine `omnivaleur-affiliate-outreach` (10:30, opdracht
+`docs/routines/affiliate-outreach.md`) doet nu alles in dit bestand zelf: reacties opzoeken, nieuwe creators zoeken,
+persoonlijk mailen en versturen, leren. Aanbod is nu 70% de eerste 3 maanden, daarna minimaal 30%, plus lifetime
+Ultra (niet meer 25%). Gebruik deze skill alleen nog als Daniel zelf een profiel deelt: schrijf dan de mail volgens
+dat routinebestand en laat de routine het versturen, of verstuur zoals hieronder. Staat hieronder iets anders dan in
+het routinebestand, dan wint het routinebestand. De oude taak `omnivaleur-creator-outreach-status` (ma/do 09:00) is
+niet meer nodig; staat hij nog ergens aan, zet hem dan uit.
+
 Daniel deelt een profiel (screenshot of geplakte tekst). Jij zet de mail klaar. Hij verstuurt zelf
 vanuit Zoho (daniel@omnivaleur.nl), nooit via Resend. Je stuurt niets zelf.
 
