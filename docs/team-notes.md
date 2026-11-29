@@ -20351,3 +20351,8 @@ Daniel vroeg of de ronde ook zonder het AI-vinkje mag plaatsen. Besluit na uitle
 - Eerste filter gaf 150, te veel ruis; aangescherpt tot 29 echte winkels/webshops (platform "winkel" zonder shopsysteem, anders "webshop"). extra_leads 473 naar 502, wachtrij 26 naar 52. Reservekopie `~/.omnivaleur/backups/extra_leads-voor-ronde-5.json`.
 - Serper-saldo ~1.260 na deze ronde (was 1.486 vooraf). Antwoorden staan in `~/.omnivaleur/serper-cache.json`, herstarten kost niets.
 - `leadgen_aanvullen.py` draait nu na Marktplaats/2dehands: Serper-webshops, en bij nog <40 de stedenronde. Opbrengst per ronde daalt omdat bekende domeinen vallen weg; zijn de termen op, dan nieuwe termen of steden in `STEDEN`/`TERMEN` toevoegen (geen escalatie nodig).
+
+## 29-11-2026: Onboarding nieuwe klanten (ochtend, Claude, geplande taak)
+- 5 klanten in eerste 7 dagen, 0 vrienden via klant, geen creator. Niets veranderd sinds de middagronde van 08:45 UTC: geen reparaties, geen mails verstuurd (niets nieuws te melden aan wie al gemaild was of Daniel contact had). /health commit 4106baf4, Web Store levert 1.0.437.
+- karaoke-jo (c75362fa): 27 artikelen, 11 zonder prijs, extensie stil sinds 27-11, wacht op Daniels antwoord over prijs (proef tot 02-12). brocantedepot (ecbceba1): proef eindigt 30-11 zonder betaalmethode, Vinted-fouten lopen in de klantfoutenronde. kissesofthesun: proef eindigt vandaag, nooit extensie. vgam en allesistekoop1: Daniel had contact, geen actie.
+- Mailreactie tot nu: 1 mail verstuurd (kissesofthesun 25-11), geopend zonder klik of actie.
