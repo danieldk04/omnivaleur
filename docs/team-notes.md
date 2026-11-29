@@ -20362,3 +20362,8 @@ Daniel vroeg of de ronde ook zonder het AI-vinkje mag plaatsen. Besluit na uitle
 - Wat ze wil: afbouwen op Bol (retouren, kapot aangekomen, drukt de omzet), meer verkopen via Marktplaats en haar webshop, uitleg over Shopify (onbekend voor haar). Voor het gesprek: Bol zit er bewust niet in (tweedehands alleen boeken, muziek, games, films, met KvK en EAN, zie klantenservice-brein); Marktplaats is de kern (herplaatsen in bulk); webshopplatform van haar is nog onbekend, vraag het in het gesprek (Shopify, WooCommerce en via inlezen JouwWeb, Wix, Magento).
 - Eerlijk voorbehoud voor het gesprek: Marktplaats-voorwaarden art. 7.4 (zie 28-11) maken automatisch plaatsen een grijs gebied; haar vorige programma stopte waarschijnlijk daardoor. Niet beloven dat het nooit stopt; partneraanvraag loopt (Daniel belt ma 30-11).
 - Concept voor het antwoord bewaard in data/schrijfstijl/. Niets aan de code gewijzigd. De andere developer werkt aan Revaleur (revaleur/); daar zit niets in dat deze lead raakt.
+
+## 29-11-2026 (avond): eerste ja-kans affiliate-outreach (Claude, opdracht Daniel)
+- Verkoper-blog (variant C, mail 11:01) reageerde 11:35 met "I am in" en vroeg om uitleg. Niets in de code stuk: 17 tests trapcommissie groen, /health commit 99e31e17 = main.
+- Antwoord klaargezet in `docs/concept-affiliate-antwoord-charlotte.md` met de twee commando's voor link en log. Niet zelf kunnen doen vanaf de cloudsessie: link maken (geen service-sleutel), Zoho versturen, Ultra-account geven. Open voor Daniel (of de routine op de Mac): die drie stappen. Niet gecheckt: eerder contact via Instagram (stap 1b), geen Chrome in deze sessie.
+- Te-bouwen-sheet niet bijgewerkt (geen sleutel in de cloud): regel "Lifetime Ultra-account voor creators" blijft Overwegen.
