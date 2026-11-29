@@ -9,7 +9,8 @@ elke eerste run van de dag. Startdatum 30-11-2026.
 
 ## Varianten en uitkomsten (een regel per mail)
 datum | kanaal van herkomst | type | grootte | onderwerp A/B/C | tijdstip | woorden | uitkomst (open/ja/nee/vraag/geen)
-29-11 (zondag, op verzoek van Daniel) | Google, Vinted-verdienblog | verkoper-blog (geldkwebbel) | onbekend | B | 10:50 | 185 | open
+29-11 (zondag, op verzoek van Daniel) | Google, Vinted-verdienblog | verkoper-blog (geldkwebbel) | onbekend | B | 10:50 | 185 | open (DUBBEL: Daniel sprak haar al via Instagram)
+29-11 (zondag) | Google, Vinted-verdienblog | verkoper-blog (mijnpassiefinkomen) | onbekend | C | 11:55 | 187 | open
 
 ## Wat al geprobeerd en laten vallen is
 (nog niets)
@@ -21,3 +22,4 @@ verkopers met een publiek en een sterker aanbod.
 ## Notities
 - 29-11: creator_zoek.py gaf 0 kandidaten. Blogs over Vinted-verdienen (geldkwebbel, sidehustlesnederland, mijnpassiefinkomen) hebben openbare info@-adressen; alleen geldkwebbel had een samenwerkadres. Gekozen artikel was bijgewerkt op 27-07, dus buiten de 30-dagenregel: volgende keer een post van de laatste 30 dagen vinden. Mail was 185 woorden, boven de 150: kortere persoonlijke zinnen.
 - 29-11 FOUT: Tiffany van Geldkwebbel was al door Daniel via Instagram benaderd; mijn mail was dubbel contact. Oorzaak: ik controleerde alleen Zoho en het eigen logboek. Nu verplicht: ook Instagram-DM's (Chrome) en 'bij twijfel niet mailen', zie routine stap 1b. Geen opvolging naar haar.
+- 29-11 (na toestemming PC-besturing): Instagram-DM's van Daniel doorgelopen (lijst in data/creator_outreach/eerder_benaderd_instagram.txt, buiten git). Inbox is groot (15+ weken, honderden gesprekken); de DM-zoekbalk per kandidaat is de betrouwbare check (geen 'Chats'-treffer = geen gesprek). Sweety Jewellery bleek een eerdere lead (4 mails in Zoho): Zoho-check op adres EN naam vangt dat. Opbrengst per kandidaat laag: websearch geeft geen profielen, Serper gaf vooral ruis; bloggers met info@ en een artikel van de laatste 30 dagen werkten het best.
