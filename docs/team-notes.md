@@ -20306,3 +20306,10 @@ Daniel vroeg of de ronde ook zonder het AI-vinkje mag plaatsen. Besluit na uitle
 
 ## 29-11-2026: Kenniskennisoverdracht ochtend (Claude, geplande taak)
 - overdracht.md bijgewerkt (aanvulling 29-11), bijlagen social/lessen.md en voorbeelden.md gesynchroniseerd, geen sleutelpatronen. Kennisbank-export bewust niet gedraaid (geheugen nieuwe Mac onvolledig). Geen nieuwe geplande taken.
+
+## 29-11-2026: Dagelijkse klantfouten (ochtendronde, Claude, geplande taak)
+- Stap 2: /health ok (commit dc5f8e30), geen HTTP 500. Jobs 24 uur (eerste 1000): alleen Vinted create-fouten (11, allemaal 96e30080, "Kies een subcategorie") en 1 Vinted scan niet ingelogd (1ba42900, klant-eigen). Open in de wachter: 2dehands delete/scan bij Goudlief, extensie stil sinds 26-11 (klant-eigen). Geen platformwijziging.
+- Vinted 96e30080: de 7 herplaatsingen van 28-11 18:59 zijn alle 7 binnen een minuut weer mislukt met dezelfde fout (formulier leeg). Dus de herplaatsing lost het niet op; het lijkt aan de omstandigheden van die klant te liggen (alle 7 tegelijk gestart) en niet aan de categorie. Mechanisme NIET bewezen, niets gewijzigd. Open: een volgende ronde moet kijken of een enkele plaatsing wel lukt; niet opnieuw bulk inplannen.
+- 2b: 182 plaatsingen bij 4 klanten, alleen maat_leeg_maar_in_tekst bij 09e089ec (21x, ringen, oude extensie verwacht).
+- 2c: 217 herplaatsingen met eigen rubriek, 0 zonder, geen storing. Verschillen 3eeceb51 en 96e30080 zelfde beeld als gisteren (titel/prijs/omschrijving, waarschijnlijk klant-eigen). ecbceba1 meting mislukt (60 van 136 openbaar), 2dehands visschaal "weg" niet bevestigd. Goudlief: 124 unieke accessoires in 628 (28-11 stond 28, 27-11 115: telling tussen de runs niet vergelijkbaar, check na 05-12 blijft). Shopify-tweelingen en handmatig advertenties openen niet gedaan (geen browsertoegang).
+- Niets gerepareerd, geen commits behalve deze notitie.
