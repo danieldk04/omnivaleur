@@ -213,6 +213,9 @@ def etsy_prijs(prijs: float, pct: float) -> float:
     return float(round(prijs * (1 + pct / 100)))
 
 
+_HANGER_BLAD = 1229  # Pendant Necklaces; kies_taxonomie zoekt eerst het losse blad "Pendants"
+
+
 def juwelen_blad(item: dict):
     """Etsy-categorie voor een sieraad, rechtstreeks uit soort en kenmerken (Mieneke, 28-11-2026:
     een ring kwam bij Art Objects en alle ringen bij Midi Rings). None als het geen sieraad is."""
@@ -244,7 +247,7 @@ def juwelen_blad(item: dict):
     if soort == "ketting":
         return 1218 if _JW_KRALEN.search(titel) else 1221
     if soort == "hanger":
-        return 1229
+        return _HANGER_BLAD
     if soort == "broche":
         return 1201
     # oorbellen
@@ -262,6 +265,14 @@ def juwelen_blad(item: dict):
 def kies_taxonomie(bladeren: list, item: dict):
     """Kiest het Etsy-blad dat het best bij categorie, titel en doelgroep past, of None."""
     jw = juwelen_blad(item)
+    if jw == _HANGER_BLAD:
+        # Mieneke, 28-11-2026: een kettinghanger is alleen de hanger, geen "ketting met hanger".
+        # Zoek het blad "Pendants" onder Jewelry in Etsy's eigen lijst; vind je het niet, dan
+        # blijft het oude blad (Pendant Necklaces) als vangnet.
+        for tid, pad in bladeren:
+            if pad and pad[0] == "Jewelry" and pad[-1].strip().lower() == "pendants":
+                return tid
+        return jw
     if jw:
         return jw
     vraag = _woorden(f"{item.get('category') or ''} {item.get('title') or ''} {item.get('gender') or ''}")
@@ -395,6 +406,21 @@ def us_ringmaat(item: dict):
     return f"{hele} {breuk}".strip()
 
 
+_TELWOORD = {"een": 1, "enkele": 1, "dubbele": 2, "dubbel": 2, "twee": 2, "drie": 3, "vier": 4, "vijf": 5,
+             "single": 1, "double": 2, "triple": 3, "two": 2, "three": 3, "four": 4, "five": 5}
+
+
+def strengen_uit_tekst(tekst: str) -> int:
+    """Aantal strengen uit de tekst ('2-strengs', 'drie rijen', 'dubbele streng'); standaard 1."""
+    t = (tekst or "").lower()
+    m = re.search(r"(?<![\d.,])(\d)\s?-?\s?(?:strengs?|strengen|rijig|rijen|rij|strands?)\b", t)
+    if m and 1 <= int(m.group(1)) <= 9:
+        return int(m.group(1))
+    m = re.search(r"\b(een|enkele|dubbele|dubbel|twee|drie|vier|vijf|single|double|triple|two|three|four|five)[ -]?"
+                  r"(?:strengs?|strengen|streng|rijig|rijen|rij|strands?)\b", t)
+    return _TELWOORD[m.group(1)] if m else 1
+
+
 def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
     """Geeft [{property_id, value_ids, values, scale_id}] voor de eigenschappen die
     uit het artikel blijken. `eigenschappen` = Etsy seller-taxonomy .../properties."""
@@ -514,6 +540,18 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
 
     # Verstelbaar: standaard Nee (Mieneke), Ja alleen als het er staat.
     zet("Adjustable", ["Yes" if re.search(r"verstelbaar|adjustable", tekst) else "No"])
+
+    # Aantal strengen (kralenketting/-armband): 1 tenzij de tekst iets anders zegt (Mieneke, 28-11-2026).
+    pst = next((p for n, p in per_naam.items() if re.search(r"strand", f"{n} {p.get('display_name') or ''}", re.I)), None)
+    if pst:
+        aantal = strengen_uit_tekst(tekst)
+        wv = waarde(pst["name"], str(aantal))
+        if wv:
+            uit[pst["property_id"]] = {"property_id": pst["property_id"], "value_ids": [wv[1]["value_id"]],
+                                       "values": [wv[1]["name"]], "scale_id": None}
+        elif not pst.get("possible_values"):
+            uit[pst["property_id"]] = {"property_id": pst["property_id"], "value_ids": [],
+                                       "values": [str(aantal)], "scale_id": None}
 
     # Kraalvorm
     if per_naam.get("Shape") and re.search(r"kraal|kralen|bead", tekst):
@@ -643,14 +681,18 @@ def genereer_etsy_velden(item: dict, talen: list) -> dict:
                                              messages=[{"role": "user", "content": opdracht}])
         tekst = "".join(b.text for b in r.content if b.type == "text")
         data = json.loads(tekst[tekst.index("{"): tekst.rindex("}") + 1])
+        from backend.services.crosslist import pas_woordenlijst_toe
         for t in talen:
+            data.setdefault("tags", {})[t] = [pas_woordenlijst_toe(str(x), t) for x in (data.get("tags") or {}).get(t) or []]
+            if (data.get("alt_text") or {}).get(t):
+                data["alt_text"][t] = pas_woordenlijst_toe(str(data["alt_text"][t]), t)
             tags = _etsy_woorden((data.get("tags") or {}).get(t), 13, 20)
             if tags:
                 basis["tags"][t] = tags
             alt = ((data.get("alt_text") or {}).get(t) or "").strip()
             if alt:
                 basis["alt_text"][t] = alt[:500]
-        mats = _etsy_woorden(data.get("materials"), 13, 45, koppelteken=False)
+        mats = _etsy_woorden([pas_woordenlijst_toe(x, talen[0]) for x in data.get("materials") or []], 13, 45, koppelteken=False)
         if mats:
             basis["materials"] = mats
     except Exception as e:  # noqa: BLE001

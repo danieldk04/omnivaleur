@@ -385,3 +385,36 @@ def test_etsy_prijs_hele_euros():
     assert etsy.etsy_prijs(389, 25) == 486.0
     assert etsy.etsy_prijs(299, 25) == 374.0
     assert etsy.etsy_prijs(1199, 25) == 1499.0
+
+
+def test_kettinghanger_zoekt_losse_hanger_in_etsy_lijst():
+    bladeren = [(1229, ("Jewelry", "Necklaces", "Pendant Necklaces")),
+                (1226, ("Jewelry", "Charms & Pendants", "Pendants")),
+                (1221, ("Jewelry", "Necklaces", "Chain Necklaces"))]
+    hanger = {"title": "Kruis ketting hanger", "category": "sieraden kettinghangers"}
+    assert etsy.kies_taxonomie(bladeren, hanger) == 1226
+    assert etsy.kies_taxonomie(bladeren[:1], hanger) == 1229       # vangnet
+    assert etsy.kies_taxonomie(bladeren, {"title": "Ketting 43cm", "category": "sieraden kettingen"}) == 1221
+
+
+def test_aantal_strengen_standaard_een_en_uit_tekst():
+    assert etsy.strengen_uit_tekst("bloedkoraal kralenketting") == 1
+    assert etsy.strengen_uit_tekst("Vintage 2-strengs bloedkoraal armband") == 2
+    assert etsy.strengen_uit_tekst("drie rijen koraal") == 3
+    props = [{"property_id": 77, "name": "Number of strands", "display_name": "Number of strands", "supports_attributes": True,
+              "is_multivalued": False, "possible_values": [{"value_id": 1, "name": "1"}, {"value_id": 2, "name": "2"}]}]
+    uit = etsy.kies_eigenschappen(props, {"title": "Bloedkoraal kralenketting", "category": "sieraden kettingen"})
+    assert [(k["property_id"], k["values"]) for k in uit if k["property_id"] == 77] == [(77, ["1"])]
+    uit = etsy.kies_eigenschappen(props, {"title": "2-strengs koraal ketting", "category": "sieraden kettingen"})
+    assert [k["values"] for k in uit if k["property_id"] == 77] == [["2"]]
+    props[0]["possible_values"] = []
+    uit = etsy.kies_eigenschappen(props, {"title": "koraal ketting", "category": "sieraden kettingen"})
+    assert [k["values"] for k in uit if k["property_id"] == 77] == [["1"]]
+
+
+def test_bloedkoraal_wordt_red_coral():
+    from backend.services.crosslist import pas_woordenlijst_toe as w
+    assert w("Blood coral necklace", "en") == "Red coral necklace"
+    assert w("Vintage Blood Coral Bracelet", "en") == "Vintage Red Coral Bracelet"
+    assert w("blood-coral beads, BLOOD CORAL", "en") == "red coral beads, RED CORAL"
+    assert w("bloedkoraal", "nl") == "bloedkoraal"

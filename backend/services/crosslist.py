@@ -433,7 +433,32 @@ _ZELFCORRECTIE = re.compile(
     r"|(?:^|\n)\s*wait[,.!]", re.IGNORECASE)
 
 
+_WOORDENLIJST_EN = ((re.compile(r"\bblood[ -]coral(s)?\b", re.I), "red coral"),)
+
+
+def pas_woordenlijst_toe(tekst: str, target_lang: str) -> str:
+    """Vaste vertalingen die modellen en Azure fout doen. Mieneke (Voordeelsieraden, 28-11-2026):
+    'bloedkoraal' werd 'blood coral'; Etsy-kopers zoeken op 'red coral'. Hoofdletters blijven."""
+    if target_lang != "en" or not tekst:
+        return tekst
+    def _zet(m, nieuw):
+        b = m.group(0)
+        if b.isupper():
+            return nieuw.upper()
+        if b[0].isupper():
+            return " ".join(w.capitalize() for w in nieuw.split()) if b.istitle() else nieuw.capitalize()
+        return nieuw
+    for patroon, nieuw in _WOORDENLIJST_EN:
+        tekst = patroon.sub(lambda m, n=nieuw: _zet(m, n), tekst)
+    return tekst
+
+
 def _vertaal(text: str, target_lang: str, brand: str | None = None) -> str:
+    """`_vertaal_model` plus de vaste woordenlijst."""
+    return pas_woordenlijst_toe(_vertaal_model(text, target_lang, brand), target_lang)
+
+
+def _vertaal_model(text: str, target_lang: str, brand: str | None = None) -> str:
     """Translate text using Claude, met Gemini als vangnet. Preserves brand names,
     formatting and paragraph structure.
 
@@ -466,6 +491,8 @@ def _vertaal(text: str, target_lang: str, brand: str | None = None) -> str:
     try:
         lang_name = "Dutch" if target_lang == "nl" else "English"
         brand_note = f' The word "{brand}" is a brand name — never translate it, keep it exactly as-is.' if brand else ""
+        if target_lang == "en":
+            brand_note += ' Dutch "bloedkoraal" is always "red coral", never "blood coral".'
 
         # Models routinely collapse paragraph breaks into one blob even when asked
         # in prose to "preserve line breaks" — instructing to keep a literal marker
