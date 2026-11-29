@@ -61,7 +61,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 REPO = Path(__file__).resolve().parent.parent   # de broncode zelf, als bewijsmateriaal
-OUT = Path(__file__).parent / "output" / "leads"
+from scripts.leads_pad import leads_map  # noqa: E402
+
+OUT = leads_map(Path(__file__).parent)
 MP_LEADS = OUT / "mp_leads.json"
 TWEEDEHANDS_LEADS = OUT / "2dh_leads.json"   # 2dehands.be, zelfde trechter, BE-markt
 # Winkels en webshops uit Google, OpenStreetMap en winkelgidsen (27-09-2026). Een

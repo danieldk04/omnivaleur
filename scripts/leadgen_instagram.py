@@ -81,7 +81,9 @@ from scripts import leadgen_notion as notion  # noqa: E402  (alleen nog de rij-o
 from scripts import leadgen_sheets as sheets  # noqa: E402
 from scripts import leadgen_sources as src  # noqa: E402
 
-OUT = Path(__file__).parent / "output" / "leads"
+from scripts.leads_pad import leads_map  # noqa: E402
+
+OUT = leads_map(Path(__file__).parent)
 HANDLES = OUT / "handles.json"
 CANDIDATES = OUT / "candidates.json"
 LEADS = OUT / "leads.json"

@@ -66,7 +66,9 @@ import httpx  # noqa: E402
 from scripts import leadgen_instagram as ig  # noqa: E402
 from scripts import leadgen_sheets as ls  # noqa: E402
 
-OUT = Path(__file__).parent / "output" / "leads"
+from scripts.leads_pad import leads_map  # noqa: E402
+
+OUT = leads_map(Path(__file__).parent)
 SITES = {
     "marktplaats": {"host": "https://www.marktplaats.nl", "platform": "MP",
                     "sellers": "mp_sellers.json", "leads": "mp_leads.json"},
