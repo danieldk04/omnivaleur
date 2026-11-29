@@ -52,7 +52,5 @@ Elke reactie krijgt in gedaan.jsonl een "cat": V = Vinted/Marktplaats/2dehands/e
 - Leerresultaat 15-11 (10 metingen): korte reacties (tot 20 woorden) scoren beter dan lange, en reageren op posts ouder dan 6 uur scoort slechter. Dus: kort, en liefst binnen een paar uur na de post. Nog weinig data, blijf meten.
 - Indie Hackers proef beoordeeld 15-11: reacties blijven zichtbaar, krijgen echte antwoorden van andere makers (Ekuka, Krishna, Hossam, Jim) en er is geen waarschuwing. Proef doorzetten met het eerlijke AI-vinkje, plafond 3 per dag (antwoorden op eigen posts tellen mee).
 
-## AUTOMATISCHE INZICHTEN (gemeten 0 van 19 reacties, script scripts/social_leren.py)
+## AUTOMATISCHE INZICHTEN (gemeten 0 van 20 reacties, script scripts/social_leren.py)
 - Nog te weinig metingen (0; vanaf 10 komen hier uitkomsten). Blijf elke ronde 24 uur oude reacties meten.
-
-- RECHTZETTEN (27-11): onder dag 170 op IH zeiden we tegen Censtar en GautamTalksDev dat alleen Daniel ziet dat een extensie uit staat. Dat klopte niet: de verkoper krijgt na 3 uur stilte met wachtend werk een mail (extension_offline.py, hooguit 1 per 24 uur, 10:00 tot 22:00). Corrigeer dat eerlijk in een korte reactie (1 zin, met AI-vinkje) en noem wat er nog niet is: een melding bij uit staan zonder wachtend werk. Zeg nooit meer iets over wat we wel of niet hebben zonder eerst in de repo te kijken.
