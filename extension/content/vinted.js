@@ -3742,6 +3742,29 @@
     return i;
   }
 
+  // WACHT TOT VINTED KLAAR IS MET DE VOLGENDE LAAG (29-11-2026, 96e30080).
+  //
+  // Na elke klik in de categoriekiezer wachtten we een vaste 1,1 seconde. Op een
+  // drukke Chrome (drie kanalen tegelijk) is Vinted trager, en dan stond er op
+  // dat moment nog niets: geen nieuwe laag en nog geen vastgelegde rubriek. De
+  // afdaling hield op ("boom afgelopen maar niets vastgelegd"), het formulier
+  // bleef zonder rubriek en dus zonder prijs, foto's en omschrijving, en Vinted
+  // weigerde met "Kies een subcategorie". Dezelfde rubriek (plaids en woondekens)
+  // lukte 14 keer en faalde 8 keer, dus geen vast pad maar een tijdskwestie.
+  // Nu: wacht tot er een rubriek staat of de lijst met opties verandert, tot 7 s.
+  async function wachtOpKiezer(inp, voor, maxMs = 7000) {
+    const sleutel = () => catCellen().map((e) => (e.textContent || "").trim()).join("|");
+    const start = Date.now();
+    await sleep(500);
+    while (Date.now() - start < maxMs) {
+      if ((inp.value || "").trim()) return true;
+      const nu = sleutel();
+      if (nu && nu !== voor) { await sleep(250); return true; }
+      await sleep(250);
+    }
+    return !!(inp.value || "").trim() || !!sleutel();
+  }
+
   // KLIK DOOR TOT ER ECHT EEN CATEGORIE STAAT (05-09-2026, Amanda Haas).
   //
   // De zoek-terugval hieronder koos één regel uit de zoekresultaten en was dan
@@ -3768,8 +3791,9 @@
       const idx = kind ? kiesBladKind(namen, tekst) : kiesBlad(namen, tekst);
       const keuze = idx != null ? opties[idx] : opties[0];
       clog(`Vinted-categorie: subcategorie nodig → "${catTitel(keuze)}" (${idx != null ? bladReden : "eerste"})`);
+      const voor = opties.map((e) => (e.textContent || "").trim()).join("|");
       realClickEl(keuze);
-      await sleep(1100);
+      await wachtOpKiezer(inp, voor);
     }
     return !!(inp.value || "").trim();
   }
@@ -3791,8 +3815,9 @@
     const klik = async (label) => {
       const c = cellen().find((e) => titel(e).toLowerCase() === label.toLowerCase());
       if (!c) return false;
+      const voor = cellen().map((e) => (e.textContent || "").trim()).join("|");
       realClickEl(c);
-      await sleep(1100);
+      await wachtOpKiezer(inp, voor);
       return true;
     };
 
@@ -3869,7 +3894,7 @@
     // woorden in enkelvoud in plaats van teken voor teken.
     const kaal = (s) => s.toLowerCase().replace(/&/g, " ").split(/[^a-z0-9-]+/)
       .filter(Boolean).map(enkelvoud).join(" ");
-    for (let i = 0; i < (kind ? 4 : 3) && cellen().length; i++) {
+    for (let i = 0; i < (kind ? 4 : 3) && !(inp.value || "").trim() && cellen().length; i++) {
       const opties = cellen();
       const namen = opties.map(titel);
       const idx = kind ? kiesBladKind(namen, tekst) : kiesBlad(namen, tekst);
@@ -3906,8 +3931,9 @@
         break;
       }
       clog(`Vinted-categorie: extra niveau → "${titel(keuze)}" (${waarom})`);
+      const voor = opties.map((e) => (e.textContent || "").trim()).join("|");
       realClickEl(keuze);
-      await sleep(1100);
+      await wachtOpKiezer(inp, voor);
     }
 
     const gekozen = (inp.value || "").trim();
