@@ -1088,7 +1088,7 @@
       "pillar": "B",
       "format": "strategy",
       "slug": "how-to-source-inventory-for-second-hand-reselling-in-the-netherlands",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "hoe-vind-je-voorraaditems-voor-tweedehandsverkoop-in-nederland",
       "priority": 121
     },
@@ -2229,6 +2229,16 @@
       "action": "created",
       "url_path": "/reseller-tools/do-you-pay-income-tax-when-selling-on-ebay-in-belgium",
       "published_at": "2026-11-26T18:07:23.348200+00:00"
+    },
+    {
+      "keyword": "how to source inventory for second-hand reselling in the Netherlands",
+      "slug": "how-to-source-inventory-for-second-hand-reselling-in-the-netherlands",
+      "region": "nl",
+      "pillar": "B",
+      "format": "strategy",
+      "action": "updated",
+      "url_path": "/reseller-tools/how-to-source-inventory-for-second-hand-reselling-in-the-netherlands",
+      "published_at": "2026-11-29T16:41:20.363197+00:00"
     }
   ]
 }
