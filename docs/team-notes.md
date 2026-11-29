@@ -20337,3 +20337,8 @@ Daniel vroeg of de ronde ook zonder het AI-vinkje mag plaatsen. Besluit na uitle
 - `scripts/leadgen_serper.py`: de handmatige Serper-rondes 2 en 3 als script (26 zoektermen, domeinen, site lezen, e-mail op eigen domein, shopsysteem en tweedehands-signaal in titel, blocklist voor ketens/meubels/kringloop). Schrijft alleen `extra_leads`, met reservekopie in `~/.omnivaleur/backups/`. Nooit `overzetten`.
 - Ronde 4 gedraaid: 12 webshops erbij (extra_leads 461 naar 473), wachtrij 17 naar 26. Opbrengst klein: de eerste versie gaf te veel ketens, de filter is bewust streng. Weinig nieuwe domeinen (99 van 26 termen); voor meer volume moeten er nieuwe zoektermen of een nieuwe bron bij (bijv. Maps-winkels zonder website, 1.419).
 - `leadgen_aanvullen.py` roept de Serper-ronde nu zelf aan als de wachtrij na Marktplaats/2dehands nog onder 40 is.
+
+## 29-11-2026 (controle revaleur-domeinoverdracht-check, Claude, geplande taak)
+- RDAP (Verisign): revaleur.com staat nog op "pending transfer", registrar Tucows, laatst gewijzigd 27-11 15:58 UTC. NS nog de 4 Google Cloud DNS-servers. Dus nog niet klaar; niets gewijzigd (geen NS-wijziging, geen records aangevuld).
+- Mail: MX staat goed (mx1/mx2.hostinger.com plus hostedemail), revaleur.com geeft HTTP 200 (Shopify).
+- Porkbun-pagina niet bekeken: Chrome "Browser 2" is niet verbonden in deze sessie (alleen Browser 1, voor Stripe). Het register keurt uiterlijk 02-12-2026 vanzelf goed als niemand goedkeurt. Volgende controle: 30-11 of 01-12.
