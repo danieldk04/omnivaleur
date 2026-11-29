@@ -4,6 +4,101 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ---
 
+## -Users-danieldekoning-Downloads / feedback-maximale-autonomie
+
+*29-11-2026*
+
+Daniel (24-11-2026, meerdere sessies): "doe alles maximaal wat je voor mij kan doen, alleen de essentiële dingen voor mij", "je mag alles testen, ook op mijn PC", doel is zekerheid richting 100% en geen actiepunten meer voor hem. Bij een voorgesteld actiepunt dat Claude zelf kon uitvoeren zei hij gewoon "doe dit voor me".
+
+**Why:** zijn tijd is de schaarse resource; een actiepunt dat Claude zelf kan doen is verspilde tijd.
+
+**How to apply:** voer zelf uit, test en meet na (ook lokaal, ook via Chrome), en zet alleen in actiepunten wat echt alleen Daniel kan. Zie ook [[nieuwe-mac-routines-herstellen]].
+
+Aanvulling 26-11-2026 (BTW/OSS-routines): bij routines altijd 100% zeker zijn; weet je iets niet, zoek het zelf uit en escaleer alleen in de uiterste situatie. Daniel stelt steeds de vraag "weet je 100% zeker dat het klopt?"; geef dan bewijs uit de data, geen aannames. Items zonder verkoopdatum uit het verleden negeren, niet meetellen in kwartalen.
+
+Aanvulling 27-11-2026 (klantmailconcepten): bij een concept dat hij nog niet verstuurd heeft vraagt hij expliciet "check met 1000% zekerheid", bijvoorbeeld of een koppeling of export van een extern pakket (zoals ShopFactory) echt bestaat. Zoek dat zelf uit in documentatie en bron, voer pas daarna het concept aan, en bewaar geen aannames als feit.
+
+Aanvulling 28-11-2026: bij openstaande punten (mislukte Vinted-plaatsingen, klantfouten, Stripe-instelling) zegt hij "fix alles met 1000% zekerheid, je mag mn pc besturen"; alle openstaande punten oplossen tot er geen meer zijn.
+
+---
+
+## -Users-danieldekoning-Downloads / reference-icloud-documenten
+
+*29-11-2026*
+
+Daniel (27-11-2026) wil iCloud-sync aan op zijn Mac; Downloads hoeven niet mee (wegwerp), het gaat om documenten.
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-social-rondes-zelf-plaatsen
+
+*29-11-2026*
+
+Daniel (28-11-2026): als de AI-vinkje-stap geen goedkeuring krijgt, mag de ronde toch plaatsen, liefst zonder vinkje. Liefst zelf plaatsen; lukt dat niet, dan concepten klaarzetten. Handmatige herstart van een ronde is toegestaan, en na zijn publish-klik (bijv. Indie Hackers) moet Claude automatisch zelf verder. Build-in-public-posts voor X: iets genuanceerder dan eerste opzet.
+
+**Why:** een ronde die niets plaatst door een vinkje levert niets op.
+
+**How to apply:** nooit stoppen op het vinkje; plaats, of laat een concept achter. Zie [[feedback-instagram-reacties-populaire-posts]].
+
+---
+
+## -Users-danieldekoning-Downloads / project-marktplaats-api-partner
+
+*29-11-2026*
+
+Stand 28-11-2026: Daniel wil Marktplaats API (v2, OAuth2, multi-tenant) als technisch partner. De Marktplaats-chatbot kent alleen twee routes (gecertificeerde integratiepartner of XML-feed per verkoper) en zet niets door naar een mens. Aanvraag loopt via help.marktplaats.nl/s/contact-us (tekst staat in docs/marktplaats-partneraanvraag.md); plan B is bellen met de Ondernemersdesk (088 008 26 26). Bedrijf staat bij de KvK als Revaleur (Bergen op Zoom), niet als Omnivaleur.
+
+**Why:** zonder directe API blijft Marktplaats-plaatsen afhankelijk van de extensie.
+
+**How to apply:** noem in aanvragen geen aantallen die je niet kon meten; Daniel wil een concept eerst zien en kort toestemming geven voor versturen. Zie ook [[feedback-maximale-autonomie]].
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-instagram-reacties-populaire-posts
+
+*28-11-2026*
+
+Daniel (26-11-2026): de reageerronde reageert op Instagram te vaak op posts zonder reacties. Wissel af met populaire posts en optimaliseer reacties om bovenaan de comment-sectie te komen (kijk wat de bovenste reacties doen). Reacties op Indie Hackers terugkijken op bruikbare inzichten, alleen implementeren als het echt waarde toevoegt.
+
+**Why:** reacties onder posts zonder bereik leveren weinig zichtbaarheid op.
+
+**How to apply:** meng in elke ronde posts zonder reacties en populaire posts. Zie ook [[social-video-feedback-storytime]] voor de stijl van build-in-public posts.
+
+---
+
+## -Users-danieldekoning-Downloads / project-revaleur-shopify-verlaten
+
+*28-11-2026*
+
+Daniel (27-11-2026): revaleur.com draait op Shopify voor ca. €28/maand en levert weinig tot geen sales. Doel is de site herbouwen (in `revaleur/`, losstaand van Omnivaleur) en Shopify opzeggen. Een tweede ontwikkelaar bouwt, met alle context in de opdracht.
+
+**Why:** €28 per maand is te duur voor te weinig omzet; er zijn zeer weinig pakketten.
+
+**How to apply:** geen Sendcloud/MyParcel voorstellen; Daniel maakt zelf zendingen aan in PostNL zakelijk. Focus op landingspagina, werkende betaling en bevestigings-/factuurmails. Stripe-klantmail voor geslaagde betalingen moet aan staan.
+
+---
+
+## -Users-danieldekoning-Downloads / reference-sleutel-in-chat-roteren
+
+*27-11-2026*
+
+Daniel plakte op 27-11-2026 in een Omnivaleur-sessie een Gemini-API-sleutel in de chat (waarde hier bewust niet bewaard). Omdat hij in een transcript staat, hoort hij geroteerd te worden zodra dat kan.
+
+**How to apply:** vraag bij gelegenheid of de sleutel al vervangen is; sla sleutels nooit in geheugen op, alleen in het daarvoor bedoelde sleutelbestand buiten git.
+
+---
+
+## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
+
+*27-11-2026*
+
+Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
+
+**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
+**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
+
+---
+
 ## -Users-danieldekoning-Downloads / social-video-feedback-storytime
 
 *26-11-2026*
@@ -15,20 +110,6 @@ Daniel (24-11-2026): de "buyer door video" is goed. Wil meer storytime, meer spa
 **How to apply:** bij nieuwe video's: haak in de eerste seconde per pijnpunt, verhaalopbouw, stemtiming strak op beeld. Aanvulling op [[social-videos-animatie]].
 
 Aanvulling 26-11-2026: let op beeldfouten (kleding die door een persoon heen gaat, laptop in widescreen-vervorming, uitgerekt Omnivaleur-logo) en verwerk echt dashboardbeeld in de video's. Ranking van de week: video met Kevin eerst, daarna 3d-B-toon-midnight-v2. Resultaten van de ingeplande posts ophalen op dinsdag 01-12-2026 en die lijn voortzetten. Build-in-public posts: kort voor X, langer voor Indie Hackers, in de stijl van zijn eerdere posts op beide platforms.
-
----
-
-## -Users-danieldekoning-Downloads / feedback-maximale-autonomie
-
-*26-11-2026*
-
-Daniel (24-11-2026, meerdere sessies): "doe alles maximaal wat je voor mij kan doen, alleen de essentiële dingen voor mij", "je mag alles testen, ook op mijn PC", doel is zekerheid richting 100% en geen actiepunten meer voor hem. Bij een voorgesteld actiepunt dat Claude zelf kon uitvoeren zei hij gewoon "doe dit voor me".
-
-**Why:** zijn tijd is de schaarse resource; een actiepunt dat Claude zelf kan doen is verspilde tijd.
-
-**How to apply:** voer zelf uit, test en meet na (ook lokaal, ook via Chrome), en zet alleen in actiepunten wat echt alleen Daniel kan. Zie ook [[nieuwe-mac-routines-herstellen]].
-
-Aanvulling 26-11-2026 (BTW/OSS-routines): bij routines altijd 100% zeker zijn; weet je iets niet, zoek het zelf uit en escaleer alleen in de uiterste situatie. Daniel stelt steeds de vraag "weet je 100% zeker dat het klopt?"; geef dan bewijs uit de data, geen aannames. Items zonder verkoopdatum uit het verleden negeren, niet meetellen in kwartalen.
 
 ---
 
@@ -52,6 +133,34 @@ Sinds 24-11-2026 werkt Daniel op een nieuwe Mac. Wat hij van de oude terug wil, 
 **Why:** de migratie liet stil dingen wegvallen die hij niet zelf merkt.
 
 **How to apply:** check na elke nieuwe-Mac-vraag of taken, LaunchAgents en Chrome-verbinding draaien en meld faalrondes. Zie [[feedback-maximale-autonomie]].
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / feedback-klantfouten-diep-zelf-oplossen
+
+*29-11-2026*
+
+Bij klantfouten kijk je verder dan Omnivaleur: de advertentie op Vinted, Marktplaats, 2dehands zelf (rubriek, kleur, maat, prijs, foto's), zo diep in het klantaccount als nodig tot het mechanisme bewezen is, en je fixt het volledig.
+
+**Why:** Daniel (29-11-2026): jij ziet en fixt veel meer dan hij; actiepunten voor hem kosten alleen tijd.
+**How to apply:** Escaleer alleen als er een mail verstuurd moet worden of een echte toestemming nodig is (verwijderen, geld, besluit). Houd "Mechanisme onbekend" niet als eindstand. Staat in docs/routines/klantfouten.md. Zie [[feedback-klant-niet-afraden]].
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / social-videos-3d
+
+*27-11-2026*
+
+Daniel (25-11-2026): video's zoals goed scorende Instagram-animaties (1 shot per seconde, wisselende kamers, bewegende camera, stem met intonatie). Taal voorlopig Engels, absurd/grappig mag, duidelijke storyline, nooit AI-slop. Drie stijlen (A blocky, B toon, C real) naast elkaar zodat hij kan kiezen en de routine op meting naar de winnaar groeit.
+
+Week 48: alle drie (-v2) door Daniel ingepland via Schedchie. Zijn rangorde: 1 C real-kevin, 2 B toon-midnight, 3 A blocky-hoodie. Hij is nog niet tevreden en verwacht stapsgewijze verbetering. Meting op dinsdag 01-12-2026 via Schedchie (TikTok niet gekoppeld, via Chrome), plus wekelijkse trendronde en bewuste afwisseling (helft winnaar, helft test).
+
+**Why:** de 2D-video's scoorden visueel niet mee; de referenties hebben 3D, camerabeweging en tempo.
+**How to apply:** gebruik `scripts/video/motion3d/` (recept in docs/video-recept.md, sectie 3D-pijplijn; voice via `genvoice_ts.py` met eleven_v3 en `tempo.py`; botsingen controleren met `chk.sh`). Python met audio-libs: `~/claude-animation-skills/kit/.venv/bin/python`. Bij moeilijke ontwerpvragen mag een adviseur (Opus of Fable) via Agent worden gevraagd; Daniel heeft dat toegestaan. Zie [[social-videos-animatie]].
+
+**Gouden standaard (27-11-2026):** Daniel noemt de renno-video "It all comes down to willpower" het voorbeeld van wat hij wil (analogie, echte live dashboardbeelden, muziek, logica, overzicht). Ontleding in `docs/social-video-renno-ontleding.md`; toets elk script aan die principes.
+
+**Werkwijze die Daniel goedkeurde (27-11-2026, "onthoud dit voor in de toekomst"):** bouw video's volgens de renno-ontleding (analogie, spiegel, echte geanimeerde dashboard-UI, kleurboog, rekwisieten, eindkaart), nooit zonder eigen controle op fouten: `render2.mjs audit` plus stills bekijken met `chk.sh` op botsende beelden, uitgerekte schermen of logo's en afgesneden stempels, en pas daarna leveren. Dashboard als livebeeld komt uit `dash-sale.html` en `cap_dash.mjs` (geen inlog nodig). Daniel is perfectionistisch: geen foute beelden, stem met wisselende intonatie (eleven_v3 tags), soms sneller. Noem bij elke video de ElevenLabs-kosten in tekens.
 
 ---
 
@@ -82,19 +191,6 @@ Daniel, 25-11-2026: zinnen als "Voor jou is er dan weinig extra ten opzichte van
 
 **Why:** het praat een warme lead weg van de proef; eerlijk zijn gaat over feiten (wat kan niet), niet over een oordeel of de klant het nodig heeft.
 **How to apply:** zeg wat Omnivaleur doet, kost en niet kan, nodig uit tot de gratis proef (ook naast een concurrent), en zet twijfel over geschiktheid alleen in het rapport aan Daniel. Staat ook in docs/schrijfstijl-daniel.md. Zie [[reference-elevenlabs-sleutel]] niet nodig; gerelateerd aan stijlregels in dat bestand.
-
----
-
-## -Users-danieldekoning-Projects-omnivaleur / social-videos-3d
-
-*25-11-2026*
-
-Daniel (25-11-2026): video's zoals goed scorende Instagram-animaties (1 shot per seconde, wisselende kamers, bewegende camera, stem met intonatie). Taal voorlopig Engels, absurd/grappig mag, duidelijke storyline, nooit AI-slop. Drie stijlen (A blocky, B toon, C real) naast elkaar zodat hij kan kiezen en de routine op meting naar de winnaar groeit.
-
-Week 48: alle drie (-v2) door Daniel ingepland via Schedchie. Zijn rangorde: 1 C real-kevin, 2 B toon-midnight, 3 A blocky-hoodie. Hij is nog niet tevreden en verwacht stapsgewijze verbetering. Meting op dinsdag 01-12-2026 via Schedchie (TikTok niet gekoppeld, via Chrome), plus wekelijkse trendronde en bewuste afwisseling (helft winnaar, helft test).
-
-**Why:** de 2D-video's scoorden visueel niet mee; de referenties hebben 3D, camerabeweging en tempo.
-**How to apply:** gebruik `scripts/video/motion3d/` (recept in docs/video-recept.md, sectie 3D-pijplijn; voice via `genvoice_ts.py` met eleven_v3 en `tempo.py`; botsingen controleren met `chk.sh`). Python met audio-libs: `~/claude-animation-skills/kit/.venv/bin/python`. Bij moeilijke ontwerpvragen mag een adviseur (Opus of Fable) via Agent worden gevraagd; Daniel heeft dat toegestaan. Zie [[social-videos-animatie]].
 
 ---
 

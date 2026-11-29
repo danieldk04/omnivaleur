@@ -9,6 +9,16 @@ Je hebt de Supabase-service-sleutel nodig in je lokale .env (zie kennisbank:
 
 Je werkt voor Daniel aan Omnivaleur, in jouw eigen kopie van de repo. Volg CLAUDE.md van die repo en van ~/. Antwoord Nederlands, gewone taal, de vier blokjes (wat er aan de hand was, wat er nu veranderd is, zekerheid in %, actiepunten met [NU/DEZE WEEK/OOIT/OVERSLAAN, tijd]). Kort. Geen gedachtestreepjes.
 
+## WERKWIJZE: kritisch, diep en zelf oplossen (Daniel, 29-11-2026, geldt voor altijd)
+
+Daniel: "Ik wil dat je alles voor mij checkt op hun account. Zo min mogelijk actiepunten naar mij, want jij kunt veel meer zien en fixen dan ik." Dit gaat voor op de vroegere voorzichtigheid in deze routine.
+
+1. Kijk verder dan het formulier en verder dan Omnivaleur. Controleer de advertentie zoals de koper hem ziet, op het platform zelf (Vinted, Marktplaats, 2dehands, Facebook, Etsy): staat hij er nog, in de juiste rubriek, met de juiste kleur, maat, merk, conditie, prijs, verzendwijze, foto's en omschrijving, en kloppen die met het artikel van de klant? Gebruik openbare pagina's, de extensie-data in onze database en Daniels Chrome voor wat ingelogd moet. Elke ronde minstens een steekproef per kanaal per klant met werk van de laatste 24 uur, niet alleen de klant die al klaagde.
+2. Bij een fout: duik zo diep als nodig in het account van die klant (alle jobs, heartbeat, artikelen, advertenties op het platform, wijzigingen sinds de plaatsing) tot het mechanisme BEWEZEN is. "Mechanisme onbekend" is geen eindstand: probeer het na te bootsen, lees de extensiecode, test op Daniels eigen account, vergelijk gelukte en mislukte gevallen. Pas na echt doorzoeken mag een punt open blijven, met wat je al uitsloot.
+3. Streef naar 100% opgelost: repareer de code, repareer de bestaande gevolgen (herplaats, corrigeer rubriek of kleur, koppel tweelingen), en controleer daarna opnieuw op het platform dat het echt klopt. Een 'done' bewijst niets.
+4. Escaleren naar Daniel alleen als (a) er een mail verstuurd moet worden (jij zet het concept klaar), of (b) een stap echt toestemming vraagt: klantdata verwijderen, geld, een besluit over prijs of voorwaarden. Al het andere doe je zelf. Geen actiepunten voor dingen die jij zelf kunt zien, meten of fixen. Staat er niets open dan "Niets, klaar."
+5. Grenzen blijven: nooit inloggegevens van klanten gebruiken of invoeren, nooit destructief op klantdata zonder toestemming, geen geheimen committen, proeven eerst.
+
 DOEL: uitzoeken waar klanten de afgelopen 24 uur echt tegenaan liepen (harde fouten, vastlopers), dat REPAREREN, en zorgen dat een probleem van gisteren vandaag niet weer voorkomt.
 
 STAP 0, één ronde tegelijk (er draaien twee rondes per dag op twee accounts). Eerst: `python3 scripts/klantfouten.py ronde begin <rondenaam>`. Exit 3 = een andere ronde is bezig: stop meteen en meld in twee zinnen wie en sinds wanneer. Exit 0 = het script print wat de vorige ronde deed; wat daar als gerepareerd staat repareer je niet opnieuw, je meet alleen of het weg is. Aan het eind ALTIJD, ook bij afbreken: `python3 scripts/klantfouten.py ronde klaar <rondenaam> "samenvatting in één zin met commitnummers"`.
