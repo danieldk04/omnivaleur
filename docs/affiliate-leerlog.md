@@ -48,3 +48,5 @@ verkopers met een publiek en een sterker aanbod.
 30-11 | Instagram #vintageshopnederland | vintage-webshop (studiodebontezwaluw, 2,3K) | klein | DM | ~17:10 | 62 | open
 30-11 | Instagram #vintedverkoper | secondhand-ondernemer (bij.nathalie, 5,2K) | klein | DM | ~17:25 | 60 | open
 30-11 | Instagram #vintedverkoper | lifestyle-Vinted-verkoper (dutchbarbiegirl, 11,7K) | middel | DM | ~17:35 | 55 | open
+30-11 | Instagram #marktplaatsverkopen | reseller (vintagebyadinda, 295) | klein | DM | ~17:15 | 62 | open
+- 30-11: vijf benaderingen na Daniels "nog 5" (thriftfamily.nl, studiodebontezwaluw, bij.nathalie, dutchbarbiegirl, vintagebyadinda). FOUT: de eerste vier DM's zaten volgens de klok binnen enkele minuten na elkaar, de regel is minstens 5 minuten. Voor de vijfde 6 minuten gewacht. Voortaan na elke DM de klok noteren en achtergrond-sleep gebruiken. Dagtotaal nu 10 (daarvan 2 mail, 8 DM). Geen bounces of klachten.
