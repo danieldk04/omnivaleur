@@ -27,28 +27,31 @@ kort, geen gedachtestreepjes. Stijl van de mails: `docs/schrijfstijl-daniel.md`.
   Een groot-creator-uitzondering (hoger dan 30% na maand 3) spreekt Daniel zelf af, niet jij.
   Het lifetime Ultra-account is NOG NIET automatisch: bij een ja geeft Daniel het account (zie "Bij een ja").
 
-## Elke ronde verplicht benaderen (Daniel, 30-11-2026)
-Elke run (10:30, 13:30, 16:30) benadert je hooguit je deel van het dagmaximum EN minstens 1 geschikt iemand, tenzij
-het dagmaximum al bereikt is of er een bounce of klacht was. "Geen kandidaat gevonden" is geen eindstand: zoek door
-(andere kanalen, andere zoektermen, Instagram-hashtags en reacties, TikTok, YouTube, blogs, forums) tot je er minstens
-een hebt of je tijd op is, en noem in het leerlog wat je probeerde. Daniel wil geen runs meer zonder benadering.
-- Geen grens op grootte meer: ook grote creators (boven 100K) zijn welkom. Reden: Charlotte zei in een keer ja, dus
-  kies op kans dat iemand openstaat voor dit aanbod (verkoper met een publiek van verkopers, persoonlijke toon, zichtbaar
-  open voor samenwerking), niet op bereik. Eist een grote creator een vast bedrag, of is het een bureau, dan blijft de
-  regel uit "Het aanbod" gelden (melden aan Daniel).
-- Elk kanaal mag: mail (eerst kiezen als er een zakelijk adres is), Instagram-DM, TikTok-DM of reactie-DM, contactformulier,
-  forum- of communityberichten waar privebericht kan. Kies per persoon het kanaal met de meeste kans.
-- Elke persoon precies een keer benaderd, over alle kanalen heen. Daarom: elke benadering, ook een DM of formulier,
-  meteen loggen met `creator_outreach_meting.py log` (kanaal in het veld type/opmerking), en voor elke nieuwe kandidaat
-  stap 1b volledig doorlopen. Nooit twee kanalen voor een persoon "proberen".
-- Instagram-DM's: handmatig tempo in Daniels ingelogde Chrome, hooguit 8 per dag (was 3), minstens 5 minuten tussen
-  twee DM's, geen links in de eerste DM, geen volgen of liken. Meldt Instagram een blokkade of waarschuwing: stoppen
-  en melden. De DM-tekst staat onder "Mailteksten"; pas hem persoonlijk aan, 4 zinnen of korter.
-- De dagmax telt alle kanalen samen (mail en DM's samen), zodat het gedrag menselijk blijft.
+## Elke dag minimaal 8 benaderingen (Daniel, 30-11-2026)
+Elke dag minimaal 8 nieuwe mensen benaderen, over alle kanalen samen (mails, DM's, aanvraagformulieren), verdeeld over
+de drie runs (10:30 3, 13:30 3, 16:30 2, achterstand van een eerdere run haal je in). Meer mag. "Geen kandidaat
+gevonden" is geen eindstand: zoek door (andere kanalen, zoektermen, Instagram-hashtags en reacties, TikTok, YouTube,
+blogs, forums) tot je het aantal haalt, en noem in het leerlog wat je probeerde. Hoe je iemand benadert maakt niet uit;
+dat ze maar een keer benaderd worden wel.
+- Kies op kans op ja, niet op bereik: zoek eerst de mensen met de grootste kans dat ze ja zeggen op dit aanbod (zoals
+  Charlotte, die in een keer ja zei). Signalen: verkoopt zelf tweedehands of reselt, deelt Vinted-tips of
+  verkoopverdiensten, staat zichtbaar open voor samenwerkingen (mail of "samenwerken"-link in de bio), actief en
+  persoonlijk publiek, klein tot middelgroot account met een betrokken community. Optimaliseer elke dag opnieuw: leer uit
+  het leerlog welke kanalen, typen en openers ja opleveren en zoek meer van dat. Vrij breed binnen de niche (resellers,
+  thrift en kringloop, vintage, Vinted en Marktplaats, kleine webshops, side-hustle en geld-verdienen-blogs).
+- Geen grens op grootte. Eist iemand een vast bedrag, of is het een bureau: regel uit "Het aanbod" (melden aan Daniel).
+- Elk kanaal mag: mail (voorkeur bij zakelijk adres), Instagram-DM, TikTok-DM, contactformulier, privebericht op forums
+  en communities. Kies per persoon het kanaal met de meeste kans.
+- Elke persoon precies een keer, over alle kanalen heen: elke benadering (ook DM of formulier) meteen loggen met
+  `creator_outreach_meting.py log`, en voor elke nieuwe kandidaat stap 1b volledig doorlopen.
+- Mail blijft binnen de opbouw hieronder (`--dagmax`) vanwege het domein dat ook klantmails verstuurt; wat boven de
+  mailruimte uitkomt gaat via DM of formulier. Instagram-DM's: handmatig tempo in Daniels ingelogde Chrome, hooguit 15
+  per dag, minstens 5 minuten tussen twee DM's, geen link in de eerste DM, geen volgen of liken, 4 zinnen of korter,
+  persoonlijk. Meldt Instagram een blokkade of waarschuwing: stoppen en melden.
 
 ## Verspreid over de dag (menselijk gedrag)
 De taak draait drie keer per dag: 10:30, 13:30 en 16:30 (werkdagen en weekend). Elke run verstuurt hooguit een derde
-van het dagmaximum (`--limit`, afgerond naar boven), met minstens 10 minuten tussen twee mails (`sleep` tussen de
+van het mailmaximum (`--limit`, afgerond naar boven), met minstens 10 minuten tussen twee mails (`sleep` tussen de
 verzendingen; het script verstuurt in een keer, dus roep hem per mail aan met `--limit 1`). De eerste run van de
 dag doet ook de volledige reactieronde en het leren; de tweede en derde kijken alleen of er nieuwe reacties zijn.
 Verstuur niet voor 09:00 en niet na 19:00, en op zondag niet.
@@ -60,7 +63,7 @@ domein verstuurt klantmails, dus voorzichtig. Start 30-11-2026:
   kandidaten zijn. Verdubbel nooit in een keer.
 - Stop meteen en meld aan Daniel als een bounce of spamklacht binnenkomt (meer dan 1 harde bounce op 5 mails, of een
   klacht), of als Zoho iets blokkeert.
-- Instagram-DM's: zie "Elke ronde verplicht benaderen" (hooguit 8 per dag, handmatig tempo, in Daniels eigen
+- Instagram-DM's: zie "Elke dag minimaal 8 benaderingen" (hooguit 15 per dag, handmatig tempo, in Daniels eigen
   ingelogde Chrome, geen automatische bulk).
 
 ## Stap 1: lees eerst
@@ -170,7 +173,7 @@ Mail:
 
     PS Ook als het niet past bij je hoor ik het graag!
 
-DM (kanaal naar keuze, zie "Elke ronde verplicht benaderen"):
+DM (kanaal naar keuze, zie "Elke dag minimaal 8 benaderingen"):
 
     Hi VOORNAAM, [echte zin over hun laatste post]. Ik bouw Omnivaleur, waarmee verkopers een keer plaatsen en op alle
     kanalen staan. Ik zou je graag een commissie van 70% willen geven en lifetime Ultra-toegang voor jouw account.
