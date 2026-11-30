@@ -2924,6 +2924,7 @@
     }
     await sleep(1500); // let Vinted run image recognition and render the suggestions
     await step("category",    () => fillCategoryVinted(item));
+    await herkansRubriekVinted(item);
     await sleep(500); // category drives which attribute fields (size/brand/condition) render
     await step("price",       () => fillPriceVinted(item.price));
     await step("condition",   () => fillAttributeVinted(["condition", "status"], CONDITION_MAP[(item.condition || "").toLowerCase()] || CONDITION_MAP["good"]));
@@ -4324,6 +4325,40 @@
       return verifyCategory(hints, wantWomen);
     }
     return false;
+  }
+
+  // RUBRIEK NOG LEEG? DAN OPNIEUW, MET EEN DICHTE KIEZER (30-11-2026, 96e30080).
+  //
+  // Een categoriepoging die niets vastlegt (categorieboom te laat binnen, Vinted
+  // te traag, kiezer halverwege blijven hangen) liet het formulier zonder rubriek,
+  // dus zonder prijs en kenmerken, en Vinted weigerde met "Kies een subcategorie".
+  // Bij Toon (dejuistetoon) gebeurde dat 29-11 bij 5 van 6 plaatsingen in drie
+  // minuten (plaids, tapijten, kussens), terwijl dezelfde rubriek eerder wel lukte:
+  // een tijdskwestie, geen vast pad. Eén poging was dus de zwakke plek. Nu: staat
+  // er na de eerste poging nog niets, sluit dan de kiezer, wacht even en probeer het
+  // hele pad nog twee keer (laadCatalogus haalt de boom dan opnieuw op als die
+  // ontbrak). Is de rubriek er al, dan gebeurt er niets.
+  function rubriekGekozenVinted() {
+    return !!(qs(':is(input,button)[data-testid="catalog-select-dropdown-input"]')?.value || "").trim();
+  }
+  async function sluitKiezerVinted() {
+    if (!catCellen().length) return;
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    await sleep(400);
+    if (!catCellen().length) return;
+    const titel = qs('input[data-testid="title--input"]');
+    if (titel) { realClickEl(titel); await sleep(500); }
+  }
+  async function herkansRubriekVinted(item) {
+    const cat = (item.category || "").toLowerCase().trim();
+    if (Object.prototype.hasOwnProperty.call(V_PAD, cat) && V_PAD[cat] === null) return false;
+    for (let poging = 1; poging <= 2 && !rubriekGekozenVinted(); poging++) {
+      clog(`Vinted-categorie: nog niets gekozen, herkansing ${poging} van 2`);
+      await sluitKiezerVinted();
+      await sleep(2000);
+      await step(`category (herkansing ${poging})`, () => fillCategoryVinted(item));
+    }
+    return rubriekGekozenVinted();
   }
 
   // Confirm the committed category text actually reflects our item; warn if not.
