@@ -20398,3 +20398,9 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 
 ## 30-11-2026: Leadgen aanvullen (geplande taak, Claude)
 - Wachtrij voor 9, na 17 (onder 40). Marktplaats +5, 2dehands +0, Serper-webshops +4, stedenronde 0 geschikt (609 nieuwe domeinen, 232 met e-mail, geen enkel met shopsignaal). Bronnen zijn bijna leeg: volgende stap is nieuwe zoektermen in `TERMEN`/`STAD_TERMEN` (bv. andere niches, kleinere steden) in `scripts/leadgen_serper.py`, niet escaleren. Koude-mailronde: laatste 24 uur gedraaid, geen gat.
+
+## 30-11-2026: Onboarding nieuwe klanten (ochtend, Claude, geplande taak)
+- Zes klanten in hun eerste week, geen vrienden via een klant. Niets stuk gevonden, niets gerepareerd; Web Store en repo allebei 1.0.437.
+- CREATOR Charlotte (ilikejesss@gmail.com, 2baf64b0, affiliate, 70%): account sinds 10:48, proef tot 07-12, nog geen extensie en nul artikelen. Daniel had vandaag persoonlijk contact (antwoord 10:44, zij reageerde 10:54), dus geen mailtje. Droogloop `gratis_toegang.py` werkt; NIET op complimentary gezet, want volgens de routine beslist Daniel dat voor elke creator behalve Amanda. Open voor Daniel: `python3.13 scripts/gratis_toegang.py ilikejesss@gmail.com --doe-het`.
+- chriskeijsers@hotmail.com (1f331225): nieuw, geen extensie, nul artikelen, nooit contact: introductiemailtje verstuurd (onderwerp "Je account op Omnivaleur").
+- brocantedepot (ecbceba1): proef eindigt vandaag 18:44 zonder betaalmethode, Daniel antwoordde 10:44, geen mailtje. karaoke-jo, vgam, allesistekoop1: ongewijzigd, geen mailtje. Tempo-meting niet gedraaid (geen maandag... niet gedraaid, 30-11 is wel een maandag: zie rapport).
