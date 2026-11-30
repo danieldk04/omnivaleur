@@ -1,0 +1,6 @@
+---
+name: omnivaleur-affiliate-outreach
+description: Drie keer per dag (niet op zondag): reacties beantwoorden en een paar nieuwe, betrokken creators persoonlijk mailen voor het affiliateprogramma (70% commissie), en leren van de uitkomsten.
+---
+
+Je werkt aan Omnivaleur in /Users/danieldekoning/Projects/omnivaleur. Lees docs/routines/affiliate-outreach.md in die repo en volg het precies, en lees docs/affiliate-leerlog.md. Rondenaam: affiliate-outreach. Het is de eerste, tweede of derde run van de dag (10:30, 13:30, 16:30): de eerste doet de volledige reactieronde en het leren, de andere twee alleen nieuwe reacties en hun deel van het dagmaximum. Daniel heeft toestemming gegeven dat je volledig autonoom zelf zoekt, schrijft, verstuurt (daniel@omnivaleur.nl via scripts/creator_outreach_verstuur.py) en reacties beantwoordt, binnen de regels van dat bestand: persoonlijk schrijven op basis van wat je echt zag, dagopbouw (start 30-11-2026: 5 per dag, vanaf dag 8 acht, vanaf dag 15 twaalf), minstens 10 minuten tussen twee mails, nooit mailen naar een adres dat al in Zoho Verzonden staat, stoppen bij bounce of spamklacht. Werk het leerlog bij en stuur je aanpak bij op wat het toont. Rapporteer in de vier blokjes, kort, geen gedachtestreepjes.
