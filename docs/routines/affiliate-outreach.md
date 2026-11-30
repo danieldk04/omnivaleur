@@ -27,6 +27,25 @@ kort, geen gedachtestreepjes. Stijl van de mails: `docs/schrijfstijl-daniel.md`.
   Een groot-creator-uitzondering (hoger dan 30% na maand 3) spreekt Daniel zelf af, niet jij.
   Het lifetime Ultra-account is NOG NIET automatisch: bij een ja geeft Daniel het account (zie "Bij een ja").
 
+## Elke ronde verplicht benaderen (Daniel, 30-11-2026)
+Elke run (10:30, 13:30, 16:30) benadert je hooguit je deel van het dagmaximum EN minstens 1 geschikt iemand, tenzij
+het dagmaximum al bereikt is of er een bounce of klacht was. "Geen kandidaat gevonden" is geen eindstand: zoek door
+(andere kanalen, andere zoektermen, Instagram-hashtags en reacties, TikTok, YouTube, blogs, forums) tot je er minstens
+een hebt of je tijd op is, en noem in het leerlog wat je probeerde. Daniel wil geen runs meer zonder benadering.
+- Geen grens op grootte meer: ook grote creators (boven 100K) zijn welkom. Reden: Charlotte zei in een keer ja, dus
+  kies op kans dat iemand openstaat voor dit aanbod (verkoper met een publiek van verkopers, persoonlijke toon, zichtbaar
+  open voor samenwerking), niet op bereik. Eist een grote creator een vast bedrag, of is het een bureau, dan blijft de
+  regel uit "Het aanbod" gelden (melden aan Daniel).
+- Elk kanaal mag: mail (eerst kiezen als er een zakelijk adres is), Instagram-DM, TikTok-DM of reactie-DM, contactformulier,
+  forum- of communityberichten waar privebericht kan. Kies per persoon het kanaal met de meeste kans.
+- Elke persoon precies een keer benaderd, over alle kanalen heen. Daarom: elke benadering, ook een DM of formulier,
+  meteen loggen met `creator_outreach_meting.py log` (kanaal in het veld type/opmerking), en voor elke nieuwe kandidaat
+  stap 1b volledig doorlopen. Nooit twee kanalen voor een persoon "proberen".
+- Instagram-DM's: handmatig tempo in Daniels ingelogde Chrome, hooguit 8 per dag (was 3), minstens 5 minuten tussen
+  twee DM's, geen links in de eerste DM, geen volgen of liken. Meldt Instagram een blokkade of waarschuwing: stoppen
+  en melden. De DM-tekst staat onder "Mailteksten"; pas hem persoonlijk aan, 4 zinnen of korter.
+- De dagmax telt alle kanalen samen (mail en DM's samen), zodat het gedrag menselijk blijft.
+
 ## Verspreid over de dag (menselijk gedrag)
 De taak draait drie keer per dag: 10:30, 13:30 en 16:30 (werkdagen en weekend). Elke run verstuurt hooguit een derde
 van het dagmaximum (`--limit`, afgerond naar boven), met minstens 10 minuten tussen twee mails (`sleep` tussen de
@@ -41,8 +60,8 @@ domein verstuurt klantmails, dus voorzichtig. Start 30-11-2026:
   kandidaten zijn. Verdubbel nooit in een keer.
 - Stop meteen en meld aan Daniel als een bounce of spamklacht binnenkomt (meer dan 1 harde bounce op 5 mails, of een
   klacht), of als Zoho iets blokkeert.
-- Wees zuinig met Instagram-DM's: handmatig of niet. Geen automatische DM's (Instagram blokkeert accounts). DM
-  alleen als er echt geen mailadres is, en dan hooguit 3 per dag, in Daniels eigen ingelogde Chrome.
+- Instagram-DM's: zie "Elke ronde verplicht benaderen" (hooguit 8 per dag, handmatig tempo, in Daniels eigen
+  ingelogde Chrome, geen automatische bulk).
 
 ## Stap 1: lees eerst
 1. `git log --since="30 hours ago"`, laatste regels `docs/team-notes.md`, deze file.
@@ -90,8 +109,7 @@ Zoek in Zoho de reacties op eerder verstuurde mails (inbox, op afzender). Per re
 ## Stap 3: nieuwe mensen vinden
 Doelgroep: mensen met een betrokken publiek van verkopers, ruim opgevat: tweedehands- en thrift-creators, vintage- en
 resellers, mensen die Vinted/Marktplaats-tips delen, kleine webshopeigenaren, TikTok, YouTube, Pinterest en
-Instagram. Niet: bureaus, grote accounts (boven ~100.000 volgers, dan meldt je het aan Daniel), accounts zonder echte
-inhoud. Brand-UGC-creators vragen meestal een vast bedrag (zie team-notes 02-11); liever echte verkopers.
+Instagram. Niet: bureaus en accounts zonder echte inhoud. Grote accounts wel (grens vervallen op 30-11-2026). Brand-UGC-creators vragen meestal een vast bedrag (zie team-notes 02-11); liever echte verkopers.
 Kijk breed, op alle plekken waar creators met bereik in deze doelgroep zitten, en wissel per dag van kanaal:
 Instagram, TikTok, YouTube (ook de "over"-pagina met zakelijk adres), Pinterest, Facebook-groepen en pagina's (alleen
 lezen, niet in groepen mailen), Vinted-community en forums, blogs en nieuwsbrieven van verkopers, podcasts over
@@ -152,7 +170,7 @@ Mail:
 
     PS Ook als het niet past bij je hoor ik het graag!
 
-DM (alleen zonder mailadres):
+DM (kanaal naar keuze, zie "Elke ronde verplicht benaderen"):
 
     Hi VOORNAAM, [echte zin over hun laatste post]. Ik bouw Omnivaleur, waarmee verkopers een keer plaatsen en op alle
     kanalen staan. Ik zou je graag een commissie van 70% willen geven en lifetime Ultra-toegang voor jouw account.
