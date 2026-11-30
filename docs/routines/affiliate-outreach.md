@@ -82,7 +82,16 @@ voor de mail klaarstaat, alle vier:
 3. De Instagram-DM's van Daniel in Claude in Chrome (ingelogd): zoek het handle of de naam in Berichten, ook
    in berichtverzoeken. Staat er een gesprek, hoe oud ook: overslaan en in het leerlog noteren.
 4. Is Chrome of Instagram niet bereikbaar in jouw sessie, of kun je niet uitsluiten dat Daniel de persoon al
-   kent: NIET mailen. Zet de kandidaat in je rapport als "check bij Daniel" en ga door met de volgende.
+   kent: NIET mailen. Zoek het zelf uit (punt 5) en ga door met de volgende; zet de kandidaat niet als "check bij Daniel" in je rapport.
+5. Zelf uitzoeken, nooit aan Daniel vragen (Daniel, 30-11-2026: "ik hoef niks te doen, ik antwoord wel zelf").
+   Of Daniel iemand kent of al benaderde stel je zelf vast, over meerdere kanalen, voor je iemand benadert:
+   - Instagram: staat op het profiel "Volgend" (Daniel volgt de persoon al), dan kent hij haar: overslaan.
+     Ook de lijst van wie Daniel volgt, berichtverzoeken, en reacties of likes van omnivaleur op hun posts.
+   - Zoek handle, naam en domein op ander kanalen waar je bij kunt: Zoho (alle mappen), de Creators-tab en
+     leadlijst in Google Sheets, Google Drive en Docs, de overdracht- en team-notes in de repo, TikTok en
+     Facebook-berichten (Chrome, ingelogd), LinkedIn, en WhatsApp Web als dat open staat.
+   - Bij twijfel na al die kanalen: overslaan en doorgaan met de volgende. Een overgeslagen kandidaat meld je
+     niet als actiepunt; noteer hem alleen in het leerlog ("bekend, overgeslagen").
 Daarnaast een vaste uitsluitlijst (geen opvolging, geen nieuwe mail): geldkwebbel (Tiffany, door Daniel op
 Instagram benaderd; per ongeluk toch gemaild op 29-11).
 Brengt Daniel je een kandidaat of noemt hij dat hij iemand al sprak: zet de handle meteen op deze lijst, in
