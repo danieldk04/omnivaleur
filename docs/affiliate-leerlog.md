@@ -42,3 +42,9 @@ verkopers met een publiek en een sterker aanbod.
 
 30-11 (maandag) | Instagram-hashtag #vintedverkopen (Chrome) | lifestyle-influencer (vickydrywood, 34,7K) | middel | A-achtig ("een idee voor je volgers op Vinted") | ~17:40 | 134 | open
 - 30-11 17:40: tweede kandidaat uit hashtag-verkenning, mailadres openbaar in haar bio, opener uit haar post van 3 dagen geleden (alles dit weekend op Vinted). Stap 1b volledig (lokaal, Zoho alle mappen, DM-zoekbalk alleen "Meer accounts"). Mail 134 woorden, onder de 150. Dagtotaal 3 benaderingen (2 DM/mail nieuw na 16:30), dagdoel 8 niet gehaald; morgen 10:30 hashtags #kringloopfinds, #sidehustlenl, #thriftnl, TikTok proberen. Geen bounces of klachten.
+
+- 30-11 na "nog 5 benaderen": hashtags #kringloopvondst, #vintagereseller, #vintedshop, #tweedehandsmode, #resellen, #vintedverkoper, #marktplaatsverkopen gescand (tegel openen + get_page_text geeft handle, bijschrift en of Daniel de persoon al volgt). Regel: staat bij het profiel "Volgend" (Daniel volgt al), dan niet benaderen maar melden: elizebeen, vintageatelier.klavertje, maxvindt, prelovedvibesbyc. Overgeslagen om andere redenen: nicefamily_ (betaald Vinted-partnerschap, 123K), appeleneienschede (fysieke winkel), US-resellers (Poshmark/Mercari, past niet bij ons aanbod). Hashtags met Nederlandse bijverdien- en Vinted-verkopers (#vintedverkoper, #marktplaatsverkopen, #resellen) leveren de beste kandidaten; #vintedshop en #vintagereseller vooral Amerikaans.
+30-11 | Instagram #resellernederland/#kringloopvondst | vintage-reseller (thriftfamily.nl, 7,4K) | klein | DM | ~17:00 | 57 | open
+30-11 | Instagram #vintageshopnederland | vintage-webshop (studiodebontezwaluw, 2,3K) | klein | DM | ~17:10 | 62 | open
+30-11 | Instagram #vintedverkoper | secondhand-ondernemer (bij.nathalie, 5,2K) | klein | DM | ~17:25 | 60 | open
+30-11 | Instagram #vintedverkoper | lifestyle-Vinted-verkoper (dutchbarbiegirl, 11,7K) | middel | DM | ~17:35 | 55 | open
