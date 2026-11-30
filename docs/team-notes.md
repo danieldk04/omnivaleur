@@ -20389,3 +20389,9 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 
 ## 30-11-2026: Kennisoverdracht ochtend (Claude, geplande taak)
 - overdracht.md bijgewerkt (Aanvulling 30-11), bijlagen gesynchroniseerd (affiliate-outreach, domeinoverdracht-dagelijks, lessen.md), server 22ebb195, extensie 1.0.437.
+
+## 30-11-2026: Dagelijkse klantfouten (ochtendronde, Claude, geplande taak)
+- Stap 2: /health ok (commit 22ebb195), 0 HTTP 500. Jobs 24 uur (eerste 3000): Vinted create 20 done/10 fout, Marktplaats create 128/3, 2dehands 103/0; geen nieuwe foutsoort bij meerdere klanten, dus geen platformwijziging. Tab-gesloten-fouten (96e30080), betaalde rubriek en betaalorder bij Marktplaats, Goudlief stil sinds 26-11: klant-eigen.
+- Vinted "Kies een subcategorie": 96e30080 4 van 8 plaatsingen mislukt op 29-11 13:38-13:40 terwijl de extensie 1.0.437 draaide (de kiezerwacht-fix 9c17ba4f), ecbceba1 1x om 13:57. Dus de wachtfix verhelpt het niet (of niet helemaal). Geen vinted-jobs sinds 13:57, dus niets nieuws te meten. Open: mechanisme niet bewezen, geen live-nabootsing gedaan (geen browsertoegang in deze run).
+- 2b: 154 plaatsingen, 6 klanten, alleen maat_leeg_maar_in_tekst 09e089ec (14x, ringen, oude extensie). 2c: 116 herplaatsingen met eigen rubriek (2dehands), geen storing. Verschillen 96e30080 (titel/omschrijving/prijs, klant-eigen waarschijnlijk), 2dehands 96e30080: Granny Woonkleed gevraagd 533, staat in 536 (1 stuk, niet uitgezocht). Goudlief accessoires in 628: 125 regels, officiele check begint 01-12.
+- Niet gedaan: Shopify-tweelingen, advertenties handmatig openen (geen browser). Niets gerepareerd.
