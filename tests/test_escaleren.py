@@ -267,3 +267,18 @@ def test_kort_ja_zonder_open_punt_start_geen_sessie(tg):
     upd = {"message": {"chat": {"id": 42}, "text": "ja"}}
     assert tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o, i=None: sessies.append(o)) == "niets open"
     assert not sessies
+
+
+def test_accu_meldt_overstap_en_drempels_een_keer(tg):
+    nep = TgNep()
+    cfg = tg.config()
+    aan = "Now drawing from 'AC Power'\n -InternalBattery-0\t80%; charging"
+    accu = lambda p: f"Now drawing from 'Battery Power'\n -InternalBattery-0\t{p}%; discharging"
+    assert tg.accu_check(cfg, nep, aan) == "accu ok"
+    assert tg.accu_check(cfg, nep, accu(79)) == "accu begonnen"
+    assert tg.accu_check(cfg, nep, accu(50)) == "accu ok"
+    assert tg.accu_check(cfg, nep, accu(29)) == "waarschuwing 30%"
+    assert tg.accu_check(cfg, nep, accu(28)) == "accu ok"          # niet nog eens
+    assert tg.accu_check(cfg, nep, accu(14)) == "waarschuwing 15%"
+    assert tg.accu_check(cfg, nep, aan) == "stroom terug"
+    assert len(nep.verstuurd) == 4

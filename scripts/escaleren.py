@@ -381,6 +381,42 @@ def verwerk_gesprek(rij: list[dict], ids: list[str], gesprek: dict) -> str:
     return "bereikt"
 
 
+def _pmset_batt() -> str:
+    try:
+        return subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, timeout=10).stdout
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def accu_check(cfg: dict, http=None, uitvoer: str | None = None) -> str:
+    """Meldt aan Daniel als de Mac op de accu gaat, bij 30% en 15%, en als de stroom terug is.
+    Waarom: met de slaapstand uit blijft de Mac draaien tot de accu leeg is, en dan hoort Daniel niets meer."""
+    import re
+    t = uitvoer if uitvoer is not None else _pmset_batt()
+    m = re.search(r"(\d+)%", t)
+    if not m or not cfg.get("telegram_chat_id"):
+        return "geen accu-info"
+    pct, op_accu = int(m.group(1)), "Battery Power" in t
+    st = _lees("accu.json", {"op_accu": False, "gemeld": []})
+    uit = ""
+    if op_accu and not st["op_accu"]:
+        stuur(cfg, f"Let op: de Mac draait nu op de accu ({pct}%). Ik werk door, maar ik waarschuw je bij 30% en 15%.", http)
+        st["gemeld"], uit = [], "accu begonnen"
+    elif not op_accu and st["op_accu"]:
+        stuur(cfg, f"De stroom is terug. Accu {pct}%.", http)
+        st["gemeld"], uit = [], "stroom terug"
+    if op_accu:
+        for drempel in (30, 15):
+            if pct <= drempel and drempel not in st["gemeld"]:
+                stuur(cfg, f"Accu nog {pct}%. " + ("De Mac valt straks uit en dan werkt niets meer. Sluit hem aan de lader." if drempel == 15
+                                                    else "Sluit hem binnen een paar uur aan de lader."), http)
+                st["gemeld"].append(drempel)
+                uit = f"waarschuwing {drempel}%"
+    st["op_accu"] = op_accu
+    _schrijf("accu.json", st)
+    return uit or "accu ok"
+
+
 def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
     moment = moment or nu()
     cfg = config()
@@ -390,6 +426,13 @@ def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
         except Exception:  # noqa: BLE001
             pass
     uit = []
+    if not droog:
+        try:
+            r = accu_check(cfg, http if http is not _http else None)
+            if r not in ("accu ok", "geen accu-info"):
+                uit.append(r)
+        except Exception as e:  # noqa: BLE001
+            uit.append(f"accucheck mislukt: {type(e).__name__}")
     nieuw = waakhond(moment)
     if nieuw:
         uit.append(f"waakhond: {', '.join(nieuw)}")

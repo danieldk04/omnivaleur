@@ -32,3 +32,6 @@ Een antwoord of `!opdracht` start via `escaleren.py draai` een losse sessie op d
 3. `✔ Klaar` of `✖ Niet gelukt` met de uitkomst in hooguit 600 tekens.
 4. Het hele incident komt als blok in [docs/escalatie-log.md](escalatie-log.md) (aanleiding, jouw antwoord, wat de sessie deed, uitkomst) en wordt gepusht. Dat is wat de andere ontwikkelaar en elke sessie lezen. `/log` in Telegram toont de laatste blokken. Het volledige sessielogboek staat lokaal in `data/escalaties/sessies/`.
 Een sessie wordt na 45 minuten afgebroken en dat wordt gemeld. De sessie is niet de routine die vastliep: een vastgelopen routine kan van buiten niet worden ontgrendeld. De nieuwe sessie repareert of herstart hem en meldt dat.
+
+## Op de accu (sinds 01-12-2026)
+Met `disablesleep` blijft de Mac ook op de accu draaien tot hij leeg is. `tik` meldt daarom via Telegram: "Mac draait nu op de accu", bij 30% en bij 15% (elk één keer), en "stroom is terug". Staat de Mac uit, dan kan hij zelf niets meer melden: daarvoor is de optionele dode-mansknop (`hartslag_url` in `escalatie.json`, bv. healthchecks.io).
