@@ -20428,3 +20428,9 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 
 ## 01-12-2026: Kennisoverdracht ochtend (Claude, geplande taak)
 - overdracht.md bijgewerkt (Aanvulling 01-12), bijlagen gelijk (niets gewijzigd), kennisbank geëxporteerd, server 8860370e, extensie 1.0.438.
+
+## 01-12-2026: Dagelijkse klantfouten (ochtendronde, Claude, geplande taak)
+- Stap 2: /health ok (32dcd4c1), 0 HTTP 500. Jobs 24 uur: 1380, fouten 14 verspreid over 8 klanten, geen nieuwe foutsoort bij meerdere klanten, dus geen platformwijziging. Hangend: 400 extend-jobs Goudlief (extensie stil sinds 26-11, klant-eigen) en 28 bij 96e30080 (extend, normaal).
+- 2b: 149 plaatsingen, 5 klanten, alleen maat_leeg_maar_in_tekst 09e089ec (16x, oude extensie). 2c: 223 herplaatsingen met eigen rubriek, geen storing. Meting mislukt (openbare lijst onvolledig) bij 09e089ec, 26cf5471, 3eeceb51, ecbceba1, bcdf9aa4: geen nul, later opnieuw. 96e30080: titel/omschrijving/prijsverschillen op 10 advertenties, lijken klant-eigen aanpassingen op Marktplaats.
+- Goudlief accessoires in 628: 125, gelijk aan 27-11 (geen nieuwe erbij, nog niet ververst). Deadline 05-12.
+- Open: Vinted create ecbceba1 "Witte partner" (beeldhouwwerk) faalde op lege maat, een geval, mechanisme niet bewezen. Vinted "Kies een subcategorie" Toon: geen nieuwe jobs sinds 29-11. Niets gerepareerd; niet gedaan: Shopify-tweelingen, advertenties handmatig openen (geen browser).
