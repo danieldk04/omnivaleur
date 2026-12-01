@@ -384,6 +384,11 @@ def verwerk_gesprek(rij: list[dict], ids: list[str], gesprek: dict) -> str:
 def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
     moment = moment or nu()
     cfg = config()
+    if cfg.get("hartslag_url") and not droog and http is _http:
+        try:  # dode-mansknop: een gratis dienst (bijv. healthchecks.io) meldt aan Daniel als deze ping 20 minuten uitblijft
+            urllib.request.urlopen(cfg["hartslag_url"], timeout=10).read()
+        except Exception:  # noqa: BLE001
+            pass
     uit = []
     nieuw = waakhond(moment)
     if nieuw:
@@ -428,7 +433,7 @@ def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
             punten = [p for p in rij if p["status"] == "open"]
             tekst = samenvatting(punten)
             if kanaal(cfg) == "telegram" and not droog:
-                kop = f"{len(punten)} punt(en) voor je. Antwoord met reply op dit bericht (of typ gewoon je antwoord):\n\n"
+                kop = f"Hulp nodig bij {len(punten)} ding(en). Antwoord maar kort:\n\n"
                 try:
                     mid = stuur(cfg, kop + tekst, http if http is not _http else None)
                 except Exception as e:  # noqa: BLE001
@@ -463,6 +468,7 @@ def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
 
 # ------------------------------------------------------------------ Telegram: luisteren
 MAX_SESSIES_PER_DAG = 10
+STIJL = "Schrijf het in simpel Nederlands voor iemand die geen programmeur is: hooguit 2 korte zinnen, geen bestandsnamen, commando's of vaktaal."
 
 
 def _claude_exe() -> str | None:
@@ -514,11 +520,11 @@ def _stap(blok: dict) -> str | None:
     """Een tool-aanroep als één korte regel. Lezen en zoeken tellen niet mee."""
     naam, inp = blok.get("name", ""), blok.get("input", {}) or {}
     if naam == "Bash":
-        return "uitgevoerd: " + _kort(inp.get("description") or inp.get("command", ""), 80)
+        return _kort(inp["description"], 70) if inp.get("description") else "een opdracht uitgevoerd"
     if naam in ("Edit", "Write", "NotebookEdit"):
-        return "aangepast: " + _kort(Path(inp.get("file_path", "")).name or "bestand", 60)
+        return "iets aangepast aan " + _kort(Path(inp.get("file_path", "")).name or "een bestand", 50)
     if naam.startswith("mcp__") and "browser" not in naam:
-        return "gebruikt: " + _kort(naam.split("__")[-1], 40)
+        return "een koppeling gebruikt"
     return None
 
 
@@ -566,8 +572,8 @@ def draai(pad: str, http=None) -> int:
             print("telegram mislukt:", e, flush=True)
 
     punten = info.get("punten") or []
-    wat = "; ".join(f"{p['bron']}: {_kort(p['tekst'], 110)}" for p in punten[:3]) or "losse opdracht"
-    zeg(f"▶ Gestart. {wat}\nJouw woorden: {_kort(info.get('antwoord', ''), 120)}")
+    wat = "; ".join(_kort(p["tekst"], 90) for p in punten[:2]) or _kort(info.get("antwoord", "je opdracht"), 90)
+    zeg(f"▶ Bezig met: {wat}")
     logpad = MAP / "sessies" / f"{stempel}.log"
     proc = subprocess.Popen([d["exe"], "-p", d["opdracht"], "--output-format", "stream-json", "--verbose",
                              "--dangerously-skip-permissions"], cwd=str(REPO), stdin=subprocess.DEVNULL,
@@ -603,7 +609,7 @@ def draai(pad: str, http=None) -> int:
     if not resultaat:
         resultaat = f"geen eindbericht (stopcode {proc.returncode}); mogelijk na {SESSIE_MAX_MIN} minuten afgebroken"
     gitstand = schrijf_logboek(info, resultaat, gelukt, stappen, stempel)
-    zeg(("✔ Klaar: " if gelukt else "✖ Niet gelukt: ") + _kort(resultaat, 600) + f"\nLogboek: docs/escalatie-log.md ({gitstand})")
+    zeg(("✔ Klaar: " if gelukt else "✖ Niet gelukt: ") + _kort(resultaat, 350))
     return 0 if gelukt else 1
 
 
@@ -640,12 +646,12 @@ def verwerk_bericht(upd: dict, cfg: dict, http=None, start=start_sessie) -> str:
         opdracht = (f"Je werkt voor Daniel aan Omnivaleur in {REPO}. Lees CLAUDE.md en docs/escalatie.md. Daniel antwoordde via Telegram "
                     f"op deze punten:\n{punten}\n\nZijn antwoord: {tekst}\n\nVoer dat uit zoals hij het zegt. Sluit elk punt met "
                     f"`python3.13 scripts/escaleren.py afhandelen <sleutel> \"wat je deed\"`. Je voortgang gaat vanzelf live naar Daniel. "
-                    f"Eindig met 1 tot 3 zinnen: wat was het probleem, wat deed je precies, en wat is de uitkomst (of waar zit je vast). "
+                    f"Eindig met je eindbericht. {STIJL} Noem wat het probleem was (en welke routine), wat je deed en de uitkomst, of waar je vastzit. "
                     f"Zet bij een code- of beleidswijziging ook een gedateerd blokje in docs/team-notes.md.")
     else:
         opdracht = (f"Je werkt voor Daniel aan Omnivaleur in {REPO}. Lees CLAUDE.md. Daniel stuurde via Telegram deze opdracht:\n"
                     f"{tekst.lstrip('!').strip()}\n\nVoer hem uit en werk alles bij wat CLAUDE.md vraagt. Je voortgang gaat vanzelf live naar Daniel. "
-                    f"Eindig met 1 tot 3 zinnen: wat deed je precies en wat is de uitkomst (of waar zit je vast).")
+                    f"Eindig met je eindbericht. {STIJL} Noem wat je deed en de uitkomst, of waar je vastzit.")
     if not mijn and not tekst.startswith("!") and len(tekst.split()) <= 3:
         stuur(cfg, "Er staat niets open om op te antwoorden. Wil je een opdracht geven, zet dan ! voor je bericht (bijvoorbeeld !kijk naar de leads).", http)
         return "niets open"

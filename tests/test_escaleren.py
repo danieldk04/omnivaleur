@@ -257,7 +257,7 @@ def test_draai_meldt_start_voortgang_en_eind(E, tmp_path, monkeypatch):
     nep = TgNep()
     assert E.draai(str(pad), http=nep) == 0
     teksten = [b["text"] for b in nep.verstuurd]
-    assert teksten[0].startswith("▶ Gestart") and "r1" in teksten[0]
+    assert teksten[0].startswith("▶ Bezig met") and "vast" in teksten[0]
     assert any("routine stoppen" in t for t in teksten)
     assert teksten[-1].startswith("✔ Klaar") and "Gestopt en herstart" in teksten[-1]
 
