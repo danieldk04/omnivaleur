@@ -35,3 +35,6 @@ Een sessie wordt na 45 minuten afgebroken en dat wordt gemeld. De sessie is niet
 
 ## Op de accu (sinds 01-12-2026)
 Met `disablesleep` blijft de Mac ook op de accu draaien tot hij leeg is. `tik` meldt daarom via Telegram: "Mac draait nu op de accu", bij 30% en bij 15% (elk één keer), en "stroom is terug". Staat de Mac uit, dan kan hij zelf niets meer melden: daarvoor is de optionele dode-mansknop (`hartslag_url` in `escalatie.json`, bv. healthchecks.io).
+
+## Verlopen logins tellen als blokkade (01-12-2026)
+De affiliate-ronde van 16:30 vond Instagram uitgelogd, schreef het alleen in het leerlog en meldde niets. Voortaan: verlopen login of ontbrekende toegang = `melden --urgentie vandaag` met vaste sleutel (bv. `login-instagram`), ook als de rest van de ronde klaar is. Staat in de opdracht van alle geplande taken.
