@@ -20466,3 +20466,8 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 - Uitgaand verkeer: nieuwe teller `backend/verkeer.py` (live, commit 385bad1c) zet elke 10 minuten "verkeer ...: route MB (aantal)" in het Railway-log (zoek op "verkeer"). Lees na 1 à 2 dagen de top-routes en optimaliseer die, bv. `/api/items/sync` (select *, 500 rijen) en `app.html` (1 MB, niet door Cloudflare gecachet).
 - Opvolging rond 03-12: Railway Metrics 7 dagen, tab Memory: is de zaagtand weg? En de "verkeer"-regels lezen.
 - Config as Code (railway.json) werkt tot 2027-01-01: regel op de te-bouwen-lijst gezet (Uitgesteld).
+
+## 01-12-2026: escalatie naar Daniel per telefoon (Claude, opdracht Daniel)
+- Gebouwd: `scripts/escaleren.py` (wachtrij, bundelen in één gesprek, stiltetijd 22:00-07:30, max 3 per dag, waakhond voor vastlopers en routines die niet begonnen), `docs/routines/schema.json`, LaunchAgent `com.omnivaleur.escaleren` (elke 10 min, draait), hartslagregel toegevoegd aan de 20 Omnivaleur-taken op Daniels account (tweede account: zelf toevoegen, zie docs/escalatie.md). 13 tests groen.
+- Nog niet live bellen: de ElevenLabs-sleutel heeft alleen TTS (convai geeft 401), en er is nog geen Twilio-nummer. Zonder `~/.omnivaleur/escalatie.json` doet `tik` alles behalve bellen.
+- Dichtgeklapte Mac: slaapt, tenzij `sudo pmset -a disablesleep 1`. Chrome-routines kunnen niet naar de cloud.

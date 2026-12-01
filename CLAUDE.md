@@ -266,3 +266,11 @@ uitgesteld dat in de lijst hoort, en zo ja zet je het er meteen in. Dat geldt oo
 dagelijkse routines en voor wat je in de mailbox leest: klantantwoorden met een wens of
 bezwaar tellen mee. De lijst moet kloppen met de werkelijkheid: staat er "Gepland" bij iets
 wat al live staat, dan is dat een fout van jou. Daniel hoeft er nooit om te vragen.
+
+## Escaleren naar Daniel: één belletje, hartslag voor routines (Daniel, 01-12-2026)
+
+Daniel wil gebeld worden als een routine vastloopt of zijn hulp nodig is, ook als zijn Mac dicht is, maar nooit
+per punt: alles gaat gebundeld in één gesprek. Lees [docs/escalatie.md](docs/escalatie.md). Kort: elke geplande
+routine geeft een hartslag (`scripts/escaleren.py routine begin|klaar|mislukt <taakid>`), meld alleen echte
+blokkades met `melden`, en lees bij het begin `escaleren.py antwoorden`. Wijzig of maak je een geplande taak, zet
+hem dan ook in `docs/routines/schema.json`.
