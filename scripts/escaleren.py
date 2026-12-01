@@ -461,7 +461,9 @@ MAX_SESSIES_PER_DAG = 10
 def start_sessie(opdracht: str) -> bool:
     """Start een Claude-sessie op Daniels abonnement (zelfde aanpak als dev_starter.py)."""
     import shutil
-    exe = shutil.which("claude") or str(Path.home() / ".local" / "bin" / "claude")
+    app = sorted((Path.home() / "Library/Application Support/Claude/claude-code").glob("*/*/claude.app/Contents/MacOS/claude"),
+                 key=lambda x: [int(d) if d.isdigit() else 0 for d in x.parts[-6].split(".")])  # nieuwste versie laatst
+    exe = shutil.which("claude") or (str(app[-1]) if app else str(Path.home() / ".local" / "bin" / "claude"))
     if not Path(exe).exists():
         return False
     st = _lees("sessies.json", {"dag": "", "n": 0})
