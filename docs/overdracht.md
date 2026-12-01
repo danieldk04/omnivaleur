@@ -598,3 +598,7 @@ Supabase, Stripe, Resend, R2 (foto's), Cloudflare Pages (site) en Railway-dienst
 - Platformcontrole 01-12 en Facebook-actueel: Chrome niet verbonden, dus niet of deels gedraaid; 28 tot 30-11 mogelijk ook gemist.
 - Geplande taken gemeten 01-12: 22 mappen in `~/.claude/scheduled-tasks`, alle gelijk aan `docs/bijlagen-buiten-git/geplande-taken` (niets nieuw sinds 30-11). Social-bijlagen en LaunchAgents ongewijzigd. `/Users/danieldekoning/CLAUDE.md` bestaat niet op deze Mac. `export_kennisbank.py` gedraaid (kennisbank-overig bijgewerkt, geen sleutelpatronen).
 - Open: [Daniel] antwoord Egbert versturen; [Daniel] Porkbun/Revaleur wacht op 02-12; [Daniel] Deco & Stones gesprek wo 02-12 11:30; [Daniel] Instagram in Schedchie opnieuw koppelen; [Mac] Chrome verbinden zodat platformcontrole draait; [Mac] 96e30080 Vinted-herplaatsingen nakijken; [iedereen] Goudlief 628-check vanaf 01-12; Etsy-proef kralenketting en hanger.
+
+## Aanvulling 01-12-2026 (SEO-ronde, geplande taak)
+- Eerste echte SEO-ronde gedraaid: `docs/seo-leerlog.md` aangemaakt; drie titels gewijzigd (marktplaats-in-english, shipping-options, cancel-an-order), beoordelen vanaf 29-12. Volgende ronde 15-12: best-time-to-post en bundles mogen pas vanaf 24-12 weer, dus 15-12 kiest andere kandidaten of laat het.
+- Ahrefs: Health 99. Enige echte 404: /cdn-cgi/l/email-protection vanaf /app; mailto-links in `frontend/app.html` staan nu in email_off (0fde53c8, live). Nog open in Ahrefs: kapotte afbeelding op 2 pagina's, niet uitgezocht.
