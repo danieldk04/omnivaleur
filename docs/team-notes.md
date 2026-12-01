@@ -20460,3 +20460,9 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 - RDAP revaleur.com: nog "pending transfer", registrar Tucows, laatst gewijzigd 27-11 15:58 UTC. NS nog Google Cloud DNS (ns-cloud-b1 t/m b4). Mail (MX hostinger, plus hostedemail) en revaleur.com (Shopify, 200) werken.
 - Porkbun: Browser 1 en Browser 2 tonen allebei de inlogpagina, dus overdrachtenstatus daar niet gezien. Niets ingevuld of aangeklikt. Eigen tabs gesloten.
 - Dus niets gewijzigd aan nameservers of DNS; taak blijft aan. Het register keurt uiterlijk 02-12-2026 16:30 UTC vanzelf goed. Volgende controle: morgen 10:00.
+
+## 01-12-2026: Railway, vervolg (Claude, opdracht Daniel)
+- 422's op `/api/jobs/pending`: komen van extensies zonder Authorization-kopstuk (`Header(...)` in `backend/api/deps.py` geeft dan 422 in plaats van 401) en duren 2 tot 8 ms. Ongeveer de helft van de ±410 verzoeken per minuut is zo'n afgewezen poll (4xx in Railway Metrics). Kost dus vrijwel niets; extensie niet aangepast. De echte polls duren 400 tot 700 ms (8+ Supabase-vragen elk), plus `/api/platforms/woocommerce/browser/opdrachten` van 25 s.
+- Uitgaand verkeer: nieuwe teller `backend/verkeer.py` (live, commit 385bad1c) zet elke 10 minuten "verkeer ...: route MB (aantal)" in het Railway-log (zoek op "verkeer"). Lees na 1 à 2 dagen de top-routes en optimaliseer die, bv. `/api/items/sync` (select *, 500 rijen) en `app.html` (1 MB, niet door Cloudflare gecachet).
+- Opvolging rond 03-12: Railway Metrics 7 dagen, tab Memory: is de zaagtand weg? En de "verkeer"-regels lezen.
+- Config as Code (railway.json) werkt tot 2027-01-01: regel op de te-bouwen-lijst gezet (Uitgesteld).
