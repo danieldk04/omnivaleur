@@ -37,7 +37,7 @@ buiten beschouwing laten.
 ## Bunq-afschrift (vanaf 01-11-2026, vaste stap)
 
 De bunq-export is de echte bron voor wat er werkelijk wegloopt. Zoek in ~/Downloads de nieuwste
-`*_exporteren.csv` (bunq, kolommen Date, Amount, Name, Description). Is het bestand ouder dan de 1e van deze maand,
+`*_exporteren.csv of *_export.csv` (bunq, kolommen Date, Amount, Name, Description). Is het bestand ouder dan de 1e van deze maand,
 meld dan als actiepunt voor Daniel [NU, 2 min]: "Exporteer het bunq-afschrift tot en met gisteren naar Downloads", en
 ga door met de bedragen van de diensten zelf. Loop per dienst in de sheet na of de bedragen kloppen met bunq
 (Anthropic, ElevenLabs, CapCut, Google One, Supabase, Railway, Google Cloud) en zoek nieuwe terugkerende posten
@@ -59,7 +59,7 @@ API-sleutel). Nexus-trading-bot en blogs-zenbtw zijn andere projecten en staan e
 
 Wat daadwerkelijk van de bunq-rekening gaat is de waarheid; de sheet moet daarmee kloppen, niet met wat een dienstpagina belooft.
 
-1. Zoek bij elke ronde de nieuwste `*_exporteren.csv` in ~/Downloads (bunq, rekening NL85BUNQ2157496785). Is de nieuwste ouder dan 35 dagen of ontbreekt hij, zet dan in je rapport als actiepunt voor Daniel: "bunq-export van afgelopen maand downloaden". Verzin dan geen cijfers.
+1. Zoek bij elke ronde de nieuwste `*_exporteren.csv of *_export.csv` in ~/Downloads (bunq, rekening NL85BUNQ2157496785). Is de nieuwste ouder dan 35 dagen of ontbreekt hij, zet dan in je rapport als actiepunt voor Daniel: "bunq-export van afgelopen maand downloaden". Verzin dan geen cijfers.
 2. Tel per afgelopen volle maand alle uitgaven bij Omnivaleur-diensten (indeling hieronder) en leg ze naast het totaal van de sheet. Verschil groter dan EUR 5: zoek de post en corrigeer de sheet. Een nieuwe terugkerende afschrijving die nergens in de sheet staat meld je aan Daniel en vraag bij welk project hij hoort, tenzij hij hier al is ingedeeld.
 3. De CSV is privé: nooit in git zetten, nooit kopiëren naar de repo, geen privé-uitgaven noemen in rapporten of team-notes.
 
