@@ -1,0 +1,38 @@
+# SEO-leerlog (routine elke twee weken, opdracht: docs/routines/seo-tweewekelijks.md)
+
+Regel: een pagina hoogstens eens per 8 weken wijzigen. Beoordelen met 28-dagenvensters.
+
+## Wijzigingen eerder (uit team-notes, nog geen oordeel in dit log)
+- 29-10-2026: acht artikelen (dac7-vinted-reporting-rules-netherlands, how-to-create-bundles-on-vinted, marktplaats-fees-explained, best-time-to-post-on-vinted, how-to-avoid-selling-the-same-item-twice, how-to-photograph-clothes-for-vinted, how-does-marktplaats-buyer-protection-work, second-hand-sales-tax-belgium). Volgende wijziging mag vanaf 24-12-2026.
+- 30-10-2026: margin-scheme-vat-second-hand-goods, omnivaleur-vs-crosslist, omnivaleur-vs-list-perfectly, marktplaats-to-2dehands-crosslisting, how-to-price-second-hand-items, shopify-to-vinted-crosslisting, vintage-book-reselling-automation, omnivaleur-vs-vendoo. Volgende wijziging mag vanaf 25-12-2026.
+- Oordeel nameting 26-11 staat in team-notes (klikken +58%, vertoningen x4, CTR 0,5%).
+
+## Ronde 01-12-2026
+Totaal 28 dagen (02-11 tot 29-11): 232 klikken, 44,2K vertoningen, CTR 0,5%, positie 7,8 (vorige ronde: 212 / 39,2K / 0,5% / 7,8).
+Kandidaten (niet gewijzigd in 8 weken, boven 500 vertoningen, positie onder 10, CTR onder 1%), top 3 op gemiste klikken:
+
+| pagina | datum | oude titel | nieuwe titel | ervoor (28d) |
+|---|---|---|---|---|
+| how-to-use-marktplaats-in-english | 01-12 | How to Use Marktplaats in English: 2026 Guide | Marktplaats in English: Is There an English Version? | 6 klikken, 5.849 vert., CTR 0,1%, pos 6,2 |
+| how-to-change-shipping-options-on-vinted | 01-12 | How to Change Shipping Options on Vinted (2026 Guide) | Change Shipping Options on Vinted: Seller and Buyer Steps | 7 klikken, 2.981 vert., CTR 0,2%, pos 8,4 |
+| how-to-cancel-an-order-on-vinted | 01-12 | How to Cancel an Order on Vinted: 2026 Seller Guide | Cancel a Vinted Order as a Seller Without Bad Feedback | 0 klikken, 1.689 vert., CTR 0%, pos 8,1 |
+
+Oude omschrijvingen (om terug te zetten):
+- marktplaats-in-english: "Learn how to use Marktplaats in English. Step-by-step translation setup, Dutch listing keywords, shipping, Kopersbescherming, and selling tips for 2026."
+- shipping-options: "Learn how to change shipping options on Vinted before and after an item sells. Update carrier settings, fix parcel size errors, and avoid cancellations."
+- cancel-order: "Learn how to cancel an order on Vinted as a seller or buyer without receiving automatic negative feedback. Step-by-step guide with 2026 platform rules."
+
+Overgeslagen wegens recente wijziging (nog geen 8 weken): best-time-to-post (11.835 vert., 26 klikken) en how-to-create-bundles (6.339 vert., 3 klikken). Eerst weer aan de beurt vanaf 24-12.
+
+### Concurrentieanalyse (01-12, Google.com via Daniels Chrome, alleen de resultatenpagina gelezen, concurrentpagina's zelf niet geopend)
+| zoekwoord | wat de top laat zien | wat zoekers willen | hiaat bij ons | voordeel bij ons |
+|---|---|---|---|---|
+| marktplaats english (4.104 vert., onze pos 5,6) | marktplaats.nl zelf, Reddit "can it be changed to English?", Google Play, App Store, Roomspot | Vraag: bestaat er een Engelse versie? Deels navigatiezoekopdracht, 0 klikken over 28 dagen. Veel varianten met sterretjes zijn waarschijnlijk geen echte zoekers | Titel noemt de vraag niet | 5.400 woorden, vertaalstappen, Nederlandse termen, scams, kosten |
+| how to change shipping options on vinted (onze pos 8,4) | Vinted Help (Profiel, Instellingen, Verzending), Reddit, Facebook, YouTube, TikTok, AI-overzicht met de stappen | Twee vragen: standaardinstelling als verkoper en wijzigen na aankoop (kan niet, annuleren en opnieuw kopen) | Titel zegt niets over verkoper of koper | Pagina behandelt na verkoop, pakketmaat, impact op omzet |
+| how to cancel an order on vinted as a seller (onze pos 8,1) | Vinted Help (.ie/.nl), Reddit, Facebook, Vinta.App, FlipFast, Dealmo | Stappen plus de angst voor automatisch negatieve review | Titel noemt de review niet | Pagina legt reden kiezen, label gescand, refund en DAC7 uit |
+Zoekopzet: informatie (alle drie). Niet gedaan: de vijf concurrentpagina's per zoekwoord openen en op H2 en structured data vergelijken, alleen titels en SERP gezien. Een hiaat in inhoud is dus niet vastgesteld.
+
+Beoordeling: vanaf 29-12 (28 dagen na de wijziging) vergelijken met bovenstaande cijfers bij gelijke positie.
+
+## Ahrefs
+Crawl gestart 01-12 (project 10426457), uitkomst staat in team-notes.
