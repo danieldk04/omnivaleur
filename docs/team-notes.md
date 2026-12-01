@@ -20478,3 +20478,8 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 - chriskeijsers@hotmail.com (1f331225): geen extensie, nul artikelen, introductiemail van 30-11 12:44 nog binnen 44 uur. karaoke-jo (proef eindigt 02-12 17:19) en allesistekoop1 (proef 02-12 12:00): extensie stil sinds 26/27-11, geen betaalmethode, ongewijzigd. vgam: mail nooit bevestigd.
 - Tempo-meting niet gedraaid (dinsdag). Postvak in het mailrapport: timed out.
 - 01-12-2026 (later, Daniel zei ja): 14 webshop-termen, 43 steden en 3 stadstermen erbij in `scripts/leadgen_serper.py`. Webshopronde +13, stedenronde +25: wachtrij 3 naar 39. Let op: een paar uit de stedenronde zijn twijfelachtig (arven.no, weekendtoerist.nl); het filter is niet aangescherpt. Opbrengst zal weer dalen.
+
+## 01-12-2026: escalatie via Telegram klaar en getest (Claude, opdracht Daniel)
+- Telegram-bot `claudemedewerkerbot` gekoppeld (token en chat-id in `~/.omnivaleur/`, buiten git). Punten komen gebundeld in één bericht; Daniels antwoord start een sessie die live in simpel Nederlands meldt en een blok in `docs/escalatie-log.md` schrijft. Getest met drie proefvragen. Accu-waarschuwingen bij 30% en 15%.
+- Dode-mansknop: healthchecks.io-check "Claude-medewerker" (10 min, 20 min wachttijd, melding naar Telegram en e-mail); `tik` pingt hem via `hartslag_url` in `escalatie.json`. Getest met nepstoring: beide berichten kwamen aan.
+- Slaapstand staat uit (`sudo pmset -a disablesleep 1`). Tweede account: eigen bot-token, `escalatie.json` en LaunchAgents nodig (zie docs/escalatie.md); daar draaien nu nog geen hartslagen.
