@@ -1,5 +1,6 @@
 # Eerst, voor er een werkdraad bestaat: zie backend/geheugen.py.
 from backend.geheugen import beperk_arenas, trim_lus
+from backend.verkeer import VerkeerTeller
 beperk_arenas(2)
 
 import hashlib
@@ -73,6 +74,10 @@ app = FastAPI(
 #
 # 1024 bytes ondergrens: kleine antwoorden inpakken kost meer dan het oplevert.
 app.add_middleware(GZipMiddleware, minimum_size=1024)
+
+# Als LAATSTE toegevoegd = buitenste laag: telt wat de app echt verstuurt.
+# Zie backend/verkeer.py.
+app.add_middleware(VerkeerTeller)
 
 app.add_middleware(
     CORSMiddleware,
