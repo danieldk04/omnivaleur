@@ -430,12 +430,15 @@ def dagrapport(cfg: dict, moment: datetime | None = None, http=None) -> str:
             return ""
         h = _lees("hartslag.json", {})
         rij = [p for p in _lees("wachtrij.json", []) if p.get("status") in ("open", "gebeld")]
-    klaar, fout, bezig = [], [], []
+    klaar, fout, bezig, uitslag = [], [], [], {}
     for rid, hs in h.items():
         e = _t(hs.get("einde")) or _t(hs.get("begon"))
         if not e or e.astimezone().strftime("%Y-%m-%d") != vandaag:
             continue
-        {"klaar": klaar, "mislukt": fout}.get(hs.get("status"), bezig).append(rid.replace("omnivaleur-", ""))
+        kort = rid.replace("omnivaleur-", "")
+        {"klaar": klaar, "mislukt": fout}.get(hs.get("status"), bezig).append(kort)
+        if hs.get("status") in ("klaar", "mislukt"):
+            uitslag[kort] = (hs.get("tekst") or "").strip()[:110]
     verwacht = set()
     try:
         for r in json.loads(SCHEMA.read_text()).get("routines", []):
@@ -451,8 +454,12 @@ def dagrapport(cfg: dict, moment: datetime | None = None, http=None) -> str:
         pass
     stil = sorted(verwacht - set(klaar) - set(fout) - set(bezig))
     regels = [f"Dagverslag: {len(klaar)} routine(s) gelukt vandaag" + (f", {len(fout)} mislukt ({', '.join(fout)})" if fout else "") + "."]
+    for k in klaar:
+        regels.append(f"✔ {k}" + (f": {uitslag[k]}" if uitslag.get(k) else ""))
+    for k in fout:
+        regels.append(f"✖ {k}" + (f": {uitslag[k]}" if uitslag.get(k) else ""))
     if stil:
-        regels.append(f"Zonder bericht (niet per se mis): {len(stil)}.")
+        regels.append(f"? Geen bericht ontvangen van: {', '.join(stil)}.")
     if bezig:
         regels.append(f"Nog bezig: {', '.join(bezig)}.")
     regels.append(f"Open voor jou: {len(rij)}." if rij else "Niets open voor jou.")
