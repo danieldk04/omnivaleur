@@ -20477,3 +20477,4 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 - CREATOR Charlotte (ilikejesss@gmail.com, 2baf64b0): abonnement staat nu op complimentary (niet door deze ronde gezet), nog geen extensie, nul artikelen. Daniel had 30-11 contact, dus geen mailtje.
 - chriskeijsers@hotmail.com (1f331225): geen extensie, nul artikelen, introductiemail van 30-11 12:44 nog binnen 44 uur. karaoke-jo (proef eindigt 02-12 17:19) en allesistekoop1 (proef 02-12 12:00): extensie stil sinds 26/27-11, geen betaalmethode, ongewijzigd. vgam: mail nooit bevestigd.
 - Tempo-meting niet gedraaid (dinsdag). Postvak in het mailrapport: timed out.
+- 01-12-2026 (later, Daniel zei ja): 14 webshop-termen, 43 steden en 3 stadstermen erbij in `scripts/leadgen_serper.py`. Webshopronde +13, stedenronde +25: wachtrij 3 naar 39. Let op: een paar uit de stedenronde zijn twijfelachtig (arven.no, weekendtoerist.nl); het filter is niet aangescherpt. Opbrengst zal weer dalen.
