@@ -24,6 +24,7 @@ GEBRUIK
     escaleren.py status                   # wat staat er open
     escaleren.py antwoorden               # wat Daniel heeft geantwoord
     escaleren.py afhandelen <sleutel|id> ["wat je deed"]
+    escaleren.py koppel | luister | stuur "tekst"   # Telegram: eenmalig koppelen, meeluisteren, bericht sturen
     escaleren.py test-bel                 # één proefgesprek (zonder punten)
 """
 from __future__ import annotations
@@ -254,6 +255,10 @@ def stil_nu(moment: datetime, cfg: dict) -> bool:
     return (lt >= van or lt < tot) if van > tot else (van <= lt < tot)
 
 
+def kanaal(cfg: dict) -> str:
+    return cfg.get("kanaal") or ("telegram" if cfg.get("telegram_chat_id") else "bellen")
+
+
 def beslis(rij: list[dict], log: list[dict], cfg: dict, moment: datetime | None = None) -> tuple[bool, str]:
     """Moet er nu gebeld worden? Geeft (ja/nee, reden)."""
     moment = moment or nu()
@@ -263,11 +268,14 @@ def beslis(rij: list[dict], log: list[dict], cfg: dict, moment: datetime | None 
     if stil_nu(moment, cfg):
         return False, "stiltetijd"
     vandaag = [g for g in log if (_t(g["tijd"]) or moment).astimezone().date() == moment.astimezone().date()]
-    if len(vandaag) >= MAX_PER_DAG:
-        return False, f"al {MAX_PER_DAG} keer gebeld vandaag"
+    tg = kanaal(cfg) == "telegram"
+    max_dag = cfg.get("max_per_dag", 8 if tg else MAX_PER_DAG)
+    min_uur = cfg.get("min_tussen_uur", 1 if tg else MIN_TUSSEN_BELLEN_UUR)
+    if len(vandaag) >= max_dag:
+        return False, f"al {max_dag} keer gebeld vandaag"
     if log:
         laatste = _t(log[-1]["tijd"])
-        wacht = HERHAAL_NA_MIN if log[-1].get("uitkomst") == "niet bereikt" else MIN_TUSSEN_BELLEN_UUR * 60
+        wacht = HERHAAL_NA_MIN if log[-1].get("uitkomst") == "niet bereikt" else min_uur * 60
         if laatste and moment - laatste < timedelta(minutes=wacht):
             return False, "laatste gesprek is te kort geleden"
     dringend = [p for p in open_ if p["urgentie"] == "nu"]
@@ -324,6 +332,25 @@ def bel_uit(cfg: dict, tekst: str, aantal: int, http=_http) -> str:
     return uit["conversation_id"]
 
 
+def _tg(methode: str, body: dict, http=None) -> dict:
+    """Telegram-aanroep. Het token staat in ~/.omnivaleur/telegram-token.txt (nooit in git of logs)."""
+    token = Path(os.path.expanduser(os.environ.get("TELEGRAM_TOKEN_BESTAND", "~/.omnivaleur/telegram-token.txt"))).read_text().strip()
+    url = f"https://api.telegram.org/bot{token}/{methode}"
+    if http:
+        return http("POST", url, token, body)
+    req = urllib.request.Request(url, method="POST", headers={"Content-Type": "application/json"}, data=json.dumps(body).encode())
+    with urllib.request.urlopen(req, timeout=70) as r:
+        return json.loads(r.read())
+
+
+def stuur(cfg: dict, tekst: str, http=None) -> int:
+    """Eén bericht aan Daniel. Geeft het message_id (nodig om antwoorden te herkennen)."""
+    uit = _tg("sendMessage", {"chat_id": cfg["telegram_chat_id"], "text": tekst[:4000]}, http)
+    if not uit.get("ok"):
+        raise RuntimeError(f"telegram: {uit}")
+    return uit["result"]["message_id"]
+
+
 def haal_op(cfg: dict, conv_id: str, http=_http) -> dict:
     return http("GET", f"https://api.elevenlabs.io/v1/convai/conversations/{conv_id}", _sleutel(cfg))
 
@@ -378,6 +405,14 @@ def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
                         if p["id"] in g["punten"] and p["status"] == "gebeld":
                             p["status"] = "open"
                     uit.append("gesprek hing al 30 minuten, als niet bereikt gezet")
+        # 1b. Telegram-bericht dat 4 uur onbeantwoord bleef: een keer opnieuw meenemen.
+        for g in log:
+            if g.get("uitkomst") == "verstuurd" and moment - _t(g["tijd"]) > timedelta(hours=4):
+                g["uitkomst"] = "onbeantwoord"
+                for p in rij:
+                    if p["id"] in g["punten"] and p["status"] == "gebeld" and p["pogingen"] < 1:
+                        p["status"] = "open"
+                        p["pogingen"] += 1
         # 2. Moet er gebeld worden?
         ja, waarom = beslis(rij, log, cfg, moment)
         if any(g.get("uitkomst") == "loopt" for g in log):
@@ -385,7 +420,19 @@ def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
         if ja:
             punten = [p for p in rij if p["status"] == "open"]
             tekst = samenvatting(punten)
-            if droog or not cfg.get("agent_id"):
+            if kanaal(cfg) == "telegram" and not droog:
+                kop = f"{len(punten)} punt(en) voor je. Antwoord met reply op dit bericht (of typ gewoon je antwoord):\n\n"
+                try:
+                    mid = stuur(cfg, kop + tekst, http if http is not _http else None)
+                except Exception as e:  # noqa: BLE001
+                    uit.append(f"telegram mislukt: {e}")
+                else:
+                    for p in punten:
+                        p["status"] = "gebeld"
+                    log.append({"tijd": moment.isoformat(), "kanaal": "telegram", "message_id": mid,
+                                "uitkomst": "verstuurd", "punten": [p["id"] for p in punten]})
+                    uit.append(f"telegram verstuurd over {len(punten)} punten ({waarom})")
+            elif droog or not cfg.get("agent_id"):
                 uit.append(("DROOG, " if droog else "NIET GECONFIGUREERD, ") + f"zou nu bellen over {len(punten)} punten ({waarom}): {tekst}")
             else:
                 try:
@@ -405,6 +452,113 @@ def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
             _schrijf("wachtrij.json", rij)
             _schrijf("gesprekken.json", log)
     return "; ".join(uit)
+
+
+# ------------------------------------------------------------------ Telegram: luisteren
+MAX_SESSIES_PER_DAG = 10
+
+
+def start_sessie(opdracht: str) -> bool:
+    """Start een Claude-sessie op Daniels abonnement (zelfde aanpak als dev_starter.py)."""
+    import shutil
+    exe = shutil.which("claude") or str(Path.home() / ".local" / "bin" / "claude")
+    if not Path(exe).exists():
+        return False
+    st = _lees("sessies.json", {"dag": "", "n": 0})
+    vandaag = datetime.now().strftime("%Y-%m-%d")
+    if st["dag"] != vandaag:
+        st = {"dag": vandaag, "n": 0}
+    if st["n"] >= MAX_SESSIES_PER_DAG:
+        return False
+    st["n"] += 1
+    _schrijf("sessies.json", st)
+    omg = dict(os.environ)
+    omg.pop("ANTHROPIC_API_KEY", None)
+    (MAP / "sessies").mkdir(parents=True, exist_ok=True)
+    with open(MAP / "sessies" / f"{datetime.now():%Y%m%d-%H%M%S}.log", "w") as uit:
+        subprocess.Popen([exe, "-p", opdracht, "--dangerously-skip-permissions"], cwd=str(REPO), env=omg,
+                         stdin=subprocess.DEVNULL, stdout=uit, stderr=subprocess.STDOUT, start_new_session=True)
+    return True
+
+
+def verwerk_bericht(upd: dict, cfg: dict, http=None, start=start_sessie) -> str:
+    """Eén bericht van Telegram. Alleen Daniels eigen chat telt, de rest wordt genegeerd."""
+    m = upd.get("message") or {}
+    tekst = (m.get("text") or "").strip()
+    if not tekst or str(m.get("chat", {}).get("id")) != str(cfg.get("telegram_chat_id")):
+        return "genegeerd"
+    if tekst.lower() in ("/status", "status"):
+        open_ = [p for p in _lees("wachtrij.json", []) if p["status"] != "opgelost"]
+        stuur(cfg, "Niets open." if not open_ else "\n".join(f"- {p['status']}: {p['tekst']}" for p in open_)[:3500], http)
+        return "status"
+    with Slot():
+        rij, log = _lees("wachtrij.json", []), _lees("gesprekken.json", [])
+        ids: list[str] = []
+        antw_op = (m.get("reply_to_message") or {}).get("message_id")
+        for g in log:
+            if g.get("message_id") and g["message_id"] == antw_op:
+                ids = g["punten"]
+        if not ids and not tekst.startswith("!"):
+            ids = [p["id"] for p in rij if p["status"] == "gebeld"]  # losse tekst: antwoord op wat openstaat
+        mijn = [p for p in rij if p["id"] in ids and p["status"] in ("gebeld", "open")]
+        for p in mijn:
+            p["status"] = "beantwoord"
+            p["antwoord"] = tekst
+            p["beantwoord_op"] = nu().isoformat()
+        _schrijf("wachtrij.json", rij)
+    if mijn:
+        punten = "\n".join(f"- {p['sleutel']}: {p['tekst']}" for p in mijn)
+        opdracht = (f"Je werkt voor Daniel aan Omnivaleur in {REPO}. Lees CLAUDE.md en docs/escalatie.md. Daniel antwoordde via Telegram "
+                    f"op deze punten:\n{punten}\n\nZijn antwoord: {tekst}\n\nVoer dat uit zoals hij het zegt. Sluit elk punt met "
+                    f"`python3.13 scripts/escaleren.py afhandelen <sleutel> \"wat je deed\"` en stuur hem daarna EEN kort bericht met "
+                    f"`python3.13 scripts/escaleren.py stuur \"...\"` (wat is gedaan, of waar je nog vastzit).")
+    else:
+        opdracht = (f"Je werkt voor Daniel aan Omnivaleur in {REPO}. Lees CLAUDE.md. Daniel stuurde via Telegram deze opdracht:\n"
+                    f"{tekst.lstrip('!').strip()}\n\nVoer hem uit, werk alles bij wat CLAUDE.md vraagt, en stuur hem daarna EEN kort bericht met "
+                    f"`python3.13 scripts/escaleren.py stuur \"...\"` (wat is gedaan, of waar je vastzit).")
+    gestart = start(opdracht)
+    try:
+        stuur(cfg, "Ontvangen, ik ga ermee aan het werk." if gestart else "Ontvangen, maar ik kon geen sessie starten (limiet of claude niet gevonden). Staat in de wachtrij.", http)
+    except Exception:  # noqa: BLE001
+        pass
+    return "sessie gestart" if gestart else "sessie niet gestart"
+
+
+def luister(http=None) -> None:
+    """Blijft draaien (LaunchAgent met KeepAlive). Lange peiling van 50 s: in rust vrijwel geen CPU."""
+    cfg = config()
+    offset = _lees("telegram-offset.json", {"o": 0})["o"]
+    while True:
+        try:
+            uit = _tg("getUpdates", {"offset": offset, "timeout": 50}, http)
+            for upd in uit.get("result", []):
+                offset = upd["update_id"] + 1
+                _schrijf("telegram-offset.json", {"o": offset})
+                try:
+                    print(datetime.now().strftime("%d-%m %H:%M"), verwerk_bericht(upd, cfg or config()), flush=True)
+                except Exception as e:  # noqa: BLE001
+                    print("fout bij bericht:", type(e).__name__, e, flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("peiling mislukt:", type(e).__name__, e, flush=True)
+            time.sleep(30)
+        cfg = config()
+
+
+def koppel() -> str:
+    """Eenmalig: stuur je bot een bericht en dit pakt je chat-id op en bewaart het."""
+    print("Stuur nu een bericht naar je bot in Telegram (bijvoorbeeld 'hoi')...", flush=True)
+    for _ in range(12):
+        for upd in _tg("getUpdates", {"timeout": 50}).get("result", []):
+            cid = (upd.get("message") or {}).get("chat", {}).get("id")
+            if cid:
+                cfg = config()
+                cfg["telegram_chat_id"] = cid
+                CONFIG.parent.mkdir(parents=True, exist_ok=True)
+                CONFIG.write_text(json.dumps(cfg, indent=1))
+                os.chmod(CONFIG, 0o600)
+                stuur(cfg, "Gekoppeld. Vanaf nu krijg je hier de punten die jouw hulp nodig hebben.")
+                return str(cid)
+    return ""
 
 
 # ------------------------------------------------------------------ opdrachtregel
@@ -441,6 +595,12 @@ def main(argv: list[str]) -> int:
             print("Geen nieuwe antwoorden.")
     elif c == "afhandelen" and rest:
         print(f"{afhandelen(rest[0], ' '.join(rest[1:]))} punt(en) afgehandeld")
+    elif c == "luister":
+        luister()
+    elif c == "koppel":
+        print("gekoppeld:", koppel() or "geen bericht gezien")
+    elif c == "stuur" and rest:
+        stuur(config(), " ".join(rest))
     elif c == "test-bel":
         cfg = config()
         cid = bel_uit(cfg, "Dit is een proefgesprek. Zeg gewoon hallo en zeg dat het werkt.", 1)

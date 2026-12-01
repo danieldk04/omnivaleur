@@ -160,3 +160,65 @@ def test_zonder_config_belt_hij_niet(E, tmp_path):
     E.melden("r", "k", "nu", "x", moment=MIDDAG - timedelta(minutes=30))
     assert "NIET GECONFIGUREERD" in E.tik(moment=MIDDAG, http=Nep())
     assert E._lees("wachtrij.json", [])[0]["status"] == "open"
+
+
+# ---------------------------------------------------------------- Telegram
+class TgNep:
+    def __init__(self):
+        self.verstuurd = []
+
+    def __call__(self, methode, url, sleutel, body=None):
+        self.verstuurd.append(body)
+        return {"ok": True, "result": {"message_id": 7}}
+
+
+@pytest.fixture()
+def tg(E, tmp_path, monkeypatch):
+    (tmp_path / "tok.txt").write_text("123:abc")
+    monkeypatch.setenv("TELEGRAM_TOKEN_BESTAND", str(tmp_path / "tok.txt"))
+    (tmp_path / "cfg.json").write_text(json.dumps({"telegram_chat_id": 42}))
+    return E
+
+
+def test_telegram_bundelt_alles_in_een_bericht(tg):
+    for i in range(3):
+        tg.melden(f"r{i}", f"k{i}", "nu", f"probleem {i}", moment=MIDDAG - timedelta(minutes=20))
+    nep = TgNep()
+    tg.tik(moment=MIDDAG, http=nep)
+    assert len(nep.verstuurd) == 1
+    assert all(f"probleem {i}" in nep.verstuurd[0]["text"] for i in range(3))
+    assert {p["status"] for p in tg._lees("wachtrij.json", [])} == {"gebeld"}
+
+
+def test_antwoord_op_bericht_start_sessie_en_sluit_punten(tg):
+    tg.melden("r", "k", "nu", "x", moment=MIDDAG - timedelta(minutes=20))
+    tg.tik(moment=MIDDAG, http=TgNep())
+    sessies = []
+    upd = {"message": {"chat": {"id": 42}, "text": "Ja, doorgaan", "reply_to_message": {"message_id": 7}}}
+    uit = tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o: sessies.append(o) or True)
+    assert uit == "sessie gestart" and "Ja, doorgaan" in sessies[0]
+    assert tg._lees("wachtrij.json", [])[0]["status"] == "beantwoord"
+
+
+def test_vreemde_afzender_wordt_genegeerd(tg):
+    sessies = []
+    upd = {"message": {"chat": {"id": 999}, "text": "!verwijder alles"}}
+    assert tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o: sessies.append(o)) == "genegeerd"
+    assert not sessies
+
+
+def test_losse_opdracht_met_uitroepteken_start_sessie(tg):
+    sessies = []
+    upd = {"message": {"chat": {"id": 42}, "text": "!kijk naar de leads"}}
+    tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o: sessies.append(o) or True)
+    assert "kijk naar de leads" in sessies[0]
+
+
+def test_onbeantwoord_bericht_komt_een_keer_terug(tg):
+    tg.melden("r", "k", "nu", "x", moment=MIDDAG - timedelta(minutes=20))
+    tg.tik(moment=MIDDAG, http=TgNep())
+    nep = TgNep()
+    tg.tik(moment=MIDDAG + timedelta(hours=5), http=nep)
+    assert len(nep.verstuurd) == 1  # opnieuw verstuurd
+    tg.tik(moment=MIDDAG + timedelta(hours=11), http=nep)
+    assert len(nep.verstuurd) == 1  # maar niet eindeloos

@@ -18,3 +18,9 @@ De bestaande ElevenLabs-sleutel heeft alleen tekst-naar-spraak; er is een sleute
 
 ## Dichtgeklapte Mac
 Routines draaien in de Claude-app op de Mac, en de LaunchAgent ook. Dichtgeklapt slaapt de Mac, tenzij `sudo pmset -a disablesleep 1` aanstaat (terug: `... 0`). Routines met Chrome (Vinted, Marktplaats, Instagram, Ahrefs) kunnen niet naar de cloud.
+
+## Telegram (gratis, tweerichting; sinds 01-12-2026)
+Zelfde wachtrij, ander kanaal. Eenmalig: maak in Telegram een bot via @BotFather, zet het token in `~/.omnivaleur/telegram-token.txt` (chmod 600), draai `python3.13 scripts/escaleren.py koppel` en stuur je bot een bericht (dat bewaart je chat-id in `escalatie.json`). Daarna `cp scripts/com.omnivaleur.telegram-luisteren.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.omnivaleur.telegram-luisteren.plist`.
+- Punten komen gebundeld in één bericht (zelfde regels als bellen, maar tot 8 per dag en 1 uur tussen berichten). Een reply op dat bericht, of losse tekst, is je antwoord: de punten worden `beantwoord` en er start een Claude-sessie die het uitvoert, de punten afhandelt en je één bericht stuurt. Onbeantwoord na 4 uur: een keer opnieuw.
+- `!opdracht` stuurt een losse opdracht (start een sessie zonder punt). `/status` toont de wachtrij.
+- Veiligheid: alleen de chat die met `koppel` is vastgelegd telt; berichten van anderen worden genegeerd. Het token staat buiten git. Wie jouw Telegram-account heeft, kan sessies starten (hooguit 10 per dag): zet Telegram op een toegangscode.
