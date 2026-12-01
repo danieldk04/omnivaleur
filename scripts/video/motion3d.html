@@ -27,9 +27,11 @@ html,body{margin:0;background:#000;overflow:hidden}
 #end .cta{position:absolute;left:50%;top:290px;transform:translateX(-50%);padding:22px 44px;border-radius:999px;background:#85edbc;color:#0a1936;font:900 46px/1 Montserrat;box-shadow:0 14px 40px rgba(0,0,0,.4);white-space:nowrap}
 #end .url{position:absolute;left:50%;top:386px;transform:translateX(-50%);font:900 34px Montserrat;color:#fff;-webkit-text-stroke:8px rgba(10,20,50,.9);paint-order:stroke fill}
 #end .share{position:absolute;left:50%;top:446px;transform:translateX(-50%);background:#ffd23f;color:#0a1936;padding:12px 26px;border-radius:999px;font:900 28px Montserrat;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#title{position:absolute;left:30px;right:30px;top:90px;text-align:center;font:italic 400 54px/1.15 Georgia,serif;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.7);opacity:0}#title em{color:#ff7a3d;font-style:italic}
+#end .tag{position:absolute;left:0;right:0;top:560px;text-align:center;font:900 60px Montserrat;color:#fff}#end .sub,#end .note{position:absolute;left:0;right:0;text-align:center;font:800 32px Montserrat;color:#fff;top:640px}#end .note{top:700px}
 #end>*{transform-origin:50% 50%}
 </style></head>
-<body><div id="stage"><canvas id="gl" width="720" height="1280"></canvas><div id="cctv"><div class="ts">11/20 03:14 AM</div><div class="rec">● REC</div><div class="cam">CAM 01 · FRONT DOOR</div></div><div id="vig"></div><div id="cap"></div>
-<div id="end"><div class="mk"><img src="assets/mark.png"><span>Omnivaleur</span></div><div class="cta">7 days free</div><div class="url">omnivaleur.com</div><div class="share">Send this to a seller</div></div></div>
+<body><div id="stage"><canvas id="gl" width="720" height="1280"></canvas><div id="cctv"><div class="ts">11/20 03:14 AM</div><div class="rec">● REC</div><div class="cam">CAM 01 · FRONT DOOR</div></div><div id="vig"></div><div id="title"></div><div id="cap"></div>
+<div id="end"><div class="mk"><img src="assets/mark.png"><span>Omnivaleur</span></div><div class="cta">7 days free</div><div class="url">omnivaleur.com</div><div class="tag"></div><div class="sub"></div><div class="note"></div><div class="share">Send this to a seller</div></div></div>
 <script>if(new URLSearchParams(location.search).get("lang")==="nl"){const q=x=>document.querySelector(x);q("#end .cta").textContent="7 dagen gratis";q("#end .url").textContent="omnivaleur.com/nl";q("#end .share").textContent="Stuur dit naar een verkoper";q("#cctv .cam").textContent="CAM 01 · VOORDEUR";}</script>
 <script type="module" src="./motion3d/engine.js"></script></body></html>

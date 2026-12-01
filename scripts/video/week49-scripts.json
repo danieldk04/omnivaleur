@@ -1,0 +1,73 @@
+{
+ "s-double-sale": {
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "lang": "en",
+  "model": "eleven_v3",
+  "stability": 0.3,
+  "lines": [
+   "[deadpan] You sold the hoodie on Vinted. Forty five euro. [smug] Then you put it on Marktplaats too.",
+   "[panicked] Two buyers. One hoodie. Both already paid.",
+   "[sad] Now it's midnight, and you're writing sorry messages.",
+   "[calm] Omnivaleur pulls it everywhere, the second it sells. [cheerful] Seven days free."
+  ]
+ },
+ "s-midnight-app4": {
+  "voice": "21m00Tcm4TlvDq8ikWAM",
+  "lang": "en",
+  "model": "eleven_v3",
+  "stability": 0.3,
+  "lines": [
+   "[tired] It's midnight, and you're still listing.",
+   "[sighs] Same photos. Same title. Fourth app tonight.",
+   "[hopeful] Now picture the same evening, with Omnivaleur.",
+   "[cheerful] You add it once, and it's live everywhere. Laptop closed. Seven days free."
+  ]
+ },
+ "s-five-hours": {
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "lang": "en",
+  "model": "eleven_v3",
+  "stability": 0.3,
+  "lines": [
+   "[matter-of-fact] Fifty items to list. Four apps, six minutes each.",
+   "[shocked] That's five hours of copy and paste.",
+   "[relieved] Omnivaleur does it in one tap.",
+   "[cheerful] Get your evening back. Seven days free."
+  ]
+ },
+ "s-level-up": {
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "lang": "en",
+  "model": "eleven_v3",
+  "stability": 0.3,
+  "lines": [
+   "[excited] Level one: list it on Vinted. Level two: Marktplaats. Level three: eBay.",
+   "[dramatic] Then comes the boss: four apps, one hoodie.",
+   "[playful] Or use the cheat code. You don't need four apps. List once, sell everywhere.",
+   "[cheerful] Seven days free."
+  ]
+ },
+ "s-case-closed": {
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "lang": "en",
+  "model": "eleven_v3",
+  "stability": 0.3,
+  "lines": [
+   "[noir, low voice] It was raining. The hoodie sat on one app, and nobody was looking.",
+   "[sad] Nobody ever looks on one app. That's the thing.",
+   "[confident] Then Omnivaleur put it everywhere.",
+   "[satisfied] Case closed. Seven days free."
+  ]
+ },
+ "s-tv-offer": {
+  "voice": "21m00Tcm4TlvDq8ikWAM",
+  "lang": "en",
+  "model": "eleven_v3",
+  "stability": 0.3,
+  "lines": [
+   "[infomercial, excited] Tired of listing the same hoodie four times?",
+   "[desperate] There's gotta be a better way.",
+   "[cheerful] Now there is. Save five hours. Omnivaleur lists everywhere. Only seven days free."
+  ]
+ }
+}
