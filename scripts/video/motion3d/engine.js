@@ -114,7 +114,7 @@ async function boot() {
     canvas.style.filter = sh.opts.filter || ''; stage.style.filter = '';
     drawCaption(T, !!sh.opts.nocap || (endT != null && T >= endT));
     const titleEl = document.getElementById('title'); let tt = titles.find(x => T >= x[0] && T < x[1]);
-    if (tt) { if (titleEl.dataset.k !== String(tt[0])) { titleEl.dataset.k = String(tt[0]); titleEl.innerHTML = tt[2]; } const a = prog(T, tt[0], tt[0] + .35, E.lin) * (1 - prog(T, tt[1] - .25, tt[1], E.lin)); titleEl.style.opacity = a; titleEl.style.transform = `translateY(${(1 - a) * 14}px)`; } else titleEl.style.opacity = 0;
+    if (tt && titleEl) { if (titleEl.dataset.k !== String(tt[0])) { titleEl.dataset.k = String(tt[0]); titleEl.innerHTML = tt[2]; } const a = prog(T, tt[0], tt[0] + .35, E.lin) * (1 - prog(T, tt[1] - .25, tt[1], E.lin)); titleEl.style.opacity = a; titleEl.style.transform = `translateY(${(1 - a) * 14}px)`; } else if (titleEl) titleEl.style.opacity = 0;
     if (endT != null && T >= endT - .05) {
       endEl.style.display = 'block'; endEl.classList.toggle('flat', !!endO.flat); endEl.style.background = endO.flat ? `rgba(253,241,227,${prog(T, endT - .05, endT + .3, E.lin)})` : '';
       const kids = [...endEl.children]; const tag = endEl.querySelector('.tag'), sub = endEl.querySelector('.sub'), note = endEl.querySelector('.note'), share = endEl.querySelector('.share');
