@@ -2,6 +2,22 @@
 
 Bijgehouden door de wekelijkse routine `docs/routines/social-videos.md`. Nieuwste bovenaan.
 
+## Week 49, dinsdag 01-12-2026 (automatische run): meting van de 3D-ronde, geen nieuwe video's
+Gemeten via de Schedchie-connector (Chrome was niet verbonden; `list_connected_browsers` gaf een lege lijst). Er is geen `~/.omnivaleur/schedchie-key.txt`, de connector werkt wel.
+Geplaatst op het Omnivaleur-account (EN) 25-27 november, alle zes platforms, vier video's:
+| Video (bijschrift) | Geplaatst | Instagram likes | TikTok views | YouTube | Opmerking |
+|---|---|---|---|---|---|
+| "Be like Kevin dude" (C real-kevin, 41 s) | 25-11 | 0 | 0 | 0 per post | Daniels nummer 1: scoort laagst |
+| "Great now the whole world is mad at you... or?" | 25-11 | 4 | 0 (kijktijd 1,8 s, retentie 0% vanaf sec. 2) | 0 | stijl A/B: mapping niet meer te herleiden (txt-bestanden zijn weg) |
+| "Don't be that guy" | 26-11 | 5 | 0 | 0 | idem |
+| "Make every listing scan-once..." (D ticket-doorman, 31 s) | 27-11 | 2 | 0 | 0 | |
+Totaal: Instagram 176 volgers (-1 in 10 dagen), YouTube 32 (0), TikTok 21 (0), Threads 14, Bluesky 8, Pinterest 0. Alle zes EN-accounts samen 7 volgers erbij in 10 dagen, waarvan niets aan deze video's toe te schrijven. TikTok: 7 views in totaal in de week, Threads 11, Pinterest 0.
+Conclusie: de 3D-ronde haalde bijna niets (n=4, elk onder 10 interacties), dus geen stijl wint en Daniels smaakvolgorde (C, B, A) is niet te bevestigen of te weerleggen. Wel: C scoorde als enige 0 likes. Niet harder trekken dan dat.
+Meetgaten: Instagram geeft alleen likes en reacties (scope `instagram_business_manage_insights` ontbreekt: Schedchie vraagt een heraansluiting van het Instagram-account); YouTube-views per post staan op 0 terwijl het kanaal 161 views in de week had (vooral zoekverkeer naar oude "polo ralph lauren hoodie"-video's, 142 van 161), dus de per-postcijfers zijn onbetrouwbaar; TikTok vertraagt 24-48 uur. Aanmeldingen per platform en dag (GA4, Supabase) niet gedraaid in deze run.
+**Het opvallende signaal zit bij de NL-accounts (Daniels `Danieldevs`, groep Omnivaleur NL):** YouTube Shorts "Hoe mijn avonden eruit zagen voordat ik dit ontdekte... 😂" (20 s, geplaatst 27-11 17:00) kreeg 1.432 weergaven en 16 likes, NL-YouTube samen 2.571 weergaven en +5 abonnees; Instagram NL 379 weergaven (beste reel 129 views, 1 bewaard). Dat is een orde van grootte meer dan alle EN-video's samen. Hypothese (nog n=1 tot 3): korte NL-video's van ongeveer 20 s met menselijke ontstaansverhaal-haak doen het beter dan lange 3D-storytime (30-41 s) in het Engels op een account met 176 volgers. Past ook bij de lengteregel (19-26 s).
+Besluit: deze run geen nieuwe 3D-video's gemaakt. Redenen: (1) geen Chrome, dus geen verse dashboardbeelden, geen trendronde en geen TikTok Studio; (2) de 3D-stijl heeft geen enkel signaal gegeven, nog drie van dat soort erbij is meer van hetzelfde zonder leerwaarde; (3) ik kan de stem niet beluisteren. Volgende run (08-12): eerst NL-routine (`docs/routines/social-videos-nl.md`) en de 20 s-vorm als winnaar behandelen, EN-video's alleen in die lengte en met die haak als test.
+Trendronde (Stap 2b en 3.3) niet gedraaid, ook niet de voorbeeldaccounts: vereist Chrome. Aantal per week: week 48 was 4 EN video's plus 3 NL; het EN-gemiddelde per video is ~0, dus aantal is niet de beperking.
+
 ## Week 48, 24-11-2026 (nacht): variatie-ronde
 Daniel: de eerste storytime-ronde was te veel dezelfde kamer en hetzelfde tempo. Ronde 2 (bestandsnaam -v2): eigen omgeving per video (verlopen-nl strand en straat, margin-3 keuken en postkantoor, stale-17 zolder, import-200 magazijn; twee-kopers-nl blijft de gestapelde kamers), ander personage per video, en camerasneden (`cam()` in engine.js: close-up op het gezicht bij reacties, wijd bij uitleg, om de 1,5 tot 3 seconden). Nog niet gedaan: echt verschillende verhaalvormen buiten de kamer (achtervolging, wedstrijd, tijdsprong), en een sneller montage-ritme met meerdere shots per zin. Volgende stap als Daniel wil: eerst 2 winnaars kiezen na het plaatsen, dan die haak herhalen in nieuwe omgevingen.
 

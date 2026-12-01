@@ -20417,3 +20417,7 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 
 ## 01-12-2026: platformcontrole (geplande taak)
 - Niet gedraaid: Claude in Chrome niet verbonden (list_connected_browsers gaf een lege lijst, twee pogingen). Geen Vinted, Marktplaats of 2dehands gecontroleerd, geen uitslag bewaard. Eerdere ronde in team-notes: 27-11; 28 tot 30-11 staan hier niet, dus mogelijk meerdere dagen gemist. Volgende ronde vanzelf.
+
+## 01-12-2026: social video's, meting 3D-ronde (Claude, geplande taak)
+- Via Schedchie-connector gemeten: de vier EN-video's van 25-27-11 haalden samen 11 likes op Instagram, 7 TikTok-views, geen YouTube-post met views; geen stijl wint, Kevin (Daniels favoriet) 0 likes. NL-account Danieldevs: een 20 s YouTube Short 1.432 views. Geen nieuwe video's gemaakt (Chrome niet verbonden, geen leersignaal in 3D). Details in docs/social-video-leerlog.md. Open: Instagram in Schedchie opnieuw koppelen voor bereik en views.
+
