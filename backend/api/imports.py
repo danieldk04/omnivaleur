@@ -3552,6 +3552,11 @@ async def bulk_import_candidates(body: dict = None, user_id: str = Depends(requi
         its = fetch_all(lambda: db.table("items")
                         .select("id,title,price,brand,sku,created_at").eq("user_id", user_id))
         by_id, by_platform, verkocht = _listing_index(db, its)
+        # Verlopen sessies van andere verkopers opruimen: anders bleef de
+        # voorraadlijst van iedereen die ooit importeerde in het geheugen staan.
+        _nu = _time_mod.monotonic()
+        for _uid in [u for u, e in _BULK_IMPORT_CACHE.items() if _nu - e["ts"] >= _CACHE_TTL_S]:
+            _BULK_IMPORT_CACHE.pop(_uid, None)
         _BULK_IMPORT_CACHE[user_id] = {
             "items": its, "by_id": by_id, "by_platform": by_platform,
             "verkocht": verkocht, "ts": _time_mod.monotonic(),

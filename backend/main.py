@@ -1,3 +1,7 @@
+# Eerst, voor er een werkdraad bestaat: zie backend/geheugen.py.
+from backend.geheugen import beperk_arenas, trim_lus
+beperk_arenas(2)
+
 import hashlib
 import logging
 import os
@@ -39,7 +43,9 @@ async def lifespan(app: FastAPI):
         ThreadPoolExecutor(max_workers=48, thread_name_prefix="supabase")
     )
     start_scheduler()
+    trimtaak = asyncio.create_task(trim_lus())
     yield
+    trimtaak.cancel()
     stop_scheduler()
 
 
