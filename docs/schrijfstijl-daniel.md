@@ -51,10 +51,11 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - Hij voegt vooraan een eigen zin toe die uitlegt waarom hij mailt ("zag dat er bij jou plaatsingen misgingen", "even ter opvolging").
 - Bij een uitleg geeft hij een reden in plaats van een extra instructie ("Op deze manier voorkom je dat plaatsingen vastlopen").
 - Versievoorbehoud bij technische uitleg ("afhankelijk welke versie je hebt"); "daar ben ik nu mee bezig" i.p.v. "daar kijk ik naar".
-- "dan kijk ik met je mee" als slot bij uitstel of afwijzing (5x, neigt naar vaste regel); "m.b.t." en "n.a.v." gebruikt hij zelf.
+- "dan kijk ik met je mee" als slot bij uitstel of afwijzing (6x, neigt naar vaste regel); "m.b.t." en "n.a.v." gebruikt hij zelf.
 - "Dank" i.p.v. "Thanks" in een Nederlandse mail; "Eerlijk is eerlijk:" mag hij zelf gebruiken bij een trage functie.
 - Opvolging na reparatie: ":)" mag als het goed nieuws is, nooit bij de foutzin zelf.
 - Bij een bevestigde afspraak schrapt hij uitleg over een niet-ondersteund kanaal en de planlink: alleen bedanken, opsommen wat doorgenomen wordt, "tot woensdag!" (1x). Afsluiting "Fijne avond (verder)!" mag voor de groet (2x). Bij een nee: "Dankjewel voor je reactie", "Dat snap ik helemaal", succeswens, kort "Omnivaleur opzoeken" als open deur met ":)" (1x).
+- Hij schrapt een ongevraagde beperking uit een uitleg ('verkoop in de winkel kan nog niet automatisch', 1x) en een opener "precies ... bedankt" (1x); bij een videolink voegt hij zelf een slot toe als het concept eindigt op de link ("Laat me weten wat je ervan vindt ... :)").
 - Of hij bij technische mails liever kort of volledig is; welke woorden hij nooit gebruikt.
 
 ## Logboek van de routine
@@ -69,3 +70,4 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - 27-11-2026: Gekeken: 127 mails in Verzonden (laatste 3 dagen), 30 van Daniel, 19 al verwerkt; 10 nieuw, 7 met concept. Nieuw: genummerde en sterretjeslijsten weer losse alinea's (4e keer), "kan nog niet" i.p.v. "kan niet" (2x), ":)" in vriendelijke context, onder Nog te leren.
 - 29-11-2026: Gekeken: 164 mails in Verzonden (laatste 3 dagen), 18 van Daniel, 10 al verwerkt; 8 nieuw, 6 met concept (2 niet vergelijkbaar). Nieuw: tijdsaanhef met voornaam bij uitleg (5e keer), lijsten weer alinea's (6e keer), Google Meet i.p.v. Calendly bij twijfelende klant (1x, onder Nog te leren).
 - 30-11-2026: Gekeken: 172 mails in Verzonden (laatste 3 dagen), 13 van Daniel, 8 al verwerkt; 5 nieuw, 2 met concept (1 niet vergelijkbaar, ander onderwerp). Nieuw: afspraakbevestiging zonder kanaaluitleg of planlink, "Fijne avond"-slot (onder Nog te leren).
+- 01-12-2026: Gekeken: 165 mails in Verzonden (laatste 3 dagen), 21 van Daniel, 12 al verwerkt; 8 nieuw, 2 met concept. Nieuw: ongevraagde beperking geschrapt en slot na videolink toegevoegd (1x, onder Nog te leren), "kijk ik met je mee" nu 6x.
