@@ -43,6 +43,13 @@ TERMEN = [
     "tweedehands luxe tassen online", "vintage sportkleding webshop",
     "verzamelkaarten en retro games webshop", "vintage munten en postzegels webshop",
     "tweedehands modelauto's webshop", "vintage jurken webshop",
+    "vintage meubels webshop", "tweedehands fietsen onderdelen webshop",
+    "vintage camera's analoog webshop", "tweedehands muziekinstrumenten webshop",
+    "vintage posters en prenten webshop", "retro keukenspullen webshop",
+    "tweedehands dameskleding webshop", "tweedehands herenkleding webshop",
+    "vintage militaria en workwear webshop", "tweedehands lego en speelgoed webshop",
+    "vintage tassen en accessoires webshop", "tweedehands elektronica refurbished webshop",
+    "antieke klokken en horloges webshop", "vintage glaswerk en kristal webshop",
 ]
 STEDEN = ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groningen", "Tilburg",
           "Almere", "Breda", "Nijmegen", "Arnhem", "Haarlem", "Enschede", "Apeldoorn",
@@ -50,9 +57,15 @@ STEDEN = ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groning
           "Deventer", "Delft", "Alkmaar", "Leeuwarden", "Den Bosch", "Venlo", "Roermond",
           "Haarlemmermeer", "Gouda", "Hilversum", "Antwerpen", "Gent", "Brussel", "Brugge",
           "Leuven", "Mechelen", "Hasselt", "Kortrijk", "Oostende", "Aalst", "Sint-Niklaas",
-          "Genk", "Turnhout", "Luik", "Namen"]
+          "Genk", "Turnhout", "Luik", "Namen",
+          "Heerlen", "Sittard", "Helmond", "Oss", "Bergen op Zoom", "Middelburg", "Vlissingen",
+          "Assen", "Emmen", "Harlingen", "Kampen", "Zutphen", "Ede", "Wageningen", "Veenendaal",
+          "Amstelveen", "Purmerend", "Hoorn", "Zaandam", "Schiedam", "Vlaardingen", "Gorinchem",
+          "Tiel", "Woerden", "Bussum", "Naarden", "Waregem", "Roeselare", "Ieper", "Lier",
+          "Dendermonde", "Tongeren", "Sint-Truiden", "Verviers", "Charleroi", "Bergen Mons"]
 STAD_TERMEN = ["vintage winkel {s}", "tweedehands kledingwinkel {s}", "antiekwinkel {s}",
-               "tweedehands sieraden winkel {s}", "brocante winkel {s}"]
+               "tweedehands sieraden winkel {s}", "brocante winkel {s}",
+               "vintage kleding {s}", "tweedehands designer {s}", "kringloop vintage boutique {s}"]
 BLOK_DOMEINEN = re.compile(
     r"marktplaats|2dehands|vinted|ebay|bol\.com|amazon|etsy|facebook|instagram|"
     r"pinterest|youtube|wikipedia|tiktok|linkedin|reddit|catawiki|vindz|kringloop|"
