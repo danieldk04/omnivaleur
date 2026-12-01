@@ -55,3 +55,5 @@ verkopers met een publiek en een sterker aanbod.
 
 30-11 | Instagram #resellernederland (Chrome) | vintage-reseller (vintagebyadinda, 295) | klein | DM | ~20:31 | 56 | open
 - 30-11 20:31, op Daniels "draai toch" na 19:00 (bewuste afwijking van de venstertijd): DM aan vintagebyadinda verstuurd, na controle dat het profiel "Volgen" toont (Daniel volgt niet) en de chat leeg was. Dagtotaal 10 (2 mail, 8 DM). Eerst versturen, dan loggen.
+
+- 01-12 run 10:30: reactieronde gedaan. Geen nieuwe affiliate-reacties in Zoho (inbox sinds 29-11: alleen klant- en leadantwoorden), geen bounces of klachten. Niets verstuurd: Claude in Chrome toont Instagram als uitgelogd (loginpagina), dus de DM-check en de hashtagverkenning van stap 1b kunnen niet; regel is dan niet mailen en niet DM'en. Inloggen doe ik niet zelf. Dagtotaal 0 van 8. Stand: 10 benaderd, 1 ja, 9 open. Opvolging vintagebyadinda niet nodig (al gedaan). Volgende run 13:30: opnieuw Chrome-sessie checken; zo niet, alleen Zoho-reactieronde.
