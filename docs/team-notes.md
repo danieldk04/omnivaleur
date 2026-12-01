@@ -20421,3 +20421,7 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 ## 01-12-2026: social video's, meting 3D-ronde (Claude, geplande taak)
 - Via Schedchie-connector gemeten: de vier EN-video's van 25-27-11 haalden samen 11 likes op Instagram, 7 TikTok-views, geen YouTube-post met views; geen stijl wint, Kevin (Daniels favoriet) 0 likes. NL-account Danieldevs: een 20 s YouTube Short 1.432 views. Geen nieuwe video's gemaakt (Chrome niet verbonden, geen leersignaal in 3D). Details in docs/social-video-leerlog.md. Open: Instagram in Schedchie opnieuw koppelen voor bereik en views.
 
+
+## 01-12-2026: Kosten en doelen maandronde (geplande taak, Claude)
+- Kosten Omnivaleur EUR 96,56 per maand (was 84,38): Railway USD 18,91 (was 15,46) en Anthropic omnivaleur-2 USD 14,72 in 30 dagen plus btw (piek 17 en 18 nov). Revaleur EUR 75,12 (was 76,52). Gemeten via Railway, Supabase en Anthropic Console; Cloudflare (R2 stond op 7,97 van 10 GB, nog nakijken), Apify, Resend, Stripe, Hostinger en Claude Pro niet opnieuw gemeten. Geen bunq-export in Downloads: totaal niet tegen bunq gecontroleerd.
+- Doelen: 13 betalende klanten, winst ongeveer EUR 345 per maand tegen pad 423: ACHTER (min 78). Revaleur-winst gemiddeld sep-nov 309,52.
