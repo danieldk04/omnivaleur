@@ -1,0 +1,199 @@
+{
+ "clay-double": {
+  "v": "adam",
+  "style": "claymation stop-motion, handmade clay, fingerprint texture, warm soft studio light",
+  "who": "a clay character, a young man with messy brown hair and a blue hoodie",
+  "lines": [
+   "[deadpan] You sold the hoodie on Vinted. Forty five euro. [smug] Then you put it on Marktplaats too.",
+   "[panicked] Two buyers. One hoodie. Both already paid.",
+   "[sad] Now it's midnight, and you're writing sorry messages.",
+   "[calm] Omnivaleur pulls it everywhere, the second it sells. [cheerful] Seven days free."
+  ],
+  "shots": [
+   [
+    "^sold",
+    "proudly holding up a folded blue hoodie in a tiny clay bedroom"
+   ],
+   [
+    "^Marktplaats",
+    "typing happily on a laptop, a clay phone beside him"
+   ],
+   [
+    "^Two",
+    "two angry clay buyers at a door each pulling one end of the same blue hoodie"
+   ],
+   [
+    "^midnight",
+    "hunched at a desk at night typing apologies, tired eyes, moon in the window"
+   ],
+   [
+    "^pulls",
+    "relieved, arms up in a bright clay room, hoodie floating above, happy"
+   ]
+  ]
+ },
+ "anime-midnight": {
+  "v": "rachel",
+  "style": "soft anime film style, Studio Ghibli inspired watercolor background, gentle light, detailed",
+  "who": "an anime girl with a short dark bob and a pink sweater",
+  "lines": [
+   "[tired] It's midnight, and you're still listing.",
+   "[sighs] Same photos. Same title. Fourth app tonight.",
+   "[hopeful] Now picture the same evening, with Omnivaleur.",
+   "[cheerful] You add it once, and it's live everywhere. Laptop closed. Seven days free."
+  ],
+  "shots": [
+   [
+    "^midnight",
+    "sitting at a desk by a window at night, laptop glow, city lights outside"
+   ],
+   [
+    "^Same",
+    "close up of her tired face lit by the laptop screen, clock showing 12:40"
+   ],
+   [
+    "^Fourth",
+    "surrounded by floating marketplace app windows, overwhelmed"
+   ],
+   [
+    "^Now",
+    "relaxed with a cup of tea, golden evening light, laptop closed"
+   ],
+   [
+    "^closed",
+    "smiling, stretching arms, warm sunset window"
+   ]
+  ]
+ },
+ "vector-fivehours": {
+  "v": "george",
+  "style": "flat vector illustration, bold shapes, limited color palette, clean geometric, motion graphics style",
+  "who": "a flat vector man with dark skin, a beanie and a green jacket",
+  "lines": [
+   "[matter-of-fact] Fifty items to list. Four apps, six minutes each.",
+   "[shocked] That's five hours of copy and paste.",
+   "[relieved] Omnivaleur does it in one tap.",
+   "[cheerful] Get your evening back. Seven days free."
+  ],
+  "shots": [
+   [
+    "^Fifty",
+    "standing next to a huge pile of fifty clothing items, flat vector"
+   ],
+   [
+    "^Four",
+    "four plain empty colored rounded squares in a row, each with a small clock showing six minutes, no logos, no letters"
+   ],
+   [
+    "^five",
+    "a giant clock showing five hours with a tiny exhausted man under it"
+   ],
+   [
+    "^Omnivaleur",
+    "tapping one big button on a phone and four marketplace logos light up"
+   ],
+   [
+    "^evening",
+    "relaxing on a sofa in the evening, a book, a happy cat"
+   ]
+  ]
+ },
+ "comic-case": {
+  "v": "george",
+  "style": "gritty graphic novel comic book art, ink outlines, halftone shading, dramatic high contrast, limited muted palette",
+  "who": "a detective in a trench coat and hat",
+  "lines": [
+   "[noir, low voice] It was raining. The hoodie sat on one app, and nobody was looking.",
+   "[sad] Nobody ever looks on one app. That's the thing.",
+   "[confident] Then Omnivaleur put it everywhere.",
+   "[satisfied] Case closed. Seven days free."
+  ],
+  "shots": [
+   [
+    "^rain",
+    "a detective looking out a rainy window of a dark office, neon sign"
+   ],
+   [
+    "^one",
+    "a lonely blue hoodie on a single glowing screen in an empty room"
+   ],
+   [
+    "^nobody",
+    "the detective shaking his head, empty street behind him"
+   ],
+   [
+    "^Omnivaleur",
+    "the hoodie appearing on many glowing screens across the city"
+   ],
+   [
+    "^closed",
+    "the detective lighting a cigarette-free smile, case file stamped CLOSED"
+   ]
+  ]
+ },
+ "storybook-level": {
+  "v": "bella",
+  "style": "warm children's storybook watercolor illustration, soft textured paper, cozy colors",
+  "who": "a small fox in a green scarf",
+  "lines": [
+   "[excited] Level one: list it on Vinted. Level two: Marktplaats. Level three: eBay.",
+   "[dramatic] Then comes the boss: four apps, one hoodie.",
+   "[playful] Or use the cheat code. You don't need four apps. List once, sell everywhere.",
+   "[cheerful] Seven days free."
+  ],
+  "shots": [
+   [
+    "^Level",
+    "the fox climbing a first wooden stair, a sign saying Level 1"
+   ],
+   [
+    "^two",
+    "the fox higher on stairs with sign Level 2"
+   ],
+   [
+    "^boss",
+    "a huge four-armed monster made of app windows blocking the path"
+   ],
+   [
+    "^cheat",
+    "the fox pressing a glowing golden button, monster melting into sparkles"
+   ],
+   [
+    "^seven",
+    "the fox on a hilltop at sunrise waving"
+   ]
+  ]
+ },
+ "pixar-hoodie": {
+  "v": "rachel",
+  "style": "Pixar-style 3D animated film render, soft cinematic lighting, expressive, high quality",
+  "who": "a cheerful young woman with curly hair and a yellow raincoat",
+  "lines": [
+   "[infomercial, excited] Tired of listing the same hoodie four times?",
+   "[desperate] There's gotta be a better way.",
+   "[cheerful] Now there is. Save five hours. Omnivaleur lists everywhere. Only seven days free."
+  ],
+  "shots": [
+   [
+    "^tired",
+    "exhausted at a messy desk full of clothes and four laptops"
+   ],
+   [
+    "^better",
+    "looking up hopefully, a light bulb above her head"
+   ],
+   [
+    "^Now",
+    "happily clicking one laptop, marketplace icons flying out of the screen like butterflies"
+   ],
+   [
+    "^Save",
+    "relaxing at a beach with a laptop closed"
+   ],
+   [
+    "^Omnivaleur",
+    "big smile, thumbs up, bright colors"
+   ]
+  ]
+ }
+}
