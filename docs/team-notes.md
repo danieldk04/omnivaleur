@@ -20471,3 +20471,9 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 - Gebouwd: `scripts/escaleren.py` (wachtrij, bundelen in één gesprek, stiltetijd 22:00-07:30, max 3 per dag, waakhond voor vastlopers en routines die niet begonnen), `docs/routines/schema.json`, LaunchAgent `com.omnivaleur.escaleren` (elke 10 min, draait), hartslagregel toegevoegd aan de 20 Omnivaleur-taken op Daniels account (tweede account: zelf toevoegen, zie docs/escalatie.md). 13 tests groen.
 - Nog niet live bellen: de ElevenLabs-sleutel heeft alleen TTS (convai geeft 401), en er is nog geen Twilio-nummer. Zonder `~/.omnivaleur/escalatie.json` doet `tik` alles behalve bellen.
 - Dichtgeklapte Mac: slaapt, tenzij `sudo pmset -a disablesleep 1`. Chrome-routines kunnen niet naar de cloud.
+
+## 01-12-2026: Onboarding nieuwe klanten (ochtend 2, Claude, geplande taak)
+- Vijf klanten in hun eerste week, geen vrienden via een klant. Niets gerepareerd, geen mailtje verstuurd. Web Store en repo allebei 1.0.438.
+- CREATOR Charlotte (ilikejesss@gmail.com, 2baf64b0): abonnement staat nu op complimentary (niet door deze ronde gezet), nog geen extensie, nul artikelen. Daniel had 30-11 contact, dus geen mailtje.
+- chriskeijsers@hotmail.com (1f331225): geen extensie, nul artikelen, introductiemail van 30-11 12:44 nog binnen 44 uur. karaoke-jo (proef eindigt 02-12 17:19) en allesistekoop1 (proef 02-12 12:00): extensie stil sinds 26/27-11, geen betaalmethode, ongewijzigd. vgam: mail nooit bevestigd.
+- Tempo-meting niet gedraaid (dinsdag). Postvak in het mailrapport: timed out.
