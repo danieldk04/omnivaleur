@@ -332,20 +332,27 @@ def bel_uit(cfg: dict, tekst: str, aantal: int, http=_http) -> str:
     return uit["conversation_id"]
 
 
-def _tg(methode: str, body: dict, http=None) -> dict:
+def _tg(methode: str, body: dict, http=None, timeout: int = 70) -> dict:
     """Telegram-aanroep. Het token staat in ~/.omnivaleur/telegram-token.txt (nooit in git of logs)."""
     token = Path(os.path.expanduser(os.environ.get("TELEGRAM_TOKEN_BESTAND", "~/.omnivaleur/telegram-token.txt"))).read_text().strip()
     url = f"https://api.telegram.org/bot{token}/{methode}"
     if http:
         return http("POST", url, token, body)
     req = urllib.request.Request(url, method="POST", headers={"Content-Type": "application/json"}, data=json.dumps(body).encode())
-    with urllib.request.urlopen(req, timeout=70) as r:
-        return json.loads(r.read())
+    # Telegram heeft meerdere adressen en een daarvan hangt soms: kort wachten en opnieuw proberen (11:46 zat een melding vast).
+    for poging in range(3 if timeout < 60 else 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except (urllib.error.URLError, OSError):
+            if poging >= 2 or timeout >= 60:
+                raise
+            time.sleep(2)
 
 
 def stuur(cfg: dict, tekst: str, http=None) -> int:
     """Eén bericht aan Daniel. Geeft het message_id (nodig om antwoorden te herkennen)."""
-    uit = _tg("sendMessage", {"chat_id": cfg["telegram_chat_id"], "text": tekst[:4000]}, http)
+    uit = _tg("sendMessage", {"chat_id": cfg["telegram_chat_id"], "text": tekst[:4000]}, http, timeout=15)
     if not uit.get("ok"):
         raise RuntimeError(f"telegram: {uit}")
     return uit["result"]["message_id"]
@@ -639,6 +646,9 @@ def verwerk_bericht(upd: dict, cfg: dict, http=None, start=start_sessie) -> str:
         opdracht = (f"Je werkt voor Daniel aan Omnivaleur in {REPO}. Lees CLAUDE.md. Daniel stuurde via Telegram deze opdracht:\n"
                     f"{tekst.lstrip('!').strip()}\n\nVoer hem uit en werk alles bij wat CLAUDE.md vraagt. Je voortgang gaat vanzelf live naar Daniel. "
                     f"Eindig met 1 tot 3 zinnen: wat deed je precies en wat is de uitkomst (of waar zit je vast).")
+    if not mijn and not tekst.startswith("!") and len(tekst.split()) <= 3:
+        stuur(cfg, "Er staat niets open om op te antwoorden. Wil je een opdracht geven, zet dan ! voor je bericht (bijvoorbeeld !kijk naar de leads).", http)
+        return "niets open"
     gestart = start(opdracht, {"antwoord": tekst.lstrip("!").strip(), "punten": [
         {"bron": p["bron"], "sleutel": p["sleutel"], "tekst": p["tekst"], "aantal": p["aantal"]} for p in mijn]})
     if not gestart:  # gestart: de sessie meldt zichzelf met "Gestart"

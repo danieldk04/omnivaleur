@@ -260,3 +260,10 @@ def test_draai_meldt_start_voortgang_en_eind(E, tmp_path, monkeypatch):
     assert teksten[0].startswith("▶ Gestart") and "r1" in teksten[0]
     assert any("routine stoppen" in t for t in teksten)
     assert teksten[-1].startswith("✔ Klaar") and "Gestopt en herstart" in teksten[-1]
+
+
+def test_kort_ja_zonder_open_punt_start_geen_sessie(tg):
+    sessies = []
+    upd = {"message": {"chat": {"id": 42}, "text": "ja"}}
+    assert tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o, i=None: sessies.append(o)) == "niets open"
+    assert not sessies
