@@ -4,9 +4,31 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ---
 
+## -Users-danieldekoning-Downloads / feedback-klantronde-kritisch-op-platform
+
+*30-11-2026*
+
+Daniel (29-11-2026): de klantfoutenronde moet verder kijken dan het Omnivaleur-formulier: ook de dashboards en listings op Vinted, Marktplaats of tweedehands zelf. Staat de listing goed, in de juiste categorie, juiste kleur, enzovoort. Fouten die in de ronde van die dag zichtbaar werden, horen daarbij.
+
+**Why:** een formulier dat klopt zegt niets als de plaatsing op het platform fout staat; de klant merkt dat.
+**How to apply:** neem per klant de echte listing op het platform door en vergelijk met de invoer; herstel zelf wat kan. Zie [[feedback-maximale-autonomie]].
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-geen-dubbel-benaderen
+
+*30-11-2026*
+
+Daniel (29-11-2026): een routine mag niemand opnieuw benaderen die hij al via een ander kanaal gesproken heeft, bijvoorbeeld Tiffany van Geldkwebbel, met wie hij al via Instagram contact had. Hij noemde dit "dodelijk" als het misgaat.
+
+**Why:** dubbel contact oogt amateuristisch en kan een lead of creator kosten.
+**How to apply:** vergelijk elke nieuwe lead of creator eerst over alle kanalen heen (Instagram-gesprekken, Zoho Mail verzonden, de outreach-sheet) voordat je iets klaarzet. Zie [[project-creator-outreach-70-procent]] en [[feedback-klantmail-niet-afraden]].
+
+---
+
 ## -Users-danieldekoning-Downloads / feedback-maximale-autonomie
 
-*29-11-2026*
+*30-11-2026*
 
 Daniel (24-11-2026, meerdere sessies): "doe alles maximaal wat je voor mij kan doen, alleen de essentiële dingen voor mij", "je mag alles testen, ook op mijn PC", doel is zekerheid richting 100% en geen actiepunten meer voor hem. Bij een voorgesteld actiepunt dat Claude zelf kon uitvoeren zei hij gewoon "doe dit voor me".
 
@@ -19,6 +41,21 @@ Aanvulling 26-11-2026 (BTW/OSS-routines): bij routines altijd 100% zeker zijn; w
 Aanvulling 27-11-2026 (klantmailconcepten): bij een concept dat hij nog niet verstuurd heeft vraagt hij expliciet "check met 1000% zekerheid", bijvoorbeeld of een koppeling of export van een extern pakket (zoals ShopFactory) echt bestaat. Zoek dat zelf uit in documentatie en bron, voer pas daarna het concept aan, en bewaar geen aannames als feit.
 
 Aanvulling 28-11-2026: bij openstaande punten (mislukte Vinted-plaatsingen, klantfouten, Stripe-instelling) zegt hij "fix alles met 1000% zekerheid, je mag mn pc besturen"; alle openstaande punten oplossen tot er geen meer zijn.
+
+Aanvulling 29-11-2026 (leadgeneratie): "doe wat je aanraadt, escaleer niet meer naar mij tenzij je echt niet meer weet wat je moet doen". Geldt voor het zoeken naar betrouwbare, relevante leads (digitale aanwezigheid of marktplaatsen). Daniel gaf ook toestemming om zijn pc te besturen (Instagram, mail, forums verkennen) om meer mensen te benaderen.
+
+---
+
+## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
+
+*30-11-2026*
+
+Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
+
+**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
+**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
+
+Aanvulling 29-11-2026: de aanbieding is 70% commissie de eerste 3 maanden, daarna 30% (hoger bij meer aangedragen accounts of een grotere creator). De routine moet automatisch en autonoom lopen: zoeken via mail, alle socialmediakanalen en andere plekken met creators met bereik, mikken op de hoogste kans op een ja, en leren van hoe mensen op mails reageren. Technisch verfijnen kan later; eerst mensen benaderen.
 
 ---
 
@@ -85,17 +122,6 @@ Daniel (27-11-2026): revaleur.com draait op Shopify voor ca. €28/maand en leve
 Daniel plakte op 27-11-2026 in een Omnivaleur-sessie een Gemini-API-sleutel in de chat (waarde hier bewust niet bewaard). Omdat hij in een transcript staat, hoort hij geroteerd te worden zodra dat kan.
 
 **How to apply:** vraag bij gelegenheid of de sleutel al vervangen is; sla sleutels nooit in geheugen op, alleen in het daarvoor bedoelde sleutelbestand buiten git.
-
----
-
-## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
-
-*27-11-2026*
-
-Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
-
-**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
-**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
 
 ---
 

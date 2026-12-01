@@ -20425,3 +20425,6 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 ## 01-12-2026: Kosten en doelen maandronde (geplande taak, Claude)
 - Kosten Omnivaleur EUR 96,56 per maand (was 84,38): Railway USD 18,91 (was 15,46) en Anthropic omnivaleur-2 USD 14,72 in 30 dagen plus btw (piek 17 en 18 nov). Revaleur EUR 75,12 (was 76,52). Gemeten via Railway, Supabase en Anthropic Console; Cloudflare (R2 stond op 7,97 van 10 GB, nog nakijken), Apify, Resend, Stripe, Hostinger en Claude Pro niet opnieuw gemeten. Geen bunq-export in Downloads: totaal niet tegen bunq gecontroleerd.
 - Doelen: 13 betalende klanten, winst ongeveer EUR 345 per maand tegen pad 423: ACHTER (min 78). Revaleur-winst gemiddeld sep-nov 309,52.
+
+## 01-12-2026: Kennisoverdracht ochtend (Claude, geplande taak)
+- overdracht.md bijgewerkt (Aanvulling 01-12), bijlagen gelijk (niets gewijzigd), kennisbank geëxporteerd, server 8860370e, extensie 1.0.438.
