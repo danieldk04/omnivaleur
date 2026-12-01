@@ -20455,3 +20455,8 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 
 ## 01-12-2026: Leadgen aanvullen (geplande taak, Claude)
 - Wachtrij voor 0, na 3 (onder 40). Marktplaats +2, 2dehands +0, Serper-webshops 0 geschikt, stedenronde +1 (la-garderobe.nl). Bronnen zijn leeg: 609 nieuwe domeinen in de stedenronde leverden 1 lead op. Extra bron nog niet gevonden; volgende stap blijft nieuwe niches/kleinere steden in `TERMEN`/`STAD_TERMEN` van `scripts/leadgen_serper.py` (niet gedaan in deze taak). Koude-mailronde: laatste 24 uur gedraaid (schedule-run 01-12 08:52 UTC loopt, 30-11 18:41 geslaagd), geen gat, geen seintje nodig.
+
+## 01-12-2026: controle revaleur-domeinoverdracht-dagelijks (Claude, geplande taak)
+- RDAP revaleur.com: nog "pending transfer", registrar Tucows, laatst gewijzigd 27-11 15:58 UTC. NS nog Google Cloud DNS (ns-cloud-b1 t/m b4). Mail (MX hostinger, plus hostedemail) en revaleur.com (Shopify, 200) werken.
+- Porkbun: Browser 1 en Browser 2 tonen allebei de inlogpagina, dus overdrachtenstatus daar niet gezien. Niets ingevuld of aangeklikt. Eigen tabs gesloten.
+- Dus niets gewijzigd aan nameservers of DNS; taak blijft aan. Het register keurt uiterlijk 02-12-2026 16:30 UTC vanzelf goed. Volgende controle: morgen 10:00.
