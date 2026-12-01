@@ -115,7 +115,7 @@ controle — zoek je eerst uit wat er is veranderd sinds jouw vorige sessie:
 
 1. `git log --since="30 hours ago" --name-only`, en lees de diff van alles wat je
    onderwerp raakt. Bij een langere pauze: sinds je laatste sessie.
-2. De laatste toevoegingen onder aan `docs/team-notes.md`.
+2. De laatste toevoegingen onder aan `docs/team-notes.md`, en onder aan `docs/escalatie-log.md` (wat Daniel via Telegram beantwoordde en wat er daarna gebeurde).
 3. Sinds 06-09-2026 is de klantenservice-laag eruit (zie `docs/team-notes.md`).
    De mailmachine schrijft geen antwoorden of concepten meer en deelt geen post
    meer in met AI — dat kostte tokens en liet het API-tegoed leeglopen. Wat nog

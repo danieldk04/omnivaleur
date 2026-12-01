@@ -228,7 +228,7 @@ def waakhond(moment: datetime | None = None) -> list[str]:
         if hs.get("status") == "bezig" and begon and moment - begon > timedelta(minutes=max_min):
             m = int((moment - begon).total_seconds() // 60)
             melden(rid, f"vast:{rid}", "nu",
-                   f"Routine {rid} loopt al {m} minuten en is nog niet klaar (normaal hooguit {max_min}).",
+                   f"Routine {rid} begon om {begon.astimezone():%H:%M}, loopt al {m} minuten en is nog niet klaar (normaal hooguit {max_min}).",
                    vraag="Zal ik hem stoppen en opnieuw laten beginnen?", moment=moment)
             nieuw.append(f"vast:{rid}")
             continue
@@ -458,13 +458,18 @@ def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
 MAX_SESSIES_PER_DAG = 10
 
 
-def start_sessie(opdracht: str) -> bool:
-    """Start een Claude-sessie op Daniels abonnement (zelfde aanpak als dev_starter.py)."""
+def _claude_exe() -> str | None:
     import shutil
     app = sorted((Path.home() / "Library/Application Support/Claude/claude-code").glob("*/*/claude.app/Contents/MacOS/claude"),
                  key=lambda x: [int(d) if d.isdigit() else 0 for d in x.parts[-6].split(".")])  # nieuwste versie laatst
     exe = shutil.which("claude") or (str(app[-1]) if app else str(Path.home() / ".local" / "bin" / "claude"))
-    if not Path(exe).exists():
+    return exe if Path(exe).exists() else None
+
+
+def start_sessie(opdracht: str, info: dict | None = None) -> bool:
+    """Start een sessie op Daniels abonnement, via `draai`: die meldt live aan Daniel en schrijft het logboek."""
+    exe = _claude_exe()
+    if not exe:
         return False
     st = _lees("sessies.json", {"dag": "", "n": 0})
     vandaag = datetime.now().strftime("%Y-%m-%d")
@@ -474,13 +479,125 @@ def start_sessie(opdracht: str) -> bool:
         return False
     st["n"] += 1
     _schrijf("sessies.json", st)
+    (MAP / "sessies").mkdir(parents=True, exist_ok=True)
+    stempel = datetime.now().strftime("%Y%m%d-%H%M%S")
+    pad = MAP / "sessies" / f"{stempel}.json"
+    pad.write_text(json.dumps({"opdracht": opdracht, "info": info or {}, "exe": exe, "stempel": stempel}, ensure_ascii=False))
     omg = dict(os.environ)
     omg.pop("ANTHROPIC_API_KEY", None)
-    (MAP / "sessies").mkdir(parents=True, exist_ok=True)
-    with open(MAP / "sessies" / f"{datetime.now():%Y%m%d-%H%M%S}.log", "w") as uit:
-        subprocess.Popen([exe, "-p", opdracht, "--dangerously-skip-permissions"], cwd=str(REPO), env=omg,
+    with open(MAP / "sessies" / f"{stempel}.wrapper.log", "w") as uit:
+        subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "draai", str(pad)], cwd=str(REPO), env=omg,
                          stdin=subprocess.DEVNULL, stdout=uit, stderr=subprocess.STDOUT, start_new_session=True)
     return True
+
+
+LOG = REPO / "docs" / "escalatie-log.md"
+SESSIE_MAX_MIN = 45
+UPDATE_TUSSEN_SEC = 30
+
+
+def _kort(tekst: str, n: int = 90) -> str:
+    """Kort en zonder geheimen: lange sleutelachtige reeksen worden weggelaten."""
+    import re
+    t = re.sub(r"[A-Za-z0-9_\-:]{28,}", "…", " ".join(str(tekst).split()))
+    return t if len(t) <= n else t[: n - 1] + "…"
+
+
+def _stap(blok: dict) -> str | None:
+    """Een tool-aanroep als één korte regel. Lezen en zoeken tellen niet mee."""
+    naam, inp = blok.get("name", ""), blok.get("input", {}) or {}
+    if naam == "Bash":
+        return "uitgevoerd: " + _kort(inp.get("description") or inp.get("command", ""), 80)
+    if naam in ("Edit", "Write", "NotebookEdit"):
+        return "aangepast: " + _kort(Path(inp.get("file_path", "")).name or "bestand", 60)
+    if naam.startswith("mcp__") and "browser" not in naam:
+        return "gebruikt: " + _kort(naam.split("__")[-1], 40)
+    return None
+
+
+def schrijf_logboek(info: dict, resultaat: str, gelukt: bool, stappen: int, stempel: str, push=True) -> str:
+    """Eén blok in docs/escalatie-log.md, zodat Daniel, de andere ontwikkelaar en elke sessie het kunnen lezen."""
+    nu_l = datetime.now()
+    punten = info.get("punten") or []
+    kop = punten[0]["bron"] if punten else "opdracht"
+    regel = [f"\n## {nu_l:%d-%m-%Y %H:%M}: {kop}: {'gelukt' if gelukt else 'MISLUKT'}"]
+    if punten:
+        for p in punten:
+            regel.append(f"- Aanleiding ({p['bron']}): {p['tekst']}" + (f" ({p['aantal']}x)" if p.get('aantal', 1) > 1 else ""))
+    regel.append(f"- Opdracht van Daniel via Telegram: {info.get('antwoord', '')}")
+    regel.append(f"- Wat de sessie deed ({stappen} acties): {_kort(resultaat, 900)}")
+    regel.append(f"- Logboek van de sessie (alleen op Daniels Mac): data/escalaties/sessies/{stempel}.log")
+    blok = "\n".join(regel) + "\n"
+    if not LOG.exists():
+        LOG.write_text("# Escalatielog\n\nElk punt dat Daniel via Telegram heeft beantwoord of opgedragen, en wat er daarna gebeurde. "
+                       "Nieuwste onderaan. Geschreven door scripts/escaleren.py.\n")
+    with LOG.open("a") as f:
+        f.write(blok)
+    if not push:
+        return "niet gepusht"
+    try:
+        git = ["git", "-C", str(REPO)]
+        subprocess.run(git + ["add", str(LOG)], check=True, capture_output=True, timeout=60)
+        subprocess.run(git + ["commit", "--only", str(LOG), "-m", f"Escalatielog {nu_l:%d-%m %H:%M}: {kop}\n\n"
+                              "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"], check=True, capture_output=True, timeout=60)
+        subprocess.run(git + ["push", "origin", "main"], check=True, capture_output=True, timeout=120)
+        return "gepusht"
+    except Exception as e:  # noqa: BLE001
+        return f"niet gepusht ({type(e).__name__})"
+
+
+def draai(pad: str, http=None) -> int:
+    """Voert de sessie uit en meldt live: start, korte voortgang (gebundeld per 30 s), eind. Dan het logboek."""
+    import threading
+    d = json.loads(Path(pad).read_text())
+    cfg, info, stempel = config(), d.get("info", {}), d["stempel"]
+
+    def zeg(t: str):
+        try:
+            stuur(cfg, t, http)
+        except Exception as e:  # noqa: BLE001
+            print("telegram mislukt:", e, flush=True)
+
+    punten = info.get("punten") or []
+    wat = "; ".join(f"{p['bron']}: {_kort(p['tekst'], 110)}" for p in punten[:3]) or "losse opdracht"
+    zeg(f"▶ Gestart. {wat}\nJouw woorden: {_kort(info.get('antwoord', ''), 120)}")
+    logpad = MAP / "sessies" / f"{stempel}.log"
+    proc = subprocess.Popen([d["exe"], "-p", d["opdracht"], "--output-format", "stream-json", "--verbose",
+                             "--dangerously-skip-permissions"], cwd=str(REPO), stdin=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    timer = threading.Timer(SESSIE_MAX_MIN * 60, proc.kill)
+    timer.start()
+    buf, laatste, stappen, resultaat, fout = [], time.time(), 0, "", False
+    with logpad.open("w") as log:
+        for lijn in proc.stdout:
+            log.write(lijn)
+            log.flush()
+            try:
+                ev = json.loads(lijn)
+            except ValueError:
+                continue
+            if ev.get("type") == "assistant":
+                for blok in (ev.get("message", {}).get("content") or []):
+                    if blok.get("type") == "tool_use":
+                        r = _stap(blok)
+                        if r:
+                            stappen += 1
+                            buf.append("• " + r)
+            elif ev.get("type") == "result":
+                resultaat, fout = ev.get("result") or "", bool(ev.get("is_error"))
+            if buf and time.time() - laatste >= UPDATE_TUSSEN_SEC:
+                zeg("\n".join(buf[:8]) + (f"\n(+{len(buf) - 8} meer)" if len(buf) > 8 else ""))
+                buf, laatste = [], time.time()
+    proc.wait()
+    timer.cancel()
+    if buf:
+        zeg("\n".join(buf[:8]) + (f"\n(+{len(buf) - 8} meer)" if len(buf) > 8 else ""))
+    gelukt = proc.returncode == 0 and not fout and bool(resultaat)
+    if not resultaat:
+        resultaat = f"geen eindbericht (stopcode {proc.returncode}); mogelijk na {SESSIE_MAX_MIN} minuten afgebroken"
+    gitstand = schrijf_logboek(info, resultaat, gelukt, stappen, stempel)
+    zeg(("✔ Klaar: " if gelukt else "✖ Niet gelukt: ") + _kort(resultaat, 600) + f"\nLogboek: docs/escalatie-log.md ({gitstand})")
+    return 0 if gelukt else 1
 
 
 def verwerk_bericht(upd: dict, cfg: dict, http=None, start=start_sessie) -> str:
@@ -489,6 +606,9 @@ def verwerk_bericht(upd: dict, cfg: dict, http=None, start=start_sessie) -> str:
     tekst = (m.get("text") or "").strip()
     if not tekst or str(m.get("chat", {}).get("id")) != str(cfg.get("telegram_chat_id")):
         return "genegeerd"
+    if tekst.lower() in ("/log", "log"):
+        stuur(cfg, (LOG.read_text()[-1800:] if LOG.exists() else "Nog geen incidenten in het logboek."), http)
+        return "log"
     if tekst.lower() in ("/status", "status"):
         open_ = [p for p in _lees("wachtrij.json", []) if p["status"] != "opgelost"]
         stuur(cfg, "Niets open." if not open_ else "\n".join(f"- {p['status']}: {p['tekst']}" for p in open_)[:3500], http)
@@ -512,17 +632,20 @@ def verwerk_bericht(upd: dict, cfg: dict, http=None, start=start_sessie) -> str:
         punten = "\n".join(f"- {p['sleutel']}: {p['tekst']}" for p in mijn)
         opdracht = (f"Je werkt voor Daniel aan Omnivaleur in {REPO}. Lees CLAUDE.md en docs/escalatie.md. Daniel antwoordde via Telegram "
                     f"op deze punten:\n{punten}\n\nZijn antwoord: {tekst}\n\nVoer dat uit zoals hij het zegt. Sluit elk punt met "
-                    f"`python3.13 scripts/escaleren.py afhandelen <sleutel> \"wat je deed\"` en stuur hem daarna EEN kort bericht met "
-                    f"`python3.13 scripts/escaleren.py stuur \"...\"` (wat is gedaan, of waar je nog vastzit).")
+                    f"`python3.13 scripts/escaleren.py afhandelen <sleutel> \"wat je deed\"`. Je voortgang gaat vanzelf live naar Daniel. "
+                    f"Eindig met 1 tot 3 zinnen: wat was het probleem, wat deed je precies, en wat is de uitkomst (of waar zit je vast). "
+                    f"Zet bij een code- of beleidswijziging ook een gedateerd blokje in docs/team-notes.md.")
     else:
         opdracht = (f"Je werkt voor Daniel aan Omnivaleur in {REPO}. Lees CLAUDE.md. Daniel stuurde via Telegram deze opdracht:\n"
-                    f"{tekst.lstrip('!').strip()}\n\nVoer hem uit, werk alles bij wat CLAUDE.md vraagt, en stuur hem daarna EEN kort bericht met "
-                    f"`python3.13 scripts/escaleren.py stuur \"...\"` (wat is gedaan, of waar je vastzit).")
-    gestart = start(opdracht)
-    try:
-        stuur(cfg, "Ontvangen, ik ga ermee aan het werk." if gestart else "Ontvangen, maar ik kon geen sessie starten (limiet of claude niet gevonden). Staat in de wachtrij.", http)
-    except Exception:  # noqa: BLE001
-        pass
+                    f"{tekst.lstrip('!').strip()}\n\nVoer hem uit en werk alles bij wat CLAUDE.md vraagt. Je voortgang gaat vanzelf live naar Daniel. "
+                    f"Eindig met 1 tot 3 zinnen: wat deed je precies en wat is de uitkomst (of waar zit je vast).")
+    gestart = start(opdracht, {"antwoord": tekst.lstrip("!").strip(), "punten": [
+        {"bron": p["bron"], "sleutel": p["sleutel"], "tekst": p["tekst"], "aantal": p["aantal"]} for p in mijn]})
+    if not gestart:  # gestart: de sessie meldt zichzelf met "Gestart"
+        try:
+            stuur(cfg, "Ontvangen, maar ik kon geen sessie starten (limiet of claude niet gevonden). Het punt staat als beantwoord in de wachtrij.", http)
+        except Exception:  # noqa: BLE001
+            pass
     return "sessie gestart" if gestart else "sessie niet gestart"
 
 
@@ -597,6 +720,8 @@ def main(argv: list[str]) -> int:
             print("Geen nieuwe antwoorden.")
     elif c == "afhandelen" and rest:
         print(f"{afhandelen(rest[0], ' '.join(rest[1:]))} punt(en) afgehandeld")
+    elif c == "draai" and rest:
+        return draai(rest[0])
     elif c == "luister":
         luister()
     elif c == "koppel":

@@ -195,7 +195,7 @@ def test_antwoord_op_bericht_start_sessie_en_sluit_punten(tg):
     tg.tik(moment=MIDDAG, http=TgNep())
     sessies = []
     upd = {"message": {"chat": {"id": 42}, "text": "Ja, doorgaan", "reply_to_message": {"message_id": 7}}}
-    uit = tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o: sessies.append(o) or True)
+    uit = tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o, i=None: sessies.append(o) or True)
     assert uit == "sessie gestart" and "Ja, doorgaan" in sessies[0]
     assert tg._lees("wachtrij.json", [])[0]["status"] == "beantwoord"
 
@@ -203,14 +203,14 @@ def test_antwoord_op_bericht_start_sessie_en_sluit_punten(tg):
 def test_vreemde_afzender_wordt_genegeerd(tg):
     sessies = []
     upd = {"message": {"chat": {"id": 999}, "text": "!verwijder alles"}}
-    assert tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o: sessies.append(o)) == "genegeerd"
+    assert tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o, i=None: sessies.append(o)) == "genegeerd"
     assert not sessies
 
 
 def test_losse_opdracht_met_uitroepteken_start_sessie(tg):
     sessies = []
     upd = {"message": {"chat": {"id": 42}, "text": "!kijk naar de leads"}}
-    tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o: sessies.append(o) or True)
+    tg.verwerk_bericht(upd, tg.config(), http=TgNep(), start=lambda o, i=None: sessies.append(o) or True)
     assert "kijk naar de leads" in sessies[0]
 
 
@@ -222,3 +222,41 @@ def test_onbeantwoord_bericht_komt_een_keer_terug(tg):
     assert len(nep.verstuurd) == 1  # opnieuw verstuurd
     tg.tik(moment=MIDDAG + timedelta(hours=11), http=nep)
     assert len(nep.verstuurd) == 1  # maar niet eindeloos
+
+
+def test_logboek_krijgt_aanleiding_antwoord_en_uitkomst(E, tmp_path):
+    E.LOG = tmp_path / "log.md"
+    info = {"antwoord": "stop hem en draai opnieuw", "punten": [{"bron": "r1", "sleutel": "vast:r1", "tekst": "Routine r1 liep vast", "aantal": 2}]}
+    stand = E.schrijf_logboek(info, "Routine gestopt en opnieuw gestart, nu klaar.", True, 3, "20261201-120000", push=False)
+    t = E.LOG.read_text()
+    assert stand == "niet gepusht"
+    assert "r1: gelukt" in t and "Routine r1 liep vast (2x)" in t and "stop hem en draai opnieuw" in t and "3 acties" in t
+
+
+def test_stap_lekt_geen_sleutels_en_slaat_lezen_over(E):
+    assert E._stap({"name": "Read", "input": {"file_path": "x"}}) is None
+    r = E._stap({"name": "Bash", "input": {"command": "curl -H sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA https://x"}})
+    assert "AAAAAAAAAA" not in r
+
+
+def test_draai_meldt_start_voortgang_en_eind(E, tmp_path, monkeypatch):
+    E.LOG = tmp_path / "log.md"
+    monkeypatch.setattr(E, "schrijf_logboek", lambda *a, **k: "niet gepusht")
+    (tmp_path / "tok.txt").write_text("1:a")
+    monkeypatch.setenv("TELEGRAM_TOKEN_BESTAND", str(tmp_path / "tok.txt"))
+    (tmp_path / "cfg.json").write_text(json.dumps({"telegram_chat_id": 42}))
+    nep_claude = tmp_path / "claude"
+    nep_claude.write_text("#!/bin/sh\n"
+        'echo \'{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","input":{"description":"routine stoppen"}}]}}\'\n'
+        'echo \'{"type":"result","result":"Gestopt en herstart.","is_error":false}\'\n')
+    nep_claude.chmod(0o755)
+    pad = tmp_path / "s.json"
+    pad.write_text(json.dumps({"opdracht": "x", "exe": str(nep_claude), "stempel": "t1",
+                               "info": {"antwoord": "ja", "punten": [{"bron": "r1", "sleutel": "k", "tekst": "vast", "aantal": 1}]}}))
+    (E.MAP / "sessies").mkdir(parents=True, exist_ok=True)
+    nep = TgNep()
+    assert E.draai(str(pad), http=nep) == 0
+    teksten = [b["text"] for b in nep.verstuurd]
+    assert teksten[0].startswith("▶ Gestart") and "r1" in teksten[0]
+    assert any("routine stoppen" in t for t in teksten)
+    assert teksten[-1].startswith("✔ Klaar") and "Gestopt en herstart" in teksten[-1]

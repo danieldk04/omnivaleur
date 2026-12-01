@@ -24,3 +24,11 @@ Zelfde wachtrij, ander kanaal. Eenmalig: maak in Telegram een bot via @BotFather
 - Punten komen gebundeld in één bericht (zelfde regels als bellen, maar tot 8 per dag en 1 uur tussen berichten). Een reply op dat bericht, of losse tekst, is je antwoord: de punten worden `beantwoord` en er start een Claude-sessie die het uitvoert, de punten afhandelt en je één bericht stuurt. Onbeantwoord na 4 uur: een keer opnieuw.
 - `!opdracht` stuurt een losse opdracht (start een sessie zonder punt). `/status` toont de wachtrij.
 - Veiligheid: alleen de chat die met `koppel` is vastgelegd telt; berichten van anderen worden genegeerd. Het token staat buiten git. Wie jouw Telegram-account heeft, kan sessies starten (hooguit 10 per dag): zet Telegram op een toegangscode.
+
+## Wat er na jouw antwoord gebeurt (transparant, sinds 01-12-2026)
+Een antwoord of `!opdracht` start via `escaleren.py draai` een losse sessie op de Mac (zonder venster in de app). Je ziet alles in Telegram:
+1. `▶ Gestart`: welke routine of welk punt, en jouw woorden.
+2. Korte voortgang, gebundeld per 30 seconden (`• uitgevoerd: ...`, `• aangepast: bestand`). Lezen en zoeken tellen niet mee; sleutelachtige reeksen worden weggelaten.
+3. `✔ Klaar` of `✖ Niet gelukt` met de uitkomst in hooguit 600 tekens.
+4. Het hele incident komt als blok in [docs/escalatie-log.md](escalatie-log.md) (aanleiding, jouw antwoord, wat de sessie deed, uitkomst) en wordt gepusht. Dat is wat de andere ontwikkelaar en elke sessie lezen. `/log` in Telegram toont de laatste blokken. Het volledige sessielogboek staat lokaal in `data/escalaties/sessies/`.
+Een sessie wordt na 45 minuten afgebroken en dat wordt gemeld. De sessie is niet de routine die vastliep: een vastgelopen routine kan van buiten niet worden ontgrendeld. De nieuwe sessie repareert of herstart hem en meldt dat.
