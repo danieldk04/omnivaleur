@@ -177,6 +177,8 @@ def tg(E, tmp_path, monkeypatch):
     (tmp_path / "tok.txt").write_text("123:abc")
     monkeypatch.setenv("TELEGRAM_TOKEN_BESTAND", str(tmp_path / "tok.txt"))
     (tmp_path / "cfg.json").write_text(json.dumps({"telegram_chat_id": 42}))
+    E._accu_echt = E.accu_check
+    monkeypatch.setattr(E, "accu_check", lambda *a, **k: "geen accu-info")  # echte pmset-stand mag de test niet beïnvloeden
     return E
 
 
@@ -274,11 +276,24 @@ def test_accu_meldt_overstap_en_drempels_een_keer(tg):
     cfg = tg.config()
     aan = "Now drawing from 'AC Power'\n -InternalBattery-0\t80%; charging"
     accu = lambda p: f"Now drawing from 'Battery Power'\n -InternalBattery-0\t{p}%; discharging"
-    assert tg.accu_check(cfg, nep, aan) == "accu ok"
-    assert tg.accu_check(cfg, nep, accu(79)) == "accu begonnen"
-    assert tg.accu_check(cfg, nep, accu(50)) == "accu ok"
-    assert tg.accu_check(cfg, nep, accu(29)) == "waarschuwing 30%"
-    assert tg.accu_check(cfg, nep, accu(28)) == "accu ok"          # niet nog eens
-    assert tg.accu_check(cfg, nep, accu(14)) == "waarschuwing 15%"
-    assert tg.accu_check(cfg, nep, aan) == "stroom terug"
+    assert tg._accu_echt(cfg, nep, aan) == "accu ok"
+    assert tg._accu_echt(cfg, nep, accu(79)) == "accu begonnen"
+    assert tg._accu_echt(cfg, nep, accu(50)) == "accu ok"
+    assert tg._accu_echt(cfg, nep, accu(29)) == "waarschuwing 30%"
+    assert tg._accu_echt(cfg, nep, accu(28)) == "accu ok"          # niet nog eens
+    assert tg._accu_echt(cfg, nep, accu(14)) == "waarschuwing 15%"
+    assert tg._accu_echt(cfg, nep, aan) == "stroom terug"
     assert len(nep.verstuurd) == 4
+
+
+def test_dagverslag_een_keer_per_dag_na_19_uur(tg):
+    avond = datetime.now().astimezone().replace(hour=19, minute=30, second=0, microsecond=0).astimezone(timezone.utc)
+    tg.routine_hartslag("klaar", "omnivaleur-a", "ok", moment=avond - timedelta(hours=5))
+    tg.routine_hartslag("mislukt", "omnivaleur-b", "stuk", moment=avond - timedelta(hours=4))
+    nep = TgNep()
+    assert tg.dagrapport(tg.config(), avond - timedelta(hours=1), nep) == ""   # te vroeg
+    assert tg.dagrapport(tg.config(), avond, nep) == "dagverslag verstuurd"
+    assert tg.dagrapport(tg.config(), avond + timedelta(minutes=10), nep) == ""  # niet nog eens
+    tekst = nep.verstuurd[0]["text"]
+    assert "1 routine(s) gelukt" in tekst and "1 mislukt (b)" in tekst
+    assert len(nep.verstuurd) == 1

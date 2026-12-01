@@ -32,6 +32,7 @@ from __future__ import annotations
 import fcntl
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -417,6 +418,57 @@ def accu_check(cfg: dict, http=None, uitvoer: str | None = None) -> str:
     return uit or "accu ok"
 
 
+def dagrapport(cfg: dict, moment: datetime | None = None, http=None) -> str:
+    """Eén kort bericht per dag (vanaf dagrapport_tijd, standaard 19:00): wat lukte. Stilte betekent dus ook echt 'alles goed'."""
+    moment = moment or nu()
+    lt = moment.astimezone()
+    if kanaal(cfg) != "telegram" or not (cfg.get("dagrapport_tijd", "19:00") <= lt.strftime("%H:%M") < cfg.get("stil_van", "22:00")):
+        return ""
+    vandaag = lt.strftime("%Y-%m-%d")
+    with Slot():
+        if _lees("dagrapport.json", {}).get("datum") == vandaag:
+            return ""
+        h = _lees("hartslag.json", {})
+        rij = [p for p in _lees("wachtrij.json", []) if p.get("status") in ("open", "gebeld")]
+    klaar, fout, bezig = [], [], []
+    for rid, hs in h.items():
+        e = _t(hs.get("einde")) or _t(hs.get("begon"))
+        if not e or e.astimezone().strftime("%Y-%m-%d") != vandaag:
+            continue
+        {"klaar": klaar, "mislukt": fout}.get(hs.get("status"), bezig).append(rid.replace("omnivaleur-", ""))
+    verwacht = set()
+    try:
+        for r in json.loads(SCHEMA.read_text()).get("routines", []):
+            if not r.get("aan", True) or not r.get("cron"):
+                continue
+            m = lt.replace(hour=0, minute=0, second=0, microsecond=0)
+            while m <= lt:
+                if cron_past(r["cron"], m):
+                    verwacht.add(r["id"].replace("omnivaleur-", ""))
+                    break
+                m += timedelta(minutes=1)
+    except (OSError, ValueError):
+        pass
+    stil = sorted(verwacht - set(klaar) - set(fout) - set(bezig))
+    regels = [f"Dagverslag: {len(klaar)} routine(s) gelukt vandaag" + (f", {len(fout)} mislukt ({', '.join(fout)})" if fout else "") + "."]
+    if stil:
+        regels.append(f"Zonder bericht (niet per se mis): {len(stil)}.")
+    if bezig:
+        regels.append(f"Nog bezig: {', '.join(bezig)}.")
+    regels.append(f"Open voor jou: {len(rij)}." if rij else "Niets open voor jou.")
+    try:
+        accu = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, timeout=10).stdout
+        m = re.search(r"(\d+)%", accu)
+        if m and "Battery Power" in accu:
+            regels.append(f"Mac op accu: {m.group(1)}%.")
+    except Exception:  # noqa: BLE001
+        pass
+    stuur(cfg, "\n".join(regels), http)
+    with Slot():
+        _schrijf("dagrapport.json", {"datum": vandaag})
+    return "dagverslag verstuurd"
+
+
 def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
     moment = moment or nu()
     cfg = config()
@@ -436,6 +488,13 @@ def tik(droog: bool = False, moment: datetime | None = None, http=_http) -> str:
     nieuw = waakhond(moment)
     if nieuw:
         uit.append(f"waakhond: {', '.join(nieuw)}")
+    if not droog:
+        try:
+            r = dagrapport(cfg, moment, http if http is not _http else None)
+            if r:
+                uit.append(r)
+        except Exception as e:  # noqa: BLE001
+            uit.append(f"dagverslag mislukt: {type(e).__name__}")
     with Slot():
         rij, log = _lees("wachtrij.json", []), _lees("gesprekken.json", [])
         # 1. Loopt er een gesprek? Haal het resultaat op.

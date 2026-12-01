@@ -38,3 +38,6 @@ Met `disablesleep` blijft de Mac ook op de accu draaien tot hij leeg is. `tik` m
 
 ## Verlopen logins tellen als blokkade (01-12-2026)
 De affiliate-ronde van 16:30 vond Instagram uitgelogd, schreef het alleen in het leerlog en meldde niets. Voortaan: verlopen login of ontbrekende toegang = `melden --urgentie vandaag` met vaste sleutel (bv. `login-instagram`), ook als de rest van de ronde klaar is. Staat in de opdracht van alle geplande taken.
+
+## Dagverslag (01-12-2026)
+Om 19:00 (instelbaar met `dagrapport_tijd` in `escalatie.json`, nooit na 22:00) stuurt `tik` één kort bericht: hoeveel routines vandaag gelukt of mislukt zijn, hoeveel er zonder hartslag bleven, of er iets voor Daniel open staat, en de accustand als de Mac op de accu draait. Zo betekent stilte overdag echt 'alles goed'. Eén keer per dag, bijgehouden in `data/escalaties/dagrapport.json`.
