@@ -6,6 +6,12 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H, FPS = 720, 1280, 30
 NAME = sys.argv[1]; STILLS = '--stills' in sys.argv
 T = json.load(open(f'timing/{NAME}.json')); WORDS = T['words']; ENV = T['env']; DUR = T['dur'] + 1.4
+for w in WORDS: w['w'] = re.sub(r'omniv[a-z]*', 'Omnivaleur', w['w'], flags=re.I)
+_m = []
+for w in WORDS:
+    if _m and w['w'].startswith('.'): _m[-1]['w'] += w['w']; _m[-1]['e'] = w['e']
+    else: _m.append(w)
+WORDS[:] = _m
 FB = '/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf'; FK = '/System/Library/Fonts/Supplemental/Arial Black.ttf'
 def font(p, s): return ImageFont.truetype(p, int(s))
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
@@ -32,7 +38,7 @@ BG = paper()
 # ---- standen
 POSE = {n: Image.open(f'poses/{n}.png').convert('RGBA') for n in ['arms-wide', 'serious', 'knowing', 'shrug', 'point', 'thumbs-up']}
 MOUTH = {'serious': (138, 162), 'knowing': (181, 164), 'shrug': (306, 154), 'point': (146, 153)}  # in spritecoördinaten
-K = 1.5
+K = 1.2
 SPR = {n: im.resize((int(im.width * K), int(im.height * K)), Image.LANCZOS) for n, im in POSE.items()}
 def ease(t): return 0 if t <= 0 else 1 - math.exp(-t * 9) * math.cos(t * 15)
 # ---- kaartjes
@@ -81,7 +87,7 @@ def bubbles():
     d.rounded_rectangle((150, 160, 450, 280), 36, fill=(0, 128, 140)); d.text((178, 190), 'Yes! Sending', font=font(FB, 40), fill='white'); d.text((178, 230), 'today.', font=font(FB, 40), fill='white'); return shadow(im)
 def logo_wordmark():
     d = Image.open('../assets/dashboard-overview.webp'); mk = Image.open('../assets/mark.png').convert('RGBA'); mk.thumbnail((120, 120))
-    im = card(520, 170); im.alpha_composite(mk, (30, 25)); ImageDraw.Draw(im).text((165, 52), 'Omnivaleur', font=font(FK, 62), fill=(22, 32, 62)); return shadow(im)
+    im = card(640, 170); im.alpha_composite(mk, (30, 25)); ImageDraw.Draw(im).text((165, 55), 'Omnivaleur', font=font(FK, 56), fill=(22, 32, 62)); return shadow(im)
 def bigx():
     im = Image.new('RGBA', (300, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.line((40, 40, 260, 260), fill=(214, 65, 42), width=34); d.line((260, 40, 40, 260), fill=(214, 65, 42), width=34); return im
 CARDS = {}
@@ -94,9 +100,9 @@ beats = []
 if NAME == 'hoodie':
     t0, _ = find('your hoodie'); _, tw = find('twice'); td, _ = find('delete'); _, tf = find('fast')
     s_v, _ = find('vinted'); s_e, _ = find('ebay'); s_tw, _ = find('twice'); s_fg, _ = find('you forget'); s_oc, _ = find('of course'); _, e_oc = find('of course you forget')
-    s_by, _ = find('so one buyer'); s_ot, _ = find('the other one'); s_om, _ = find('omnivalure fixes'); _, e_fx = find('fixes that')
+    s_by, _ = find('so one buyer'); s_ot, _ = find('the other one'); s_om, _ = find('omnivaleur fixes'); _, e_fx = find('fixes that')
     s_li, _ = find('list it once'); _, e_li = find('list it once'); s_mo, _ = find('the moment'); s_dis, _ = find('disappears'); _, e_el = find('everywhere else')
-    s_try, _ = find('try it'); s_com, _ = find('com')
+    s_try, _ = find('try it'); s_com, _ = find('omnivaleurcom')
     beats += [B(s_v, td, 'vinted', vinted, (200, 300), -7), B(s_e, td, 'ebay', ebay, (500, 290), 6), B(s_tw, td, 'x2', lambda: stamp('x2', (214, 65, 42), 120), (360, 120), -6),
               B(td, s_fg, 'vinted', vinted, (200, 300), -7), B(td + 0.15, s_fg, 'ebay', ebay, (500, 290), 6), B(td + 0.9, s_fg, 'x', bigx, (500, 290), 8), B(tf - 0.4, s_fg, 'fast', lambda: stamp('FAST!', (214, 65, 42), 120), (360, 120), -4),
               B(s_fg, s_by, 'sticky', sticky, (360, 270), -6, 'drop'), B(s_by, s_ot, 'happy', lambda: face((47, 158, 91), ':)', 'Buyer 1'), (360 - 180, 280), -4), B(s_ot, s_om, 'happy', lambda: face((47, 158, 91), ':)', 'Buyer 1'), (360 - 180, 280), -4),
@@ -106,35 +112,37 @@ if NAME == 'hoodie':
     poses = ['arms-wide', 'serious', 'shrug', 'knowing', 'point', 'serious', 'thumbs-up']
 else:
     s_fo, _ = find('four tips'); s1, _ = find('one'); s2, _ = find('two'); s3, _ = find('three', s2); s4, _ = find('four', s3)
-    s_on, _ = find('list it once'); s_try, _ = find('try it'); s_com, _ = find('com')
+    s_on, _ = find('list it once'); s_try, _ = find('try it'); s_com, _ = find('omnivaleurcom')
     beats += [B(0.2, s1, 'tips4', lambda: text_card(['4 tips to', 'sell faster'], 74), (360, 270), -2),
               B(s1, s2, 'n1', lambda: numcard(1, ['Shoot in', 'daylight']), (360, 200), -2), B(s1 + 0.6, s2, 'sun', sun, (360, 430), 0),
               B(s2, s3, 'n2', lambda: numcard(2, ['Brand, item', 'and size'], 'in the title'), (360, 250), 2),
               B(s3, s4, 'n3', lambda: numcard(3, ['Price with', 'room'], 'for offers'), (360, 250), -2),
-              B(s4, s_on, 'n4', lambda: numcard(4, ['Reply the', 'same day']), (360, 200), 2), B(s4 + 0.6, s_on, 'bub', bubbles, (360, 440), 0),
+              B(s4, s_on, 'n4', lambda: numcard(4, ['Reply the', 'same day']), (360, 200), 2), B(s4 + 0.6, s_on, 'bub', bubbles, (360, 478), 0),
               B(s_on, s_try, 'dash', dash, (360, 260), -2), B(s_try, s_com - 0.6, 'dash', dash, (360, 240), 2), B(s_com - 0.6, 99, 'url', lambda: text_card(['omnivaleur.com'], 58), (360, 270), 0)]
     poses = ['arms-wide', 'knowing', 'serious', 'shrug', 'point', 'serious', 'knowing', 'point', 'serious', 'shrug', 'knowing', 'point', 'thumbs-up']
 # standen per zin
 sent_starts = [0.0] + [WORDS[i + 1]['s'] for i in range(len(WORDS) - 1) if re.search(r'[.?!,]$', WORDS[i]['w'])]
 POOL = ['serious', 'knowing', 'shrug', 'point']
 LAST = find('try it')[0]
+PLAN = ['arms-wide', 'arms-wide', 'serious', 'arms-wide', 'serious', 'serious', 'shrug', 'shrug', 'serious', 'shrug', 'knowing', 'point', 'knowing', 'point', 'thumbs-up'] if NAME == 'hoodie' else \
+       ['arms-wide', 'knowing', 'point', 'point', 'knowing', 'point', 'point', 'knowing', 'knowing', 'knowing', 'point', 'shrug', 'point', 'point', 'serious', 'knowing', 'point', 'thumbs-up']
 def pose_at(t):
     idx = max(i for i, s in enumerate(sent_starts) if s <= t + 0.001)
     if t >= LAST - 0.001: return 'thumbs-up'
-    return 'arms-wide' if idx == 0 else POOL[(idx - 1) % len(POOL)]
+    return PLAN[min(idx, len(PLAN) - 1)]
 # bijschriften
 groups, cur = [], []
 for w in WORDS:
     cur.append(w); tx = ' '.join(x['w'] for x in cur)
     if re.search(r'[.,?!:]$', w['w']) or len(cur) >= 3 or len(tx) > 17: groups.append(cur); cur = []
 if cur: groups.append(cur)
-KEY = re.compile(r'omnivalure|free|once|daylight|brand|offer|sells|sell|twice', re.I)
+KEY = re.compile(r'omnivaleur|free|once|daylight|brand|offer|sells|sell|twice', re.I)
 def draw_caption(layer, t):
     for k, g in enumerate(groups):
         t0 = g[0]['s']; t1 = groups[k + 1][0]['s'] if k + 1 < len(groups) else g[-1]['e'] + 0.5
         if t0 <= t < t1:
-            d = ImageDraw.Draw(layer); f = font(FB, 74); parts = [(re.sub(r'omnivalure', 'Omnivaleur', x['w'], flags=re.I).rstrip('.,?!:;'), x) for x in g]
-            tw = [d.textlength(p + ' ', font=f) for p, _ in parts]; total = sum(tw); x0 = (W - total) / 2; y = 505
+            d = ImageDraw.Draw(layer); f = font(FB, 74); parts = [(x['w'].rstrip('.,?!:;'), x) for x in g]
+            tw = [d.textlength(p + ' ', font=f) for p, _ in parts]; total = sum(tw); x0 = (W - total) / 2; y = 585
             if total > 680: f = font(FB, int(74 * 680 / total)); tw = [d.textlength(p + ' ', font=f) for p, _ in parts]; total = sum(tw); x0 = (W - total) / 2
             for (p, x), wd in zip(parts, tw):
                 col = (255, 214, 10, 255) if KEY.search(p) else (255, 255, 255, 255)
@@ -146,6 +154,7 @@ def place(layer, im, cx, cy, scale=1.0, ang=0.0, alpha=1.0):
     if ang: s = s.rotate(ang, expand=True, resample=Image.BICUBIC)
     if alpha < 1: s = s.copy(); s.putalpha(s.getchannel('A').point(lambda v: int(v * alpha)))
     layer.alpha_composite(s, (int(cx - s.width / 2), int(cy - s.height / 2)))
+POSEIM = SPR
 def frame_at(t, fi):
     im = BG.copy()
     for b in beats:
@@ -153,18 +162,22 @@ def frame_at(t, fi):
             lt = t - b['a']; e = ease(lt)
             if b['enter'] == 'drop': y = b['pos'][1] - (1 - min(1, lt * 3)) * 500; place(im, b['img'], b['pos'][0], y, 1, b['ang'] - lt * 0)
             else: place(im, b['img'], b['pos'][0], b['pos'][1], min(1.15, max(0.0, e)), b['ang'] + (1 - min(1, e)) * 10, 1.0)
-    p = pose_at(t); spr = SPR[p]; ps = [s for s in sent_starts if s <= t + 0.001][-1]; pk = ease((t - ps) * 1.0) if t - ps < 0.4 else 1
-    sway = math.sin(t * 1.7) * 7; bob = math.sin(t * 3.1) * 4
-    sc = 1 + 0.035 * (1 - min(1, (t - ps) * 5)) if t - ps < 0.2 else 1
-    sp = spr if sc == 1 else spr.resize((int(spr.width * sc), int(spr.height * sc)), Image.BILINEAR)
-    x = int(W / 2 - sp.width / 2 + sway); y = int(H - sp.height + 28 + bob)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); layer.alpha_composite(sp, (x, y))
-    if p in MOUTH:
-        env = ENV[min(len(ENV) - 1, int(t * 30))] if t < T['dur'] else 0
-        o = min(1.0, max(0.0, (env - 0.06) * 3.2)); mx, my = MOUTH[p]; cx = x + mx * K * sc; cy = y + my * K * sc
-        d = ImageDraw.Draw(layer); hw = 15 * K * (0.8 + 0.4 * o); hh = (1.5 + 13 * o) * K
-        d.ellipse((cx - hw, cy - hh, cx + hw, cy + hh), fill=(86, 28, 32, 255))
-        if o > 0.5: d.ellipse((cx - hw * 0.55, cy + hh * 0.1, cx + hw * 0.55, cy + hh * 0.85), fill=(190, 80, 90, 255))
+    p = pose_at(t); ps = [s for s in sent_starts if s <= t + 0.001][-1]
+    env = ENV[min(len(ENV) - 1, int(t * 30))] if t < T['dur'] else 0
+    o = min(1.0, max(0.0, (env - 0.05) * 2.5))
+    sway = math.sin(t * 1.7) * 7; bob = math.sin(t * 3.1) * 4 - o * 6
+    pop = 1 + 0.04 * (1 - min(1, (t - ps) * 6)) if t - ps < 0.17 else 1
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    def put(name, alpha):
+        spr = POSEIM[name]; sx = pop * (1 - 0.018 * o); sy = pop * (1 + 0.035 * o)
+        sp = spr.resize((int(spr.width * sx), int(spr.height * sy)), Image.BILINEAR)
+        if alpha < 1: sp = sp.copy(); sp.putalpha(sp.getchannel('A').point(lambda v: int(v * alpha)))
+        layer.alpha_composite(sp, (int(W / 2 - sp.width / 2 + sway), int(H - sp.height + 28 + bob)))
+    pp = pose_at(max(0, t - 0.14))
+    if pp != p:
+        f = min(1.0, (t - (ps)) / 0.14) if t >= ps else 1.0
+        put(pp, 1.0); put(p, max(0.0, min(1.0, f)))
+    else: put(p, 1.0)
     im.alpha_composite(layer)
     cl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw_caption(cl, t); im.alpha_composite(cl)
     return im.convert('RGB')

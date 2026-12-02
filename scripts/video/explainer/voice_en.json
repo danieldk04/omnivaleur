@@ -1,0 +1,21 @@
+{"hoodie": {"gap": 0.18, "lines": [
+ {"v":"josh","t":"[curious] Your hoodie is on Vinted... and eBay.","gap":0.3},
+ {"v":"josh","t":"[dramatic] Then someone buys it. Twice!","gap":0.35},
+ {"v":"josh","t":"[panicked] Now you have to delete the other listing, fast!","gap":0.3},
+ {"v":"josh","t":"[sighs] You forget. [dry] Of course you forget.","st":0.2,"gap":0.35},
+ {"v":"josh","t":"[sad] So one buyer is happy, and the other one is not.","gap":0.4},
+ {"v":"josh","t":"[confident] Omnivaleur fixes that.","gap":0.3},
+ {"v":"josh","t":"[excited] List it once. The moment it sells, it disappears everywhere else!","gap":0.3},
+ {"v":"josh","t":"[cheerful] Try it free for seven days at omnivaleur dot com.","gap":0.1}]},
+ "tips": {"gap": 0.18, "lines": [
+ {"v":"josh","t":"[curious] Want to sell faster on Vinted? Here are four tips.","gap":0.35},
+ {"v":"josh","t":"[excited] One. Shoot in daylight!","gap":0.15},
+ {"v":"josh","t":"A plain background and natural light make the same item look better.","gap":0.4},
+ {"v":"josh","t":"[excited] Two. Put the brand, the item and the size in the title!","gap":0.15},
+ {"v":"josh","t":"[knowing] That is what buyers type into the search bar.","gap":0.4},
+ {"v":"josh","t":"[excited] Three. Price a little above your lowest price.","gap":0.15},
+ {"v":"josh","t":"So there is room when someone makes an offer.","gap":0.4},
+ {"v":"josh","t":"[excited] Four. Answer messages the same day!","gap":0.15},
+ {"v":"josh","t":"[serious] Buyers move on quickly.","gap":0.45},
+ {"v":"josh","t":"[confident] And if you sell on more than one platform, list it once with Omnivaleur, and sell everywhere.","gap":0.3},
+ {"v":"josh","t":"[cheerful] Try it free for seven days at omnivaleur dot com.","gap":0.1}]}}

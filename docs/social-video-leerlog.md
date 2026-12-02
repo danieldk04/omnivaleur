@@ -158,3 +158,9 @@ Eerste video volgens `docs/social-video-renno-ontleding.md`: titel in de tweede 
 - Gemini gratis sleutel geeft 429 op alle beeldmodellen: geen beeldquotum.
 - Twee proefvideo's (hoodie 26 s, tips 40 s) per mail naar Daniel (Zoho SMTP, bijlagen 10 MB), ook in ~/Downloads/omnivaleur-explainer-proef/. Nog niet beoordeeld.
 - Beperkingen: standen wisselen per zin (geen overgang tussen standen), mond alleen bij 4 van de 6 standen, scenes gebruiken eigen getekende kaartjes.
+
+## 02-12-2026 avond: explainer proef 2 (na Daniels afkeuring: poppetje klopt niet, stem monotoon, fouten)
+- Stem: nu ElevenLabs v3 per zin met emotietags en eigen pauzes (`explainer/voice_en.json` + `scripts/video/genvoice_multi.py`), daarna `timing.py`. Eerdere versie was monotoon.
+- Poppetje: sprites K=1.2 zodat de brede standen niet buiten beeld vallen (handen waren afgeknipt); standen per zin handmatig gekozen (PLAN in render_explainer.py) met 0,14 s overgang; geschilderde mond vervangen door praatbeweging (squash op stemenergie).
+- Fouten: whisper schreef "Omnivalor" (nu genormaliseerd), logokaart afgeknipt, bubbels overlapten tekst.
+- Geen geluid door mij beluisterd. Verstuurd naar Daniels mail als proef 2. Repo mromidev/claude-animated-shorts bekeken: 3D three.js/Remotion (1,3 GB, zelfde familie als afgekeurd blokkerig 3D); alleen de geluidsmodule (SFX, muziek, ducking) is mogelijk bruikbaar.
