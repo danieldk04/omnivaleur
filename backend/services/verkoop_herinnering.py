@@ -187,7 +187,11 @@ async def herinner_onbevestigde_verkopen(now: datetime | None = None) -> int:
             continue
 
         klant_items = sorted({r["item_id"] for r in klant_rijen if r.get("item_id")})
-        onderwerp, tekst = herinnering_mail(len(klant_items))
+        from backend.services import mail_nl
+        if mail_nl.is_nl(adres):
+            onderwerp, tekst = mail_nl.verkoop_nl(len(klant_items), CONTACT_EMAIL)
+        else:
+            onderwerp, tekst = herinnering_mail(len(klant_items))
         if send_email(subject=onderwerp, body=tekst, to=adres, reply_to=CONTACT_EMAIL):
             _markeer(db, klant_items, uid, now)
             verstuurd += 1

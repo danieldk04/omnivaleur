@@ -20515,3 +20515,8 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 - Luuk (luukbron@hotmail.com) antwoordde op koude mail: alleen Marktplaats, 3 accounts (1400, 900, 200 advertenties), geen webshop, Vinted-Pro geblokkeerd sinds juni. Vroeg of hij 3 accounts nodig heeft of ze onder één Ultra kan samenvoegen.
 - Antwoord: drie Omnivaleur-accounts (één Marktplaats-account per Omnivaleur-account, ook Ultra verandert dat niet; Ultra is onbeperkt artikelen), elk eigen Chrome-profiel. Concept bewaard, door Daniel te versturen. Wens genoteerd in de te-bouwen-sheet (Overwegen, teller 1). Geen prijs genoemd.
 - 02-12-2026 (Daniel): bij Luuk Bron (3 Marktplaats-accounts) zeggen we dat we qua prijs met hem mee kunnen denken (geen uitzondering, wel maatwerk). Concept aangepast; nog geen bedrag toegezegd.
+
+## 02-12-2026: Nederlandse klanten krijgen Nederlandse automatische mails (Claude, besluit Daniel)
+- Daniel: "alle mails voor Nederlandse klanten moeten ook in het Nederlands zijn". Nieuw: `backend/services/mail_nl.py` (taal: .nl of .be adres = Nederlands, rest Engels). Bedraad voor proef-herinnering, laatste waarschuwing, slotmail (billing), "Is dit verkocht?" (verkoop_herinnering), extensie offline, verwijzing aanmelding en beloning (referral_mail). Import-herinnering en stil-na-aanmelding waren al tweetalig. 3 nieuwe tests; 215 gerichte tests groen.
+- Open: mails aan Nederlandse klanten met een .com of gmail-adres blijven Engels (geen taalveld per account). Mails in `backend/api/tools.py` en `account.py` niet nagelopen.
+- karaoke-jo (c75362fa) staat op verzoek van Daniel in `mail_unsubscribed`.

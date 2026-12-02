@@ -73,6 +73,9 @@ async def expire_trials():
         _cache.pop(sub["user_id"], None)
 
 
+from backend.services import mail_nl as _nl  # noqa: E402
+
+
 def _in_phrase(days_left: int) -> str:
     """'today' / 'tomorrow' / 'in 2 days' — een mail die "in 1 day" zegt terwijl
     de proef diezelfde middag afloopt, leest als een fout."""
@@ -223,7 +226,7 @@ Founder, Omnivaleur
     return subject, body
 
 
-def _mail_batch(rows: list[dict], marker_column: str, build_mail, moment_key) -> None:
+def _mail_batch(rows: list[dict], marker_column: str, build_mail, moment_key, build_mail_nl=None) -> None:
     """Stuurt één mail per rij en zet daarna het vinkje. Mislukt het versturen,
     dan blijft het vinkje leeg en probeert de taak het morgen opnieuw."""
     from backend.services.email import send_email
@@ -249,7 +252,12 @@ def _mail_batch(rows: list[dict], marker_column: str, build_mail, moment_key) ->
             logger.error(f"HERINNERING NIET VERSTUURD: gebruiker {sub['user_id']} heeft geen e-mailadres")
             continue
 
-        subject, body = build_mail(_days_until(moment_key(sub), now))
+        dagen = _days_until(moment_key(sub), now)
+        from backend.services.mail_nl import is_nl
+        if build_mail_nl and is_nl(email):
+            subject, body = build_mail_nl(dagen)
+        else:
+            subject, body = build_mail(dagen)
         if not send_email(subject=subject, body=body, to=email, reply_to=CONTACT_EMAIL,
                           afmelden_user_id=sub["user_id"]):
             continue
@@ -335,7 +343,8 @@ async def send_trial_reminders():
     if rows:
         logger.info(f"Trial reminder: {len(rows)} gebruiker(s)")
         _mail_batch(rows, "trial_reminder_sent_at", trial_reminder_email,
-                    lambda sub: _parse_ts(sub.get("trial_ends_at")))
+                    lambda sub: _parse_ts(sub.get("trial_ends_at")),
+                    lambda d: _nl.trial_reminder_nl(d, GRACE_DAYS, settings.app_url, CONTACT_EMAIL))
 
     # 2 — laatste dag van de bedenktijd: de proef is voorbij en het slot valt
     # binnen 24 uur. Wie inmiddels betaalt heeft geen status trial_expired meer
@@ -354,7 +363,8 @@ async def send_trial_reminders():
         logger.info(f"Final warning: {len(rows)} gebruiker(s)")
         _mail_batch(rows, "final_reminder_sent_at", final_warning_email,
                     lambda sub: (_parse_ts(sub.get("trial_ends_at")) + timedelta(days=GRACE_DAYS))
-                    if _parse_ts(sub.get("trial_ends_at")) else None)
+                    if _parse_ts(sub.get("trial_ends_at")) else None,
+                    lambda d: _nl.final_warning_nl(d, settings.app_url, CONTACT_EMAIL))
 
     # 3 — het slot is dicht. Hiervoor stopte de communicatie vlák voor het slot,
     # en daarna hoorde niemand meer iets: een actieve gebruiker werd stilletjes
@@ -379,7 +389,8 @@ async def send_trial_reminders():
     if rows:
         logger.info(f"Lock notice: {len(rows)} gebruiker(s)")
         _mail_batch(rows, "locked_notice_sent_at", lambda _days: locked_email(),
-                    lambda sub: _parse_ts(sub.get("trial_ends_at")))
+                    lambda sub: _parse_ts(sub.get("trial_ends_at")),
+                    lambda _d: _nl.locked_nl(settings.app_url, CONTACT_EMAIL))
 
 
 def invalidate_access_cache(user_id: str | None = None) -> None:

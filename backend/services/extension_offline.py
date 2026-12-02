@@ -214,7 +214,12 @@ async def waarschuw_offline_extensies(now: datetime | None = None) -> int:
             continue
 
         uren = int((now - gezien).total_seconds() // 3600)
-        onderwerp, tekst = offline_mail(stand["aantal"], uren)
+        from backend.services import mail_nl
+        if mail_nl.is_nl(adres):
+            stilte = f"{uren} uur" if uren < 48 else f"{uren // 24} dagen"
+            onderwerp, tekst = mail_nl.offline_nl(stand["aantal"], stilte, CONTACT_EMAIL)
+        else:
+            onderwerp, tekst = offline_mail(stand["aantal"], uren)
         if send_email(subject=onderwerp, body=tekst, to=adres, reply_to=CONTACT_EMAIL):
             _markeer(db, uid, now)
             verstuurd += 1

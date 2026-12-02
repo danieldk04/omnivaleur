@@ -45,6 +45,11 @@ def mail_aanmelding(referrer_user_id: str, vriend_email: str | None, code: str) 
     from backend.services.billing import CONTACT_EMAIL
     from backend.services.email import send_email
 
+    from backend.services import mail_nl
+    if mail_nl.is_nl(adres):
+        nl_onderwerp, nl_tekst = mail_nl.aanmelding_nl(maskeer(vriend_email), link_voor(code), CONTACT_EMAIL)
+        return bool(send_email(subject=nl_onderwerp, body=nl_tekst, to=adres, reply_to=CONTACT_EMAIL))
+
     onderwerp = "Someone just signed up with your link"
     tekst = f"""Hi there,
 
@@ -88,6 +93,18 @@ def mail_beloning(referrer_user_id: str, manier: str, uitleg: str, maanden: int 
                f"back by {een}.")
     else:
         wat = f"We added {een} to your account."
+
+    from backend.services import mail_nl
+    if mail_nl.is_nl(adres):
+        if manier == "tegoed":
+            nl_wat = ("We hebben het als tegoed op je account gezet. Stripe haalt het automatisch van je\n"
+                      "volgende factuur af, dus je volgende betaling is nul. Je hoeft niets in te vullen.")
+        elif manier in ("stripe_proef", "proef_verlengd"):
+            nl_wat = "We hebben het aan je account toegevoegd, dus je volgende betaling schuift op."
+        else:
+            nl_wat = "We hebben het aan je account toegevoegd."
+        nl_onderwerp, nl_tekst = mail_nl.beloning_nl(nl_wat, maanden, CONTACT_EMAIL)
+        return bool(send_email(subject=nl_onderwerp, body=nl_tekst, to=adres, reply_to=CONTACT_EMAIL))
 
     onderwerp = "Your free month is in"
     tekst = f"""Hi there,
