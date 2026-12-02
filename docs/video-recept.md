@@ -61,3 +61,7 @@ Eerst de oude 3D-route gelaten (zwaar, leek op AI). Nu 2D motion graphics: `scri
 - Shotregels: 1 shot per 1 tot 1,5 s, elke cut een andere camerabeweging (dolly, orbit, schuin, handheld via `shake`), steeds een andere kamer, cut op het woord (minus 0,05 s), captions 2 tot 3 woorden.
 - Valkuilen: tekst op een muur op z-fighting (zet 0,04 voor de muur); een label dicht bij de camera wordt enorm (labels zijn al 0,62 geschaald); `material.map` wisselen vraagt `needsUpdate`; zware shots met veel instanced mensen blijven snel; donkere nachtsets worden zwart zonder extra puntlicht en een lichte `hemi`.
 - Python met soundfile en scipy: `~/claude-animation-skills/kit/.venv/bin/python`.
+
+
+## Poppenspel-pijplijn: bewegende personages uit stills (02-12-2026, Daniel: "ik wil een lopende video met animaties")
+Gebruik dit in plaats van stills met zoom. Stappen en bestanden staan in het leerlog (Week 49, 02-12-2026). Kort: `genassets.py` (personages en lege decors, mflux) -> `cutout.py` (rembg, `~/cut-venv`) -> `puppet.py <naam>` (regie in `week49c-direct.json`, stem uit `genvoice_multi.py` + `tempo.py 1.2`) -> `audio2.py <naam> <stijl>` -> `mix2.sh <naam>` -> `deliver_c.py`. Alles in een werkmap met de scripts, `assets/` en `assets_c/<naam>/`. Eerst verhaal en dialoog (eigen NL-grap, 19 tot 26 s), dan beelden. Controle: contactblad van frames (ffmpeg, elke 2 s) en per video tellen hoeveel frames stilstaan.

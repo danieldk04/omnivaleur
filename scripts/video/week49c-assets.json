@@ -1,0 +1,47 @@
+{
+ "bruiloft": {
+  "style": "Pixar-style 3D animated film render, soft cinematic lighting, expressive, high quality",
+  "chars": {
+   "tim": "a young groom with messy brown hair in a navy suit and bow tie, worried distracted face, looking to the right",
+   "emma": "a young bride with dark hair in an elegant white wedding dress and short veil, holding a small bouquet, looking to the left, determined smile",
+   "priest": "an elderly kind priest with round glasses and white hair in a white and gold robe, looking toward the camera, calm"
+  },
+  "bgs": {
+   "kerk": "a bright church interior with a long aisle and stained glass windows, wooden pews, flower decorations, empty, no people",
+   "altaar": "a church altar with flowers and candles, warm light through stained glass, empty, no people"
+  }
+ },
+ "huisarts": {
+  "style": "flat vector illustration, bold shapes, limited color palette, clean geometric, motion graphics style",
+  "chars": {
+   "dokter": "a friendly woman doctor with a black bun, a clearly visible simple face with round dark eyes, eyebrows, a nose and a warm smile, white coat with a stethoscope, flat vector character, looking to the right",
+   "patient": "a tired young man with a beanie and a green hoodie, a clearly visible simple face with round dark eyes, worried eyebrows, a nose and a small frown, his right thumb wrapped in a big white bandage, flat vector character, looking to the left"
+  },
+  "bgs": {
+   "kamer": "a doctor's consulting room with a desk, an examination bed, an eye chart on the wall and a plant, empty, no people",
+   "bureau": "close view of a doctor's desk with a computer monitor and a stethoscope, teal wall, empty, no people"
+  }
+ },
+ "hond": {
+  "style": "claymation stop-motion, handmade clay, fingerprint texture, warm soft studio light",
+  "chars": {
+   "bobbie": "a cute clay golden retriever dog sitting, holding a red leash in its mouth, big sad puppy eyes, looking to the right",
+   "baas": "a clay young man with messy brown hair and a grey hoodie, hunched over, tired eyes, looking to the left"
+  },
+  "bgs": {
+   "gang": "a cozy clay hallway with a front door, a coat rack and a small rug, empty, no people",
+   "bureau": "a cluttered clay desk with a laptop, a phone, clothes on hangers and cardboard boxes, evening lamp light, empty, no people"
+  }
+ },
+ "oma": {
+  "style": "soft anime film style, Studio Ghibli inspired watercolor, gentle light, detailed",
+  "chars": {
+   "oma": "a cheerful grandmother with white hair in a bun and round glasses in a lilac cardigan, holding a smartphone, sly smile, looking to the right",
+   "kleinzoon": "an anime teenage boy with short black hair in a red hoodie, wide stunned eyes, looking to the left"
+  },
+  "bgs": {
+   "zolder": "a cozy attic full of old boxes, a rocking horse, a vintage lamp, dusty sunbeams through a round window, empty, no people",
+   "woonkamer": "still life interior painting of a cozy old-fashioned living room, furniture only: a floral sofa with lace doilies, a ticking wall clock, a wooden tea table with teapot, empty room, nobody sitting"
+  }
+ }
+}

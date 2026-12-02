@@ -1,0 +1,225 @@
+{
+ "bruiloft": {
+  "stijl": "speels",
+  "chars": {
+   "priest": {
+    "x": 540,
+    "flip": false,
+    "back": true,
+    "h": 860,
+    "fy": 0.3,
+    "keep": 0.8
+   },
+   "tim": {
+    "x": 265,
+    "flip": false,
+    "h": 1020,
+    "fy": 0.3,
+    "keep": 0.8
+   },
+   "emma": {
+    "x": 815,
+    "flip": false,
+    "h": 1060,
+    "fy": 0.22,
+    "keep": 0.52
+   }
+  },
+  "spk": {
+   "charlie": "priest",
+   "callum": "tim",
+   "jessica": "emma"
+  },
+  "bgs": [
+   "kerk",
+   "altaar"
+  ],
+  "cards": [
+   {
+    "at": "jas",
+    "kind": "chat",
+    "head": "Marktplaats",
+    "text": "Is de jas nog beschikbaar?",
+    "dur": 1.9
+   },
+   {
+    "at": "Vinted!",
+    "kind": "stamp",
+    "text": "DUBBEL VERKOCHT?!",
+    "dur": 1.5
+   },
+   {
+    "at": "Omnivaleur",
+    "kind": "dash",
+    "dur": 2.4
+   },
+   {
+    "at": "gratis",
+    "kind": "stamp",
+    "text": "7 DAGEN GRATIS",
+    "color": "green",
+    "dur": 1.6
+   }
+  ]
+ },
+ "huisarts": {
+  "stijl": "warm",
+  "chars": {
+   "dokter": {
+    "x": 300,
+    "flip": false,
+    "h": 1050,
+    "fy": 0.28,
+    "keep": 0.8
+   },
+   "patient": {
+    "x": 790,
+    "flip": false,
+    "h": 1050,
+    "fy": 0.28,
+    "keep": 0.8
+   }
+  },
+  "spk": {
+   "jessica": "dokter",
+   "liam": "patient"
+  },
+  "bgs": [
+   "kamer",
+   "bureau"
+  ],
+  "cards": [
+   {
+    "at": "duim",
+    "kind": "stamp",
+    "text": "AUW!",
+    "dur": 1.2
+   },
+   {
+    "at": "Tweehonderd",
+    "kind": "stamp",
+    "text": "200x PLAKKEN",
+    "dur": 1.7
+   },
+   {
+    "at": "Omnivaleur",
+    "kind": "dash",
+    "dur": 2.4
+   },
+   {
+    "at": "gratis",
+    "kind": "stamp",
+    "text": "7 DAGEN GRATIS",
+    "color": "green",
+    "dur": 1.6
+   }
+  ]
+ },
+ "hond": {
+  "stijl": "lofi",
+  "chars": {
+   "bobbie": {
+    "x": 335,
+    "flip": false,
+    "h": 960,
+    "fy": 0.28,
+    "keep": 0.8
+   },
+   "baas": {
+    "x": 805,
+    "flip": false,
+    "h": 1050,
+    "fy": 0.28,
+    "keep": 0.8
+   }
+  },
+  "spk": {
+   "callum": "bobbie",
+   "daniel": "baas"
+  },
+  "bgs": [
+   "gang",
+   "bureau"
+  ],
+  "cards": [
+   {
+    "at": "Dag",
+    "kind": "stamp",
+    "text": "DAG 3",
+    "dur": 1.3
+   },
+   {
+    "at": "Marktplaats",
+    "kind": "chat",
+    "head": "Marktplaats",
+    "text": "Is dit nog te koop?",
+    "dur": 1.6
+   },
+   {
+    "at": "Omnivaleur",
+    "kind": "dash",
+    "dur": 2.4
+   },
+   {
+    "at": "gratis",
+    "kind": "stamp",
+    "text": "7 DAGEN GRATIS",
+    "color": "green",
+    "dur": 1.6
+   }
+  ]
+ },
+ "oma": {
+  "stijl": "speels",
+  "chars": {
+   "oma": {
+    "x": 780,
+    "flip": false,
+    "h": 1050,
+    "fy": 0.28,
+    "keep": 0.8
+   },
+   "kleinzoon": {
+    "x": 290,
+    "flip": false,
+    "h": 1050,
+    "fy": 0.28,
+    "keep": 0.8
+   }
+  },
+  "spk": {
+   "callum": "kleinzoon",
+   "matilda": "oma"
+  },
+  "bgs": [
+   "zolder",
+   "woonkamer"
+  ],
+  "cards": [
+   {
+    "at": "Vijfenveertig",
+    "kind": "stamp",
+    "text": "45 DINGEN",
+    "dur": 1.6
+   },
+   {
+    "at": "Marktplaats,",
+    "kind": "chat",
+    "head": "Eén keer plaatsen",
+    "text": "Marktplaats · Vinted · eBay",
+    "dur": 1.8
+   },
+   {
+    "at": "Omnivaleur.",
+    "kind": "dash",
+    "dur": 2.4
+   },
+   {
+    "at": "plan",
+    "kind": "stamp",
+    "text": "PLAN B",
+    "dur": 1.3
+   }
+  ]
+ }
+}

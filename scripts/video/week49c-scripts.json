@@ -1,0 +1,36 @@
+{
+"bruiloft": {"gap": 0.1, "lines": [
+ {"v":"charlie","t":"[solemn] Wil jij, Tim, haar nemen tot de dood jullie scheidt?","st":0.4},
+ {"v":"callum","t":"[distracted] Ja, eh... momentje. Iemand vraagt of de jas nog beschikbaar is.","st":0.25},
+ {"v":"jessica","t":"[hissing] Tim. Wij staan hier.","st":0.25},
+ {"v":"callum","t":"[panicked] Maar hij staat ook op Vinted! Straks verkoop ik hem twee keer!","st":0.25},
+ {"v":"jessica","t":"[flat] Daarom heb je Omnivaleur. Verkocht op de ene, weg op de andere. Vanzelf.","st":0.3},
+ {"v":"callum","t":"[stunned] ...Kan dat?","st":0.25},
+ {"v":"jessica","t":"[smiling] Zeven dagen gratis. Zeg nou maar ja.","st":0.3},
+ {"v":"callum","t":"[sheepish] Ja. Ik wil. Allebei.","st":0.25}]},
+"huisarts": {"gap": 0.1, "lines": [
+ {"v":"jessica","t":"[professional] Goedemiddag. Wat zijn de klachten?","st":0.4},
+ {"v":"liam","t":"[weary] Mijn duim, dokter. Die doet pijn. Van kopiëren en plakken.","st":0.3},
+ {"v":"jessica","t":"[concerned] Hoeveel?","st":0.4},
+ {"v":"liam","t":"[sighs] Vijftig advertenties. Vier apps. Elke week.","st":0.3},
+ {"v":"jessica","t":"[matter-of-fact] Tweehonderd keer plakken. Ik schrijf Omnivaleur voor. Eén keer plaatsen, overal live.","st":0.35},
+ {"v":"liam","t":"[hopeful] En de bijwerkingen?","st":0.3},
+ {"v":"jessica","t":"[dry] Vrije avonden. Zeven dagen gratis. Volgende!","st":0.35}]},
+"hond": {"gap": 0.1, "lines": [
+ {"v":"callum","t":"[dramatic whisper] Dag drie. Hij heeft me nog steeds niet uitgelaten.","st":0.25},
+ {"v":"daniel","t":"[muttering] Nog even... één titel, in vier apps.","st":0.3},
+ {"v":"callum","t":"[pleading] Ik zit al twee uur bij de deur. Met de riem in mijn bek.","st":0.25},
+ {"v":"daniel","t":"[distracted] Straks, Bobbie. Eerst Marktplaats nog.","st":0.3},
+ {"v":"daniel","t":"[lightbulb] Wacht. Omnivaleur. Eén keer plaatsen, overal live. Klaar!","st":0.3},
+ {"v":"daniel","t":"[cheerful] Kom, Bobbie, wandelen!","st":0.3},
+ {"v":"callum","t":"[ecstatic] Wandelen! En zeven dagen gratis! Beste dag ooit!","st":0.2}]},
+"oma": {"gap": 0.1, "lines": [
+ {"v":"callum","t":"[curious] Oma, wat doe je op je telefoon?","st":0.3},
+ {"v":"matilda","t":"[cheerful] Ik verkoop de zolder, schat. Vijfenveertig dingen.","st":0.35},
+ {"v":"callum","t":"[shocked] Vijfenveertig? Dat kost je dagen!","st":0.25},
+ {"v":"matilda","t":"[smug] Welnee. Eén keer plaatsen, en het staat op Marktplaats, Vinted en eBay.","st":0.35},
+ {"v":"callum","t":"[stunned] Hoe dan?","st":0.25},
+ {"v":"matilda","t":"[sweetly] Omnivaleur. Zeven dagen gratis. Van de buurvrouw gehoord.","st":0.35},
+ {"v":"callum","t":"[laughing] Oma, straks verkoop je mij nog aan de buurvrouw.","st":0.25},
+ {"v":"matilda","t":"[sly] Dat is plan B.","st":0.35}]}
+}
