@@ -20550,3 +20550,6 @@ Egbert antwoordde op de import: alles wat hij verkoopt is nieuw (de goedkope zon
 - Open: uitbetaling is handwerk (`creator_commissie.py stand`), geen partnerdashboard, lifetime-Ultra is niet automatisch. Zie rapport voor vragen aan Daniel.
 
 - 02-12-2026 (Daniel): gratis Ultra voor partners is geen recht en geen lifetime. Per persoon afgesproken, beoordeling na 90 dagen en daarna ca. elke 6 maanden (posts, klikken, aanmeldingen, betalende klanten). Bij geen bijdrage mag Omnivaleur het gratis account of het partnerschap beëindigen met 30 dagen opzegtermijn per mail; verdiende commissie blijft uitbetaalbaar. Staat op /affiliate en /nl/affiliate. Jurist heeft dit niet gezien.
+
+## 02-12-2026: partnervoorwaarden aangevuld (Daniel: "ja, voeg 1 t/m 9 toe")
+Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen oordeel geweigerd) en Vendoo (12-15%, cookie 30-45 dagen) toegevoegd aan /affiliate en /nl/affiliate: aanmelding weigeren zonder reden, uitbetaling vasthouden bij fraudevermoeden, bedrag vervalt na 12 maanden zonder betaalgegevens, geen trackingtrucs (cookie zonder klik, couponsites/extensies), naam en logo alleen zoals aangeleverd, geen inkomensgarantie, geen klantgegevens naar partner, voorrang van deze pagina voor partners, aansprakelijkheid beperkt tot onbetaalde commissie. Geen jurist heeft het gezien.
