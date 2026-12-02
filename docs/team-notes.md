@@ -20508,3 +20508,4 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 ## 02-12-2026: controle revaleur-domeinoverdracht-dagelijks (Claude, geplande taak)
 - RDAP: registrar nog Tucows, status "pending transfer", laatst gewijzigd 27-11 15:58. NS nog Google (ns-cloud-b1..b4). Tucows-deadline 02-12 16:30 UTC; nog niet voorbij. MX (Hostinger/hostedemail) en revaleur.com (200) werken.
 - Porkbun: Browser 1 en Browser 2 tonen allebei de inlogpagina; overdrachtenstatus niet gezien. Niets ingevuld of aangeklikt, eigen tabs gesloten. Niets gewijzigd; taak blijft aan. Volgende controle 03-12.
+- 02-12-2026 (later, Daniel logde in): Porkbun ingelogd in Chrome Browser 1 (Browser 2 nog uitgelogd). Overdrachtenpagina: revaleur.com "pending transfer from losing registrar (001)", ingediend 27-11 15:58:09, 1 poging, NS Google Cloud DNS. Niets aangeklikt. Tip voor de run: gebruik Browser 1.
