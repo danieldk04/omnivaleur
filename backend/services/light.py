@@ -107,9 +107,22 @@ def actieve_artikelen(db, user_id: str, statussen=None) -> set[str]:
     if not ids:
         return set()
     rijen = fetch_all_in(
-        lambda: db.table("listings").select("id,item_id").in_("status", statussen),
+        lambda: db.table("listings").select("id,item_id,platform").in_("status", statussen),
         "item_id", ids, page_size=1000)
-    return {r["item_id"] for r in rijen if r.get("item_id")}
+    # Een bewust losgekoppeld kanaal (Platforms, Disconnect) telt niet mee (Esther,
+    # 02-12-2026). Alleen de eigen keuze van de verkoper, niet Vinted plaatsklaar:
+    # daar plakt de verkoper zelf en staat de advertentie echt online.
+    uit = _losgekoppeld(user_id)
+    return {r["item_id"] for r in rijen if r.get("item_id") and r.get("platform") not in uit}
+
+
+def _losgekoppeld(user_id: str) -> set[str]:
+    try:
+        from backend.services import instellingen
+        return set(instellingen.lees(user_id).get(instellingen.KANALEN_UIT) or [])
+    except Exception:  # noqa: BLE001 — bij twijfel alles meetellen, zoals het was
+        logger.warning("kanalen_uit niet gelezen voor %s", user_id)
+        return set()
 
 
 def ruimte_over(db, user_id: str) -> int | None:

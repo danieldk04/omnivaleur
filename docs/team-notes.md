@@ -20553,3 +20553,6 @@ Egbert antwoordde op de import: alles wat hij verkoopt is nieuw (de goedkope zon
 
 ## 02-12-2026: partnervoorwaarden aangevuld (Daniel: "ja, voeg 1 t/m 9 toe")
 Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen oordeel geweigerd) en Vendoo (12-15%, cookie 30-45 dagen) toegevoegd aan /affiliate en /nl/affiliate: aanmelding weigeren zonder reden, uitbetaling vasthouden bij fraudevermoeden, bedrag vervalt na 12 maanden zonder betaalgegevens, geen trackingtrucs (cookie zonder klik, couponsites/extensies), naam en logo alleen zoals aangeleverd, geen inkomensgarantie, geen klantgegevens naar partner, voorrang van deze pagina voor partners, aansprakelijkheid beperkt tot onbetaalde commissie. Geen jurist heeft het gezien.
+
+## 02-12-2026: losgekoppeld kanaal telt niet meer als actief (Claude, klantmail Esther, hetisvintastisch.nl)
+- Esther koppelde Vinted los (Platforms, Disconnect = `kanalen_uit`), maar het dashboard ("Active listings") en de planteller (`light.actieve_artikelen`) bleven die advertenties meetellen. Nu tellen advertenties op een zelf losgekoppeld kanaal niet mee; Vinted plaatsklaar telt wel mee (de verkoper plakt zelf, advertentie staat echt online). De advertenties zelf blijven ongemoeid. Test: `tests/test_losgekoppeld_telt_niet.py`.

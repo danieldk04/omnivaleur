@@ -6597,8 +6597,17 @@ const LEEG_DASHBOARD = `<tr><td colspan="4"><div class="empty"><div class="empty
     <button class="btn btn-outline btn-sm" onclick="openAddItem()">+ New item</button>
   </div></div></td></tr>`;
 
+// Een losgekoppeld kanaal (Platforms, Disconnect) telt niet meer mee in "Active
+// listings" (Esther, hetisvintastisch.nl, 02-12-2026: Vinted losgekoppeld, de
+// advertenties bleven meetellen). Zelfde regel als backend/services/light.py.
+function meetellendeActieve() {
+  const uit = new Set((state.settings && state.settings.kanalen_uit) || []);
+  return state.listings.filter(l => l.status === 'active' && !uit.has(l.platform));
+}
+
 function renderDashboard() {
-  const active = state.listings.filter(l => l.status === 'active').length;
+  const actieveLijst = meetellendeActieve();
+  const active = actieveLijst.length;
   const queued = state.jobs.length;
   // Dezelfde indeling als de tabbladen bij Items. Hier stond "alles zonder
   // actieve advertentie", dus ook verkochte, verborgen en gearchiveerde
@@ -6611,7 +6620,7 @@ function renderDashboard() {
   document.getElementById('stat-items-sub').textContent = indeling.onbekend ? ''
     : `${indeling.counts.live} for sale · ${indeling.counts.sold} sold`;
   document.getElementById('stat-active').textContent = active;
-  const activePlatformCount = new Set(state.listings.filter(l=>l.status==='active').map(l=>l.platform)).size;
+  const activePlatformCount = new Set(actieveLijst.map(l=>l.platform)).size;
   // "Waar komen 16.602 advertenties vandaan, ik heb er 5.540" (klantmail 03-09):
   // een artikel op drie kanalen telt hier drie keer. Zeg dat erbij.
   document.getElementById('stat-active-sub').textContent = activePlatformCount === 1
