@@ -164,3 +164,9 @@ Eerste video volgens `docs/social-video-renno-ontleding.md`: titel in de tweede 
 - Poppetje: sprites K=1.2 zodat de brede standen niet buiten beeld vallen (handen waren afgeknipt); standen per zin handmatig gekozen (PLAN in render_explainer.py) met 0,14 s overgang; geschilderde mond vervangen door praatbeweging (squash op stemenergie).
 - Fouten: whisper schreef "Omnivalor" (nu genormaliseerd), logokaart afgeknipt, bubbels overlapten tekst.
 - Geen geluid door mij beluisterd. Verstuurd naar Daniels mail als proef 2. Repo mromidev/claude-animated-shorts bekeken: 3D three.js/Remotion (1,3 GB, zelfde familie als afgekeurd blokkerig 3D); alleen de geluidsmodule (SFX, muziek, ducking) is mogelijk bruikbaar.
+
+## 02-12-2026 nacht: vergelijking explainer-pijplijn en cartoon-3d-short
+- Skill `mromidev/claude-animated-shorts` geinstalleerd in `~/.claude/skills/cartoon-3d-short/` en een Remotion-project gebouwd in `~/shorts-3d/` (remotion 4.0.250, three 0.169, r3f 8, postprocessing 6, typescript 5.6; met TS 6 crasht de bundler). Het skill-pakket is geen volledig project: Root.tsx, index.ts, Kenney-props (404, optioneel) en Chrome-pad (Windows) ontbraken; zonder Kenney rendert hij toch.
+- De skill is gebouwd rond een vaste brugstory: shots en geluid zijn op de seconde afgestemd op de oorspronkelijke stem. Een nieuw verhaal betekent story.ts, build.ts en cast.ts herschrijven. Daarom hebben we het meegeleverde brugverhaal gerenderd met een eigen stem (ElevenLabs v3, per zin ingepast in de shots, `~/shorts-3d/bridge-short/mkvoice.py`) en hun muziek en geluidseffecten (`mix.py`).
+- Rendertijd ca. 30-50 min voor 67 s op deze Mac (10 kernen). Fix nodig: `fx.ink.dispose` bestaat niet in postprocessing 6 (`?.()`).
+- Onze explainer: camera die per zin inzoomt, punch op sleutelwoorden, kleine rotatie, hop van het poppetje, plus eigen muziek en geluidseffecten (`explainer/audio_fx.py`, synthetisch, stem -9 dB boven muziek).

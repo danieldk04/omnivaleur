@@ -95,7 +95,7 @@ def C(name, fn):
     if name not in CARDS: CARDS[name] = fn()
     return CARDS[name]
 # ---- planning van beats: (start, einde, kaart, positie (cx, cy), hoek, aankomst)
-def B(a, b, name, fn, pos=(360, 270), ang=0, enter='pop'): return {'a': a, 'b': b, 'img': C(name, fn), 'pos': pos, 'ang': ang, 'enter': enter}
+def B(a, b, name, fn, pos=(360, 270), ang=0, enter='pop'): return {'a': a, 'b': b, 'name': name, 'img': C(name, fn), 'pos': pos, 'ang': ang, 'enter': enter}
 beats = []
 if NAME == 'hoodie':
     t0, _ = find('your hoodie'); _, tw = find('twice'); td, _ = find('delete'); _, tf = find('fast')
@@ -137,6 +137,7 @@ for w in WORDS:
     if re.search(r'[.,?!:]$', w['w']) or len(cur) >= 3 or len(tx) > 17: groups.append(cur); cur = []
 if cur: groups.append(cur)
 KEY = re.compile(r'omnivaleur|free|once|daylight|brand|offer|sells|sell|twice', re.I)
+KEYT = [w['s'] for w in WORDS if KEY.search(w['w'])]
 def draw_caption(layer, t):
     for k, g in enumerate(groups):
         t0 = g[0]['s']; t1 = groups[k + 1][0]['s'] if k + 1 < len(groups) else g[-1]['e'] + 0.5
@@ -156,7 +157,7 @@ def place(layer, im, cx, cy, scale=1.0, ang=0.0, alpha=1.0):
     layer.alpha_composite(s, (int(cx - s.width / 2), int(cy - s.height / 2)))
 POSEIM = SPR
 def frame_at(t, fi):
-    im = BG.copy()
+    im = BG.copy(); _o = int(t * 14) % W; im = Image.fromarray(np.roll(np.asarray(im), -_o, axis=1)) if False else im
     for b in beats:
         if b['a'] <= t < b['b']:
             lt = t - b['a']; e = ease(lt)
@@ -165,7 +166,7 @@ def frame_at(t, fi):
     p = pose_at(t); ps = [s for s in sent_starts if s <= t + 0.001][-1]
     env = ENV[min(len(ENV) - 1, int(t * 30))] if t < T['dur'] else 0
     o = min(1.0, max(0.0, (env - 0.05) * 2.5))
-    sway = math.sin(t * 1.7) * 7; bob = math.sin(t * 3.1) * 4 - o * 6
+    sway = math.sin(t * 1.7) * 7; bob = math.sin(t * 3.1) * 4 - o * 6 - 26 * math.exp(-(t - ps) * 8) * abs(math.sin((t - ps) * 9))
     pop = 1 + 0.04 * (1 - min(1, (t - ps) * 6)) if t - ps < 0.17 else 1
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     def put(name, alpha):
@@ -179,9 +180,20 @@ def frame_at(t, fi):
         put(pp, 1.0); put(p, max(0.0, min(1.0, f)))
     else: put(p, 1.0)
     im.alpha_composite(layer)
+    # cameraleven: langzame push-in per zin, punch op sleutelwoorden, lichte slingering
+    sl = max(0.8, next((x for x in sent_starts if x > ps + 0.01), T['dur']) - ps)
+    z = 1.045 + 0.05 * min(1.0, (t - ps) / sl)
+    for kw in KEYT:
+        d_ = t - kw
+        if 0 <= d_ < 0.5: z += 0.06 * math.exp(-d_ * 9)
+    ang = 0.9 * math.sin(t * 0.8) + (1.2 * math.exp(-(t - ps) * 7) * (1 if int(ps * 10) % 2 else -1) if t >= ps else 0)
+    im = im.convert('RGB').rotate(ang, resample=Image.BICUBIC, center=(W / 2, H * 0.62))
+    cxz, cyz = W / 2 + math.sin(t * 0.6) * 6, H * 0.55
+    im = im.transform((W, H), Image.AFFINE, (1 / z, 0, cxz - cxz / z, 0, 1 / z, cyz - cyz / z), resample=Image.BICUBIC).convert('RGBA')
     cl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw_caption(cl, t); im.alpha_composite(cl)
     return im.convert('RGB')
 n = int(DUR * FPS)
+json.dump({'cards': [{'t': b['a'], 'n': b['name'] if 'name' in b else ''} for b in beats], 'sent': sent_starts, 'key': KEYT, 'dur': DUR, 'words': [[w['w'], w['s']] for w in WORDS]}, open(f'timing/{NAME}-events.json', 'w'))
 if STILLS:
     for tt in [float(a) for a in sys.argv[2:] if a != '--stills']:
         frame_at(tt, int(tt * FPS)).save(f'still-{NAME}-{tt}.png')
@@ -190,5 +202,6 @@ out = f'out/{NAME}-silent.mp4'; import os; os.makedirs('out', exist_ok=True)
 pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
 for i in range(n): pr.stdin.write(frame_at(i / FPS, i).tobytes())
 pr.stdin.close(); pr.wait()
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', out, '-i', f'audio/{NAME}.mp3', '-filter_complex', '[1:a]loudnorm=I=-14:TP=-1.5:LRA=7,apad[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', f'out/{NAME}.mp4'], check=True)
+subprocess.run(['python3', 'audio_fx.py', NAME], check=True)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', out, '-i', f'audio/{NAME}-mix.wav', '-filter_complex', '[1:a]loudnorm=I=-14:TP=-1.5:LRA=7,apad[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', f'out/{NAME}.mp4'], check=True)
 print('klaar', f'out/{NAME}.mp4')
