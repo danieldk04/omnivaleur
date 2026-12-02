@@ -3225,8 +3225,16 @@ def _start_server_scan(user_id: str, background_tasks: BackgroundTasks, platform
     return {"job_id": job_id}
 
 
+def _titelfilter(q, titel):
+    """Zoekterm op de titel (Johan, 02-12-2026: 1.400 advertenties en niet kunnen
+    filteren op wat belangrijk is). Tekens die PostgREST als syntax leest gaan eruit."""
+    schoon = "".join(ch for ch in str(titel or "") if ch not in "%,()*\\:").strip()[:80]
+    return q.ilike("title", f"%{schoon}%") if schoon else q
+
+
 @router.get("/")
-async def list_import_candidates(platform: str = None, status: str = "pending", user_id: str = Depends(get_current_user)):
+async def list_import_candidates(platform: str = None, status: str = "pending", titel: str = None,
+                                 user_id: str = Depends(get_current_user)):
     import asyncio
 
     db = get_db()
@@ -3244,6 +3252,7 @@ async def list_import_candidates(platform: str = None, status: str = "pending", 
             q = q.eq("platform", platform)
         if status:
             q = q.eq("status", status)
+        q = _titelfilter(q, titel)
         cands = q.order("created_at", desc=True).limit(500).execute().data or []
         if not cands:
             # Vijf waarden, net als hieronder: met vier gaf een lege lijst sinds
@@ -3484,6 +3493,8 @@ async def bulk_import_candidates(body: dict = None, user_id: str = Depends(requi
     # services/shopify_auto_import.py): die importeert wat er sinds het vorige
     # uur bijkwam, en laat liggen wat de verkoper zelf nog moet beslissen.
     alleen_ids = [str(i) for i in (body.get("candidate_ids") or []) if i][:500]
+    # Alleen kandidaten waarvan de titel dit woord bevat (zoekveld in het importscherm).
+    titel = body.get("titel")
 
     # Process in bounded batches so a single request can never run long enough for the
     # reverse proxy / gateway to time out and hand the browser an HTML error page (which
@@ -3533,6 +3544,7 @@ async def bulk_import_candidates(body: dict = None, user_id: str = Depends(requi
             q = q.eq("platform", platform)
         if alleen_ids:
             q = q.in_("id", alleen_ids)
+        q = _titelfilter(q, titel)
         # Ordered by platform first, so the queue is walked one channel at a time
         # with a single stable offset. A batch that straddles two channels is cut
         # back to the first one; the next pass picks up from the boundary.
@@ -3764,6 +3776,7 @@ async def bulk_import_candidates(body: dict = None, user_id: str = Depends(requi
             remaining_q = remaining_q.eq("platform", platform)
         if alleen_ids:
             remaining_q = remaining_q.in_("id", alleen_ids)
+        remaining_q = _titelfilter(remaining_q, titel)
         return remaining_q.execute().count or 0
 
     remaining = await asyncio.to_thread(_process)

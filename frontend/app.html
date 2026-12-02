@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=d92d2bad60"></script>
+<script src="/i18n.js?v=44692ff948"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -2530,6 +2530,12 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
             <div id="import-twijfel"></div>
           </div>
           <div id="imp-pane-ready">
+            <!-- Zoeken: een verkoper met duizenden advertenties kiest zelf wat eerst binnenkomt.
+                 Alleen wat de zoekterm bevat wordt getoond en door "Import" meegenomen. -->
+            <div id="import-zoek-bar" style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--border)">
+              <input type="search" id="import-zoek" placeholder="Search your listings by title, then import only those" oninput="zoekImport(this.value)" style="flex:1;max-width:420px;padding:6px 10px;font-size:13px" autocomplete="off">
+              <span id="import-zoek-note" style="font-size:12.5px;color:var(--muted)"></span>
+            </div>
             <!-- Hidden listings are legitimate candidates, but importing one means
                  something different, so say how many there are and let them be put
                  aside instead of silently mixed in. -->
@@ -10988,7 +10994,7 @@ async function reopenImportCandidates() {
 async function loadImportCandidates(checkScanDonePlatform) {
   try {
     loadImportSummary();
-    const r = await apiFetch(`${API}/api/imports/?status=pending`);
+    const r = await apiFetch(`${API}/api/imports/?status=pending${importTitelFilter ? '&' + new URLSearchParams({ titel: importTitelFilter }) : ''}`);
     const candidates = await r.json();
     renderImportReview(candidates || []);
     // Only stop the "Scanning…" spinner once results for that platform actually showed up —
@@ -11017,6 +11023,12 @@ function matchBadge(reason) {
 // Welk tabblad open staat. Leeg = vanzelf: eerst wat nagekeken moet worden.
 let importTab = null;
 let importWachtendTotaal = 0;
+let importTitelFilter = '';
+let importZoekTimer = null;
+function zoekImport(waarde) {
+  clearTimeout(importZoekTimer);
+  importZoekTimer = setTimeout(() => { importTitelFilter = (waarde || '').trim(); loadImportCandidates(); }, 400);
+}
 function zetImportTab(t) { importTab = t; toonImportTab(); }
 function toonImportTab() {
   const nCheck = Number(document.getElementById('imp-count-check')?.textContent) || 0;
@@ -11034,7 +11046,16 @@ function toonImportTab() {
   const bulk = document.getElementById('imp-bulk-btn');
   bulk.style.display = t === 'ready' && nReady ? '' : 'none';
   const nAlles = Math.max(nReady, importWachtendTotaal - nCheck);
-  bulk.textContent = `Import all ${nAlles}`;
+  const zoekNote = document.getElementById('import-zoek-note');
+  if (importTitelFilter) {
+    // De lijst toont er hooguit 500; zijn het er precies 500, dan zijn het er mogelijk meer.
+    const aantal = (nReady + nCheck) >= 500 ? '500+' : String(nReady + nCheck);
+    bulk.textContent = `Import these ${aantal}`;
+    if (zoekNote) zoekNote.textContent = `${aantal} found`;
+  } else {
+    bulk.textContent = `Import all ${nAlles}`;
+    if (zoekNote) zoekNote.textContent = '';
+  }
 }
 
 const IMPORT_MATCH_PREFIX = { same_listing: 'Already linked: ', same_code: 'Same number: ', same_title: 'Same title: ' };
@@ -11043,6 +11064,17 @@ function renderImportReview(candidates) {
   const section = document.getElementById('import-review-section');
   importCandidatesById = {};
   (candidates || []).forEach(c => { importCandidatesById[c.id] = c; });
+  if (!candidates.length && importTitelFilter) {
+    // Zoekterm zonder treffers: het scherm blijft staan, anders kan hij de zoekterm niet wissen.
+    section.style.display = '';
+    renderImportTwijfel([]);
+    document.getElementById('imp-count-check').textContent = 0;
+    document.getElementById('imp-count-ready').textContent = 0;
+    toonImportTab();
+    document.getElementById('import-review-body').innerHTML =
+      '<tr><td colspan="3" style="padding:16px;color:var(--muted)">No listings match this search.</td></tr>';
+    return;
+  }
   if (!candidates.length) { section.style.display = 'none'; renderImportTwijfel([]); return; }
   section.style.display = '';
   // Twijfel in zijn eigen tabblad, met beide foto's; de tabel houdt de rest.
@@ -11257,7 +11289,8 @@ async function bulkImportAllCandidates(opties = {}) {
         const r = await apiFetch(`${API}/api/imports/bulk-import`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ limit, offset, default_condition: importCondition(),
-                                 ...(kanaal ? { platform: kanaal } : {}) }),
+                                 ...(kanaal ? { platform: kanaal } : {}),
+                                 ...(importTitelFilter && !opties.stil ? { titel: importTitelFilter } : {}) }),
         });
         data = await parseJsonSafe(r);
         if (!r.ok) {

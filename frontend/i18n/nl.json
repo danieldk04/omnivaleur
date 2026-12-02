@@ -4536,5 +4536,9 @@
  "paying friends so far.": "betalende vrienden tot nu toe.",
  "Next up: 1 more friend": "Hierna: nog 1 vriend",
  "Next up: {0} more friends": "Hierna: nog {0} vrienden",
- "Hide this tip": "Verberg deze tip"
+ "Hide this tip": "Verberg deze tip",
+ "Search your listings by title, then import only those": "Zoek in je advertenties op titel en importeer alleen die",
+ "Import these {0}": "Deze {0} importeren",
+ "No listings match this search.": "Geen advertenties gevonden voor deze zoekopdracht.",
+ "{0} found": "{0} gevonden"
 }
