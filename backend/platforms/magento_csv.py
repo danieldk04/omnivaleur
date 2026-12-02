@@ -63,6 +63,7 @@ def lees_bestand(pad: str | Path, winkel: str) -> list[dict]:
                 "is_closed": rij.get("product_online") != "1" or rij.get("is_in_stock") != "1",
                 "sku": rij["sku"].strip(),
                 "brand": extra.get("manufacturer") or None,
+                "condition": "new",  # Egbert: alles wat hij verkoopt is nieuw
                 "categorie": (rij.get("categories") or "").split(",")[0],
             })
     return producten
