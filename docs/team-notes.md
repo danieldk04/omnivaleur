@@ -20548,3 +20548,5 @@ Egbert antwoordde op de import: alles wat hij verkoopt is nieuw (de goedkope zon
 - `frontend/assets/ref.js` laat een creatorcode nu na 30 dagen vervallen (was onbeperkt), zodat de pagina klopt.
 - Zeg-dat-je-commissie-krijgt-regel op de pagina komt uit de herziene Reclamecode Social Media (1 juli 2026, bron: advocatenkantoor, officiele tekst niet gelezen). Indie Hackers-lessen: 20 tot 30% recurring is gangbaar, refund-wachtperiode, eigen link uitsluiten, uitstapclausule.
 - Open: uitbetaling is handwerk (`creator_commissie.py stand`), geen partnerdashboard, lifetime-Ultra is niet automatisch. Zie rapport voor vragen aan Daniel.
+
+- 02-12-2026 (Daniel): gratis Ultra voor partners is geen recht en geen lifetime. Per persoon afgesproken, beoordeling na 90 dagen en daarna ca. elke 6 maanden (posts, klikken, aanmeldingen, betalende klanten). Bij geen bijdrage mag Omnivaleur het gratis account of het partnerschap beëindigen met 30 dagen opzegtermijn per mail; verdiende commissie blijft uitbetaalbaar. Staat op /affiliate en /nl/affiliate. Jurist heeft dit niet gezien.
