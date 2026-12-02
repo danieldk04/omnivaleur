@@ -286,7 +286,7 @@ def test_accu_meldt_overstap_en_drempels_een_keer(tg):
     assert tg._accu_echt(cfg, nep, accu(1)) == "waarschuwing 1%"
     assert tg._accu_echt(cfg, nep, accu(1)) == "accu ok"
     assert tg._accu_echt(cfg, nep, aan) == "stroom terug"
-    assert len(nep.verstuurd) == 4
+    assert len(nep.verstuurd) == 6
 
 
 def test_dagverslag_een_keer_per_dag_na_19_uur(tg):
