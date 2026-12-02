@@ -21,3 +21,4 @@ Stappen:
 9. Rapporteer in de vier blokjes van CLAUDE.md, maar zeer kort: wat er geleerd is, zekerheid, actiepunten (meestal 'Niets, klaar.').
 
 Regels: data/schrijfstijl/ bevat klantmails en blijft buiten git. Lees nooit .env uit en print nooit wachtwoorden. Geen subagents.
+Hartslag (01-12-2026, zie docs/escalatie.md): begin met `python3.13 scripts/escaleren.py routine begin omnivaleur-schrijfstijl-leren`, eindig met `routine klaar omnivaleur-schrijfstijl-leren "samenvatting"`, of bij falen `routine mislukt omnivaleur-schrijfstijl-leren "reden"`. Heb je Daniels hulp nodig en kun je niet verder: `escaleren.py melden`, en lees eerst `escaleren.py antwoorden`. Dat geldt ook als een login in Chrome/Instagram/Vinted is verlopen of een stap niet kan door ontbrekende toegang: meld dat met `melden --urgentie vandaag` (vaste sleutel, bv. `login-instagram`) en sluit daarna pas af, ook al heb je de rest gedaan.

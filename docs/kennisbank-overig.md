@@ -4,6 +4,32 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ---
 
+## -Users-danieldekoning-Downloads / feedback-routines-succesbericht
+
+*02-12-2026*
+
+Daniel (01-12-2026): na de escalatie-bouw vroeg hij "dus alle routines liepen gewoon? Ook dan zou ik graag horen af en toe dat het gelukt is". Daarop kwam een kort dagverslag in Telegram (aantal gelukt, zonder bericht, niets open, accustand).
+
+**Why:** stilte betekent voor hem onzeker: is er niets mis of draait er niets? Bevestiging geeft rust zonder dat hij hoeft te controleren.
+**How to apply:** blijf meldingen bundelen (niet per routine pingen) maar zorg dat er dagelijks één kort "gelukt"-overzicht komt; rondes die niets deden (bv. 0 van 8 outreach) horen daar zichtbaar in en gelden als te herstellen fout, zie [[project-creator-outreach-70-procent]]. Zie ook [[project-escalatie-telegram]].
+
+---
+
+## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
+
+*01-12-2026*
+
+Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
+
+**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
+**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
+
+Aanvulling 29-11-2026: de aanbieding is 70% commissie de eerste 3 maanden, daarna 30% (hoger bij meer aangedragen accounts of een grotere creator). De routine moet automatisch en autonoom lopen: zoeken via mail, alle socialmediakanalen en andere plekken met creators met bereik, mikken op de hoogste kans op een ja, en leren van hoe mensen op mails reageren. Technisch verfijnen kan later; eerst mensen benaderen.
+
+Aanvulling 01-12-2026: de routine moet elke ronde zeker mensen benaderen, minimaal 8 per dag (DM's, mails of aanvragen, mix mag), zonder bovengrens zolang de kans op een ja groot is. Kanaal maakt niet uit (mail, Instagram, forums), de niche mag breed zijn, iedereen maar één keer ([[feedback-geen-dubbel-benaderen]]). Optimaliseer voor de plekken met de grootste kans op ja. Aanleiding: Charlotte Bonder zei in één keer ja (gratis toegang gegeven, account aangemaakt 30-11-2026).
+
+---
+
 ## -Users-danieldekoning-Downloads / feedback-klantronde-kritisch-op-platform
 
 *30-11-2026*
@@ -43,19 +69,6 @@ Aanvulling 27-11-2026 (klantmailconcepten): bij een concept dat hij nog niet ver
 Aanvulling 28-11-2026: bij openstaande punten (mislukte Vinted-plaatsingen, klantfouten, Stripe-instelling) zegt hij "fix alles met 1000% zekerheid, je mag mn pc besturen"; alle openstaande punten oplossen tot er geen meer zijn.
 
 Aanvulling 29-11-2026 (leadgeneratie): "doe wat je aanraadt, escaleer niet meer naar mij tenzij je echt niet meer weet wat je moet doen". Geldt voor het zoeken naar betrouwbare, relevante leads (digitale aanwezigheid of marktplaatsen). Daniel gaf ook toestemming om zijn pc te besturen (Instagram, mail, forums verkennen) om meer mensen te benaderen.
-
----
-
-## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
-
-*30-11-2026*
-
-Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
-
-**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
-**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
-
-Aanvulling 29-11-2026: de aanbieding is 70% commissie de eerste 3 maanden, daarna 30% (hoger bij meer aangedragen accounts of een grotere creator). De routine moet automatisch en autonoom lopen: zoeken via mail, alle socialmediakanalen en andere plekken met creators met bereik, mikken op de hoogste kans op een ja, en leren van hoe mensen op mails reageren. Technisch verfijnen kan later; eerst mensen benaderen.
 
 ---
 
@@ -159,6 +172,17 @@ Sinds 24-11-2026 werkt Daniel op een nieuwe Mac. Wat hij van de oude terug wil, 
 **Why:** de migratie liet stil dingen wegvallen die hij niet zelf merkt.
 
 **How to apply:** check na elke nieuwe-Mac-vraag of taken, LaunchAgents en Chrome-verbinding draaien en meld faalrondes. Zie [[feedback-maximale-autonomie]].
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / project-escalatie-telegram
+
+*01-12-2026*
+
+Daniel wil bereikt worden als een routine vastloopt of zijn hulp nodig is, ook met dichte Mac, gratis en gebundeld in één bericht. Twilio/bellen afgevallen (kost geld); gekozen: Telegram-bot `claudemedewerkerbot`, `scripts/escaleren.py`, zie `docs/escalatie.md` en `docs/escalatie-log.md`. Configuratie en tokens staan in `~/.omnivaleur/` (nooit in git of chat herhalen).
+
+**Why:** hij is onderweg (bv. Roermond) met de laptop thuis dicht en wil niets missen, volledig transparant, kort en in simpele taal.
+**How to apply:** elke routine geeft hartslag (`routine begin|klaar|mislukt`), meld alleen echte blokkades, schrijf eindberichten in hooguit 2 simpele zinnen zonder vaktaal. Zie [[feedback-klantfouten-diep-zelf-oplossen]] voor wat wél naar Daniel gaat.
 
 ---
 

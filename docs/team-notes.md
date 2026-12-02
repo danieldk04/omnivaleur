@@ -20483,3 +20483,6 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 - Telegram-bot `claudemedewerkerbot` gekoppeld (token en chat-id in `~/.omnivaleur/`, buiten git). Punten komen gebundeld in één bericht; Daniels antwoord start een sessie die live in simpel Nederlands meldt en een blok in `docs/escalatie-log.md` schrijft. Getest met drie proefvragen. Accu-waarschuwingen bij 30% en 15%.
 - Dode-mansknop: healthchecks.io-check "Claude-medewerker" (10 min, 20 min wachttijd, melding naar Telegram en e-mail); `tik` pingt hem via `hartslag_url` in `escalatie.json`. Getest met nepstoring: beide berichten kwamen aan.
 - Slaapstand staat uit (`sudo pmset -a disablesleep 1`). Tweede account: eigen bot-token, `escalatie.json` en LaunchAgents nodig (zie docs/escalatie.md); daar draaien nu nog geen hartslagen.
+
+## 02-12-2026: Kennisoverdracht ochtend (Claude, geplande taak)
+- overdracht.md bijgewerkt met 01-12 middag/avond (escalatie via Telegram, Railway, social, affiliate). Bijlagen gesynchroniseerd: alle taken opnieuw gekopieerd (hartslagregel), 1 nieuwe taak, 2 nieuwe LaunchAgents. Oud Telegram-token staat al sinds 22-11 in git (kwartaalcheck/telegram.env), Daniel moet beslissen.

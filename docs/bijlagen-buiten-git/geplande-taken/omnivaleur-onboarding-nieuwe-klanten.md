@@ -13,3 +13,4 @@ Rondenaam: onboarding-ochtend.
 Python met supabase op deze Mac: /usr/local/bin/python3.13
 
 Vergeet aan het eind nooit `ronde klaar`, ook niet als je afbreekt.
+Hartslag (01-12-2026, zie docs/escalatie.md): begin met `python3.13 scripts/escaleren.py routine begin omnivaleur-onboarding-nieuwe-klanten`, eindig met `routine klaar omnivaleur-onboarding-nieuwe-klanten "samenvatting"`, of bij falen `routine mislukt omnivaleur-onboarding-nieuwe-klanten "reden"`. Heb je Daniels hulp nodig en kun je niet verder: `escaleren.py melden`, en lees eerst `escaleren.py antwoorden`. Dat geldt ook als een login in Chrome/Instagram/Vinted is verlopen of een stap niet kan door ontbrekende toegang: meld dat met `melden --urgentie vandaag` (vaste sleutel, bv. `login-instagram`) en sluit daarna pas af, ook al heb je de rest gedaan.
