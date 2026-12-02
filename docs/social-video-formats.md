@@ -31,3 +31,11 @@ RESULTAAT (laat het eindresultaat zien), INZET (iets staat op het spel), VRAAG (
 
 ## Muziek en trends
 Muziekstijl per video kiezen bij de setting (zie routine, 'Muziek'). Trends van nu worden elke week gezocht (stap 2b) en als hooktype, geluid of vorm gebruikt als ze bij een echte pijn passen; het gebruikte trendgeluid staat per video in het .txt-bestand.
+
+## Sinds 02-12-2026: één stijl, dus de variatie zit in de inhoud (3D-reseller-wereld, zie `docs/video-3d-pijplijn.md`)
+Kolomwaarden in `docs/social-video-metingen.csv` voor de nieuwe video's, zodat `scripts/video/trend_scores.py` er een langetermijntrend en backtest op kan draaien:
+- `format` (verhaalvorm): MINI_DRAMA (inzet, keerpunt, twist), FEIT_MYTHE, DAG_UIT_HET_LEVEN, REEKS_HOOFDPERSOON; nieuwe vormen mogen, geef ze een vaste code.
+- `hook_type`: INZET, FEIT, PIJN, VRAAG, RESULTAAT, ABSURD, GETAL.
+- `cta`: proef (omnivaleur.com, 7 dagen gratis), volgen, delen, merk (alleen "List once. Sell everywhere."), reageren.
+- `pain`: dubbel (dubbel verkocht), uren (uren kwijt aan plaatsen), overzicht (stock kwijt), prijs (te laag of te hoog geprijsd); later: verzenden, retouren, tijd tot verkoop.
+- `stijl`: `3d-reseller` voor alles in deze wereld; oudere rijen (poppenspel, Flow, 3D A/B/C) houden hun eigen waarde zodat ze niet door elkaar lopen.

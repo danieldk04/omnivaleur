@@ -170,3 +170,17 @@ Eerste video volgens `docs/social-video-renno-ontleding.md`: titel in de tweede 
 - De skill is gebouwd rond een vaste brugstory: shots en geluid zijn op de seconde afgestemd op de oorspronkelijke stem. Een nieuw verhaal betekent story.ts, build.ts en cast.ts herschrijven. Daarom hebben we het meegeleverde brugverhaal gerenderd met een eigen stem (ElevenLabs v3, per zin ingepast in de shots, `~/shorts-3d/bridge-short/mkvoice.py`) en hun muziek en geluidseffecten (`mix.py`).
 - Rendertijd ca. 30-50 min voor 67 s op deze Mac (10 kernen). Fix nodig: `fx.ink.dispose` bestaat niet in postprocessing 6 (`?.()`).
 - Onze explainer: camera die per zin inzoomt, punch op sleutelwoorden, kleine rotatie, hop van het poppetje, plus eigen muziek en geluidseffecten (`explainer/audio_fx.py`, synthetisch, stem -9 dB boven muziek).
+
+## 02-12-2026 avond: één vaste stijl, de 3D-reseller-wereld (Daniel: "dit is de perfecte stijl")
+- Besluit Daniel: alle Engelse video's voortaan in de stijl van de cartoon-3d-short-skill (platte poppetjes in een 3D-wereld), mét Engelse ondertitels in één stijl, wekelijks op dinsdag, met langetermijnleren op CTA, hook en body en een echte backtest. Het verhaal moet voelen als een interessante video die toevallig bij reselling en Omnivaleur past.
+- Gebouwd: eigen reseller-wereld (kamer met rail, schappen, bureau, pakketten, vier kleurenpaletten), 7 poppetjes met gebaren (juichen, telefoon, pakketje, schouderophalen, wijzen, handen aan het hoofd), effectkaarten (ping, check, kruis, munt, sterren, labels), productschermen (listing met kanaalchips, margecalculator, voortgang, stale stock, eindkaart), ondertitels, per-zin ElevenLabs v3 en muziek en geluidseffecten per video. Recept: `docs/video-3d-pijplijn.md`. Code: `scripts/video/reseller3d/`.
+- Rendertijd: ca. 8 minuten per video van 40 tot 50 s (de brugvideo van de skill kostte 30 tot 50 minuten door zijn zware wereld).
+- Vier video's, elk een ander pijnpunt, een andere vorm en een andere CTA, zodat de eerste meting meteen iets zegt over CTA, hook en vorm:
+| Video | Pijnpunt | Vorm | Hook | CTA |
+|---|---|---|---|---|
+| double: The Hoodie That Sold Twice | dubbel verkocht | mini-drama | INZET | proef (7 dagen gratis) |
+| price: The Five Euro Mistake | prijs | feit of mythe | FEIT | volgen |
+| time: Seven Hours of Copy and Paste | uren kwijt | dag uit het leven | PIJN | delen |
+| shelf: The Shelf That Ate Nine Hundred Euros | overzicht | reeks met hoofdpersoon | VRAAG | merk |
+- Hypothese: de CTA "delen" haalt de meeste gedeelde per 1000 weergaven, "proef" de meeste aanmeldingen per bron. Dat is een gok; de vier video's verschillen op meer dan één punt, dus de eerste week bewijst niets. Bewijs komt uit herhalen met één wijziging per test (zie routine, stap 3).
+- Niet gemeten: geluid beluisterd (ik kan niet horen); luidheid -16,4 LUFS gemeten. De sommen in de video's zijn voorbeelden (20 x 5 x 4 minuten, 6 + 2,40 + 4,50 + 12), geen klantcijfers; de 41 items en 900 euro in "shelf" zijn een verzonnen voorbeeldverhaal van Mina, niet van een klant.

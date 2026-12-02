@@ -1,0 +1,45 @@
+# 3D-pijplijn voor de social video's (sinds 02-12-2026)
+
+Eén stijl voor alle Engelse video's: platte poppetjes (bean-hoofd, inktrand) in een 3D-wereld, met inktlijnen, scherptediepte, kleurgrade, geluid en ondertitels.
+Techniek en uiterlijk komen uit de skill `cartoon-3d-short` (`github.com/mromidev/claude-animated-shorts`, MIT, lokaal in `~/.claude/skills/cartoon-3d-short/`).
+De skill levert alleen de brug-video; de **reseller-wereld** is door ons gebouwd bovenop de look-bestanden van de skill.
+
+## Waar staat wat
+| Wat | Waar |
+|---|---|
+| Scripts per video (10 zinnen met emotietags) | `scripts/video/reseller3d/scripts.json` |
+| Stem, woordtijden, shotlengtes | `scripts/video/reseller3d/mkvoice3.py <naam>` (schrijft naar `~/shorts-3d/reseller-short/voice/`) |
+| Shotlijst per video (camera, poppetjes, schermen, effecten) | `scripts/video/reseller3d/build_specs.py` (een functie per video; tijden volgen uit de stem via `tw(shot, 'woord')`) |
+| Geluid (muziek per video, effecten, ducking) | `scripts/video/reseller3d/audio3d.py <naam>` |
+| Render en mux | `scripts/video/reseller3d/render_all.sh <naam>` (uitvoer `~/shorts-3d/out/r/<naam>-final.mp4`) |
+| Remotion-project (kamer, poppetjes, schermen, ondertitels) | kopie in `scripts/video/reseller3d/remotion/`; werkkopie `~/shorts-3d` |
+
+## Het Remotion-project opnieuw opzetten (nieuwe Mac)
+1. `~/.claude/skills/cartoon-3d-short/` (skill) en `git clone` ervan; Node 24, `ffmpeg`, Python 3.13 met numpy en scipy, ElevenLabs-sleutel in `~/.omnivaleur/elevenlabs-sleutel.txt` (alleen TTS).
+2. `mkdir ~/shorts-3d && cp -r scripts/video/reseller3d/remotion/* ~/shorts-3d/`, dan de look-bestanden uit de skill erbij: `ink.ts lensblur.ts grade.ts lights.ts shade.ts paint.ts cardshade.ts toon.ts`
+   uit `templates/bridge/` naar `src/videos/reseller/` (toon.ts is bij ons uitgebreid met gebaren en effectkaarten: gebruik de kopie in `remotion/`, die wint).
+3. `npm install` met exact: remotion 4.0.250, three 0.169, @react-three/fiber 8, @react-three/postprocessing 2, postprocessing 6, **typescript 5.6** (TypeScript 6 breekt de bundler).
+4. Zet `REMOTION_TMP=~/remotion-tmp` (elke bundel is ca. 1,3 GB; ruim op na elke run).
+
+## Een nieuwe video maken (ongeveer 45 minuten werk plus 8 minuten renderen)
+1. Voeg een blok toe aan `scripts.json` (`title`, `pain`, `form`, `hook`, `cta`, `lines`: 10 zinnen, korte gesproken Engelse zinnen, emotietag vooraan waar het past:
+   `[curious] [serious] [sighs] [excited]`). Product pas in zin 7 tot 9, CTA in de laatste zin.
+2. `python3 mkvoice3.py <naam>` (ca. 600 tot 800 tekens; geeft HTTP 429 als je er meer dan twee tegelijk draait).
+3. Schrijf een functie in `build_specs.py` en registreer hem onderaan. Hulpjes: `K` (camerasleutel), `P` (poppetje met `ex` uitdrukkingen, `g` gebaren, `hop`, `x1/z1` lopen),
+   `FX` (effectkaart: pill, ping, check, cross, coin, question, exclaim, sweat, stars, burst, note), `SCR` (scherm in de wereld: `listing`, `calc`, `progress`, `stale`, `cta`, `ping`).
+   Poppetjes: `jay jade sam mina buyerA buyerB buyerC` (`OUTFITS` in `world.ts`). Kamerpalet `a` tot `d` en welke rekwisieten in `room`. Draai `python3 build_specs.py <naam>`.
+   Registreer de nieuwe naam ook in `src/videos/reseller/specs/index.ts` en `audio3d.py` (`STYLE`).
+4. Stills: `cd ~/shorts-3d && REMOTION_TMP=~/remotion-tmp COMP=R-<naam> node scripts/bridge-stills.mjs out/r/x_ 60,200,330 0.4` en bekijk ze (framing, afkapping, leesbaarheid).
+5. `render_all.sh <naam>`.
+
+## Regels die we al leerden
+- Poppetjes zijn kaarten die naar de camera kijken: ze hebben een vast front. Acteren gaat via uitdrukking, gebaar, hop, lopen en camera, niet via draaien.
+- Het beeld is smal (9:16): twee personen plus een scherm vragen een brede lens (fov 48 tot 52) en `pos` ver genoeg weg; `build_specs.py` forceert dat bij effecten en schermen.
+- Schermkaarten mogen niet onder de ondertitels vallen: de camera kijkt lager dan de kaart zodat de kaart in de bovenste twee derde staat.
+- Eén ondertitelstijl voor alles (`captions.tsx`), op 69% van de hoogte (vrij van de platformknoppen).
+- ElevenLabs v3: per zin één aanvraag; woordtijden zonder de tags; shots volgen de stem, niet andersom (de brug-versie met versnelde stem klonk gehaast).
+- Muziek ca. 9 dB onder de stem (`audio3d.py` print het); ik kan niet horen, dus Daniel luistert eerst.
+
+## Leren
+Elke video krijgt een rij in `docs/social-video-metingen.csv` met `format`, `hook_type`, `cta`, `pain`, `stijl`; `scripts/video/trend_scores.py` doet de langetermijnanalyse en backtest.
+Zie `docs/routines/social-videos.md`, stap 3.
