@@ -20537,3 +20537,8 @@ Egbert antwoordde op de import: alles wat hij verkoopt is nieuw (de goedkope zon
 
 ## 02-12-2026 (later): eigen gratis explainer-pijplijn gebouwd en twee proefvideo's gemaild (Claude, opdracht Daniel)
 - `scripts/video/explainer/` maakt Viral-Explainers-achtige video's zonder abonnement (details in `docs/social-video-leerlog.md`). Proeven: hoodie (26 s) en vier Vinted-tips (40 s), Engels, naar Daniel gemaild. Wacht op zijn oordeel; daarna pas de reeks (reseller-tips en besparen met Omnivaleur) vastleggen.
+
+## 02-12-2026 (na 17:05 UTC): extra ronde revaleur-domeinoverdracht-afronden-vandaag (Claude, geplande taak)
+- RDAP: registrar nog Tucows, status nog "pending transfer", laatst gewijzigd 27-11 15:58 (RDAP-database bijgewerkt 17:05 UTC, dus na de Tucows-deadline van 16:30 UTC). NS nog Google (ns-cloud-b1..b4). MX (Hostinger/hostedemail) en revaleur.com (200) werken.
+- Porkbun (Chrome Browser 1, ingelogd): revaleur.com nog "pending transfer from losing registrar (001)", ingediend 27-11 15:58:09, 1 poging, optie "cancel" niet aangeraakt. Eigen tab gesloten.
+- Niets gewijzigd: geen DNS, geen nameservers; taak revaleur-domeinoverdracht-dagelijks blijft aan. De deadline is voorbij zonder afronding: waarschijnlijk loopt het register (Verisign) achter of wacht Tucows nog; volgende controle 03-12 10:00.
