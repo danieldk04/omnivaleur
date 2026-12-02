@@ -390,7 +390,7 @@ def _pmset_batt() -> str:
 
 
 def accu_check(cfg: dict, http=None, uitvoer: str | None = None) -> str:
-    """Meldt aan Daniel als de Mac op de accu gaat, bij 30% en 15%, en als de stroom terug is.
+    """Meldt aan Daniel als de Mac op de accu gaat, bij 30%, 15%, 5% en 1%, en als de stroom terug is.
     Waarom: met de slaapstand uit blijft de Mac draaien tot de accu leeg is, en dan hoort Daniel niets meer."""
     import re
     t = uitvoer if uitvoer is not None else _pmset_batt()
@@ -401,16 +401,17 @@ def accu_check(cfg: dict, http=None, uitvoer: str | None = None) -> str:
     st = _lees("accu.json", {"op_accu": False, "gemeld": []})
     uit = ""
     if op_accu and not st["op_accu"]:
-        stuur(cfg, f"Let op: de Mac draait nu op de accu ({pct}%). Ik werk door, maar ik waarschuw je bij 30% en 15%.", http)
+        stuur(cfg, f"Let op: de Mac draait nu op de accu ({pct}%). Ik werk door, maar ik waarschuw je bij 30%, 15%, 5% en 1%.", http)
         st["gemeld"], uit = [], "accu begonnen"
     elif not op_accu and st["op_accu"]:
         stuur(cfg, f"De stroom is terug. Accu {pct}%.", http)
         st["gemeld"], uit = [], "stroom terug"
     if op_accu:
-        for drempel in (30, 15):
+        for drempel in (30, 15, 5, 1):
             if pct <= drempel and drempel not in st["gemeld"]:
-                stuur(cfg, f"Accu nog {pct}%. " + ("De Mac valt straks uit en dan werkt niets meer. Sluit hem aan de lader." if drempel == 15
-                                                    else "Sluit hem binnen een paar uur aan de lader."), http)
+                stuur(cfg, f"Accu nog {pct}%. " + ("Sluit hem binnen een paar uur aan de lader." if drempel == 30
+                                                    else "De Mac valt straks uit en dan werkt niets meer. Sluit hem aan de lader." if drempel == 15
+                                                    else "De Mac valt over enkele minuten uit. Nu aan de lader, anders stoppen alle routines."), http)
                 st["gemeld"].append(drempel)
                 uit = f"waarschuwing {drempel}%"
     st["op_accu"] = op_accu

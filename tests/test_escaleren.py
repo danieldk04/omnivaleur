@@ -282,6 +282,9 @@ def test_accu_meldt_overstap_en_drempels_een_keer(tg):
     assert tg._accu_echt(cfg, nep, accu(29)) == "waarschuwing 30%"
     assert tg._accu_echt(cfg, nep, accu(28)) == "accu ok"          # niet nog eens
     assert tg._accu_echt(cfg, nep, accu(14)) == "waarschuwing 15%"
+    assert tg._accu_echt(cfg, nep, accu(4)) == "waarschuwing 5%"
+    assert tg._accu_echt(cfg, nep, accu(1)) == "waarschuwing 1%"
+    assert tg._accu_echt(cfg, nep, accu(1)) == "accu ok"
     assert tg._accu_echt(cfg, nep, aan) == "stroom terug"
     assert len(nep.verstuurd) == 4
 
