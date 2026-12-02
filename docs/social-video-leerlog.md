@@ -147,3 +147,8 @@ Eerste video volgens `docs/social-video-renno-ontleding.md`: titel in de tweede 
 - Controle op fouten: `render2.mjs audit` zoekt poppetjes die elkaar of rekwisieten raken (het wijst grove botsingen aan, geen alles), daarna altijd stills bekijken met `chk.sh`. Dit vond: ticket met achterkant naar de camera, stempels die buiten beeld vallen (nu tweeregelig en kleiner), schermtextuur in de verkeerde verhouding, kaart die de tafel snijdt, armen die kruisen in de dragende pose.
 - Titel bovenin vraagt een kader waarin het onderwerp lager staat (camera kijkt hoger); een staande kaart (0,94) vult een telefoonscherm beter dan een breed scherm.
 - Nog niet gemeten; vergelijk met Kevin op 01-12.
+
+### Explainer-stijl met Viral Explainers (02-12-2026, Daniel)
+- Flow-personage ("papier-knipsel" prompt) afgekeurd: te AI-achtig. Het voorbeeld van Daniel (man met stropdas, papier- en kleirand, bijschrift per woord) komt uit Viral Explainers. Gemaakt: Engelse video "Stop Double Selling Your Items" (hoodie op Vinted en eBay), 19,7 s, vast personage met 6 standen, echte Omnivaleur-homepage als kaart (capture_screen), logo's, stempels en bijschriften.
+- Geleerd: (1) taal vooraf vragen; Flow-credits en de ene gratis credit zijn niet terug te halen. (2) Scènes zelf schrijven gaat goed: stills komen direct terug. (3) logo.dev geeft voor Omnivaleur alleen een "O"; knip het echte logo uit de homepagina-capture. (4) Controleer in `check_finished_video` welk woord de stem zegt (Marktplaats werd "eBay"). (5) Goedkoopste route: 3 credits voor $5.
+- Nog niet gemeten; Daniel plaatst en geeft oordeel over stijl en stem.
