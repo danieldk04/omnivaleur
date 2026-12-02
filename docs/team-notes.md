@@ -20514,3 +20514,4 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 ## 02-12-2026: Lead Luuk Bron (3 Marktplaats-accounts) (Claude, opdracht Daniel)
 - Luuk (luukbron@hotmail.com) antwoordde op koude mail: alleen Marktplaats, 3 accounts (1400, 900, 200 advertenties), geen webshop, Vinted-Pro geblokkeerd sinds juni. Vroeg of hij 3 accounts nodig heeft of ze onder één Ultra kan samenvoegen.
 - Antwoord: drie Omnivaleur-accounts (één Marktplaats-account per Omnivaleur-account, ook Ultra verandert dat niet; Ultra is onbeperkt artikelen), elk eigen Chrome-profiel. Concept bewaard, door Daniel te versturen. Wens genoteerd in de te-bouwen-sheet (Overwegen, teller 1). Geen prijs genoemd.
+- 02-12-2026 (Daniel): bij Luuk Bron (3 Marktplaats-accounts) zeggen we dat we qua prijs met hem mee kunnen denken (geen uitzondering, wel maatwerk). Concept aangepast; nog geen bedrag toegezegd.
