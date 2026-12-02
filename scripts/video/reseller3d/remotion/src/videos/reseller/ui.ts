@@ -58,8 +58,10 @@ export const drawScreen = (g: CanvasRenderingContext2D, W: number, H: number, sp
   header(g, W);
   if (sp.kind === "cta") {
     g.fillStyle = TEAL; g.fillRect(0, 89, W, H); hoodie(g, W / 2, H * 0.38, W / 420, "#ffd23f");
-    txt(g, sp.l1 ?? "omnivaleur.com", W / 2, H * 0.68, W / 11, "#ffffff", "center");
-    txt(g, sp.l2 ?? "", W / 2, H * 0.8, W / 17, "#e8fffb", "center");
+    const fit = (t: string, size: number) => { g.font = `bold ${size}px 'Helvetica Neue', Arial, sans-serif`; const w = g.measureText(t).width; return w > W * 0.88 ? size * (W * 0.88) / w : size; };
+    const l1 = sp.l1 ?? "omnivaleur.com", l2 = sp.l2 ?? "";
+    txt(g, l1, W / 2, H * 0.68, fit(l1, W / 11), "#ffffff", "center");
+    txt(g, l2, W / 2, H * 0.8, fit(l2, W / 17), "#e8fffb", "center");
     return;
   }
   if (sp.kind === "listing") {

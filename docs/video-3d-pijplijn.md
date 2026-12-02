@@ -43,3 +43,6 @@ De skill levert alleen de brug-video; de **reseller-wereld** is door ons gebouwd
 ## Leren
 Elke video krijgt een rij in `docs/social-video-metingen.csv` met `format`, `hook_type`, `cta`, `pain`, `stijl`; `scripts/video/trend_scores.py` doet de langetermijnanalyse en backtest.
 Zie `docs/routines/social-videos.md`, stap 3.
+
+## Afleveren
+`python3 scripts/video/reseller3d/deliver3d.py <weeknummer> [--mail]` maakt kleine versies (540 breed, ca. 4 MB), schrijft een .txt per video (titel, bijschrift, hashtags, plaatsmoment, hypothese) en zet alles in `~/Downloads/omnivaleur-week-<WW>/`; met `--mail` gaan de kleine versies in twee mails naar Daniel (Gmail-limiet 25 MB). Pas de teksten in `META` aan per nieuwe video.
