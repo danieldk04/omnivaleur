@@ -152,3 +152,9 @@ Eerste video volgens `docs/social-video-renno-ontleding.md`: titel in de tweede 
 - Flow-personage ("papier-knipsel" prompt) afgekeurd: te AI-achtig. Het voorbeeld van Daniel (man met stropdas, papier- en kleirand, bijschrift per woord) komt uit Viral Explainers. Gemaakt: Engelse video "Stop Double Selling Your Items" (hoodie op Vinted en eBay), 19,7 s, vast personage met 6 standen, echte Omnivaleur-homepage als kaart (capture_screen), logo's, stempels en bijschriften.
 - Geleerd: (1) taal vooraf vragen; Flow-credits en de ene gratis credit zijn niet terug te halen. (2) Scènes zelf schrijven gaat goed: stills komen direct terug. (3) logo.dev geeft voor Omnivaleur alleen een "O"; knip het echte logo uit de homepagina-capture. (4) Controleer in `check_finished_video` welk woord de stem zegt (Marktplaats werd "eBay"). (5) Goedkoopste route: 3 credits voor $5.
 - Nog niet gemeten; Daniel plaatst en geeft oordeel over stijl en stem.
+
+### Eigen explainer-opzet, gratis (02-12-2026, Daniel: "bouw de proef")
+- Map `scripts/video/explainer/`: `gen_sheet.py` (mflux Z-Image-Turbo maakt EEN blad met 6 standen van hetzelfde klei-personage; dat houdt het gezicht gelijk, anders dan losse beelden), `cut_sheet.py` (uitknippen via vloeivlak), ElevenLabs-stem (Josh, sleutel mag alleen TTS), `timing.py` (faster-whisper woordtijden + mondenergie), `render_explainer.py` (PIL + ffmpeg, 720x1280, 30 fps, kaartjes, bijschriften per woord, mond beweegt met de audio). Remotion niet nodig.
+- Gemini gratis sleutel geeft 429 op alle beeldmodellen: geen beeldquotum.
+- Twee proefvideo's (hoodie 26 s, tips 40 s) per mail naar Daniel (Zoho SMTP, bijlagen 10 MB), ook in ~/Downloads/omnivaleur-explainer-proef/. Nog niet beoordeeld.
+- Beperkingen: standen wisselen per zin (geen overgang tussen standen), mond alleen bij 4 van de 6 standen, scenes gebruiken eigen getekende kaartjes.

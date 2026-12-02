@@ -20534,3 +20534,6 @@ Egbert antwoordde op de import: alles wat hij verkoopt is nieuw (de goedkope zon
 - De connector geeft de scene-regels niet terug; scenes (Remotion, `write_scene`) zelf schrijven werkt: ids als VfOpen, w/h per layout (stack 1080x780, talk 1080x900, full 1000x1300), alleen plaatjes die de video heeft (logos/*.sticker.png, vfflow/<capture>.png), tijden in seconden vanaf scènestart.
 - Flow gaf 50 gratis credits per dag; twee clips (20) waren al weg door een Nederlands script. Dat project (flow.google.com) is niet bruikbaar.
 - Open: Daniel beoordeelt de video; bij ja voor de reeks: $5 voor 3 credits is de goedkoopste route (onder zijn grens van 10 euro).
+
+## 02-12-2026 (later): eigen gratis explainer-pijplijn gebouwd en twee proefvideo's gemaild (Claude, opdracht Daniel)
+- `scripts/video/explainer/` maakt Viral-Explainers-achtige video's zonder abonnement (details in `docs/social-video-leerlog.md`). Proeven: hoodie (26 s) en vier Vinted-tips (40 s), Engels, naar Daniel gemaild. Wacht op zijn oordeel; daarna pas de reeks (reseller-tips en besparen met Omnivaleur) vastleggen.
