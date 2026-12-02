@@ -350,13 +350,24 @@ for _bestand, _pad in {"index": "/", "nl": "/nl", "privacy": "/privacy",
                        "not-found": "/", "not-found.nl": "/nl",
                        "privacy.nl": "/nl/privacy", "terms.nl": "/nl/terms",
                        "marketplaces.nl": "/nl/marketplaces",
-                       "etsy": "/etsy", "etsy.nl": "/nl/etsy"}.items():
+                       "etsy": "/etsy", "etsy.nl": "/nl/etsy",
+                       "affiliate": "/affiliate", "affiliate.nl": "/nl/affiliate"}.items():
     app.get(f"/{_bestand}.html", include_in_schema=False)(_vaste_omleiding(_pad))
 
 
 @app.get("/privacy")
 async def privacy():
     return met_site_chrome("privacy.html", "en", "/privacy", wissel="/nl/privacy")
+
+
+@app.get("/affiliate")
+async def affiliate_page():
+    return met_site_chrome("affiliate.html", "en", "/affiliate", wissel="/nl/affiliate")
+
+
+@app.get("/nl/affiliate")
+async def affiliate_page_nl():
+    return met_site_chrome("affiliate.nl.html", "nl", "/nl/affiliate", wissel="/affiliate")
 
 
 @app.get("/etsy")

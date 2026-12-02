@@ -521,6 +521,8 @@ STATIC_SITEMAP_URLS = [
     ("/terms", "yearly", "0.3"),
     ("/nl/privacy", "yearly", "0.3"),
     ("/nl/terms", "yearly", "0.3"),
+    ("/affiliate", "monthly", "0.4"),
+    ("/nl/affiliate", "monthly", "0.4"),
 ]
 
 

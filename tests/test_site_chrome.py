@@ -24,6 +24,7 @@ PAGINAS = [
     ("marketplaces.nl.html", "nl"), ("privacy.nl.html", "nl"),
     ("terms.nl.html", "nl"), ("not-found.nl.html", "nl"),
     ("etsy.html", "en"), ("etsy.nl.html", "nl"),
+    ("affiliate.html", "en"), ("affiliate.nl.html", "nl"),
 ]
 
 

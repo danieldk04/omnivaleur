@@ -27,8 +27,15 @@
     /* Privémodus of geblokkeerde opslag mag de pagina nooit breken. */
   }
 
+  // Toekenningsperiode 30 dagen na de laatste klik (partnerpagina, 02-12-2026).
+  var MAX_DAGEN = 30;
+
   window.omnivaleurRef = function () {
     try {
+      var op = Date.parse(window.localStorage.getItem(SLEUTEL + '_op') || '');
+      if (op && Date.now() - op > MAX_DAGEN * 86400000) {
+        return null;
+      }
       return window.localStorage.getItem(SLEUTEL) || null;
     } catch (e) {
       return null;
