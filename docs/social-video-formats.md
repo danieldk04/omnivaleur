@@ -39,3 +39,8 @@ Kolomwaarden in `docs/social-video-metingen.csv` voor de nieuwe video's, zodat `
 - `cta`: proef (omnivaleur.com, 7 dagen gratis), volgen, delen, merk (alleen "List once. Sell everywhere."), reageren.
 - `pain`: dubbel (dubbel verkocht), uren (uren kwijt aan plaatsen), overzicht (stock kwijt), prijs (te laag of te hoog geprijsd); later: verzenden, retouren, tijd tot verkoop.
 - `stijl`: `3d-reseller` voor alles in deze wereld; oudere rijen (poppenspel, Flow, 3D A/B/C) houden hun eigen waarde zodat ze niet door elkaar lopen.
+- `promo`: 0 puur waarde (geen woord over Omnivaleur), 1 zacht (Omnivaleur even in beeld), 2 direct (proef-CTA). `music`: lofi, funk, acoustic, jazz, tense, bounce (zie `scripts/video/reseller3d/music3d.py`).
+
+### Ideeënbank resellertips en storytime (promo 0, in dezelfde stijl; controleer elke tip voor je hem als feit brengt)
+Tips: foto's in daglicht tegen een neutrale achtergrond; elk gebrek eerlijk fotograferen (minder retouren en ruzie); maat, merk en kleur in de titel; een prijs een beetje boven je ondergrens zetten zodat er ruimte is om te onderhandelen; kijk naar verkochte, niet gevraagde prijzen; bundels voor kleine items; seizoensinkoop (jassen in de zomer kopen); binnen een dag verzenden; een verkoop altijd op alle kanalen weghalen voordat je pakt; wat na een maand niet verkoopt eerst herfotograferen, dan de prijs verlagen.
+Storytime (herkenbaar, zonder product): de koper die om 3 uur 's nachts schrijft; de "is dit nog beschikbaar?" die nooit koopt; het pakket dat een week onderweg was; de vondst van 2 euro die 60 opleverde (alleen met een eerlijke, als voorbeeld herkenbare som); het kledingrek dat te vol werd; de eerste negatieve review.

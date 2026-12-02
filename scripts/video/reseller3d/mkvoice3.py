@@ -3,7 +3,7 @@ import json, os, sys, base64, urllib.request, subprocess, wave, numpy as np
 name=sys.argv[1]; here=os.path.dirname(os.path.abspath(__file__))
 S=json.load(open(f'{here}/scripts.json'))[name]; key=open(os.path.expanduser('~/.omnivaleur/elevenlabs-sleutel.txt')).read().strip()
 OUT=os.path.expanduser('~/shorts-3d/reseller-short/voice'); os.makedirs(OUT,exist_ok=True)
-SR=48000; FPS=30; GAP=0.32; LEAD=0.35
+SR=48000; FPS=30; GAP=float(os.environ.get('GAP', 0.14)); LEAD=0.25; TEMPO=float(os.environ.get('TEMPO', 1.12))  # sneller tempo (Daniel 02-12): spraak 12% sneller, kortere pauzes
 chunks=[]; words=[]; shots=[]; t=LEAD
 for i,line in enumerate(S['lines']):
     body=json.dumps({"text":line,"model_id":"eleven_v3","voice_settings":{"stability":.4,"similarity_boost":.75,"style":.45,"use_speaker_boost":True}}).encode()
@@ -11,16 +11,17 @@ for i,line in enumerate(S['lines']):
     r=json.loads(urllib.request.urlopen(req,timeout=180).read()); tmp=f'{OUT}/_{name}.mp3'; open(tmp,'wb').write(base64.b64decode(r['audio_base64']))
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',tmp,'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout,dtype=np.float32)
     nz=np.where(np.abs(x)>.01)[0]; lo=max(0,nz[0]-int(.03*SR)); hi=min(len(x),nz[-1]+int(.1*SR)); x=x[lo:hi]; trim=lo/SR
+    if TEMPO != 1.0: x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={TEMPO}','-f','f32le','-'],input=x.tobytes(),capture_output=True,check=True).stdout,dtype=np.float32)
     chunks.append((t,x)); dur=len(x)/SR
     al=r['alignment']; cur='';s0=0;pe=0
     for c,s,e in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
         if c in '[]': continue
         if c.isspace():
-            if cur: words.append({'w':cur,'s':round(t+s0-trim,3),'e':round(t+pe-trim,3)}); cur=''
+            if cur: words.append({'w':cur,'s':round(t+(s0-trim)/TEMPO,3),'e':round(t+(pe-trim)/TEMPO,3)}); cur=''
             continue
         if not cur: s0=s
         cur+=c; pe=e
-    if cur: words.append({'w':cur,'s':round(t+s0-trim,3),'e':round(t+pe-trim,3)})
+    if cur: words.append({'w':cur,'s':round(t+(s0-trim)/TEMPO,3),'e':round(t+(pe-trim)/TEMPO,3)})
     a=round((t-0.12 if i else 0)*FPS); t+=dur+GAP; shots.append([a,round((t-0.12)*FPS)]); print(i,round(dur,2))
 total=t+0.9; shots[-1][1]=round(total*FPS); out=np.zeros(int(total*SR),dtype=np.float32)
 for t0,x in chunks: out[int(t0*SR):int(t0*SR)+len(x)]+=x

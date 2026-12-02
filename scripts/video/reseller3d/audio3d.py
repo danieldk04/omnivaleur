@@ -38,32 +38,18 @@ KIND = {'whoosh': (whoosh, 0.5), 'pop': (pop, 0.55), 'thud': (thud, 0.8), 'ding'
 sfx = np.zeros(N, np.float32)
 for t, k in spec['sfx']:
     f, g = KIND[k]; add(sfx, f().astype(np.float32), max(0, t - (0.1 if k == 'whoosh' else 0)), g)
-# muziek: per video een andere sfeer
-STYLE = {'double': (112, [(220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (261.63, 329.63, 392.0), (196.0, 246.94, 293.66)]),
-         'price': (100, [(261.63, 329.63, 392.0), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66)]),
-         'time': (92, [(174.61, 220.0, 261.63), (196.0, 246.94, 293.66), (220.0, 261.63, 329.63), (196.0, 246.94, 293.66)]),
-         'shelf': (106, [(196.0, 246.94, 293.66), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (261.63, 329.63, 392.0)])}
-bpm, bars = STYLE[n]; beat = 60 / bpm
-mus = np.zeros(N, np.float32); t_ = 0.0; k = 0
-while t_ < N / SR:
-    ch = bars[k % 4]; d = 4 * beat; tt = np.arange(int(d * SR)) / SR
-    pad = sum(np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt) for f in ch) * 0.12 * (np.minimum(1, tt / 0.2) * np.minimum(1, (d - tt) / 0.2))
-    add(mus, pad.astype(np.float32), t_)
-    for b in range(8):
-        tb = t_ + b * beat / 2; f0 = ch[0] / 2 if b % 4 != 2 else ch[2] / 2; tt2 = np.arange(int(0.25 * SR)) / SR
-        add(mus, (np.sin(2 * np.pi * f0 * tt2) * np.exp(-tt2 * 9) * 0.5).astype(np.float32), tb)
-        h = lp(rng.normal(0, 1, len(tt2)), 14000); add(mus, (h * np.exp(-tt2 * 60) * (0.12 if b % 2 else 0.06)).astype(np.float32), tb)
-        if b % 2 == 0 and k % 2 == 1:  # melodieje
-            fm = ch[(b // 2) % 3] * 2; add(mus, (np.sin(2 * np.pi * fm * tt2) * np.exp(-tt2 * 7) * 0.18).astype(np.float32), tb + beat / 4)
-    t_ += d; k += 1
-mus = lp(mus, 5500)
+# muziek: sfeer per video uit scripts.json ("music"), gemaakt door music3d.py (groove, echte instrumentklanken)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from music3d import make_music
+style = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts.json')))[n].get('music', 'lofi')
+mus = np.zeros(N, np.float32); m_ = make_music(style, N / SR, seed=sum(map(ord, n))); mus[:min(N, len(m_))] = m_[:N]
 sp = np.zeros(N, np.float32)
 for w in words: sp[int(max(0, w['s'] - 0.08) * SR):int((w['e'] + 0.15) * SR)] = 1
 duck = 1 - 0.6 * uniform_filter1d(sp, int(0.25 * SR)); mus *= duck
 fade = np.ones(N, np.float32); fi = int(0.6 * SR); fade[:fi] = np.linspace(0, 1, fi); fo = int(1.4 * SR); fade[N - fo:] *= np.linspace(1, 0, fo); mus *= fade
 m_ = sp > 0.5; db = lambda a: 20 * np.log10(np.sqrt(np.mean(a[m_] ** 2)) + 1e-9)
-mix = voice * 1.0 + mus * 0.42 + sfx * 0.7
-print(n, 'dB in spraakvenster: stem', round(db(voice), 1), 'muziek', round(db(mus * 0.42), 1), 'sfx', round(db(sfx * 0.7), 1))
+mix = voice * 1.0 + mus * 0.8 + sfx * 0.7
+print(n, 'dB in spraakvenster: stem', round(db(voice), 1), 'muziek', round(db(mus * 0.8), 1), 'sfx', round(db(sfx * 0.7), 1))
 x = (np.clip(mix / max(1e-6, np.abs(mix).max()) * 0.9, -1, 1) * 32767).astype(np.int16)
 os.makedirs(f'{SH}/out/r', exist_ok=True)
 with wave.open(f'{SH}/out/r/{n}-mix.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes())

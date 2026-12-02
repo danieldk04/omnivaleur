@@ -79,7 +79,7 @@ def P(i, x, z, ex=None, g=None, **kw):
     d.update(kw); return d
 def FX(t, kind, pos, size=0.6, dur=1.3, **kw):
     pos = list(pos)
-    if kind in ('pill', 'stars', 'exclaim', 'question', 'sweat') and pos[1] > 2.2: pos[1] = round(2.2 + (pos[1] - 2.2) * 0.55, 2)  # hou labels in beeld
+    if kind in ('pill', 'stars', 'exclaim', 'question', 'sweat') and pos[1] > 2.0: pos[1] = round(2.0 + (pos[1] - 2.0) * 0.4, 2)  # hou labels in beeld
     return {'t': t, 'kind': kind, 'pos': pos, 'size': size, 'dur': dur, **kw}
 def SCR(at, st, w=0.9, h=1.1, yaw=0, pitch=0, pxw=700): return {'at': at, 'w': w, 'h': h, 'yaw': yaw, 'pitch': pitch, 'st': st, 'pxw': pxw}
 def SITES(states):

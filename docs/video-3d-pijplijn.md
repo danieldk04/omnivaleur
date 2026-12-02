@@ -46,3 +46,8 @@ Zie `docs/routines/social-videos.md`, stap 3.
 
 ## Afleveren
 `python3 scripts/video/reseller3d/deliver3d.py <weeknummer> [--mail]` maakt kleine versies (540 breed, ca. 4 MB), schrijft een .txt per video (titel, bijschrift, hashtags, plaatsmoment, hypothese) en zet alles in `~/Downloads/omnivaleur-week-<WW>/`; met `--mail` gaan de kleine versies in twee mails naar Daniel (Gmail-limiet 25 MB). Pas de teksten in `META` aan per nieuwe video.
+
+## Tempo, muziek en promo-niveau (feedback Daniel, 02-12-2026 avond)
+- **Sneller:** `mkvoice3.py` versnelt de stem met `TEMPO` (standaard 1,12, `TEMPO=1.2 python3 mkvoice3.py <naam>` voor sneller) en laat 0,14 s pauze (`GAP`). Shots volgen de stem, dus de hele video wordt vanzelf korter (shelf: 38,7 s naar 34,0 s). Wil je nog sneller: schrijf kortere zinnen en splits lange zinnen in twee shots (extra `b.shot(...)` met `K(..., cut=True)`).
+- **Muziek:** `music3d.py` maakt zes sferen (lofi, funk, acoustic, jazz, tense, bounce) met swing, menselijke timing, FM-elektrisch piano, Karplus-Strong gitaar, bas, drums en een korte kamerhal. Kies per video `"music"` in `scripts.json`; `audio3d.py` mengt het ca. 10 dB onder de stem. Ik kan het niet horen: Daniel beoordeelt. Wil hij nog minder synthetisch: een vrij-van-rechten nummer dat hij kiest (YouTube Audio Library, Pixabay) vervangt de muziekstem in `audio3d.py` (zet het bestand in `mus`).
+- **Promo-niveau** (`"promo"` in `scripts.json`, kolom `promo` in het CSV): 0 puur waarde (resellertip of storytime, geen Omnivaleur), 1 zacht, 2 direct. Een video zonder product laat je schermen en de proef-CTA weg en eindigt op volgen of delen.

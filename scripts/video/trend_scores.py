@@ -18,10 +18,11 @@ import csv, math, os, random, statistics, sys, collections, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from format_scores import lees, scores  # zelfde scoring als het weekadvies
 
-FACTOREN = ['format', 'hook_type', 'cta', 'pain', 'voice', 'lengte_bak']
+FACTOREN = ['format', 'hook_type', 'cta', 'pain', 'promo', 'music', 'voice', 'lengte_bak']
 HALF = 6.0  # weken
 MIN_N, MIN_WEKEN = 3, 2
 
+# promo: 0 = puur waarde (geen woord over Omnivaleur), 1 = zacht (Omnivaleur even in beeld als oplossing), 2 = direct (proef-CTA)
 def bak(l):
     try: l = float(l)
     except (TypeError, ValueError): return None
@@ -104,7 +105,7 @@ def advies(vids, nu, n, nuttig):
     n_exploit = max(1, round(n * 0.5)) if nuttig else 0
     best = {f: kies(f) for f in FACTOREN}
     for _ in range(n_exploit): plan.append(('winnaar', {f: kies(f) for f in FACTOREN}))
-    tests = [f for f in ['cta', 'hook_type', 'format', 'pain', 'voice'] if lv[f]]
+    tests = [f for f in ['cta', 'promo', 'hook_type', 'format', 'pain', 'music', 'voice'] if lv[f]]
     i = 0
     while len(plan) < n and tests:
         f = tests[i % len(tests)]; i += 1

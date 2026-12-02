@@ -21,7 +21,9 @@ De Nederlandse routine (`social-videos-nl.md`, donderdag) blijft zoals hij is to
 - Eén stem (ElevenLabs v3 "josh", emotietags per zin), muziek en geluidseffecten in code gemaakt (`audio3d.py`), -15 LUFS.
 - Product pas in het laatste derde: eerst een herkenbaar verhaal, dan één scène met het echte soort scherm (listing met kanaalchips,
   margecalculator, voortgang, stale stock), dan de oproep. Nooit "Omnivaleur" als werkwoord ("crosslisten" is de actie).
-- Lengte 35 tot 55 seconden, 10 shots (één per zin), 9:16, 1080x1920.
+- Tempo (Daniel, 02-12-2026: "mag sneller"): 25 tot 40 seconden, stem 12% sneller (`mkvoice3.py` TEMPO 1,12), pauzes 0,14 s, een snede ongeveer elke 2,5 seconde (bij een lange zin twee shots), haak in de eerste 1,5 seconde, 9:16, 1080x1920.
+- Muziek (Daniel: "afwisselend en passend, niet AI-herkend"): per video een andere sfeer uit `music3d.py` (lofi, funk, acoustic, jazz, tense, bounce) die bij het verhaal past, nooit twee weken dezelfde combinatie; groove met swing, echte instrumentklanken, geen standaard pad. Een echt vrij-van-rechten nummer (Daniel kiest en downloadt) klinkt nog minder als code; zet dat als optie in het rapport als hij de muziek nog te synthetisch vindt. Zet de sfeer in het CSV (`music`).
+- Promo-niveau (Daniel: "minder promo-achtig"): kolom `promo`. 0 = puur waarde (resellertip of storytime, Omnivaleur komt niet voor, eindigt op volgen of delen), 1 = zacht (Omnivaleur komt even in beeld als oplossing, geen aanbieding), 2 = direct (proef-CTA). Van de vier video's per week hoogstens één met promo 2 en minstens één met promo 0; het leersysteem meet of promo 0 volgers en bereik wint en promo 2 aanmeldingen, zodat de verhouding op data gaat in plaats van op gevoel.
 
 ## Stap 1: meten wat vorige week deed
 Alleen lezen. Daniel is in Chrome ingelogd (Claude in Chrome); voer nooit wachtwoorden in.
@@ -45,7 +47,7 @@ onder de video zetten: noem het dan in het .txt-bestand; de video klopt ook zond
 
 ## Stap 3: meetdata vastleggen en kiezen (het leersysteem)
 1. Zet elke gemeten plaatsing in `docs/social-video-metingen.csv`. Kolommen die bij het maken al zijn ingevuld: `format` (verhaalvorm), `hook_type`, `voice`, `lengte_s`,
-   `cta`, `pain`, `stijl`. Waardenlijsten: `docs/social-video-formats.md`. Een plaatsing zonder platform is een geplande, nog niet gemeten rij.
+   `cta`, `pain`, `promo`, `music`, `stijl`. Waardenlijsten: `docs/social-video-formats.md`. Een plaatsing zonder platform is een geplande, nog niet gemeten rij.
 2. Draai `python3 scripts/video/format_scores.py` (score per format, hook en stem) en **`python3 scripts/video/trend_scores.py --schrijf --aantal 4`**
    (langetermijn: per factor, met tijdverval, betrouwbaarheidsinterval en **backtest**; schrijft `docs/social-video-trends.md`).
 3. Lees de backtest eerst. Voorspelt het model de volgende week beter dan toeval (Spearman boven 0,2 en de als beste voorspelde video in minstens 55% van de weken boven de
@@ -68,6 +70,7 @@ Bron van de keuze: het advies onderaan `docs/social-video-trends.md`. Verdeel de
 is alles proberen: een video per pijnpunt (dubbel verkocht, uren kwijt aan plaatsen, overzicht kwijt, te laag of te hoog geprijsd) met wisselende vorm, hook en CTA.
 - **Pijnpunten** en echte productfeiten: `docs/klantenservice-brein.md` en het dashboard (`frontend/app.html`). Verzin geen resultaten, getuigenissen of statistieken; een som
   als voorbeeld mag, als het als voorbeeld klinkt.
+- **Soorten video:** (a) resellertip in deze stijl (een concrete tip met een kort verhaal eromheen; ideeënbank in `docs/social-video-formats.md`), (b) storytime (een herkenbaar reseller-moment met keerpunt, geen product nodig), (c) pijnpunt met product erin (promo 1 of 2). Zet de wekelijkse mix zo dat het niet als reclame voelt.
 - **Verhaalvormen:** mini-drama met twist, feit of mythe, dag uit het leven, reeks met vaste hoofdpersoon; nieuwe vormen mogen (een rechtszaal, een kookshow, een sportcommentator)
   zolang het in dezelfde wereld blijft.
 - **Hooktypes** (eerste 2 seconden): INZET, FEIT, PIJN, VRAAG, RESULTAAT, ABSURD, GETAL. **CTA's:** proef (omnivaleur.com, 7 dagen gratis), volgen, delen ("stuur dit naar een
@@ -79,7 +82,7 @@ is alles proberen: een video per pijnpunt (dubbel verkocht, uren kwijt aan plaat
   en wat je ermee wilt leren. Noem in het rapport welke video een test is, welke een herhaling van een winnaar, en hoeveel ElevenLabs-tekens het kostte (ca. 600 tot 800 per video).
 
 ## Kwaliteitspoort (alles groen voor je aanlevert)
-1. Script: geen verzonnen cijfers of getuigenissen, geen schuld aantrekken, haak in zin 1, product pas in het laatste derde, CTA past bij de testvariabele.
+1. Script: geen verzonnen cijfers of getuigenissen, geen schuld aantrekken, haak in zin 1, product pas in het laatste derde (bij promo 0 helemaal niet), CTA past bij de testvariabele, en een tip is een echte tip: bij twijfel zet je hem als claim in het rapport.
 2. Beeld: minstens 10 stills per video (elk shot één): geen afgekapte tekst, geen poppetje buiten beeld of achter een scherm, schermtekst leesbaar, ondertitels niet over het scherm.
 3. Geluid: ik kan niet horen. Meet luidheid (-15 LUFS), stem 8 tot 10 dB boven muziek en effecten (`audio3d.py` print het), en schrijf als openstaand punt dat Daniel eerst luistert.
 4. Geen klantcijfers of namen van anderen in beeld. Platforms kunnen een label voor synthetische stemmen vragen: noem dat als Daniel plaatst.

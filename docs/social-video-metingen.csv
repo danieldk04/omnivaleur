@@ -1,16 +1,16 @@
-video_id,week,format,hook_type,voice,lengte_s,platform,geplaatst_op,weergaven,gem_kijktijd_s,pct_bekeken,drie_sec_behoud_pct,likes,reacties,bewaard,gedeeld,volgers_erbij,sessies_bio,aanmeldingen,betalend,opmerking,cta,pain,stijl
-w46-1,46,SKIT,INZET,chatterbox-man,17.6,,,,,,,,,,,,,,,,,,
-w46-2,46,SKIT,PIJN,chatterbox-man,20.2,,,,,,,,,,,,,,,,,,
-w46-3,46,SKIT,ABSURD,chatterbox-man,15.6,,,,,,,,,,,,,,,,,,
-w46-A,46,STORY,INZET,chatterbox-man-ref,23.9,,,,,,,,,,,,,,,,,,
-w46-B,46,DEMO,RESULTAAT,chatterbox-vrouw-ref,20.4,,,,,,,,,,,,,,,,,,
-w46-C,46,SKIT,ABSURD,chatterbox-puck-ref,18.9,,,,,,,,,,,,,,,,,,
-w47-1,47,MYTHE,BEWERING,chatterbox-man-ref,20.9,,,,,,,,,,,,,,,,,,
-w47-2,47,LIJST,GETAL,chatterbox-vrouw-ref,20.4,,,,,,,,,,,,,,,,,,
-w47-3,47,ANALOGIE,ABSURD,chatterbox-adam-ref,21.3,,,,,,,,,,,,,,,,,,
-w47-4,47,UITLEG,VRAAG,chatterbox-puck-ref,20.3,,,,,,,,,,,,,,,,,,
-w47-5,47,VOORNA,INZET,chatterbox-george-ref,21.1,,,,,,,,,,,,,,,,,,
-w49-3d-double,49,MINI_DRAMA,INZET,elevenlabs-josh-v3,48.3,,,,,,,,,,,,,,,,proef,dubbel verkocht,3d-reseller
-w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,50.9,,,,,,,,,,,,,,,,volgen,prijs,3d-reseller
-w49-3d-time,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-josh-v3,51.5,,,,,,,,,,,,,,,,delen,uren kwijt,3d-reseller
-w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,38.7,,,,,,,,,,,,,,,,merk,overzicht,3d-reseller
+video_id,week,format,hook_type,voice,lengte_s,platform,geplaatst_op,weergaven,gem_kijktijd_s,pct_bekeken,drie_sec_behoud_pct,likes,reacties,bewaard,gedeeld,volgers_erbij,sessies_bio,aanmeldingen,betalend,opmerking,cta,pain,stijl,promo,music
+w46-1,46,SKIT,INZET,chatterbox-man,17.6,,,,,,,,,,,,,,,,,,,,
+w46-2,46,SKIT,PIJN,chatterbox-man,20.2,,,,,,,,,,,,,,,,,,,,
+w46-3,46,SKIT,ABSURD,chatterbox-man,15.6,,,,,,,,,,,,,,,,,,,,
+w46-A,46,STORY,INZET,chatterbox-man-ref,23.9,,,,,,,,,,,,,,,,,,,,
+w46-B,46,DEMO,RESULTAAT,chatterbox-vrouw-ref,20.4,,,,,,,,,,,,,,,,,,,,
+w46-C,46,SKIT,ABSURD,chatterbox-puck-ref,18.9,,,,,,,,,,,,,,,,,,,,
+w47-1,47,MYTHE,BEWERING,chatterbox-man-ref,20.9,,,,,,,,,,,,,,,,,,,,
+w47-2,47,LIJST,GETAL,chatterbox-vrouw-ref,20.4,,,,,,,,,,,,,,,,,,,,
+w47-3,47,ANALOGIE,ABSURD,chatterbox-adam-ref,21.3,,,,,,,,,,,,,,,,,,,,
+w47-4,47,UITLEG,VRAAG,chatterbox-puck-ref,20.3,,,,,,,,,,,,,,,,,,,,
+w47-5,47,VOORNA,INZET,chatterbox-george-ref,21.1,,,,,,,,,,,,,,,,,,,,
+w49-3d-double,49,MINI_DRAMA,INZET,elevenlabs-josh-v3,48.3,,,,,,,,,,,,,,,,proef,dubbel verkocht,3d-reseller,2,funk
+w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,50.9,,,,,,,,,,,,,,,,volgen,prijs,3d-reseller,1,acoustic
+w49-3d-time,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-josh-v3,51.5,,,,,,,,,,,,,,,,delen,uren kwijt,3d-reseller,1,lofi
+w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,38.7,,,,,,,,,,,,,,,,merk,overzicht,3d-reseller,1,bounce
