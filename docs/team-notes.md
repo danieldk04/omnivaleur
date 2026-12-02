@@ -20492,3 +20492,6 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 - 2b: 137 plaatsingen, 7 klanten, alleen maat_leeg_maar_in_tekst bij 09e089ec (10x) en 26cf5471 (1x), oude extensie. 2c: 167 herplaatsingen met eigen rubriek, 0 zonder, geen storing. Meting mislukt (openbare lijst onvolledig) bij alle klanten op Marktplaats en 2dehands: geen nul, later opnieuw.
 - Goudlief accessoires in 628: 38 (was 35 op 01-12, 125 op 27-11), geen plaatsing na 02-11 erbij. Fix werkt; deadline 05-12.
 - Niets gerepareerd. Niet gedaan: Shopify-tweelingen, advertenties handmatig openen (geen browser in deze run).
+
+## 02-12-2026: Leadgen aanvullen (Claude, geplande taak)
+- Wachtrij voor 6, na 9 (onder 40). Marktplaats +2, 2dehands +0, Serper-webshops +1 (brickplaats.nl), stedenronde 0 geschikt (1176 nieuwe domeinen, 434 met e-mail, geen shopsignaal). Bronnen zijn nagenoeg leeg; geen extra bron gevonden in deze run. Volgende stap blijft nieuwe niches/kleinere steden in `TERMEN`/`STAD_TERMEN`. Koude-mailronde draaide (schedule 02-12 06:39), geen gat.
