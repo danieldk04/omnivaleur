@@ -20486,3 +20486,9 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 
 ## 02-12-2026: Kennisoverdracht ochtend (Claude, geplande taak)
 - overdracht.md bijgewerkt met 01-12 middag/avond (escalatie via Telegram, Railway, social, affiliate). Bijlagen gesynchroniseerd: alle taken opnieuw gekopieerd (hartslagregel), 1 nieuwe taak, 2 nieuwe LaunchAgents. Oud Telegram-token staat al sinds 22-11 in git (kwartaalcheck/telegram.env), Daniel moet beslissen.
+
+## 02-12-2026: Dagelijkse klantfouten (ochtendronde, Claude, geplande taak)
+- Stap 2: /health ok (bb2c3e78, daarna alleen docs-commits). Jobs 24 uur: 1131, 18 fouten bij 3 klanten: 31d28378 niet ingelogd op Vinted (klant-eigen), 8f91a370 content_refresh-timeouts en 1 Marktplaats-prijs niet opgeslagen (geen patroon, geen platformwijziging). 0 HTTP 500.
+- 2b: 137 plaatsingen, 7 klanten, alleen maat_leeg_maar_in_tekst bij 09e089ec (10x) en 26cf5471 (1x), oude extensie. 2c: 167 herplaatsingen met eigen rubriek, 0 zonder, geen storing. Meting mislukt (openbare lijst onvolledig) bij alle klanten op Marktplaats en 2dehands: geen nul, later opnieuw.
+- Goudlief accessoires in 628: 38 (was 35 op 01-12, 125 op 27-11), geen plaatsing na 02-11 erbij. Fix werkt; deadline 05-12.
+- Niets gerepareerd. Niet gedaan: Shopify-tweelingen, advertenties handmatig openen (geen browser in deze run).
