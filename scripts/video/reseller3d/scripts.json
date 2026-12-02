@@ -18,7 +18,13 @@
    "Try it free for seven days. omnivaleur dot com."
   ],
   "music": "funk",
-  "promo": 2
+  "promo": 2,
+  "track": {
+   "file": "mixkit-1140-funk.mp3",
+   "title": "Funkee Monkeee",
+   "source": "Mixkit #1140 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 0
+  }
  },
  "price": {
   "title": "The Five Euro Mistake",
@@ -39,7 +45,13 @@
    "Follow for one reseller tip every week."
   ],
   "music": "acoustic",
-  "promo": 1
+  "promo": 1,
+  "track": {
+   "file": "mixkit-529-acoustic.mp3",
+   "title": "Walking in the Park",
+   "source": "Mixkit #529 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 0
+  }
  },
  "time": {
   "title": "Seven Hours of Copy and Paste",
@@ -60,7 +72,13 @@
    "Send this to a reseller who still copies and pastes."
   ],
   "music": "lofi",
-  "promo": 1
+  "promo": 1,
+  "track": {
+   "file": "mixkit-135-lofi.mp3",
+   "title": "Sleepy Cat",
+   "source": "Mixkit #135 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 0
+  }
  },
  "shelf": {
   "title": "The Shelf That Ate Nine Hundred Euros",
@@ -81,6 +99,12 @@
    "Omnivaleur. List once. Sell everywhere."
   ],
   "music": "bounce",
-  "promo": 1
+  "promo": 1,
+  "track": {
+   "file": "mixkit-480-chill.mp3",
+   "title": "Curiosity",
+   "source": "Mixkit #480 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 0
+  }
  }
 }

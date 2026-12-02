@@ -42,7 +42,13 @@ for t, k in spec['sfx']:
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from music3d import make_music
 style = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts.json')))[n].get('music', 'lofi')
-mus = np.zeros(N, np.float32); m_ = make_music(style, N / SR, seed=sum(map(ord, n))); mus[:min(N, len(m_))] = m_[:N]
+SCR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts.json')))[n]
+mus = np.zeros(N, np.float32)
+if SCR.get('track'):   # echt nummer (vrije licentie) uit ~/shorts-3d/reseller-short/music/
+    tr = SCR['track']; raw_m = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(tr.get('start', 0)), '-i', os.path.expanduser('~/shorts-3d/reseller-short/music/' + tr['file']), '-t', str(N / SR + 1), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    m_ = np.frombuffer(raw_m, dtype=np.float32).copy(); m_ = m_ / (np.sqrt(np.mean(m_ ** 2)) + 1e-9) * 0.09   # vaste RMS, dan onder de stem
+    mus[:min(N, len(m_))] = m_[:N]
+else: m_ = make_music(style, N / SR, seed=sum(map(ord, n))); mus[:min(N, len(m_))] = m_[:N]
 sp = np.zeros(N, np.float32)
 for w in words: sp[int(max(0, w['s'] - 0.08) * SR):int((w['e'] + 0.15) * SR)] = 1
 duck = 1 - 0.6 * uniform_filter1d(sp, int(0.25 * SR)); mus *= duck

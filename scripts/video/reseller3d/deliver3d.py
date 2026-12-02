@@ -32,6 +32,7 @@ Hashtags: {tags}
 Pijnpunt: {v['pain']} | Vorm: {v['form']} | Hook: {v['hook']} | CTA: {v['cta']}
 Plaatsmoment: {WHEN}
 Hypothese: zie docs/social-video-leerlog.md (02-12-2026 avond). Vul na plaatsen docs/social-video-metingen.csv (video_id w49-3d-{n}).
+Muziek: {v['track']['title']} ({v['track']['source']}).
 Taal: Engels, ondertitels ingebakken. Stem: synthetisch (ElevenLabs): zet het label voor gegenereerde stem aan als het platform erom vraagt.
 """)
 print('map', out, os.listdir(out))
@@ -43,6 +44,6 @@ if '--mail' in sys.argv:
         for f in files: m.add_attachment(open(f, 'rb').read(), maintype='video', subtype='mp4', filename=os.path.basename(f))
         with smtplib.SMTP_SSL(c['smtp_host'], 465, timeout=60) as s: s.login(c['gebruiker'], c['wachtwoord']); s.send_message(m)
     names = list(S)
-    send('3D-video\'s 1/2: double en price (kleine versies)', 'Twee van de vier video\'s in de nieuwe vaste 3D-stijl, met ondertitels. Dit zijn kleine versies voor je telefoon; de volle versies staan in ~/Downloads/omnivaleur-week-' + week + '/.\n1. The Hoodie That Sold Twice (dubbel verkocht, mini-drama, CTA proef)\n2. The Five Euro Mistake (prijs, feit of mythe, CTA volgen)\nGeluid niet beluisterd door mij.', [small[n] for n in names[:2]])
+    send('3D-video\'s 1/2: double en price (kleine versies)', 'Twee van de vier video\'s, nu met sneller tempo en echte muziek (Mixkit, vrije licentie). Kleine versies voor je telefoon; de volle versies staan in ~/Downloads/omnivaleur-week-' + week + '/.\n1. The Hoodie That Sold Twice (dubbel verkocht, mini-drama, CTA proef)\n2. The Five Euro Mistake (prijs, feit of mythe, CTA volgen)\nGeluid niet beluisterd door mij.', [small[n] for n in names[:2]])
     send('3D-video\'s 2/2: time en shelf (kleine versies)', '3. Seven Hours of Copy and Paste (uren kwijt, dag uit het leven, CTA delen)\n4. The Shelf That Ate Nine Hundred Euros (overzicht, reeks, CTA merk)', [small[n] for n in names[2:]])
     print('verstuurd')

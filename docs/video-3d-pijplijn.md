@@ -51,3 +51,16 @@ Zie `docs/routines/social-videos.md`, stap 3.
 - **Sneller:** `mkvoice3.py` versnelt de stem met `TEMPO` (standaard 1,12, `TEMPO=1.2 python3 mkvoice3.py <naam>` voor sneller) en laat 0,14 s pauze (`GAP`). Shots volgen de stem, dus de hele video wordt vanzelf korter (shelf: 38,7 s naar 34,0 s). Wil je nog sneller: schrijf kortere zinnen en splits lange zinnen in twee shots (extra `b.shot(...)` met `K(..., cut=True)`).
 - **Muziek:** `music3d.py` maakt zes sferen (lofi, funk, acoustic, jazz, tense, bounce) met swing, menselijke timing, FM-elektrisch piano, Karplus-Strong gitaar, bas, drums en een korte kamerhal. Kies per video `"music"` in `scripts.json`; `audio3d.py` mengt het ca. 10 dB onder de stem. Ik kan het niet horen: Daniel beoordeelt. Wil hij nog minder synthetisch: een vrij-van-rechten nummer dat hij kiest (YouTube Audio Library, Pixabay) vervangt de muziekstem in `audio3d.py` (zet het bestand in `mus`).
 - **Promo-niveau** (`"promo"` in `scripts.json`, kolom `promo` in het CSV): 0 puur waarde (resellertip of storytime, geen Omnivaleur), 1 zacht, 2 direct. Een video zonder product laat je schermen en de proef-CTA weg en eindigt op volgen of delen.
+
+## Echte muziek (Daniel, 02-12-2026: "niet AI-herkend, gebruik passende muziek")
+De zelfgemaakte muziek van `music3d.py` blijft alleen als noodoplossing. Voor alle video's gebruiken we echte nummers met een vrije licentie, in `~/shorts-3d/reseller-short/music/` (buiten de repo).
+- Bron: Mixkit (mixkit.co/free-stock-music, Mixkit-licentie: gratis voor commercieel gebruik in video's, geen vermelding nodig; licentietekst vooraf nalopen). Daniel gaf op 02-12-2026 toestemming voor deze vier nummers:
+| Bestand | Titel | Sfeer | Gebruikt voor |
+|---|---|---|---|
+| mixkit-1140-funk.mp3 | Funkee Monkeee | funk, speels | double (mini-drama) |
+| mixkit-529-acoustic.mp3 | Walking in the Park | akoestisch, luchtig | price (tip) |
+| mixkit-135-lofi.mp3 | Sleepy Cat | lo-fi, rustig | time (dag uit het leven) |
+| mixkit-480-chill.mp3 | Curiosity | chill, nieuwsgierig | shelf |
+- Koppeling: `"track": {"file", "title", "source", "start"}` in `scripts.json`; `audio3d.py` knipt het stuk, zet het op een vaste luidheid en ducked het onder de stem (ca. 11 dB onder de stem in de spraakmomenten).
+- **Nieuwe nummers downloaden mag alleen met Daniels toestemming per download** (bestandsnaam, bron, grootte noemen). De routine kiest dus uit deze bibliotheek en zet in het rapport een actiepunt als er meer variatie nodig is, met 4 voorgestelde nummers (Mixkit-ID's, titels, sfeer, grootte). Hetzelfde nummer niet twee weken achter elkaar op hetzelfde platform.
+- Kandidaten voor later (alleen genoemd, niet gedownload): funk 872 Gimme that Groove, 1141 Funky Triplets; akoestisch 801 Happy Home, 963 Just Keep Walking; lo-fi 282 Sweet September, 766 Lo-Fi 04; jazz 644 Upbeat Jazz, 502 Smooth Like Jazz; chill 695 Pop 05.
