@@ -20495,3 +20495,8 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 
 ## 02-12-2026: Leadgen aanvullen (Claude, geplande taak)
 - Wachtrij voor 6, na 9 (onder 40). Marktplaats +2, 2dehands +0, Serper-webshops +1 (brickplaats.nl), stedenronde 0 geschikt (1176 nieuwe domeinen, 434 met e-mail, geen shopsignaal). Bronnen zijn nagenoeg leeg; geen extra bron gevonden in deze run. Volgende stap blijft nieuwe niches/kleinere steden in `TERMEN`/`STAD_TERMEN`. Koude-mailronde draaide (schedule 02-12 06:39), geen gat.
+
+## 02-12-2026: Onboarding nieuwe klanten (ochtend, Claude, geplande taak)
+- Gerepareerd: `scripts/nieuwe_klanten.py` crashte in `postvak()` (TypeError) als een IMAP-fetch niets teruggaf; bericht wordt nu overgeslagen. 17 tests groen.
+- Vijf klanten, geen vrienden via een klant, niets veranderd sinds de vorige ronde van vandaag. Geen mailtje verstuurd. CREATOR Charlotte (2baf64b0): complimentary, geen extensie, 0 artikelen, Daniel had 30-11 contact. chriskeijsers (1f331225): geen extensie, 0 artikelen, mail 30-11 niet geopend. karaoke-jo: proef eindigt 02-12 17:19, prijsvraag wacht op Daniel. allesistekoop1: proef eindigt 12:00, Vinted uitgelogd, 2 opdrachten vast. vgam: mail nooit bevestigd.
+- Mailrapport: 2 mails, 1 echt geopend, 0 klik, 0 antwoord, 0 actie; postvak timed out. Tempo-meting niet gedraaid (woensdag).

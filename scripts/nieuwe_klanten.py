@@ -390,6 +390,8 @@ def postvak(adressen: list[str]) -> dict[str, list[dict]] | str:
                     _, d = imap.search(None, f'(OR FROM "{adres}" TO "{adres}")')
                     for num in (d[0] or b"").split()[-5:]:
                         _, delen = imap.fetch(num, "(BODY.PEEK[HEADER.FIELDS (DATE SUBJECT)])")
+                        if not delen or not isinstance(delen[0], tuple):
+                            continue  # bericht verdwenen of fetch mislukt: overslaan
                         kop = email.message_from_bytes(delen[0][1])
                         uit[adres].append({"map": map_, "datum": _maildatum(kop.get("Date")),
                                            "onderwerp": str(email.header.make_header(
