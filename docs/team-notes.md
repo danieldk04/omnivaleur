@@ -20504,3 +20504,7 @@ Klaar als: logboek gevuld, geplande taken wijzen naar het goede pad, en het resu
 ## 02-12-2026: karaoke-jo stopt (Claude, uit bericht van Daniel)
 - info@karaoke-jo.nl (c75362fa) mailde 01-12 17:26: "Please cancel everything", proef niet voor hem. Geen betaalmethode, dus niets te annuleren; account niet verwijderd. Nog NIET in `mail_unsubscribed` gezet (schrijfactie op productie, wacht op Daniel). Concept-antwoord (nee van bedrijf) bewaard.
 - Opvallend: 01-12 17:06 kreeg hij de Engelse automatische "Is this sold?"-mail, 20 minuten voor zijn stopbericht, aan een Nederlandse klant. Mogelijk de aanleiding; niet bewezen. Open: moet die mail Nederlands voor .nl-klanten?
+
+## 02-12-2026: controle revaleur-domeinoverdracht-dagelijks (Claude, geplande taak)
+- RDAP: registrar nog Tucows, status "pending transfer", laatst gewijzigd 27-11 15:58. NS nog Google (ns-cloud-b1..b4). Tucows-deadline 02-12 16:30 UTC; nog niet voorbij. MX (Hostinger/hostedemail) en revaleur.com (200) werken.
+- Porkbun: Browser 1 en Browser 2 tonen allebei de inlogpagina; overdrachtenstatus niet gezien. Niets ingevuld of aangeklikt, eigen tabs gesloten. Niets gewijzigd; taak blijft aan. Volgende controle 03-12.
