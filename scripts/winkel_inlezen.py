@@ -38,6 +38,7 @@ def naar_artikel(p: dict) -> dict:
         sku=p.get("sku") or p["platform_listing_id"],
         photo_urls=p.get("photo_urls") or [],
         brand=p.get("brand"),
+        condition=p.get("condition") or "good",
     ).model_dump()
 
 
