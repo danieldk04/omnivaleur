@@ -20556,3 +20556,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 02-12-2026: losgekoppeld kanaal telt niet meer als actief (Claude, klantmail Esther, hetisvintastisch.nl)
 - Esther koppelde Vinted los (Platforms, Disconnect = `kanalen_uit`), maar het dashboard ("Active listings") en de planteller (`light.actieve_artikelen`) bleven die advertenties meetellen. Nu tellen advertenties op een zelf losgekoppeld kanaal niet mee; Vinted plaatsklaar telt wel mee (de verkoper plakt zelf, advertentie staat echt online). De advertenties zelf blijven ongemoeid. Test: `tests/test_losgekoppeld_telt_niet.py`.
+
+## 02-12-2026: karaoke-jo gaf zijn reden (Claude, bericht via Daniel)
+- Johan (c75362fa) antwoordde 13:20: hij test met een privéaccount (±10 advertenties), kon niet overstappen naar zijn verkopersaccount (kwam steeds terug in het privéaccount), heeft daar ±1400 Marktplaats-advertenties, dacht dat wij tot 500 gaan en kon niet filteren op wat belangrijk is. Hij gebruikt nu Adscan.
+- Twee productsignalen op de te-bouwen-lijst: meerdere Marktplaats-accounts (regel 113, teller 2 met Luuk Bron) en importscherm filteren/meer dan 500 (nieuw). De 500 is echt de lijst-limiet in `backend/api/imports.py`; of de import zelf meer pakt is niet gemeten.
