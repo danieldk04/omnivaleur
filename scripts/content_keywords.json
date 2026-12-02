@@ -1101,6 +1101,66 @@
       "status": "published",
       "nl_slug": "hoe-crosslist-je-automatisch-van-vinted-naar-shopify",
       "priority": 122
+    },
+    {
+      "keyword": "how to bundle items on eBay for resellers",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "slug": "how-to-bundle-items-on-ebay-for-resellers",
+      "status": "published",
+      "nl_slug": "hoe-maak-je-een-bundel-aan-op-ebay",
+      "priority": 123
+    },
+    {
+      "keyword": "Omnivaleur vs Flyp: which crosslisting tool is better for resellers",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers",
+      "status": "pending",
+      "nl_slug": "omnivaleur-vs-flyp-welke-crosslisting-tool-is-beter-voor-verkopers",
+      "priority": 124
+    },
+    {
+      "keyword": "how to set up automatic relisting on 2dehands",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "slug": "how-to-set-up-automatic-relisting-on-2dehands",
+      "status": "pending",
+      "nl_slug": "hoe-stel-je-automatisch-opnieuw-adverteren-in-op-2dehands",
+      "priority": 125
+    },
+    {
+      "keyword": "do I need to register as a business to sell on Marktplaats and eBay in the Netherlands",
+      "region": "nl",
+      "pillar": "B",
+      "format": "money_rules",
+      "slug": "do-i-need-to-register-as-a-business-to-sell-on-marktplaats-and-ebay-in-the-netherlands",
+      "status": "pending",
+      "nl_slug": "moet-ik-me-inschrijven-als-ondernemer-om-op-marktplaats-en-ebay-te-verkopen-in-nederland",
+      "priority": 126
+    },
+    {
+      "keyword": "how to crosslist from WooCommerce to Vinted and 2dehands automatically",
+      "region": "nl",
+      "pillar": "B",
+      "format": "strategy",
+      "slug": "how-to-crosslist-from-woocommerce-to-vinted-and-2dehands-automatically",
+      "status": "pending",
+      "nl_slug": "hoe-crosslist-je-automatisch-van-woocommerce-naar-vinted-en-2dehands",
+      "priority": 127
+    },
+    {
+      "keyword": "vintage camera reselling: how to price and list on eBay and Etsy",
+      "region": "nl",
+      "pillar": "B",
+      "format": "niche",
+      "slug": "vintage-camera-reselling-how-to-price-and-list-on-ebay-and-etsy",
+      "status": "pending",
+      "nl_slug": "vintage-cameras-verkopen-prijzen-en-adverteren-op-ebay-en-etsy",
+      "priority": 128
     }
   ],
   "published": [
@@ -2249,6 +2309,16 @@
       "action": "created",
       "url_path": "/crosslisting/how-to-crosslist-from-vinted-to-shopify-automatically",
       "published_at": "2026-11-30T20:42:46.947572+00:00"
+    },
+    {
+      "keyword": "how to bundle items on eBay for resellers",
+      "slug": "how-to-bundle-items-on-ebay-for-resellers",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "action": "created",
+      "url_path": "/reseller-tools/how-to-bundle-items-on-ebay-for-resellers",
+      "published_at": "2026-12-02T05:16:50.365483+00:00"
     }
   ]
 }
