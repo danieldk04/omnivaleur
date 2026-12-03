@@ -28,28 +28,7 @@ VERWACHT = (("zilver", "silver", "Zilver"), ("goud", "gold", "Goud"))
 MAAT_IN_TEKST = re.compile(r"\b(?:ring)?maat\s*(?:is|=|:|nu|ca\.?|circa)?\s*\d", re.I)
 
 
-# Vanaf deze extensie leidt ringMaatUitTekst (extension/content/shared.js) de
-# ringmaat zelf af uit "ringmaat is 18(56)" / "Maat: 18 mm" als de rubriek "ring"
-# bevat. Een leeg maatveld in de opdracht is dan geen fout (03-12-2026: drie
-# rondes meldden "oude extensie" terwijl de klanten al 1.0.438 hadden; live
-# nagekeken op 2dehands: maat "18 tot 19" stond er goed in).
-RINGMAAT_VANAF = (1, 0, 414)
-
-
-def _versie(tekst) -> tuple:
-    try:
-        return tuple(int(x) for x in str(tekst).split("."))
-    except ValueError:
-        return ()
-
-
-def extensie_leidt_ringmaat_af(p: dict, result: dict | None) -> bool:
-    versie = ((result or {}).get("_progress") or {}).get("versie")
-    return bool(re.search(r"ring", str(p.get("category") or ""), re.I)) and \
-        _versie(versie) >= RINGMAAT_VANAF
-
-
-def beoordeel(p: dict, result: dict | None = None) -> list[str]:
+def beoordeel(p: dict) -> list[str]:
     uit = []
     kleur = str(p.get("color") or "").strip()
     if kleur:
@@ -60,7 +39,7 @@ def beoordeel(p: dict, result: dict | None = None) -> list[str]:
                 uit.append(f"kleur_verschuift ({kleur} wordt {nl})")
     if not str(p.get("size") or "").strip():
         tekst = f"{p.get('title') or ''} {p.get('description') or ''}"
-        if MAAT_IN_TEKST.search(tekst) and not extensie_leidt_ringmaat_af(p, result):
+        if MAAT_IN_TEKST.search(tekst):
             uit.append("maat_leeg_maar_in_tekst")
     return uit
 
@@ -85,12 +64,12 @@ def main() -> int:
     n = 0
     for uid in sorted(users):
         for off in range(0, 5000, 500):
-            rijen = (db.table("jobs").select("payload,result").eq("user_id", uid).eq("action", "create")
+            rijen = (db.table("jobs").select("payload").eq("user_id", uid).eq("action", "create")
                      .eq("status", "done").gte("created_at", grens).range(off, off + 499).execute().data)
             for r in rijen:
                 p = r.get("payload") or {}
                 n += 1
-                for fout in beoordeel(p, r.get("result")):
+                for fout in beoordeel(p):
                     soort = fout.split(" (")[0]
                     totaal[soort] += 1
                     per_klant[uid][fout] += 1
