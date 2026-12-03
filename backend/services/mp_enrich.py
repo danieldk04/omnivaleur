@@ -79,11 +79,18 @@ TEGELIJK = 5
 # de 403-bescherming in volledige_omschrijving op reageert. Iets ruimhartiger
 # hier is wat het tijdsbudget nog kan redden bij een grote winkel als Egberts.
 PAGINA_TEGELIJK = 6
-PAGINA = 100
+# 30, niet 100 (03-12-2026, klantfoutenronde): Marktplaats en 2dehands geven per
+# zoekvraag hooguit 30 advertenties terug, ook bij limit=100. Met stappen van 100
+# misten we 70 van elke 100 (gemeten bij verkoper 7081476: 330 van 1072; met
+# stappen van 30 alle 1072), en haal_advertenties stopte al na de eerste groep
+# omdat 30 < 100 als "laatste pagina" gold. Wordt de grens ooit weer ruimer, dan
+# kost 30 alleen wat meer aanvragen, nooit advertenties.
+PAGINA = 30
 # Marktplaats geeft per verkoper hooguit 5.000 advertenties terug, ook als er
 # 5.534 staan. Gemeten: bij offset 5000 komt een lege lijst. Wie meer heeft, mist
 # de rest in deze lijst; die halen we daarna per titel op.
-MAX_PAGINAS = 50
+MAX_RIJEN = 5000
+MAX_PAGINAS = -(-MAX_RIJEN // PAGINA)
 # Was 4000. Dat sneed de onderkant van elke uitgebreide advertentietekst eraf —
 # artikelnummer, winkeluitleg, verzendkosten, tags — en daar kwam de klacht
 # "een hele lap tekst ontbreekt" vandaan. Het is onze eigen grens, geen grens

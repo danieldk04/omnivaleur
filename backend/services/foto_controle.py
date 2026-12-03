@@ -70,7 +70,7 @@ VERDACHT_AANDEEL = 0.05         # ... en boven dit aandeel meten we verkeerd, zi
 MAX_POGINGEN = 2                # reparaties per advertentienummer
 LUS_GRENS = 3                   # plaatsingen in POGING_VENSTER: daarboven is het een lus
 POGING_VENSTER = timedelta(days=14)
-PAGINAS_PER_VERKOPER = 60       # 100 advertenties per pagina
+PAGINAS_PER_VERKOPER = 200      # 30 advertenties per pagina (mp_enrich.PAGINA, 03-12-2026)
 
 # ── VERDWENEN VAN DE OPENBARE LIJST: MOGELIJK VERKOCHT (17-09-2026) ──────────
 #
