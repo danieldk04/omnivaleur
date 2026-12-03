@@ -47,6 +47,10 @@ jobs:
           # Gemini-vangnet: zonder deze sleutel verscheen er van 19 t/m 23
           # september geen artikel toen het Anthropic-tegoed op was.
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          # Google-top 3 voor het concurrentieonderzoek (backend/content/research.py).
+          # DuckDuckGo gaf vanaf GitHub nul resultaten (november 2026); zonder deze
+          # sleutel valt het onderzoek daarop terug.
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
         run: python3 scripts/generate_content.py ${{ github.event.inputs.all == 'true' && '--all' || '' }}
 
       # De publicatienorm staat in backend/content/quality.py en wordt bij elke

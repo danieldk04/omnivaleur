@@ -191,3 +191,26 @@ def test_dubbele_blogs_sturen_door():
     from backend.api.content import SAMENGEVOEGD
     assert SAMENGEVOEGD["C"]["omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers"] == "omnivaleur-vs-flyp-crosslisting"
     assert SAMENGEVOEGD["B"]["how-to-bundle-items-on-ebay-for-resellers"] == "how-to-create-a-bundle-on-ebay-for-resellers"
+
+
+def test_concurrentieonderzoek_via_google_eerst():
+    class Antwoord:
+        def raise_for_status(self):
+            pass
+        def json(self):
+            return {"organic": [{"link": "https://omnivaleur.com/x"}, {"link": "https://www.amazon.nl/y"},
+                                {"link": "https://a.nl/1"}, {"link": "https://b.nl/2"}]}
+
+    with patch.object(research, "_serper_sleutel", return_value="k"), \
+         patch.object(research.httpx, "post", return_value=Antwoord()) as post, \
+         patch.object(research, "_ddg_search") as ddg:
+        urls, bron = research._zoek_top("x", "nl", 3)
+    assert (urls, bron) == (["https://a.nl/1", "https://b.nl/2"], "google")
+    assert post.call_args.kwargs["json"]["gl"] == "nl"
+    ddg.assert_not_called()
+
+
+def test_zonder_serper_sleutel_duckduckgo():
+    with patch.object(research, "_serper_sleutel", return_value=""), \
+         patch.object(research, "_ddg_search", return_value=["https://c.nl"]):
+        assert research._zoek_top("x", "nl", 3) == (["https://c.nl"], "duckduckgo")
