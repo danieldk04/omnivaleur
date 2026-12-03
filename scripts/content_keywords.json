@@ -7,7 +7,7 @@
       "format": "competitor",
       "slug": "omnivaleur-vs-fluf-connect",
       "nl_slug": "omnivaleur-vs-fluf-vergelijking",
-      "status": "pending",
+      "status": "published",
       "priority": 0,
       "herschrijf": true,
       "opmerking": "03-12-2026 eenmalig herschrijven op dezelfde URL: titel met 'alternative', FAQ op zoekvragen, 27-dagen-uitleg eruit."
@@ -2362,6 +2362,16 @@
       "action": "created",
       "url_path": "/vs/omnivaleur-vs-fluf-connect",
       "published_at": "2026-12-03T18:11:28.091926+00:00"
+    },
+    {
+      "keyword": "Omnivaleur vs FLUF Connect: vergelijking en alternatief voor Marktplaats en Vinted verkopers",
+      "slug": "omnivaleur-vs-fluf-connect",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "action": "updated",
+      "url_path": "/vs/omnivaleur-vs-fluf-connect",
+      "published_at": "2026-12-03T18:21:23.585241+00:00"
     }
   ]
 }
