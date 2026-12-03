@@ -126,7 +126,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 
 ## Wat nu open staat (niemand hoeft te wachten op Daniel tenzij er "beslissing" staat)
 
-- 03-12: partnerpagina aangevuld na Indie Hackers-reacties (rekenvoorbeeld, specificatie per betaling via `creator_commissie.py specificatie`, alleen nieuwe klanten, betaalkosten). Beslissing Daniel: partnercode invullen bij aanmelden voor wie van apparaat wisselt. Zie team-notes 03-12.
+- 03-12: partnerpagina aangevuld na Indie Hackers-reacties (rekenvoorbeeld, specificatie per betaling via `creator_commissie.py specificatie`, alleen nieuwe klanten, betaalkosten). Partnercodeveld bij aanmelden ook gebouwd en live (Daniel ja, 03-12). Zie team-notes 03-12.
 
 - Mailsjablonen (28-11): `docs/mailsjablonen.md` + Google Doc "Mailsjablonen" in Drive staan klaar. Ze staan ook als 9 sjablonen in Zoho Mail (via Chrome gezet, 28-11). Zie team-notes 28-11.
 
