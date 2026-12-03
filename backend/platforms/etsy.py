@@ -658,6 +658,41 @@ def _basis_velden(item: dict, talen: list) -> dict:
     }
 
 
+def _beeldtype(data: bytes) -> str:
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return "image/jpeg"
+
+
+def alt_tekst_uit_foto(item: dict, afbeelding: bytes, taal: str, nummer: int, aantal: int) -> str | None:
+    """Alt-tekst voor één foto, door het model naar die foto te laten kijken. None bij elke
+    fout of lege uitkomst: de aanroeper houdt dan zijn eigen tekst."""
+    try:
+        import base64
+        from backend.services.crosslist import _claude_client, VERTAAL_MODEL, pas_woordenlijst_toe
+        if not afbeelding or len(afbeelding) > 3_500_000:  # API-grens 5 MB na base64
+            return None
+        taalnaam = {"nl": "Dutch", "en": "English"}.get(taal, "English")
+        opdracht = (
+            f"This is photo {nummer} of {aantal} of one Etsy listing. Write the alt text for THIS photo: one "
+            f"factual {taalnaam} sentence, max 250 characters, saying what is visible (for example "
+            "'close-up of the clasp', 'detail of the hallmark', 'worn on a hand', 'full view on white background'). "
+            "Name the item type, material, colour and any gemstone you can actually see. Do not guess "
+            "what you cannot see, no marketing words, no quotes. Reply with the sentence only.\n"
+            f"Item: {item.get('title')}\nMaterial: {item.get('material')}")
+        r = _claude_client().messages.create(model=VERTAAL_MODEL, max_tokens=200, messages=[{"role": "user", "content": [
+            {"type": "image", "source": {"type": "base64", "media_type": _beeldtype(afbeelding),
+                                         "data": base64.b64encode(afbeelding).decode()}},
+            {"type": "text", "text": opdracht}]}])
+        tekst = "".join(b.text for b in r.content if b.type == "text").strip().strip('"').replace("\n", " ")
+        return pas_woordenlijst_toe(tekst, taal)[:500] or None
+    except Exception as e:  # noqa: BLE001
+        logger.warning(f"Etsy alt-tekst uit foto {nummer} mislukt: {e}")
+        return None
+
+
 def genereer_etsy_velden(item: dict, talen: list) -> dict:
     """Tags (13), materialen en alt-tekst per taal, met één klein modelverzoek.
     Lukt dat niet, dan de eenvoudige velden uit het artikel zelf."""
@@ -968,7 +1003,8 @@ class EtsyPlatform(PlatformBase):
                     try:
                         # rank = plek in de reeks: zonder staat de laatst geuploade foto vooraan.
                         await self._upload_image(c, shop_id, listing_id, foto, token, rank=i + 1,
-                                                 alt_text=(velden["alt_text"].get(primair) if i == 0 else None))
+                                                 alt_text=(velden["alt_text"].get(primair) if i == 0 else None),
+                                                 item={**item, **tekst}, taal=primair, aantal=len(fotos))
                     except Exception as e:  # noqa: BLE001
                         fouten += 1
                         logger.warning(f"Etsy image upload failed: {e}")
@@ -1097,9 +1133,17 @@ class EtsyPlatform(PlatformBase):
         if r.status_code not in (200, 201):
             raise RuntimeError(f"{r.status_code}: {_etsy_fout(r)}")
 
-    async def _upload_image(self, client, shop_id, listing_id, photo_url, token, rank=None, alt_text=None):
+    async def _upload_image(self, client, shop_id, listing_id, photo_url, token, rank=None, alt_text=None,
+                            item=None, taal="en", aantal=1):
         img_resp = await client.get(photo_url)
         img_resp.raise_for_status()
+        # Mieneke, 02-12-2026: bij elke foto een alt-tekst die beschrijft wat er op DIE foto staat
+        # (detail, close-up, ...). Het model kijkt naar de foto zelf; lukt dat niet, dan blijft
+        # het oude gedrag (foto 1 de tekst uit de velden, de rest zonder).
+        if item is not None:
+            beschreven = await asyncio.to_thread(alt_tekst_uit_foto, item, img_resp.content, taal, rank or 1, aantal)
+            if beschreven:
+                alt_text = beschreven
         r = await client.post(
             f"{ETSY_BASE}/application/shops/{shop_id}/listings/{listing_id}/images",
             headers={"Authorization": f"Bearer {token}", "x-api-key": _api_key()},

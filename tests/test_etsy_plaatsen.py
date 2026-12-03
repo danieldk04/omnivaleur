@@ -418,3 +418,70 @@ def test_bloedkoraal_wordt_red_coral():
     assert w("Vintage Blood Coral Bracelet", "en") == "Vintage Red Coral Bracelet"
     assert w("blood-coral beads, BLOOD CORAL", "en") == "red coral beads, RED CORAL"
     assert w("bloedkoraal", "nl") == "bloedkoraal"
+
+
+_ECHTE_ALT = etsy.alt_tekst_uit_foto
+
+
+@pytest.fixture(autouse=True)
+def _geen_model_voor_foto_alt(monkeypatch):
+    monkeypatch.setattr(etsy, "alt_tekst_uit_foto", lambda *a, **k: None)
+
+
+def _nep_model(monkeypatch, tekst=None, fout=None):
+    import types
+    from backend.services import crosslist
+    gezien = []
+
+    class Berichten:
+        def create(self, **kw):
+            gezien.append(kw)
+            if fout:
+                raise fout
+            return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text=tekst)])
+
+    monkeypatch.setattr(crosslist, "_claude_client", lambda: types.SimpleNamespace(messages=Berichten()))
+    return gezien
+
+
+def test_alt_tekst_uit_foto_stuurt_de_foto_mee_en_past_woordenlijst_toe(monkeypatch):
+    gezien = _nep_model(monkeypatch, ' "Close-up of a blood coral bead."\n')
+    png = b"\x89PNG\r\n\x1a\n" + b"0" * 20
+    alt = _ECHTE_ALT({"title": "Bloedkoraal ketting", "material": "koraal"}, png, "en", 2, 5)
+    assert alt == "Close-up of a red coral bead."
+    blok = gezien[0]["messages"][0]["content"]
+    assert blok[0]["type"] == "image" and blok[0]["source"]["media_type"] == "image/png"
+    assert "photo 2 of 5" in blok[1]["text"]
+
+
+def test_alt_tekst_uit_foto_geeft_none_bij_fout_of_te_grote_foto(monkeypatch):
+    _nep_model(monkeypatch, fout=RuntimeError("api weg"))
+    assert _ECHTE_ALT({"title": "x"}, b"\xff\xd8" + b"0" * 10, "en", 1, 1) is None
+    gezien = _nep_model(monkeypatch, "iets")
+    assert _ECHTE_ALT({"title": "x"}, b"0" * 4_000_000, "en", 1, 1) is None and not gezien
+
+
+def test_elke_foto_krijgt_eigen_alt_tekst_bij_plaatsen(monkeypatch):
+    calls, bodies = [], {}
+    handler = _nep_etsy(calls)
+
+    def vang(req):
+        p, m = req.url.path, req.method
+        if p == "/v3/application/shops/99" and m == "GET":
+            return httpx.Response(200, json={"languages": ["en"]})
+        if p.endswith("/images"):
+            bodies.setdefault("img", []).append(req.content)
+        return handler(req)
+
+    echt = httpx.AsyncClient
+    monkeypatch.setattr(etsy.httpx, "AsyncClient", lambda **kw: echt(transport=httpx.MockTransport(vang), **kw))
+    monkeypatch.setattr(etsy, "genereer_etsy_velden", lambda i, t: {
+        "tags": {x: ["vintage"] for x in t}, "materials": ["goud"], "alt_text": {x: "tekstalt" for x in t}})
+    monkeypatch.setattr(etsy, "alt_tekst_uit_foto", lambda item, b, taal, nr, n: f"foto{nr}van{n}" if nr != 2 else None)
+    item = {**ITEM, "photo_urls": [f"https://x.test/photos/{n}.jpg" for n in (1, 2, 3)]}
+    asyncio.run(etsy.EtsyPlatform().create_listing(item, _creds()))
+    fotos = bodies["img"]
+    assert len(fotos) == 3
+    assert b"foto1van" in fotos[0] and b"tekstalt" not in fotos[0]
+    assert b'name="alt_text"' not in fotos[1]  # model faalde, foto 2 had geen oude tekst
+    assert b"foto3van3" in fotos[2]
