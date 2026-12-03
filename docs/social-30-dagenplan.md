@@ -80,41 +80,43 @@ verhoogt de kans op uitschieters, (3) kijktijd en doorsturen bepalen bereik, (4)
 content, (5) creators converteren beter dan merkvideo's. Het plan hieronder is daarom een
 reeks metingen, niet een belofte.
 
-## 3. Het plan
+## 3. Het plan (4 december 2026 t/m 2 januari 2027)
 
-### Dag 1-7: oorzaak vinden (één ding tegelijk)
-1. Gedaan 03-12: TikTok Accountstatus toont geen overtreding (Daniel).
-2. Gedaan 03-12: Made for kids uit op kPePRgw0H6Q (Daniel).
-3. Daniel: Instagram opnieuw koppelen in Schedchie (rechten voor bereik).
-4. **De beslissende test.** Dezelfde nieuwe video twee keer naar buiten, met 48 uur ertussen:
-   - TikTok en YouTube: één keer met de hand vanuit de app (telefoon), één keer via Schedchie.
-   - Alternatief voor TikTok: Schedchie met `upload_to_draft` aan, Daniel drukt in de app op
-     plaatsen (30 s werk) en kiest daar een geluid uit de TikTok-bibliotheek.
-   - Uitkomst na 48 uur: >50 weergaven met de hand en ~0 via API = het plaatsen is de oorzaak.
-     Beide ~0 = account of content; dan Accountstatus volgen.
-5. YouTube-lengtetest: één Short van 15-20 s in dezelfde stijl, naast de 40 s-versies
-   (in september was 9-26 s de lengte die werkte).
+Per week verandert er één ding. Elke ochtend 09:00 krijgt Daniel een Telegram-bericht
+(routine `docs/routines/social-dagbericht.md`): cijfers van gisteren, de video van vandaag, zijn ene taak.
 
-### Beslisboom na dag 7
-- Accountstatus toont overtreding en beroep lukt niet → nieuw account (op TikTok), met de
-  hand plaatsen, eerste week alleen kijken/liken in de niche en 1 post per dag.
-- Met de hand plaatsen werkt, API niet → voortaan Claude maakt en zet klaar als concept,
-  Daniel drukt op plaatsen (dagelijks ~2 min).
-- Beide werken niet en geen overtreding → oude accounts houden, content veranderen (stap 2).
+### Week 1 (4-10 dec): met de hand of via Schedchie?
+- Gedaan 03-12: TikTok Accountstatus toont geen overtreding; Made for kids uit op kPePRgw0H6Q;
+  Instagram opnieuw gekoppeld (bereik nu meetbaar).
+- 04-12 16:00 "double" (hoodie): TikTok en YouTube MET DE HAND door Daniel; overige kanalen via Schedchie.
+- 05-12 16:00 "price" (five euro): alles via Schedchie, ook TikTok en YouTube (post 6b112905).
+- 06-12 en 07-12: geen video (de dinsdagroutine maakt pas op 08-12 nieuwe).
+- **Uitslag 07-12** (dagbericht): weergaven na 48 uur op TikTok en YouTube, double tegenover price.
+  Meer dan 50 met de hand en rond 0 via Schedchie: het plaatsen is de oorzaak.
+- 09-15 dec (eerste reeks van 7): afwisselend met de hand en via Schedchie (4 tegen 3), twee
+  video's van 15-20 s naast de rest van 25-40 s. Na deze week is de uitslag op meer dan één video gebaseerd.
 
-### Dag 8-21: volume en meten
-- 1 video per dag per platform (Buffer: 11+ per week geeft de meeste uitschieters).
-  Claude maakt ze in de bestaande 3D-pijplijn; 15-25 s; minstens de helft zonder promo.
-- Per video meten: 3-sec-behoud / "viewed vs swiped" (YouTube), gemiddelde kijktijd,
-  verzendingen per bereik (Instagram). Wekelijks de beste 20% herhalen met één wijziging.
-- Geen andermans clips, geen watermerken, AI-label eerlijk aan waar het AI is.
+### Beslisboom na week 2
+- Met de hand werkt, Schedchie niet: TikTok en YouTube voortaan altijd met de hand (dagbericht levert video en tekst, ~2 min per dag).
+- Beide rond 0: niet het plaatsen; volgende test is lengte en opening (kort tegenover lang, andere eerste 1,5 s).
+  Blijft TikTok daarna nog op 0: nieuw TikTok-account, eerste week 1 post per dag met de hand.
+- Kort wint duidelijk: alle video's 15-25 s.
 
-### Dag 22-30: verkeer naar de site
-- Link in bio met UTM per platform, zodat aanmeldingen per kanaal te tellen zijn.
-- Creators: het partnerprogramma (/affiliate) inzetten op 3-5 resellers die zelf filmen; dat is
-  de enige route met casestudy's die conversie laten zien.
-- Dag 30: rapport met weergaven, kijktijd, bezoekers en aanmeldingen per kanaal; besluit
-  welke twee platforms blijven.
+### Week 3 (16-22 dec): opening en ritme
+- 1 video per dag (Buffer: 11+ per week geeft de meeste uitschieters). Test de eerste 1,5 seconde:
+  twee soorten opening, verder gelijk. Op Instagram is het knelpunt nu kijktijd (10-13 s op 30-34 s) en 0 keer gedeeld.
+
+### Week 4 (23-29 dec): zonder reclame tegenover met reclame
+- Helft promo 0 (tip of verhaal, geen Omnivaleur), helft promo 2. Meten: volgers erbij tegenover aanmeldingen via /tt, /yt, /ig.
+
+### 30 dec - 2 jan: rapport en creators
+- Rapport aan Daniel: weergaven, kijktijd, bezoekers en aanmeldingen per kanaal; welke twee platforms blijven.
+- 3 tot 5 resellers benaderen via het partnerprogramma (/affiliate) om zelf te filmen (creatorvideo's zijn de enige
+  route met casestudy's die conversie laten zien).
+
+### Logboek (uitslagen, door de dagroutine bijgehouden)
+| Datum | Test | Uitslag |
+|---|---|---|
 
 ## 4. Wat Claude overneemt
 Video's maken (dinsdagroutine), ondertitels, beschrijvingen en hashtags, inplannen of als

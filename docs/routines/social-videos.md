@@ -5,7 +5,11 @@ Opdracht van Daniel, 10-11-2026, herzien op 02-12-2026: **één uniforme stijl**
 **CTA, hook, verhaalvorm en welk pijnpunt** het best werkt en dat zichzelf teruggetoetst (backtest) op echt resultaat.
 Het gaat niet om views alleen: het doel is dat mensen aanmelden en betalen. Het mag nooit als AI-slop voelen: een echt verhaal met een echt
 pijnpunt, een kijker die denkt "dit is gewoon een leuke video", en pas laat het product.
-Daniel plaatst zelf via Schedchie (TikTok, Instagram, YouTube Shorts, Threads, Pinterest). Jij levert aan en meet. Nooit zelf posten.
+Sinds 03-12-2026 (30-dagenplan, `docs/social-30-dagenplan.md`, Daniel: "ja, bouw het"): **7 video's per week, één per dag**, en Claude plant zelf in via Schedchie
+(Instagram, Pinterest, Threads, Bluesky, en TikTok/YouTube waar de lopende test zegt "via Schedchie"). Wat met de hand moet, gaat via de dagplanning naar Daniel
+(`scripts/social_dagbericht.py plan`), die het elke ochtend om 09:00 in Telegram krijgt (routine `social-dagbericht.md`). Video naar Schedchie: `scripts/social_upload.py link`
+-> `upload_media` met `url` -> `schedule_post`, daarna `social_upload.py opruimen`. Instellingen zoals de vorige posts: YouTube public, Made for kids NEE, categorie 27;
+TikTok privacy null en contentvermelding eigen merk aan; geen AI-labels (cartoon, geen realistische AI-beelden), Pinterest bord 1113092932843699289. Plaatstijd 16:00.
 
 De Nederlandse routine (`social-videos-nl.md`, donderdag) blijft zoals hij is tot Daniel zegt dat hij ook naar deze stijl moet.
 
@@ -23,7 +27,7 @@ De Nederlandse routine (`social-videos-nl.md`, donderdag) blijft zoals hij is to
   margecalculator, voortgang, stale stock), dan de oproep. Nooit "Omnivaleur" als werkwoord ("crosslisten" is de actie).
 - Tempo (Daniel, 02-12-2026: "mag sneller"): 25 tot 40 seconden, stem 12% sneller (`mkvoice3.py` TEMPO 1,12), pauzes 0,14 s, een snede ongeveer elke 2,5 seconde (bij een lange zin twee shots), haak in de eerste 1,5 seconde, 9:16, 1080x1920.
 - Muziek (Daniel: "afwisselend en passend, niet AI-herkend", 02-12-2026): echte nummers met een vrije licentie uit `~/shorts-3d/reseller-short/music/` (lijst en regels in `docs/video-3d-pijplijn.md`, onderdeel Echte muziek), per video een ander nummer dat bij het verhaal past; de zelfgemaakte muziek van `music3d.py` alleen als noodoplossing. Nieuwe nummers downloaden alleen met Daniels toestemming: zet dan in het rapport een actiepunt met vier voorgestelde nummers. Zet het nummer in het CSV (`music`).
-- Promo-niveau (Daniel: "minder promo-achtig"): kolom `promo`. 0 = puur waarde (resellertip of storytime, Omnivaleur komt niet voor, eindigt op volgen of delen), 1 = zacht (Omnivaleur komt even in beeld als oplossing, geen aanbieding), 2 = direct (proef-CTA). Van de vier video's per week hoogstens één met promo 2 en minstens één met promo 0; het leersysteem meet of promo 0 volgers en bereik wint en promo 2 aanmeldingen, zodat de verhouding op data gaat in plaats van op gevoel.
+- Promo-niveau (Daniel: "minder promo-achtig"): kolom `promo`. 0 = puur waarde (resellertip of storytime, Omnivaleur komt niet voor, eindigt op volgen of delen), 1 = zacht (Omnivaleur komt even in beeld als oplossing, geen aanbieding), 2 = direct (proef-CTA). Van de zeven video's per week hoogstens twee met promo 2 en minstens twee met promo 0; het leersysteem meet of promo 0 volgers en bereik wint en promo 2 aanmeldingen, zodat de verhouding op data gaat in plaats van op gevoel.
 
 ## Stap 1: meten wat vorige week deed
 Alleen lezen. Daniel is in Chrome ingelogd (Claude in Chrome); voer nooit wachtwoorden in.
@@ -65,8 +69,8 @@ onder de video zetten: noem het dan in het .txt-bestand; de video klopt ook zond
 6. Lange termijn: kijk maand-op-maand en op seizoen (terugkerende pieken, plaatstijd, lengte, een vermoeide reeks, een dood niveau) en meld wat beter kan onder
    "Wat beter kan", ook als niemand erom vroeg.
 
-## Stap 4: 4 nieuwe video's maken
-Bron van de keuze: het advies onderaan `docs/social-video-trends.md`. Verdeel de vier ongeveer half winnaars en half tests, plus de replicatie. Het eerste draaien (weinig data)
+## Stap 4: 7 nieuwe video's maken (woensdag t/m dinsdag)
+Bron van de keuze: het advies onderaan `docs/social-video-trends.md`. Verdeel de zeven ongeveer half winnaars en half tests, plus de replicatie. Volg de testweek uit `docs/social-30-dagenplan.md` (deel 3): per week verandert er één ding, en de verdeling handmatig/Schedchie en kort/lang staat daar. Het eerste draaien (weinig data)
 is alles proberen: een video per pijnpunt (dubbel verkocht, uren kwijt aan plaatsen, overzicht kwijt, te laag of te hoog geprijsd) met wisselende vorm, hook en CTA.
 - **Pijnpunten** en echte productfeiten: `docs/klantenservice-brein.md` en het dashboard (`frontend/app.html`). Verzin geen resultaten, getuigenissen of statistieken; een som
   als voorbeeld mag, als het als voorbeeld klinkt.
@@ -91,7 +95,7 @@ is alles proberen: een video per pijnpunt (dubbel verkocht, uren kwijt aan plaat
 ## Aanleveren
 De eindbestanden komen ALLEEN in `~/Downloads/omnivaleur-week-<WW>/` en in Drive in `Omnivaleur/Social media video's Claude/Week WW` (Mac:
 `~/Library/CloudStorage/GoogleDrive-*/Mijn Drive/Omnivaleur/`; maak de weekmap aan). Wis alle andere mp4's en de Remotion-bundels in `~/remotion-tmp` (1,3 GB per bundel) na de levering.
-Bestandsnamen `omnivaleur-weekWW-<nr>-<naam>.mp4` plus `.txt`. Stuur de mp4's met SendUserFile en zet een korte regel in `docs/team-notes.md`.
+Bestandsnamen `omnivaleur-weekWW-<nr>-<naam>.mp4` plus `.txt`. Plan daarna alle zeven in (zie boven) en vul de dagplanning voor de dagen met een handmatige taak. Video's voor Telegram mogen niet groter zijn dan 50 MB. Stuur de mp4's met SendUserFile en zet een korte regel in `docs/team-notes.md`.
 
 ## Rapport aan Daniel
 Vier blokken uit CLAUDE.md, op één scherm: wat vorige week werkte (aanmeldingen voorop, met het backtest-oordeel: telt het model of is het ruis), wat dat voor deze week

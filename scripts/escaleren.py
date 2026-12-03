@@ -736,10 +736,19 @@ def verwerk_bericht(upd: dict, cfg: dict, http=None, start=start_sessie) -> str:
         open_ = [p for p in _lees("wachtrij.json", []) if p["status"] != "opgelost"]
         stuur(cfg, "Niets open." if not open_ else "\n".join(f"- {p['status']}: {p['tekst']}" for p in open_)[:3500], http)
         return "status"
+    antw_op = (m.get("reply_to_message") or {}).get("message_id")
+    # Antwoord op het social-dagbericht ("gedaan"): alleen vastleggen, geen sessie (Daniel, 03-12-2026).
+    try:
+        import social_dagbericht  # noqa: PLC0415
+        bevestiging = social_dagbericht.noteer_gedaan(tekst, antw_op)
+    except Exception:  # noqa: BLE001
+        bevestiging = None
+    if bevestiging:
+        stuur(cfg, bevestiging, http)
+        return "dagbericht"
     with Slot():
         rij, log = _lees("wachtrij.json", []), _lees("gesprekken.json", [])
         ids: list[str] = []
-        antw_op = (m.get("reply_to_message") or {}).get("message_id")
         for g in log:
             if g.get("message_id") and g["message_id"] == antw_op:
                 ids = g["punten"]
