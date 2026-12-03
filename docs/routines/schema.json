@@ -59,7 +59,7 @@
     {
       "id": "omnivaleur-seo-tweewekelijks",
       "cron": "30 8 1,15 * *",
-      "max_minuten": 150
+      "max_minuten": 210
     },
     {
       "id": "omnivaleur-revaleur-sitecheck",
