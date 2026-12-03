@@ -637,3 +637,6 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## Aanvulling 03-12 (Railway-opvolging, geplande taak)
 - Geheugenzaagtand weg sinds de fix van 01-12 (nu ±0,5 GB, was tot 5 GB). Nieuw live: `GET /api/listings/` met ETag, ongewijzigd = 304 (477c28e4, `tests/test_listings_etag.py`); was 85% van het app-verkeer. Railway-prognose USD 9,30 per maand (was 18,91), kostensheet totaal EUR 88,30. Het meeste Railway-uitgaand verkeer is geen HTTP-antwoord (vermoedelijk foto-uploads), niet aangeraakt. 17 rode tests in 10 bestanden waren al rood. railway.json naar Railway-instellingen vóór 2027-01-01 (te-bouwen 112, Uitgesteld). Railway-opvolging is klaar, geen vervolgtaak.
+
+## Aanvulling 03-12-2026 (routinecontrole tweede account, cloudsessie)
+- Cloudtaken aanwezig en gezond: klantfouten-middagronde, onboarding-nieuwe-klanten-middag, kennisoverdracht-avond; in schema.json gezet. Server bfcf6774, database bereikbaar. Alle andere routines blijven Mac-only (Chrome, Schedchie, Zoho, Telegram); niet gekopieerd. Zie team-notes 03-12.
