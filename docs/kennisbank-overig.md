@@ -199,6 +199,18 @@ Sinds 24-11-2026 werkt Daniel op een nieuwe Mac. Wat hij van de oude terug wil, 
 
 ---
 
+## -Users-danieldekoning-Projects-omnivaleur / mp-zoek-api-30-per-pagina
+
+*03-12-2026*
+
+Sinds uiterlijk eind november 2026 geeft de openbare zoek-API van Marktplaats en 2dehands (`/lrp/api/search`, `sellerIds[]`) hooguit 30 advertenties per aanvraag, ook als je limit=100 vraagt. Gemeten 03-12-2026 bij verkoper 7081476: stappen van 100 gaven 330 van 1072, stappen van 30 alle 1072.
+
+**Why:** de nacontrole (stap 2c) meldde dagenlang "meting mislukt: openbare lijst onvolledig" bij elke klant, Goudlief kreeg 2394 valse 'weg', en `haal_advertenties` / `foto_controle._verkoperslijst` (verdwenen-detectie) / `mp_datums` zagen maar een derde van de lijst. Gerepareerd met `mp_enrich.PAGINA = 30` en `MAX_PAGINAS` afgeleid van 5000 rijen.
+
+**How to apply:** pagineer nooit met een vaste stap groter dan wat een pagina echt teruggeeft; gebruik `mp_enrich.PAGINA`. Ziet een ronde opnieuw "openbare lijst onvolledig" bij ALLE klanten tegelijk, test dan eerst de paginagrootte (hoeveel rijen geeft limit=100 terug) voor je het als klant-eigen afdoet. Zie [[klantfouten-diep-zelf-oplossen]].
+
+---
+
 ## -Users-danieldekoning-Projects-omnivaleur / feedback-nooit-commit-a
 
 *03-12-2026*

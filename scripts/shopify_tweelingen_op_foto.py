@@ -92,6 +92,12 @@ async def main() -> int:
                 continue
             if any(r["status"] == "sold" for r in kl.values()):
                 plan["overgeslagen: Shopify-kopie al verkocht (los afhandelen)"] += 1
+                # Bij naam noemen: de routine moet dit paar los afhandelen
+                # (bestelling erbij? dan handle_item_sold), dus hij moet weten welk.
+                levend = {k: r.get("platform_listing_id") for k, r in kanalen.items()
+                          if r["status"] in LEVEND}
+                print(f"  verkocht op Shopify: {items[iid]['title'][:60]} (item {iid}, "
+                      f"Shopify-kopie {kopie}, product {pid}); nog levend: {levend}")
                 continue
             acties.append(("samenvoegen", iid, kopie, p))
             plan["samenvoegen"] += 1

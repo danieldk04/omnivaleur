@@ -230,7 +230,7 @@ async def controleer_klant(db, uid: str, platform: str, nummers) -> dict:
     # meer, dan ontbreekt de staart en zou elke advertentie daarin als 'weg' gelden
     # (27-11-2026: Goudlief, precies 5000 openbaar, 112 valse 'weg').
     from backend.services.mp_enrich import MAX_PAGINAS, PAGINA
-    afgekapt = len(openbaar) >= MAX_PAGINAS * PAGINA
+    afgekapt = len(openbaar) >= min(MAX_PAGINAS * PAGINA, 5000)
     if not openbaar:
         return {"user_id": uid, "live": len(live), "fouten": [],
                 "meting_mislukt": "openbare lijst leeg; niet als 'alles weg' lezen"}
