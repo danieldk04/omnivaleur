@@ -83,8 +83,8 @@ reeks metingen, niet een belofte.
 ## 3. Het plan
 
 ### Dag 1-7: oorzaak vinden (één ding tegelijk)
-1. Daniel: TikTok-app > Accountstatus op beide accounts; screenshot naar Claude.
-2. Daniel: Made for kids uitzetten op YouTube-video kPePRgw0H6Q (Studio > Details).
+1. Gedaan 03-12: TikTok Accountstatus toont geen overtreding (Daniel).
+2. Gedaan 03-12: Made for kids uit op kPePRgw0H6Q (Daniel).
 3. Daniel: Instagram opnieuw koppelen in Schedchie (rechten voor bereik).
 4. **De beslissende test.** Dezelfde nieuwe video twee keer naar buiten, met 48 uur ertussen:
    - TikTok en YouTube: één keer met de hand vanuit de app (telefoon), één keer via Schedchie.
