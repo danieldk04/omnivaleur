@@ -72,7 +72,8 @@ async def main():
         # de repo is openbaar, en daarmee ook dit logboek.
         from backend.content.keyword_planner import _zoekdata
         zd = _zoekdata()
-        print(f"[DRY RUN] zoekdata: {len(zd.get('pages') or [])} pagina's, {len(zd.get('queries') or [])} zoekvragen")
+        print(f"[DRY RUN] zoekdata: {len(zd.get('pages') or [])} pagina's, {len(zd.get('queries') or [])} zoekvragen, "
+              f"{len(zd.get('ga4_pages') or [])} landingspagina's uit Analytics")
         # Werkt het Gemini-vangnet? Eén korte vraag, alleen ja/nee in het logboek.
         from backend.services import gemini_vertaling
         try:
