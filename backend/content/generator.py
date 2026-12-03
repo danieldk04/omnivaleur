@@ -392,6 +392,13 @@ def _build_prompt(
         for p in existing_pages
     ) or "(no other pages published yet)"
 
+    # De gratis tools (03-12-2026): tot dan wist de schrijver niet dat ze bestonden
+    # en linkte geen enkel artikel naar /tools.
+    from backend.tools_data import TOOLS, tool_pad
+    tools_block = "\n".join(
+        f'- "{t["en"]["naam"]}" → https://omnivaleur.com{tool_pad(t, "en")}: {t["en"]["kort"]}' for t in TOOLS
+    )
+
     sources_block = "\n".join(
         f'- {s["name"]} ({s["topic"]}): {s["url"]}' for s in _relevant_sources(keyword, pillar)
     )
@@ -429,6 +436,9 @@ BEAT THE TOP 3: your article must be the most complete and most useful result fo
 
 EXISTING Omnivaleur PAGES (weave in 4-6 contextual internal links where genuinely relevant, using these exact URLs, natural descriptive anchor text — never "click here" or a bare URL). Spread them across different sections rather than clustering them in one paragraph:
 {internal_links_block}
+
+OUR FREE TOOLS (no account needed). Where one of these genuinely helps the reader with the task in this article, link to it once or twice with natural anchor text, ideally right where the reader would need it (e.g. a worked example followed by "check your own numbers with our free fee calculator"). Link at most 2 tools and only relevant ones; the overview of all tools is https://omnivaleur.com/tools:
+{tools_block}
 
 AUTHORITY SOURCES — cite 3-4 of these inline as clickable links where relevant to back up claims (fees, tax rules, platform policies). ONLY use these exact URLs verbatim, never invent or guess a URL yourself. Prefer the platform-specific ones over the generic ones where the topic allows it:
 {sources_block}

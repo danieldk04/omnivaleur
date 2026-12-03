@@ -252,8 +252,14 @@ SAMENGEVOEGD: dict[str, dict[str, str]] = {
         "vintage-records-reselling-automation-platforms": "vinyl-record-reselling-automation",
         "vintage-decor-reselling-automation": "home-decor-reselling-automation",
     },
-    "C": {},
+    "C": {
+        # 03-12-2026: de planner schreef Flyp een tweede keer (EN en NL).
+        "omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers": "omnivaleur-vs-flyp-crosslisting",
+        "omnivaleur-vs-flyp-welke-crosslisting-tool-is-beter-voor-verkopers": "omnivaleur-versus-flyp-vergelijking",
+    },
 }
+# 03-12-2026: eBay-bundels stond er twee keer (19-11 en 02-12).
+SAMENGEVOEGD["B"]["how-to-bundle-items-on-ebay-for-resellers"] = "how-to-create-a-bundle-on-ebay-for-resellers"
 
 
 def _render_page(request: Request, language: str, pillar: str, slug: str) -> HTMLResponse:
@@ -791,14 +797,19 @@ async def zoekdata(token: str | None = None, days: int = 90):
     _require_dashboard_token(token)
     from datetime import date, timedelta
     from backend.services import search_console as gsc
+    from backend.content.keyword_planner import ga4_landingspaginas
+    # Sinds 03-12-2026 ook Google Analytics: welke pagina's bezoekers en
+    # aanmeldingen opleveren (planner en interne links van de blog).
+    ga4_pages = await naast_de_lus(lambda: ga4_landingspaginas(days=max(7, min(days, 480))))
     if not gsc.is_configured():
-        return {"configured": False, "pages": [], "queries": []}
+        return {"configured": False, "pages": [], "queries": [], "ga4_pages": ga4_pages}
     eind = date.today() - timedelta(days=3)
     begin = eind - timedelta(days=max(7, min(days, 480)))
     return {
         "configured": True,
         "pages": await naast_de_lus(lambda: gsc.get_top_pages(days=days, row_limit=300)),
         "queries": await naast_de_lus(lambda: gsc.query_window(["query"], begin.isoformat(), eind.isoformat(), row_limit=500)),
+        "ga4_pages": ga4_pages,
     }
 
 

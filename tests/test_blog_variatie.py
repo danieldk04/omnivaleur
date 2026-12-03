@@ -150,3 +150,44 @@ def test_infokaarten_verzinnen_geen_cijfers_en_passen_taal_aan():
     assert "€1,250" in en
     assert not visuals._staat_in_tekst("0", "we have 0 templates")
     assert not visuals._staat_in_tekst("14 dag", "je hebt 14 dagen")
+
+
+def test_dubbelen_van_december_2026_worden_herkend():
+    # Beide paren gingen live (Flyp 13-11 en 03-12, eBay-bundels 19-11 en 02-12).
+    assert kp._is_duplicate_intent("omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers",
+                                   ["omnivaleur-vs-flyp-crosslisting"])
+    assert kp._is_duplicate_intent("how-to-bundle-items-on-ebay-for-resellers",
+                                   ["how-to-create-a-bundle-on-ebay-for-resellers"])
+    assert not kp._is_duplicate_intent("how-to-create-bundles-on-vinted",
+                                       ["how-to-create-a-bundle-on-ebay-for-resellers"])
+
+
+def test_een_vergelijking_per_concurrent():
+    assert kp._concurrent_al_behandeld("best-flyp-alternative", ["omnivaleur-vs-flyp-crosslisting"])
+    assert not kp._concurrent_al_behandeld("omnivaleur-vs-vendoo", ["omnivaleur-vs-flyp-crosslisting"])
+
+
+def test_planner_krijgt_analytics_en_tools():
+    data = {"pages": [], "queries": [],
+            "ga4_pages": [{"page": "/tools/fee-calculator", "sessions": 40, "engagement": 0.6, "signups": 2}]}
+    prompt = kp._build_prompt([], ["howto"], [], data)
+    assert "/tools/fee-calculator: 40 sessions, 2 sign-ups" in prompt
+    assert "OUR FREE TOOLS" in prompt and "/tools/dac7-checker" in prompt
+
+
+def test_toollinks_in_de_taal_van_het_artikel():
+    from backend.content.linking import herschrijf_toollinks, link_een_tool
+    en = '<p>Use the <a href="https://omnivaleur.com/tools/fee-calculator">fee calculator</a>.</p>'
+    assert 'href="/nl/tools/kostenrekenaar"' in herschrijf_toollinks(en, "nl")
+    assert 'href="/tools/fee-calculator"' in herschrijf_toollinks(en, "en")
+    assert 'href="/nl/tools"' in herschrijf_toollinks('<a href="/tools/bestaat-niet">x</a>', "nl")
+    # Zonder toollink krijgt de eerste passende term er één, en maar één.
+    uit = link_een_tool("<p>Over DAC7 en de margeregeling.</p>", "nl")
+    assert uit.count("/nl/tools/") == 1 and 'href="/nl/tools/dac7-check"' in uit
+    assert link_een_tool(uit, "nl") == uit
+
+
+def test_dubbele_blogs_sturen_door():
+    from backend.api.content import SAMENGEVOEGD
+    assert SAMENGEVOEGD["C"]["omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers"] == "omnivaleur-vs-flyp-crosslisting"
+    assert SAMENGEVOEGD["B"]["how-to-bundle-items-on-ebay-for-resellers"] == "how-to-create-a-bundle-on-ebay-for-resellers"

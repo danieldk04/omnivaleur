@@ -109,6 +109,17 @@ async def main():
                 print(f"           + NL companion → {_url_path('nl', item['pillar'], item['nl_slug'] + '-nl')}")
             continue
 
+        # Vangnet (03-12-2026): een item dat al in de wachtrij stond voordat de
+        # dubbelcheck strenger werd, wordt alsnog tegen het gepubliceerde getoetst.
+        from backend.content.keyword_planner import _concurrent_al_behandeld, _is_duplicate_intent
+        gepubliceerd = [p["slug"] for p in data["published"]]
+        if _is_duplicate_intent(item["slug"], gepubliceerd) or (
+                item.get("pillar") == "C" and _concurrent_al_behandeld(item["slug"], gepubliceerd)):
+            item["status"] = "skipped_duplicate"
+            save_queue(data)
+            print(f"  Overgeslagen, bestaat al: {item['keyword']}")
+            continue
+
         result = await process_item(item)
         if result.get("success"):
             item["status"] = "published"
