@@ -485,3 +485,41 @@ def test_elke_foto_krijgt_eigen_alt_tekst_bij_plaatsen(monkeypatch):
     assert b"foto1van" in fotos[0] and b"tekstalt" not in fotos[0]
     assert b'name="alt_text"' not in fotos[1]  # model faalde, foto 2 had geen oude tekst
     assert b"foto3van3" in fotos[2]
+
+
+def _gem_eigenschappen(multi=False):
+    namen = ["Diamond", "Sapphire", "Ruby", "Garnet", "Coral", "Moissanite", "Iolite", "Amethyst", "Pearl"]
+    return [{"property_id": 1, "name": "Gemstone type", "display_name": "Gemstone", "supports_attributes": True,
+             "is_multivalued": multi, "max_values_allowed": 3 if multi else None, "scales": [],
+             "possible_values": [{"value_id": 100 + i, "name": n} for i, n in enumerate(namen)]},
+            {"property_id": 8, "name": "Stone source", "display_name": "Stone source", "supports_attributes": True,
+             "is_multivalued": False, "scales": [], "possible_values": [{"value_id": 900, "name": "Natural"}]}]
+
+
+def _gem(item, multi=False):
+    uit = {k["property_id"]: k for k in etsy.kies_eigenschappen(_gem_eigenschappen(multi), item)}
+    return uit.get(1, {}).get("values"), 8 in uit
+
+
+def test_ring_met_meer_stenen_krijgt_een_edelsteen_mieneke_03_12():
+    # Diamanten en saffier: de gekleurde steen is de hoofdsteen, niet de diamant.
+    ring = {"title": "Diamanten saffier 14k gouden ring dame", "description": "Ring met solitair saffier geflankeerd door 6 diamantjes."}
+    assert _gem(ring) == (["Sapphire"], True)
+    # Middensteen genoemd: die wint.
+    ring = {"title": "Robijn diamanten ring", "description": "Ring met centrale diamant omlijst door robijnen."}
+    assert _gem(ring) == (["Diamond"], True)
+    # Alleen diamanten: diamant.
+    assert _gem({"title": "Ring met 6 diamanten", "description": ""}) == (["Diamond"], True)
+    # Meerwaardig veld: alle stenen.
+    assert _gem({"title": "Ring diamant saffier robijn", "description": ""}, multi=True)[0] == ["Diamond", "Sapphire", "Ruby"]
+
+
+def test_ring_nieuwe_stenen_en_synthetisch_blijft_een_steen_maar_niet_natural():
+    assert _gem({"title": "Ring met moissaniet", "description": "briljant geslepen moissaniet"}) == (["Moissanite"], False)
+    assert _gem({"title": "Heren ring", "description": "zegelring met synthetische Robijn"}) == (["Ruby"], False)
+    assert _gem({"title": "Ring met ioliet", "description": "ovale ioliet edelsteen"}) == (["Iolite"], True)
+
+
+def test_ring_zonder_steen_of_met_nep_blijft_leeg():
+    assert _gem({"title": "Titanium 14 karaats gouden design ring", "description": "graveerplaatje"}) == (None, False)
+    assert _gem({"title": "Ring met glazen kralen en imitatie robijn", "description": ""})[0] is None

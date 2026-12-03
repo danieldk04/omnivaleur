@@ -362,11 +362,18 @@ _NL_STEEN = {
     "toermalijn": "Tourmaline", "markasiet": "Marcasite", "onyx": "Onyx", "jade": "Jade",
     "carneool": "Carnelian", "bergkristal": "Quartz", "rozenkwarts": "Rose quartz",
     "malachiet": "Malachite", "granaten": "Garnet", "zirkonia": "Cubic zirconia",
+    # Mieneke 03-12-2026: ringen met deze stenen bleven leeg bij Edelsteen.
+    "moissaniet": "Moissanite", "ioliet": "Iolite", "aventurijn": "Aventurine",
+    "rhodochrosiet": "Rhodochrosite", "spinel": "Spinel", "kunziet": "Kunzite", "tanzaniet": "Tanzanite",
+    "chrysopraas": "Chrysoprase", "chalcedoon": "Chalcedony", "obsidiaan": "Obsidian", "heliotroop": "Bloodstone",
 }
 _STEEN_KLEUR = {"Garnet": "Red", "Ruby": "Red", "Sapphire": "Blue", "Emerald": "Green",
                 "Amethyst": "Purple", "Turquoise": "Blue", "Peridot": "Green",
                 "Citrine": "Yellow", "Onyx": "Black"}
-_NEP = re.compile(r"(imitatie|nep\b|glas|kunststof|plastic|synthet|faux|lab[- ]?grown|gekweekt|bakeliet)", re.I)
+# Imitatie: geen echte steen, dus geen Edelsteen. Synthetisch/gekweekt blijft wel een steen van dat
+# type (een synthetische robijn is een robijn), alleen niet "Natural".
+_NEP = re.compile(r"(imitatie|\bnep\b|glazen|glas(?:kraal|kralen|steen)|kunststof|plastic|faux|bakeliet)", re.I)
+_SYNTHETISCH = re.compile(r"synthet|lab[- ]?grown|lab[- ]?created|gekweekt|moissan|vermoedelijk synth", re.I)
 
 
 def _norm_waarde(tekst: str) -> str:
@@ -470,16 +477,32 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
         for _, en in sorted(pos):
             if en not in stenen and waarde("Gemstone type", en):
                 stenen.append(en)
-    if len(stenen) == 1:
-        zet("Gemstone type", stenen)
-        kleur = _STEEN_KLEUR.get(stenen[0])
-        if re.search(r"roze|pink|zalm|salmon|engelenhuid|angel skin", tekst):
-            kleur = None  # roze koraal is niet rood; liever leeg dan fout
-        elif stenen[0] == "Coral" and re.search(r"bloed|\brood|\brode|\bred\b", tekst):
-            kleur = "Red"
-        if kleur:
-            zet("Gem color", [kleur])
-        if not re.search(r"\bgekweekt|lab", tekst):
+    if stenen:
+        pgem = per_naam.get("Gemstone type") or {}
+        if pgem.get("is_multivalued"):
+            hoofd = stenen
+        else:
+            # Eén waarde mogelijk: de steen die als middensteen wordt genoemd, anders de eerste
+            # gekleurde steen (diamant is vaak bijzaak), anders de eerste.
+            hoofdsteen = None
+            for m in re.finditer(r"(?:centrale?|middensteen|solitair)\s+(?:[a-zé]+\s+){0,2}?([a-zé]+)", tekst):
+                for nl, en in _NL_STEEN.items():
+                    if nl in m.group(1) and en in stenen:
+                        hoofdsteen = en
+                        break
+                if hoofdsteen:
+                    break
+            hoofd = [hoofdsteen or next((x for x in stenen if x != "Diamond"), stenen[0])]
+        zet("Gemstone type", hoofd)
+        if len(hoofd) == 1:
+            kleur = _STEEN_KLEUR.get(hoofd[0])
+            if re.search(r"roze|pink|zalm|salmon|engelenhuid|angel skin", tekst):
+                kleur = None  # roze koraal is niet rood; liever leeg dan fout
+            elif hoofd[0] == "Coral" and re.search(r"bloed|\brood|\brode|\bred\b", tekst):
+                kleur = "Red"
+            if kleur and len(stenen) == 1:
+                zet("Gem color", [kleur])
+        if not _SYNTHETISCH.search(tekst):
             zet("Stone source", ["Natural"])
 
     # Goud en zilver
