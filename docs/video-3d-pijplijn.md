@@ -33,6 +33,10 @@ De skill levert alleen de brug-video; de **reseller-wereld** is door ons gebouwd
 5. `render_all.sh <naam>`.
 
 ## Regels die we al leerden
+- **Emotietags niet in de ondertitels (03-12-2026):** tot 03-12 kwam `[serious]` als woord "SERIOUS" in beeld (alle EN-video's van week 49). `mkvoice3.py` slaat tekst tussen [ ] nu over en `build_specs.load()` filtert oude woordlijsten. Kijk bij elke video naar een frame op 0,35 s.
+- **NL-video's:** shotlijsten in `nl_specs.py` (eigen klasse `B` die tekstpillen uit het camerabeeld plaatst: midden boven, halve beeldbreedte, één tegelijk). Schermen krijgen vanzelf `nl: true` (vaste teksten in `ui.ts` via `NLT`). Licht kent alleen `day` en `golden` (geen `dusk`: dat geeft een zwart beeld met 'sky'-fout).
+- **Stills in één bundel:** `node scripts/multi-stills.mjs jobs.json` in `~/shorts-3d` (lijst `{comp, frames, prefix}`), scheelt 1,3 GB en een minuut per video.
+- **Pillen:** lange tekst krimpt nu in `fxPill` (toon.ts); daarvoor liep tekst boven 11 tekens buiten de pil.
 - Poppetjes zijn kaarten die naar de camera kijken: ze hebben een vast front. Acteren gaat via uitdrukking, gebaar, hop, lopen en camera, niet via draaien.
 - Het beeld is smal (9:16): twee personen plus een scherm vragen een brede lens (fov 48 tot 52) en `pos` ver genoeg weg; `build_specs.py` forceert dat bij effecten en schermen.
 - Schermkaarten mogen niet onder de ondertitels vallen: de camera kijkt lager dan de kaart zodat de kaart in de bovenste twee derde staat.

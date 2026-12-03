@@ -3,6 +3,13 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## Week 49, donderdag 03-12-2026: eerste NL-reeks in de 3D-reseller-stijl (7 video's, 4 t/m 10 dec, 18:00)
+Meting: alleen de beginstand (YouTube 1.439 / 734 / 405, Instagram ~125, TikTok 0), nu in `social-video-metingen-nl.csv`. Backtest kan nog niet (n=3, één week): alles 'onzeker', verdeeld over de niveaus. Geen voorbeeldaccounts of TikTok Creative Center bekeken (geen tijd naast zeven video's); eerste punt voor 10-12.
+Gemaakt (stem Charlie, eleven_v3, Nederlands, één stem voor de hele week): avond (replicatie van de beste NL-video, dag uit het leven, promo 1, 25,7 s), laatsteprijs (Marktplaats-afdinger, storytime, promo 0, 21,7 s), foto (fototip, promo 0, 23,6 s), dubbel (mini-drama, promo 2, 21,3 s), prijs (snel verkocht = te goedkoop, promo 0, 21,8 s), overzicht (korte test met merk-CTA, promo 1, 19,9 s), uren (som 20x4x4, promo 2, 18,3 s).
+Testweek A: TikTok met de hand op 4, 6, 8 en 10 dec (avond, foto, prijs, uren), via Schedchie op 5, 7 en 9 dec. Uitslag 12-12.
+Gevonden en gerepareerd: emotietags stonden als eerste ondertitelwoord in beeld (ook in de Engelse video's van week 49); pillen vielen bij dichte camera's buiten beeld; schermteksten waren Engels. Alle drie opgelost in de pijplijn.
+Open: kortste video 18 s, de 12 tot 15 s-test haalde ik niet (6 zinnen geeft al 18 tot 20 s); volgende keer 5 korte zinnen. Stem niet beluisterd. Muziek: 4 nummers voor 7 video's, dus funk, akoestisch en chill twee keer.
+
 ## 03-12-2026: NL volgt nu de Engelse routine volledig
 Daniel: beide lijnen dezelfde nieuwste regels en skills. Vanaf nu de 3D-reseller-stijl (skill `cartoon-3d-short`), één stem per video, 7 per week, zelf inplannen.
 De dialoog- en poppenspelstijl hieronder is vervallen. Eerste NL-cijfers (via Schedchie): YouTube 1.439 / 734 / 405, Instagram ~125, TikTok 0; korter deed beter.

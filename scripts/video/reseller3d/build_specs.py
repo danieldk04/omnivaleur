@@ -8,6 +8,16 @@ FPS = 30
 
 def load(name):
     sh = json.load(open(f'{VOICE}/{name}.shots.json')); words = json.load(open(f'{VOICE}/{name}.words.json'))
+    # emotietags ([sighs], [curious]) kwamen als woord in de ondertitels ("SERIOUS JAY SOLD"); 03-12-2026: eruit filteren
+    lines = json.load(open(f'{HERE}/scripts.json'))[name]['lines']
+    tags = [t.lower() for l in lines for t in re.findall(r'\[([^\]]+)\]', l)]
+    keep = []
+    for w in words:
+        k = w['w'].lower().strip('.,!?')
+        if tags and k == tags[0].split()[0]:
+            tags[0] = ' '.join(tags[0].split()[1:]); tags = tags if tags[0] else tags[1:]; continue
+        keep.append(w)
+    words = keep
     out = []
     for w in words:
         t = w['w']
@@ -32,6 +42,9 @@ class B:
     def shot(self, cam, cast=None, screens=None, fx=None, dof=None, kicks=None, light='day', sfx=None, sunAz=None):
         i = len(self.shots); a, b = self.sh['shots'][i]
         cast = cast or []; screens = screens or []
+        if self.name.startswith('nl-'):
+            for sc in screens:
+                for _, st in sc['st']: st['nl'] = True
         cta = any(sc['st'][0][1].get('kind') == 'cta' for sc in screens)
         if cta:
             for sc in screens: sc.update(at=[0.75, 1.95, 0.3], w=1.4, h=2.1, yaw=-0.1, pxw=700)

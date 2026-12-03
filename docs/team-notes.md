@@ -20615,3 +20615,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Wachtrij voor 27, na 42. Marktplaats +3, 2dehands +0, Serper-webshops en stedenronde 0 geschikt: die vonden alleen domeinen die al eerder waren afgewezen (antwoorden komen uit de cache).
 - Extra bron: 20 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py` (vinyl, strips, antiquariaat, paardensport, ski, bruidsmode, hifi, sneakers enz.). Webshopronde "auto 03-12b": 60 zoekopdrachten, +15 webshops (extra_leads 546 naar 561), vooral WooCommerce en JouwWeb; dus geen webshopkoppeling beloven. Kopie `~/.omnivaleur/backups/extra_leads-voor-ronde-auto-03-12b.json`.
 - Koude-mailronde: sinds 02-12 20:25 UTC geen run en vandaag om 08:30 UTC nog geen geplande run, terwijl het venster om 06:00 UTC opent. Seintje gegeven (run 47067152681 loopt). Vallen de geplande rondes vaker weg, dan is een nieuwe commit op de workflow nodig om de planning opnieuw te registreren (zie de kop van leadgen-mail.yml).
+
+## 03-12-2026: Social NL week 49 (donderdagroutine, Claude)
+- Zeven NL-video's in de 3D-reseller-stijl (stem Charlie, 18 tot 26 s) voor vr 4 t/m do 10 dec, in `~/Downloads/omnivaleur-nl-week-49/` en Drive "Social media video's Claude NL/Week 49". Daniel vroeg midden in de run om eerst te laten zien: inplannen wacht op zijn akkoord.
+- Pijplijnfout gevonden: emotietags ([serious]) stonden als eerste ondertitelwoord in beeld, ook in de Engelse video's van week 49. Gerepareerd in `mkvoice3.py` en `build_specs.py`; EN opnieuw renderen loopt in een aparte sessie.

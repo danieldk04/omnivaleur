@@ -14,9 +14,11 @@ for i,line in enumerate(S['lines']):
     nz=np.where(np.abs(x)>.01)[0]; lo=max(0,nz[0]-int(.03*SR)); hi=min(len(x),nz[-1]+int(.1*SR)); x=x[lo:hi]; trim=lo/SR
     if TEMPO != 1.0: x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={TEMPO}','-f','f32le','-'],input=x.tobytes(),capture_output=True,check=True).stdout,dtype=np.float32)
     chunks.append((t,x)); dur=len(x)/SR
-    al=r['alignment']; cur='';s0=0;pe=0
+    al=r['alignment']; cur='';s0=0;pe=0;intag=False
     for c,s,e in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']):
-        if c in '[]': continue
+        if c=='[': intag=True; continue
+        if c==']': intag=False; continue
+        if intag: continue  # emotietags niet als woord (03-12-2026)
         if c.isspace():
             if cur: words.append({'w':cur,'s':round(t+(s0-trim)/TEMPO,3),'e':round(t+(pe-trim)/TEMPO,3)}); cur=''
             continue

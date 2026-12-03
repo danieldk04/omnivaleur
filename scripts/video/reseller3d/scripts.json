@@ -106,5 +106,206 @@
    "source": "Mixkit #480 (Mixkit gratis licentie, geen vermelding nodig)",
    "start": 0
   }
+ },
+ "nl-avond": {
+  "title": "Zo zag mijn avond eruit",
+  "pain": "uren",
+  "form": "dag-uit-het-leven",
+  "hook": "PIJN",
+  "cta": "volgen",
+  "lines": [
+   "[sighs] Zo zag mijn avond eruit voordat ik slimmer ging verkopen.",
+   "Zeven uur: foto's maken. Acht uur: alles op Vinted.",
+   "Negen uur: precies hetzelfde op Marktplaats.",
+   "[tired] Tien uur: 2dehands. Weer dezelfde tekst.",
+   "Elf uur: iets verkocht. En vergeten het ergens anders weg te halen.",
+   "[excited] Nu plaats ik één keer, en Omnivaleur zet het overal neer.",
+   "Volg voor meer reseller-ellende die je herkent."
+  ],
+  "music": "lofi",
+  "promo": 1,
+  "track": {
+   "file": "mixkit-135-lofi.mp3",
+   "title": "Sleepy Cat",
+   "source": "Mixkit #135 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 20
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Zeven uur foto's, acht uur Vinted, negen uur Marktplaats... herkenbaar? 😅 Stuur dit naar die vriend die elke avond hetzelfde typt.",
+  "tags": "#vinted #marktplaats #2dehands #reseller #bijverdienen #tweedehands #vintedtips",
+  "yt_title": "Hoe mijn avonden eruit zagen als reseller... 😂",
+  "hypothese": "Replicatie van de beste NL-video (avonden, 1.439 YouTube-weergaven): zelfde situatie-haak, nieuwe uitwerking in de 3D-stijl. Houdt YouTube boven 700?"
+ },
+ "nl-laatsteprijs": {
+  "title": "Wat is je laatste prijs?",
+  "pain": "prijs",
+  "form": "storytime",
+  "hook": "ABSURD",
+  "cta": "delen",
+  "lines": [
+   "[laughs] Ik zet een trui op Marktplaats. Vijf euro.",
+   "Binnen een minuut: wat is je laatste prijs?",
+   "[deadpan] Vijf euro. Dat ís de laatste prijs.",
+   "Ik geef twee. En ik kom hem misschien morgen halen.",
+   "Morgen wordt overmorgen. Overmorgen wordt nooit.",
+   "[sighs] De trui hangt er nog steeds.",
+   "Stuur dit naar iemand die altijd om de laatste prijs vraagt."
+  ],
+  "music": "funk",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-1140-funk.mp3",
+   "title": "Funkee Monkeee",
+   "source": "Mixkit #1140 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 8
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Vijf euro. Wat is je laatste prijs? 🙃 Iedereen die op Marktplaats verkoopt kent deze. Stuur hem door naar de afdinger in je leven.",
+  "tags": "#marktplaats #vinted #2dehands #afdingen #reseller #tweedehands #herkenbaar",
+  "yt_title": "Wat is je laatste prijs? Marktplaats in een notendop 😂",
+  "hypothese": "Storytime zonder product (promo 0) met herkenbare Marktplaats-grap: wint delen per 1000 weergaven van de promo-video's?"
+ },
+ "nl-foto": {
+  "title": "Waarom niemand op je trui klikt",
+  "pain": "prijs",
+  "form": "tip",
+  "hook": "VRAAG",
+  "cta": "delen",
+  "lines": [
+   "[curious] Waarom klikt niemand op jouw Vinted-trui?",
+   "Het ligt bijna nooit aan de trui. Het ligt aan foto één.",
+   "Donkere kamer, rommelig bed erachter. Doorscrollen.",
+   "[excited] Doe dit: daglicht, effen muur, trui aan een hanger.",
+   "Tweede foto: het label. Derde: de stof van dichtbij.",
+   "Kopers kijken eerst, en lezen pas daarna.",
+   "Stuur dit naar die vriend die alles op Vinted zet."
+  ],
+  "music": "acoustic",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-529-acoustic.mp3",
+   "title": "Walking in the Park",
+   "source": "Mixkit #529 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 0
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Foto één bepaalt of iemand klikt. Daglicht, effen muur, hanger. Dan het label, dan de stof. Bewaar dit voor je volgende Vinted-sessie 📸",
+  "tags": "#vinted #vintedtips #vintedverkopen #reseller #tweedehands #bijverdienen #fototips",
+  "yt_title": "Waarom niemand op je Vinted-items klikt (fototip)",
+  "hypothese": "Pure tip (promo 0) met vraag-haak: meer bewaard en gedeeld dan de pijnpunt-video's?"
+ },
+ "nl-dubbel": {
+  "title": "Twee kopers, één hoodie",
+  "pain": "dubbel",
+  "form": "mini-drama",
+  "hook": "PIJN",
+  "cta": "proef",
+  "lines": [
+   "[shocked] Twee mensen kochten dezelfde hoodie. Binnen tien minuten.",
+   "Eén op Vinted. Eén op Marktplaats.",
+   "[sighs] En Jay had er maar één.",
+   "Geld terugstorten, uitleggen, en een boze review.",
+   "[serious] Dat krijg je als je overal met de hand plaatst.",
+   "Met Omnivaleur verkoop je hem ergens, en gaat hij overal offline.",
+   "Zeven dagen gratis. Link in bio."
+  ],
+  "music": "funk",
+  "promo": 2,
+  "track": {
+   "file": "mixkit-1140-funk.mp3",
+   "title": "Funkee Monkeee",
+   "source": "Mixkit #1140 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 30
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Twee kopers, één hoodie, één boze review. Verkoop je op meerdere sites? Met Omnivaleur gaat een verkocht item overal offline. 7 dagen gratis, link in bio.",
+  "tags": "#vinted #marktplaats #2dehands #reseller #crosslisten #tweedehands #bijverdienen",
+  "yt_title": "Hij verkocht dezelfde hoodie twee keer 😬",
+  "hypothese": "Directe proef-CTA (promo 2) op het sterkste pijnpunt: levert dit bio-klikken /ig-nl, /tt-nl, /yt-nl op?"
+ },
+ "nl-prijs": {
+  "title": "Verkocht in vijf minuten",
+  "pain": "prijs",
+  "form": "feit-mythe",
+  "hook": "FEIT",
+  "cta": "volgen",
+  "lines": [
+   "[serious] Verkocht binnen vijf minuten? Dat is geen succes.",
+   "Dan was je gewoon te goedkoop.",
+   "Mina vroeg twaalf euro voor een jas. Weg voor ze kon knipperen.",
+   "[curious] De truc: kijk niet naar wat anderen vragen.",
+   "Kijk naar wat echt verkocht is, niet naar wat al maanden online staat.",
+   "Zit je daar ver onder? Dan laat je geld liggen.",
+   "Volg voor elke week één reseller-tip."
+  ],
+  "music": "acoustic",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-529-acoustic.mp3",
+   "title": "Walking in the Park",
+   "source": "Mixkit #529 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 40
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Verkocht in vijf minuten voelt goed. Het betekent meestal dat je te goedkoop was. Kijk naar wat echt verkocht is, niet naar wat mensen vragen. Volg voor elke week een tip.",
+  "tags": "#vinted #vintedtips #marktplaats #reseller #prijzen #tweedehands #bijverdienen",
+  "yt_title": "Snel verkocht = te goedkoop? (prijstip voor resellers)",
+  "hypothese": "Feit-mythe-haak (promo 0): volgers erbij per 1000 weergaven tegenover de storytime."
+ },
+ "nl-overzicht": {
+  "title": "Hoeveel staat er online?",
+  "pain": "overzicht",
+  "form": "vraag",
+  "hook": "VRAAG",
+  "cta": "merk",
+  "lines": [
+   "[curious] Hoeveel spullen heb jij online staan? Zonder te kijken.",
+   "Jade dacht twintig. Het waren er drieënveertig.",
+   "Verspreid over drie sites. Sommige al maanden.",
+   "[sighs] Wat blijft liggen, kost je ruimte en geld.",
+   "In Omnivaleur zie je alles op één plek, ook wat te lang stilligt.",
+   "Eén keer plaatsen. Overal verkopen."
+  ],
+  "music": "chill",
+  "promo": 1,
+  "track": {
+   "file": "mixkit-480-chill.mp3",
+   "title": "Curiosity",
+   "source": "Mixkit #480 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 0
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Hoeveel items heb jij nu online staan? Zonder te kijken 👀 Zet je antwoord in de reacties.",
+  "tags": "#vinted #marktplaats #2dehands #reseller #voorraad #tweedehands #bijverdienen",
+  "yt_title": "Hoeveel items heb jij online? Zonder te kijken 👀",
+  "hypothese": "Korte test (12 tot 15 s) met merk-CTA: kijkt men korter langer uit (percentage bekeken)?"
+ },
+ "nl-uren": {
+  "title": "Vijf uur kopiëren en plakken",
+  "pain": "uren",
+  "form": "som",
+  "hook": "GETAL",
+  "cta": "proef",
+  "lines": [
+   "[serious] Twintig kledingstukken. Vier sites. Vier minuten per stuk.",
+   "Reken maar even mee.",
+   "Dat is ruim vijf uur kopiëren en plakken.",
+   "[sighs] Elke week opnieuw. Op je vrije zondag.",
+   "Met Omnivaleur plaats je één keer, en het staat overal.",
+   "Zeven dagen gratis proberen? Link in bio."
+  ],
+  "music": "chill",
+  "promo": 2,
+  "track": {
+   "file": "mixkit-480-chill.mp3",
+   "title": "Curiosity",
+   "source": "Mixkit #480 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 35
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "20 items × 4 sites × 4 minuten = ruim 5 uur typen. Elke week. Plaats één keer en het staat overal: 7 dagen gratis, link in bio.",
+  "tags": "#vinted #marktplaats #2dehands #reseller #crosslisten #tijdbesparen #bijverdienen",
+  "yt_title": "Resellers verliezen 5 uur per week aan kopiëren en plakken",
+  "hypothese": "Tweede proef-CTA (promo 2) met een som als haak: meer bio-klikken dan het mini-drama?"
  }
 }

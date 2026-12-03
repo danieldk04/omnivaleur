@@ -933,7 +933,9 @@ export const fxBlob = (p: Pen, col: string) => {
 
 /** label pill / badge on a 600 x 220 canvas */
 export const fxPill = (p: Pen, text: string, bg: string, fg = "#ffffff", tilt = 0) => {
-  const g = p.g; g.font = "bold 84px 'Helvetica Neue', Arial, sans-serif"; const w = Math.min(560, g.measureText(text).width + 80);
+  const g = p.g; let fs = 84; g.font = `bold ${fs}px 'Helvetica Neue', Arial, sans-serif`;
+  const tw = g.measureText(text).width; if (tw > 480) { fs = Math.floor(84 * 480 / tw); g.font = `bold ${fs}px 'Helvetica Neue', Arial, sans-serif`; }  // lange tekst krimpt (03-12-2026)
+  const w = Math.min(560, g.measureText(text).width + 80);
   p.poly([[300 - w / 2, 40], [300 + w / 2, 40], [300 + w / 2, 180], [300 - w / 2, 180]].map(([x, y]) => [x, y] as [number, number]), bg, 9);
   g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 300, 112);
 };
