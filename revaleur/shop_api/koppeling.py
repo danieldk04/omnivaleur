@@ -9,6 +9,7 @@ import hashlib
 import hmac
 import json
 import logging
+import threading
 
 import httpx
 
@@ -39,10 +40,32 @@ def meld_verkoop_aan_omnivaleur(sku: str, bestelling: int, prijs: float) -> bool
         return False
 
 
+BOUW_NA_SECONDEN = 60
+_bouw_lock = threading.Lock()
+_bouw_gepland = False
+
+
+def _bouw_nu() -> None:
+    global _bouw_gepland
+    with _bouw_lock:
+        _bouw_gepland = False
+    try:
+        httpx.post(settings.deploy_hook, timeout=10)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("[koppeling] deploy hook mislukt: %s", e)
+
+
 def bouw_site_opnieuw() -> None:
-    """Best effort: de statische site volgt de voorraad."""
-    if settings.deploy_hook:
-        try:
-            httpx.post(settings.deploy_hook, timeout=10)
-        except Exception as e:  # noqa: BLE001
-            logger.warning("[koppeling] deploy hook mislukt: %s", e)
+    """Best effort: de statische site volgt de voorraad. Gebundeld: binnen een minuut na de eerste wijziging één bouw,
+    hoeveel wijzigingen er ook komen. Zonder bundeling werd het koppelen van 307 artikelen 307 Cloudflare-bouwen
+    (gratis: 500 per maand)."""
+    global _bouw_gepland
+    if not settings.deploy_hook:
+        return
+    with _bouw_lock:
+        if _bouw_gepland:
+            return
+        _bouw_gepland = True
+    t = threading.Timer(BOUW_NA_SECONDEN, _bouw_nu)
+    t.daemon = True
+    t.start()

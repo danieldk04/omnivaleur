@@ -102,3 +102,33 @@ def test_verbergen_prijs_status_en_daarna_elders_verkocht(db):
 ])
 def test_categorie_herkennen(titel, type_, verwacht):
     assert pl.categorie_van(titel, type_) == verwacht
+
+
+def test_alleen_koppelen_laat_de_shopify_inhoud_staan(db):
+    db.tabellen["producten"][1]["status"] = "verborgen"
+    uit = run(pl.plaatsen(R({**ARTIKEL, "sku": "2", "titel": "Anders", "koppel_alleen": True})))
+    p2 = next(p for p in db.tabellen["producten"] if p["id"] == "p2")
+    assert uit["gekoppeld"] and uit["id"] == "p2" and p2["titel"] == "B titel" and p2["status"] == "beschikbaar"
+    assert uit["status"] == "beschikbaar"
+
+
+def test_alleen_koppelen_van_een_onbekend_stuk_maakt_het_aan_met_shopify_html(db):
+    uit = run(pl.plaatsen(R({**ARTIKEL, "koppel_alleen": True, "beschrijving_html": "<p>Uit <b>Shopify</b></p>"})))
+    p = next(p for p in db.tabellen["producten"] if p["id"] == uit["id"])
+    assert uit["nieuw"] and p["beschrijving_html"] == "<p>Uit <b>Shopify</b></p>"
+
+
+def test_site_bouw_wordt_gebundeld(monkeypatch):
+    import importlib
+    k = importlib.reload(koppeling)
+    monkeypatch.setattr(k.settings, "deploy_hook", "https://hook")
+    gestart = []
+
+    class T:
+        def __init__(self, sec, f): gestart.append(sec); self.f = f
+        def start(self): pass
+    monkeypatch.setattr(k.threading, "Timer", T)
+    for _ in range(300):
+        k.bouw_site_opnieuw()
+    assert gestart == [k.BOUW_NA_SECONDEN]
+    k._bouw_gepland = False

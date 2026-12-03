@@ -3,8 +3,10 @@
 Daarmee is Shopify niet meer nodig om iets nieuws in de winkel te krijgen. Alle berichten zijn ondertekend zoals in
 docs/koppeling.md (HMAC-SHA256 over de ruwe body, header X-Revaleur-Signature):
 
-  POST /api/revaleur/koppeling/plaatsen   {sku, titel, beschrijving, prijs, retail?, merk?, type?, fotos:[url], tags?}
-       plaatst een nieuw artikel of werkt het bestaande met dezelfde sku bij (ook de artikelen uit de Shopify-import)
+  POST /api/revaleur/koppeling/plaatsen   {sku, titel, beschrijving | beschrijving_html, prijs, retail?, merk?, type?,
+                                           fotos:[url], tags?, koppel_alleen?}
+       plaatst een nieuw artikel of werkt het bestaande met dezelfde sku bij (ook de artikelen uit de Shopify-import);
+       met koppel_alleen wordt een bestaand artikel alleen gekoppeld en blijft de inhoud ongemoeid
   POST /api/revaleur/koppeling/verbergen  {id}        van de site af zonder verkoop (afmelden in Omnivaleur)
   POST /api/revaleur/koppeling/prijs      {id, prijs}
   POST /api/revaleur/koppeling/status     {id}        -> {status: beschikbaar | verkocht | verborgen | onbekend}
@@ -130,7 +132,9 @@ async def plaatsen(request: Request):
     velden = {
         "sku": sku, "titel": titel[:200], "prijs": prijs, "retail": retail if retail and retail > prijs else None,
         "merk": str(d.get("merk") or "").strip() or None, "type": str(d.get("type") or "").strip() or None,
-        "beschrijving_html": beschrijving_html(d.get("beschrijving") or ""),
+        # Ondertekend en uit Daniels eigen Shopify: die html nemen we over zoals de import dat ook deed.
+        "beschrijving_html": (str(d["beschrijving_html"]) if d.get("beschrijving_html")
+                              else beschrijving_html(d.get("beschrijving") or "")),
         "fotos": [{"src": u, "b": None, "h": None} for u in fotos[:20]],
         "tags": [str(t) for t in (d.get("tags") or [])][:20],
         "status": "beschikbaar", "bijgewerkt_op": _nu(),
@@ -140,6 +144,14 @@ async def plaatsen(request: Request):
     # Eén sku is één stuk: werk het bestaande artikel bij (ook een uit de Shopify-import), zodat er nooit twee staan.
     # Een open (niet verkocht) artikel gaat voor; anders het eerste, dat dan weer te koop komt.
     doel = next((r for r in bestaand if r["status"] != "verkocht"), bestaand[0] if bestaand else None)
+    if doel and d.get("koppel_alleen"):
+        # Alleen koppelen: de inhoud uit de Shopify-overzetting blijft zoals hij is. Een verborgen artikel komt terug.
+        if doel["status"] == "verborgen":
+            db.table("producten").update({"status": "beschikbaar", "bijgewerkt_op": _nu()}).eq("id", doel["id"]).execute()
+            koppeling.bouw_site_opnieuw()
+        return {"id": doel["id"], "handle": doel["handle"], "nieuw": False, "collecties": [], "gekoppeld": True,
+                "status": "beschikbaar" if doel["status"] == "verborgen" else doel["status"],
+                "url": f"{settings.site_url.rstrip('/')}/products/{doel['handle']}"}
     if doel:
         db.table("producten").update(velden).eq("id", doel["id"]).execute()
         product = {**doel, **velden}
@@ -151,7 +163,7 @@ async def plaatsen(request: Request):
     gekozen = _zet_in_collecties(db, product)
     koppeling.bouw_site_opnieuw()
     logger.info("[plaatsen] sku %s %s als %s, collecties %s", sku, "nieuw" if nieuw else "bijgewerkt", product["id"], gekozen)
-    return {"id": product["id"], "handle": product["handle"], "nieuw": nieuw, "collecties": gekozen,
+    return {"id": product["id"], "handle": product["handle"], "nieuw": nieuw, "collecties": gekozen, "status": "beschikbaar",
             "url": f"{settings.site_url.rstrip('/')}/products/{product['handle']}"}
 
 

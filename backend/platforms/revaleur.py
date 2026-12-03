@@ -16,6 +16,44 @@ from backend.platforms.base import PlatformBase
 logger = logging.getLogger(__name__)
 
 
+async def shopify_inhoud(item: dict) -> dict | None:
+    """Titel, tekst, merk, type en prijs zoals het artikel nu op Shopify staat, of None (niet op Shopify, of Shopify
+    niet te lezen: dan geldt de Omnivaleur-inhoud)."""
+    import httpx
+    from backend.database import get_db, naast_de_lus
+    from backend.platforms.shopify import ShopifyClient, _shop_creds
+    try:
+        db = get_db()
+        rij = ((await naast_de_lus(lambda: db.table("listings").select("platform_listing_id")
+                .eq("item_id", item["id"]).eq("platform", "shopify").eq("status", "active")
+                .limit(1).execute())).data or [None])[0]
+        if not rij or not rij.get("platform_listing_id"):
+            return None
+        creds = ((await naast_de_lus(lambda: db.table("platform_credentials").select("*")
+                  .eq("user_id", item["user_id"]).eq("platform", "shopify").limit(1).execute())).data or [None])[0]
+        shop, token = await _shop_creds(creds)
+        if not (shop and token):
+            return None
+        c = ShopifyClient(shop, token)
+        async with httpx.AsyncClient(timeout=20) as h:
+            r = await h.get(f"{c.base}/products/{rij['platform_listing_id']}.json", headers=c.headers,
+                            params={"fields": "title,body_html,vendor,product_type,tags,variants"})
+        if r.status_code != 200:
+            return None
+        p = r.json().get("product") or {}
+        v = (p.get("variants") or [{}])[0]
+        if not p.get("title") or not v.get("price"):
+            return None
+        tags = p.get("tags") or ""
+        return {"titel": p["title"], "beschrijving_html": p.get("body_html") or "", "merk": (p.get("vendor") or "").strip(),
+                "type": p.get("product_type") or "", "prijs": float(v["price"]),
+                "retail": float(v["compare_at_price"]) if v.get("compare_at_price") else None,
+                "tags": [t.strip() for t in tags.split(",") if t.strip()] if isinstance(tags, str) else tags}
+    except Exception as e:  # noqa: BLE001
+        logger.warning("[revaleur] Shopify-inhoud van %s niet te lezen: %s", item.get("sku"), e)
+        return None
+
+
 class RevaleurPlatform(PlatformBase):
     """Server-side kanaal via de ondertekende koppeling."""
 
@@ -32,7 +70,7 @@ class RevaleurPlatform(PlatformBase):
         fotos = [u for u in _public_photo_urls(item) if u.startswith("https://")]
         if not fotos:
             raise RuntimeError("This item has no photos online yet. Add a photo and publish again.")
-        uit = await naar_revaleur("plaatsen", {
+        bericht = {
             "sku": sku,
             "titel": item.get("title") or "",
             "beschrijving": item.get("description") or "",
@@ -41,7 +79,16 @@ class RevaleurPlatform(PlatformBase):
             "merk": (item.get("brand") or "").strip(),
             "type": _product_type_from_item(item),
             "fotos": fotos,
-        })
+        }
+        # Staat het stuk nog op Shopify, dan geldt de Shopify-inhoud (Daniel, 03-12-2026: "liefst uit Shopify").
+        # Staat het al in de winkel (de overzetting uit Shopify), dan alleen koppelen en niets overschrijven.
+        # De foto's blijven die van Omnivaleur: die van Shopify verdwijnen met het abonnement.
+        shop = await shopify_inhoud(item)
+        if shop:
+            bericht.update(shop, koppel_alleen=True)
+        uit = await naar_revaleur("plaatsen", bericht)
+        if uit.get("status") == "verkocht":
+            logger.warning("[revaleur] sku %s gekoppeld aan %s, maar dat staat in de winkel op verkocht", sku, uit["id"])
         return {"platform_listing_id": uit["id"], "platform_listing_url": uit.get("url")}
 
     async def delete_listing(self, platform_listing_id: str, credentials: dict) -> bool:

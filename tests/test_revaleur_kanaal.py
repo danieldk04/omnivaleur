@@ -25,6 +25,11 @@ def berichten(monkeypatch):
         return {"plaatsen": {"id": "omv-1011", "url": "https://revaleur.com/products/x-1011"},
                 "status": {"status": "verborgen"}}.get(pad, {"ok": True})
     monkeypatch.setattr(rk, "naar_revaleur", nep)
+    from backend.platforms import revaleur as rv
+
+    async def geen_shopify(item):
+        return None
+    monkeypatch.setattr(rv, "shopify_inhoud", geen_shopify)
     return verstuurd
 
 
@@ -91,3 +96,16 @@ def test_bericht_is_ondertekend(monkeypatch):
     assert gezien["url"] == "https://api.voorbeeld/api/revaleur/koppeling/prijs"
     assert gezien["sig"] == hmac.new(b"geheim", gezien["body"], hashlib.sha256).hexdigest()
     assert json.loads(gezien["body"]) == {"id": "a", "prijs": 3}
+
+
+def test_op_shopify_geldt_de_shopify_inhoud_en_alleen_koppelen(berichten, monkeypatch):
+    from backend.platforms import revaleur as rv
+
+    async def shop(item):
+        return {"titel": "Shopify titel", "beschrijving_html": "<p>x</p>", "merk": "RL", "type": "Vest", "prijs": 59.0,
+                "retail": None, "tags": ["a"]}
+    monkeypatch.setattr(rv, "shopify_inhoud", shop)
+    run(get_platform("revaleur").create_listing(ITEM, {}))
+    data = berichten[0][1]
+    assert data["koppel_alleen"] is True and data["titel"] == "Shopify titel" and data["prijs"] == 59.0
+    assert data["fotos"] == ["https://x.supabase.co/a.jpg"]  # foto's van Omnivaleur, niet van Shopify
