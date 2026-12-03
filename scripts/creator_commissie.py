@@ -4,6 +4,12 @@ Gebruik (python3.13, vanuit de repo-root):
 
   python3.13 scripts/creator_commissie.py stand
   python3.13 scripts/creator_commissie.py uitbetaald --code CODE --bedrag 12,34 --ref "bank 28-12"
+  python3.13 scripts/creator_commissie.py specificatie --code CODE [--taal en]
+
+`specificatie` geeft het overzicht dat met elke uitbetaling meegaat (belofte op
+/affiliate, 03-12-2026): elke klantbetaling apart, met datum, bedrag zonder btw,
+teruggave, percentage, commissie en stand. De klant staat er alleen als nummer in,
+nooit met naam of mail: de partner krijgt geen klantgegevens.
 
 `stand` toont per creator wat nog wacht (jonger dan 60 dagen), wat nu
 uitbetaalbaar is en wat al betaald is. De cijfers komen uit het kasboek dat de
@@ -110,6 +116,71 @@ def uitbetaald(a) -> int:
     return 0
 
 
+def klantnummer(user_id: str) -> str:
+    """Vast, kort nummer per klant, zonder iets over de klant prijs te geven."""
+    import hashlib
+    return hashlib.sha256(str(user_id).encode()).hexdigest()[:6].upper()
+
+
+TEKST = {
+    "nl": {"kop": "Specificatie partnercommissie {code}, stand {dag}",
+           "kolommen": "betaald op   klant   zonder btw  terug      %   commissie   stand",
+           "wacht": "uitbetaalbaar vanaf {dag}", "terug": "vervallen (terugbetaald)", "klaar": "uitbetaalbaar", "betaald": "uitbetaald {dag}",
+           "totaal": "Nu uitbetaalbaar: {klaar}   wacht nog: {wacht}   al uitbetaald: {betaald}",
+           "leeg": "Nog geen betalingen voor deze code."},
+    "en": {"kop": "Partner commission statement {code}, as of {dag}",
+           "kolommen": "paid on     customer  excl. VAT  refunded   %   commission  status",
+           "wacht": "payable from {dag}", "terug": "reversed (refunded)", "klaar": "payable now", "betaald": "paid out {dag}",
+           "totaal": "Payable now: {klaar}   still waiting: {wacht}   already paid: {betaald}",
+           "leeg": "No payments for this code yet."},
+}
+
+
+def specificatie_regels(rijen: list[dict], code: str, taal: str = "nl",
+                        nu: datetime | None = None) -> list[str]:
+    """De regels van het overzicht; los van de database, zodat het te testen is."""
+    from datetime import timedelta
+    from backend.services.creator_commissie import _ts
+    nu = nu or datetime.now(timezone.utc)
+    t = TEKST[taal]
+    d = (lambda x: x.strftime("%d-%m-%Y"))
+    uit = [t["kop"].format(code=code, dag=d(nu)), ""]
+    eigen = sorted((r for r in rijen if r["code"] == code), key=lambda r: str(r["paid_at"]))
+    if not eigen:
+        return uit + [t["leeg"]]
+    uit.append(t["kolommen"])
+    klaar = wacht = betaald = 0
+    for r in eigen:
+        op = _ts(r["paid_at"])
+        if not r["commission_cents"] and (r.get("terugbetaald_cents") or 0) > 0:
+            stand = t["terug"]
+        elif r["status"] == "uitbetaald":
+            stand = t["betaald"].format(dag=d(_ts(r.get("uitbetaald_at")) or op))
+            betaald += r["commission_cents"]
+        elif uitbetaalbaar(r, nu):
+            stand = t["klaar"]
+            klaar += r["commission_cents"]
+        else:
+            stand = t["wacht"].format(dag=d(op + timedelta(days=WACHT_DAGEN)))
+            wacht += r["commission_cents"]
+        uit.append(f"{d(op)}  {klantnummer(r['referred_user_id'])}  {_euro(r.get('netto_cents') or 0):>10}"
+                   f"  {_euro(r.get('terugbetaald_cents') or 0):>9}  {r['commission_pct']:>3}"
+                   f"  {_euro(r['commission_cents']):>10}   {stand}")
+    uit += ["", t["totaal"].format(klaar=_euro(klaar), wacht=_euro(wacht), betaald=_euro(betaald))]
+    return uit
+
+
+def specificatie(a) -> int:
+    db = _db()
+    if db is None:
+        return 1
+    codes, rijen = _lees(db)
+    if codes is None:
+        return 1
+    print("\n".join(specificatie_regels(rijen, a.code, a.taal)))
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -119,6 +190,10 @@ def main() -> int:
     u.add_argument("--bedrag", required=True, help='bijvoorbeeld "12,34"')
     u.add_argument("--ref", required=True, help="hoe je het overmaakte, voor de administratie")
     u.set_defaults(fn=uitbetaald)
+    sp = sub.add_parser("specificatie")
+    sp.add_argument("--code", required=True)
+    sp.add_argument("--taal", choices=("nl", "en"), default="nl")
+    sp.set_defaults(fn=specificatie)
     a = p.parse_args()
     return a.fn(a)
 
