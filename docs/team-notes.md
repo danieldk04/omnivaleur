@@ -20654,3 +20654,6 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - timothykuznecov88 (bfb46336, Pokémon/Yu-Gi-Oh-kaarten, 11 op MP, 10 op Vinted): kaart van 0,49 niet door Vinted overgenomen, kaart van 1,00 wel. Een Vinted-minimum van 1 euro is NIET bewezen (niet gevonden in Vinted-hulp), dus geen productblokkade gebouwd; mail zegt alleen dat Vinted de prijs niet overnam. Verstuurd.
 - CREATOR Charlotte (2baf64b0) en chriskeijsers (1f331225): nog steeds geen extensie, 0 artikelen, niets veranderd, geen mailtje.
 - Mailrapport: 3 mails, 0 echt geopend, 0 klik, 0 antwoord.
+
+## 03-12-2026: Marktplaats API-partneraanvraag, stand (Claude, opdracht Daniel)
+- De aanvraagmail is verstuurd op za 28-11 16:43 (zonder naam van een contactpersoon, dus koud). Nog geen antwoord bekend. Daniel belt vandaag de Ondernemersdesk (088 008 26 26) als opvolging; belscript in de chat gegeven, gebaseerd op `docs/marktplaats-partneraanvraag.md`. Na het gesprek: naam, adres en kenmerk hier bijschrijven.
