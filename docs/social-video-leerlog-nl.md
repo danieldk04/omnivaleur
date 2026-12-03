@@ -3,6 +3,9 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## Feedback Daniel op week 49 (03-12-2026)
+Goedgekeurd en ingepland, maar: te promo-achtig en te statisch op één plek. Volgende keer laten zien wat er gezegd wordt (foto maken = naar buiten en echt fotograferen), meerdere scènes, meer bewegingen, verhaal in plaats van telewinkel. Vastgelegd in `docs/routines/social-videos.md` onder De stijl.
+
 ## Week 49, donderdag 03-12-2026: eerste NL-reeks in de 3D-reseller-stijl (7 video's, 4 t/m 10 dec, 18:00)
 Meting: alleen de beginstand (YouTube 1.439 / 734 / 405, Instagram ~125, TikTok 0), nu in `social-video-metingen-nl.csv`. Backtest kan nog niet (n=3, één week): alles 'onzeker', verdeeld over de niveaus. Geen voorbeeldaccounts of TikTok Creative Center bekeken (geen tijd naast zeven video's); eerste punt voor 10-12.
 Gemaakt (stem Charlie, eleven_v3, Nederlands, één stem voor de hele week): avond (replicatie van de beste NL-video, dag uit het leven, promo 1, 25,7 s), laatsteprijs (Marktplaats-afdinger, storytime, promo 0, 21,7 s), foto (fototip, promo 0, 23,6 s), dubbel (mini-drama, promo 2, 21,3 s), prijs (snel verkocht = te goedkoop, promo 0, 21,8 s), overzicht (korte test met merk-CTA, promo 1, 19,9 s), uren (som 20x4x4, promo 2, 18,3 s).

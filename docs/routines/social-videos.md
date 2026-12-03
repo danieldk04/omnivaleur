@@ -20,6 +20,18 @@ Verander je hier iets aan stijl, pijplijn of regels, dan geldt het ook voor NL; 
 - Ondertitels altijd, in het Engels, in één vaste stijl (02-12-2026). Taal: Engels, tenzij Daniel anders zegt.
 
 ## De stijl (vast, niet per video wisselen)
+**Levendig, geen telewinkel (Daniel, 03-12-2026, na NL week 49):** "heel promo-achtig en heel statisch op één plek"; hij wil dat het
+entertaining is om naar te kijken en niet voelt als een Tommy Teleshopping-reclame. Regels vanaf nu, voor EN en NL:
+- **Laat zien wat je zegt.** Gaat het over een foto maken, dan pakt het poppetje een telefoon, hangt de trui op, loopt naar buiten en maakt de foto.
+  Gaat het over versturen, dan loopt het naar het postpunt. Geen poppetje dat op het kleed staat te vertellen terwijl er labels verschijnen.
+- **Meerdere plekken per video** (minstens twee, liefst drie): kamer, straat of park, postpunt, kringloop of markt, bank of bed, keuken. Zolang er
+  nog geen buitenset is: bouw die eerst (in `~/shorts-3d/src/videos/reseller/set.ts`, zelfde inktlook) voor je nieuwe video's maakt.
+- **Beweging:** elke shot heeft actie (lopen, binnenkomen, zitten, iets oppakken, iets aangeven, schrikken, dansen), nooit twee shots achter elkaar
+  van een stilstaand poppetje op dezelfde plek. Camera volgt de actie.
+- **Verhaal boven verkoop:** de meeste video's zijn een scène of storyline (soms een reeks met vaste personages), niet altijd. Tekstpillen spaarzaam
+  (hoogstens één per twee shots); schermen alleen als het verhaal er om vraagt. Promo-niveau 2 blijft hoogstens twee van de zeven.
+- Kwaliteitspoort: wie de stills naast elkaar legt, moet minstens twee plekken en geen twee identieke houdingen achter elkaar zien.
+
 - Eén wereld: de kamer van de reseller (`scripts/video/reseller3d/`, Remotion-project in `~/shorts-3d`, recept in `docs/video-3d-pijplijn.md`).
   Variatie zit in kleurenpalet van de kamer (a tot d), hoofdpersoon (Jay, Jade, Sam, Mina), schermen en verhaal, niet in de techniek.
 - Eén ondertitelstijl (`captions.tsx`): witte hoofdletters, dikke donkere rand, drie tot vier woorden, het gesproken woord geel.

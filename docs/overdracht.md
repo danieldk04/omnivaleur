@@ -244,7 +244,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
   daar staan alleen `mails.txt`, `mails.json`, `niet_mailen.json`, `kanalen.md`; of ze in
   Daniels Zoho staan is niet gecontroleerd, die koppeling hoort bij zijn account). Daniel
   verstuurt. Antwoordconcept voor jordi.waning ook. Kanalen zonder mail: `kanalen.md`.
-- **Social NL (03-12)**: week 49 (7 video's, 3D-reseller-stijl, `nl_specs.py`) klaar in Downloads en Drive; inplannen wacht op Daniels akkoord (TikTok met de hand op 4, 6, 8, 10 dec via dagbericht, rest via Schedchie, 18:00). Tagwoord-fout in ondertitels gerepareerd; EN week 49 wordt opnieuw gerenderd.
+- **Social NL (03-12)**: week 49 (7 video's, 3D-reseller-stijl, `nl_specs.py`) klaar in Downloads en Drive; goedgekeurd en ingepland (TikTok met de hand op 4, 6, 8, 10 dec via dagbericht, rest via Schedchie, 18:00). Volgende run eerst een buitenset en handelingen bouwen: Daniel vindt het te statisch en te promo-achtig. Tagwoord-fout in ondertitels gerepareerd; EN week 49 wordt opnieuw gerenderd.
 - **Social video's (24-11)**: nieuwe geanimeerde 2D-pijplijn met ElevenLabs-stem, week 48 heeft vijf video's in `~/Downloads/omnivaleur-week-48/` (Daniel plaatst wekelijks zelf; meting op 1-12 uit wat hij plaatst, zie `docs/video-recept.md` en leerlog). Oudere stand: week 47 heeft vijf video's klaar in Drive (Social media video's
   Claude/Week 47), nog niets geplaatst of gemeten. Schedchie-API-sleutel pas na Daniels eerste
   betaling; vanaf week 47 opnieuw vragen. Daniel plaatst alles zelf.
