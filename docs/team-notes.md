@@ -20688,3 +20688,12 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Dubbele artikelen live: drie Flyp-vergelijkingen (/vs/best-flyp-alternative..., omnivaleur-vs-flyp-crosslisting 13-11, omnivaleur-vs-flyp-which-... 03-12) en twee over eBay-bundels (19-11 en 02-12). `_intent_fingerprint` vangt die niet.
 - Bijvangst: Gemini-tegoed op (402), Claude vangt het op; SMTP-instellingen ontbreken voor de mailmelding; DuckDuckGo geeft geen concurrentiedata.
 - Nog niets gerepareerd; voorstel aan Daniel gedaan.
+
+## 03-12-2026 (vervolg): blogmachine gerepareerd (Daniel: "Ja, repareer"), live op eb0edb4f
+- Correctie op de vorige notitie: "interne links: 0" in de log betekent dat het model zelf al genoeg links schreef; de artikelen hebben 15 tot 18 interne links. Wel klopte: geen enkel artikel linkte naar /tools.
+- Analytics: `/api/content/zoekdata` en de planner geven nu ook GA4-landingspagina's (sessies, betrokkenheid, aanmeldingen, 90 dagen). Oefenrun in GitHub bewees het: 289 pagina's en 500 zoekvragen uit Search Console, 59 landingspagina's uit Analytics.
+- Tools: planner en schrijver krijgen de lijst uit `backend/tools_data.py`; toollinks worden omgezet naar de taal van het artikel (`linking.herschrijf_toollinks`) en een artikel zonder toollink krijgt er één op de eerste passende term (`link_een_tool`).
+- Linkdoelen voor de schrijver: de 80 belangrijkste pagina's (GSC-klikken plus GA4-sessies en 20x aanmeldingen) in plaats van de eerste 80 rijen.
+- Dubbelcheck: stam vóór filteren, extra vulwoorden (create, make, item, set, up, get, use), één vergelijking per concurrent, vangnet in `scripts/generate_content.py` (status skipped_duplicate).
+- Samengevoegd met 301 en status redirected: tweede Flyp-vergelijking (EN en NL) naar omnivaleur-vs-flyp-crosslisting, eBay-bundels 02-12 naar 19-11. Uit de sitemap.
+- Open en niet door mij te doen: Gemini-tegoed op (Claude vangt het op), SMTP-instellingen voor de blogmelding ontbreken, DuckDuckGo-onderzoek vindt 0 concurrenten vanaf GitHub (artikelen zonder concurrentiedata).

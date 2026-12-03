@@ -199,6 +199,39 @@ Sinds 24-11-2026 werkt Daniel op een nieuwe Mac. Wat hij van de oude terug wil, 
 
 ---
 
+## -Users-danieldekoning-Projects-omnivaleur / feedback-actions-log-print
+
+*03-12-2026*
+
+logger.info in backend-code die vanuit een GitHub Actions-script draait (zoals scripts/generate_content.py) komt niet in de Actions-log: er is geen logging.basicConfig. Daardoor was tot 03-12-2026 niet te zien of de blogplanner Search Console-data kreeg.
+
+**Why:** zonder zichtbaar bewijs bleef onduidelijk of de planner blind koos.
+**How to apply:** wat je in de log moet kunnen nalezen (aantallen, overgeslagen items) met print schrijven, alleen aantallen want de repo is openbaar. Bewijzen met een oefenrun: `gh workflow run content-blog.yml -f dry_run=true`.
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / feedback-videos-levendig-geen-telewinkel
+
+*03-12-2026*
+
+Daniel (03-12-2026, na NL week 49): de 3D-video's waren "heel promo-achtig en heel statisch op één plek", als een telewinkelreclame. Wil: laten zien wat er gezegd wordt (fototip = poppetje gaat naar buiten en maakt echt een foto), meerdere scènes/plekken, meer verschillende bewegingen, een storyline (niet altijd), entertaining om te kijken.
+
+**Why:** kijkers moeten niet het gevoel hebben dat ze een reclame kijken; statische vertellers met labels voelen als promo.
+**How to apply:** geldt voor EN en NL. Minstens twee plekken per video, actie in elk shot, tekstpillen spaarzaam. Regels in docs/routines/social-videos.md (De stijl). Zie [[feedback-video-bewegend-niet-stills]] en [[social-videos-3d]].
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / feedback-nl-videos-dialoog-tempo
+
+*03-12-2026*
+
+Daniel (03-12-2026): beide video-lijnen (EN en NL) moeten "dezelfde nieuwste regels en skills" kennen. De NL-routine volgt `docs/routines/social-videos.md` volledig (skill cartoon-3d-short, 7 per week, zelf inplannen); de oude dialoog/poppenspel-stijl van 26-11 is vervallen. Wat blijft van 26-11: nooit een Engels script vertalen, altijd een eigen NL-verhaal.
+
+**Why:** hij wil één systeem dat leert, niet twee die uit elkaar lopen; de NL-routine maakte op 03-12 nog video's in de oude stijl.
+**How to apply:** verander je stijl of pijplijn in de EN-routine, dan geldt het ook voor NL; zet alleen echte NL-verschillen in `docs/routines/social-videos-nl.md`. Zie [[social-videos-3d]].
+
+---
+
 ## -Users-danieldekoning-Projects-omnivaleur / mp-zoek-api-30-per-pagina
 
 *03-12-2026*
@@ -318,17 +351,6 @@ Week 48: alle drie (-v2) door Daniel ingepland via Schedchie. Zijn rangorde: 1 C
 *26-11-2026*
 
 Daniel (26-11-2026): nuri.sse, renno.app (voorbeeldreel DfVGqalBtz0, enige echte bedrijf), semigenius/reels, evt. unecessaryideas/reels. Lees stijl, snelheid, animatie en poppetjes af, alleen lezen in zijn Chrome; niet kopiëren. Van de andere weet hij niet of het bedrijven zijn, dus geen bewezen conversie. Zie [[feedback-nl-videos-dialoog-tempo]]. Daniel plant video 4, 5, 6 (sollicitatie, Sven, eten) in.
-
----
-
-## -Users-danieldekoning-Projects-omnivaleur / feedback-nl-videos-dialoog-tempo
-
-*26-11-2026*
-
-Daniel (26-11-2026) keurde vertaalde EN-video's, monoloog-stem en 45 s lengte af; de dialoogvideo's (eigen stem per personage, 19-26 s) vond hij "top" en de stemmen goed.
-
-**Why:** een stem klinkt al snel als AI-slop; dialoog, herkenbare humor en tempo overtuigen meer. Hij zoekt nog wat hij leuk vindt en wil data uit plaatsen.
-**How to apply:** nooit vertalen, altijd eigen NL-verhaal; `scripts/video/genvoice_multi.py`; tempo 1,2; meer diversiteit en realisme per run. Volledig in `docs/routines/social-videos-nl.md` onder "Leerpunten van Daniel, ronde 2". Drive-connector werkt, max 7 MB per upload (zie [[social-videos-3d]]).
 
 ---
 
