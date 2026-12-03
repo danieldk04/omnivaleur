@@ -127,7 +127,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 
 ## Wat nu open staat (niemand hoeft te wachten op Daniel tenzij er "beslissing" staat)
 
-- (03-12, iedereen) Blogmachine gerepareerd (GA4 en tools in planner en schrijver, dubbelen samengevoegd, live eb0edb4f). Nog open: concurrentieonderzoek vindt vanaf GitHub 0 concurrenten (DuckDuckGo), Gemini-tegoed op. Zie team-notes 03-12 "blogmachine gerepareerd".
+- (03-12, iedereen) Blogmachine gerepareerd (GA4 en tools in planner en schrijver, dubbelen samengevoegd, live eb0edb4f). Concurrentieonderzoek via Google (Serper) gebouwd, live c41695ec; wacht op Daniel: GitHub-secret SERPER_API_KEY. Gemini-tegoed op. Zie team-notes 03-12 "blogmachine gerepareerd".
 
 - 03-12: partnerpagina aangevuld na Indie Hackers-reacties (rekenvoorbeeld, specificatie per betaling via `creator_commissie.py specificatie`, alleen nieuwe klanten, betaalkosten). Partnercodeveld bij aanmelden ook gebouwd en live (Daniel ja, 03-12). Zie team-notes 03-12.
 

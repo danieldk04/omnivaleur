@@ -20697,3 +20697,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Dubbelcheck: stam vóór filteren, extra vulwoorden (create, make, item, set, up, get, use), één vergelijking per concurrent, vangnet in `scripts/generate_content.py` (status skipped_duplicate).
 - Samengevoegd met 301 en status redirected: tweede Flyp-vergelijking (EN en NL) naar omnivaleur-vs-flyp-crosslisting, eBay-bundels 02-12 naar 19-11. Uit de sitemap.
 - Open en niet door mij te doen: Gemini-tegoed op (Claude vangt het op), SMTP-instellingen voor de blogmelding ontbreken, DuckDuckGo-onderzoek vindt 0 concurrenten vanaf GitHub (artikelen zonder concurrentiedata).
+
+## 03-12-2026 (later): concurrentieonderzoek blog via Google (Serper), live c41695ec
+- DuckDuckGo gaf vanaf GitHub nul resultaten, dus elk artikel werd geschreven zonder de top 3 te kennen. `backend/content/research.py` zoekt nu eerst via Serper (echte Google-resultaten, land per regio), DuckDuckGo blijft reserve. Lokaal bewezen: 8 resultaten, 3 van 3 concurrenten gelezen. De log toont per artikel "Concurrentieonderzoek: N resultaten via google/duckduckgo".
+- Open voor Daniel: GitHub-secret SERPER_API_KEY zetten (Claude mocht dat niet zelf). Tot dan draait het blogwerk via DuckDuckGo zoals voorheen. Controle daarna: oefenrun `gh workflow run content-blog.yml -f dry_run=true`, regel "concurrentieonderzoek: 3 van 3".
