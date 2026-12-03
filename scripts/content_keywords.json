@@ -7,7 +7,7 @@
       "format": "competitor",
       "slug": "omnivaleur-vs-crosslee",
       "nl_slug": "omnivaleur-vs-crosslee-vergelijking",
-      "status": "pending",
+      "status": "published",
       "priority": 0,
       "opmerking": "03-12-2026 (opdracht Daniel/Heidi): Crosslee is NL/BE-rivaal, vult formulieren in en publiceert niet zelf. Feiten: backend/content/concurrent_feiten.py."
     },
@@ -2383,6 +2383,16 @@
       "action": "updated",
       "url_path": "/vs/omnivaleur-vs-fluf-connect",
       "published_at": "2026-12-03T18:21:23.585241+00:00"
+    },
+    {
+      "keyword": "Omnivaleur vs Crosslee: vergelijking en alternatief voor Marktplaats, 2dehands en Vinted",
+      "slug": "omnivaleur-vs-crosslee",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "action": "created",
+      "url_path": "/vs/omnivaleur-vs-crosslee",
+      "published_at": "2026-12-03T18:32:56.356376+00:00"
     }
   ]
 }
