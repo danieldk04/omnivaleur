@@ -10,9 +10,15 @@ neutraal blijven.
 
 FLUF_GELEZEN = "03-12-2026"
 
+ZOEK_FLUF = """SEARCH TARGETS for this page (people search "fluf alternatief", "fluf vs omnivaleur", "fluf connect ervaringen", "fluf connect prijs", "fluf marktplaats"):
+- TITLE (max 60 characters) must contain "FLUF" and "Omnivaleur" and the word "alternative" or "vs"; META_DESCRIPTION (max 155 characters) must mention Marktplaats, 2dehands and euro pricing and say it is an honest comparison.
+- The FAQ must answer, each in 2-4 sentences from the facts above only: "Is Omnivaleur a good FLUF Connect alternative for Marktplaats and 2dehands?", "How much does FLUF Connect cost (in pounds, and why a euro conversion shifts daily)?", "Does FLUF Connect work with Marktplaats and 2dehands?", "Is FLUF Connect available in Dutch?", "Does FLUF Connect have an app?", "What are FLUF Connect reviews like?".
+- Do NOT explain WHY a 27-day relist interval was chosen, and do not claim what a free Marktplaats ad's visibility is; only state that Omnivaleur relists after 27 days. Do not invent numbers, customer counts or speed claims for Omnivaleur."""
+
 FEITEN = {
     "fluf": {
         "naam": "FLUF Connect",
+        "regel_valuta": "Prices are in GBP; never convert them to euros as if they were euro prices.",
         "bron": "fluf.io (pricing en homepage), wordpress.org/plugins/fluf-connect, nl-be.trustpilot.com/review/fluf.io",
         "gelezen": FLUF_GELEZEN,
         "zeker": [
@@ -44,6 +50,7 @@ FEITEN = {
             "Marge per kanaal, een overzicht van artikelen die blijven liggen met prijsadvies, rubriekcontrole op Marktplaats na het plaatsen, import van bestaande voorraad met rubriek, maat en merk.",
             "Negen gratis tools voor Nederlandse verkopers (kostenrekenaar, DAC7-check, btw-margeregeling, winstmarge, afprijsplanner).",
         ],
+        "zoekdoelen": ZOEK_FLUF,
         "eigen_zwak": [
             "Geen mobiele app: plaatsen werkt alleen in Google Chrome op een computer met de Chrome-extensie (FLUF ook in Edge, Firefox en Safari, en vanaf een telefoon).",
             "AI-listing uit een foto is er nog niet.",
@@ -51,6 +58,45 @@ FEITEN = {
             "Veel minder marktplaatsen: Marktplaats, 2dehands, Vinted, eBay, Shopify, WooCommerce, Facebook Marketplace (beta), Etsy volgt. FLUF dekt ook bol, Amazon, Tradera, Wallapop en Kleinanzeigen.",
             "Veel minder reviews en een kleiner merk dan FLUF.",
         ],
+    },
+    "crosslee": {
+        "naam": "Crosslee",
+        "regel_valuta": "Prices are in euros.",
+        "bron": "crosslee.app (EN en NL homepage met prijzen en FAQ), Chrome Web Store-vermelding van Crosslee",
+        "gelezen": "03-12-2026",
+        "zeker": [
+            "Crosslee is een Chrome-extensie die een zoekertje dat je al online hebt uitleest en het formulier op de doelsite invult. Crosslee publiceert niet zelf: 'Crosslee vult het formulier in; jij kijkt het na en publiceert het zelf.' Op de vraag of Crosslee automatisch plaatst staat letterlijk: 'Nee'.",
+            "Vijf sites: Vinted, 2dehands, 2ememain, Marktplaats en AutoScout24. Vinted is alleen bron: 'Door de beperkingen van Vinted kan je daar geen nieuwe zoekertjes plaatsen, maar je kan wel een Vinted-zoekertje overnemen.' Tussen 2dehands, 2ememain en Marktplaats werkt het in beide richtingen.",
+            "Gratis: €0, 3 crossposts per maand, alle functies, geen creditcard nodig. Pro: €9,99 per maand (onbeperkt crossposten, voorrang bij support, altijd opzegbaar) of €79 per jaar (ongeveer €6,58 per maand).",
+            "Werkt in Chrome via de Chrome Web Store; geen app en geen andere browsers genoemd. De website is in het Engels, Nederlands, Frans en Duits; de extensie zelf staat in de Web Store in het Engels, en verwerkt Nederlandse en Franse zoekertjes.",
+            "Support via contact@crosslee.app. De Web Store noemt een ontwikkelaar in Brugge (België).",
+            "De Chrome Web Store toonde op 03-12-2026: 30 gebruikers, geen beoordelingen, versie 1.5.4 van 4 november 2026.",
+        ],
+        "onbekend": [
+            "Of Crosslee een verkocht artikel automatisch van andere sites haalt: niet vermeld op de gelezen pagina's. Zeg dat het niet beschreven staat, niet dat het niet kan.",
+            "Of Crosslee bestaande voorraad in bulk kan importeren of meerdere zoekertjes tegelijk verwerkt: de beschrijving gaat uit van één zoekertje tegelijk; bulk wordt niet genoemd.",
+            "Een proefperiode, betaalmethoden en sinds wanneer Crosslee bestaat: niet vermeld.",
+            "Of de koppeling AutoScout24 naar Vinted kan: niet uitgesplitst.",
+            "Wat het bedrijf verdient, hoeveel betalende klanten het heeft, en hoe goed het in de praktijk werkt: geen onafhankelijke bron gevonden. 30 gebruikers in de Web Store zegt niets over betalende klanten.",
+        ],
+        "eigen_sterk": [
+            "Omnivaleur publiceert zelf op Marktplaats, 2dehands en Vinted (ook als bestemming) vanuit één overzicht; bij Crosslee kijkt en klikt de gebruiker bij elk zoekertje zelf.",
+            "Een artikel wordt bij verkoop op één kanaal elders weggehaald, en Marktplaats en 2dehands worden na 27 dagen vanzelf verlengd op vaste dagen en uren.",
+            "Bestaande voorraad inlezen (scan en import met rubriek, maat en merk), marge per kanaal en een overzicht van artikelen die blijven liggen.",
+            "Ook eBay, Shopify, WooCommerce en Facebook Marketplace (beta), dus niet alleen vijf Benelux-sites.",
+        ],
+        "eigen_zwak": [
+            "Crosslee heeft een echt gratis plan (3 crossposts per maand, geen creditcard). Omnivaleur heeft 7 dagen gratis en daarna betaald.",
+            "Crosslee Pro kost €9,99 per maand voor onbeperkt crossposten; Omnivaleur Light is €9,99 maar beperkt tot 20 actieve artikelen.",
+            "Crosslee ondersteunt ook AutoScout24 (auto's); Omnivaleur niet.",
+            "Wie maar af en toe een zoekertje van Vinted of Marktplaats naar een ander kanaal wil kopiëren en zelf op publiceren wil klikken, heeft aan Crosslee genoeg.",
+        ],
+        "zoekdoelen": """SEARCH TARGETS for this page (people search "crosslee alternatief", "crosslee vs omnivaleur", "crosslee review", "crosslee prijs", "crosslee marktplaats vinted"):
+- TITLE (max 60 characters) must contain "Crosslee" and "Omnivaleur" and the word "alternative" or "vs"; META_DESCRIPTION (max 155 characters) must say it is an honest comparison and name what differs (Crosslee fills in the form and you publish; Omnivaleur publishes for you).
+- Build the comparison around these five checkable questions, each with a plain answer for both tools: (1) Can it place a NEW listing on Vinted? (2) Can it publish on Marktplaats and 2dehands? (3) Is a sold item removed everywhere automatically? (4) Does it depend on a Chrome extension and a logged-in computer? (5) What works today and what is roadmap? Make the difference between three things explicit: reads a listing, fills in a listing form, publishes automatically.
+- Be fair on Vinted: Crosslee says Vinted's restrictions are why it does not post to Vinted. Say plainly that Vinted's terms ban external software tools without permission, that Omnivaleur places through the customer's own logged-in browser, that no tool can guarantee a marketplace will not act on an account, and point to Vinted's own rules. Do not claim Omnivaleur is approved by Vinted or Marktplaats.
+- The FAQ must answer, each in 2-4 sentences from the facts above only: "Is Omnivaleur a good Crosslee alternative?", "Does Crosslee post to Vinted?", "Is Crosslee free?", "What does Crosslee cost per month?", "Does Crosslee publish automatically?", "Can I use Crosslee and Omnivaleur for Marktplaats and 2dehands?".
+- Do not invent numbers, customer counts or speed claims for Omnivaleur.""",
     },
 }
 
@@ -75,7 +121,7 @@ def feitenblok(tekst: str) -> str:
 
     return f"""
 VERIFIED FACTS ABOUT {f['naam'].upper()} (read on the competitor's own pages on {f['gelezen']}; sources: {f['bron']}).
-Treat these as the ONLY facts you may state about {f['naam']}. Prices are in GBP; never convert them to euros as if they were euro prices.
+Treat these as the ONLY facts you may state about {f['naam']}. {f.get('regel_valuta', '')}
 Established:
 {lijst(f['zeker'])}
 NOT established. Say plainly in the article that this could not be confirmed (and that the reader should check fluf.io), or leave it out. Never guess, never state it as fact:
@@ -84,9 +130,6 @@ Where Omnivaleur is genuinely stronger (use only these, with a concrete reason e
 {lijst(f['eigen_sterk'])}
 Where {f['naam']} is genuinely stronger or Omnivaleur has a real gap (state these honestly and early; they build trust and are what a searcher comparing both wants to know):
 {lijst(f['eigen_zwak'])}
-SEARCH TARGETS for this page (people search "fluf alternatief", "fluf vs omnivaleur", "fluf connect ervaringen", "fluf connect prijs", "fluf marktplaats"):
-- TITLE (max 60 characters) must contain "FLUF" and "Omnivaleur" and the word "alternative" or "vs"; META_DESCRIPTION (max 155 characters) must mention Marktplaats, 2dehands and euro pricing and say it is an honest comparison.
-- The FAQ must answer, each in 2-4 sentences from the facts above only: "Is Omnivaleur a good FLUF Connect alternative for Marktplaats and 2dehands?", "How much does FLUF Connect cost (in pounds, and why a euro conversion shifts daily)?", "Does FLUF Connect work with Marktplaats and 2dehands?", "Is FLUF Connect available in Dutch?", "Does FLUF Connect have an app?", "What are FLUF Connect reviews like?".
-- Do NOT explain WHY a 27-day relist interval was chosen, and do not claim what a free Marktplaats ad's visibility is; only state that Omnivaleur relists after 27 days. Do not invent numbers, customer counts or speed claims for Omnivaleur.
+{f["zoekdoelen"]}
 Write the verdict by reader type, for example: someone who sells mostly on Marktplaats and 2dehands from a computer, versus someone who lists from a phone, wants AI listings from a photo, or sells on many marketplaces beyond the Netherlands and Belgium.
 """

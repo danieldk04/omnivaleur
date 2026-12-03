@@ -83,6 +83,42 @@ eerste 100 artikelen in". Daniel zei op 18-11: "Jij gaat dit checken zodra je de
   gebouwd. Zeg wat wij wel doen (inlezen, nalopen, hulp bij een stilstand).
 - Staat er geen vriend in de uitvoer, schrijf dat in een regel in het rapport en ga door.
 
+## Mail per laatste voltooide stap (Daniel, 03-12-2026: "doe punt 2, ja toestemming")
+
+Waarom: van de laatste 4 aanmeldingen had niemand een artikel geplaatst en de helft de extensie niet
+geïnstalleerd, terwijl de algemene onboardingmail 0 klikken gaf. Een mail die zegt wat er al klaar is en
+precies één volgende stap noemt, past bij waar iemand hangt. De stand per klant staat in
+`python3.13 scripts/activatie_trechter.py --wekelijks` (kolom "mailtje"); het verzenden, de grenzen (hooguit
+drie per klant, tien per dag, 44 uur rust, nooit na Daniels eigen contact) en het meten blijven die van
+`scripts/onboarding_mail.py`. Draai de trechter ook één keer per ronde en zet de regel
+"Trechter 30 dagen: aangemeld > extensie > artikel > geplaatst" in het rapport, met n erbij.
+
+Kies het sjabloon op de laatste gehaalde stap, vul aantallen en kanalen uit de meting, en schrijf in Daniels stijl
+(`docs/schrijfstijl-daniel.md`: geen opmaak, geen gedachtestreepjes, nooit schuld aantrekken, beperkingen met "nog",
+links los met een spatie voor de punt, slot "Groetjes," en "Daniel"). Eén stap per mail, nooit twee.
+
+- `bevestiging` (e-mail nog niet bevestigd): "Hi {voornaam}, je account staat klaar, alleen je e-mailadres is nog niet
+  bevestigd. In je inbox (kijk ook even bij ongewenste mail) staat een mail van Omnivaleur met een bevestigingsknop.
+  Daarna kun je meteen inloggen en zijn de eerste 7 dagen gratis. Lukt het niet, laat het me dan even weten."
+  Bij `BEVESTIGING_GEWEIGERD`: geen mail, dat is een briefing (het adres kan de mail niet ontvangen).
+- `extensie` (bevestigd, extensie nooit gemeld): "Hi {voornaam}, je account is aangemaakt, alleen de Chrome-extensie
+  staat er nog niet op. Omnivaleur plaatst via je eigen ingelogde Chrome op een computer, dus zonder de extensie kan er
+  niets geplaatst worden. Open https://omnivaleur.com/app in Chrome op je computer, dan wijst de eerste stap je naar de
+  extensie. Het duurt ongeveer 2 minuten. Op een telefoon, in Safari of in Firefox lukt het nog niet."
+- `voorraad` (extensie draait, nul artikelen): "Hi {voornaam}, je extensie draait, nu nog je eerste artikelen erin.
+  Onder Import lees je in één keer in wat je al op Marktplaats, 2dehands of Vinted hebt staan, of je voegt één artikel
+  zelf toe. Dan zie je meteen hoe het eruit komt te zien op de andere kanalen."
+- `eerste_plaatsing` (artikelen, nog niets geplaatst): "Hi {voornaam}, je hebt {aantal} artikelen staan, alleen nog niets
+  geplaatst. Kies er één, kies twee kanalen en laat het plaatsen. Houd Chrome open tot het klaar is, dan zie je zelf dat het
+  werk uit handen wordt genomen." Bij `EXTENSIE_STIL` of `OUDE_EXTENSIE` eerst dat noemen met het versienummer.
+- `tweede_kanaal_of_meer` (eerste plaatsing gelukt): "Hi {voornaam}, je eerste artikel staat online op {kanaal}. Zet
+  hetzelfde artikel nu ook op een tweede kanaal: verkoop je het ergens, dan haalt Omnivaleur het op de andere kanalen weg,
+  zodat je het niet dubbel verkoopt." Alleen als er ook echt een tweede kanaal beschikbaar is voor die klant.
+
+Vóór elk sjabloon geldt de stap-3-controle (contact met Daniel, gesprek, wachten op antwoord): dan is er geen mail maar
+een briefing. Liever geen mail meer? Zet die zin (schrijfstijl regel 8) vlak voor de groet, alleen bij de eerste mail
+van een klant. Wat de klant antwoordt telt als gesprek: de volgende mail wacht tot Daniel gereageerd heeft.
+
 ## Stap 1b: eenmalige controles (alleen op de genoemde datum, daarna laten staan als afgevinkt)
 
 - **09-10-2026, automatische Shopify-import (Daniel: "check dit morgen voor mij").** Sinds

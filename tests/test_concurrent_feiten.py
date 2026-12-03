@@ -20,8 +20,21 @@ def test_geen_onbewezen_claims_als_feit():
     assert "40%" not in zeker and "21%" not in zeker
 
 
-def test_fluf_staat_bovenaan_de_wachtrij():
+def test_crosslee_staat_bovenaan_de_wachtrij_en_wordt_herkend():
     q = json.loads((pathlib.Path(__file__).parent.parent / "scripts/content_keywords.json").read_text())["queue"]
     pend = sorted((i for i in q if i["status"] == "pending"), key=lambda i: i["priority"])
-    assert pend[0]["slug"] == "omnivaleur-vs-fluf-connect"
-    assert _concurrent_in(pend[0]["slug"]) == "Fluf"
+    assert pend[0]["slug"] == "omnivaleur-vs-crosslee"
+    assert _concurrent_in(pend[0]["slug"]) == "Crosslee"
+    assert _concurrent_in("omnivaleur-vs-fluf-connect") == "Fluf"
+
+
+def test_crosslee_blok_en_onbekend_lijst():
+    blok = feitenblok("Omnivaleur vs Crosslee omnivaleur-vs-crosslee")
+    assert "VERIFIED FACTS ABOUT CROSSLEE" in blok and "Prices are in euros" in blok
+    assert "Nee" in blok  # Crosslee plaatst niet automatisch (letterlijk citaat)
+    assert "Vinted is alleen bron" in blok
+
+
+def test_crosslist_is_niet_crosslee():
+    assert vind_concurrent("omnivaleur-vs-crosslist") is None
+    assert vind_concurrent("omnivaleur-vs-crosslee") == "crosslee"

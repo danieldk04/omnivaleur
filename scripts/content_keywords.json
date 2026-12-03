@@ -1,6 +1,17 @@
 {
   "queue": [
     {
+      "keyword": "Omnivaleur vs Crosslee: vergelijking en alternatief voor Marktplaats, 2dehands en Vinted",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-crosslee",
+      "nl_slug": "omnivaleur-vs-crosslee-vergelijking",
+      "status": "pending",
+      "priority": 0,
+      "opmerking": "03-12-2026 (opdracht Daniel/Heidi): Crosslee is NL/BE-rivaal, vult formulieren in en publiceert niet zelf. Feiten: backend/content/concurrent_feiten.py."
+    },
+    {
       "keyword": "Omnivaleur vs FLUF Connect: vergelijking en alternatief voor Marktplaats en Vinted verkopers",
       "region": "nl",
       "pillar": "C",
@@ -9,7 +20,7 @@
       "nl_slug": "omnivaleur-vs-fluf-vergelijking",
       "status": "published",
       "priority": 0,
-      "herschrijf": true,
+      "herschrijf": false,
       "opmerking": "03-12-2026 eenmalig herschrijven op dezelfde URL: titel met 'alternative', FAQ op zoekvragen, 27-dagen-uitleg eruit."
     },
     {

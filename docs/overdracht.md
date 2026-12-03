@@ -644,3 +644,8 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Maat, staat en kleur uit de titel ("- Men L - Very Good") winnen nu van de Shopify-optie bij inlezen, importeren en vlak voor plaatsen (`titel_correcties`, `_titel_wint`); oorzaak was artikel 1007 met M op Vinted terwijl de titel L zei. Open: [Mac] bulkscan van bestaande items op titel-tegen-maat (cloud heeft geen productiedatabase), en al geplaatste advertenties met een foute maat corrigeren bij de eerstvolgende herplaatsing. Zie team-notes 03-12.
 ## Aanvulling 03-12-2026 (routinecontrole tweede account, cloudsessie)
 - Cloudtaken aanwezig en gezond: klantfouten-middagronde, onboarding-nieuwe-klanten-middag, kennisoverdracht-avond; in schema.json gezet. Server bfcf6774, database bereikbaar. Alle andere routines blijven Mac-only (Chrome, Schedchie, Zoho, Telegram); niet gekopieerd. Zie team-notes 03-12.
+
+## Aanvulling 03-12-2026 (avond): FLUF- en Crosslee-pagina, trechter, mails per stap (cloudsessie Heidi)
+- Live: /vs/omnivaleur-vs-fluf-connect en /nl/vergelijking/omnivaleur-vs-fluf-vergelijking (herschreven). Crosslee-pagina staat bovenaan de blogwachtrij (`omnivaleur-vs-crosslee`); bekijk hem na de run (let op prijs in euro, "Nee" bij automatisch plaatsen, onbekend bij verwijderen na verkoop).
+- Nieuw: `scripts/activatie_trechter.py` (trechter, nog niet tegen productie gedraaid) en vijf mailsjablonen per stap in `docs/routines/onboarding-nieuwe-klanten.md`. Eerste actie op een account met databasetoegang: trechter draaien en het resultaat in team-notes zetten.
+- Open voor Daniel: Marktplaats-opvolging en Vinted Pro Integrations uitzoeken (alleen hij heeft de bedrijfsgegevens); juridische toets van de extensie tegen de voorwaarden van Vinted en Marktplaats.

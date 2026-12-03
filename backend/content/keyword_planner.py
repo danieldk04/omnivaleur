@@ -46,7 +46,7 @@ NL_PLATFORM_TERMS = ("marktplaats", "2dehands")
 COMPETITORS = [
     "Vendoo", "List Perfectly", "Crosslist", "Flyp", "SellRaze", "Nifty",
     "Resylr", "Zeedrop", "Evriwhere", "Zipsale", "Fluf", "Foxtail",
-    "Ruit.es", "Zenlister", "OneShop", "Export Your Store",
+    "Ruit.es", "Zenlister", "OneShop", "Export Your Store", "Crosslee",
 ]
 
 # Soort artikel → (pijler in de database, beschrijving voor het model).
