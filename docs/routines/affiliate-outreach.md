@@ -15,7 +15,8 @@ kort, geen gedachtestreepjes. Stijl van de mails: `docs/schrijfstijl-daniel.md`.
   5 betalende klanten, 50% vanaf 15, of hoger bij een grote creator in overleg met Daniel.
 - Gratis volledige toegang, een Ultra-account ter waarde van EUR 49 per maand, "lifetime". Nu is alles nog niet live
   en krijgt iedereen volledige toegang; prijzen en plannen gaan per 1 januari 2027 in. Noem geen AI-functies als live.
-- Geen verplichte posts. Betaald per video: nooit in de eerste mail. Alleen als de creator er zelf om vraagt, de
+- Geen verplichte posts, maar zet dat niet in de mail (Daniel, 03-12-2026: de voorstelalinea vriendelijker en
+  minder direct, zonder "geen verplichte posts"; antwoord het alleen als iemand ernaar vraagt). Betaald per video: nooit in de eerste mail. Alleen als de creator er zelf om vraagt, de
   audience duidelijk uit onze doelgroep komt en het bedrag EUR 100 of lager is (Daniels grens). Meer of onduidelijk:
   niet beantwoorden, melden aan Daniel.
 - Wie zijn we: Daniel bouwt Omnivaleur (een artikel een keer klaarzetten, staat op Vinted, Marktplaats, 2dehands,
@@ -169,13 +170,13 @@ Mail:
     Ik ben Daniel en ik bouw Omnivaleur: een artikel een keer klaarzetten, en het staat op Vinted, Marktplaats,
     2dehands, Facebook, eBay en in je webshop. Verkocht op de ene plek, dan gaat het op de andere weg.
 
-    Mijn voorstel: je krijgt 3 maanden lang 70% van wat iedereen betaalt die via jouw link binnenkomt, daarna minimaal
-    30%, en dat groeit mee met wat je aandraagt. Zelf krijg je volledige toegang, een Ultra-account ter waarde van
-    EUR 49 per maand, gratis en voor altijd. Geen verplichte posts, jij bepaalt wat bij je past.
+    Ik zou het leuk vinden om samen te werken. Als iemand via jouw link begint, krijg jij de eerste 3 maanden 70% van
+    wat diegene betaalt, en daarna minimaal 30%, dat meegroeit. En je mag Omnivaleur zelf gratis gebruiken, met
+    alles erop (Ultra, normaal EUR 49 per maand), voor altijd.
 
     We zijn nog jong, en juist daarom luister ik naar wat er voor jouw volgers beter kan.
 
-    Zal ik je account en persoonlijke link klaarzetten?
+    Lijkt het je leuk om het eerst zelf eens te proberen?
 
     Groetjes,
     Daniel
