@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException, BackgroundTasks, Depends, Request
+from fastapi.responses import Response
 from backend.models import ListingCreate
 from backend.database import get_db, fetch_all, naast_de_lus, execute_with_retry, IN_BROK
 from backend.services.crosslist import (publish_to_platforms, handle_item_sold,
@@ -12,6 +13,8 @@ from backend.services.relist import (
 from backend.api.deps import get_current_user, require_active_subscription
 from backend.services.verkoopdatum import als_datum, lees_verkoopdatum
 from datetime import datetime, timezone
+import hashlib
+import json
 import re
 import unicodedata
 import logging
@@ -192,11 +195,44 @@ def _mislukte_advertenties(db, user_id: str, platform: str,
 
 
 @router.get("/")
-def list_all_listings(
+def list_all_listings_route(
+    request: Request,
     limit: int = 200,
     platform: str = None,
     status: str = None,
     user_id: str = Depends(get_current_user),
+):
+    """Zelfde lijst, maar met een ETag: ongewijzigd = 304 zonder inhoud.
+
+    WAAROM (03-12-2026). Het verkeerslog (backend/verkeer.py) liet zien dat deze
+    route ±85% is van alles wat de app uitstuurt: het dashboard haalt de hele
+    lijst elke 60 s opnieuw op (LISTINGS_INTERVAL), bij een grote catalogus
+    ±230 KB ingepakt per keer, terwijl er tussen twee rondes meestal niets
+    verandert. Browser en extensie sturen If-None-Match vanzelf mee en geven
+    bij een 304 de bewaarde lijst aan de code terug; die merkt niets.
+    """
+    rijen = list_all_listings(limit=limit, platform=platform, status=status,
+                              user_id=user_id)
+    return etag_antwoord(request, rijen)
+
+
+def etag_antwoord(request: Request, data) -> Response:
+    lichaam = json.dumps(data, separators=(",", ":"), ensure_ascii=False,
+                         default=str).encode("utf-8")
+    # Zwak ETag: Cloudflare laat een zwakke tag staan, ook als hij zelf inpakt.
+    etag = 'W/"' + hashlib.sha1(lichaam).hexdigest()[:20] + '"'
+    kop = {"ETag": etag, "Cache-Control": "private, no-cache"}
+    gevraagd = request.headers.get("if-none-match") or ""
+    if etag in [t.strip() for t in gevraagd.split(",")]:
+        return Response(status_code=304, headers=kop)
+    return Response(content=lichaam, media_type="application/json", headers=kop)
+
+
+def list_all_listings(
+    limit: int = 200,
+    platform: str = None,
+    status: str = None,
+    user_id: str = None,
 ):
     db = get_db()
     try:
