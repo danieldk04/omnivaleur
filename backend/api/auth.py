@@ -23,6 +23,11 @@ class AuthRequest(BaseModel):
     # landingspagina. Optioneel: zonder code is het gewoon een gebruiker die
     # zelf de weg vond.
     ref: str | None = None
+    # Zelf ingetikte partnercode (sinds 03-12-2026, mary715 op Indie Hackers):
+    # voor wie op de telefoon op een creatorlink klikte en zich op de laptop
+    # aanmeldt. Telt alleen als er GEEN gevolgde link (ref) is; anders blijft de
+    # regel "laatste klik wint" van /affiliate gelden.
+    partnercode: str | None = None
     # Antwoord op "Waar hoorde je van ons?" (optioneel). Alleen waarden uit
     # BRON_ANTWOORDEN worden bewaard, zodat de lijst schoon blijft.
     bron: str | None = None
@@ -35,9 +40,39 @@ BRON_ANTWOORDEN = {
 }
 
 
+ONBEKENDE_PARTNERCODE = "We don't know this partner code. Check the spelling, or leave the field empty."
+
+
+def _code_voor_aanmelding(body: AuthRequest) -> str | None:
+    """Welke code bij deze aanmelding hoort: de gevolgde link gaat altijd voor.
+
+    Een ingetikte code die niet bestaat of niet actief is, weigeren we hardop, zodat
+    de klant een typfout kan herstellen in plaats van stil niet gekoppeld te worden.
+    Kan de database niet antwoorden, dan gaat het aanmelden gewoon door zonder code:
+    een storing mag nooit een aanmelding tegenhouden.
+    """
+    if body.ref:
+        return body.ref
+    if not (body.partnercode or "").strip():
+        return None
+    from backend.services.referral_codes import eigenaar_van_code, schoon_code
+    schoon = schoon_code(body.partnercode)
+    if not schoon:
+        raise HTTPException(status_code=400, detail=ONBEKENDE_PARTNERCODE)
+    try:
+        rij = eigenaar_van_code(schoon)
+    except Exception:
+        logger.exception("Kon partnercode %s niet opzoeken bij aanmelden", schoon)
+        return None
+    if not rij or not rij.get("active"):
+        raise HTTPException(status_code=400, detail=ONBEKENDE_PARTNERCODE)
+    return schoon
+
+
 @router.post("/register")
 async def register(body: AuthRequest):
     db = get_db()
+    code = _code_voor_aanmelding(body)
     try:
         res = verse_auth_client().auth.sign_up({
             "email": body.email,
@@ -49,7 +84,7 @@ async def register(body: AuthRequest):
         })
         if res.user is None:
             raise HTTPException(status_code=400, detail="Registration failed")
-        registreer_verwijzing(res.user.id, body.ref)
+        registreer_verwijzing(res.user.id, code)
         return {"ok": True, "message": "Account created. Check your email to confirm."}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))

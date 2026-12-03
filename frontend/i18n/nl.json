@@ -4540,5 +4540,9 @@
  "Search your listings by title, then import only those": "Zoek in je advertenties op titel en importeer alleen die",
  "Import these {0}": "Deze {0} importeren",
  "No listings match this search.": "Geen advertenties gevonden voor deze zoekopdracht.",
- "{0} found": "{0} gevonden"
+ "{0} found": "{0} gevonden",
+ "Partner code (optional)": "Partnercode (optioneel)",
+ "For example annasells": "Bijvoorbeeld annaverkoopt",
+ "Did a creator send you here? Enter their code so they get the credit.": "Kwam je hier via een creator? Vul de code in die je kreeg, dan telt je aanmelding voor die creator.",
+ "We don't know this partner code. Check the spelling, or leave the field empty.": "Deze partnercode kennen we niet. Controleer de spelling, of laat het veld leeg."
 }

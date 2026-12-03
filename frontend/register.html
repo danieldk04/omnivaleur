@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=44692ff948"></script>
+<script src="/i18n.js?v=f4b704c39e"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create account — Omnivaleur</title>
 <meta name="description" content="Start your 7-day free trial of Omnivaleur. No credit card required. Publish to Marktplaats, 2dehands, Vinted, eBay, Shopify and WooCommerce at once.">
@@ -96,6 +96,14 @@
         <option value="anders">Somewhere else</option>
       </select>
     </div>
+    <!-- Partnercode (03-12-2026): alleen zichtbaar als er GEEN gevolgde creatorlink is,
+         voor wie op een ander apparaat klikte dan waarop hij zich aanmeldt. Met een
+         gevolgde link blijft dit verborgen: de laatste klik wint (/affiliate). -->
+    <div class="field" id="partnercode-veld">
+      <label for="partnercode">Partner code (optional)</label>
+      <input type="text" id="partnercode" placeholder="For example annasells" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40">
+      <p style="margin:6px 0 0;font-size:13px;opacity:.75">Did a creator send you here? Enter their code so they get the credit.</p>
+    </div>
     <button type="submit" class="btn btn-primary" id="btn">Create account</button>
   </form>
 
@@ -160,6 +168,8 @@ async function doRegister(e) {
         // Wie deze aanmelding heeft opgeleverd, als de bezoeker via een
         // creatorlink binnenkwam.
         ref: (window.omnivaleurRef && window.omnivaleurRef()) || null,
+        // Zelf ingetikte partnercode; de server negeert hem als er een ref is.
+        partnercode: document.getElementById('partnercode').value.trim() || null,
         bron: document.getElementById('bron').value || null
       })
     });
@@ -210,6 +220,7 @@ async function doRegister(e) {
   // dus daar mag de belofte niet staan. De server beslist, bij twijfel blijft het vak weg.
   try {
     var refCode = window.omnivaleurRef && window.omnivaleurRef();
+    if (refCode) { var pv = document.getElementById('partnercode-veld'); if (pv) pv.style.display = 'none'; }
     if (refCode) {
       fetch('/api/referrals/uitnodiging/' + encodeURIComponent(refCode))
         .then(function (r) { return r.ok ? r.json() : null; })
