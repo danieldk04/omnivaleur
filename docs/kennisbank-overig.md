@@ -4,6 +4,30 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ---
 
+## -Users-danieldekoning-Downloads / project-prijsafspraken-grote-verkopers
+
+*03-12-2026*
+
+Daniel (02-12-2026, mail aan Luuk Bron, drie Marktplaats-accounts met samen ±2500 advertenties): "qua prijs kunnen we wel prijsafspraken maken ... niet een uitzondering, maar gewoon dat we met hem mee kunnen denken."
+
+**Why:** grote accounts zijn waardevol; een vaste korting beloven bindt hem, meedenken houdt het open.
+
+**How to apply:** vraagt een verkoper met heel veel advertenties naar de prijs, schrijf in het mailconcept dat we samen naar een passende prijs kunnen kijken, zonder een bedrag of "uitzondering" te noemen. Daarnaast: Marktplaats-only is ook al de moeite waard dankzij het automatisch opnieuw plaatsen. Zie [[feedback-klantmail-niet-afraden]].
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-browservenster-zelf-kiezen
+
+*03-12-2026*
+
+Daniel (02-12-2026, twee sessies): "open alle vensters, ik kies" en "ik wil het tabblad kiezen, geef de keuze, dan vink ik de juiste browser aan". Hij koos daarna zelf het juiste venster (bijv. "Sell an item | Vinted" als werkvenster voor de reageerronde).
+
+**Why:** Claude gokte eerder het verkeerde venster of de verkeerde browser (Browser 1 uitgelogd, Browser 2 ingelogd), wat tijd kostte.
+
+**How to apply:** zijn er meerdere verbonden browsers of vensters en is niet zeker welke de juiste is, toon dan een korte genummerde lijst (titel en wat erop open staat) en laat hem kiezen in plaats van zelf te gokken. In een achtergrondroutine zonder Daniel: kies het ingelogde venster en noem de keuze in het rapport. Zie ook [[feedback-maximale-autonomie]].
+
+---
+
 ## -Users-danieldekoning-Downloads / feedback-routines-succesbericht
 
 *02-12-2026*
@@ -172,6 +196,18 @@ Sinds 24-11-2026 werkt Daniel op een nieuwe Mac. Wat hij van de oude terug wil, 
 **Why:** de migratie liet stil dingen wegvallen die hij niet zelf merkt.
 
 **How to apply:** check na elke nieuwe-Mac-vraag of taken, LaunchAgents en Chrome-verbinding draaien en meld faalrondes. Zie [[feedback-maximale-autonomie]].
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / feedback-nooit-commit-a
+
+*03-12-2026*
+
+Nooit `git commit -a`/`-am` in de omnivaleur-repo: de checkout bevat bijna altijd onafgemaakt werk van andere sessies, en main gaat direct live via Railway.
+
+**Why:** 03-12-2026 nam `commit -am` voor één team-notesregel vijf codebestanden van een andere sessie mee naar main (teruggedraaid in 8469b110 voordat Railway het uitrolde).
+
+**How to apply:** altijd `git add <pad>` + `git commit`, of `git commit <pad> -m`; voor een push `git show --stat HEAD` bekijken.
 
 ---
 
