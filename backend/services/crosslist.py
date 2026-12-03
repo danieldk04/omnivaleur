@@ -1106,6 +1106,36 @@ def _missing_fields_per_platform(item: dict, platforms: list[str]) -> dict[str, 
     return missing
 
 
+# Kanalen waar de vaste foto's van de verkoper NIET op komen: de eigen webshops.
+_VASTE_FOTOS_NIET = ("shopify", "revaleur")
+# Hoeveel foto's een kanaal aankan; de vaste foto's gaan voor, de eigen foto's krijgen de rest.
+_FOTO_MAXIMUM = {"etsy": 10, "marktplaats": 12, "2dehands": 12, "vinted": 20, "ebay": 24}
+
+
+def vaste_fotos_van(user_id: str) -> list[str]:
+    """De vaste afbeeldingen van deze verkoper (instellingen.VASTE_FOTOS), of []."""
+    try:
+        from backend.services.instellingen import lees as _lees_instellingen, VASTE_FOTOS
+        return list((_lees_instellingen(user_id) or {}).get(VASTE_FOTOS) or [])
+    except Exception as e:  # noqa: BLE001 — geen vaste foto's is vervelend, niet fataal
+        logger.warning("Kon de vaste foto's niet lezen voor %s: %s", user_id, e)
+        return []
+
+
+def met_vaste_fotos(item: dict, platform: str, vast: list[str]) -> dict:
+    """Het artikel met de vaste foto's achteraan, behalve op de eigen webshops. Idempotent:
+    wat er al in staat gaat eerst eruit, dus twee keer toepassen geeft hetzelfde."""
+    if not vast:
+        return item
+    eigen = [u for u in (item.get("photo_urls") or []) if u not in vast]
+    if platform in _VASTE_FOTOS_NIET:
+        return {**item, "photo_urls": eigen} if len(eigen) != len(item.get("photo_urls") or []) else item
+    ruimte = _FOTO_MAXIMUM.get(platform)
+    if ruimte:
+        eigen = eigen[:max(ruimte - len(vast), 1)]
+    return {**item, "photo_urls": eigen + list(vast)}
+
+
 def slottekst_van(user_id: str) -> str:
     """De vaste tekst die deze verkoper onder élke advertentie wil hebben."""
     return slotteksten_van(user_id)[0]
@@ -1951,6 +1981,7 @@ async def publish_to_platforms(item_id: str, platforms: list[str], user_id: str)
     # Zie instellingen.SLOTTEKST_MAX voor het waarom.
     # Op Vinted kan dat een andere of geen tekst zijn, zie slotteksten_van.
     _slot, _slot_vinted = slotteksten_van(user_id)
+    _vaste_fotos = vaste_fotos_van(user_id)
 
     def _pick(platform: str) -> dict:
         if _taal_van.get(platform) == "en" and english_item:
@@ -1959,6 +1990,7 @@ async def publish_to_platforms(item_id: str, platforms: list[str], user_id: str)
             base = dutch_item
         else:
             base = item
+        base = met_vaste_fotos(base, platform, _vaste_fotos)
         manual_title = (item.get("shopify_title") or "").strip()
         if platform in ("shopify", "revaleur") and manual_title:
             base = {**base, "title": manual_title}

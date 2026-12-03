@@ -3400,6 +3400,18 @@ def get_pending_jobs(request: Request, platform: str = None, user_id: str = Depe
                 and _onbereikbare_fotos(verse_fotos) < _onbereikbare_fotos(oude_fotos)):
             j["payload"]["photo_urls"] = verse_fotos
 
+    # De vaste foto's van de verkoper (Mieneke, 02-12-2026) NA het verversen hierboven, anders
+    # zet de fotolijst van het artikel ze terug weg. Ook de herplaatsing komt hier langs.
+    try:
+        from backend.services.crosslist import vaste_fotos_van, met_vaste_fotos
+        vast = vaste_fotos_van(user_id) if any(j["action"] == "create" for j in ready) else []
+        if vast:
+            for j in ready:
+                if j["action"] == "create" and isinstance(j.get("payload"), dict):
+                    j["payload"] = met_vaste_fotos(j["payload"], j.get("platform"), vast)
+    except Exception as e:  # noqa: BLE001 — zonder vaste foto's uitdelen is beter dan niets uitdelen
+        logger.warning("Vaste foto's niet toegevoegd bij uitgifte: %s", e)
+
     # EEN VASTE STAAT OP VINTED, ALS DE VERKOPER DAT WIL (16-10-2026, Toon).
     # Na het verversen hierboven, anders zet de staat van het artikel hem terug.
     # Hier en niet in de extensie: dan werkt het bij de eerstvolgende opdracht,

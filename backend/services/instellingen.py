@@ -325,10 +325,15 @@ KANALEN_UIT = "kanalen_uit"
 # de verkoper het kanaal hoeft los te koppelen (kanalen_uit zelf blijft ongemoeid).
 VINTED_MODUS = "vinted_modus"
 VINTED_MODI = ("extensie", "plaatsklaar")
+# VASTE FOTO'S (Mieneke van Voordeelsieraden, 02-12-2026): twee vaste afbeeldingen
+# (poetsdoekje, merkafbeelding) achteraan elke advertentie, op alle kanalen behalve de
+# eigen webshops (Shopify, Revaleur). Adressen van afbeeldingen in onze opslag, hooguit 3.
+VASTE_FOTOS = "vaste_fotos"
+VASTE_FOTOS_MAX = 3
 KANALEN_UIT_GELDIG = ("marktplaats", "2dehands", "vinted", "facebook")
 
 STANDAARD = {"relist_dagen": RELIST_DAGEN_STANDAARD, KANALEN_UIT: [], "vinted_groepen": [],
-             "auto_relist": True, RELIST_MOMENT: None, "vinted_herplaatsen": False, VINTED_MODUS: "extensie", VERKOOPVRAAG: True, WEBSHOP_MET_RUST: False, VERZENDING_2DH_WOORDEN: [],
+             "auto_relist": True, VASTE_FOTOS: [], RELIST_MOMENT: None, "vinted_herplaatsen": False, VINTED_MODUS: "extensie", VERKOOPVRAAG: True, WEBSHOP_MET_RUST: False, VERZENDING_2DH_WOORDEN: [],
              VERZENDING_2DH_BRIEF_ONDER: 0, VERZENDING_2DH_MODUS: "standaard",
              "fabrikant_naam": "", "fabrikant_adres": "", "fabrikant_email": "",
              FABRIKANT_MEESTUREN: True,
@@ -415,6 +420,9 @@ def _schoon(rauw: dict | None) -> dict:
     for veld in LOCATIE_VELDEN:
         if veld in rauw:
             uit[veld] = str(rauw.get(veld) or "").strip()[:100]
+    if isinstance(rauw.get(VASTE_FOTOS), list):
+        uit[VASTE_FOTOS] = [u.strip() for u in rauw[VASTE_FOTOS]
+                            if isinstance(u, str) and u.strip().startswith("https://") and len(u) <= 500][:VASTE_FOTOS_MAX]
     if "slottekst" in rauw:
         uit["slottekst"] = str(rauw.get("slottekst") or "").strip()[:SLOTTEKST_MAX]
     if MP_ZELF_VERZENDEN in rauw:
