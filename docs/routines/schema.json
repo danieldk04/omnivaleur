@@ -14,7 +14,7 @@
     {"id": "omnivaleur-leadgen-aanvullen", "cron": "20 9 * * *", "max_minuten": 90},
     {"id": "omnivaleur-seo-tweewekelijks", "cron": "30 8 1,15 * *", "max_minuten": 150},
     {"id": "omnivaleur-revaleur-sitecheck", "cron": "15 9 * * 1", "max_minuten": 90},
-    {"id": "revaleur-domeinoverdracht-dagelijks", "cron": "0 10 * * *", "max_minuten": 60},
+    {"id": "revaleur-domeinoverdracht-dagelijks", "cron": "0 10 * * *", "max_minuten": 60, "aan": false},
     {"id": "omnivaleur-affiliate-outreach", "cron": "30 10,13,16 * * 1-6", "max_minuten": 90},
     {"id": "omnivaleur-social-dagbericht", "cron": "0 9 * * *", "max_minuten": 45}
   ]
