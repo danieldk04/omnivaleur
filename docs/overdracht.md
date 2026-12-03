@@ -640,3 +640,5 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## Aanvulling 03-12 (maat uit titel, cloudsessie Heidi)
 - Maat, staat en kleur uit de titel ("- Men L - Very Good") winnen nu van de Shopify-optie bij inlezen, importeren en vlak voor plaatsen (`titel_correcties`, `_titel_wint`); oorzaak was artikel 1007 met M op Vinted terwijl de titel L zei. Open: [Mac] bulkscan van bestaande items op titel-tegen-maat (cloud heeft geen productiedatabase), en al geplaatste advertenties met een foute maat corrigeren bij de eerstvolgende herplaatsing. Zie team-notes 03-12.
+## Aanvulling 03-12-2026 (routinecontrole tweede account, cloudsessie)
+- Cloudtaken aanwezig en gezond: klantfouten-middagronde, onboarding-nieuwe-klanten-middag, kennisoverdracht-avond; in schema.json gezet. Server bfcf6774, database bereikbaar. Alle andere routines blijven Mac-only (Chrome, Schedchie, Zoho, Telegram); niet gekopieerd. Zie team-notes 03-12.
