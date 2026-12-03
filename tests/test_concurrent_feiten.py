@@ -6,7 +6,7 @@ import json, pathlib
 def test_fluf_wordt_herkend_en_geeft_blok():
     blok = feitenblok("Omnivaleur vs FLUF Connect omnivaleur-vs-fluf-connect")
     assert "VERIFIED FACTS ABOUT FLUF CONNECT" in blok
-    assert "NOT established" in blok and "2dehands" in blok
+    assert "NOT established" in blok and "2dehands" in blok  # 2dehands staat ook bij FLUF (kanalenpagina 03-12)
 
 
 def test_andere_concurrent_geeft_geen_blok():
@@ -16,7 +16,7 @@ def test_andere_concurrent_geeft_geen_blok():
 
 def test_geen_onbewezen_claims_als_feit():
     zeker = " ".join(FEITEN["fluf"]["zeker"]).lower()
-    assert "2dehands" not in zeker  # niet bevestigd
+    assert "2dehands" in zeker  # bevestigd op fluf.io/channels
     assert "40%" not in zeker and "21%" not in zeker
 
 
