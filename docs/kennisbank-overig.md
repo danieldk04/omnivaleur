@@ -175,6 +175,57 @@ Sinds 24-11-2026 werkt Daniel op een nieuwe Mac. Wat hij van de oude terug wil, 
 
 ---
 
+## -Users-danieldekoning-Projects-omnivaleur / project-social-videos-3d-stijl
+
+*02-12-2026*
+
+Daniel koos op 02-12-2026 de stijl van de skill cartoon-3d-short ("de perfecte stijl") als enige stijl voor de Engelse video's, mét Engelse ondertitels in één stijl. Verhaal moet voelen als een interessante video die toevallig bij reselling en Omnivaleur past; product pas in het laatste derde; CTA's wisselen zodat te testen valt welke het best werkt.
+
+**Why:** eerdere stijlen (Flow, klei-explainer, blokkerig 3D) werden afgekeurd als AI-achtig of te statisch; de 3D-wereld met camera, diepte en geluid was het eerste wat hij "heel nice" vond.
+
+**How to apply:** bouw nieuwe video's met `docs/video-3d-pijplijn.md` en `scripts/video/reseller3d/` (render ca. 8 min per video). Routine `docs/routines/social-videos.md` draait dinsdag, gebruikt `scripts/video/trend_scores.py` (backtest) en wisselt per test één factor. NL-routine blijft apart tot Daniel anders zegt. Zie [[feedback-explainer-videos-engels]] voor de taalregel.
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / feedback-explainer-videos-engels
+
+*02-12-2026*
+
+Daniel zei op 02-12-2026 tijdens het maken van de eerste Flow-explainer: "De video's moeten in het Engels zijn."
+
+**Why:** Het gaat om de explainer-reeks (reselling-tips en Omnivaleur-besparingen); ik had het eerste script in het Nederlands geschreven en 20 gratis Flow-credits verspild. Het botst met [[feedback-nl-videos-dialoog-tempo]], dus vraag bij een twijfelgeval kort of een nieuwe serie Engels of Nederlands is.
+
+**How to apply:** Schrijf explainer-scripts en Flow-prompts voor Daniel standaard in het Engels. Controleer de taal vóór je op Goedkeuren (credits) klikt, want een Flow-dagbudget is 50 credits en niet terug te halen.
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / feedback-video-bewegend-niet-stills
+
+*02-12-2026*
+
+Daniel (02-12-2026) keurde zes video's af die uit stilstaande AI-beelden met zoom en bijschriften bestonden, met een Engelse monoloog en verhaal dat niet klopte: "hele trage en stilstaande beelden", hij wil "een lopende video met animaties zoals de concurrenten".
+
+**Why:** concurrenten (renno, nuri.sse, semigenius) hebben bewegende personages en een snelle dialoog; stills voelen als AI-slop en trekken geen reacties.
+**How to apply:** altijd de regels van [[feedback-nl-videos-dialoog-tempo]] volgen (NL, eigen grap, dialoog met meerdere stemmen, 19 tot 26 s, ongeveer 1 shot per seconde, tempo 1,2) en per video een andere stijl. Pijplijn die dit levert: `scripts/video/puppet.py` (uitgeknipte personages praten, springen, reageren; camera knipt wijd/close/reactie; kaarten en echt dashboard springen in). Beelden komen gratis lokaal uit mflux (Z-Image-Turbo), uitknippen met rembg in `~/cut-venv`. Lokale image-to-video (LTX op Mac) is geprobeerd en verworpen: modeldownload 1 MB/s en rendertijd te lang. Zie [[social-videos-3d]].
+
+**Aanvulling 02-12-2026 (tweede afkeuring):** het poppenspel (springen en schudden van uitgeknipte stills) is ook niet wat hij wil; hij wil echt bewegende clips zoals op Instagram. Eerst onderzoek en voorbeelden laten oordelen, daarna pas bouwen. Snelle feedbacklus: maximaal één korte proef (enkele seconden, minuten renderen) laten zien voor je meerdere video's rendert; niet lang renderen of nadenken. De dinsdagroutine (`omnivaleur-social-videos`) is ENGELS, de donderdagroutine NL; maak in deze sessie dus Engelse video's. Het oma-zolderverhaal vond hij goed (hergebruik als Engelse versie en als NL voor donderdag). Gratis bewegingsroutes uit onderzoek: Google Flow (Veo 3.1 Lite, 50 dagcredits, ca. 5 clips per dag, Google-help), Kling en Hailuo (dagcredits, bedragen verschillen per bron), Hedra voor pratende personages (freemium). Accounts aanmaken vraagt zijn toestemming.
+
+**Proef 02-12-2026:** Google Flow (flow.google.com, ingelogd als het Omnivaleur-Google-account in Chrome Browser 1, privacy en welkomstvensters geaccepteerd, geen marketingmails) maakt via het agent-vak onderaan rechts een echte 8 s Ghibli-clip (Veo 3.1 Lite, 10 gratis credits, ca. 90 s, mond en gezichten bewegen, camera duwt in). Prompt in het agent-vak typen, Return, dan "Goedkeuren". Project: flow.google.com/project/9a73cf83-3624-4c95-aa50-29e5e75daad9. Wacht op zijn oordeel; downloaden vraagt zijn akkoord.
+
+---
+
+## -Users-danieldekoning-Projects-omnivaleur / feedback-concept-altijd-in-chat
+
+*02-12-2026*
+
+Bij elk conceptantwoord op een klant- of leadmail zet je de volledige conceptekst in de chat, ook als je hem ook bewaart met scripts/schrijfstijl_leren.py.
+
+**Why:** Daniel (02-12-2026) zag het concept niet, omdat ik alleen "concept bewaard" meldde. Hij moet het hier kunnen lezen en direct kunnen kopiëren.
+
+**How to apply:** Elke keer dat je een mailconcept schrijft of aanpast, de complete tekst in een citaatblok in het bericht. Nooit alleen verwijzen naar het opgeslagen bestand. Zie [[feedback-klant-niet-afraden]] voor de inhoudsregels.
+
+---
+
 ## -Users-danieldekoning-Projects-omnivaleur / project-escalatie-telegram
 
 *01-12-2026*
