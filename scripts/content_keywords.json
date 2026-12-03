@@ -1118,7 +1118,7 @@
       "pillar": "C",
       "format": "competitor",
       "slug": "omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "omnivaleur-vs-flyp-welke-crosslisting-tool-is-beter-voor-verkopers",
       "priority": 124
     },
@@ -2319,6 +2319,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-to-bundle-items-on-ebay-for-resellers",
       "published_at": "2026-12-02T05:16:50.365483+00:00"
+    },
+    {
+      "keyword": "Omnivaleur vs Flyp: which crosslisting tool is better for resellers",
+      "slug": "omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "action": "created",
+      "url_path": "/vs/omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers",
+      "published_at": "2026-12-03T09:40:10.570445+00:00"
     }
   ]
 }
