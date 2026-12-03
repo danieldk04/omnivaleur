@@ -4,7 +4,7 @@ Daarmee is Shopify niet meer nodig om iets nieuws in de winkel te krijgen. Alle 
 docs/koppeling.md (HMAC-SHA256 over de ruwe body, header X-Revaleur-Signature):
 
   POST /api/revaleur/koppeling/plaatsen   {sku, titel, beschrijving | beschrijving_html, prijs, retail?, merk?, type?,
-                                           fotos:[url], tags?, koppel_alleen?}
+                                           fotos:[url], tags?, koppel_alleen?, shopify_id?}
        plaatst een nieuw artikel of werkt het bestaande met dezelfde sku bij (ook de artikelen uit de Shopify-import);
        met koppel_alleen wordt een bestaand artikel alleen gekoppeld en blijft de inhoud ongemoeid
   POST /api/revaleur/koppeling/verbergen  {id}        van de site af zonder verkoop (afmelden in Omnivaleur)
@@ -140,14 +140,33 @@ async def plaatsen(request: Request):
         "status": "beschikbaar", "bijgewerkt_op": _nu(),
     }
     db = get_db()
-    bestaand = db.table("producten").select("id,handle,status").eq("sku", sku).execute().data or []
+    bestaand = db.table("producten").select("id,handle,status,sku").eq("sku", sku).execute().data or []
     # Eén sku is één stuk: werk het bestaande artikel bij (ook een uit de Shopify-import), zodat er nooit twee staan.
     # Een open (niet verkocht) artikel gaat voor; anders het eerste, dat dan weer te koop komt.
     doel = next((r for r in bestaand if r["status"] != "verkocht"), bestaand[0] if bestaand else None)
+    # Het Shopify-product-id is bij de overzetting het product-id hier geworden. Dat gaat voor de sku: Omnivaleur en
+    # Shopify hebben niet altijd hetzelfde artikelnummer (IMP-07733570 tegen 1003), en dan gaf de sku een dubbel stuk.
+    shopify_id = str(d.get("shopify_id") or "").strip()
+    if shopify_id:
+        via_id = db.table("producten").select("id,handle,status,sku").eq("id", shopify_id).execute().data or []
+        if via_id:
+            doel = via_id[0]
     if doel and d.get("koppel_alleen"):
-        # Alleen koppelen: de inhoud uit de Shopify-overzetting blijft zoals hij is. Een verborgen artikel komt terug.
+        # Alleen koppelen: de inhoud uit de Shopify-overzetting blijft zoals hij is. Een verborgen artikel komt terug,
+        # en het artikelnummer wordt dat van Omnivaleur, zodat een verkoop hier het juiste stuk daar afmeldt.
+        wijzig = {}
         if doel["status"] == "verborgen":
-            db.table("producten").update({"status": "beschikbaar", "bijgewerkt_op": _nu()}).eq("id", doel["id"]).execute()
+            wijzig["status"] = "beschikbaar"
+        if doel.get("sku") != sku:
+            wijzig["sku"] = sku
+        if wijzig:
+            db.table("producten").update({**wijzig, "bijgewerkt_op": _nu()}).eq("id", doel["id"]).execute()
+        # Een eerder per ongeluk aangemaakte tweeling (omv-, zelfde sku) verdwijnt van de site.
+        for r in bestaand:
+            if r["id"] != doel["id"] and r["id"].startswith("omv-") and r["status"] == "beschikbaar":
+                db.table("producten").update({"status": "verborgen", "bijgewerkt_op": _nu()}).eq("id", r["id"]).execute()
+                wijzig["tweeling_verborgen"] = r["id"]
+        if wijzig:
             koppeling.bouw_site_opnieuw()
         return {"id": doel["id"], "handle": doel["handle"], "nieuw": False, "collecties": [], "gekoppeld": True,
                 "status": "beschikbaar" if doel["status"] == "verborgen" else doel["status"],

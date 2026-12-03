@@ -132,3 +132,17 @@ def test_site_bouw_wordt_gebundeld(monkeypatch):
         k.bouw_site_opnieuw()
     assert gestart == [k.BOUW_NA_SECONDEN]
     k._bouw_gepland = False
+
+
+def test_koppelen_op_shopify_id_ook_als_het_artikelnummer_verschilt(db):
+    # Eerst ging het mis: andere sku in Omnivaleur, dus een tweede stuk (omv-) aangemaakt.
+    run(pl.plaatsen(R({**ARTIKEL, "sku": "IMP-1"})))
+    assert any(p["id"] == "omv-imp-1" and p["status"] == "beschikbaar" for p in db.tabellen["producten"])
+    uit = run(pl.plaatsen(R({**ARTIKEL, "sku": "IMP-1", "koppel_alleen": True, "shopify_id": "p2"})))
+    p2 = next(p for p in db.tabellen["producten"] if p["id"] == "p2")
+    tweeling = next(p for p in db.tabellen["producten"] if p["id"] == "omv-imp-1")
+    assert uit["id"] == "p2" and uit["gekoppeld"] and p2["sku"] == "IMP-1" and p2["titel"] == "B titel"
+    assert tweeling["status"] == "verborgen"
+    # En een verkoop elders vindt het stuk nu op het Omnivaleur-nummer.
+    run(rs.afmelden(R({"sku": "IMP-1"})))
+    assert p2["status"] == "verkocht" or next(p for p in db.tabellen["producten"] if p["id"] == "p2")["status"] == "verkocht"

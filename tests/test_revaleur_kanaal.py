@@ -102,10 +102,11 @@ def test_op_shopify_geldt_de_shopify_inhoud_en_alleen_koppelen(berichten, monkey
     from backend.platforms import revaleur as rv
 
     async def shop(item):
-        return {"titel": "Shopify titel", "beschrijving_html": "<p>x</p>", "merk": "RL", "type": "Vest", "prijs": 59.0,
+        return {"shopify_id": "155", "titel": "Shopify titel", "beschrijving_html": "<p>x</p>", "merk": "RL", "type": "Vest", "prijs": 59.0,
                 "retail": None, "tags": ["a"]}
     monkeypatch.setattr(rv, "shopify_inhoud", shop)
     run(get_platform("revaleur").create_listing(ITEM, {}))
     data = berichten[0][1]
     assert data["koppel_alleen"] is True and data["titel"] == "Shopify titel" and data["prijs"] == 59.0
+    assert data["shopify_id"] == "155"
     assert data["fotos"] == ["https://x.supabase.co/a.jpg"]  # foto's van Omnivaleur, niet van Shopify

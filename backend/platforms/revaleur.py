@@ -45,7 +45,7 @@ async def shopify_inhoud(item: dict) -> dict | None:
         if not p.get("title") or not v.get("price"):
             return None
         tags = p.get("tags") or ""
-        return {"titel": p["title"], "beschrijving_html": p.get("body_html") or "", "merk": (p.get("vendor") or "").strip(),
+        return {"shopify_id": str(rij["platform_listing_id"]), "titel": p["title"], "beschrijving_html": p.get("body_html") or "", "merk": (p.get("vendor") or "").strip(),
                 "type": p.get("product_type") or "", "prijs": float(v["price"]),
                 "retail": float(v["compare_at_price"]) if v.get("compare_at_price") else None,
                 "tags": [t.strip() for t in tags.split(",") if t.strip()] if isinstance(tags, str) else tags}
