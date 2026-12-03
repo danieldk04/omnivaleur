@@ -81,3 +81,35 @@ Founder, Omnivaleur
 - Welke rechtspersoon staat erop? De privacyverklaring noemt Revaleur (KvK 86792423) als
   verwerkingsverantwoordelijke voor Omnivaleur. Klopt dat zo voor een contract met Marktplaats?
 - Aantal verkopers en telefoonnummer invullen.
+
+## Antwoord aan Jay (Marktplaats Zakelijk) op 03-12-2026, concept
+
+Jay (zakelijk@marktplaatszakelijk.nl) zette de aanvraag door en vroeg vijf gegevens. Alleen cijfers uit
+de repo: ruim 20.000 Marktplaats-advertenties (gemeten 28-11), 102 abonnementen inclusief proeven,
+13 betalende klanten (01-12), grootste voorraden 1.624, ~1.600 en ~6.200 artikelen. Niet uit de database
+gelezen door deze sessie (geen sleutel): controleer het aantal accounts en de rubrieken voor je verstuurt.
+Telefoonnummer: Daniel gaf "+1 37 45 59 91". Dat is geen volledig nummer (+1 is Amerika, 8 cijfers),
+dus bewust NIET ingevuld: Daniel vult het zelf in.
+
+Onderwerp: Re: Aanvraag API-toegang en partnerschap, Omnivaleur (OAuth, sandbox)
+
+Hi Jay,
+
+Dank voor je snelle reactie en voor het doorzetten van mijn aanvraag. Hieronder de gegevens die je vroeg.
+
+Telefoonnummer: [NUMMER INVULLEN]
+
+Revaleur: bestaat sinds augustus 2024. Revaleur verkoopt zelf tweedehands en vintage kleding en is actief op Shopify, Vinted, Marktplaats, 2dehands en eBay. Omnivaleur is de software waarmee ik de voorraad over die kanalen beheer, en die ik nu ook aan andere verkopers beschikbaar stel.
+
+Diensten van Omnivaleur: verkopers beheren hun voorraad op één plek en plaatsen vanuit daar op Marktplaats, 2dehands, Vinted en eBay, met de juiste rubriek, kenmerken en foto's. Wordt een artikel op het ene kanaal verkocht, dan gaat het automatisch van de andere kanalen af, zodat niemand dubbel verkoopt. Daarnaast importeren we de voorraad uit Shopify en WooCommerce, herplaatsen we verlopen advertenties en controleren we na het plaatsen of de advertentie echt in de bedoelde rubriek staat. Er hebben ruim 100 verkopers een account, waarvan 13 betalend (stand 1 december), en samen staan er ruim 20.000 Marktplaats-advertenties in het systeem.
+
+Rubrieken: kleding en schoenen (dames, heren, kinderen en baby), sieraden, tassen en horloges, wonen en huis (zoals tapijten, plaids en kussens), antiek en kunst, speelgoed en verzamelkaarten, modelauto's, muziek en games, telefoons, en audio, tv en foto. We plaatsen nooit in een rubriek die we niet kennen: dan stopt het en krijgt de verkoper een melding.
+
+Aantal advertenties: wat de verkopers zelf in hun voorraad zetten, dus dezelfde omvang als nu, ruim 20.000 advertenties in totaal, per verkoper van enkele tientallen tot enkele duizenden, en groeiend met het aantal verkopers. Voor de sandbox en een eerste pilot begin ik graag met een klein aantal verkopers.
+
+Ik lever op verzoek graag een demo, een technische beschrijving van de koppeling en klantreferenties.
+
+Met vriendelijke groet,
+
+Daniel de Koning
+Oprichter, Omnivaleur

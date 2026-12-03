@@ -20657,3 +20657,9 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 03-12-2026: Marktplaats API-partneraanvraag, stand (Claude, opdracht Daniel)
 - De aanvraagmail is verstuurd op za 28-11 16:43 (zonder naam van een contactpersoon, dus koud). Nog geen antwoord bekend. Daniel belt vandaag de Ondernemersdesk (088 008 26 26) als opvolging; belscript in de chat gegeven, gebaseerd op `docs/marktplaats-partneraanvraag.md`. Na het gesprek: naam, adres en kenmerk hier bijschrijven.
+
+## 03-12-2026: Marktplaats Zakelijk vraagt vijf gegevens voor de API-aanvraag (Claude, opdracht Daniel)
+- Jay (Klantenservice Marktplaats Zakelijk) zette de aanvraag door naar de juiste afdeling, zonder garantie, en vroeg: telefoonnummer, hoe lang Revaleur bestaat, diensten en aantal klanten, rubrieken, aantal advertenties. Over certificering en techniek kon hij niets zeggen.
+- Antwoord staat als concept onderaan `docs/marktplaats-partneraanvraag.md`. Revaleur bestaat sinds augustus 2024 (Daniel), verkoopt op Shopify, Vinted, Marktplaats, 2dehands en eBay.
+- Telefoonnummer ontbreekt bewust: Daniels "+1 37 45 59 91" is niet compleet. Aantal accounts, rubriekenmix en advertenties zijn uit de docs gehaald (ruim 20.000 per 28-11, 13 betalend per 01-12), niet vers uit de database.
+- Open: Daniel vult nummer in, controleert de cijfers en verstuurt. Naam en kenmerk van het telefoongesprek met de Ondernemersdesk staan nog niet in deze notes.
