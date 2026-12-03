@@ -43,6 +43,9 @@ REGION_DDG = {
 _SKIP_DOMAINS = (
     "omnivaleur.com", "amazon.", "youtube.com", "facebook.com", "instagram.com",
     "tiktok.com", "pinterest.", "linkedin.com", "x.com", "twitter.com",
+    # Forums: geen kopjes om te overtreffen, en Reddit weigert servers (403 vanaf
+    # GitHub, 03-12-2026). Ze namen 3 van de 6 Google-plekken in.
+    "reddit.com", "quora.com",
 )
 
 # Blogoverzichten van echte concurrenten (Daniels lijst "Crosslisting
@@ -236,7 +239,7 @@ def research_competitors(keyword: str, region: str = "nl") -> dict:
     zodat de generator zo vaak mogelijk echt drie concurrenten ziet.
     """
     try:
-        urls, bron = _zoek_top(keyword, region, max_results=8)
+        urls, bron = _zoek_top(keyword, region, max_results=10)
     except Exception as e:
         logger.error(f"SERP-lookup mislukt voor '{keyword}' ({region}): {e}")
         urls, bron = [], "geen"
