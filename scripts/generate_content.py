@@ -114,7 +114,8 @@ async def main():
         # dubbelcheck strenger werd, wordt alsnog tegen het gepubliceerde getoetst.
         from backend.content.keyword_planner import _concurrent_al_behandeld, _is_duplicate_intent
         gepubliceerd = [p["slug"] for p in data["published"]]
-        if _is_duplicate_intent(item["slug"], gepubliceerd) or (
+        if not item.get("herschrijf") and _is_duplicate_intent(item["slug"], gepubliceerd) or (
+                not item.get("herschrijf") and
                 item.get("pillar") == "C" and _concurrent_al_behandeld(item["slug"], gepubliceerd)):
             item["status"] = "skipped_duplicate"
             save_queue(data)

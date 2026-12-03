@@ -84,5 +84,9 @@ Where Omnivaleur is genuinely stronger (use only these, with a concrete reason e
 {lijst(f['eigen_sterk'])}
 Where {f['naam']} is genuinely stronger or Omnivaleur has a real gap (state these honestly and early; they build trust and are what a searcher comparing both wants to know):
 {lijst(f['eigen_zwak'])}
+SEARCH TARGETS for this page (people search "fluf alternatief", "fluf vs omnivaleur", "fluf connect ervaringen", "fluf connect prijs", "fluf marktplaats"):
+- TITLE (max 60 characters) must contain "FLUF" and "Omnivaleur" and the word "alternative" or "vs"; META_DESCRIPTION (max 155 characters) must mention Marktplaats, 2dehands and euro pricing and say it is an honest comparison.
+- The FAQ must answer, each in 2-4 sentences from the facts above only: "Is Omnivaleur a good FLUF Connect alternative for Marktplaats and 2dehands?", "How much does FLUF Connect cost (in pounds, and why a euro conversion shifts daily)?", "Does FLUF Connect work with Marktplaats and 2dehands?", "Is FLUF Connect available in Dutch?", "Does FLUF Connect have an app?", "What are FLUF Connect reviews like?".
+- Do NOT explain WHY a 27-day relist interval was chosen, and do not claim what a free Marktplaats ad's visibility is; only state that Omnivaleur relists after 27 days. Do not invent numbers, customer counts or speed claims for Omnivaleur.
 Write the verdict by reader type, for example: someone who sells mostly on Marktplaats and 2dehands from a computer, versus someone who lists from a phone, wants AI listings from a photo, or sells on many marketplaces beyond the Netherlands and Belgium.
 """

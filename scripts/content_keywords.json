@@ -7,6 +7,18 @@
       "format": "competitor",
       "slug": "omnivaleur-vs-fluf-connect",
       "nl_slug": "omnivaleur-vs-fluf-vergelijking",
+      "status": "pending",
+      "priority": 0,
+      "herschrijf": true,
+      "opmerking": "03-12-2026 eenmalig herschrijven op dezelfde URL: titel met 'alternative', FAQ op zoekvragen, 27-dagen-uitleg eruit."
+    },
+    {
+      "keyword": "Omnivaleur vs FLUF Connect: vergelijking en alternatief voor Marktplaats en Vinted verkopers",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-fluf-connect",
+      "nl_slug": "omnivaleur-vs-fluf-vergelijking",
       "status": "published",
       "priority": 0,
       "opmerking": "03-12-2026 prioriteit 1 (opdracht Daniel/Heidi): FLUF Connect is de enige echte Europese rivaal. Feiten in backend/content/concurrent_feiten.py."
