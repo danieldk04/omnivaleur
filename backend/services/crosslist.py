@@ -1004,6 +1004,26 @@ def _is_non_clothing(item: dict) -> bool:
     return cat.startswith(_NON_CLOTHING_PREFIXES) or cat in _GEEN_MAAT_CATEGORIEEN
 
 
+async def _titel_wint(db, item: dict) -> dict:
+    """Maat, staat en kleur die de titel tegenspreken worden vlak voor het plaatsen
+    rechtgezet naar de titel, en bewaard (Heidi, 03-12-2026: titel "Men L", Vinted
+    kreeg M uit de Shopify-optie en een koper vroeg ernaar). Faalt dit, dan blijft
+    het item zoals het was; het plaatsen loopt er nooit op stuk."""
+    try:
+        from backend.platforms.shopify_importer import titel_correcties
+        fix = titel_correcties(item)
+        if not fix:
+            return item
+        logger.warning("Titel wint van veld(en) bij item %s: %s (was %s)", item.get("id"), fix,
+                       {k: item.get(k) for k in fix})
+        if item.get("id"):
+            await _exec(db.table("items").update(fix).eq("id", item["id"]))
+        return {**item, **fix}
+    except Exception as e:
+        logger.warning("Titel-controle mislukt voor item %s: %s", item.get("id"), e)
+        return item
+
+
 async def _fill_inferred_gaps(db, item: dict) -> dict:
     """Fill empty colour/gender/category from the listing text, and persist it.
 
@@ -1012,6 +1032,7 @@ async def _fill_inferred_gaps(db, item: dict) -> dict:
     real data. Failure here is never fatal — worst case the field stays empty
     and validation tells the user to fill it in.
     """
+    item = await _titel_wint(db, item)
     try:
         from backend.api.imports import _infer_attributes, _infer_attributes_smart
         inferred = _infer_attributes(item.get("title"), item.get("description"))

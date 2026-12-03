@@ -2361,6 +2361,12 @@ async def shopify_nummers_aanvullen(db, user_id: str, cands: list[dict]) -> None
         logger.warning("Shopify-artikelnummers ophalen mislukt, IMP-nummers blijven: %s", e)
 
 
+def _titelmaat(titel: str | None) -> str | None:
+    """De maat die de titel zelf noemt ("- Men L -"); die wint van het platformveld."""
+    from backend.platforms.shopify_importer import titelfeiten
+    return titelfeiten(titel).get("size")
+
+
 def _item_data_from_candidate(cand: dict, body: dict | None = None,
                               inferred: dict | None = None) -> dict:
     """
@@ -2390,7 +2396,7 @@ def _item_data_from_candidate(cand: dict, body: dict | None = None,
         "description": pick("description"),
         "purchase_price": body.get("purchase_price"),
         "brand": _past("brand", pick("brand")),
-        "size": _past("size", pick("size") or maat_uit_titel(
+        "size": _past("size", body.get("size") or _titelmaat(volle_titel) or pick("size") or maat_uit_titel(
             volle_titel, pick("gender") or inferred.get("gender"),
             pick("category") or inferred.get("category"))),
         # De staat komt van drie kanten, in deze volgorde: wat de gebruiker in het
