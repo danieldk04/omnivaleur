@@ -20608,3 +20608,4 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Het dagbericht van 09:00 bevat nu de Engelse en de Nederlandse taak samen (`social_dagbericht.py plan --lijn NL`).
 - Meting 03-12: NL-YouTube via Schedchie 1.439 / 734 / 405 weergaven, Instagram ~125, TikTok 0 bij alle drie. Plaatsen via Schedchie werkt dus op YouTube; TikTok blijft de verdachte. Korter (20 s) deed het beste.
 - Advies voor NL (hypothese): een echte Nederlandse stem of Daniels eigen stem testen; deel-zin in het Nederlands; 15-22 s.
+- 03-12-2026 (later, Daniel): MX hostedemail verwijderd in Cloudflare; nagemeten, alleen Hostinger mx1/mx2 over. Open voor Shopify opzeggen op een rij gezet (zie rapport): grootste gat is dat nieuwe artikelen alleen via `import_shopify` in de Revaleur-database komen; staat op de te-bouwen-lijst.
