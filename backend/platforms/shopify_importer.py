@@ -1302,6 +1302,65 @@ _MAAT_IN_TITEL = re.compile(
     r"(?:x{0,3}s|m|x{0,4}l|[2-6]xl|\d{1,3}(?:[.,]5)?(?:\s*[/-]\s*\d{1,3}(?:[.,]5)?)?"
     r"|w\s?\d{2}(?:\s*l\s?\d{2})?|one\s?size)$", re.IGNORECASE)
 
+_MAAT_VOORVOEGSEL = re.compile(
+    r"^(?:(?:men|women|heren|dames|kids|boys|girls|unisex|maat|ringmaat|size|eu|uk|us)\.?\s+)+",
+    re.IGNORECASE)
+
+
+def titelfeiten(title: str | None) -> dict:
+    """Wat de titel zelf zegt over maat, staat en kleur (03-12-2026, Heidi).
+
+    Het formaat "(1007) Black Ralph Lauren Zip Vest - Men L - Very Good" draagt
+    de feiten van het artikel in de titel. Een koper op Vinted schreef "the
+    hoodie it's L right? idk why the app put M": de Shopify-optie zei M, de titel
+    zei L, en de optie won. De titel is wat de verkoper zelf typte en wat de
+    koper ziet, dus bij een botsing wint de titel.
+
+    Alleen wat ondubbelzinnig is: de maat moet een echte maat zijn (zelfde streng
+    filter als bij het importeren), de staat een bekende trede, de kleur het eerste
+    woord. Wat niet past ontbreekt in het antwoord; nooit een gok.
+    Sleutels: size ("Men L", "42", "W32 L34"), condition (onze trede), color.
+    """
+    kop = re.sub(r"^\s*\(\s*[^)]{1,20}\)\s*", "", title or "")
+    delen = [d.strip() for d in kop.split(" - ")]
+    uit: dict = {}
+    if len(delen) >= 2 and _MAAT_IN_TITEL.match(delen[1]):
+        # Zoals de titel hem schrijft ("Men L"): zo bewaarde de import hem altijd al.
+        uit["size"] = delen[1]
+    if len(delen) >= 3:
+        from backend.api.imports import _map_condition
+        trede = _map_condition(delen[2])
+        if trede:
+            uit["condition"] = trede
+    eerste = (delen[0].split() or [""])[0]
+    if eerste:
+        from backend.services.kleur import canonieke_kleur
+        kleur = canonieke_kleur(eerste)
+        if kleur:
+            uit["color"] = kleur
+    return uit
+
+
+def titel_correcties(item: dict) -> dict:
+    """De velden van `item` die de titel tegenspreken, met de waarde uit de titel.
+
+    Leeg veld telt ook (dan vult de titel aan). Vergelijking zonder hoofdletters
+    en zonder "Men"/"Maat"-voorvoegsel, zodat "Men L" en "l" geen botsing zijn."""
+    feiten = titelfeiten(item.get("title"))
+
+    def plat(v):
+        return _MAAT_VOORVOEGSEL.sub("", str(v or "").strip()).lower()
+    uit = {}
+    for k, v in feiten.items():
+        if k == "color":
+            # Meerkleurig ("Blue/White") met de titelkleur erin is geen botsing.
+            if v.lower() not in str(item.get("color") or "").lower():
+                uit[k] = v
+        elif plat(item.get(k)) != plat(v):
+            uit[k] = v
+    return uit
+
+
 _BRAND_KEYWORDS = [
     "Ralph Lauren", "Massimo Dutti", "Suitsupply", "Profuomo",
     "Stone Island", "Zara", "Mango", "Gymshark", "North Face",
@@ -1352,6 +1411,11 @@ def _convert(p: dict) -> dict:
     # creme Plastic" en werd "creme Plastic" de maat, waarna 2dehands de
     # advertentie weigerde (29-10-2026: 191 artikelen met kleur, liters of mm
     # als maat, bij 31d28378 Instagramnamen als "152 reinowwestra").
+    # De titel wint van de Shopify-optie (zie titelfeiten): bij 1007 stond in de
+    # optie M en in de titel "Men L".
+    titel_maat = titelfeiten(title).get("size")
+    if titel_maat:
+        size = titel_maat
     if not size:
         parts = title.split(" - ")
         if len(parts) >= 2 and _MAAT_IN_TITEL.match(parts[1].strip()):
