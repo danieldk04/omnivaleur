@@ -50,6 +50,17 @@ TERMEN = [
     "vintage militaria en workwear webshop", "tweedehands lego en speelgoed webshop",
     "vintage tassen en accessoires webshop", "tweedehands elektronica refurbished webshop",
     "antieke klokken en horloges webshop", "vintage glaswerk en kristal webshop",
+    # 03-12-2026: nieuwe niches, de vorige termen leverden alleen al afgewezen domeinen op
+    "tweedehands vinyl platen webshop", "vintage strips en stripboeken tweedehands webshop",
+    "tweedehands antiquariaat boeken online", "vintage textiel en quilts webshop",
+    "tweedehands babyspullen webshop", "vintage brillen en zonnebrillen webshop",
+    "tweedehands paardensport artikelen webshop", "tweedehands outdoor kleding webshop",
+    "vintage designklassiekers webshop", "tweedehands skikleding webshop",
+    "vintage hoeden en petten webshop", "retro tuinmeubels en tuinspullen webshop",
+    "tweedehands bruidsjurken webshop", "vintage handtassen belgie webshop",
+    "tweedehands merkkleding kinderen online", "vintage keramiek west germany webshop",
+    "tweedehands hifi audio webshop", "vintage boeken en tijdschriften webshop",
+    "pre-loved sneakers webshop", "tweedehands gereedschap vintage webshop",
 ]
 STEDEN = ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groningen", "Tilburg",
           "Almere", "Breda", "Nijmegen", "Arnhem", "Haarlem", "Enschede", "Apeldoorn",
