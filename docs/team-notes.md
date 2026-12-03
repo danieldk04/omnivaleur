@@ -20625,3 +20625,6 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Opnieuw gebouwd en gerenderd; frame op 0,35 s en 0,9 s nagekeken: alle vier beginnen nu met de echte tekst ("Jay sold…", "Jade priced…", "This is Sam.", "Quick question."). Oude versies bewaard in `~/shorts-3d/out/r/oud-0312/`.
 - Schedchie: media vervangen in post 6b112405 (double, 04-12 15:00 UTC, cover 19,4 s behouden) en 6b112905 (price, 05-12 15:00 UTC); tijdelijke links opgeruimd. `~/Downloads/omnivaleur-week-49` heeft de nieuwe double en price.
 - Niet meer te herstellen: post 6b106c40 (time, 03-12 08:00 UTC) ging al live met "SIGHS" in beeld. Shelf stond niet ingepland.
+
+## 03-12-2026: platformcontrole (geplande taak)
+- Vinted (7 proefartikelen), Marktplaats (antivirus- en beveiligingssoftware, Apple desktops, Apple iPads) en 2dehands (antivirus): geen afwijking. Stappen gelijk aan 01-12 (vaste artefacten: Vinted boek size/colour, Marktplaats halswijdte, "description kept disappearing"); vergelijk.py toonde alleen de geroteerde rubrieknamen. Let op: javascript_tool gaf soms "Cannot access a chrome-extension:// URL of different extension" bij lange wachtlussen direct na navigeren; opnieuw laden en korte peilingen (≤14 s) werkten.
