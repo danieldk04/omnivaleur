@@ -30,7 +30,7 @@ def test_bericht_met_taak_noemt_taak_en_bijschrift(D, tmp_path):
     v = tmp_path / "v.mp4"
     v.write_bytes(b"x")
     D.plan("2026-12-04", str(v), "Plaats met de hand op TikTok en YouTube", "double selling? not anymore", "He Sold The Same Hoodie Twice")
-    t = D.tekst_bericht("2026-12-04", "TikTok 0 | YouTube 0", D._lees(D.PLANNING, {})["2026-12-04"])
+    t = D.tekst_bericht("2026-12-04", "TikTok 0 | YouTube 0", D._dag(D._lees(D.PLANNING, {}), "2026-12-04"))
     assert "Social 04-12" in t and "met de hand" in t and "not anymore" in t and "Hoodie" in t and "gedaan" in t
 
 
@@ -64,3 +64,21 @@ def test_escaleren_start_geen_sessie_bij_gedaan(D, tmp_path, monkeypatch):
     upd = {"message": {"chat": {"id": 42}, "text": "gedaan", "reply_to_message": {"message_id": 11}}}
     assert E.verwerk_bericht(upd, E.config(), http=nep, start=lambda o, i=None: sessies.append(o) or True) == "dagbericht"
     assert not sessies and "Genoteerd" in verstuurd[0]["text"]
+
+
+def test_en_en_nl_in_een_bericht(D, tmp_path, capsys):
+    v = tmp_path / "v.mp4"
+    v.write_bytes(b"x")
+    D.plan("2026-12-10", str(v), "TikTok met de hand", lijn="EN")
+    D.plan("2026-12-10", str(v), "TikTok NL met de hand", "bijschrift nl", lijn="NL")
+    D.stuur("2026-12-10", "x", droog=True)
+    uit = capsys.readouterr().out
+    assert "Engels (@omnivaleur)" in uit and "Nederlands (Danieldevs)" in uit and "bijschrift nl" in uit
+    assert uit.count("[video") == 2
+
+
+def test_oude_planning_zonder_lijn_telt_als_en(D):
+    D._schrijf(D.PLANNING, {"2026-12-04": {"video": None, "taak": "oud", "bijschrift": "", "titel": ""}})
+    D.plan("2026-12-04", None, "nieuw nl", lijn="NL")
+    d = D._dag(D._lees(D.PLANNING, {}), "2026-12-04")
+    assert d["EN"]["taak"] == "oud" and d["NL"]["taak"] == "nieuw nl"

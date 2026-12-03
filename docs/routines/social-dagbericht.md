@@ -9,13 +9,14 @@ de video van vandaag als bestand en zijn ene taak. Onderdeel van `docs/social-30
    `git pull --rebase --autostash origin main`. Lees `docs/social-30-dagenplan.md`, deel 3 en het logboek onderaan.
 2. Meet via de Schedchie-MCP (`get_account_analytics`, days 3) voor TikTok @omnivaleur
    (`-000jAO5295WHmDeEmPpZ_0rAz-do__Rh_46`), YouTube (`UC-TqsClx1-qQbjn41MBmzrA`) en Instagram
-   (`17841472299270905`). Grote uitvoer: lees het opgeslagen bestand met een klein Python-script, nooit alles in beeld.
+   (`17841472299270905`), en sinds 03-12 ook de NL-lijn Danieldevs: Instagram `17841414777576496`, TikTok
+   `-0003p2PBO-ByBdyPWD6vix3hacSBIYJf_No`, YouTube `UCjKSTShsYatnNS8IRuiz_2A`. Grote uitvoer: lees het opgeslagen bestand met een klein Python-script, nooit alles in beeld.
    Handmatig geplaatste video's staan er ook in (`viaSchedchie` false bij `list_live_posts`).
-3. Maak hoogstens 4 regels "Gisteren": per platform de video('s) van de laatste 3 dagen met weergaven,
+3. Maak hoogstens 6 regels "Gisteren" (begin met "EN:" of "NL:"): per platform de video('s) van de laatste 3 dagen met weergaven,
    en bij Instagram gemiddelde kijktijd en overslaan. Op een uitslagdag (zie logboek in het plan) één regel
-   met de uitslag van de lopende test in gewone taal. Geen jargon, geen procenten zonder getal erbij.
+   met de uitslag van de lopende test in gewone taal (Engels: logboek deel 3, Nederlands: logboek NL deel 5). Geen jargon, geen procenten zonder getal erbij.
 4. `python3 scripts/social_dagbericht.py stuur --cijfers "regel1\nregel2"`. Staat er voor vandaag niets in
-   de planning (`toon`), dan gaat alleen de cijferregel met "Jouw taak vandaag: niets".
+   de planning (`toon`, per dag een EN- en/of NL-taak; het script zet ze samen in één bericht met beide video's), dan gaat alleen de cijferregel met "Jouw taak vandaag: niets".
 5. Zet de cijfers in `docs/social-video-metingen.csv` (bestaande rij per video bijwerken: platform,
    geplaatst_op, weergaven, gem_kijktijd_s, overslaan als opmerking) en bij een uitslag een regel in het
    logboek van het plan. Commit alleen die bestanden bij naam (nooit `commit -a`), push.

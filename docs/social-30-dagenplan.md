@@ -96,6 +96,10 @@ Per week verandert er één ding. Elke ochtend 09:00 krijgt Daniel een Telegram-
 - 09-15 dec (eerste reeks van 7): afwisselend met de hand en via Schedchie (4 tegen 3), twee
   video's van 15-20 s naast de rest van 25-40 s. Na deze week is de uitslag op meer dan één video gebaseerd.
 
+- Les uit de NL-lijn (03-12): op het NL-YouTube-kanaal haalden drie Schedchie-posts 405 tot 1.439 weergaven. Plaatsen via
+  Schedchie werkt op YouTube dus wel; bij de Engelse YouTube is het eerder het kanaal zelf (Made for kids stond aan). TikTok staat
+  bij beide lijnen op 0 via Schedchie: daar blijft het plaatsen de hoofdverdachte.
+
 ### Beslisboom na week 2
 - Met de hand werkt, Schedchie niet: TikTok en YouTube voortaan altijd met de hand (dagbericht levert video en tekst, ~2 min per dag).
 - Beide rond 0: niet het plaatsen; volgende test is lengte en opening (kort tegenover lang, andere eerste 1,5 s).
@@ -124,3 +128,19 @@ concept klaarzetten, dagelijks meten via Schedchie, wekelijkse analyse in
 `docs/social-video-leerlog.md`. Wat alleen Daniel kan: Accountstatus bekijken, in de app op
 plaatsen drukken (als de test uitwijst dat dat moet), YouTube Studio-instellingen, Facebook-
 identiteit.
+
+
+## 5. De Nederlandse lijn (Danieldevs, Instagram, TikTok, YouTube), sinds 03-12-2026
+Zelfde plan, zelfde ritme: 7 video's per week (donderdagroutine `docs/routines/social-videos-nl.md`), Claude plant zelf in, Daniel krijgt
+zijn NL-taak in hetzelfde dagbericht van 09:00. Plaatstijd 18:00. Begin: de reeks van donderdag 10-12 (vrijdag 11 t/m donderdag 17 dec).
+- Week A (11-17 dec): TikTok afwisselend met de hand (4) en via Schedchie (3); Instagram en YouTube via Schedchie. Lengte 15-22 s.
+  Uitslag 19-12: weergaven na 48 uur op TikTok, met de hand tegenover Schedchie. Meer dan 50 met de hand en 0 via Schedchie: TikTok NL
+  voortaan met de hand.
+- Week B (18-24 dec): de stem. Helft huidige stemmen, helft een echte Nederlandse stem (of Daniels eigen stem). Meten: kijktijd en weergaven op YouTube.
+- Week C (25-31 dec): zonder reclame tegenover met reclame, zoals Engels week 4.
+- 1-2 jan: rapport samen met de Engelse lijn: welke lijn en welke platforms blijven.
+Beginstand 03-12 (eerste ronde, via Schedchie): YouTube 1.439 / 734 / 405, Instagram 127 / 129 / 123, TikTok 0 / 0 / 0.
+
+### Logboek NL
+| Datum | Test | Uitslag |
+|---|---|---|

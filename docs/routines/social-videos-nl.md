@@ -2,20 +2,30 @@
 
 Opdracht van Daniel, 26-11-2026. Zelfde routine, zelfde pijplijn, zelfde koppelingen en kwaliteitspoorten als
 `docs/routines/social-videos.md` (Engels, dinsdag). Lees die eerst; alles daar geldt hier ook, behalve wat hieronder anders staat.
-Alle video's zijn NEDERLANDS. Daniel plaatst elke donderdag zelf via Schedchie op het subaccount "Omnivaleur NL":
-alleen Instagram, TikTok en YouTube (Shorts). Doel: zoveel mogelijk views en engagement, en uiteindelijk aanmeldingen.
+Alle video's zijn NEDERLANDS, voor het Schedchie-subaccount "Omnivaleur NL" (Danieldevs): alleen Instagram, TikTok en YouTube (Shorts).
+Doel: serieuze weergaven en uiteindelijk aanmeldingen.
+
+**Sinds 03-12-2026 (Daniel: "precies hetzelfde als de Engelse routine"): 7 video's per week, één per dag, en Claude plant zelf in.**
+Zelfde werkwijze als de Engelse lijn (`docs/routines/social-videos.md` bovenaan, `docs/social-30-dagenplan.md` deel 5 voor de NL-test):
+- Instagram en YouTube plant Claude zelf in via Schedchie: `scripts/social_upload.py link` -> `upload_media` met `url` -> `schedule_post`
+  op de NL-accountIds (onderaan), daarna `social_upload.py opruimen`. YouTube public, Made for kids NEE, categorie 27. Plaatstijd 18:00.
+- TikTok volgt de lopende NL-test (plan deel 5): "met de hand" gaat via de dagplanning naar Daniel
+  (`python3 scripts/social_dagbericht.py plan DATUM --lijn NL --video PAD --taak "..." --bijschrift "..."`), "via Schedchie" plant Claude zelf in
+  (privacy null, contentvermelding eigen merk aan, geen AI-label bij cartoon). Daniel krijgt elke ochtend om 09:00 één Telegram-bericht met
+  de Engelse en de Nederlandse taak samen (routine `social-dagbericht.md`). Video's voor Telegram maximaal 50 MB.
+- Daniel hoeft niets meer zelf in te plannen. Zijn enige werk: de handmatige TikTok-posts uit het dagbericht en "gedaan" antwoorden.
 
 ## Wat anders is dan de Engelse routine
 - Taal: Nederlands, gesproken en casual ("je", samentrekkingen, korte zinnen). Geen vertaalde Engelse haken: schrijf het zoals een
   Nederlandse reseller het zegt (Vinted, Marktplaats, 2dehands, "verkopen op meerdere platforms", euro's, Nederlandse en Belgische context).
 - Stem: ElevenLabs met `genvoice_ts.py` (with-timestamps; Parakeet kent geen Nederlands, dus nooit daarop timen). Kies per video een
   Nederlandse of meertalige premade stem met veel intonatie. Slop-check geeft vals rood op 'geen samentrekking' bij Nederlands: lees dan zelf na.
-- Plaatsdag: donderdag. Levering uiterlijk donderdag voor 12:00 zodat hij kan plannen. Run: donderdag 09:00.
+- Run: donderdag 09:00. Maakt en plant 7 video's in voor vrijdag t/m donderdag, 18:00 Nederlandse tijd (beste NL-post stond op 18:02).
 - Platforms: alleen Instagram, TikTok, YouTube Shorts. Geen Threads, Pinterest, Bluesky, Facebook.
 - Dashboardbeeld: de NL-interface (`/nl`, taal Nederlands) waar het kan, anders Engels dashboard met Nederlandse bijschriften.
 - Bio-links voor NL: `/ig-nl`, `/tt-nl`, `/yt-nl` (meting in GA4 per bron en dag, zie Stap 1 van de Engelse routine).
 - Eindkaart: omnivaleur.com/nl.
-- Aantal: 3 tot 5 video's per week, drie verschillende formats en stijlen (A lowpoly, B zacht cartoon, C realistisch, 2D motion), plus minstens één format dat nog nooit gemaakt is.
+- Aantal: 7 per week (was 3 tot 5). Ongeveer half herhaling van wat werkte, half test, plus minstens één nieuw format. Snelle varianten op dezelfde haak tellen mee (zie conversie punt 2).
 
 ## Stap 1: meten wat vorige week deed (NL-accounts)
 Zoals Engelse Stap 1, maar alleen het Schedchie-subaccount "Omnivaleur NL" (connector `list_accounts` en analytics; kies de accountIds van
@@ -56,7 +66,7 @@ Meld in het rapport ElevenLabs-tekens per video.
 ALLEEN in `~/Downloads/omnivaleur-nl-week-WW/` en in Drive `Omnivaleur/Social media video's Claude NL/Week WW` (hoofdmap NL, per week een submap; maak aan als hij er niet is;
 Mac: `~/Library/CloudStorage/GoogleDrive-*/Mijn Drive/Omnivaleur/`). Elders de mp4's wissen zodra de levering klaar is. Bestandsnamen `omnivaleur-nl-weekWW-<nr>-<naam>.mp4` plus `.txt`
 (haak, voice-over, bijschrift, vastgepinde reactie, hashtags, titel YouTube, plaatstijd per platform, hypothese, welke video test is en welke herhaling van een winnaar, trendgeluid).
-Stuur de mp4's met SendUserFile. Zet een regel in `docs/team-notes.md`. Ook `docs/overdracht.md` bijwerken.
+Plan daarna alle zeven in (zie boven) en vul de dagplanning met `--lijn NL` voor de dagen met een handmatige TikTok. Stuur de mp4's met SendUserFile. Zet een regel in `docs/team-notes.md`. Ook `docs/overdracht.md` bijwerken.
 
 ## Rapport aan Daniel
 Vier blokjes uit CLAUDE.md, één scherm: wat vorige week werkte (aanmeldingen vooraan), wat dat verandert, zekerheid, actiepunten die alleen hij kan.
@@ -64,7 +74,7 @@ Vier blokjes uit CLAUDE.md, één scherm: wat vorige week werkte (aanmeldingen v
 
 ## Zelflerend systeem, langetermijn en eigen initiatief (Daniel, 26-11-2026)
 Doel: een volledig geautomatiseerd systeem dat elke week beter wordt. Streef elke run naar de best mogelijke uitkomst.
-- Aantal video's: 3 tot 5 per week. Leer zelf wat het beste aantal is: noteer per week het aantal, de totale en gemiddelde cijfers per video en per platform
+- Aantal video's: 7 per week sinds 03-12-2026 (30-dagenplan). Leer zelf wat het beste aantal is: noteer per week het aantal, de totale en gemiddelde cijfers per video en per platform
   en of meer video's het gemiddelde per video drukken (publiek verzadigd, platform dempt, kwaliteit zakt) of juist het totaalbereik laten stijgen.
   Kies het aantal voor de komende week op basis daarvan en schrijf de afweging in het leerlog (tabel "aantal per week"). Harde conclusie pas bij minstens 4 weken data.
 - Extra bronnen voor trending onderwerpen (alleen lezen): Google Search Console (`backend/services/search_console.py`: `query_window`, `get_top_pages`) en
@@ -74,7 +84,7 @@ Doel: een volledig geautomatiseerd systeem dat elke week beter wordt. Streef elk
 - Lange termijn: houd per week een trendlijn bij (volgers, bereik, kijkduur, aanmeldingen per bron) en kijk naar maand-op-maand verschil, seizoen en terugkerende pieken.
   Herken je iets wat beter kan (plaatstijd, lengte, stem, hooktype, platformkeuze, een vermoeide serie, dode formats, een meetgat), meld het Daniel in het rapport onder "Wat beter kan", ook als hij er niet om vroeg.
 - Eigen initiatief: je mag extra controles doen en verbeteringen doorvoeren die hier niet staan, zolang ze de prestaties verbeteren, op sociale accounts alleen lezen blijven en geen kosten of risico voor Daniel meebrengen.
-  Nooit zelf posten, reageren of accounts wijzigen. Wat je extra deed noem je in het rapport.
+  Inplannen via Schedchie mag (zie boven); nooit zelf reageren of accounts wijzigen. Wat je extra deed noem je in het rapport.
 - Daniel maakt daarnaast zelf menselijke content (gezicht of eigen stem). Neem die posts mee in de meting (zelfde accounts) en vergelijk animatie met menselijk: wat leert het ene van het andere? Noteer het in het leerlog.
 
 ## Schedchie-accounts (gecontroleerd 26-11-2026)
@@ -127,3 +137,24 @@ Vaste inspiratiebronnen om elke run de stijl van af te lezen (alleen lezen, in D
 - https://www.instagram.com/semigenius/reels/
 - eventueel https://www.instagram.com/unecessaryideas/reels/
 Daniel weet van de andere accounts niet of het bedrijven zijn; behandel ze als stijlinspiratie, niet als bewezen conversie. Noteer per run per account: snelheid (sneden per seconde), type animatie en poppetjes (stijl, realisme, gezichtsuitdrukking), kamers en camerabewegingen, stem en humor, lengte, haak, en wat 3x boven het accountgemiddelde scoorde. Zet de tabel in `docs/social-video-leerlog-nl.md` en vertaal drie concrete verbeteringen naar de volgende video's (poppetjes, snelheid, animatie). Dit is de eerste stap van de realisme-opdracht hierboven.
+
+
+## Wat voor Nederlandse video's anders werkt (03-12-2026, uit onze eigen NL-cijfers)
+Eerste NL-ronde (3 video's, geplaatst 26 en 27-11 via Schedchie), gemeten 03-12:
+| Video | Lengte | YouTube | Instagram | TikTok |
+|---|---|---|---|---|
+| Hoe mijn avonden eruit zagen | 20 s | 1.439 (16 likes) | 127 | 0 |
+| Pov: jij als je niet snel actie onderneemt | 24 s | 734 (11 likes) | 129 | 0 |
+| Elf dagen lang posten (Sven) | 27 s | 405 (2 likes) | 123 | 0 |
+Wat we daaruit halen (n=3, dus vermoedens, niet bewezen):
+1. YouTube Shorts is het NL-kanaal dat werkt, en dat via Schedchie. Plaatsen via de API is daar dus niet het probleem. Zet het beste werk op YouTube
+   af: titel met een herkenbare situatie ("Hoe mijn avonden eruit zagen..."), Nederlandse zoekwoorden in titel en beeld.
+2. Korter deed het beter (20 s > 24 s > 27 s, ook bij Instagram gelijk). Doel 15 tot 22 s; test eens per week een van 12 tot 15 s.
+3. TikTok staat op 0 bij alle drie, net als de Engelse TikTok via Schedchie. Daarom de handmatige test (plan deel 5).
+4. Instagram blijft hangen op ~125, 0 keer gedeeld. Zelfde knelpunt als Engels: kijktijd en delen. Elke NL-video krijgt een deel-zin in het
+   Nederlands ("Stuur dit naar die vriend die alles op Vinted zet") en een eerste seconde met beweging en een bekende situatie.
+5. Stem: Nederlanders horen meteen of een stem Nederlands is of een Engelse stem met accent. Dat is waarschijnlijk de grootste NL-specifieke
+   hefboom (niet gemeten). Test een echte Nederlandse stem (ElevenLabs-bibliotheek, vraagt sleutelrecht `voices_read`) of Daniels eigen stem
+   tegen de huidige stemmen, één ding tegelijk.
+6. De markt is klein (NL en BE): plafonds liggen lager dan bij Engels; vergelijk NL alleen met NL.
+Houd deze tabel elke donderdag bij in het leerlog NL; schrap een punt zodra de eigen cijfers het tegenspreken.

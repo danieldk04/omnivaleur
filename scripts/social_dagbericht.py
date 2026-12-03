@@ -5,7 +5,7 @@ van gisteren, de video van vandaag als bestand en zijn ene taak.
 De routine `docs/routines/social-dagbericht.md` meet via Schedchie en roept dit script aan.
 De planning staat in data/social/dagplanning.json (buiten git), gevuld door de dinsdagroutine.
 
-  python3 scripts/social_dagbericht.py plan 2026-12-04 --video PAD --taak "..." [--bijschrift "..."] [--titel "..."]
+  python3 scripts/social_dagbericht.py plan 2026-12-04 [--lijn EN|NL] --video PAD --taak "..." [--bijschrift "..."] [--titel "..."]
   python3 scripts/social_dagbericht.py stuur --cijfers "regel1\nregel2" [--datum 2026-12-04] [--droog]
   python3 scripts/social_dagbericht.py toon
 
@@ -76,42 +76,67 @@ def _tg_video(pad: Path, bijschrift: str) -> dict:
         return json.loads(r.read())
 
 
-def plan(datum: str, video: str | None, taak: str, bijschrift: str = "", titel: str = "") -> dict:
+LIJNEN = ("EN", "NL")  # Engelse lijn (@omnivaleur) en Nederlandse lijn (Danieldevs), sinds 03-12-2026 samen in één bericht
+
+
+def _dag(p: dict, datum: str) -> dict:
+    """Taken van één dag per lijn. Oude vorm (één taak zonder lijn) telt als EN."""
+    d = p.get(datum) or {}
+    return {"EN": d} if "taak" in d else d
+
+
+def plan(datum: str, video: str | None, taak: str, bijschrift: str = "", titel: str = "", lijn: str = "EN") -> dict:
     date.fromisoformat(datum)
+    if lijn not in LIJNEN:
+        raise SystemExit(f"lijn moet een van {LIJNEN} zijn")
     if video and not Path(video).expanduser().exists():
         raise SystemExit(f"video bestaat niet: {video}")
     p = _lees(PLANNING, {})
-    p[datum] = {"video": str(Path(video).expanduser()) if video else None, "taak": taak.strip(),
-                "bijschrift": bijschrift.strip(), "titel": titel.strip()}
+    d = _dag(p, datum)
+    d[lijn] = {"video": str(Path(video).expanduser()) if video else None, "taak": taak.strip(),
+               "bijschrift": bijschrift.strip(), "titel": titel.strip()}
+    p[datum] = d
     _schrijf(PLANNING, p)
-    return p[datum]
+    return d[lijn]
 
 
-def tekst_bericht(datum: str, cijfers: str, item: dict | None) -> str:
+def tekst_bericht(datum: str, cijfers: str, items: dict | None) -> str:
+    """items: {lijn: taak}. Eén lijn met een taak heet gewoon 'Jouw taak vandaag'."""
+    if items and "taak" in items:
+        items = {"EN": items}
+    taken = {l: i for l, i in (items or {}).items() if i and i.get("taak")}
     dag = datetime.fromisoformat(datum).strftime("%d-%m")
     regels = [f"Social {dag}", "", "Gisteren:", cijfers.strip() or "(geen nieuwe cijfers)", ""]
-    if item and item.get("taak"):
-        regels += ["Jouw taak vandaag:", item["taak"], ""]
+    if not taken:
+        regels.append("Jouw taak vandaag: niets.")
+        return "\n".join(regels)
+    for lijn, item in taken.items():
+        kop = "Jouw taak vandaag:" if len(taken) == 1 else f"Jouw taak vandaag, {'Engels (@omnivaleur)' if lijn == 'EN' else 'Nederlands (Danieldevs)'}:"
+        regels += [kop, item["taak"], ""]
         if item.get("titel"):
             regels += ["Titel (YouTube):", item["titel"], ""]
         if item.get("bijschrift"):
             regels += ["Bijschrift om te plakken:", item["bijschrift"], ""]
-        regels.append("Antwoord 'gedaan' als hij erop staat.")
-    else:
-        regels.append("Jouw taak vandaag: niets.")
+    regels.append("Antwoord 'gedaan' als alles erop staat.")
     return "\n".join(regels)
 
 
 def stuur(datum: str, cijfers: str, droog: bool = False) -> dict:
-    item = _lees(PLANNING, {}).get(datum)
-    tekst = tekst_bericht(datum, cijfers, item)
-    video = Path(item["video"]) if item and item.get("video") and item.get("taak") else None
-    if video and video.stat().st_size > TG_MAX_VIDEO:
-        tekst += f"\n\n(Video is te groot voor Telegram; hij staat op de Mac: {video})"
-        video = None
+    items = _dag(_lees(PLANNING, {}), datum)
+    taken = {l: i for l, i in items.items() if i and i.get("taak")}
+    tekst = tekst_bericht(datum, cijfers, items)
+    videos = []
+    for lijn, item in taken.items():
+        if not item.get("video"):
+            continue
+        v = Path(item["video"])
+        if v.stat().st_size > TG_MAX_VIDEO:
+            tekst += f"\n\n({lijn}: video is te groot voor Telegram; hij staat op de Mac: {v})"
+        else:
+            videos.append((lijn, v))
     if droog:
         print(tekst)
-        print(f"[video: {video}]" if video else "[geen video]")
+        print("\n".join(f"[video {l}: {v}]" for l, v in videos) or "[geen video]")
         return {"droog": True}
     if not _chat():
         raise SystemExit("geen telegram_chat_id in escalatie.json")
@@ -119,14 +144,15 @@ def stuur(datum: str, cijfers: str, droog: bool = False) -> dict:
     if not uit.get("ok"):
         raise SystemExit(f"telegram: {uit}")
     ids = [uit["result"]["message_id"]]
-    if video:
-        v = _tg_video(video, "Video van vandaag")
+    for lijn, video in videos:
+        naam = "Engelse" if lijn == "EN" else "Nederlandse"
+        v = _tg_video(video, f"{naam} video van vandaag" if len(taken) > 1 else "Video van vandaag")
         if not v.get("ok"):
             raise SystemExit(f"telegram video: {v}")
         ids.append(v["result"]["message_id"])
     log = _lees(VERSTUURD, [])
-    log.append({"datum": datum, "message_ids": ids, "taak": (item or {}).get("taak", ""), "gedaan": False,
-                "verstuurd_op": datetime.now().isoformat(timespec="seconds")})
+    log.append({"datum": datum, "message_ids": ids, "taak": " | ".join(f"{l}: {i['taak']}" for l, i in taken.items()),
+                "gedaan": False, "verstuurd_op": datetime.now().isoformat(timespec="seconds")})
     _schrijf(VERSTUURD, log[-120:])
     return log[-1]
 
@@ -161,6 +187,7 @@ def main(argv=None) -> int:
     p.add_argument("--taak", required=True)
     p.add_argument("--bijschrift", default="")
     p.add_argument("--titel", default="")
+    p.add_argument("--lijn", default="EN", choices=["EN", "NL"])
     s = sub.add_parser("stuur")
     s.add_argument("--datum", default=date.today().isoformat())
     s.add_argument("--cijfers", default="")
@@ -168,7 +195,7 @@ def main(argv=None) -> int:
     sub.add_parser("toon")
     a = ap.parse_args(argv)
     if a.cmd == "plan":
-        print(json.dumps(plan(a.datum, a.video, a.taak, a.bijschrift, a.titel), ensure_ascii=False, indent=1))
+        print(json.dumps(plan(a.datum, a.video, a.taak, a.bijschrift, a.titel, a.lijn), ensure_ascii=False, indent=1))
     elif a.cmd == "stuur":
         cijfers = a.cijfers.replace("\\n", "\n")
         print(json.dumps(stuur(a.datum, cijfers, a.droog), ensure_ascii=False))

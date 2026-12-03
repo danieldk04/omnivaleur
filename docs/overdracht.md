@@ -631,3 +631,5 @@ Supabase, Stripe, Resend, R2 (foto's), Cloudflare Pages (site) en Railway-dienst
 ## Aanvulling 03-12 (middag): social-diagnose
 Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1.000 naar 0 weergaven per Short sinds plaatsen via Schedchie (en tegelijk langere video's en nieuwe stijl); TikTok kreeg via de API nooit bereik. Open (Daniel): TikTok Accountstatus, Made for kids uit op kPePRgw0H6Q, Instagram opnieuw koppelen in Schedchie, een video met de hand plaatsen als test. Daarna (Mac/iedereen): uitslag na 48 uur vergelijken en de beslisboom in het plan volgen.
 - (03-12 later) Social-dagbericht via Telegram gebouwd (09:00, taak `omnivaleur-social-dagbericht`), dinsdagroutine naar 7 video's per week met zelf inplannen. Week-1-test loopt: 04-12 met de hand (Daniel), 05-12 via Schedchie, uitslag 07-12. Zie team-notes 03-12.
+
+- 03-12-2026: NL-social (Danieldevs) zit nu in hetzelfde 30-dagenplan: 7 video's/week, zelf inplannen, NL-taak in het dagbericht van 09:00, TikTok-test vanaf 10-12. Zie plan deel 5.
