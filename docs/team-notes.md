@@ -20619,3 +20619,9 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 ## 03-12-2026: Social NL week 49 (donderdagroutine, Claude)
 - Zeven NL-video's in de 3D-reseller-stijl (stem Charlie, 18 tot 26 s) voor vr 4 t/m do 10 dec, in `~/Downloads/omnivaleur-nl-week-49/` en Drive "Social media video's Claude NL/Week 49". Daniel vroeg midden in de run om eerst te laten zien: inplannen wacht op zijn akkoord.
 - Pijplijnfout gevonden: emotietags ([serious]) stonden als eerste ondertitelwoord in beeld, ook in de Engelse video's van week 49. Gerepareerd in `mkvoice3.py` en `build_specs.py`; EN opnieuw renderen loopt in een aparte sessie.
+
+## 03-12-2026: Engelse 3D-video's opnieuw gerenderd zonder emotietag in de ondertitel (Claude, opdracht Daniel)
+- Oorzaak: `mkvoice3.py` zette ElevenLabs-tags als `[serious]` als woord in `voice/<naam>.words.json`, dus de ondertitels van double/price/time/shelf begonnen met "SERIOUS", "CURIOUS", "SIGHS". Reparatie (`build_specs.py` load() filtert de tags, `mkvoice3.py` slaat tekst tussen [ ] over) staat nog ongecommit in de hoofdcheckout, samen met NL-werk van een andere sessie.
+- Opnieuw gebouwd en gerenderd; frame op 0,35 s en 0,9 s nagekeken: alle vier beginnen nu met de echte tekst ("Jay sold…", "Jade priced…", "This is Sam.", "Quick question."). Oude versies bewaard in `~/shorts-3d/out/r/oud-0312/`.
+- Schedchie: media vervangen in post 6b112405 (double, 04-12 15:00 UTC, cover 19,4 s behouden) en 6b112905 (price, 05-12 15:00 UTC); tijdelijke links opgeruimd. `~/Downloads/omnivaleur-week-49` heeft de nieuwe double en price.
+- Niet meer te herstellen: post 6b106c40 (time, 03-12 08:00 UTC) ging al live met "SIGHS" in beeld. Shelf stond niet ingepland.
