@@ -1,4 +1,4 @@
-"""deliver3d.py <week> [--mail]: kleine versies, .txt per video, kopie naar ~/Downloads/omnivaleur-week-<week>/ en optioneel mail naar Daniel (twee mails, kleine versies)."""
+"""deliver3d.py <week> [--nl] [--mail]: kleine versies, .txt per video, kopie naar ~/Downloads/omnivaleur-week-<week>/ en optioneel mail naar Daniel (twee mails, kleine versies)."""
 import json, os, shutil, subprocess, sys, smtplib, email.message
 sys.path.insert(0, os.path.expanduser('~/Projects/omnivaleur/scripts'))
 week = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.expanduser('~/shorts-3d/out/r')
@@ -14,14 +14,17 @@ META = {
            '#reselling #resellertips #vinted #stock #thrifting #sidehustle #marktplaats', 'The Shelf That Ate 900 Euros'),
 }
 WHEN = 'Geen data over plaatstijd: test 18:00 tot 20:00 lokale tijd op Instagram en TikTok, YouTube Shorts rond 17:00. Noteer het moment in het CSV.'
-out = os.path.expanduser(f'~/Downloads/omnivaleur-week-{week}'); os.makedirs(out, exist_ok=True)
+# NL-lijn (03-12-2026): scripts waarvan de naam met "nl-" begint, eigen map, bijschrift/hashtags/titel in het script zelf
+NL = '--nl' in sys.argv
+S = {n: v for n, v in S.items() if n.startswith('nl-') == NL}
+out = os.path.expanduser(f'~/Downloads/omnivaleur-nl-week-{week}' if NL else f'~/Downloads/omnivaleur-week-{week}'); os.makedirs(out, exist_ok=True)
 small = {}
 for i, (n, v) in enumerate(S.items(), 1):
-    base = f'omnivaleur-week{week}-{i}-{n}'
+    base = f'omnivaleur-nl-week{week}-{i}-{n[3:]}' if NL else f'omnivaleur-week{week}-{i}-{n}'
     shutil.copy(f'{R}/{n}-final.mp4', f'{out}/{base}.mp4')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{R}/{n}-final.mp4', '-vf', 'scale=540:-2', '-c:v', 'libx264', '-crf', '28', '-preset', 'slow', '-c:a', 'aac', '-b:a', '96k', f'{R}/{n}-small.mp4'], check=True)
     small[n] = f'{R}/{n}-small.mp4'
-    cap, tags, yt = META[n]
+    cap, tags, yt = META.get(n) or (v['caption'], v['tags'], v['yt_title'])
     open(f'{out}/{base}.txt', 'w').write(f"""Titel ({v['title']}), YouTube: {yt}
 
 Bijschrift:
@@ -31,9 +34,9 @@ Hashtags: {tags}
 
 Pijnpunt: {v['pain']} | Vorm: {v['form']} | Hook: {v['hook']} | CTA: {v['cta']}
 Plaatsmoment: {WHEN}
-Hypothese: zie docs/social-video-leerlog.md (02-12-2026 avond). Vul na plaatsen docs/social-video-metingen.csv (video_id w49-3d-{n}).
-Muziek: {v['track']['title']} ({v['track']['source']}).
-Taal: Engels, ondertitels ingebakken. Stem: synthetisch (ElevenLabs): zet het label voor gegenereerde stem aan als het platform erom vraagt.
+Hypothese: {v.get('hypothese') or 'zie leerlog'}. Vul na plaatsen docs/social-video-metingen{'-nl' if NL else ''}.csv (video_id w{week}-3d-{n}).
+Muziek: {v.get('track', {}).get('title', '?')} ({v.get('track', {}).get('source', '?')}).
+Taal: {'Nederlands' if NL else 'Engels'}, ondertitels ingebakken. Stem: synthetisch (ElevenLabs): zet het label voor gegenereerde stem aan als het platform erom vraagt.
 """)
 print('map', out, os.listdir(out))
 if '--mail' in sys.argv:

@@ -143,6 +143,7 @@ def main():
     for soort, c in plan: md.append(f"- **{soort}**: " + ', '.join(f'{f}={v}' for f, v in c.items() if v))
     out = '\n'.join(md); print(out)
     if '--schrijf' in sys.argv:
-        open(os.path.join(os.path.dirname(pad), 'social-video-trends.md'), 'w').write(out + '\n'); print('\ngeschreven: docs/social-video-trends.md')
+        doel = 'social-video-trends-nl.md' if pad.endswith('-nl.csv') else 'social-video-trends.md'  # NL eigen bestand (03-12-2026)
+        open(os.path.join(os.path.dirname(pad), doel), 'w').write(out + '\n'); print(f'\ngeschreven: docs/{doel}')
 
 if __name__ == '__main__': main()

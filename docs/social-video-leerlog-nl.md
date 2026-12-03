@@ -3,6 +3,10 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## 03-12-2026: NL volgt nu de Engelse routine volledig
+Daniel: beide lijnen dezelfde nieuwste regels en skills. Vanaf nu de 3D-reseller-stijl (skill `cartoon-3d-short`), één stem per video, 7 per week, zelf inplannen.
+De dialoog- en poppenspelstijl hieronder is vervallen. Eerste NL-cijfers (via Schedchie): YouTube 1.439 / 734 / 405, Instagram ~125, TikTok 0; korter deed beter.
+
 ## Keuze van Daniel, 26-11-2026
 Hij plant 4, 5 en 6 in en vond die het leukst (alle drie de dialoog- en grapvideo's boven de vertaalde ronde 1). Inspiratieaccounts voor de komende weken: nuri.sse, renno.app, semigenius, eventueel unecessaryideas (zie routine). Nog niet bekeken, dat is de eerste taak van de run van 03-12 naast het meten.
 

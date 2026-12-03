@@ -11,7 +11,8 @@ Sinds 03-12-2026 (30-dagenplan, `docs/social-30-dagenplan.md`, Daniel: "ja, bouw
 -> `upload_media` met `url` -> `schedule_post`, daarna `social_upload.py opruimen`. Instellingen zoals de vorige posts: YouTube public, Made for kids NEE, categorie 27;
 TikTok privacy null en contentvermelding eigen merk aan; geen AI-labels (cartoon, geen realistische AI-beelden), Pinterest bord 1113092932843699289. Plaatstijd 16:00.
 
-De Nederlandse routine (`social-videos-nl.md`, donderdag) blijft zoals hij is tot Daniel zegt dat hij ook naar deze stijl moet.
+De Nederlandse routine (`social-videos-nl.md`, donderdag) volgt sinds 03-12-2026 deze routine volledig (Daniel: "allebei dezelfde nieuwste regels en skills").
+Verander je hier iets aan stijl, pijplijn of regels, dan geldt het ook voor NL; zet alleen wat echt NL-specifiek is in `social-videos-nl.md`.
 
 ## Wat Daniel toestond
 - Groei bijsturen waar dat nodig is (onderwerp, hoek, openingszin, tempo, vorm, plaatstijd).
