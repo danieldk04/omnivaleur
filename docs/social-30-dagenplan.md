@@ -132,13 +132,13 @@ identiteit.
 
 ## 5. De Nederlandse lijn (Danieldevs, Instagram, TikTok, YouTube), sinds 03-12-2026
 Zelfde plan, zelfde ritme: 7 video's per week (donderdagroutine `docs/routines/social-videos-nl.md`), Claude plant zelf in, Daniel krijgt
-zijn NL-taak in hetzelfde dagbericht van 09:00. Plaatstijd 18:00. Begin: de reeks van donderdag 10-12 (vrijdag 11 t/m donderdag 17 dec).
-- Week A (11-17 dec): TikTok afwisselend met de hand (4) en via Schedchie (3); Instagram en YouTube via Schedchie. Lengte 15-22 s.
-  Uitslag 19-12: weergaven na 48 uur op TikTok, met de hand tegenover Schedchie. Meer dan 50 met de hand en 0 via Schedchie: TikTok NL
+zijn NL-taak in hetzelfde dagbericht van 09:00. Plaatstijd 18:00. Begin: de reeks van donderdag 03-12 (vrijdag 4 t/m donderdag 10 dec; de geplande run van 03-12 stopte na 3 minuten, Daniel startte hem opnieuw).
+- Week A (4-10 dec): TikTok afwisselend met de hand (4) en via Schedchie (3); Instagram en YouTube via Schedchie. Lengte 15-22 s.
+  Uitslag 12-12: weergaven na 48 uur op TikTok, met de hand tegenover Schedchie. Meer dan 50 met de hand en 0 via Schedchie: TikTok NL
   voortaan met de hand.
-- Week B (18-24 dec): de stem. Helft huidige stemmen, helft een echte Nederlandse stem (of Daniels eigen stem). Meten: kijktijd en weergaven op YouTube.
-- Week C (25-31 dec): zonder reclame tegenover met reclame, zoals Engels week 4.
-- 1-2 jan: rapport samen met de Engelse lijn: welke lijn en welke platforms blijven.
+- Week B (11-17 dec): de stem. Helft huidige stemmen, helft een echte Nederlandse stem (of Daniels eigen stem). Meten: kijktijd en weergaven op YouTube.
+- Week C (18-24 dec): zonder reclame tegenover met reclame, zoals Engels week 4.
+- 25 dec - 2 jan: de winnaar van A-C herhalen; 1-2 jan rapport samen met de Engelse lijn: welke lijn en welke platforms blijven.
 Beginstand 03-12 (eerste ronde, via Schedchie): YouTube 1.439 / 734 / 405, Instagram 127 / 129 / 123, TikTok 0 / 0 / 0.
 
 ### Logboek NL

@@ -20604,7 +20604,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Taak revaleur-domeinoverdracht-dagelijks staat uit (ook `aan: false` in schema.json). Volgende stap Revaleur: zone in Cloudflare op "Active" controleren; registrar-overdracht naar Cloudflare zelf is niet nodig.
 
 ## 03-12-2026: NL-lijn (Danieldevs) volgt hetzelfde 30-dagenplan (Claude, opdracht Daniel)
-- Routine `omnivaleur-social-videos-nl` (donderdag): nu 7 video's per week, Claude plant zelf in via Schedchie (18:00); TikTok NL volgt een test met de hand tegenover Schedchie vanaf de reeks van 10-12. Plan deel 5 in `docs/social-30-dagenplan.md`.
+- Routine `omnivaleur-social-videos-nl` (donderdag): nu 7 video's per week, Claude plant zelf in via Schedchie (18:00); TikTok NL volgt een test met de hand tegenover Schedchie vanaf de reeks van 03-12 (4-10 dec). Plan deel 5 in `docs/social-30-dagenplan.md`.
 - Het dagbericht van 09:00 bevat nu de Engelse en de Nederlandse taak samen (`social_dagbericht.py plan --lijn NL`).
 - Meting 03-12: NL-YouTube via Schedchie 1.439 / 734 / 405 weergaven, Instagram ~125, TikTok 0 bij alle drie. Plaatsen via Schedchie werkt dus op YouTube; TikTok blijft de verdachte. Korter (20 s) deed het beste.
 - Advies voor NL (hypothese): een echte Nederlandse stem of Daniels eigen stem testen; deel-zin in het Nederlands; 15-22 s.
