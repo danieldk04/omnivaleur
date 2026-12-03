@@ -231,7 +231,8 @@ async def afmelden(request: Request):
     if not sku:
         raise HTTPException(400, "sku ontbreekt")
     db = get_db()
-    db.table("producten").update({"status": "verkocht"}).eq("sku", sku).eq("status", "beschikbaar").execute()
+    # Ook een verborgen artikel (net in Omnivaleur afgemeld) wordt verkocht: dan toont de site het eerlijk.
+    db.table("producten").update({"status": "verkocht"}).eq("sku", sku).in_("status", ["beschikbaar", "verborgen"]).execute()
     koppeling.bouw_site_opnieuw()
     return {"ok": True}
 

@@ -16,7 +16,7 @@ from backend.platforms import get_platform
 # Vinted staat hier bewust NIET meer in (Daniel, 09-10-2026): wat de verkoper in
 # Omnivaleur intikt gaat exact zo naar Vinted. Alleen wie zelf "vertaal naar het
 # Engels" aanzet krijgt een vertaling; zie taal_van_platform en vinted_taal.
-_ENGLISH_PLATFORMS = {"shopify", "etsy"}
+_ENGLISH_PLATFORMS = {"shopify", "etsy", "revaleur"}
 # marktplaats/2dehands require Dutch — user now enters English, so translate EN→NL.
 # eBay ook (15-09-2026): we plaatsen op ebay.nl en verzenden alleen binnen
 # Nederland, dus de koper zoekt in het Nederlands. Engels stond er sinds de eerste
@@ -810,11 +810,11 @@ def localiseer_sync(item: dict, platform: str) -> dict:
     taal = taal_van_platform(platform, item.get("user_id"))
     if not taal:
         return item
-    if _al_in_doeltaal(item, taal) and platform != "shopify":
+    if _al_in_doeltaal(item, taal) and platform not in ("shopify", "revaleur"):
         return {**item, TAAL_VELD: taal}
     brand = item.get("brand") or None
     # Shopify-only override — Vinted/eBay keep the item's own translated title.
-    manual_title = (item.get("shopify_title") or "").strip() if platform == "shopify" else ""
+    manual_title = (item.get("shopify_title") or "").strip() if platform in ("shopify", "revaleur") else ""
     try:
         title = manual_title or _vertaal(item.get("title", ""), taal, brand)
         desc = _vertaal(item.get("description", ""), taal, brand)
@@ -863,11 +863,11 @@ async def localize_item_for_platform(item: dict, platform: str) -> dict:
     taal = taal_van_platform(platform, item.get("user_id"))
     if not taal:
         return item
-    if _al_in_doeltaal(item, taal) and platform != "shopify":
+    if _al_in_doeltaal(item, taal) and platform not in ("shopify", "revaleur"):
         return {**item, TAAL_VELD: taal}
     brand = item.get("brand") or None
     # Shopify-only override — Vinted/eBay keep the item's own translated title.
-    manual_title = (item.get("shopify_title") or "").strip() if platform == "shopify" else ""
+    manual_title = (item.get("shopify_title") or "").strip() if platform in ("shopify", "revaleur") else ""
     try:
         if manual_title:
             title = manual_title
@@ -889,9 +889,9 @@ async def localize_item_for_platform(item: dict, platform: str) -> dict:
 EXTENSION_PLATFORMS = {"marktplaats", "2dehands", "vinted", "facebook"}
 _KANAALNAAM_VERKOCHT = {"marktplaats": "Marktplaats", "2dehands": "2dehands", "vinted": "Vinted",
                         "facebook": "Facebook", "ebay": "eBay", "shopify": "Shopify",
-                        "woocommerce": "WooCommerce"}
+                        "woocommerce": "WooCommerce", "revaleur": "Revaleur"}
 # Platforms handled server-side via official API
-API_PLATFORMS = {"ebay", "shopify", "woocommerce", "etsy"}
+API_PLATFORMS = {"ebay", "shopify", "woocommerce", "etsy", "revaleur"}
 # Built in the backend but NOT yet released — surfaced as "Coming soon" in the UI
 # and refused by publish_to_platforms so nothing half-lists. Etsy's platform code
 # exists (backend/platforms/etsy.py) but the flow isn't finished/tested.
@@ -1943,6 +1943,8 @@ async def publish_to_platforms(item_id: str, platforms: list[str], user_id: str)
         "shopify": "price_shopify",
         "woocommerce": "price_woocommerce",
         "etsy": "price_etsy",
+        # Revaleur is de opvolger van de Shopify-winkel: zelfde webshopprijs.
+        "revaleur": "price_shopify",
     }
 
     # De vaste tekst van deze verkoper, onder élke advertentie op élk kanaal.
@@ -1958,7 +1960,7 @@ async def publish_to_platforms(item_id: str, platforms: list[str], user_id: str)
         else:
             base = item
         manual_title = (item.get("shopify_title") or "").strip()
-        if platform == "shopify" and manual_title:
+        if platform in ("shopify", "revaleur") and manual_title:
             base = {**base, "title": manual_title}
         price_field = _PLATFORM_PRICE_FIELD.get(platform)
         if price_field and base.get(price_field):
@@ -4099,7 +4101,7 @@ async def _delist_one(listing: dict):
 #   vinted       — queued as an extension edit job.
 # Marktplaats, 2dehands and Facebook have no edit automation at all yet, so
 # they are reported as "unsupported" rather than silently skipped.
-_PRICE_SYNC_API = {"ebay", "shopify", "woocommerce"}
+_PRICE_SYNC_API = {"ebay", "shopify", "woocommerce", "revaleur"}
 _PRICE_SYNC_EXTENSION = {"vinted"}
 # Marktplaats en 2dehands hebben geen API: de extensie opent het wijzigformulier
 # van het zoekertje en zet de prijs (02-11-2026, Toon). Eén opdracht per
@@ -4256,6 +4258,7 @@ _PLATFORM_PRICE_FIELD_GLOBAL = {
     "shopify": "price_shopify",
     "woocommerce": "price_woocommerce",
     "etsy": "price_etsy",
+    "revaleur": "price_shopify",
 }
 
 

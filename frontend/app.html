@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=f4b704c39e"></script>
+<script src="/i18n.js?v=c3b384f91f"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -4818,9 +4818,9 @@ function smartMissingBadgeHoofd(item) {
   const n = Object.keys(missingByPlatform).length;
   return chip('#fbe9c6', '#7b4800', '⚠', `Missing data for ${n} platform${n !== 1 ? 's' : ''}`, fullTip);
 }
-const PLATFORM_LABELS = { marktplaats: 'Marktplaats', '2dehands': '2dehands', ebay: 'eBay', etsy: 'Etsy', shopify: 'Shopify', woocommerce: 'WooCommerce', vinted: 'Vinted', facebook: 'Facebook Marketplace' };
-const PLATFORM_DOMAINS = { marktplaats: 'marktplaats.nl', '2dehands': '2dehands.be', vinted: 'vinted.nl', facebook: 'facebook.com', ebay: 'ebay.com', etsy: 'etsy.com', shopify: 'shopify.com', woocommerce: 'woocommerce.com' };
-const PLATFORM_EMOJI_FALLBACK = { marktplaats: '', '2dehands': '', vinted: '', facebook: '', ebay: '', etsy: '', shopify: '', woocommerce: '' };
+const PLATFORM_LABELS = { marktplaats: 'Marktplaats', '2dehands': '2dehands', ebay: 'eBay', etsy: 'Etsy', shopify: 'Shopify', woocommerce: 'WooCommerce', vinted: 'Vinted', facebook: 'Facebook Marketplace', revaleur: 'Revaleur' };
+const PLATFORM_DOMAINS = { marktplaats: 'marktplaats.nl', '2dehands': '2dehands.be', vinted: 'vinted.nl', facebook: 'facebook.com', ebay: 'ebay.com', etsy: 'etsy.com', shopify: 'shopify.com', woocommerce: 'woocommerce.com', revaleur: 'revaleur.com' };
+const PLATFORM_EMOJI_FALLBACK = { marktplaats: '', '2dehands': '', vinted: '', facebook: '', ebay: '', etsy: '', shopify: '', woocommerce: '', revaleur: '' };
 // Real platform logos via Google's favicon service (no local asset hosting needed) —
 // falls back to the old emoji if the favicon fails to load (offline, blocked, etc).
 // Platforms whose favicon the Google service can't resolve (Facebook blocks it,
@@ -6556,6 +6556,12 @@ async function _loadAllNu(opties = {}) {
     if (state.etsyToegang) {
       if (!PLATFORMS.includes('etsy')) PLATFORMS.push('etsy');
       API_PLATFORMS_FE.add('etsy');
+    }
+    // Revaleur (revaleur.com) is Daniels eigen winkel: alleen een kanaal voor het account
+    // dat hem gekoppeld heeft (de server zet die koppeling, er is geen Connect-knop).
+    if (state.connected.includes('revaleur')) {
+      if (!PLATFORMS.includes('revaleur')) PLATFORMS.push('revaleur');
+      API_PLATFORMS_FE.add('revaleur');
     }
   }
   // De eigen voorkeur moet binnen zijn vóór er iets wordt ingedeeld, anders
@@ -8483,6 +8489,7 @@ function renderPlatforms() {
     { id: 'etsy', label: 'Etsy', type: 'api', icon: platIcon('etsy', 20) },
     { id: 'shopify', label: 'Shopify', type: 'api', icon: platIcon('shopify', 20) },
     { id: 'woocommerce', label: 'WooCommerce', type: 'api', icon: platIcon('woocommerce', 20) },
+    ...(state.connected.includes('revaleur') ? [{ id: 'revaleur', label: 'Revaleur', type: 'api', icon: platIcon('revaleur', 20) }] : []),
   ];
   const html = items.map(p => {
     const ok = state.connected.includes(p.id);

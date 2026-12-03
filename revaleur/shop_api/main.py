@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .checkout import router
+from .plaatsen import router as plaats_router
 from .config import settings
 
 app = FastAPI(title="Revaleur shop API", docs_url=None, redoc_url=None)
@@ -13,3 +14,4 @@ app.add_middleware(
     allow_methods=["POST", "GET"], allow_headers=["*"],
 )
 app.include_router(router, prefix="/api")
+app.include_router(plaats_router, prefix="/api")

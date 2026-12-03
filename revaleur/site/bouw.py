@@ -307,7 +307,7 @@ def kaart(p, taal, nr):
         koop = f'<s>{euro(p["retail"], taal)}</s>' + koop
     badge = "" if p["beschikbaar"] else f'<span class="badge uit">{esc(t("Sold"))}</span>'
     return (f'<a class="kaart" href="{pr}/products/{p["handle"]}" data-merk="{esc(p["merk"])}" data-prijs="{p["prijs"]}" data-nr="{nr}">'
-            f'<div class="foto"><img loading="lazy" src="{esc(foto)}&width=600" alt="{esc(p["titel"])}" width="600" height="800">{badge}</div>'
+            f'<div class="foto"><img loading="lazy" src="{esc(_foto(foto, 600)) if foto else ""}" alt="{esc(p["titel"])}" width="600" height="800">{badge}</div>'
             f'<div class="merk">{esc(p["merk"])}</div><div class="tit">{esc(p["titel"])}</div><div class="prijs">{koop}</div></a>')
 
 

@@ -68,3 +68,27 @@ async def meld_aan_revaleur(db, item_id: str, sold_on_platform: str) -> bool:
     except Exception as e:  # noqa: BLE001
         logger.error("[revaleur-koppeling] Revaleur niet bereikt voor sku %s: %s", rij.data[0]["sku"], e)
         return False
+
+
+async def naar_revaleur(pad: str, data: dict) -> dict:
+    """Ondertekend bericht van Omnivaleur naar de Revaleur-winkel (Revaleur als kanaal: plaatsen, verbergen, prijs,
+    status). Gooit met een leesbare melding als het niet lukt, zodat het dashboard de fout bij het kanaal toont."""
+    import httpx
+    if not (settings.revaleur_api_url and settings.revaleur_koppeling_geheim):
+        raise RuntimeError("The connection to revaleur.com is not set up on the server.")
+    body = json.dumps(data).encode()
+    handtekening = hmac.new(settings.revaleur_koppeling_geheim.encode(), body, hashlib.sha256).hexdigest()
+    try:
+        async with httpx.AsyncClient(timeout=30) as c:
+            r = await c.post(settings.revaleur_api_url.rstrip("/") + "/api/revaleur/koppeling/" + pad, content=body,
+                             headers={"X-Revaleur-Signature": handtekening, "Content-Type": "application/json"})
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(f"revaleur.com could not be reached ({type(e).__name__}). Nothing changed there; try again.")
+    if r.status_code >= 300:
+        try:
+            reden = r.json().get("detail") or r.text[:200]
+        except ValueError:
+            reden = r.text[:200]
+        logger.error("[revaleur-koppeling] %s weigerde (%s): %s", pad, r.status_code, reden)
+        raise RuntimeError(f"revaleur.com refused this ({r.status_code}): {reden}")
+    return r.json()

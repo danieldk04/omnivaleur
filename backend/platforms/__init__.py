@@ -4,6 +4,7 @@ from backend.platforms.ebay import EbayPlatform
 from backend.platforms.etsy import EtsyPlatform
 from backend.platforms.shopify import ShopifyPlatform
 from backend.platforms.woocommerce import WooCommercePlatform
+from backend.platforms.revaleur import RevaleurPlatform
 
 PLATFORM_REGISTRY = {
     "vinted": VintedPlatform(),
@@ -13,6 +14,7 @@ PLATFORM_REGISTRY = {
     "etsy": EtsyPlatform(),
     "shopify": ShopifyPlatform(),
     "woocommerce": WooCommercePlatform(),
+    "revaleur": RevaleurPlatform(),
 }
 
 
