@@ -1,6 +1,17 @@
 {
   "queue": [
     {
+      "keyword": "Omnivaleur vs FLUF Connect: vergelijking en alternatief voor Marktplaats en Vinted verkopers",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-fluf-connect",
+      "nl_slug": "omnivaleur-vs-fluf-vergelijking",
+      "status": "pending",
+      "priority": 0,
+      "opmerking": "03-12-2026 prioriteit 1 (opdracht Daniel/Heidi): FLUF Connect is de enige echte Europese rivaal. Feiten in backend/content/concurrent_feiten.py."
+    },
+    {
       "keyword": "marktplaats to vinted crosslisting 2026",
       "region": "nl",
       "pillar": "A",

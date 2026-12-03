@@ -380,6 +380,11 @@ def _build_prompt(
     ) or "(no competitor data available — write from platform expertise)"
     questions_block = "\n".join(f"- {q}" for q in research.get("questions") or []) or "(none found)"
 
+    # Geverifieerde feiten over de genoemde concurrent (03-12-2026, FLUF): alleen
+    # voor vergelijkingen, en alleen als we er feiten van hebben gelezen.
+    from backend.content.concurrent_feiten import feitenblok
+    concurrent_feiten = feitenblok(f"{keyword} {slug}") if pillar == "C" else ""
+
     # Lengte volgt de top 3: 15% langer dan de langste, binnen 1400-2600. Een vaste
     # 1400 verloor van concurrenten met 3000 woorden en was overdreven tegen 600.
     min_words = min(2600, max(1400, int((research.get("max_words") or 0) * 1.15)))
@@ -425,6 +430,7 @@ PILLAR C SPECIAL RULES (competitor comparison page): Be scrupulously honest and 
 {_refresh_block(refresh_context)}
 COMPETITOR RESEARCH (top 3 organic results for this keyword, their heading structure):
 {competitors_summary}
+{concurrent_feiten}
 
 Already-covered subtopics across those top 3 (do not just repeat these — find the content gap, i.e. what {CURRENT_YEAR} platform rules, limits, updates or reseller pain points they are missing):
 {research.get('covered_subtopics') or '(none found)'}
