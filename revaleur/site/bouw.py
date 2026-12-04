@@ -133,6 +133,34 @@ def tekst_naar_html(t):
 MAATTABEL_EN = ("Size chart and measurements\n Every item at Revaleur is measured by hand. The measurements are in the pictures of each product: usually chest width (armpit to armpit), length and sleeve length, in centimetres.\n"
                 " Vintage fits differently from modern clothing and the size on the label says little. Lay a garment that fits you well next to the photo and compare the measurements before you buy.\n"
                 " Not sure? Email info@revaleur.com with the item name and we will gladly help.")
+# Zoekmachinegegevens van de Shopify-winkel per pad (seo_uit_shopify.py): zelfde titel en omschrijving = ranking blijft.
+_seo = SITE / "seo_shopify.json"
+SEO = json.loads(_seo.read_text()) if _seo.exists() else {}
+LOGO_OG = DOMEIN + "/assets/logo.jpg"
+NL_WOORDEN = {"Grey": "Grijze", "Blue": "Blauwe", "Navy": "Marineblauwe", "Black": "Zwarte", "White": "Witte", "Red": "Rode",
+              "Green": "Groene", "Dark Green": "Donkergroene", "Light Blue": "Lichtblauwe", "Brown": "Bruine", "Beige": "Beige",
+              "Pink": "Roze", "Purple": "Paarse", "Yellow": "Gele", "Orange": "Oranje", "Burgundy": "Bordeauxrode",
+              "Men": "Heren", "Women": "Dames", "Boys": "Jongens", "Girls": "Meisjes", "Very Good": "Zeer Goede staat",
+              "Good": "Goede staat", "New with tags": "Nieuw met labels", "New With Tags": "Nieuw met labels", "New": "Nieuw"}
+
+
+def nl_titel(titel):
+    """Producttitel in het NL zoals Shopify die vertaalde ("Grey ... - Men XL - Very Good" -> "Grijze ... - Heren XL - Zeer Goede staat")."""
+    delen = [d.strip() for d in titel.split(" - ")]
+    if delen:
+        for en, nl in sorted(NL_WOORDEN.items(), key=lambda x: -len(x[0])):
+            if delen[0].startswith(en + " "):
+                delen[0] = nl + delen[0][len(en):]
+                break
+    for i, d in enumerate(delen[1:], 1):
+        w = d.split(" ", 1)
+        if w[0] in NL_WOORDEN:
+            delen[i] = NL_WOORDEN[w[0]] + (" " + w[1] if len(w) > 1 else "")
+        elif d in NL_WOORDEN:
+            delen[i] = NL_WOORDEN[d]
+    return " - ".join(delen)
+
+
 PAGINA_NL = {}
 _pn = SITE / "pagina_nl.json"
 if _pn.exists():
@@ -304,7 +332,7 @@ if(sf){var uit=document.getElementById('statusuit'),T=JSON.parse(sf.dataset.t);
 """
 
 
-def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra=""):
+def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra="", og_type="website"):
     nl = DOMEIN + "/nl" + (pad if pad != "/" else "")
     en = DOMEIN + (pad if pad != "/" else "/")
     t = Tx(taal)
@@ -314,7 +342,10 @@ def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra=
         hreflang = (f'<link rel="alternate" hreflang="en" href="{en}">'
                     f'<link rel="alternate" hreflang="nl" href="{nl}">'
                     f'<link rel="alternate" hreflang="x-default" href="{en}">')
-    ogimg = f'<meta property="og:image" content="{esc(og)}">' if og else ""
+    ogimg = (f'<meta property="og:image" content="{esc(og or LOGO_OG)}"><meta property="og:type" content="{og_type}">'
+             f'<meta property="og:url" content="{kanon}"><meta property="og:site_name" content="Revaleur">'
+             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(titel)}">'
+             f'<meta name="twitter:description" content="{esc(omschr)}">')
     return (f'<!doctype html><html lang="{taal}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(titel)}</title><meta name="description" content="{esc(omschr)}">'
@@ -385,14 +416,39 @@ def toestemming_sjabloon(taal):
             f'<button class="knop" id="tk-ja">{esc(ja)}</button><button class="knop rand" id="tk-nee">{esc(nee)}</button></div></div></template>')
 
 
-def pagina(taal, pad, cat, titel, omschr, body, og=None, extra="", hreflang=True):
-    return (head(titel, omschr, pad, taal, None if hreflang else False, og=og, extra=extra) + "<body>" + kop(taal, pad, cat) + body + voet(taal) + "")
+ORGANISATIE = {"@context": "https://schema.org", "@type": "Organization", "name": "Revaleur", "url": DOMEIN + "/",
+               "logo": LOGO_OG, "email": MAIL, "sameAs": ["https://www.instagram.com/revaleur_official/", "https://www.youtube.com/@revaleur",
+                                                         "https://www.tiktok.com/@revaleur", "https://nl.pinterest.com/Revaleur/"]}
+
+
+def _ld(obj):
+    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+
+
+def kruimels(taal, pad, titel):
+    pr = pre(taal)
+    items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": DOMEIN + (pr or "/")}]
+    if pad != "/":
+        items.append({"@type": "ListItem", "position": 2, "name": titel.split(" – ")[0].split(" | ")[0], "item": DOMEIN + pr + pad})
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+
+
+def pagina(taal, pad, cat, titel, omschr, body, og=None, extra="", hreflang=True, og_type="website"):
+    vol = (pre(taal) + (pad if pad != "/" else "")) or "/"
+    if SEO.get(vol, {}).get("title"):          # exact wat Shopify toonde
+        titel = SEO[vol]["title"]
+        omschr = SEO[vol].get("description") or omschr
+    extra = _ld(ORGANISATIE) + _ld(kruimels(taal, pad, titel)) + extra
+    return (head(titel, omschr, pad, taal, None if hreflang else False, og=og, extra=extra, og_type=og_type)
+            + "<body>" + kop(taal, pad, cat) + body + voet(taal) + "")
 
 
 # ---------------------------------------------------------------- onderdelen
 def kaart(p, taal, nr):
     t = Tx(taal)
     pr = pre(taal)
+    if taal == "nl":
+        p = {**p, "titel": SEO.get(f'/nl/products/{p["handle"]}', {}).get("h1") or nl_titel(p["titel"])}
     foto = p["fotos"][0]["src"] if p["fotos"] else ""
     koop = f'<span class="nu">{euro(p["prijs"], taal)}</span>'
     if p["retail"] and p["retail"] > p["prijs"]:
@@ -410,6 +466,9 @@ def _foto(src, b):
 def productpagina(p, taal, cat):
     t = Tx(taal)
     pr = pre(taal)
+    if taal == "nl":
+        s = SEO.get(f'/nl/products/{p["handle"]}', {})
+        p = {**p, "titel": s.get("h1") or nl_titel(p["titel"]), "beschrijving": s.get("body") or p["beschrijving"]}
     f = p["fotos"]
     thumbs = "".join(f'<img class="{"aan" if i == 0 else ""}" src="{esc(_foto(x["src"], 160))}" data-groot="{esc(_foto(x["src"], 1200))}" alt="" loading="lazy" width="160" height="160">'
                      for i, x in enumerate(f))
@@ -439,8 +498,11 @@ def productpagina(p, taal, cat):
             f'<details><summary>{esc(t("Shipping"))}</summary><p>{esc(t("Free shipping to NL & BE"))} · EU €3,95 · International €4,95 · {esc(t("Free from €100"))}</p></details>'
             f'<details><summary>{esc(t("Returns"))}</summary><p>{esc(t("14 days return policy"))}. <a href="{pr}/policies/refund-policy">{esc(t("Refund policy"))}</a></p></details></div>'
             f'</div></div></div>')
-    return pagina(taal, f'/products/{p["handle"]}', cat, f'{p["titel"]} – Revaleur', p["tekst"][:155], body,
-                  og=f[0]["src"] if f else None, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>')
+    omschr = (f'Ontdek {p["titel"]} bij Revaleur: authentiek vintage designer, duurzaam geproduceerd, slechts {euro(p["prijs"], taal)}!'
+              if taal == "nl" else
+              f'Discover {p["titel"]} at Revaleur: authentic vintage designer, sustainably sourced, only {euro(p["prijs"], taal)}!')
+    return pagina(taal, f'/products/{p["handle"]}', cat, f'{p["titel"]} - Revaleur', omschr, body,
+                  og=f[0]["src"] if f else None, extra=_ld(ld), og_type="product")
 
 
 def collectiepagina(c, prods, taal, cat):
@@ -452,7 +514,10 @@ def collectiepagina(c, prods, taal, cat):
     body = (f'<div class="wrap"><h1>{esc(c["titel"])}</h1><div class="filters"><select id="merkfilter" class="veld">{opties}</select>'
             f'<select id="sorteer" class="veld"><option value="nieuw">{esc(t("Newest"))}</option><option value="laag">{esc(t("Price: low to high"))}</option><option value="hoog">{esc(t("Price: high to low"))}</option></select>'
             f'<span><b id="telling">{len(prods)}</b> {esc(t("products"))}</span></div><div class="raster" id="raster">{kaarten}</div></div>')
-    return pagina(taal, f'/collections/{c["handle"]}', cat, f'{c["titel"]} | Revaleur', f'{c["titel"]} – authentic vintage designer clothing', body)
+    og = prods[-1]["fotos"][0]["src"] if prods and prods[-1]["fotos"] else None
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": c["titel"], "url": f'{DOMEIN}{pr}/collections/{c["handle"]}'}
+    return pagina(taal, f'/collections/{c["handle"]}', cat, f'{c["titel"]} | Revaleur', f'{c["titel"]} – authentic vintage designer clothing', body,
+                  og=og, extra=_ld(ld))
 
 
 def home(cat, taal):
@@ -465,7 +530,14 @@ def home(cat, taal):
             f'<div class="wrap"><h2 style="text-align:center;margin-top:36px">{esc(t("Our latest products, live now"))}</h2>'
             f'<div class="raster">{"".join(kaart(p, taal, i) for i, p in enumerate(nieuw))}</div></div>')
     titel = "Revaleur | Authentieke Vintage Designer Kleding" if taal == "nl" else "Revaleur | Authentic Vintage Designer Clothing"
-    return pagina(taal, "/", cat, titel, t("Vintage designer fashion for a timeless wardrobe"), body)
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Revaleur", "url": DOMEIN + (pr or "/"),
+           "potentialAction": {"@type": "SearchAction", "target": f"{DOMEIN}{pr}/search?q={{search_term_string}}",
+                               "query-input": "required name=search_term_string"}},
+          {"@context": "https://schema.org", "@type": "MensClothingStore", "name": "Revaleur", "url": DOMEIN + "/", "image": LOGO_OG,
+           "email": MAIL, "telephone": "+31637455991", "priceRange": "€€",
+           "address": {"@type": "PostalAddress", "streetAddress": "Kleine Melanen 5", "postalCode": "4614 RG",
+                       "addressLocality": "Bergen op Zoom", "addressCountry": "NL"}}]
+    return pagina(taal, "/", cat, titel, t("Vintage designer fashion for a timeless wardrobe"), body, extra="".join(_ld(x) for x in ld))
 
 
 def tekstpagina(titel, tekst, taal, cat, pad, omschr=""):
@@ -527,11 +599,12 @@ def _blog(a, taal):
 def artikel(a, taal, cat):
     titel, inhoud, omschr = _blog(a, taal)
     return pagina(taal, f'/blogs/news/{a["handle"]}', cat, f'{titel} – Revaleur', omschr,
-                  f'<div class="inhoud"><h1>{esc(titel)}</h1><small>{a["datum"]}</small>{inhoud}</div>', og=a.get("beeld") or None)
+                  f'<div class="inhoud"><h1>{esc(titel)}</h1><small>{a["datum"]}</small>{inhoud}</div>', og=a.get("beeld") or None, og_type="article")
 
 
 def _kort(h):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h)))[:155]
+    h = re.sub(r"<(style|script)[^>]*>.*?</\1>", " ", h or "", flags=re.S | re.I)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()[:155]
 
 
 def statuspagina(taal, cat, retour=False):
@@ -578,9 +651,11 @@ def faq_pagina(taal, cat):
 
 # ---------------------------------------------------------------- hoofd
 def schrijf(dist, pad, inhoud):
-    f = dist / pad.lstrip("/")
-    if pad.endswith("/") or not Path(pad).suffix:
-        f = f / "index.html" if not pad.endswith(".html") else f
+    """/a/b/ wordt a/b.html: Cloudflare Pages serveert die als /a/b, zonder slash en zonder doorverwijzing (zoals Shopify)."""
+    schoon = pad.strip("/")
+    f = dist / (f"{schoon}.html" if schoon else "index.html")
+    if Path(pad).suffix and not pad.endswith("/"):
+        f = dist / pad.lstrip("/")
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(inhoud, encoding="utf-8")
 
