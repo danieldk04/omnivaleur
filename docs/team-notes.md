@@ -20770,3 +20770,10 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Extra bron: 20 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py` (bordspellen, modeltreinen, typemachines, golf, zilver, stoffen, kringloop enz.). Ronde "auto 04-12b": 80 zoekopdrachten, +15 webshops (extra_leads 563 naar 578; 5 Shopify, 7 WooCommerce). Een paar verkopen mogelijk vooral nieuw (spelhuis.be, modeltreinshop.nl, vangelderenstoffen.nl); het filter is niet aangescherpt. Kopie `~/.omnivaleur/backups/extra_leads-voor-ronde-auto-04-12b.json`.
 - Koude-mailronde: dagelijks gedraaid (03-12 elke twee uur tot 18:32 UTC, geplande run 04-12 06:56 UTC loopt), geen gat, geen seintje nodig.
 - 04-12 middag: OMGEZET. revaleur.com en www draaien op de eigen site (Cloudflare Pages), mail ongemoeid, 778/782 oude URL's 200. Merchant Center-feed van de eigen site toegevoegd (283 producten). Gevonden: Google Ads-account 467-261-9794 is opgeschort, daardoor staan er al geen Revaleur-producten op Google (los van de omzetting; bezwaar alleen door Daniel). Reviews (25, Judge.me-export van Daniel) op de homepage.
+
+## 04-12-2026: Onboarding nieuwe klanten (ochtend, Claude, geplande taak)
+- Vijf klanten, geen vrienden via een klant. Trechter 30 dagen per week (aangemeld > bevestigd > extensie > artikel > geplaatst): W49 4 > 3 > 2 > 2 > 0, W48 5 > 3 > 3 > 3 > 1.
+- NIEUW info@nikitabruidsmode.nl (771d4138, 10:58): extensie 1.0.439 draait, 0 artikelen, nog geen JouwWeb-koppeling. Daniel mailde 09:53, dus briefing, geen mailtje. Koppelen en Railway-vlag blijven Daniels stap (zie kopje JouwWeb hierboven).
+- CREATOR Charlotte (2baf64b0) en chriskeijsers (1f331225): geen extensie, 0 artikelen. Postvak was hier wel bereikbaar, dus het extensiemailtje van de middagronde is nu via onboarding_mail.py verstuurd (Charlotte zonder de 7-dagen-zin, ze is complimentary).
+- timothykuznecov88 (bfb46336) en gkhollander (135e5a72): staan op MP en Vinted, extensie stil (computer uit), niets veranderd, geen mailtje.
+- Geen codewijziging.
