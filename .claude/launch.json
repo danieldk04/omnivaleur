@@ -50,6 +50,18 @@
         "tests/onboarding-preview"
       ],
       "port": 3313
+    },
+    {
+      "name": "revaleur-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "revaleur/site/dist"
+      ],
+      "port": 8765
     }
   ]
 }

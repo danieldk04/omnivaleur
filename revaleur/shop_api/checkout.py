@@ -130,7 +130,7 @@ async def checkout(body: CheckoutIn):
             locale="nl" if body.taal == "nl" else "en",
             expires_at=int(time.time()) + RESERVERING_MINUTEN * 60,
             metadata={"bron": "revaleur", "product_ids": ",".join(ids), "taal": body.taal},
-            success_url=f"{site}{pre}/bedankt", cancel_url=f"{site}{pre}/cart",
+            success_url=f"{site}{pre}/bedankt?sessie={{CHECKOUT_SESSION_ID}}", cancel_url=f"{site}{pre}/cart",
             phone_number_collection={"enabled": True},
             adaptive_pricing={"enabled": False},      # altijd euro's, geen omrekenkosten voor de klant
             # Factuur automatisch. Margeregeling: GEEN btw-bedrag en geen Stripe Tax (automatic_tax blijft uit),
@@ -165,6 +165,10 @@ async def stripe_webhook(request: Request):
         if sessie.get("payment_status") != "paid":
             return {"wacht": True}           # iDEAL/bank: komt later als async_payment_succeeded
         verwerk_betaling(db, sessie)
+        return {"ok": True}
+    if ev["type"] == "charge.refunded":
+        from .nazorg import verwerk_stripe_terugbetaling
+        verwerk_stripe_terugbetaling(db, sessie)
         return {"ok": True}
     return {"genegeerd": True}
 
@@ -201,6 +205,13 @@ def verwerk_betaling(db, sessie: dict) -> None:
         "adres": adres, "land": adres.get("country"), "taal": (sessie.get("metadata") or {}).get("taal", "en"),
         "artikelen": regels, "subtotaal": round(totaal - verzend, 2), "verzendkosten": verzend, "totaal": totaal,
     }).execute().data[0]
+    # Extra velden (migratie 04-12-2026) apart, zodat een bestelling nooit verloren gaat als die kolommen nog ontbreken.
+    extra = {"payment_intent": sessie.get("payment_intent"), "telefoon": klant.get("phone")}
+    try:
+        db.table("bestellingen").update(extra).eq("id", rij["id"]).execute()
+        rij.update(extra)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("[revaleur] payment_intent/telefoon niet opgeslagen: %s", e)
     db.table("producten").update({"status": "verkocht"}).in_("id", ids).execute()
     # Eén sku is één fysiek stuk: een dubbele advertentie van hetzelfde stuk verdwijnt mee.
     db.table("producten").update({"status": "verkocht"}).in_("sku", [r["sku"] for r in regels if r["sku"]]).execute()
@@ -219,6 +230,12 @@ def verwerk_betaling(db, sessie: dict) -> None:
         db.table("bestellingen").update({"mail_bevestiging_op": _nu().isoformat()}).eq("id", rij["id"]).execute()
     except Exception as e:  # noqa: BLE001
         logger.error("[revaleur] bevestigingsmail voor bestelling %s mislukt: %s", rij["id"], e)
+    try:
+        from .mail import aan_daniel, bericht_daniel_bestelling
+        aan_daniel(*bericht_daniel_bestelling(rij, f"{settings.api_url.rstrip('/')}/api/revaleur/beheer"), antwoord_naar=rij.get("email"))
+        db.table("bestellingen").update({"mail_daniel_op": _nu().isoformat()}).eq("id", rij["id"]).execute()
+    except Exception as e:  # noqa: BLE001
+        logger.error("[revaleur] melding nieuwe bestelling %s aan Daniel mislukt: %s", rij["id"], e)
 
 
 @router.post("/koppeling/afmelden")

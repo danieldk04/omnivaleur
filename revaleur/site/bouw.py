@@ -20,6 +20,11 @@ ROOT = SITE.parent
 DOMEIN = "https://revaleur.com"
 API = "https://api-production-a52c044e.up.railway.app/api/revaleur"
 MAIL = "info@revaleur.com"
+# Wat Shopify in de <head> had (04-12-2026): verificaties, Google (Analytics + Ads), Klaviyo en Metricool.
+VERIFICATIE = {"google-site-verification": "OaBrz7NoJxEbFUlrEAdR6IiCqDc2_I4w2uJiJE9Mx_g",
+               "facebook-domain-verification": "r5u7jk9vyc2z41b3qzgm9bu1a5p6t6"}
+GA4, GOOGLE_ADS, KLAVIYO, METRICOOL = "G-66RFBFFDJ7", "AW-17809211600", "TxjW8B", "fd6a215bd33a3bb2d0a04ed3126ae9cb"
+INDEXNOW_SLEUTEL = "5a1a9832dc116285d385ab69ab0190cb"
 GOUD, ROOD, INKT = "#B89A50", "#E02229", "#121212"
 
 # ---------------------------------------------------------------- vertalingen
@@ -65,6 +70,28 @@ T = {
         "Professionally reviewed": "Professioneel gecontroleerd", "Saving 2,700 liters of water": "Bespaart 2.700 liter water",
         "Name": "Naam", "Email": "E-mail", "Phone number": "Telefoonnummer", "Comment": "Opmerking", "Send": "Verstuur",
         "Message sent": "Bericht verzonden",
+        "Thanks! Your message has been sent. I'll get back to you soon.": "Dank je! Je bericht is verstuurd. Je hoort snel van me.",
+        "Sending failed. Please email info@revaleur.com.": "Versturen lukte niet. Mail gerust naar info@revaleur.com.",
+        "Order status": "Bestelstatus", "Returns": "Retourneren", "Return an item": "Artikel retourneren",
+        "Order number": "Bestelnummer", "Email used for the order": "E-mailadres van de bestelling",
+        "Look up order": "Bestelling opzoeken", "Order not found. Check the number and email address.":
+            "Bestelling niet gevonden. Controleer het nummer en e-mailadres.",
+        "Paid": "Betaald", "Shipped": "Verzonden", "Delivered": "Bezorgd", "Refunded": "Terugbetaald",
+        "Partly refunded": "Deels terugbetaald", "Track your parcel": "Volg je pakket",
+        "Which items do you want to return?": "Welke artikelen wil je retourneren?", "Reason (optional)": "Reden (optioneel)",
+        "Register return": "Retour aanmelden",
+        "Your return is registered. You will get an email with the return address and return number.":
+            "Je retour is aangemeld. Je krijgt een mail met het retouradres en retournummer.",
+        "The 14-day return period for this order has ended.": "De retourtermijn van 14 dagen voor deze bestelling is voorbij.",
+        "Select at least one item.": "Kies minstens één artikel.",
+        "Something went wrong. Please email info@revaleur.com.": "Er ging iets mis. Mail gerust naar info@revaleur.com.",
+        "Fill in your order number (from your confirmation email) and email address to see the status of your order.":
+            "Vul je bestelnummer (uit je bevestigingsmail) en e-mailadres in om de status van je bestelling te zien.",
+        "You can return items within 14 days after delivery. Fill in your order number and email address, choose the items and you will get the return address by email. Return shipping is at your own cost; the refund follows within 5 business days after we receive the parcel.":
+            "Je kunt artikelen binnen 14 dagen na bezorging retourneren. Vul je bestelnummer en e-mailadres in, kies de artikelen en je krijgt het retouradres per mail. De retourzending is voor eigen rekening; de terugbetaling volgt binnen 5 werkdagen nadat het pakket binnen is.",
+        "This page doesn't exist (anymore). Perhaps the item has been sold: every piece is unique.":
+            "Deze pagina bestaat niet (meer). Misschien is het artikel verkocht: elk stuk is uniek.",
+        "See all products": "Bekijk alle producten", "Return possible until": "Retourneren kan tot",
     }
 }
 
@@ -106,6 +133,34 @@ def tekst_naar_html(t):
 MAATTABEL_EN = ("Size chart and measurements\n Every item at Revaleur is measured by hand. The measurements are in the pictures of each product: usually chest width (armpit to armpit), length and sleeve length, in centimetres.\n"
                 " Vintage fits differently from modern clothing and the size on the label says little. Lay a garment that fits you well next to the photo and compare the measurements before you buy.\n"
                 " Not sure? Email info@revaleur.com with the item name and we will gladly help.")
+# Zoekmachinegegevens van de Shopify-winkel per pad (seo_uit_shopify.py): zelfde titel en omschrijving = ranking blijft.
+_seo = SITE / "seo_shopify.json"
+SEO = json.loads(_seo.read_text()) if _seo.exists() else {}
+LOGO_OG = DOMEIN + "/assets/logo.jpg"
+NL_WOORDEN = {"Grey": "Grijze", "Blue": "Blauwe", "Navy": "Marineblauwe", "Black": "Zwarte", "White": "Witte", "Red": "Rode",
+              "Green": "Groene", "Dark Green": "Donkergroene", "Light Blue": "Lichtblauwe", "Brown": "Bruine", "Beige": "Beige",
+              "Pink": "Roze", "Purple": "Paarse", "Yellow": "Gele", "Orange": "Oranje", "Burgundy": "Bordeauxrode",
+              "Men": "Heren", "Women": "Dames", "Boys": "Jongens", "Girls": "Meisjes", "Very Good": "Zeer Goede staat",
+              "Good": "Goede staat", "New with tags": "Nieuw met labels", "New With Tags": "Nieuw met labels", "New": "Nieuw"}
+
+
+def nl_titel(titel):
+    """Producttitel in het NL zoals Shopify die vertaalde ("Grey ... - Men XL - Very Good" -> "Grijze ... - Heren XL - Zeer Goede staat")."""
+    delen = [d.strip() for d in titel.split(" - ")]
+    if delen:
+        for en, nl in sorted(NL_WOORDEN.items(), key=lambda x: -len(x[0])):
+            if delen[0].startswith(en + " "):
+                delen[0] = nl + delen[0][len(en):]
+                break
+    for i, d in enumerate(delen[1:], 1):
+        w = d.split(" ", 1)
+        if w[0] in NL_WOORDEN:
+            delen[i] = NL_WOORDEN[w[0]] + (" " + w[1] if len(w) > 1 else "")
+        elif d in NL_WOORDEN:
+            delen[i] = NL_WOORDEN[d]
+    return " - ".join(delen)
+
+
 PAGINA_NL = {}
 _pn = SITE / "pagina_nl.json"
 if _pn.exists():
@@ -154,7 +209,8 @@ h1,h2{text-transform:uppercase;letter-spacing:.02em;line-height:1.2}h1{font-size
 .inhoud{max-width:860px;margin:0 auto;padding:12px 20px 60px}.inhoud h2,.inhoud h3{margin-top:30px}
 footer{background:var(--grijs);margin-top:60px;padding:40px 0;font-size:14px}footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}footer a{display:block;text-decoration:none;margin:4px 0}footer .klein{grid-column:1/-1;opacity:.7;font-size:12px}
 .winkelmand table{width:100%;border-collapse:collapse}.winkelmand td{padding:14px 8px;border-bottom:1px solid var(--lijn);vertical-align:middle}.winkelmand td:first-child{width:96px}.winkelmand td img{width:80px;min-width:80px;aspect-ratio:1;object-fit:cover}
-.melding{background:#fdecea;color:#7a1b13;border-radius:8px;padding:12px 16px;margin:14px 0}
+#toestemming{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#fff;border:1px solid var(--lijn);border-radius:12px;padding:16px 18px;box-shadow:0 6px 30px rgba(0,0,0,.15);max-width:560px;margin:0 auto;font-size:14px}#toestemming .knoppen{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.kaartje{background:var(--grijs);border-radius:8px;padding:14px 18px;margin:14px 0}.melding{background:#fdecea;color:#7a1b13;border-radius:8px;padding:12px 16px;margin:14px 0}
 .zoek{display:none;background:#fff;border-bottom:1px solid var(--lijn);padding:12px 0}.zoek.aan{display:block}
 .pillen{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pillen a{border:1px solid var(--lijn);padding:7px 14px;border-radius:99px;text-decoration:none;font-size:13px}
 .taal a{font-weight:700;text-decoration:none}.taal a.huidig{text-decoration:underline}
@@ -226,12 +282,57 @@ if(wm){
     m.style.display='block';k.disabled=false;k.textContent=o})
   .catch(function(){m.textContent=wm.dataset.storing;m.style.display='block';k.disabled=false;k.textContent=o})};
 }
-if(document.getElementById('bedankt'))try{localStorage.removeItem(KEY)}catch(e){}
+// toestemming (zoals Shopify: Google Consent Mode, Klaviyo en Metricool pas na "Accepteren")
+var TK='revaleur_toestemming';
+function laadExtra(){var c=window.REVALEUR_CFG||{};
+ if(c.klaviyo&&!window._rvKl){window._rvKl=1;var k=document.createElement('script');k.async=1;k.src='https://static.klaviyo.com/onsite/js/'+c.klaviyo+'/klaviyo.js?company_id='+c.klaviyo;document.head.appendChild(k)}
+ if(c.metricool&&!window._rvMc){window._rvMc=1;new Image().src='https://tracker.metricool.com/c3po.jpg?hash='+c.metricool+'&url='+encodeURIComponent(location.href)+'&ref='+encodeURIComponent(document.referrer)}}
+function toestaan(ja){try{localStorage.setItem(TK,ja?'ja':'nee')}catch(e){}
+ var v=ja?'granted':'denied';gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});if(ja)laadExtra();
+ var b=document.getElementById('toestemming');if(b)b.remove()}
+var keuze=null;try{keuze=localStorage.getItem(TK)}catch(e){}
+if(keuze==='ja')toestaan(true);else if(keuze!=='nee'){var tb=document.getElementById('toestemming-sjabloon');if(tb){document.body.insertAdjacentHTML('beforeend',tb.innerHTML);
+ document.getElementById('tk-ja').onclick=function(){toestaan(true)};document.getElementById('tk-nee').onclick=function(){toestaan(false)}}}
+var bt=document.getElementById('bedankt');
+if(bt){var mand=get();if(mand.length&&window.gtag){var w=mand.reduce(function(a,x){return a+x.p},0);
+  gtag('event','purchase',{transaction_id:new URLSearchParams(location.search).get('sessie')||String(Date.now()),value:w,currency:'EUR',
+   items:mand.map(function(x){return{item_id:x.id,item_name:x.t,price:x.p,quantity:1}})});
+  gtag('event','conversion',{send_to:(window.REVALEUR_CFG||{}).ads,value:w,currency:'EUR'})}
+ try{localStorage.removeItem(KEY)}catch(e){}}
+// formulieren: contact, bestelstatus, retour (API op Railway)
+function post(pad,body){return fetch(API+pad,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,s:r.status,j:j}})})}
+function veld(f,n){var e=f.querySelector('[name='+n+']');return e?e.value.trim():''}
+var cf=document.getElementById('contactform');
+if(cf)cf.onsubmit=function(e){e.preventDefault();var m=document.getElementById('contactmelding'),k=cf.querySelector('button');k.disabled=true;
+ post('/contact',{naam:veld(cf,'naam'),email:veld(cf,'email'),bericht:veld(cf,'bericht'),website:veld(cf,'website'),taal:NL?'nl':'en'})
+ .then(function(r){m.textContent=r.ok?cf.dataset.ok:cf.dataset.fout;m.style.display='block';if(r.ok)cf.reset();k.disabled=false})
+ .catch(function(){m.textContent=cf.dataset.fout;m.style.display='block';k.disabled=false})};
+var sf=document.getElementById('statusform');
+if(sf){var uit=document.getElementById('statusuit'),T=JSON.parse(sf.dataset.t);
+ var eur=function(x){var s=Number(x).toFixed(2);return '€'+(NL?s.replace('.',','):s)};
+ var dag=function(s){return s?new Date(s).toLocaleDateString(NL?'nl-NL':'en-GB'):''};
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ sf.onsubmit=function(e){e.preventDefault();var nr=veld(sf,'nummer'),em=veld(sf,'email');uit.innerHTML=T.bezig;
+  post('/bestelling-status',{nummer:nr,email:em}).then(function(r){if(!r.ok){uit.innerHTML='<p class="melding">'+T.nietgevonden+'</p>';return}
+   var b=r.j,st={betaald:T.betaald,verzonden:T.verzonden,afgeleverd:T.bezorgd,terugbetaald:T.terug,deels_terugbetaald:T.deels}[b.status]||b.status;
+   var h='<div class="kaartje"><p><b>#'+b.nummer+'</b> · '+esc(st)+'</p><p>'+T.betaald+': '+dag(b.betaald_op)+(b.verzonden_op?'<br>'+T.verzonden+': '+dag(b.verzonden_op):'')+(b.afgeleverd_op?'<br>'+T.bezorgd+': '+dag(b.afgeleverd_op):'')+'</p>'
+    +(b.tracking_url?'<p><a class="knop" href="'+esc(b.tracking_url)+'" target="_blank" rel="noopener">'+T.volg+'</a></p>':'')
+    +(b.terugbetaald>0?'<p>'+T.terug+': '+eur(b.terugbetaald)+'</p>':'')+'<ul>'+b.artikelen.map(function(a){return '<li>'+esc(a.titel)+' ('+eur(a.prijs)+')</li>'}).join('')+'</ul></div>';
+   if(sf.dataset.retour){if(!b.retour_open){h+='<p class="melding">'+T.termijn+'</p>'}else{
+    var kan=b.artikelen.filter(function(a){return a.retour_mogelijk});
+    h+='<form id="retourform"><p><b>'+T.welke+'</b></p>'+kan.map(function(a){return '<label style="display:block;margin:6px 0"><input type="checkbox" value="'+esc(a.product_id)+'"> '+esc(a.titel)+'</label>'}).join('')
+     +'<textarea class="veld" name="reden" rows="3" placeholder="'+T.reden+'" style="width:100%;margin:10px 0"></textarea><button class="knop">'+T.aanmelden+'</button><p class="melding" id="retourmelding" style="display:none"></p><p><small>'+T.tot+' '+dag(b.retour_tot)+'</small></p></form>'}}
+   uit.innerHTML=h;var rf=document.getElementById('retourform');
+   if(rf)rf.onsubmit=function(e){e.preventDefault();var ids=[].slice.call(rf.querySelectorAll('input:checked')).map(function(x){return x.value}),rm=document.getElementById('retourmelding');
+    if(!ids.length){rm.textContent=T.kies;rm.style.display='block';return}
+    post('/retour',{nummer:nr,email:em,product_ids:ids,reden:veld(rf,'reden')}).then(function(r){
+     if(r.ok){rf.innerHTML='<p class="kaartje">'+T.gelukt+'</p>'}else{rm.textContent=r.s===409?T.termijn:T.fout;rm.style.display='block'}})}
+  }).catch(function(){uit.innerHTML='<p class="melding">'+T.fout+'</p>'})}}
 })();
 """
 
 
-def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra=""):
+def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra="", og_type="website"):
     nl = DOMEIN + "/nl" + (pad if pad != "/" else "")
     en = DOMEIN + (pad if pad != "/" else "/")
     t = Tx(taal)
@@ -241,13 +342,21 @@ def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra=
         hreflang = (f'<link rel="alternate" hreflang="en" href="{en}">'
                     f'<link rel="alternate" hreflang="nl" href="{nl}">'
                     f'<link rel="alternate" hreflang="x-default" href="{en}">')
-    ogimg = f'<meta property="og:image" content="{esc(og)}">' if og else ""
+    ogimg = (f'<meta property="og:image" content="{esc(og or LOGO_OG)}"><meta property="og:type" content="{og_type}">'
+             f'<meta property="og:url" content="{kanon}"><meta property="og:site_name" content="Revaleur">'
+             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(titel)}">'
+             f'<meta name="twitter:description" content="{esc(omschr)}">')
     return (f'<!doctype html><html lang="{taal}"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(titel)}</title><meta name="description" content="{esc(omschr)}">'
             f'<link rel="canonical" href="{kanon}">{hreflang}'
             f'<meta property="og:title" content="{esc(titel)}"><meta property="og:description" content="{esc(omschr)}">{ogimg}'
             f'<link rel="icon" href="/assets/logo.jpg"><link rel="preload" href="/assets/m500.woff2" as="font" type="font/woff2" crossorigin>'
+            + "".join(f'<meta name="{k}" content="{v}">' for k, v in VERIFICATIE.items())
+            + f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}'
+              f'gtag("consent","default",{{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500}});'
+              f'gtag("js",new Date());gtag("config","{GA4}");gtag("config","{GOOGLE_ADS}");</script>'
+              f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>'
             f'<style>{CSS}</style>{extra}</head>')
 
 
@@ -288,19 +397,58 @@ def voet(taal):
             f'<div><strong>{esc(t("Policies"))}</strong><a href="{p}/policies/shipping-policy">{esc(t("Shipping policy"))}</a><a href="{p}/policies/refund-policy">{esc(t("Refund policy"))}</a>'
             f'<a href="{p}/policies/terms-of-service">{esc(t("Terms of service"))}</a><a href="{p}/policies/privacy-policy">{esc(t("Privacy policy"))}</a></div>'
             f'<div><strong>Revaleur</strong><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a><a href="{p}/blogs/news">{esc(t("Blog"))}</a><a href="{p}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a></div>'
-            f'<div><strong>{esc(t("Contact us"))}</strong><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a><a href="mailto:{MAIL}">{MAIL}</a></div>'
+            f'<div><strong>{esc(t("Contact us"))}</strong><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a><a href="{p}/pages/order-status">{esc(t("Order status"))}</a><a href="{p}/pages/returns">{esc(t("Return an item"))}</a><a href="mailto:{MAIL}">{MAIL}</a></div>'
             f'<div class="klein">© {date.today().year} Revaleur · Kleine Melanen 5, 4614 RG Bergen op Zoom · KvK 86792423 · {"Btw-nr" if taal == "nl" else "VAT"} NL004117227B97 · +31 6 3745 5991</div></div></footer>'
-            f'<script>window.REVALEUR_API="{API}";</script><script>{JS}</script></body></html>')
+            + toestemming_sjabloon(taal)
+            + f'<script>window.REVALEUR_API="{API}";window.REVALEUR_CFG={{klaviyo:"{KLAVIYO}",metricool:"{METRICOOL}",ads:"{GOOGLE_ADS}"}};</script><script>{JS}</script></body></html>')
 
 
-def pagina(taal, pad, cat, titel, omschr, body, og=None, extra="", hreflang=True):
-    return (head(titel, omschr, pad, taal, None if hreflang else False, og=og, extra=extra) + "<body>" + kop(taal, pad, cat) + body + voet(taal) + "")
+def toestemming_sjabloon(taal):
+    p = pre(taal)
+    if taal == "nl":
+        tekst, ja, nee, beleid = ("We gebruiken cookies voor statistieken, advertenties en de nieuwsbrief. Kies je weigeren, dan werkt de winkel gewoon.",
+                                  "Accepteren", "Weigeren", "Privacybeleid")
+    else:
+        tekst, ja, nee, beleid = ("We use cookies for statistics, ads and our newsletter. If you decline, the shop works just the same.",
+                                  "Accept", "Decline", "Privacy policy")
+    return (f'<template id="toestemming-sjabloon"><div id="toestemming" role="dialog" aria-live="polite"><div>{esc(tekst)} '
+            f'<a href="{p}/policies/privacy-policy">{esc(beleid)}</a></div><div class="knoppen">'
+            f'<button class="knop" id="tk-ja">{esc(ja)}</button><button class="knop rand" id="tk-nee">{esc(nee)}</button></div></div></template>')
+
+
+ORGANISATIE = {"@context": "https://schema.org", "@type": "Organization", "name": "Revaleur", "url": DOMEIN + "/",
+               "logo": LOGO_OG, "email": MAIL, "sameAs": ["https://www.instagram.com/revaleur_official/", "https://www.youtube.com/@revaleur",
+                                                         "https://www.tiktok.com/@revaleur", "https://nl.pinterest.com/Revaleur/"]}
+
+
+def _ld(obj):
+    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+
+
+def kruimels(taal, pad, titel):
+    pr = pre(taal)
+    items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": DOMEIN + (pr or "/")}]
+    if pad != "/":
+        items.append({"@type": "ListItem", "position": 2, "name": titel.split(" – ")[0].split(" | ")[0], "item": DOMEIN + pr + pad})
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+
+
+def pagina(taal, pad, cat, titel, omschr, body, og=None, extra="", hreflang=True, og_type="website"):
+    vol = (pre(taal) + (pad if pad != "/" else "")) or "/"
+    if SEO.get(vol, {}).get("title"):          # exact wat Shopify toonde
+        titel = SEO[vol]["title"]
+        omschr = SEO[vol].get("description") or omschr
+    extra = _ld(ORGANISATIE) + _ld(kruimels(taal, pad, titel)) + extra
+    return (head(titel, omschr, pad, taal, None if hreflang else False, og=og, extra=extra, og_type=og_type)
+            + "<body>" + kop(taal, pad, cat) + body + voet(taal) + "")
 
 
 # ---------------------------------------------------------------- onderdelen
 def kaart(p, taal, nr):
     t = Tx(taal)
     pr = pre(taal)
+    if taal == "nl":
+        p = {**p, "titel": SEO.get(f'/nl/products/{p["handle"]}', {}).get("h1") or nl_titel(p["titel"])}
     foto = p["fotos"][0]["src"] if p["fotos"] else ""
     koop = f'<span class="nu">{euro(p["prijs"], taal)}</span>'
     if p["retail"] and p["retail"] > p["prijs"]:
@@ -318,6 +466,9 @@ def _foto(src, b):
 def productpagina(p, taal, cat):
     t = Tx(taal)
     pr = pre(taal)
+    if taal == "nl":
+        s = SEO.get(f'/nl/products/{p["handle"]}', {})
+        p = {**p, "titel": s.get("h1") or nl_titel(p["titel"]), "beschrijving": s.get("body") or p["beschrijving"]}
     f = p["fotos"]
     thumbs = "".join(f'<img class="{"aan" if i == 0 else ""}" src="{esc(_foto(x["src"], 160))}" data-groot="{esc(_foto(x["src"], 1200))}" alt="" loading="lazy" width="160" height="160">'
                      for i, x in enumerate(f))
@@ -347,8 +498,11 @@ def productpagina(p, taal, cat):
             f'<details><summary>{esc(t("Shipping"))}</summary><p>{esc(t("Free shipping to NL & BE"))} · EU €3,95 · International €4,95 · {esc(t("Free from €100"))}</p></details>'
             f'<details><summary>{esc(t("Returns"))}</summary><p>{esc(t("14 days return policy"))}. <a href="{pr}/policies/refund-policy">{esc(t("Refund policy"))}</a></p></details></div>'
             f'</div></div></div>')
-    return pagina(taal, f'/products/{p["handle"]}', cat, f'{p["titel"]} – Revaleur', p["tekst"][:155], body,
-                  og=f[0]["src"] if f else None, extra=f'<script type="application/ld+json">{json.dumps(ld)}</script>')
+    omschr = (f'Ontdek {p["titel"]} bij Revaleur: authentiek vintage designer, duurzaam geproduceerd, slechts {euro(p["prijs"], taal)}!'
+              if taal == "nl" else
+              f'Discover {p["titel"]} at Revaleur: authentic vintage designer, sustainably sourced, only {euro(p["prijs"], taal)}!')
+    return pagina(taal, f'/products/{p["handle"]}', cat, f'{p["titel"]} - Revaleur', omschr, body,
+                  og=f[0]["src"] if f else None, extra=_ld(ld), og_type="product")
 
 
 def collectiepagina(c, prods, taal, cat):
@@ -360,7 +514,10 @@ def collectiepagina(c, prods, taal, cat):
     body = (f'<div class="wrap"><h1>{esc(c["titel"])}</h1><div class="filters"><select id="merkfilter" class="veld">{opties}</select>'
             f'<select id="sorteer" class="veld"><option value="nieuw">{esc(t("Newest"))}</option><option value="laag">{esc(t("Price: low to high"))}</option><option value="hoog">{esc(t("Price: high to low"))}</option></select>'
             f'<span><b id="telling">{len(prods)}</b> {esc(t("products"))}</span></div><div class="raster" id="raster">{kaarten}</div></div>')
-    return pagina(taal, f'/collections/{c["handle"]}', cat, f'{c["titel"]} | Revaleur', f'{c["titel"]} – authentic vintage designer clothing', body)
+    og = prods[-1]["fotos"][0]["src"] if prods and prods[-1]["fotos"] else None
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": c["titel"], "url": f'{DOMEIN}{pr}/collections/{c["handle"]}'}
+    return pagina(taal, f'/collections/{c["handle"]}', cat, f'{c["titel"]} | Revaleur', f'{c["titel"]} – authentic vintage designer clothing', body,
+                  og=og, extra=_ld(ld))
 
 
 def home(cat, taal):
@@ -373,7 +530,14 @@ def home(cat, taal):
             f'<div class="wrap"><h2 style="text-align:center;margin-top:36px">{esc(t("Our latest products, live now"))}</h2>'
             f'<div class="raster">{"".join(kaart(p, taal, i) for i, p in enumerate(nieuw))}</div></div>')
     titel = "Revaleur | Authentieke Vintage Designer Kleding" if taal == "nl" else "Revaleur | Authentic Vintage Designer Clothing"
-    return pagina(taal, "/", cat, titel, t("Vintage designer fashion for a timeless wardrobe"), body)
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Revaleur", "url": DOMEIN + (pr or "/"),
+           "potentialAction": {"@type": "SearchAction", "target": f"{DOMEIN}{pr}/search?q={{search_term_string}}",
+                               "query-input": "required name=search_term_string"}},
+          {"@context": "https://schema.org", "@type": "MensClothingStore", "name": "Revaleur", "url": DOMEIN + "/", "image": LOGO_OG,
+           "email": MAIL, "telephone": "+31637455991", "priceRange": "€€",
+           "address": {"@type": "PostalAddress", "streetAddress": "Kleine Melanen 5", "postalCode": "4614 RG",
+                       "addressLocality": "Bergen op Zoom", "addressCountry": "NL"}}]
+    return pagina(taal, "/", cat, titel, t("Vintage designer fashion for a timeless wardrobe"), body, extra="".join(_ld(x) for x in ld))
 
 
 def tekstpagina(titel, tekst, taal, cat, pad, omschr=""):
@@ -420,35 +584,78 @@ def bedankt(taal, cat):
 def blogindex(taal, cat):
     t = Tx(taal)
     pr = pre(taal)
-    li = "".join(f'<li style="margin:14px 0"><a href="{pr}/blogs/news/{a["handle"]}"><b>{esc(a["titel"])}</b></a><br><small>{a["datum"]}</small></li>'
+    li = "".join(f'<li style="margin:14px 0"><a href="{pr}/blogs/news/{a["handle"]}"><b>{esc(_blog(a, taal)[0])}</b></a><br><small>{a["datum"]}</small></li>'
                  for a in sorted(cat["artikelen"], key=lambda a: a["datum"], reverse=True))
     return pagina(taal, "/blogs/news", cat, "News – Revaleur", "Revaleur news", f'<div class="inhoud"><h1>{esc(t("News"))}</h1><ul style="list-style:none;padding:0">{li}</ul></div>')
 
 
+def _blog(a, taal):
+    """(titel, html, omschrijving) in de taal van de pagina; zonder NL-vertaling de Engelse tekst (zoals Shopify)."""
+    if taal == "nl" and a.get("html_nl"):
+        return a.get("titel_nl") or a["titel"], a["html_nl"], a.get("beschrijving_nl") or _kort(a["html_nl"])
+    return a["titel"], a.get("html") or "", a.get("beschrijving") or _kort(a.get("html") or "")
+
+
 def artikel(a, taal, cat):
-    return pagina(taal, f'/blogs/news/{a["handle"]}', cat, f'{a["titel"]} – Revaleur', _kort(a["html"]),
-                  f'<div class="inhoud"><h1>{esc(a["titel"])}</h1><small>{a["datum"]}</small>{a["html"]}</div>')
+    titel, inhoud, omschr = _blog(a, taal)
+    return pagina(taal, f'/blogs/news/{a["handle"]}', cat, f'{titel} – Revaleur', omschr,
+                  f'<div class="inhoud"><h1>{esc(titel)}</h1><small>{a["datum"]}</small>{inhoud}</div>', og=a.get("beeld") or None, og_type="article")
 
 
 def _kort(h):
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h)))[:155]
+    h = re.sub(r"<(style|script)[^>]*>.*?</\1>", " ", h or "", flags=re.S | re.I)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()[:155]
+
+
+def statuspagina(taal, cat, retour=False):
+    t = Tx(taal)
+    teksten = {"bezig": t("Checking…"), "nietgevonden": t("Order not found. Check the number and email address."),
+               "betaald": t("Paid"), "verzonden": t("Shipped"), "bezorgd": t("Delivered"), "terug": t("Refunded"),
+               "deels": t("Partly refunded"), "volg": t("Track your parcel"), "termijn": t("The 14-day return period for this order has ended."),
+               "welke": t("Which items do you want to return?"), "reden": t("Reason (optional)"), "aanmelden": t("Register return"),
+               "gelukt": t("Your return is registered. You will get an email with the return address and return number."),
+               "kies": t("Select at least one item."), "fout": t("Something went wrong. Please email info@revaleur.com."),
+               "tot": t("Return possible until")}
+    titel = t("Return an item") if retour else t("Order status")
+    uitleg = (t("You can return items within 14 days after delivery. Fill in your order number and email address, choose the items and you will get the return address by email. Return shipping is at your own cost; the refund follows within 5 business days after we receive the parcel.")
+              if retour else t("Fill in your order number (from your confirmation email) and email address to see the status of your order."))
+    body = (f'<div class="inhoud"><h1>{esc(titel)}</h1><p>{esc(uitleg)}</p>'
+            f'<form id="statusform" data-t="{esc(json.dumps(teksten, ensure_ascii=False))}"{" data-retour=1" if retour else ""} style="display:grid;gap:10px;max-width:520px">'
+            f'<input class="veld" name="nummer" placeholder="{esc(t("Order number"))}" required inputmode="numeric">'
+            f'<input class="veld" type="email" name="email" placeholder="{esc(t("Email used for the order"))}" required>'
+            f'<button class="knop">{esc(t("Look up order"))}</button></form><div id="statusuit"></div>'
+            + (f'<p style="margin-top:30px"><a href="{pre(taal)}/policies/refund-policy">{esc(t("Refund policy"))}</a></p>' if retour else "") + '</div>')
+    pad = "/pages/returns" if retour else "/pages/order-status"
+    return pagina(taal, pad, cat, f'{titel} – Revaleur', uitleg[:155], body)
+
+
+def niet_gevonden(taal, cat):
+    t = Tx(taal)
+    body = (f'<div class="inhoud" style="text-align:center"><h1>{esc(t("Page not found"))}</h1>'
+            f'<p>{esc(t("This page doesn\'t exist (anymore). Perhaps the item has been sold: every piece is unique."))}</p>'
+            f'<p><a class="knop" href="{pre(taal)}/collections/all">{esc(t("See all products"))}</a></p></div>')
+    return pagina(taal, "/404", cat, f'{t("Page not found")} – Revaleur', "", body, hreflang=False)
 
 
 def faq_pagina(taal, cat):
     t = Tx(taal)
     tekst = PAGINA_NL.get("contact-us", "") if taal == "nl" else lees_beleid("pages_contact-us")
-    vorm = (f'<form action="mailto:{MAIL}" method="post" enctype="text/plain" style="display:grid;gap:10px;max-width:520px">'
+    vorm = (f'<form id="contactform" data-ok="{esc(t("Thanks! Your message has been sent. I\'ll get back to you soon."))}" data-fout="{esc(t("Sending failed. Please email info@revaleur.com."))}" style="display:grid;gap:10px;max-width:520px">'
             f'<input class="veld" name="naam" placeholder="{esc(t("Name"))}"><input class="veld" type="email" name="email" placeholder="{esc(t("Email"))}" required>'
-            f'<textarea class="veld" name="bericht" rows="5" placeholder="{esc(t("Comment"))}"></textarea><button class="knop">{esc(t("Send"))}</button></form>')
+            f'<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'
+            f'<textarea class="veld" name="bericht" rows="5" placeholder="{esc(t("Comment"))}" required></textarea><button class="knop">{esc(t("Send"))}</button>'
+            f'<p class="melding" id="contactmelding" style="display:none"></p></form>')
     body = f'<div class="inhoud"><h1>{esc(t("Contact us"))}</h1><p>{MAIL}</p>{vorm}<hr style="margin:30px 0">{tekst_naar_html(tekst.split("Frequently Asked Questions",1)[-1] if taal == "en" else tekst)}</div>'
     return pagina(taal, "/pages/contact-us", cat, f'{t("Contact us")} – Revaleur', "", body)
 
 
 # ---------------------------------------------------------------- hoofd
 def schrijf(dist, pad, inhoud):
-    f = dist / pad.lstrip("/")
-    if pad.endswith("/") or not Path(pad).suffix:
-        f = f / "index.html" if not pad.endswith(".html") else f
+    """/a/b/ wordt a/b.html: Cloudflare Pages serveert die als /a/b, zonder slash en zonder doorverwijzing (zoals Shopify)."""
+    schoon = pad.strip("/")
+    f = dist / (f"{schoon}.html" if schoon else "index.html")
+    if Path(pad).suffix and not pad.endswith("/"):
+        f = dist / pad.lstrip("/")
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(inhoud, encoding="utf-8")
 
@@ -496,6 +703,11 @@ def bouw(dist: Path = SITE / "dist"):
         schrijf(dist, f"{pr}/cart/", winkelmand(taal, cat))
         schrijf(dist, f"{pr}/search/", zoekpagina(taal, cat))
         schrijf(dist, f"{pr}/bedankt/", bedankt(taal, cat))
+        schrijf(dist, f"{pr}/pages/order-status/", statuspagina(taal, cat))
+        schrijf(dist, f"{pr}/pages/returns/", statuspagina(taal, cat, retour=True))
+        urls.append(f"{pr}/pages/returns")
+        # Cloudflare Pages toont de dichtstbijzijnde 404.html met status 404 (zonder dit bestand: de homepage met 200)
+        (dist / pr.lstrip("/") / "404.html").write_text(niet_gevonden(taal, cat), encoding="utf-8")
     # zoekindex, sitemap, robots, headers
     idx = [{"h": p["handle"], "t": p["titel"], "m": p["merk"], "y": p["type"], "i": _foto(p["fotos"][0]["src"], 600) if p["fotos"] else "",
             "p": euro(p["prijs"], "en")} for p in cat["producten"] if p["beschikbaar"]]
@@ -518,10 +730,17 @@ def bouw(dist: Path = SITE / "dist"):
         f"<link>{DOMEIN}</link><description>Vintage designer clothing</description>{items}</channel></rss>", encoding="utf-8")
     sm = "".join(f"<url><loc>{DOMEIN}{u if u != '/' else '/'}</loc></url>" for u in urls)
     (dist / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    (dist / f"{INDEXNOW_SLEUTEL}.txt").write_text(INDEXNOW_SLEUTEL)   # IndexNow (Bing): de blogmachine meldt nieuwe artikelen aan
     (dist / "robots.txt").write_text(f"User-agent: *\nDisallow: /cart\nDisallow: /nl/cart\nDisallow: /search\nDisallow: /nl/search\nDisallow: /bedankt\nSitemap: {DOMEIN}/sitemap.xml\n")
     (dist / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
     oud = "".join(f"{pr}/products/{van} {pr}/products/{naar} 301\n" for van, naar in cat.get("omleidingen", {}).items() for pr in ("", "/nl"))
-    (dist / "_redirects").write_text(oud + "/collections/*/products/* /products/:splat 301\n/nl/collections/*/products/* /nl/products/:splat 301\n")
+    # Shopify had vertaalde collectienamen in het NL en eigen pagina's; zelfde bestemming als de Engelse.
+    nl_col = {"jassen-vesten": "outerwear", "broeken": "trousers", "polos-shirts": "tops-shirts", "truien-sweaters": "jumpers-sweaters-1", "schoenen": "shoes"}
+    vast = "".join(f"/nl/collections/{van} /nl/collections/{naar} 301\n" for van, naar in nl_col.items())
+    vast += ("/pages/data-sharing-opt-out /policies/privacy-policy 301\n/nl/pages/data-sharing-opt-out /nl/policies/privacy-policy 301\n"
+             "/account /pages/order-status 302\n/account/* /pages/order-status 302\n/nl/account /nl/pages/order-status 302\n/nl/account/* /nl/pages/order-status 302\n"
+             "/blogs/news.atom /blogs/news 301\n/blogs /blogs/news 301\n/nl/blogs /nl/blogs/news 301\n")
+    (dist / "_redirects").write_text(oud + vast + "/collections/*/products/* /products/:splat 301\n/nl/collections/*/products/* /nl/products/:splat 301\n")
     return len(urls)
 
 

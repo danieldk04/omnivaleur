@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Revaleur beheer</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#f6f6f4;color:#111}
+header{background:#111;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:980px;margin:0 auto;padding:16px}
+.kaart{background:#fff;border-radius:10px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.label{font-size:12px;padding:2px 8px;border-radius:99px;background:#eee}
+.betaald{background:#fff3c4}.verzonden{background:#d7ecff}.afgeleverd{background:#d9f5dd}.terugbetaald,.deels_terugbetaald{background:#f3d9d9}
+button{border:0;border-radius:6px;padding:8px 12px;background:#111;color:#fff;cursor:pointer}button.licht{background:#e7e7e7;color:#111}
+input,select{padding:8px;border:1px solid #ccc;border-radius:6px}
+small{color:#666}h2{margin:22px 0 4px}.fout{color:#b00020}
+nav button{margin-right:6px}
+</style></head><body>
+<header><b>Revaleur beheer</b><span id="stand"></span></header>
+<main>
+<div id="login" class="kaart" hidden><p>Plak je beheersleutel (staat in de overdracht van Revaleur):</p>
+<div class="rij"><input id="sleutel" type="password" style="flex:1"><button onclick="bewaar()">Openen</button></div></div>
+<div id="app" hidden>
+<nav><button onclick="filter='open';toon()">Te verzenden</button><button class="licht" onclick="filter='retour';toon()">Retouren</button><button class="licht" onclick="filter='alles';toon()">Alle bestellingen</button></nav>
+<div id="lijst"></div></div>
+<p id="melding" class="fout"></p>
+</main>
+<script>
+const API=location.pathname.replace(/\/beheer\/?$/,'');
+let S=localStorage.getItem('rv_beheer')||new URLSearchParams(location.hash.slice(1)).get('sleutel')||'',data=null,filter='open';
+if(location.hash){history.replaceState(null,'',location.pathname)}
+function bewaar(){S=document.getElementById('sleutel').value.trim();laad()}
+async function vraag(pad,body){const r=await fetch(API+pad,{method:body?'POST':'GET',headers:{'X-Beheer-Sleutel':S,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail||r.status));return j}
+async function laad(){try{data=await vraag('/beheer/bestellingen');localStorage.setItem('rv_beheer',S);
+ document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;toon()}
+ catch(e){document.getElementById('login').hidden=false;document.getElementById('app').hidden=true;if(S)melding('Sleutel klopt niet of de server is niet bereikbaar: '+e.message)}}
+function melding(t){document.getElementById('melding').textContent=t||''}
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=x=>'€'+Number(x||0).toFixed(2).replace('.',',');const dag=s=>s?new Date(s).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'}):'';
+function adres(b){const a=b.adres||{};return [b.naam,a.line1,a.line2,(a.postal_code||'')+' '+(a.city||''),a.country].filter(Boolean).map(e).join('<br>')}
+function kaart(b){const open=Number(b.totaal)-Number(b.terugbetaald||0);
+ return `<div class="kaart"><div class="rij"><b>#${b.nummer}</b><span class="label ${e(b.status)}">${e(b.status)}</span><small>${dag(b.betaald_op)}</small><span style="margin-left:auto"><b>${eur(b.totaal)}</b>${Number(b.terugbetaald)>0?' <small>(terug: '+eur(b.terugbetaald)+')</small>':''}</span></div>
+ <ul>${(b.artikelen||[]).map(a=>`<li>${e(a.titel)} <small>sku ${e(a.sku)} · ${eur(a.prijs)}</small></li>`).join('')}</ul>
+ <div class="rij" style="align-items:flex-start;gap:24px"><div>${adres(b)}<br><small>${e(b.email)} ${e(b.telefoon)}</small></div>
+ <div>${b.track_trace?`Track & trace: <b>${e(b.track_trace)}</b> (${e(b.vervoerder||'postnl')})<br>`:''}${b.verzonden_op?'<small>verzonden '+dag(b.verzonden_op)+'</small><br>':''}${b.afgeleverd_op?'<small>bezorgd '+dag(b.afgeleverd_op)+'</small>':''}</div></div>
+ <div class="rij" style="margin-top:10px">${b.status==='betaald'?`<input id="tt-${b.id}" placeholder="Track & trace (3S...)"><select id="vv-${b.id}"><option>postnl</option><option>dhl</option><option>dpd</option><option>ups</option></select><button onclick="verzonden('${b.id}')">Verzonden, mail klant</button>`:''}
+ ${b.status==='verzonden'?`<button class="licht" onclick="actie('/beheer/bestelling/${b.id}/afgeleverd','Bezorgd gezet, klant gemaild')">Bezorgd (PostNL gaat vanzelf)</button>`:''}
+ ${open>0.004?`<button class="licht" onclick="terug('${b.id}',${open.toFixed(2)})">Terugbetalen…</button>`:''}</div></div>`}
+function retourKaart(r){const b=(data.bestellingen||[]).find(x=>x.id===r.bestelling_id)||{};const art=(b.artikelen||[]).filter(a=>r.product_ids.includes(a.product_id));
+ return `<div class="kaart"><div class="rij"><b>R${r.nummer}</b><span class="label">${e(r.status)}</span><small>bestelling #${e(b.nummer)} · ${dag(r.created_at)}</small>${r.bedrag?'<span style="margin-left:auto">'+eur(r.bedrag)+' terugbetaald</span>':''}</div>
+ <ul>${art.map(a=>`<li>${e(a.titel)} <small>sku ${e(a.sku)}</small></li>`).join('')}</ul><small>Reden: ${e(r.reden||'-')} · ${e(b.naam)} &lt;${e(b.email)}&gt;</small>
+ ${r.status==='aangevraagd'?`<div class="rij" style="margin-top:10px"><button onclick="actie('/beheer/retour/${r.id}/ontvangen','Terugbetaald en klant gemaild. Zet het artikel opnieuw te koop via Omnivaleur als je wilt.','Pakket binnen en in orde? Dan wordt nu terugbetaald.')">Ontvangen, terugbetalen</button><button class="licht" onclick="actie('/beheer/retour/${r.id}/afwijzen','Afgewezen (geen mail; mail de klant zelf waarom).','Retour afwijzen?')">Afwijzen</button></div>`:''}</div>`}
+function toon(){const B=data.bestellingen||[],R=data.retouren||[];const nOpen=B.filter(b=>b.status==='betaald').length,nR=R.filter(r=>r.status==='aangevraagd').length;
+ document.getElementById('stand').textContent=`${nOpen} te verzenden · ${nR} retour open`;
+ const l=filter==='open'?B.filter(b=>b.status==='betaald'):filter==='alles'?B:null;
+ document.getElementById('lijst').innerHTML=l?(l.length?l.map(kaart).join(''):'<p>Niets te verzenden.</p>'):(R.length?R.map(retourKaart).join(''):'<p>Geen retouren.</p>')}
+async function actie(pad,ok,vraagEerst,body){if(vraagEerst&&!confirm(vraagEerst))return;melding('');try{await vraag(pad,body||{});await laad();alert(ok)}catch(x){melding(x.message)}}
+function verzonden(id){const tt=document.getElementById('tt-'+id).value.trim(),vv=document.getElementById('vv-'+id).value;
+ if(!tt&&!confirm('Zonder track & trace verzenden? De klant krijgt dan een mail zonder volglink.'))return;
+ actie(`/beheer/bestelling/${id}/verzonden`,'Verzonden gezet, klant gemaild',null,{track_trace:tt,vervoerder:vv})}
+function terug(id,max){const v=prompt(`Hoeveel terugbetalen? (max ${max.toString().replace('.',',')})`,max.toString().replace('.',','));if(v===null)return;
+ const n=Number(v.replace(',','.'));if(!(n>0&&n<=max)){melding('Ongeldig bedrag');return}
+ actie(`/beheer/bestelling/${id}/terugbetalen`,'Terugbetaald via Stripe, klant gemaild',`${eur(n)} terugbetalen via Stripe?`,{bedrag:n})}
+laad();
+</script></body></html>
