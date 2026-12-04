@@ -160,3 +160,16 @@ Rapporteer aan Daniel in vier blokjes met urgentielabels, kort. Klanttekst altij
   Verder: de missiepagina heeft een eigen opbouw (`missiepagina()`) en de maattabel een meetschema (SVG, `maatpagina()`). In beleidsteksten worden korte regels tussenkopjes. Het retourbeleid (EN en NL) verwijst nu naar /pages/returns.
 - Afgekapte blogs, oorzaak: bij web search knipt de Anthropic-API het antwoord op bij elke bronvermelding, en generate-blog.js nam alleen het blok met ===BODY===. Gerepareerd in danieldk04/revaleur-blog (extractOutputText). De 4 getroffen artikelen zijn opnieuw geschreven via backfill.yml. De adapter vertaalt het oude Shopify-artikelnummer nu naar de handle en vertaalt bij bijwerken ook het NL.
 - Blogfoto's: Daniel wil geen nieuwe AI-banners (04-12). Het Gemini-tegoed hoeft dus niet opgewaardeerd; artikelen zonder foto houden de navy omslag.
+
+### Stand 04-12 (avond): productpagina en NL-blogvertaling
+- Productpagina (`productpagina` in `site/bouw.py`): op desktop alle foto's in een raster (eerste groot, 7 zichtbaar, knop "Toon alle n foto's"), op mobiel de veegbalk.
+  Kerntegels maat/pasvorm/staat, "Direct afrekenen" naast "In winkelmand" (zet het stuk in de mand en rekent de hele mand af),
+  verwachte bezorgdatum per land (verzonden binnen 1 werkdag; NL/BE +1–2, EU +2–5, buiten EU +5–10 werkdagen, in `site.js`),
+  blok "Gecontroleerd door Daniel" met mailknop, Details-lijst en staatmeter (0–10) uit de vaste opbouw van de omschrijving
+  (`kenmerken()`: Material, Fit, Grading, Original Retailprice, "comes in <kleur>"), links "Alles in maat X / Meer merk / Alle soort",
+  rij "Ook in maat X". Nieuwprijs uit de omschrijving telt als ankerprijs als er geen retail is.
+  Nieuwe stukken zonder Shopify-NL-tekst krijgen een Nederlandse omschrijving uit die velden (`nl_omschrijving`); verkooppraat en
+  dubbele regels gaan uit de lopende tekst (`schone_omschrijving`). Schema: material, color, shippingDetails, hasMerchantReturnPolicy.
+- Blogmachine: NL-vertaling faalde ("onvolledige vertaling") omdat de auteursfoto als base64 in de html staat; `vertaal()` houdt
+  data:-afbeeldingen en JSON-LD nu apart. Workflow `backfill.yml` heeft input `nl_only` (slug mag een kommalijst zijn) die alleen de
+  NL-versie opnieuw maakt via `scripts/nl-opnieuw.mjs`.
