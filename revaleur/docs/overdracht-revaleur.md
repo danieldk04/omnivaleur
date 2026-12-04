@@ -145,3 +145,10 @@ Rapporteer aan Daniel in vier blokjes met urgentielabels, kort. Klanttekst altij
 - Nieuw: winkelmandlade, snelzoeken met resultaten, maatfilter, galerij met zoom en lichtbak, mobiele koopbalk, "misschien ook iets voor jou", onlangs bekeken.
 - De auteursfoto stond 215 keer als data:-tekst in de artikelen; bouw.py zet hem nu als /assets/blog-<hash>.jpg.
 - Foto's: `VERKLEIN = True` (Transformations aan sinds 04-12, bron R2-bucket toegestaan in Cloudflare Images > Transformations > revaleur.com) (kaarten 600px, thumbs 200px, binnen de gratis 5.000/maand; mislukt er een, dan laadt site.js het origineel).
+- 04-12 later: echt logo terug (`assets/logo-navy.png` en `logo-goud.png`, vrijgesteld uit logo.jpg), "Journal" heet weer Blog. Collecties hebben een filterzijbalk (op mobiel een lade):
+  - maat staat bovenaan en open, verdeeld in letter-, boord-, taille-, pak- en schoenmaat;
+  - verder soort, merk, prijs en staat;
+  - aantallen per optie, chips voor actieve filters, en de keuze staat in de URL.
+  Afrekenen kan direct vanuit de winkelmandlade (land kiezen en Stripe), dus in 2 klikken vanaf de productpagina.
+- Verkleinen: Cloudflare Transformations staat aan, met als toegestane bronnen het R2-bucket en img.omnivaleur.com. AVIF-bronnen kan Cloudflare niet verkleinen; die gaan ongewijzigd door.
+- Blogfoto's: de blogmachine (danieldk04/revaleur-blog) maakt de uitgelichte foto met Gemini. Sinds ongeveer 67 artikelen gaf dat HTTP 402 (prepaid-tegoed op), dus die artikelen hebben geen foto en de site toont een navy omslag. Na opwaarderen kan de workflow backfill.yml de foto's alsnog maken.
