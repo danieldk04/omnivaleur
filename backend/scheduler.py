@@ -603,6 +603,20 @@ def start_scheduler():
         coalesce=True,
         next_run_time=_dt2.now() + _td2(minutes=12),
     )
+    # JouwWeb als bron (04-12-2026): elk uur de winkel lezen bij verkopers die
+    # hem koppelden. Alleen met de vlag JOUWWEB_KOPPELING_AAN; zonder doet de ronde niets.
+    from backend.services.jouwweb_sync import ronde_alle_winkels as jouwweb_ronde
+
+    _scheduler.add_job(
+        _off_the_request_loop(jouwweb_ronde),
+        "interval",
+        hours=1,
+        id="jouwweb_ronde",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+        next_run_time=_dt2.now() + _td2(minutes=14),
+    )
     # ── De koude-mailmachine ──────────────────────────────────────────────
     #
     # Draaide tot 20-08-2026 op Daniels eigen Mac, via een LaunchAgent. Dat werkt

@@ -262,6 +262,7 @@ Hoe de kanalen gekoppeld worden:
   alle artikelen die te koop zijn in het account. Uitverkochte artikelen gaan niet mee en
   verzendkosten worden niet overgenomen. Wordt er via een ander kanaal iets verkocht, dan
   haalt de klant het zelf weg uit zijn eigen webshop, want daar kan Omnivaleur niet bij.
+  JouwWeb vanzelf laten volgen (nieuwe producten, prijs, uitverkocht, elk uur) is gebouwd maar nog UIT (04-12-2026, alleen lezen, JouwWeb wordt nooit bijgewerkt); noem het niet als klaar, Daniel zet het per klant aan.
 - Importeren van meerdere kanalen: ga naar Import, vink aan waar je verkoopt en druk
   op "Import from all ticked channels". Omnivaleur leest alle kanalen, koppelt een
   advertentie alleen vanzelf als het zeker is (dezelfde advertentie of hetzelfde

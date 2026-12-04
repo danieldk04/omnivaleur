@@ -123,6 +123,10 @@ class Settings(BaseSettings):
     # kanaal; 20-11-2026). Standaard UIT: zonder deze vlag antwoorden de routes 404
     # en doet geen enkele functie iets. Nooit aanzetten zonder besluit van Daniel.
     ai_pakket_aan: bool = False
+    # JouwWeb als bron (04-12-2026, Nikita Bruidsmode): elk uur de winkel lezen, nieuwe
+    # artikelen, prijswijzigingen en uitverkocht volgen. Standaard UIT: zonder deze vlag
+    # draait de ronde niet. Zie backend/services/jouwweb_sync.py.
+    jouwweb_koppeling_aan: bool = False
     # Achtergrond verwijderen (Modal, 20-11-2026): poort en gedeelde sleutel. Leeg = de
     # functie meldt "tijdelijk niet beschikbaar" en er gaat geen foto de deur uit.
     achtergrond_url: str = ""

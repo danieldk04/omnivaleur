@@ -159,3 +159,72 @@ def lees_winkel(adres: str, tempo: int = 4, max_producten: int | None = None) ->
                 if p:
                     producten.append(p)
     return producten, mislukt
+
+
+def product_nummer(url: str) -> str | None:
+    """Het JouwWeb-productnummer uit een productadres, of None."""
+    m = PRODUCT_PAD.search(url or "")
+    return m.group(1) if m else None
+
+
+class Ronde:
+    """Uitkomst van één volledige leesronde van een winkel (zie lees_ronde).
+
+    gelezen   producten die we goed lazen (zelfde vorm als lees_product)
+    in_sitemap  alle productnummers die de sitemap noemt, ook de pagina's die niet lukten
+    mislukt   nummers waarvan de pagina nu niet te lezen was (storing of blokkade):
+              dat is GEEN bewijs dat het product weg is
+    verdwenen  nummers waarvan de pagina zegt dat hij er niet meer is (404 of 410)
+    """
+
+    def __init__(self) -> None:
+        self.gelezen: list[dict] = []
+        self.in_sitemap: set[str] = set()
+        self.mislukt: set[str] = set()
+        self.verdwenen: set[str] = set()
+
+
+def lees_ronde(adres: str, tempo: int = 4, max_pagina_s: float = 20.0) -> Ronde:
+    """Leest de hele winkel en houdt bij wat gelezen, mislukt en verdwenen is.
+
+    Anders dan lees_winkel: een pagina die 404 of 410 geeft telt als verdwenen en
+    een pagina die niet lukte (timeout, 429, 5xx) als mislukt. Wie daarna iets wil
+    doen met "weg" mag alleen op verdwenen en op wat uit de sitemap is verdwenen
+    letten, nooit op mislukt.
+    """
+    basis = normaliseer(adres)
+    ronde = Ronde()
+    with httpx.Client(headers={"User-Agent": UA}, timeout=max_pagina_s, follow_redirects=True) as client:
+        try:
+            adressen = productadressen(client, basis)
+        except httpx.HTTPError as e:
+            raise WinkelFout(f"Couldn't reach {basis} ({type(e).__name__}).") from e
+        if not adressen:
+            raise WinkelFout("No product pages found in that shop's sitemap.")
+        ronde.in_sitemap = {n for n in (product_nummer(u) for u in adressen) if n}
+
+        def een(url: str) -> tuple[str, dict | None]:
+            nummer = product_nummer(url) or url
+            for _ in range(2):
+                try:
+                    r = client.get(url)
+                except httpx.HTTPError:
+                    continue
+                if r.status_code in (404, 410):
+                    return "verdwenen", None
+                if r.status_code == 200:
+                    return "ok", lees_product(r.text, url)
+            return "mislukt", None
+
+        with ThreadPoolExecutor(max_workers=tempo) as pool:
+            for url, uit in zip(adressen, pool.map(een, adressen)):
+                nummer = product_nummer(url)
+                soort, product = uit
+                if soort == "ok" and product:
+                    ronde.gelezen.append(product)
+                elif soort == "verdwenen" and nummer:
+                    ronde.verdwenen.add(nummer)
+                elif soort == "mislukt" and nummer:
+                    ronde.mislukt.add(nummer)
+    return ronde
+
