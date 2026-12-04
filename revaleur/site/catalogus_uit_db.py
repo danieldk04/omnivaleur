@@ -54,7 +54,9 @@ def bouw(uitvoer: Path = HIER / "data") -> dict:
     zichtbaar = {p["id"] for p in producten}
     collecties = [{"handle": c["handle"], "titel": c["titel"], "omschrijving": c["omschrijving"] or "", "aantal": 0,
                    "producten": [i for i in (c["producten"] or []) if i in zichtbaar]} for c in _alles(db, "collecties")]
-    artikelen = [{"handle": a["handle"], "titel": a["titel"], "datum": a["datum"], "html": a["html"] or ""} for a in _alles(db, "artikelen")]
+    artikelen = [{"handle": a["handle"], "titel": a["titel"], "datum": a["datum"], "html": a["html"] or "",
+                  **{k: a.get(k) for k in ("titel_nl", "html_nl", "beschrijving", "beschrijving_nl", "beeld") if a.get(k)}}
+                 for a in _alles(db, "artikelen")]
     omleidingen = json.loads((HIER / "omleidingen.json").read_text()) if (HIER / "omleidingen.json").exists() else {}
     cat = {"producten": producten, "collecties": collecties, "artikelen": artikelen, "omleidingen": omleidingen}
     uitvoer.mkdir(parents=True, exist_ok=True)
