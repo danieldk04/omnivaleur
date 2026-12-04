@@ -6,7 +6,7 @@ in git; alleen met wat de taak zelf op de omgeving heeft mag je bij de Revaleur-
 
 Controleer:
 1. Bereikbaarheid, met een gewone browser-User-Agent (Cloudflare weigert kale scripts): `https://revaleur.com/`, `/nl/`, een
-   productpagina, `/collections/all`, `/cart` geven 200 en laden binnen 3 s. Zolang revaleur.com nog naar Shopify wijst: `https://revaleur-shop.pages.dev` (Git-gekoppeld; `revaleur.pages.dev` is het oude project en staat stil).
+   productpagina, `/collections/all`, `/cart` geven 200 en laden binnen 3 s. Sinds 04-12-2026 draait revaleur.com op de eigen site (Pages-project `revaleur-shop`); www verwijst met 301 naar revaleur.com.
 2. API: `GET <api>/api/revaleur/health` geeft `{"ok":true}`. Een POST naar `/api/revaleur/checkout` met een bestaand, beschikbaar
    product-id geeft een Stripe-checkoutlink (NIET betalen) en de reservering verloopt daarna vanzelf; met een verkocht id geeft het 409.
 3. Foto's: steekproef van 10 producten uit `/search-index.json`, elke foto-URL geeft 200 met het juiste type (image/jpeg, png of webp).

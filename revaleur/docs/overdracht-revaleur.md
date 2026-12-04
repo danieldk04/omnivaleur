@@ -129,3 +129,12 @@ Rapporteer aan Daniel in vier blokjes met urgentielabels, kort. Klanttekst altij
   `www.revaleur.com` (Cloudflare vervangt de A/AAAA/www-records van Shopify; MX, SPF, DKIM, Resend en verificatie-TXT blijven);
   (4) GitHub-secrets blogmachine; (5) Omnivaleur-listings met `revaleur.pages.dev` in de url naar revaleur.com; (6) Shopify-winkel op
   wachtwoord (geen bestellingen meer daar), 30 dagen vangnet. Rollback: zie hierboven.
+
+## Stand 04-12-2026 middag: OMGEZET, revaleur.com draait op de eigen site
+- Migratie gedraaid (Supabase SQL-editor), 110 blogs met NL (109) en uitgelichte afbeeldingen geladen, beheerpagina werkt.
+- Railway `revaleur-api`: `REVALEUR_SITE_URL=https://revaleur.com`, `REVALEUR_EXTRA_ORIGINS=https://revaleur-shop.pages.dev,https://revaleur.pages.dev` (uitgerold; CORS voor revaleur.com en www bevestigd).
+- Cloudflare Pages `revaleur-shop` > Custom domains: `revaleur.com` (A/AAAA van Shopify vervangen door CNAME naar Pages) en `www.revaleur.com` (CNAME shops.myshopify.com vervangen). Redirect Rule "WWW naar root" (301, query blijft). MX/SPF/Resend/verificatie-TXT ongewijzigd.
+- Nameting live: 778/782 oude Shopify-URL's 200 (4 = 2 elders verkochte stukken, EN+NL, 404), canonical klopt, feed 283 items, reviews op de homepage.
+- Omnivaleur: 302 `listings.platform_listing_url` van revaleur.pages.dev naar revaleur.com.
+- Merchant Center Revaleur (5649408640, Google-login authuser=2): nieuwe bron "PRODUCTS SOURCE 131" = `https://revaleur.com/feeds/google-merchant.xml`, dagelijks, feed label REVALEUR_EIGEN_SITE, 283 producten zonder fouten. LET OP: het gekoppelde Google Ads-account 467-261-9794 is opgeschort ("Abuse of the network"), daardoor tonen er nu al geen producten op Google; los van de omzetting, alleen Daniel kan bezwaar maken. De 121 Shopify-bronnen verdwijnen vanzelf als Shopify stopt.
+- Nog open: GitHub-secrets van de blogmachine (classifier blokkeerde, Daniel draait het commando), Shopify op wachtwoord en na 30 dagen opzeggen, Omnivaleur-kanaal Shopify uitzetten bij opzeggen, Meta-catalogus.
