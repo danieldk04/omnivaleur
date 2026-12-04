@@ -462,7 +462,7 @@ def kop(taal, pad, cat):
             f'<div class="tips"><span class="veldlabel" style="align-self:center;margin-right:6px">{esc(t("Popular"))}</span>'
             + "".join(f'<a class="chip" href="{p}/search?q={q}">{lbl}</a>' for q, lbl in (("ralph+lauren", "Ralph Lauren"), ("suitsupply", "Suitsupply"), ("half+zip", "Half zip"), ("polo", "Polo"), ("hoodie", "Hoodie"), ("XL", "XL")))
             + '</div><div id="zoeksnel" class="raster"></div></div></div></div>')
-    menulade = (f'<aside class="lade links" id="menulade" aria-label="{esc(t("Menu"))}"><div class="lade-kop"><a class="logo" href="{p or "/"}"><img src="/assets/logo-kop.jpg" alt="Revaleur" width="86" height="62"></a>'
+    menulade = (f'<aside class="lade links" id="menulade" aria-label="{esc(t("Menu"))}"><div class="lade-kop"><a class="logo" href="{p or "/"}"><img src="/assets/logo-rond.png" alt="" width="40" height="40"><b>REVALEUR</b></a>'
                 f'<button data-dicht aria-label="{esc(t("Close"))}">{ic("x")}</button></div><div class="lade-inhoud"><nav>'
                 f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a>'
                 f'<details open><summary>{esc(t("Categories"))}<span class="pijl">{ic("neer")}</span></summary>{cm}</details>'
@@ -486,7 +486,7 @@ def kop(taal, pad, cat):
             f'<nav class="main" aria-label="{esc(t("Menu"))}"><div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Categories"))}{ic("neer", "ic klein")}</button><div class="mega">{cm}</div></div>'
             f'<div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Brands"))}{ic("neer", "ic klein")}</button><div class="mega" style="grid-template-columns:1fr">{mm}</div></div>'
             f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/blogs/news">{esc(t("Blog"))}</a></nav></div>'
-            f'<a class="logo" href="{p or "/"}"><img src="/assets/logo-kop.jpg" alt="Revaleur" width="86" height="62"></a>'
+            f'<a class="logo" href="{p or "/"}" aria-label="Revaleur"><img src="/assets/logo-rond.png" alt="" width="40" height="40"><b>REVALEUR</b></a>'
             f'<div class="tools">{taal_links}'
             f'<a href="{p}/search" class="ikoon" data-zoek aria-label="{esc(t("Search"))}">{ic("zoek")}</a>'
             f'<a class="ikoon cartlink" href="{p}/cart" aria-label="{esc(t("Cart"))}">{ic("tas")}<b style="display:none">0</b></a></div></div></header>'
