@@ -20764,3 +20764,8 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Gevonden: de nieuwe site gaf op elke onbekende URL de homepage met status 200 (zachte 404's), had alleen 30 van 110 blogs, kende de NL-collectienamen van Shopify niet (5 URL's) en zette een slash achter elke URL (elke URL een 308). Alles hersteld; 778/782 oude URL's geven 200, de 4 overige zijn 2 elders verkochte stukken.
 - Wacht op Daniel: inloggen in Supabase, Cloudflare en Railway (of de stappen zelf), daarna het eigenlijke omzetten. Shopify blijft 30 dagen.
 - Niet over te zetten zonder Daniel: Shopify-bestellingen en -klanten exporteren (79 bestellingen, 7 jaar bewaren), Judge.me-reviews exporteren, Merchant Center- en Meta-feed omzetten naar `/feeds/google-merchant.xml`, Klaviyo-flows die op Shopify-gebeurtenissen draaien (verlaten winkelmand).
+
+## 04-12-2026: Leadgen aanvullen (geplande taak, Claude)
+- Wachtrij voor 20, na 41. Marktplaats +3, 2dehands +0, Serper-webshops +2 (gebruiktspeelgoed.nl, pakske.be), stedenronde 0 geschikt (1176 nieuwe domeinen, 453 met e-mail).
+- Extra bron: 20 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py` (bordspellen, modeltreinen, typemachines, golf, zilver, stoffen, kringloop enz.). Ronde "auto 04-12b": 80 zoekopdrachten, +15 webshops (extra_leads 563 naar 578; 5 Shopify, 7 WooCommerce). Een paar verkopen mogelijk vooral nieuw (spelhuis.be, modeltreinshop.nl, vangelderenstoffen.nl); het filter is niet aangescherpt. Kopie `~/.omnivaleur/backups/extra_leads-voor-ronde-auto-04-12b.json`.
+- Koude-mailronde: dagelijks gedraaid (03-12 elke twee uur tot 18:32 UTC, geplande run 04-12 06:56 UTC loopt), geen gat, geen seintje nodig.
