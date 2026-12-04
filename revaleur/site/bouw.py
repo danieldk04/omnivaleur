@@ -217,6 +217,7 @@ h1,h2{text-transform:uppercase;letter-spacing:.02em;line-height:1.2}h1{font-size
 footer{background:var(--grijs);margin-top:60px;padding:40px 0;font-size:14px}footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}footer a{display:block;text-decoration:none;margin:4px 0}footer .klein{grid-column:1/-1;opacity:.7;font-size:12px}
 .winkelmand table{width:100%;border-collapse:collapse}.winkelmand td{padding:14px 8px;border-bottom:1px solid var(--lijn);vertical-align:middle}.winkelmand td:first-child{width:96px}.winkelmand td img{width:80px;min-width:80px;aspect-ratio:1;object-fit:cover}
 #toestemming{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#fff;border:1px solid var(--lijn);border-radius:12px;padding:16px 18px;box-shadow:0 6px 30px rgba(0,0,0,.15);max-width:560px;margin:0 auto;font-size:14px}#toestemming .knoppen{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:20px 0}.review{background:var(--grijs);border-radius:10px;padding:16px}.review p{margin:6px 0}.sterren{color:var(--goud);letter-spacing:2px}
 .kaartje{background:var(--grijs);border-radius:8px;padding:14px 18px;margin:14px 0}.melding{background:#fdecea;color:#7a1b13;border-radius:8px;padding:12px 16px;margin:14px 0}
 .zoek{display:none;background:#fff;border-bottom:1px solid var(--lijn);padding:12px 0}.zoek.aan{display:block}
 .pillen{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pillen a{border:1px solid var(--lijn);padding:7px 14px;border-radius:99px;text-decoration:none;font-size:13px}
@@ -528,6 +529,20 @@ def collectiepagina(c, prods, taal, cat):
                   og=og, extra=_ld(ld))
 
 
+_rv = SITE / "reviews.json"
+REVIEWS = json.loads(_rv.read_text()) if _rv.exists() else []   # Judge.me-export (alleen naam, tekst, sterren, datum)
+
+
+def reviewblok(taal):
+    if not REVIEWS:
+        return ""
+    kop = "Wat klanten zeggen" if taal == "nl" else "What customers say"
+    items = "".join(f'<div class="review"><div class="sterren">{"★" * r["sterren"]}</div>'
+                    + (f'<b>{esc(r["titel"])}</b><br>' if r["titel"] else "")
+                    + f'<p>{esc(r["tekst"])}</p><small>{esc(r["naam"])} · {r["datum"]}</small></div>' for r in REVIEWS[:12])
+    return f'<div class="wrap"><h2 style="text-align:center;margin-top:48px">{kop}</h2><div class="reviews">{items}</div></div>'
+
+
 def home(cat, taal):
     t = Tx(taal)
     pr = pre(taal)
@@ -536,7 +551,7 @@ def home(cat, taal):
     body = (f'<section class="hero"><img src="{esc(_foto(hero, 1600))}" alt=""><div><h1>{esc(t("Vintage designer fashion for a timeless wardrobe"))}</h1>'
             f'<p>{esc(t("Your #1 in vintage designer fashion"))}</p><a class="knop wit" href="{pr}/collections/latest-products-1">{esc(t("Shop the latest products"))}</a></div></section>'
             f'<div class="wrap"><h2 style="text-align:center;margin-top:36px">{esc(t("Our latest products, live now"))}</h2>'
-            f'<div class="raster">{"".join(kaart(p, taal, i) for i, p in enumerate(nieuw))}</div></div>')
+            f'<div class="raster">{"".join(kaart(p, taal, i) for i, p in enumerate(nieuw))}</div></div>' + reviewblok(taal))
     titel = "Revaleur | Authentieke Vintage Designer Kleding" if taal == "nl" else "Revaleur | Authentic Vintage Designer Clothing"
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Revaleur", "url": DOMEIN + (pr or "/"),
            "potentialAction": {"@type": "SearchAction", "target": f"{DOMEIN}{pr}/search?q={{search_term_string}}",
