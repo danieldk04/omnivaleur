@@ -20777,3 +20777,8 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - CREATOR Charlotte (2baf64b0) en chriskeijsers (1f331225): geen extensie, 0 artikelen. Postvak was hier wel bereikbaar, dus het extensiemailtje van de middagronde is nu via onboarding_mail.py verstuurd (Charlotte zonder de 7-dagen-zin, ze is complimentary).
 - timothykuznecov88 (bfb46336) en gkhollander (135e5a72): staan op MP en Vinted, extensie stil (computer uit), niets veranderd, geen mailtje.
 - Geen codewijziging.
+
+## 04-12-2026: Etsy alt-tekst alleen op foto 1 (Mieneke, Claude)
+- Mieneke 03-12 18:58: "standaard krijgt de eerste foto ALT tekst mee". De per-foto-functie (bfcf677) was live, maar `alt_tekst_uit_foto` vroeg Haiku 5.5 met `max_tokens=200`; dat model denkt uit zichzelf na en het denken telt mee, dus er bleef waarschijnlijk geen tekst over, de aanroep gaf None en foto 2 en verder kregen niets. NIET bewezen tegen de echte API (geen sleutel in deze sessie, productielogs niet gezien); de proef met een nepmodel dat eerst alleen denkt faalt op de oude code.
+- Reparatie (5ea1a095, live): 2000 tokens, één nieuwe poging, te grote foto's verkleind met Pillow in plaats van overgeslagen, reden in het logboek, en als het model toch niets geeft krijgt elke foto de veldtekst met "(photo N of M)" erachter, nooit kaal. Alleen nieuwe plaatsingen.
+- Controle: eerstvolgende Etsy-plaatsing van Mieneke, in Etsy bij elke foto de alt-tekst bekijken; zoek in het Railway-log op "Etsy alt-tekst".
