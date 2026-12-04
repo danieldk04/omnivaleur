@@ -225,7 +225,7 @@ T["nl"].update({
     "Category": "Soort", "Only available": "Alleen beschikbaar", "Under €25": "Onder €25", "Over €100": "Boven €100",
     "New with tags": "Nieuw met labels", "Very good": "Zeer goed", "Good": "Goed", "Checked by Daniel": "Gecontroleerd door Daniel",
     "Pay with": "Betaal met", "Checkout now": "Nu afrekenen", "Shipping to": "Verzenden naar",
-    "Show all {n} photos": "Toon alle {n} foto's", "New price": "Nieuwprijs", "Fit": "Pasvorm", "Buy now": "Direct afrekenen",
+    "Gender": "Gender", "Show all {n} photos": "Toon alle {n} foto's", "New price": "Nieuwprijs", "Fit": "Pasvorm", "Buy now": "Direct afrekenen",
     "One of a kind: there is only 1. Once it is gone, it is gone.": "Uniek stuk: er is er maar 1. Weg is weg.",
     "This piece has been sold.": "Dit stuk is verkocht.", "See everything in size {m}": "Bekijk alles in maat {m}",
     "Netherlands": "Nederland", "Belgium": "België", "Rest of Europe": "Rest van Europa", "Outside Europe": "Buiten Europa",
@@ -354,6 +354,21 @@ SOORT_NL = {"Sweater": "Trui", "Zip Vest": "Bodywarmer", "Shirt": "Overhemd", "P
             "Half Zip": "Half zip", "Hoodie": "Hoodie", "Jumper": "Pullover", "Shorts": "Short", "Trousers": "Broek", "T-shirt": "T-shirt",
             "Cardigan": "Vest", "Suits & Blazers": "Pak & colbert", "Shoes": "Schoenen", "Cycling Wear": "Fietskleding", "Jacket": "Jas",
             "Fleece Jacket": "Fleecejas", "Chinos": "Chino", "Longsleeve": "Longsleeve"}
+
+
+GENDER_LABEL = {"heren": ("Men", "Heren"), "dames": ("Women", "Dames"), "kinderen": ("Kids", "Kinderen")}
+
+
+def gender(p):
+    """Uit de titel (Men/Women/Boys/Girls), anders uit de tags; met heren- en damestags telt een stuk voor allebei.
+    Zonder aanwijzing: heren (Revaleur is een herenwinkel)."""
+    m = re.search(r"\b(Men|Mens|Women|Womens|Boys|Girls|Kids)\b", p["titel"], re.I)
+    if m:
+        w = m.group(1).lower()
+        return ["dames"] if w.startswith("women") else ["kinderen"] if w in ("boys", "girls", "kids") else ["heren"]
+    tags = " ".join(p.get("tags") or []).lower()
+    uit = (["heren"] if re.search(r"\bmen'?s?\b", tags) else []) + (["dames"] if re.search(r"\bwomen'?s?\b", tags) else [])
+    return uit or ["heren"]
 
 
 def soort(p, taal):
@@ -595,7 +610,7 @@ def kaart(p, taal, nr, rv=False):
     rechts = f'<span class="label">{esc(maat)}</span>' if maat else ""
     twee = img(f[1]["src"], 600, "", "twee", sizes="(max-width:900px) 50vw, 25vw") if len(f) > 1 else ""
     return (f'<a class="kaart{"" if p["beschikbaar"] else " verkocht"}{" rv" if rv else ""}" href="{pr}/products/{p["handle"]}" data-merk="{esc(p["merk"])}" data-prijs="{p["prijs"]}" '
-            f'data-nr="{nr}" data-maat="{esc(maat)}" data-op="{1 if p["beschikbaar"] else 0}" data-soort="{esc(soort(p, taal))}" data-staat="{staat_sleutel(p)}" data-band="{prijsband(p["prijs"])}">'
+            f'data-nr="{nr}" data-maat="{esc(maat)}" data-gender="{"|".join(gender(p))}" data-op="{1 if p["beschikbaar"] else 0}" data-soort="{esc(soort(p, taal))}" data-staat="{staat_sleutel(p)}" data-band="{prijsband(p["prijs"])}">'
             f'<div class="foto">{img(f[0]["src"], 600, titel, "een", sizes="(max-width:900px) 50vw, 25vw") if f else ""}{twee}'
             f'<div class="labels">{links}{rechts}</div></div>'
             f'<div class="tekst"><div class="merk">{esc(p["merk"])}</div><div class="tit">{esc(titel)}</div><div class="prijs">{koop}</div></div></a>')
@@ -901,7 +916,9 @@ def collectiepagina(c, prods, taal, cat):
             maatdelen += (f'<p class="maatkop">{esc(MAATGROEPEN[g][1 if taal == "nl" else 0])}</p>' if g != "letter" else "") + '<div class="maatchips">' + "".join(
                 f'<label class="chip"><input type="checkbox" name="maat" value="{esc(m)}"><span>{esc(m)}</span></label>' for m in lijst) + '</div>'
     maatgroep_html = f'<details class="groep" open><summary>{esc(t("Size"))}</summary><div>{maatdelen}</div></details>' if len(maten) > 1 else ""
-    groepen = (maatgroep_html
+    genders = [g for g in GENDER_LABEL if any(g in gender(p) for p in op)]
+    groepen = (_filtergroep(t("Gender"), "gender", [(g, GENDER_LABEL[g][1 if taal == "nl" else 0]) for g in genders], True)
+               + maatgroep_html
                + _filtergroep(t("Category"), "soort", [(x, x) for x in soorten], len(soorten) <= 8)
                + _filtergroep(t("Brand"), "merk", [(x, x) for x in merken], len(merken) <= 8)
                + _filtergroep(t("Price"), "band", [(b, band_lbl[b]) for b in banden], True)

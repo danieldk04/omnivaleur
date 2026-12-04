@@ -74,18 +74,19 @@ if(sr){var q=(new URLSearchParams(location.search).get('q')||'').trim();$('#zoek
 /* ---------- collectie: filters (maat, soort, merk, prijs, staat), meerdere tegelijk, aantallen, in de URL */
 var raster=$('#raster'),fz=$('#filters');
 if(raster&&fz){
- var kaarten=$$('.kaart',raster),GROEPEN=['maat','soort','merk','band','staat'],ATTR={maat:'maat',soort:'soort',merk:'merk',band:'band',staat:'staat'};
+ var kaarten=$$('.kaart',raster),GROEPEN=['gender','maat','soort','merk','band','staat'],ATTR={gender:'gender',maat:'maat',soort:'soort',merk:'merk',band:'band',staat:'staat'};
+ var heeft=function(x,g,v){return String(x.dataset[ATTR[g]]||'').split('|').indexOf(v)>-1};
  var vinkjes=$$('input[type=checkbox]',fz),alleenOp=$('input[name=beschikbaar]',fz),sorteer=$('#sorteer');
  function keuze(){var k={};GROEPEN.forEach(function(g){k[g]=$$('input[name='+g+']:checked',fz).map(function(i){return i.value})});return k}
  function past(kaart,k,behalve){if(alleenOp&&alleenOp.checked&&kaart.dataset.op!=='1')return false;
-  return GROEPEN.every(function(g){return g===behalve||!k[g].length||k[g].indexOf(kaart.dataset[ATTR[g]])>-1})}
+  return GROEPEN.every(function(g){return g===behalve||!k[g].length||k[g].some(function(v){return heeft(kaart,g,v)})})}
  function toepas(urlOok){var k=keuze(),s=sorteer.value;
   var z=kaarten.filter(function(x){return past(x,k)});
   z.sort(function(a,b){var v=b.dataset.op-a.dataset.op;if(v)return v;return s==='laag'?a.dataset.prijs-b.dataset.prijs:s==='hoog'?b.dataset.prijs-a.dataset.prijs:a.dataset.nr-b.dataset.nr});
   kaarten.forEach(function(x){x.style.display='none'});z.forEach(function(x){x.style.display='';raster.appendChild(x)});
   $('#telling').textContent=z.length;var g=$('.geen',raster.parentNode);if(g)g.style.display=z.length?'none':'';
   /* aantallen per optie, nul = uitgegrijsd */
-  vinkjes.forEach(function(i){if(i.name==='beschikbaar')return;var n=kaarten.filter(function(x){return past(x,k,i.name)&&x.dataset[ATTR[i.name]]===i.value}).length;
+  vinkjes.forEach(function(i){if(i.name==='beschikbaar')return;var n=kaarten.filter(function(x){return past(x,k,i.name)&&heeft(x,i.name,i.value)}).length;
    var lbl=i.closest('label');lbl.classList.toggle('nul',!n&&!i.checked);var t=$('small',lbl);if(t)t.textContent=n});
   /* actieve filters als chips */
   var act=[],n=0;GROEPEN.forEach(function(g){k[g].forEach(function(v){n++;var l=$('input[name='+g+'][value="'+v.replace(/"/g,'\\"')+'"]',fz).closest('label').querySelector('span').textContent;
