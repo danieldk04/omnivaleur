@@ -162,3 +162,24 @@ def test_contact_stuurt_naar_daniel_met_antwoord_naar_klant(omgeving, monkeypatc
 def test_daniel_krijgt_verzendadres(omgeving):
     o, t = mail.bericht_daniel_bestelling(omgeving.db.t["bestellingen"][0], "https://api/beheer")
     assert "#7" in o and "1234 AB Utrecht" in t and "https://api/beheer" in t
+
+
+def test_gender_vastzetten_en_terug_naar_automatisch(omgeving, monkeypatch):
+    from revaleur.shop_api import koppeling
+    gebouwd = []
+    monkeypatch.setattr(koppeling, "bouw_site_opnieuw", lambda: gebouwd.append(1))
+    omgeving.db.t["producten"] = [
+        {"id": "p1", "handle": "h1", "titel": "Grey Ralph Lauren Sweater -  XL - Very Good", "tags": ["Mens Sweater", "Womens Sweater"],
+         "fotos": [{"src": "https://x/a.jpg"}], "status": "beschikbaar", "merk": "Ralph Lauren"},
+        {"id": "p2", "handle": "h2", "titel": "Blue Hoodie - Women S", "tags": [], "fotos": [], "status": "beschikbaar"}]
+    lijst = run(nazorg.beheer_producten(omgeving.sleutel))["producten"]
+    assert [(p["id"], p["gender"], p["handmatig"]) for p in lijst] == [("p1", "unisex", False), ("p2", "dames", False)]
+    uit = run(nazorg.beheer_product_gender("p1", nazorg.GenderIn(gender="dames"), omgeving.sleutel))
+    assert uit["gender"] == "dames" and uit["handmatig"] and gebouwd
+    assert omgeving.db.t["producten"][0]["tags"] == ["Mens Sweater", "Womens Sweater", "gender:dames"]
+    run(nazorg.beheer_product_gender("p1", nazorg.GenderIn(gender="auto"), omgeving.sleutel))
+    assert "gender:dames" not in omgeving.db.t["producten"][0]["tags"]
+    with pytest.raises(HTTPException):
+        run(nazorg.beheer_product_gender("p1", nazorg.GenderIn(gender="alien"), omgeving.sleutel))
+    with pytest.raises(HTTPException):
+        run(nazorg.beheer_producten("fout"))

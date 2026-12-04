@@ -225,7 +225,7 @@ T["nl"].update({
     "Category": "Soort", "Only available": "Alleen beschikbaar", "Under €25": "Onder €25", "Over €100": "Boven €100",
     "New with tags": "Nieuw met labels", "Very good": "Zeer goed", "Good": "Goed", "Checked by Daniel": "Gecontroleerd door Daniel",
     "Pay with": "Betaal met", "Checkout now": "Nu afrekenen", "Shipping to": "Verzenden naar",
-    "Gender": "Gender", "Show all {n} photos": "Toon alle {n} foto's", "New price": "Nieuwprijs", "Fit": "Pasvorm", "Buy now": "Direct afrekenen",
+    "Gender": "Gender", "Shop for": "Shop voor", "Show all {n} photos": "Toon alle {n} foto's", "New price": "Nieuwprijs", "Fit": "Pasvorm", "Buy now": "Direct afrekenen",
     "One of a kind: there is only 1. Once it is gone, it is gone.": "Uniek stuk: er is er maar 1. Weg is weg.",
     "This piece has been sold.": "Dit stuk is verkocht.", "See everything in size {m}": "Bekijk alles in maat {m}",
     "Netherlands": "Nederland", "Belgium": "België", "Rest of Europe": "Rest van Europa", "Outside Europe": "Buiten Europa",
@@ -362,6 +362,9 @@ GENDER_LABEL = {"heren": ("Men", "Heren"), "dames": ("Women", "Dames"), "kindere
 def gender(p):
     """Uit de titel (Men/Women/Boys/Girls), anders uit de tags; met heren- en damestags telt een stuk voor allebei.
     Zonder aanwijzing: heren (Revaleur is een herenwinkel)."""
+    vast = [t_[7:] for t_ in (p.get("tags") or []) if str(t_).startswith("gender:")]
+    if vast:   # handmatig gekozen in de beheerpagina (tag gender:heren|dames|kinderen|unisex)
+        return ["heren", "dames"] if vast[0] == "unisex" else [vast[0]] if vast[0] in GENDER_LABEL else ["heren"]
     m = re.search(r"\b(Men|Mens|Women|Womens|Boys|Girls|Kids)\b", p["titel"], re.I)
     if m:
         w = m.group(1).lower()
@@ -477,6 +480,9 @@ def kop(taal, pad, cat):
     cm = (f'<a href="{p}/collections/all">{esc(t("All"))}<small>{telt("all")}</small></a>'
           + "".join(f'<a href="{p}/collections/{h}">{esc(col_naam(cols[h], taal))}<small>{telt(h)}</small></a>' for h in cats))
     mm = "".join(f'<a href="{p}/collections/{h}">{esc(col_naam(cols[h], taal))}<small>{telt(h)}</small></a>' for h in merken)
+    gtel = {g: sum(1 for x in cat["producten"] if x["beschikbaar"] and g in gender(x)) for g in GENDER_LABEL}
+    gm = "".join(f'<a href="{p}/collections/all?gender={g}">{esc(GENDER_LABEL[g][1 if taal == "nl" else 0])}<small>{gtel[g]}</small></a>'
+                 for g in GENDER_LABEL if gtel[g])
     anders = ("/" + pad.lstrip("/")) if pad != "/" else "/"
     en_href, nl_href = anders, "/nl" + (anders if anders != "/" else "")
     deal = cols.get("1-2-vintage-deal")
@@ -495,7 +501,8 @@ def kop(taal, pad, cat):
     menulade = (f'<aside class="lade links" id="menulade" aria-label="{esc(t("Menu"))}"><div class="lade-kop"><a class="logo" href="{p or "/"}"><img src="/assets/logo-rond.png" alt="" width="40" height="40"><b>REVALEUR</b></a>'
                 f'<button data-dicht aria-label="{esc(t("Close"))}">{ic("x")}</button></div><div class="lade-inhoud"><nav>'
                 f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a>'
-                f'<details open><summary>{esc(t("Categories"))}<span class="pijl">{ic("neer")}</span></summary>{cm}</details>'
+                f'<details open><summary>{esc(t("Shop for"))}<span class="pijl">{ic("neer")}</span></summary>{gm}</details>'
+                f'<details><summary>{esc(t("Categories"))}<span class="pijl">{ic("neer")}</span></summary>{cm}</details>'
                 f'<details><summary>{esc(t("Brands"))}<span class="pijl">{ic("neer")}</span></summary>{mm}</details>'
                 f'<a href="{p}/blogs/news">{esc(t("Blog"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a>'
                 f'<a href="{p}/pages/order-status">{esc(t("Order status"))}</a><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a></nav>'
@@ -513,9 +520,9 @@ def kop(taal, pad, cat):
     return (iconen_sprite() + band + zoek
             + f'<header class="top"><div class="wrap">'
             f'<div style="display:flex;align-items:center;gap:8px"><button id="menuknop" class="ikoon" aria-label="{esc(t("Menu"))}" style="width:42px;height:42px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer">{ic("menu")}</button>'
-            f'<nav class="main" aria-label="{esc(t("Menu"))}"><div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Categories"))}{ic("neer", "ic klein")}</button><div class="mega">{cm}</div></div>'
+            f'<nav class="main" aria-label="{esc(t("Menu"))}"><div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Shop for"))}{ic("neer", "ic klein")}</button><div class="mega" style="grid-template-columns:1fr">{gm}</div></div><div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Categories"))}{ic("neer", "ic klein")}</button><div class="mega">{cm}</div></div>'
             f'<div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Brands"))}{ic("neer", "ic klein")}</button><div class="mega" style="grid-template-columns:1fr">{mm}</div></div>'
-            f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/blogs/news">{esc(t("Blog"))}</a></nav></div>'
+            f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a></nav></div>'
             f'<a class="logo" href="{p or "/"}" aria-label="Revaleur"><img src="/assets/logo-rond.png" alt="" width="40" height="40"><b>REVALEUR</b></a>'
             f'<div class="tools">{taal_links}'
             f'<a href="{p}/search" class="ikoon" data-zoek aria-label="{esc(t("Search"))}">{ic("zoek")}</a>'

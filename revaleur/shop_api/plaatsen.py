@@ -140,7 +140,7 @@ async def plaatsen(request: Request):
         "status": "beschikbaar", "bijgewerkt_op": _nu(),
     }
     db = get_db()
-    bestaand = db.table("producten").select("id,handle,status,sku").eq("sku", sku).execute().data or []
+    bestaand = db.table("producten").select("id,handle,status,sku,tags").eq("sku", sku).execute().data or []
     # Eén sku is één stuk: werk het bestaande artikel bij (ook een uit de Shopify-import), zodat er nooit twee staan.
     # Een open (niet verkocht) artikel gaat voor; anders het eerste, dat dan weer te koop komt.
     doel = next((r for r in bestaand if r["status"] != "verkocht"), bestaand[0] if bestaand else None)
@@ -148,7 +148,7 @@ async def plaatsen(request: Request):
     # Shopify hebben niet altijd hetzelfde artikelnummer (IMP-07733570 tegen 1003), en dan gaf de sku een dubbel stuk.
     shopify_id = str(d.get("shopify_id") or "").strip()
     if shopify_id:
-        via_id = db.table("producten").select("id,handle,status,sku").eq("id", shopify_id).execute().data or []
+        via_id = db.table("producten").select("id,handle,status,sku,tags").eq("id", shopify_id).execute().data or []
         if via_id:
             doel = via_id[0]
     if doel and d.get("koppel_alleen"):
@@ -172,6 +172,10 @@ async def plaatsen(request: Request):
                 "status": "beschikbaar" if doel["status"] == "verborgen" else doel["status"],
                 "url": f"{settings.site_url.rstrip('/')}/products/{doel['handle']}"}
     if doel:
+        # Een in de beheerpagina vastgezet gender (tag gender:...) overleeft het opnieuw publiceren.
+        vast = [t for t in (doel.get("tags") or []) if str(t).startswith("gender:")]
+        if vast:
+            velden["tags"] = [t for t in velden["tags"] if not str(t).startswith("gender:")][:19] + vast[:1]
         db.table("producten").update(velden).eq("id", doel["id"]).execute()
         product = {**doel, **velden}
         nieuw = False

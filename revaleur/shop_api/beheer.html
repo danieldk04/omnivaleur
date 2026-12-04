@@ -11,6 +11,8 @@ main{max-width:980px;margin:0 auto;padding:16px}
 .betaald{background:#fff3c4}.verzonden{background:#d7ecff}.afgeleverd{background:#d9f5dd}.terugbetaald,.deels_terugbetaald{background:#f3d9d9}
 button{border:0;border-radius:6px;padding:8px 12px;background:#111;color:#fff;cursor:pointer}button.licht{background:#e7e7e7;color:#111}
 input,select{padding:8px;border:1px solid #ccc;border-radius:6px}
+.prod{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}.prod img{width:48px;height:48px;object-fit:cover;border-radius:6px;background:#eee}
+.prod .t{flex:1;min-width:0}.prod .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hand{background:#fff3c4}
 small{color:#666}h2{margin:22px 0 4px}.fout{color:#b00020}
 nav button{margin-right:6px}
 </style></head><body>
@@ -19,7 +21,7 @@ nav button{margin-right:6px}
 <div id="login" class="kaart" hidden><p>Plak je beheersleutel (staat in de overdracht van Revaleur):</p>
 <div class="rij"><input id="sleutel" type="password" style="flex:1"><button onclick="bewaar()">Openen</button></div></div>
 <div id="app" hidden>
-<nav><button onclick="filter='open';toon()">Te verzenden</button><button class="licht" onclick="filter='retour';toon()">Retouren</button><button class="licht" onclick="filter='alles';toon()">Alle bestellingen</button></nav>
+<nav><button onclick="filter='open';toon()">Te verzenden</button><button class="licht" onclick="filter='retour';toon()">Retouren</button><button class="licht" onclick="filter='alles';toon()">Alle bestellingen</button><button class="licht" onclick="producten()">Producten (gender)</button></nav>
 <div id="lijst"></div></div>
 <p id="melding" class="fout"></p>
 </main>
@@ -49,7 +51,7 @@ function retourKaart(r){const b=(data.bestellingen||[]).find(x=>x.id===r.bestell
  return `<div class="kaart"><div class="rij"><b>R${r.nummer}</b><span class="label">${e(r.status)}</span><small>bestelling #${e(b.nummer)} · ${dag(r.created_at)}</small>${r.bedrag?'<span style="margin-left:auto">'+eur(r.bedrag)+' terugbetaald</span>':''}</div>
  <ul>${art.map(a=>`<li>${e(a.titel)} <small>sku ${e(a.sku)}</small></li>`).join('')}</ul><small>Reden: ${e(r.reden||'-')} · ${e(b.naam)} &lt;${e(b.email)}&gt;</small>
  ${r.status==='aangevraagd'?`<div class="rij" style="margin-top:10px"><button onclick="actie('/beheer/retour/${r.id}/ontvangen','Terugbetaald en klant gemaild. Zet het artikel opnieuw te koop via Omnivaleur als je wilt.','Pakket binnen en in orde? Dan wordt nu terugbetaald.')">Ontvangen, terugbetalen</button><button class="licht" onclick="actie('/beheer/retour/${r.id}/afwijzen','Afgewezen (geen mail; mail de klant zelf waarom).','Retour afwijzen?')">Afwijzen</button></div>`:''}</div>`}
-function toon(){const B=data.bestellingen||[],R=data.retouren||[];const nOpen=B.filter(b=>b.status==='betaald').length,nR=R.filter(r=>r.status==='aangevraagd').length;
+function toon(){if(filter==='producten'&&P)return toonP();const B=data.bestellingen||[],R=data.retouren||[];const nOpen=B.filter(b=>b.status==='betaald').length,nR=R.filter(r=>r.status==='aangevraagd').length;
  document.getElementById('stand').textContent=`${nOpen} te verzenden · ${nR} retour open`;
  const l=filter==='open'?B.filter(b=>b.status==='betaald'):filter==='alles'?B:null;
  document.getElementById('lijst').innerHTML=l?(l.length?l.map(kaart).join(''):'<p>Niets te verzenden.</p>'):(R.length?R.map(retourKaart).join(''):'<p>Geen retouren.</p>')}
@@ -60,5 +62,17 @@ function verzonden(id){const tt=document.getElementById('tt-'+id).value.trim(),v
 function terug(id,max){const v=prompt(`Hoeveel terugbetalen? (max ${max.toString().replace('.',',')})`,max.toString().replace('.',','));if(v===null)return;
  const n=Number(v.replace(',','.'));if(!(n>0&&n<=max)){melding('Ongeldig bedrag');return}
  actie(`/beheer/bestelling/${id}/terugbetalen`,'Terugbetaald via Stripe, klant gemaild',`${eur(n)} terugbetalen via Stripe?`,{bedrag:n})}
+let P=null,pq='',pg='';
+async function producten(){filter='producten';melding('');try{if(!P)P=(await vraag('/beheer/producten')).producten;toonP()}catch(x){melding(x.message)}}
+function toonP(){const G={heren:'Heren',dames:'Dames',kinderen:'Kinderen',unisex:'Heren én dames'};
+ const l=P.filter(p=>(!pq||(p.titel+' '+p.merk).toLowerCase().includes(pq.toLowerCase()))&&(!pg||p.gender===pg));
+ const tel=g=>P.filter(p=>p.gender===g).length;
+ document.getElementById('lijst').innerHTML=`<div class="kaart"><p style="margin-top:0"><small>De site haalt het gender uit de titel (Men, Women, Boys) of de tags. Klopt het niet, kies het hier; dat blijft staan, ook als Omnivaleur het stuk opnieuw publiceert. "Automatisch" zet het terug. De site bouwt binnen een paar minuten opnieuw.</small></p>
+ <div class="rij"><input placeholder="Zoek op titel of merk" value="${e(pq)}" oninput="pq=this.value;toonP()" style="flex:1" id="pzoek">
+ <select onchange="pg=this.value;toonP()"><option value="">Alle (${P.length})</option>${Object.keys(G).map(g=>`<option value="${g}" ${pg===g?'selected':''}>${G[g]} (${tel(g)})</option>`).join('')}</select></div>
+ ${l.slice(0,300).map(p=>`<div class="prod"><img src="${e(p.foto)}" alt="" loading="lazy"><div class="t"><b>${e(p.titel)}</b><small>${e(p.merk)}</small></div>
+ <select class="${p.handmatig?'hand':''}" onchange="zetGender('${e(p.id)}',this.value)">${Object.keys(G).map(g=>`<option value="${g}" ${p.gender===g?'selected':''}>${G[g]}${p.handmatig&&p.gender===g?' (vast)':''}</option>`).join('')}${p.handmatig?'<option value="auto">Automatisch</option>':''}</select></div>`).join('')||'<p>Niets gevonden.</p>'}</div>`;
+ const z=document.getElementById('pzoek');if(z&&pq){z.focus();z.setSelectionRange(pq.length,pq.length)}}
+async function zetGender(id,g){melding('');try{const r=await vraag(`/beheer/product/${encodeURIComponent(id)}/gender`,{gender:g});const p=P.find(x=>x.id===id);p.gender=r.gender;p.handmatig=r.handmatig;toonP()}catch(x){melding(x.message)}}
 laad();
 </script></body></html>
