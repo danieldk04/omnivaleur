@@ -72,7 +72,8 @@ async def main():
         # de repo is openbaar, en daarmee ook dit logboek.
         from backend.content.keyword_planner import _zoekdata
         zd = _zoekdata()
-        print(f"[DRY RUN] zoekdata: {len(zd.get('pages') or [])} pagina's, {len(zd.get('queries') or [])} zoekvragen")
+        print(f"[DRY RUN] zoekdata: {len(zd.get('pages') or [])} pagina's, {len(zd.get('queries') or [])} zoekvragen, "
+              f"{len(zd.get('ga4_pages') or [])} landingspagina's uit Analytics")
         # Werkt het Gemini-vangnet? Eén korte vraag, alleen ja/nee in het logboek.
         from backend.services import gemini_vertaling
         try:
@@ -107,6 +108,18 @@ async def main():
             print(f"[DRY RUN] zou verwerken: {item['keyword']} → {_url_path('en', item['pillar'], item['slug'])}")
             if item.get("nl_slug"):
                 print(f"           + NL companion → {_url_path('nl', item['pillar'], item['nl_slug'] + '-nl')}")
+            continue
+
+        # Vangnet (03-12-2026): een item dat al in de wachtrij stond voordat de
+        # dubbelcheck strenger werd, wordt alsnog tegen het gepubliceerde getoetst.
+        from backend.content.keyword_planner import _concurrent_al_behandeld, _is_duplicate_intent
+        gepubliceerd = [p["slug"] for p in data["published"]]
+        if not item.get("herschrijf") and _is_duplicate_intent(item["slug"], gepubliceerd) or (
+                not item.get("herschrijf") and
+                item.get("pillar") == "C" and _concurrent_al_behandeld(item["slug"], gepubliceerd)):
+            item["status"] = "skipped_duplicate"
+            save_queue(data)
+            print(f"  Overgeslagen, bestaat al: {item['keyword']}")
             continue
 
         result = await process_item(item)

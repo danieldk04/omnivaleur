@@ -11053,13 +11053,32 @@ async function _mwFillBrand(brand) {
   if (!modal) { trigger.click(); await sleep(700); modal = getModal(); }
   if (!modal) return false;
 
+  const pillItems = (root) => [...root.querySelectorAll('button, [role="option"], li')]
+    .filter((e) => e.offsetParent !== null && e.textContent.trim());
   const findPill = (root) => {
-    const items = [...root.querySelectorAll('button, [role="option"], li')]
-      .filter((e) => e.offsetParent !== null && e.textContent.trim());
+    const items = pillItems(root);
     return (
       items.find((e) => e.textContent.trim().toLowerCase() === brandLower) ||
       items.find((e) => e.textContent.trim().toLowerCase().includes(brandLower))
     );
+  };
+
+  // SUBMERK → HOOFDMERK (04-12-2026, klant a65cf085): "LEGO City" en "LEGO
+  // Technic" bestaan niet in de merkkiezer van Speelgoed > Duplo en Lego, "LEGO"
+  // en "LEGO Duplo" wel. Het veld bleef leeg en de plaatsing werd geweigerd
+  // ("left empty on the form: brand"), terwijl een verkoper zelf gewoon LEGO
+  // kiest. Lukt het volledige merk niet, dan proberen we het merk met steeds
+  // een woord minder ("LEGO City" → "LEGO"), maar alleen een EXACTE pil: een
+  // los woord mag nooit op een willekeurig ander merk landen.
+  const woorden = brand.trim().split(/\s+/);
+  const kortere = [];
+  for (let n = woorden.length - 1; n >= 1; n--) {
+    const k = woorden.slice(0, n).join(" ");
+    if (k.length >= 2) kortere.push(k);
+  }
+  const exactePil = (root, naam) => {
+    const l = naam.toLowerCase();
+    return pillItems(root).find((e) => e.textContent.trim().toLowerCase() === l);
   };
 
   // Try a direct match among the initially shown popular brands
@@ -11067,22 +11086,27 @@ async function _mwFillBrand(brand) {
 
   // Otherwise type into the modal search to filter (execCommand goes through the
   // native input pipeline that this search field reads — verified live)
-  if (!pill) {
-    const search =
-      modal.querySelector('input[data-testid="autocomplete-Merk"]') ||
-      modal.querySelector('input[type="text"]') ||
-      modal.querySelector("input");
-    if (search) {
-      search.focus();
-      await sleep(60);
-      document.execCommand("selectAll", false, null);
-      document.execCommand("insertText", false, brand);
-      const deadline = Date.now() + 3000;
-      while (Date.now() < deadline && !pill) {
-        await sleep(150);
-        pill = findPill(modal);
-      }
+  const search = modal.querySelector('input[data-testid="autocomplete-Merk"]') ||
+    modal.querySelector('input[type="text"]') ||
+    modal.querySelector("input");
+  const zoek = async (tekst, vind) => {
+    if (!search) return null;
+    search.focus();
+    await sleep(60);
+    document.execCommand("selectAll", false, null);
+    document.execCommand("insertText", false, tekst);
+    let gevonden = null;
+    const deadline = Date.now() + 3000;
+    while (Date.now() < deadline && !gevonden) {
+      await sleep(150);
+      gevonden = vind();
     }
+    return gevonden;
+  };
+  if (!pill) pill = await zoek(brand, () => findPill(modal));
+  for (const k of kortere) {
+    if (pill) break;
+    pill = exactePil(modal, k) || await zoek(k, () => exactePil(modal, k));
   }
 
   if (pill) {

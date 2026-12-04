@@ -17,13 +17,12 @@ from backend.content.hero import generate_hero
 from backend.content.web_images import inject_platform_images
 from backend.content.infographics import inject_infographics
 from backend.content.visuals import inject_cards, strip_cards
-from backend.content.linking import apply_internal_links, herschrijf_taallinks
+from backend.content.linking import apply_internal_links, herschrijf_taallinks, herschrijf_toollinks, link_een_tool
 from backend.content.research import research_competitors
 from backend.content.schema_validate import validate_page
 from backend.database import get_db, naast_de_lus
 from backend.services.email import notify_published
 from backend.services.indexnow import submit_url
-from backend.services.search_console import get_top_pages
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +52,36 @@ STATIC_LINK_CANDIDATES = [
     {"intent_key": "static:register", "title": "Start gratis", "url_path": "/register", "link_terms": ["crosslist-tool", "cross-listing tool"]},
     {"intent_key": "static:marketplaces", "title": "Ondersteunde platforms", "url_path": "/marketplaces", "link_terms": ["Marktplaats", "Vinted", "eBay", "Etsy", "Shopify", "WooCommerce"]},
 ]
+
+
+_BELANG: dict[str, float] | None = None
+_BELANG_TIJD = 0.0
+
+
+def belang_per_pad() -> dict[str, float]:
+    """
+    Hoe belangrijk elk pad is: klikken uit Search Console plus sessies en (zwaar)
+    aanmeldingen uit Google Analytics, over 90 dagen. Via keyword_planner._zoekdata,
+    dus ook in de GitHub-taak (die haalt het bij de server op). Zes uur bewaard:
+    de server draait de evaluator wekelijks in hetzelfde proces.
+    """
+    import time
+    global _BELANG, _BELANG_TIJD
+    if _BELANG is None or time.time() - _BELANG_TIJD > 6 * 3600:
+        _BELANG_TIJD = time.time()
+        from urllib.parse import urlparse
+        from backend.content.keyword_planner import _zoekdata
+        data = _zoekdata()
+        belang: dict[str, float] = {}
+        for p in data.get("pages") or []:
+            pad = urlparse(p.get("url", "")).path.rstrip("/") or "/"
+            belang[pad] = belang.get(pad, 0) + p.get("clicks", 0)
+        for r in data.get("ga4_pages") or []:
+            pad = r.get("page", "").split("?")[0].rstrip("/") or "/"
+            belang[pad] = belang.get(pad, 0) + r.get("sessions", 0) + 20 * r.get("signups", 0)
+        _BELANG = belang
+        print(f"  Belang van pagina's: {len(belang)} paden met cijfers uit Search Console en Analytics")
+    return _BELANG
 
 
 def _merk_profielen() -> list[str]:
@@ -159,10 +188,11 @@ def _save_page_row(
         }
         for p in existing
     ]
-    # Prioritize linking to pages that already get real Search Console traffic —
-    # falls back to the existing (unordered) sequence if GSC isn't configured.
-    clicks_by_url = {p["url"]: p["clicks"] for p in get_top_pages(days=90, row_limit=200)}
-    candidates.sort(key=lambda c: clicks_by_url.get(f"https://omnivaleur.com{c['url_path']}", 0), reverse=True)
+    # De belangrijkste pagina's eerst: klikken uit Search Console plus bezoeken en
+    # aanmeldingen uit Analytics. Tot 03-12-2026 alleen Search Console, en dat
+    # rechtstreeks, wat in de dagelijkse GitHub-taak (geen sleutels) altijd leeg was.
+    belang = belang_per_pad()
+    candidates.sort(key=lambda c: belang.get(c["url_path"], 0), reverse=True)
     candidates += STATIC_LINK_CANDIDATES
     body_with_links, linked_intents = apply_internal_links(generated["body_html"], candidates, intent_key)
     index = link_index(db)
@@ -170,6 +200,7 @@ def _save_page_row(
     # zichzelf is geen taalfout.
     index.setdefault(_url_path(language, pillar, slug), {"lang": language, "tegenhanger": None})
     body_with_links, omgezet, weg = herschrijf_taallinks(body_with_links, language, index)
+    body_with_links = link_een_tool(herschrijf_toollinks(body_with_links, language), language)
     if omgezet or weg:
         logger.info(f"Taallinks in {intent_key}: {omgezet} omgezet, {weg} weggehaald")
 
@@ -353,8 +384,13 @@ async def run_pipeline(
     logger.info(f"Content genereren (Engels) voor '{keyword}'")
     # Alleen Engelse pagina's: dit artikel is Engels. Met beide talen door elkaar
     # linkte de generator naar Nederlandse pagina's midden in Engelse tekst.
-    existing_for_prompt_rows = (await naast_de_lus(lambda: db.table("content_pages").select("title,language,pillar,slug").eq("status", "published").eq("language", "en").limit(80).execute())).data or []
+    # De 80 belangrijkste (Search Console en Analytics), niet 80 willekeurige: tot
+    # 03-12-2026 kreeg de schrijver de eerste 80 rijen uit de database.
+    existing_for_prompt_rows = (await naast_de_lus(lambda: db.table("content_pages").select("title,language,pillar,slug").eq("status", "published").eq("language", "en").limit(500).execute())).data or []
     existing_for_prompt = [{"title": p["title"], "url_path": _url_path(p.get("language", "en"), p["pillar"], p["slug"])} for p in existing_for_prompt_rows]
+    belang = await naast_de_lus(belang_per_pad)
+    existing_for_prompt.sort(key=lambda p: belang.get(p["url_path"], 0), reverse=True)
+    existing_for_prompt = existing_for_prompt[:80]
 
     generated = generate_page_content(keyword, region, pillar, slug, research, existing_for_prompt, refresh_context, fmt)
     if not generated:

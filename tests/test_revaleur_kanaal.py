@@ -30,6 +30,10 @@ def berichten(monkeypatch):
     async def geen_shopify(item):
         return None
     monkeypatch.setattr(rv, "shopify_inhoud", geen_shopify)
+
+    async def nergens_verkocht(item):
+        return None
+    monkeypatch.setattr(rv, "elders_verkocht", nergens_verkocht)
     return verstuurd
 
 
@@ -110,3 +114,50 @@ def test_op_shopify_geldt_de_shopify_inhoud_en_alleen_koppelen(berichten, monkey
     assert data["koppel_alleen"] is True and data["titel"] == "Shopify titel" and data["prijs"] == 59.0
     assert data["shopify_id"] == "155"
     assert data["fotos"] == ["https://x.supabase.co/a.jpg"]  # foto's van Omnivaleur, niet van Shopify
+
+
+def test_elders_verkocht_gaat_niet_naar_revaleur(berichten, monkeypatch):
+    from backend.platforms import revaleur as rv
+
+    async def op_vinted(item):
+        return "vinted"
+    monkeypatch.setattr(rv, "elders_verkocht", op_vinted)
+    with pytest.raises(RuntimeError, match="already sold on vinted"):
+        run(get_platform("revaleur").create_listing(ITEM, {}))
+    assert not berichten
+
+
+def test_vreemde_foto_wordt_gekopieerd_of_niet_meegestuurd(berichten, monkeypatch):
+    from backend.services import photo_mirror
+    mp = "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/abc?rule=ecg_mp_eps$_86"
+
+    async def kopie_lukt(urls, user_id, **_):
+        return ["https://x.supabase.co/kopie.jpg" if u == mp else u for u in urls]
+    monkeypatch.setattr(photo_mirror, "mirror_photos", kopie_lukt)
+    run(get_platform("revaleur").create_listing({**ITEM, "photo_urls": [mp, "https://x.supabase.co/a.jpg"]}, {}))
+    assert berichten[-1][1]["fotos"] == ["https://x.supabase.co/kopie.jpg", "https://x.supabase.co/a.jpg"]
+
+    async def kopie_mislukt(urls, user_id, **_):
+        return list(urls)
+    monkeypatch.setattr(photo_mirror, "mirror_photos", kopie_mislukt)
+    run(get_platform("revaleur").create_listing({**ITEM, "photo_urls": [mp, "https://x.supabase.co/a.jpg"]}, {}))
+    assert berichten[-1][1]["fotos"] == ["https://x.supabase.co/a.jpg"]
+    n = len(berichten)
+    with pytest.raises(RuntimeError, match="photo"):  # alleen een dode bronfoto: niets in de winkel
+        run(get_platform("revaleur").create_listing({**ITEM, "photo_urls": [mp]}, {}))
+    assert len(berichten) == n
+
+
+def test_elders_verkocht_leest_verkochte_rijen(monkeypatch):
+    from backend.platforms import revaleur as rv
+    import backend.database as dbm
+
+    class Q:
+        def __init__(self, data): self.data = data
+        def __getattr__(self, _): return lambda *a, **k: self
+        def execute(self): return self
+    monkeypatch.setattr(dbm, "get_db", lambda: type("D", (), {"table": lambda self, n: Q(
+        [{"platform": "vinted"}, {"platform": "revaleur"}, {"platform": "marktplaats"}])})())
+    assert run(rv.elders_verkocht({"id": "i1"})) == "marktplaats, vinted"
+    monkeypatch.setattr(dbm, "get_db", lambda: type("D", (), {"table": lambda self, n: Q([])})())
+    assert run(rv.elders_verkocht({"id": "i1"})) is None

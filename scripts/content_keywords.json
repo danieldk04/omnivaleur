@@ -1,6 +1,40 @@
 {
   "queue": [
     {
+      "keyword": "Omnivaleur vs Crosslee: vergelijking en alternatief voor Marktplaats, 2dehands en Vinted",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-crosslee",
+      "nl_slug": "omnivaleur-vs-crosslee-vergelijking",
+      "status": "published",
+      "priority": 0,
+      "opmerking": "03-12-2026 (opdracht Daniel/Heidi): Crosslee is NL/BE-rivaal, vult formulieren in en publiceert niet zelf. Feiten: backend/content/concurrent_feiten.py."
+    },
+    {
+      "keyword": "Omnivaleur vs FLUF Connect: vergelijking en alternatief voor Marktplaats en Vinted verkopers",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-fluf-connect",
+      "nl_slug": "omnivaleur-vs-fluf-vergelijking",
+      "status": "published",
+      "priority": 0,
+      "herschrijf": false,
+      "opmerking": "03-12-2026 eenmalig herschrijven op dezelfde URL: titel met 'alternative', FAQ op zoekvragen, 27-dagen-uitleg eruit."
+    },
+    {
+      "keyword": "Omnivaleur vs FLUF Connect: vergelijking en alternatief voor Marktplaats en Vinted verkopers",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-fluf-connect",
+      "nl_slug": "omnivaleur-vs-fluf-vergelijking",
+      "status": "published",
+      "priority": 0,
+      "opmerking": "03-12-2026 prioriteit 1 (opdracht Daniel/Heidi): FLUF Connect is de enige echte Europese rivaal. Feiten in backend/content/concurrent_feiten.py."
+    },
+    {
       "keyword": "marktplaats to vinted crosslisting 2026",
       "region": "nl",
       "pillar": "A",
@@ -2329,6 +2363,36 @@
       "action": "created",
       "url_path": "/vs/omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers",
       "published_at": "2026-12-03T09:40:10.570445+00:00"
+    },
+    {
+      "keyword": "Omnivaleur vs FLUF Connect: vergelijking en alternatief voor Marktplaats en Vinted verkopers",
+      "slug": "omnivaleur-vs-fluf-connect",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "action": "created",
+      "url_path": "/vs/omnivaleur-vs-fluf-connect",
+      "published_at": "2026-12-03T18:11:28.091926+00:00"
+    },
+    {
+      "keyword": "Omnivaleur vs FLUF Connect: vergelijking en alternatief voor Marktplaats en Vinted verkopers",
+      "slug": "omnivaleur-vs-fluf-connect",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "action": "updated",
+      "url_path": "/vs/omnivaleur-vs-fluf-connect",
+      "published_at": "2026-12-03T18:21:23.585241+00:00"
+    },
+    {
+      "keyword": "Omnivaleur vs Crosslee: vergelijking en alternatief voor Marktplaats, 2dehands en Vinted",
+      "slug": "omnivaleur-vs-crosslee",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "action": "created",
+      "url_path": "/vs/omnivaleur-vs-crosslee",
+      "published_at": "2026-12-03T18:32:56.356376+00:00"
     }
   ]
 }

@@ -54,12 +54,52 @@ async def shopify_inhoud(item: dict) -> dict | None:
         return None
 
 
+async def elders_verkocht(item: dict) -> str | None:
+    """Het kanaal waar dit artikel al verkocht is, of None.
+
+    GEMETEN 04-12-2026: bij het koppelen van de 303 Shopify-artikelen kwamen er vier in de winkel die al maanden verkocht
+    waren (twee op Vinted, een op Marktplaats); Omnivaleur had hun Shopify-rij nog op actief. Een verkocht stuk hoort
+    nooit op revaleur.com: een tweede koper betaalt dan voor iets wat er niet meer is. Opnieuw verkopen gaat via een kopie.
+    Lukt het lezen niet, dan geldt "niet verkocht": dan werkt het kanaal zoals vroeger."""
+    from backend.database import get_db, naast_de_lus
+    try:
+        db = get_db()
+        rijen = (await naast_de_lus(lambda: db.table("listings").select("platform").eq("item_id", item["id"])
+                                    .eq("status", "sold").execute())).data or []
+    except Exception as e:  # noqa: BLE001
+        logger.warning("[revaleur] verkoopstatus van %s niet te lezen: %s", item.get("sku"), e)
+        return None
+    kanalen = sorted({r["platform"] for r in rijen if r.get("platform") and r["platform"] != "revaleur"})
+    return ", ".join(kanalen) or None
+
+
+async def eigen_fotos(item: dict) -> list[str]:
+    """Alleen foto's uit onze eigen opslag, eerst gekopieerd waar dat nog kan.
+
+    GEMETEN 04-12-2026: vier artikelen stonden in de winkel met alleen Marktplaats-adressen. Toen die advertenties weg
+    waren gaf elke foto een 404 en toonde de site lege vakken. Een vreemd adres verdwijnt altijd een keer; een foto die
+    niet te kopiëren is, gaat dus niet mee. Blijft er niets over, dan weigert het plaatsen met de gewone melding."""
+    from backend.platforms.shopify_importer import _public_photo_urls
+    from backend.services.photo_mirror import is_mirrored, mirror_photos
+    fotos = [u for u in _public_photo_urls(item) if u.startswith("https://")]
+    if any(not is_mirrored(u) for u in fotos):
+        try:
+            fotos = await mirror_photos(fotos, str(item.get("user_id") or ""))
+        except Exception as e:  # noqa: BLE001
+            logger.warning("[revaleur] foto's van %s niet te kopiëren: %s", item.get("sku"), e)
+    eigen = [u for u in fotos if isinstance(u, str) and u.startswith("https://") and is_mirrored(u)]
+    if len(eigen) < len(fotos):
+        logger.warning("[revaleur] sku %s: %d van %d foto's niet in eigen opslag, niet meegestuurd",
+                       item.get("sku"), len(fotos) - len(eigen), len(fotos))
+    return eigen
+
+
 class RevaleurPlatform(PlatformBase):
     """Server-side kanaal via de ondertekende koppeling."""
 
     async def create_listing(self, item: dict, credentials: dict) -> dict:
         from backend.api.revaleur_koppeling import naar_revaleur
-        from backend.platforms.shopify_importer import _product_type_from_item, _public_photo_urls
+        from backend.platforms.shopify_importer import _product_type_from_item
 
         if str(item.get("user_id") or "") != settings.revaleur_user_id:
             raise RuntimeError("Revaleur is not available for this account.")
@@ -67,7 +107,11 @@ class RevaleurPlatform(PlatformBase):
         if not sku:
             raise RuntimeError("This item has no SKU (item number). Give it one first: revaleur.com links every "
                                "sale back to Omnivaleur by that number.")
-        fotos = [u for u in _public_photo_urls(item) if u.startswith("https://")]
+        verkocht_op = await elders_verkocht(item)
+        if verkocht_op:
+            raise RuntimeError(f"This item already sold on {verkocht_op}, so it is not put on revaleur.com. "
+                               "Selling it again? Make a copy of the item first.")
+        fotos = await eigen_fotos(item)
         if not fotos:
             raise RuntimeError("This item has no photos online yet. Add a photo and publish again.")
         bericht = {

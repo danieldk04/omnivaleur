@@ -6,7 +6,7 @@ in git; alleen met wat de taak zelf op de omgeving heeft mag je bij de Revaleur-
 
 Controleer:
 1. Bereikbaarheid, met een gewone browser-User-Agent (Cloudflare weigert kale scripts): `https://revaleur.com/`, `/nl/`, een
-   productpagina, `/collections/all`, `/cart` geven 200 en laden binnen 3 s. Zolang het testadres nog het enige is: `https://revaleur.pages.dev`.
+   productpagina, `/collections/all`, `/cart` geven 200 en laden binnen 3 s. Zolang revaleur.com nog naar Shopify wijst: `https://revaleur-shop.pages.dev` (Git-gekoppeld; `revaleur.pages.dev` is het oude project en staat stil).
 2. API: `GET <api>/api/revaleur/health` geeft `{"ok":true}`. Een POST naar `/api/revaleur/checkout` met een bestaand, beschikbaar
    product-id geeft een Stripe-checkoutlink (NIET betalen) en de reservering verloopt daarna vanzelf; met een verkocht id geeft het 409.
 3. Foto's: steekproef van 10 producten uit `/search-index.json`, elke foto-URL geeft 200 met het juiste type (image/jpeg, png of webp).
@@ -20,6 +20,12 @@ Controleer:
    het project pauzeert na een week zonder verkeer), Resend (3.000 mails per maand, 100 per dag), Railway (de API kost geld, kijk of het
    tegoed niet opraakt). Meld alleen als iets boven 70% van een limiet zit of gepauzeerd is.
 8. Zoekmachines: `/sitemap.xml` en `/feeds/google-merchant.xml` geven 200 en bevatten alle beschikbare producten.
+
+9. Verkocht elders: geen enkel beschikbaar product hoort bij een Omnivaleur-artikel met een `listings`-rij op `sold` (ander kanaal),
+   en elk beschikbaar product heeft een Omnivaleur-rij `listings` platform revaleur. Gevonden: verbergen via de ondertekende koppeling
+   (`/koppeling/verbergen`) en de Omnivaleur-rij op `delisted`; dat is de enige wijziging die deze routine zelf mag doen (Daniel, 04-12-2026).
+
+Sleutels: `~/.revaleur/env` op Daniels Mac (kopie van de Railway-variabelen van `revaleur-api`, sinds 04-12-2026).
 
 Verbeterpunten (snelheid, UX, SEO) alleen noemen als ze echt iets opleveren, met label volgens CLAUDE.md. Schrijf het resultaat in
 `docs/team-notes.md` alleen als er iets gevonden of gerepareerd is; anders geen bericht aan Daniel.

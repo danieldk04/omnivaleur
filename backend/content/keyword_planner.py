@@ -46,7 +46,7 @@ NL_PLATFORM_TERMS = ("marktplaats", "2dehands")
 COMPETITORS = [
     "Vendoo", "List Perfectly", "Crosslist", "Flyp", "SellRaze", "Nifty",
     "Resylr", "Zeedrop", "Evriwhere", "Zipsale", "Fluf", "Foxtail",
-    "Ruit.es", "Zenlister", "OneShop", "Export Your Store",
+    "Ruit.es", "Zenlister", "OneShop", "Export Your Store", "Crosslee",
 ]
 
 # Soort artikel → (pijler in de database, beschrijving voor het model).
@@ -86,6 +86,10 @@ _FILLER_SLUG_WORDS = {
     # werd op 25-09-2026 opnieuw voorgesteld naast het bestaande omnivaleur-vs-vendoo.
     "how", "to", "from", "which", "is", "better", "the", "a", "an", "for", "on",
     "in", "of", "do", "i", "you", "your", "vs", "and", "with", "can", "what",
+    # "how-to-create-a-bundle-on-ebay" (19-11) en "how-to-bundle-items-on-ebay"
+    # (02-12-2026) gingen allebei live: werkwoorden en "item" zeggen niets over
+    # de vraag.
+    "create", "make", "item", "set", "up", "get", "use",
 }
 
 
@@ -105,8 +109,30 @@ def _intent_fingerprint(slug: str) -> str:
     bestaan — welke van de twee formuleringen het model toevallig koos, maakt
     voor de zoeker niets uit.
     """
-    words = sorted({_stam(w) for w in slug.split("-") if w and w not in _FILLER_SLUG_WORDS})
+    # Eerst de stam, dan pas filteren: "resellers" werd vóór 03-12-2026 eerst
+    # getoetst (geen vulwoord) en daarna tot "reseller" gestamd, waardoor
+    # "omnivaleur-vs-flyp-...-for-resellers" naast "omnivaleur-vs-flyp-crosslisting"
+    # live ging.
+    words = sorted({_stam(w) for w in slug.split("-") if w} - _FILLER_SLUG_WORDS - {""})
     return "-".join(words)
+
+
+def _concurrent_in(slug: str) -> str | None:
+    """De concurrent uit COMPETITORS die als hele woorden in de slug staat."""
+    woorden = slug.split("-")
+    for naam in COMPETITORS:
+        n = _slugify(naam).split("-")
+        if any(woorden[i:i + len(n)] == n for i in range(len(woorden) - len(n) + 1)):
+            return naam
+    return None
+
+
+def _concurrent_al_behandeld(slug: str, existing_slugs: list[str]) -> bool:
+    """Eén vergelijkingspagina per concurrent is genoeg. Op 03-12-2026 stond Flyp
+    er drie keer: best-flyp-alternative, omnivaleur-vs-flyp-crosslisting en
+    omnivaleur-vs-flyp-which-crosslisting-tool-is-better-for-resellers."""
+    naam = _concurrent_in(slug)
+    return bool(naam) and any(_concurrent_in(s) == naam for s in existing_slugs)
 
 
 def _is_duplicate_intent(slug: str, existing_slugs: list[str]) -> bool:
@@ -127,6 +153,7 @@ def _zoekdata() -> dict:
             "pages": search_console.get_top_pages(days=90, row_limit=300),
             "queries": search_console.query_window(
                 ["query"], (eind - timedelta(days=90)).isoformat(), eind.isoformat(), row_limit=500),
+            "ga4_pages": ga4_landingspaginas(),
         }
     if settings.analytics_dashboard_token:
         try:
@@ -136,7 +163,31 @@ def _zoekdata() -> dict:
             return r.json()
         except Exception as e:
             logger.error(f"Zoekdata van de server niet opgehaald: {e}")
-    return {"pages": [], "queries": []}
+            print(f"  Zoekdata van de server niet opgehaald: {type(e).__name__}")
+    return {"pages": [], "queries": [], "ga4_pages": []}
+
+
+def ga4_landingspaginas(days: int = 90, limit: int = 60) -> list[dict]:
+    """
+    Google Analytics: waar bezoekers binnenkomen, met aanmeldingen erbij (03-12-2026).
+    Search Console zegt waar Google ons toont, Analytics wat bezoekers daarna doen:
+    een pagina die aanmeldingen of toolgebruik oplevert is een onderwerp om op
+    voort te bouwen, ook als hij weinig klikken uit Google haalt. Faalt zacht.
+    """
+    try:
+        from backend.services import ga4
+        if not ga4.is_configured():
+            return []
+        eind = date.today() - timedelta(days=1)
+        rijen = ga4._run(["landingPage"], ["sessions", "engagementRate", "keyEvents:sign_up"],
+                         (eind - timedelta(days=days)).isoformat(), eind.isoformat(), limit=limit)
+    except Exception as e:
+        logger.error(f"GA4-landingspagina's niet opgehaald: {e}")
+        return []
+    return [{"page": r.get("landingPage") or "", "sessions": int(r.get("sessions") or 0),
+             "engagement": float(r.get("engagementRate") or 0),
+             "signups": int(float(r.get("keyEvents:sign_up") or 0))}
+            for r in rijen if (r.get("landingPage") or "").startswith("/")]
 
 
 def _performance_block(data: dict) -> str:
@@ -164,6 +215,25 @@ def _query_block(data: dict) -> str:
         f"- \"{r['keys'][0]}\": {r['impressions']} impressions, position {r['position']:.1f}"
         for r in kansen[:25]
     )
+
+
+def _ga4_block(data: dict) -> str:
+    """Pagina's die echte bezoekers en aanmeldingen opleveren (Google Analytics)."""
+    rijen = sorted(data.get("ga4_pages") or [], key=lambda r: (-r.get("signups", 0), -r.get("sessions", 0)))
+    rijen = [r for r in rijen if r.get("sessions", 0) >= 3][:20]
+    if not rijen:
+        return "(no Google Analytics data available)"
+    return "\n".join(
+        f"- {r['page']}: {r['sessions']} sessions, {r.get('signups', 0)} sign-ups, "
+        f"{r.get('engagement', 0):.0%} engaged" for r in rijen
+    )
+
+
+def _tools_block() -> str:
+    """Onze gratis tools (backend/tools_data.py): een artikel dat een vraag behandelt
+    die een tool beantwoordt, stuurt de lezer naar die tool."""
+    from backend.tools_data import TOOLS, tool_pad
+    return "\n".join(f"- {t['en']['naam']} ({tool_pad(t, 'en')}): {t['en']['kort']}" for t in TOOLS)
 
 
 def _recent_formats(published: list[dict], n: int = 12) -> list[str]:
@@ -205,8 +275,14 @@ WHAT COMPETING CROSSLISTING TOOLS PUBLISH ON THEIR BLOGS (recent titles). These 
 SEARCH QUERIES WHERE GOOGLE ALREADY SHOWS US BUT NOT AT THE TOP (last 90 days). Proven demand: prefer topics that answer these directly:
 {_query_block(data)}
 
-OUR BEST-PERFORMING PAGES (last 90 days):
+OUR BEST-PERFORMING PAGES IN GOOGLE SEARCH (Search Console, last 90 days):
 {_performance_block(data)}
+
+PAGES WHERE VISITORS ARRIVE AND SIGN UP (Google Analytics, last 90 days; tool pages live under /tools). Topics close to pages that bring sign-ups or tool users are worth more than topics that only bring clicks:
+{_ga4_block(data)}
+
+OUR FREE TOOLS. Prefer article ideas where one of these tools genuinely helps the reader (the article will link to it), and never propose an article that only repeats what a tool page already does:
+{_tools_block()}
 
 ALREADY COVERED (do not repeat these or close variants; "used", "vintage" and "second-hand" versions of the same niche count as the same topic):
 {existing_block}
@@ -230,7 +306,11 @@ def suggest_keywords(
 
     mix = plan_mix(published or [])
     data = _zoekdata()
-    logger.info(f"Zoekdata: {len(data.get('pages') or [])} pagina's, {len(data.get('queries') or [])} zoekvragen")
+    # print, geen logger.info: dat niveau verschijnt niet in de Actions-log, en tot
+    # 03-12-2026 was daardoor nergens te zien of de planner echt data kreeg.
+    # Alleen aantallen: de repo en dus het logboek zijn openbaar.
+    print(f"  Zoekdata: {len(data.get('pages') or [])} pagina's en {len(data.get('queries') or [])} "
+          f"zoekvragen uit Search Console, {len(data.get('ga4_pages') or [])} landingspagina's uit Analytics")
     prompt = _build_prompt(existing_keywords, mix, competitor_blog_topics(), data)
 
     try:
@@ -262,7 +342,12 @@ def suggest_keywords(
             continue
         slug = _slugify(keyword)
         if _is_duplicate_intent(slug, known_slugs):
-            logger.info(f"Keyword overgeslagen (bestaande pagina beantwoordt dezelfde vraag): {keyword}")
+            print(f"  Overgeslagen (bestaande pagina beantwoordt dezelfde vraag): {keyword}")
+            continue
+        # Alleen bij vergelijkingen: "how to crosslist from WooCommerce" bevat ook
+        # het woord van de concurrent Crosslist.
+        if fmt == "competitor" and _concurrent_al_behandeld(slug, known_slugs):
+            print(f"  Overgeslagen (deze concurrent heeft al een vergelijkingspagina): {keyword}")
             continue
         known_slugs.append(slug)
         ruimte[fmt] -= 1

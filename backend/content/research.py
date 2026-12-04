@@ -16,7 +16,9 @@ onderwerpkeuze in keyword_planner.py: daar staat wat zij schrijven en wij niet.
 """
 import json
 import logging
+import os
 import re
+from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 import httpx
@@ -41,6 +43,9 @@ REGION_DDG = {
 _SKIP_DOMAINS = (
     "omnivaleur.com", "amazon.", "youtube.com", "facebook.com", "instagram.com",
     "tiktok.com", "pinterest.", "linkedin.com", "x.com", "twitter.com",
+    # Forums: geen kopjes om te overtreffen, en Reddit weigert servers (403 vanaf
+    # GitHub, 03-12-2026). Ze namen 3 van de 6 Google-plekken in.
+    "reddit.com", "quora.com",
 )
 
 # Blogoverzichten van echte concurrenten (Daniels lijst "Crosslisting
@@ -62,6 +67,53 @@ COMPETITOR_BLOGS = [
     "https://closo.co/blogs/news",
     "https://www.vintieplus.com/blog",
 ]
+
+
+# Serper = de echte Google-resultaten (03-12-2026). DuckDuckGo gaf vanaf GitHub
+# sinds november bij elk artikel nul resultaten, dus de generator schreef zonder
+# te weten wat de top 3 deed. De leadgen gebruikt dezelfde sleutel.
+REGION_SERPER = {"nl": "nl", "be-nl": "be", "be-fr": "be", "fr": "fr", "de": "de"}
+
+
+def _serper_sleutel() -> str:
+    if os.environ.get("SERPER_API_KEY"):
+        return os.environ["SERPER_API_KEY"].strip()
+    pad = Path.home() / ".omnivaleur" / "serper-sleutel.txt"
+    return pad.read_text().strip() if pad.exists() else ""
+
+
+def _serper_search(query: str, region: str, max_results: int = 3) -> list[str]:
+    """Top-N organische Google-resultaten via Serper. Leeg zonder sleutel of bij een fout."""
+    sleutel = _serper_sleutel()
+    if not sleutel:
+        return []
+    try:
+        r = httpx.post("https://google.serper.dev/search",
+                       json={"q": query, "gl": REGION_SERPER.get(region, "nl"), "num": 10},
+                       headers={"X-API-KEY": sleutel}, timeout=30)
+        r.raise_for_status()
+        organisch = r.json().get("organic") or []
+    except Exception as e:
+        logger.warning(f"Serper faalde voor '{query}': {type(e).__name__}")
+        return []
+    urls = []
+    for res in organisch:
+        url = res.get("link") or ""
+        host = urlparse(url).netloc.lower()
+        if not (url.startswith("http") and host) or any(d in host for d in _SKIP_DOMAINS) or url in urls:
+            continue
+        urls.append(url)
+        if len(urls) >= max_results:
+            break
+    return urls
+
+
+def _zoek_top(query: str, region: str, max_results: int = 3) -> tuple[list[str], str]:
+    """Eerst Google via Serper, anders DuckDuckGo. Geeft ook de bron terug."""
+    urls = _serper_search(query, region, max_results)
+    if urls:
+        return urls, "google"
+    return _ddg_search(query, region, max_results), "duckduckgo"
 
 
 def _ddg_search(query: str, region: str, max_results: int = 3) -> list[str]:
@@ -187,10 +239,10 @@ def research_competitors(keyword: str, region: str = "nl") -> dict:
     zodat de generator zo vaak mogelijk echt drie concurrenten ziet.
     """
     try:
-        urls = _ddg_search(keyword, region, max_results=8)
+        urls, bron = _zoek_top(keyword, region, max_results=10)
     except Exception as e:
         logger.error(f"SERP-lookup mislukt voor '{keyword}' ({region}): {e}")
-        urls = []
+        urls, bron = [], "geen"
 
     competitors = []
     for u in urls:
@@ -200,6 +252,8 @@ def research_competitors(keyword: str, region: str = "nl") -> dict:
         if len(competitors) >= 3:
             break
 
+    # print: logger.info/warning is in de GitHub-log niet betrouwbaar te volgen.
+    print(f"  Concurrentieonderzoek: {len(urls)} resultaten via {bron}, {len(competitors)} van 3 gelezen")
     all_h2 = [h.lower() for c in competitors for h in c["h2"]]
     words = [c["word_count"] for c in competitors if c["word_count"]]
     return {

@@ -172,3 +172,64 @@ def herschrijf_taallinks(body_html: str, language: str, index: dict[str, dict]) 
         return tekst
 
     return _BLOG_HREF.sub(vervang, body_html), omgezet, weggehaald
+
+
+# ── Links naar de gratis tools (03-12-2026) ────────────────────────────────
+# De schrijver krijgt de Engelse toolpaden; de NL-vertaling neemt die letterlijk
+# over. Deze stap zet elke toollink om naar de tool in de taal van het artikel,
+# en geeft een artikel zonder toollink er één bij de eerste passende term.
+_TOOL_HREF = re.compile(r'href="(?:https?://(?:www\.)?omnivaleur\.com)?(/(?:nl/)?tools(?:/[^"#?]*)?)"')
+
+# Volgorde = voorrang: de meest specifieke term eerst.
+TOOL_TERMEN = [
+    ("dac7", {"en": ["DAC7"], "nl": ["DAC7"]}),
+    ("margeregeling", {"en": ["margin scheme"], "nl": ["margeregeling"]}),
+    ("belastingcheck", {"en": ["income tax"], "nl": ["inkomstenbelasting"]}),
+    ("winstmarge", {"en": ["profit margin", "markup"], "nl": ["winstmarge"]}),
+    ("titelchecker", {"en": ["title length", "listing title"], "nl": ["titellengte", "advertentietitel"]}),
+    ("afprijsplanner", {"en": ["price drop", "lower the price", "lower your price"], "nl": ["afprijzen", "prijsverlaging"]}),
+    ("advertentietekst", {"en": ["listing description", "item description"], "nl": ["advertentietekst"]}),
+    ("voorraadsheet", {"en": ["spreadsheet"], "nl": ["spreadsheet"]}),
+    ("kostenrekenaar", {"en": ["selling fees", "fee calculator"], "nl": ["verkoopkosten", "servicekosten"]}),
+]
+
+
+def herschrijf_toollinks(body_html: str, language: str) -> str:
+    """Elke link naar /tools of een tool wijst naar de versie in de taal van het
+    artikel. Een onbekende toolslug gaat naar het overzicht in die taal."""
+    from backend.tools_data import TOOLS, tool_pad
+
+    taal = "nl" if language == "nl" else "en"
+    hub = "/nl/tools" if taal == "nl" else "/tools"
+
+    def vervang(m: re.Match) -> str:
+        delen = m.group(1).strip("/").split("/")
+        if delen[0] == "nl":
+            delen = delen[1:]
+        slug = delen[1] if len(delen) > 1 else ""
+        doel = hub
+        for t in TOOLS:
+            if slug and slug in (t["slug"]["en"], t["slug"]["nl"]):
+                doel = tool_pad(t, taal)
+        return f'href="{doel}"'
+
+    return _TOOL_HREF.sub(vervang, body_html)
+
+
+def link_een_tool(body_html: str, language: str) -> str:
+    """Staat er nog geen toollink in, link dan de eerste passende term naar die tool."""
+    if _TOOL_HREF.search(body_html):
+        return body_html
+    from backend.tools_data import TOOLS, tool_pad
+
+    taal = "nl" if language == "nl" else "en"
+    per_key = {t["key"]: t for t in TOOLS}
+    for key, termen in TOOL_TERMEN:
+        tool = per_key.get(key)
+        if not tool:
+            continue
+        for term in termen[taal]:
+            nieuw = link_first_mention(body_html, term, tool_pad(tool, taal))
+            if nieuw != body_html:
+                return nieuw
+    return body_html
