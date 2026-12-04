@@ -173,3 +173,13 @@ Rapporteer aan Daniel in vier blokjes met urgentielabels, kort. Klanttekst altij
 - Blogmachine: NL-vertaling faalde ("onvolledige vertaling") omdat de auteursfoto als base64 in de html staat; `vertaal()` houdt
   data:-afbeeldingen en JSON-LD nu apart. Workflow `backfill.yml` heeft input `nl_only` (slug mag een kommalijst zijn) die alleen de
   NL-versie opnieuw maakt via `scripts/nl-opnieuw.mjs`.
+
+### Stand 04-12 (laat): gender, beheer, reviews, banners
+- Gender: `gender()` in `site/bouw.py` (titel Men/Women/Boys, anders tags; tag `gender:<heren|dames|kinderen|unisex>` gaat voor). Filter op
+  collectiepagina's en menu "Shop voor". Daniel zet het per stuk vast in de beheerpagina (`/api/revaleur/beheer`, tab "Producten (gender)",
+  endpoints `GET /beheer/producten`, `POST /beheer/product/{id}/gender`); `plaatsen.py` houdt die tag bij opnieuw publiceren.
+- Menu: Blog staat niet meer in de bovenbalk (wel in voet en mobiel menu); tekstlinks verdwijnen onder 1440px, tussen 901 en 1060px het hamburgermenu.
+- Reviews: `/pages/reviews` met de export (`site/reviews.json`, komt van Vinted) en een knop naar het Vinted-profiel. Score en aantal staan in
+  `VINTED_SCORE`/`VINTED_AANTAL` (4,9 en 790 op 04-12) en moeten met de hand bij; overal waar "5,0 · 715+" stond staat nu die Vinted-score.
+- Blogbanners: workflow `banners.yml` in revaleur-blog draait dagelijks 09:30 UTC, maakt maximaal 10 banners voor artikelen met het logo
+  (`ae438542f50b5c62.jpg`) als afbeelding en stopt stil bij Gemini 402/429. Op 04-12: 67 te gaan, tegoed op.
