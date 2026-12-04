@@ -2,3 +2,5 @@
 2026-11-08 X zeal_m_ (2 u oud, 1 reactie): eerste reactie van onszelf zichtbaar bovenaan, korte antwoordzin zonder pitch.
 
 2026-11-28 Instagram vinted (834 likes, 32 reacties, 23 u): top 5 waren korte complimenten met 1-2 likes; onze reactie met lichte vraag stond direct bovenaan bij Voor jou. Later meten op positie.
+- 03-12: studio_moonchild_ (verse post, eerste reactie met vakvraag 'geperst glas?') kreeg na een dag een like en een uitgebreid antwoord van de maker: een specifieke vraag over het object zelf lokt een echt antwoord uit.
+- 03-12 avond IG vinted "Vinted Wrapped" (1.556 likes, 8 u, top-reacties korte "relatable"-grapjes met 1-14 likes): onze reactie haalt een detail uit slide 3 (de strijkijzerdoos van je moeder) plus lichte vraag; positie direct na plaatsen bovenaan in eigen weergave, morgen opnieuw meten.
