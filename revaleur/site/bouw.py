@@ -176,7 +176,7 @@ if _pn.exists():
 ONTWERP = SITE / "ontwerp"
 # Verkleinde foto's via Cloudflare Image Transformations op revaleur.com (uit: originelen). Lukt een verkleining niet, dan laadt de
 # browser het origineel (site.js), dus een storing daar kost alleen snelheid.
-VERKLEIN = False   # aan zodra Transformations op revaleur.com aanstaat (Cloudflare, Images > Transformations)
+VERKLEIN = True    # Cloudflare Transformations staat aan voor revaleur.com (04-12-2026), bron R2-bucket toegestaan
 _ASSET = {}   # naam -> /assets/naam.<hash>.ext, gezet in bouw()
 
 T["nl"].update({
