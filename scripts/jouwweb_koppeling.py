@@ -26,6 +26,8 @@ from backend.services import jouwweb_sync as js  # noqa: E402
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--trouwkleding", action="store_true", help="nieuwe artikelen in rubriek Trouwkleding")
+    ap.add_argument("--plaats-op", default="", help="komma-lijst: marktplaats,2dehands (leeg = niet vanzelf plaatsen)")
     ap.add_argument("opdracht", choices=["koppel", "proef", "ronde", "status", "los"])
     ap.add_argument("adres", nargs="?")
     ap.add_argument("--user-id", required=True)
@@ -34,7 +36,8 @@ def main() -> None:
     if a.opdracht == "koppel":
         if not a.adres:
             sys.exit("Geef het winkeladres op.")
-        print(json.dumps(js.koppel(a.user_id, a.adres), indent=2, ensure_ascii=False)[:400])
+        print(json.dumps(js.koppel(a.user_id, a.adres, js.CATEGORIE_TROUW if a.trouwkleding else None,
+                                    [k for k in a.plaats_op.split(",") if k]), indent=2, ensure_ascii=False)[:400])
     elif a.opdracht == "proef":
         print(json.dumps(asyncio.run(js.ronde_voor(a.user_id, droog=True, negeer_vlag=True)), indent=2))
     elif a.opdracht == "ronde":

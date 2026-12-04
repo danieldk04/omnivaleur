@@ -152,12 +152,18 @@ def staat_aan() -> bool:
     return bool(getattr(settings, "jouwweb_koppeling_aan", False))
 
 
-def koppel(user_id: str, adres: str) -> dict:
+CATEGORIE_TROUW = "kleding trouwkleding"
+
+
+def koppel(user_id: str, adres: str, categorie: str | None = None,
+           plaats_op: list | None = None) -> dict:
     """Een winkeladres aan een account hangen. Leest nog niets en maakt niets aan."""
     db = get_db()
     basis = normaliseer(adres)
     oud = lees_rij(db, user_id) or {}
-    nieuw = {"adres": basis, "aan": True, "snap": oud.get("snap") or {}, "stand": oud.get("stand") or {}}
+    nieuw = {"adres": basis, "aan": True, "categorie": categorie or oud.get("categorie"),
+             "plaats_op": plaats_op if plaats_op is not None else (oud.get("plaats_op") or []),
+             "snap": oud.get("snap") or {}, "stand": oud.get("stand") or {}}
     bewaar_rij(db, user_id, nieuw)
     return nieuw
 
@@ -176,7 +182,7 @@ def _norm(t: str | None) -> str:
     return re.sub(r"\W+", " ", (t or "").lower()).strip()
 
 
-def _artikel(p: dict, staat: str) -> dict:
+def _artikel(p: dict, staat: str, categorie: str | None = None) -> dict:
     from backend.models import ItemCreate
     nr = str(p["platform_listing_id"])
     return ItemCreate(
@@ -187,10 +193,11 @@ def _artikel(p: dict, staat: str) -> dict:
         photo_urls=p.get("photo_urls") or [],
         brand=p.get("brand"),
         condition=staat,
+        category=categorie or None,
     ).model_dump()
 
 
-async def _maak_artikelen(db, user_id: str, nieuw: list[dict], staat: str) -> tuple[dict[str, str], int]:
+async def _maak_artikelen(db, user_id: str, nieuw: list[dict], staat: str, categorie: str | None = None) -> tuple[dict[str, str], int]:
     """Zet nieuwe producten in het account. Geeft ({nummer: item_id}, aantal gekoppeld aan bestaand).
 
     Een product dat al als artikel bestaat (zelfde artikelnummer of dezelfde titel) wordt
@@ -211,7 +218,7 @@ async def _maak_artikelen(db, user_id: str, nieuw: list[dict], staat: str) -> tu
     gezien_sku: set[str] = set()
     for p in nieuw:
         nr = str(p["platform_listing_id"])
-        art = _artikel(p, staat)
+        art = _artikel(p, staat, categorie)
         sku = str(art["sku"]).strip().lower()
         gevonden = per_sku.get(sku) or per_titel.get(_norm(art["title"]))
         if gevonden:
@@ -239,15 +246,45 @@ async def _maak_artikelen(db, user_id: str, nieuw: list[dict], staat: str) -> tu
         for i in range(0, len(rijen), 50):
             blok = rijen[i:i + 50]
             await naast_de_lus(lambda blok=blok: db.table("items").insert(blok).execute())
+    _MAAKTE_NET.clear()
+    _MAAKTE_NET.update(a["id"] for _, a in aan_te_maken)
     return koppelingen, gekoppeld
 
 
-async def voer_uit(user_id: str, snap: dict, acties: dict, staat: str) -> dict:
+# Artikelen die de laatste _maak_artikelen echt aanmaakte (niet: aan een bestaand gekoppeld).
+_MAAKTE_NET: set[str] = set()
+MAX_PLAATSEN_PER_RONDE = 20
+
+
+async def _plaats(user_id: str, item_ids: list[str], kanalen: list[str], uit: dict) -> None:
+    """Zet nieuwe artikelen op de gekozen kanalen. Mist een artikel iets wat het kanaal vraagt
+    (maat, merk, kleur), dan wordt het overgeslagen en geteld, nooit half geplaatst."""
+    from backend.services import crosslist
+    kanalen = [k for k in kanalen if k in ("marktplaats", "2dehands")]
+    try:
+        from backend.services import instellingen
+        uitgezet = set(await naast_de_lus(lambda: instellingen.kanalen_uit(user_id)))
+        kanalen = [k for k in kanalen if k not in uitgezet]
+    except Exception:  # noqa: BLE001
+        logger.exception("jouwweb: kanaalvoorkeuren niet gelezen voor %s", user_id)
+    if not kanalen:
+        return
+    for item_id in item_ids[:MAX_PLAATSEN_PER_RONDE]:
+        try:
+            await crosslist.publish_to_platforms(item_id, kanalen, user_id)
+            uit["geplaatst"] += 1
+        except Exception:  # noqa: BLE001 — CrosslistValidationError: mist een veld; de rest gaat door
+            uit["niet_geplaatst"] += 1
+    uit["niet_geplaatst"] += max(0, len(item_ids) - MAX_PLAATSEN_PER_RONDE)
+
+
+async def voer_uit(user_id: str, snap: dict, acties: dict, staat: str,
+                   categorie: str | None = None, plaats_op: list | None = None) -> dict:
     """Doet wat plan() zegt en werkt `snap` bij voor wat echt gelukt is."""
     from backend.services import crosslist
     db = get_db()
     uit = {"nieuw": 0, "gekoppeld": 0, "prijs": 0, "verkocht": 0, "gevraagd": 0,
-           "mislukt": 0, "uitgesteld": 0}
+           "mislukt": 0, "uitgesteld": 0, "geplaatst": 0, "niet_geplaatst": 0}
 
     nieuw = acties["nieuw"]
     bestaand_aantal = sum(1 for e in snap.values() if e.get("i"))
@@ -256,7 +293,7 @@ async def voer_uit(user_id: str, snap: dict, acties: dict, staat: str) -> dict:
     uit["uitgesteld"] = len(nieuw) - len(te_doen)
     if te_doen:
         try:
-            koppelingen, gekoppeld = await _maak_artikelen(db, user_id, te_doen, staat)
+            koppelingen, gekoppeld = await _maak_artikelen(db, user_id, te_doen, staat, categorie)
             for p in te_doen:
                 nr = str(p["platform_listing_id"])
                 if nr in koppelingen:
@@ -264,6 +301,9 @@ async def voer_uit(user_id: str, snap: dict, acties: dict, staat: str) -> dict:
                     snap[nr]["p"] = _prijs(p)
             uit["gekoppeld"] = gekoppeld
             uit["nieuw"] = len(koppelingen) - gekoppeld
+            if plaats_op:
+                await _plaats(user_id, [i for i in koppelingen.values() if i in _MAAKTE_NET],
+                              plaats_op, uit)
         except Exception:  # noqa: BLE001 — niets in snap gezet, dus volgend uur opnieuw
             logger.exception("jouwweb: nieuwe artikelen mislukt voor %s", user_id)
             uit["mislukt"] += len(te_doen)
@@ -349,7 +389,8 @@ async def ronde_voor(user_id: str, droog: bool = False, negeer_vlag: bool = Fals
     staat_item = inst.get(instellingen.IMPORT_STAAT)
     if staat_item not in instellingen.STATEN:
         staat_item = "good"
-    gedaan = await voer_uit(user_id, snap, acties, staat_item)
+    gedaan = await voer_uit(user_id, snap, acties, staat_item,
+                              rij.get("categorie"), rij.get("plaats_op"))
     stand.update({"gecontroleerd": nu, "fout": None, "laatste": {**samenvatting, **gedaan}})
     if gedaan.get("nieuw") or gedaan.get("gekoppeld"):
         stand["laatst_toegevoegd_om"] = nu

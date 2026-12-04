@@ -186,6 +186,10 @@ _MP_NUMMERS_VAN_DE_SERVER = {
                        "l2_naam": "Borduren en Borduurmachines"},
     "hobby breien en haken": {"l1": 1099, "l2": 1229, "l1_naam": "Hobby en Vrije tijd",
                               "l2_naam": "Breien en Haken"},
+    # 04-12-2026 nagemeten op de openbare zoek-API's van marktplaats.nl en 2dehands.be
+    # (Nikita Bruidsmode): Kleding | Dames (621) > Trouwkleding en Trouwaccessoires (639).
+    "kleding trouwkleding": {"l1": 621, "l2": 639, "l1_naam": "Kleding | Dames",
+                             "l2_naam": "Trouwkleding en Trouwaccessoires"},
     "hobby kledingapplicaties en strijkemblemen": {
         "l1": 1099, "l2": 2855, "l1_naam": "Hobby en Vrije tijd",
         "l2_naam": "Kledingapplicaties en Hotfix"},

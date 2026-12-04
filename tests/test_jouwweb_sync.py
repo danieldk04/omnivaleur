@@ -350,3 +350,34 @@ def test_vlag_uit_doet_niets(monkeypatch):
     monkeypatch.setattr(js.settings, "jouwweb_koppeling_aan", False, raising=False)
     assert asyncio.run(js.ronde_alle_winkels()) == {"overgeslagen": "vlag uit"}
     assert asyncio.run(js.ronde_voor("u1")) == {"overgeslagen": "vlag uit"}
+
+
+def test_trouwrubriek_is_bekend_bij_de_server():
+    from backend.api import jobs
+    job = {"platform": "2dehands", "payload": {"category": "kleding trouwkleding"}}
+    assert jobs._mp_nummers_van_de_server([job]) == 1
+    assert job["payload"]["mp_category"]["l2"] == 639
+    assert jobs._minimale_versie_voor_rubriek(job) is None
+
+
+def test_artikel_krijgt_gekozen_categorie():
+    from backend.services import jouwweb_sync as js
+    p = {"platform_listing_id": "1", "title": "Jurk", "price": 100}
+    assert js._artikel(p, "good", js.CATEGORIE_TROUW)["category"] == "kleding trouwkleding"
+    assert js._artikel(p, "good")["category"] is None
+
+
+def test_plaatsen_slaat_artikel_met_ontbrekend_veld_over(monkeypatch):
+    import asyncio
+    from backend.services import crosslist, instellingen, jouwweb_sync as js
+
+    async def publiceer(item_id, kanalen, user_id):
+        if item_id == "slecht":
+            raise crosslist.CrosslistValidationError({"size": ["mist"]})
+        return [{"platform": k, "status": "queued"} for k in kanalen]
+
+    monkeypatch.setattr(crosslist, "publish_to_platforms", publiceer)
+    monkeypatch.setattr(instellingen, "kanalen_uit", lambda u: ["2dehands"])
+    uit = {"geplaatst": 0, "niet_geplaatst": 0}
+    asyncio.run(js._plaats("u", ["goed", "slecht"], ["marktplaats", "2dehands", "ebay"], uit))
+    assert uit == {"geplaatst": 1, "niet_geplaatst": 1}
