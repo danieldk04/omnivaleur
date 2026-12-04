@@ -138,3 +138,10 @@ Rapporteer aan Daniel in vier blokjes met urgentielabels, kort. Klanttekst altij
 - Omnivaleur: 302 `listings.platform_listing_url` van revaleur.pages.dev naar revaleur.com.
 - Merchant Center Revaleur (5649408640, Google-login authuser=2): nieuwe bron "PRODUCTS SOURCE 131" = `https://revaleur.com/feeds/google-merchant.xml`, dagelijks, feed label REVALEUR_EIGEN_SITE, 283 producten zonder fouten. LET OP: het gekoppelde Google Ads-account 467-261-9794 is opgeschort ("Abuse of the network"), daardoor tonen er nu al geen producten op Google; los van de omzetting, alleen Daniel kan bezwaar maken. De 121 Shopify-bronnen verdwijnen vanzelf als Shopify stopt.
 - Nog open: GitHub-secrets van de blogmachine (classifier blokkeerde, Daniel draait het commando), Shopify op wachtwoord en na 30 dagen opzeggen, Omnivaleur-kanaal Shopify uitzetten bij opzeggen, Meta-catalogus.
+
+## Stand 04-12 avond: nieuw ontwerp live
+- Ontwerp staat in `revaleur/site/ontwerp/site.css` en `site.js` (bouw.py schrijft ze met inhoudshash naar /assets/). Navy en goud uit het logo.
+- Bewust NIET "AI-achtig" (Daniel, 04-12): geen labeltjes boven koppen, geen pil-knoppen met pijl/glans, geen gloeiende hero of zwevende foto's, geen optellende cijferblokken, geen fade-in bij scrollen, geen icoonrijen. Wel: echte producten vooraan, blok "Hoi, ik ben Daniel" met zijn foto, reviews als citatenmuur. Houd dat zo bij uitbreidingen.
+- Nieuw: winkelmandlade, snelzoeken met resultaten, maatfilter, galerij met zoom en lichtbak, mobiele koopbalk, "misschien ook iets voor jou", onlangs bekeken.
+- De auteursfoto stond 215 keer als data:-tekst in de artikelen; bouw.py zet hem nu als /assets/blog-<hash>.jpg.
+- Foto's: `VERKLEIN = False` in bouw.py. Zodra Cloudflare Images > Transformations aanstaat voor revaleur.com: op True zetten (kaarten 600px, thumbs 200px, binnen de gratis 5.000/maand; mislukt er een, dan laadt site.js het origineel).
