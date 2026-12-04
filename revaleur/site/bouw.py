@@ -195,7 +195,7 @@ T["nl"].update({
         "Elk stuk wordt gecontroleerd, gereinigd en opgemeten voordat het online gaat. Je koopt een kledingstuk met een verhaal, voor een eerlijke prijs, en het bespaart nieuwe productie.",
     "liters of water saved per piece": "liter water bespaard per stuk", "below the retail price on average": "onder de nieuwprijs, gemiddeld",
     "pieces sold": "stukken verkocht", "every piece is unique": "elk stuk is uniek",
-    "Reviews": "Reviews", "Verified buyer": "Geverifieerde koper", "From the journal": "Uit het journal", "Journal": "Journal",
+    "Reviews": "Reviews", "Verified buyer": "Geverifieerde koper", "From the blog": "Van de blog",
     "Previous": "Vorige", "Next": "Volgende", "Close": "Sluiten", "Menu": "Menu", "Language": "Taal",
     "Added to your cart": "Toegevoegd aan je winkelmand", "View cart & checkout": "Bekijk winkelmand en afrekenen",
     "You may also like": "Misschien ook iets voor jou", "Recently viewed": "Onlangs bekeken",
@@ -211,6 +211,11 @@ T["nl"].update({
     "Vintage designer menswear from Bergen op Zoom. Every piece checked by hand, cleaned and sent within one business day.":
         "Vintage designermode voor heren uit Bergen op Zoom. Elk stuk met de hand gecontroleerd, gereinigd en binnen een werkdag verzonden.",
     "Read article": "Lees artikel",
+    "Filters": "Filters", "Clear all": "Wis alles", "Show {n} products": "Toon {n} producten", "Price": "Prijs",
+    "Category": "Soort", "Only available": "Alleen beschikbaar", "Under €25": "Onder €25", "Over €100": "Boven €100",
+    "New with tags": "Nieuw met labels", "Very good": "Zeer goed", "Good": "Goed", "Checked by Daniel": "Gecontroleerd door Daniel",
+    "Pay with": "Betaal met", "Checkout now": "Nu afrekenen", "Shipping to": "Verzenden naar",
+    "Each piece checked, cleaned and measured by hand": "Elk stuk met de hand gecontroleerd, gereinigd en opgemeten",
 })
 
 ICONEN = {
@@ -276,21 +281,78 @@ def _foto(src, b):   # oud gedrag (zoekindex, winkelmand): kleine foto
 MATEN = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"]
 
 
+SCHOENSOORTEN = ("Shoes", "Loafers", "Sneakers", "Boots")
+
+
 def maat_van(p):
-    """Maat uit de Shopify-titel ("... - Men XL - Very Good" -> XL; broeken: W32)."""
+    """Maat uit de Shopify-titel ("... - Men XL - Very Good" -> XL; broeken W32; schoenen 43; colbert 48)."""
     delen = [d.strip() for d in p["titel"].split(" - ")]
+    m = ""
     if len(delen) >= 2:
         w = delen[1].split()
         if w and w[0] in ("Men", "Women", "Boys", "Girls", "Unisex") and len(w) > 1:
-            return " ".join(w[1:])
-    m = re.search(r"\b(XXXL|XXL|XL|XS|XXS|S|M|L)\b", p["titel"])
-    return m.group(1) if m else ""
+            m = " ".join(w[1:])
+    if not m:
+        r = re.search(r"\b(XXXL|XXL|XL|XS|XXS|S|M|L)\b", p["titel"])
+        m = r.group(1) if r else ""
+    m = m.strip(" -")
+    m = {"3XL": "XXXL", "2XL": "XXL"}.get(m, m)
+    if p.get("type") in SCHOENSOORTEN or re.fullmatch(r"S\d{2}", m):
+        m = m.lstrip("S")
+    m = re.sub(r"^Blazer\s+", "", m)
+    return m
+
+
+def maatgroep(p, m):
+    """Kopje in het maatfilter: lettermaat, boordmaat (overhemd), taille, colbert/pak, schoen."""
+    if not m:
+        return ""
+    if p.get("type") in SCHOENSOORTEN:
+        return "schoen"
+    if m.startswith("W"):
+        return "taille"
+    if re.fullmatch(r"\d{2}[SL]?", m):
+        return "pak" if p.get("type") in ("Suits & Blazers", "Suit", "Blazer") else "boord"
+    return "letter"
+
+
+MAATGROEPEN = {"letter": ("Size", "Maat"), "boord": ("Shirt collar", "Boordmaat (overhemd)"), "taille": ("Waist", "Taille (broek)"),
+               "pak": ("Suit / blazer (EU)", "Pak / colbert (EU)"), "schoen": ("Shoes (EU)", "Schoenen (EU)")}
 
 
 def staat_van(p, taal):
     delen = [d.strip() for d in p["titel"].split(" - ")]
     s = delen[2] if len(delen) >= 3 and len(delen[2]) < 25 else ""
     return NL_WOORDEN.get(s, s) if taal == "nl" else s
+
+
+SOORT_NL = {"Sweater": "Trui", "Zip Vest": "Bodywarmer", "Shirt": "Overhemd", "Polo Shirt": "Polo", "Turtleneck": "Coltrui",
+            "Half Zip": "Half zip", "Hoodie": "Hoodie", "Jumper": "Pullover", "Shorts": "Short", "Trousers": "Broek", "T-shirt": "T-shirt",
+            "Cardigan": "Vest", "Suits & Blazers": "Pak & colbert", "Shoes": "Schoenen", "Cycling Wear": "Fietskleding", "Jacket": "Jas",
+            "Fleece Jacket": "Fleecejas", "Chinos": "Chino", "Longsleeve": "Longsleeve"}
+
+
+def soort(p, taal):
+    s_ = p.get("type") or ""
+    return SOORT_NL.get(s_, s_) if taal == "nl" else s_
+
+
+def staat_sleutel(p):
+    s_ = staat_van(p, "en").lower()
+    if "new" in s_:
+        return "nieuw"
+    if "very" in s_:
+        return "zeer-goed"
+    if "good" in s_:
+        return "goed"
+    return ""
+
+
+STAAT_LABEL = {"nieuw": "New with tags", "zeer-goed": "Very good", "goed": "Good"}
+
+
+def prijsband(x):
+    return "0-25" if x < 25 else "25-50" if x < 50 else "50-100" if x < 100 else "100+"
 
 
 def korting(p):
@@ -308,7 +370,7 @@ def js_teksten(taal):
             "prijs": t("The price of an item changed. Please refresh the page."),
             "storing": t("Checkout is temporarily unavailable. Your cart is saved, please try again in a few minutes."),
             "toegevoegd": t("Added to your cart"), "niets": t("Nothing found"), "alle": t("See all {n} results"),
-            "nog": t("Free shipping to NL & BE · EU: {x} to go for free shipping"), "gratisEU": t("Free shipping in the EU unlocked")}
+            "nog": t("Free shipping to NL & BE · EU: {x} to go for free shipping"), "gratisEU": t("Free shipping in the EU unlocked"), "wis": t("Clear all")}
 
 
 def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra="", og_type="website"):
@@ -391,26 +453,31 @@ def kop(taal, pad, cat):
             f'<div class="tips"><span class="veldlabel" style="align-self:center;margin-right:6px">{esc(t("Popular"))}</span>'
             + "".join(f'<a class="chip" href="{p}/search?q={q}">{lbl}</a>' for q, lbl in (("ralph+lauren", "Ralph Lauren"), ("suitsupply", "Suitsupply"), ("half+zip", "Half zip"), ("polo", "Polo"), ("hoodie", "Hoodie"), ("XL", "XL")))
             + '</div><div id="zoeksnel" class="raster"></div></div></div></div>')
-    menulade = (f'<aside class="lade links" id="menulade" aria-label="{esc(t("Menu"))}"><div class="lade-kop"><a class="logo" href="{p or "/"}">{LOGO_SVG}<b>REVALEUR</b></a>'
+    menulade = (f'<aside class="lade links" id="menulade" aria-label="{esc(t("Menu"))}"><div class="lade-kop"><a class="logo" href="{p or "/"}"><img src="/assets/logo-navy.png" alt="Revaleur" width="94" height="64"></a>'
                 f'<button data-dicht aria-label="{esc(t("Close"))}">{ic("x")}</button></div><div class="lade-inhoud"><nav>'
                 f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a>'
                 f'<details open><summary>{esc(t("Categories"))}<span class="pijl">{ic("neer")}</span></summary>{cm}</details>'
                 f'<details><summary>{esc(t("Brands"))}<span class="pijl">{ic("neer")}</span></summary>{mm}</details>'
-                f'<a href="{p}/blogs/news">{esc(t("Journal"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a>'
+                f'<a href="{p}/blogs/news">{esc(t("Blog"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a>'
                 f'<a href="{p}/pages/order-status">{esc(t("Order status"))}</a><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a></nav>'
                 f'<p style="margin-top:20px">{taal_links.replace("class=\"taal\"", "class=\"taal\" style=\"display:flex\"")}</p></div></aside>')
     mandlade = (f'<aside class="lade rechts" id="mandlade" aria-label="{esc(t("Your cart"))}"><div class="lade-kop"><h2>{esc(t("Your cart"))}</h2>'
                 f'<button data-dicht aria-label="{esc(t("Close"))}">{ic("x")}</button></div><div class="lade-inhoud"></div>'
                 f'<div class="lade-voet"><div class="som"><span>{esc(t("Subtotal"))}</span><b></b></div>'
-                f'<a class="knop vol" href="{p}/cart">{esc(t("View cart & checkout"))}</a>'
-                f'<div class="betaal"><span>iDEAL</span><span>VISA</span><span>Mastercard</span><span>Bancontact</span></div></div></aside><div class="lade-achter"></div>')
+                f'<label class="landrij"><span>{esc(t("Shipping to"))}</span><select class="veld" data-land><option value="NL">{esc(t("Netherlands"))}</option><option value="BE">{esc(t("Belgium"))}</option>'
+                f'<option value="EU">{esc(t("Rest of Europe"))}</option><option value="INT">{esc(t("Outside Europe"))}</option></select></label>'
+                f'<div class="som klein"><span>{esc(t("Shipping costs"))}</span><span data-verzend></span></div>'
+                f'<div class="melding" data-fout style="display:none" role="alert"></div>'
+                f'<button class="knop vol" data-afrekenen><span class="lbl">{esc(t("Checkout now"))}</span></button>'
+                f'<a class="tekstlink" style="text-align:center" href="{p}/cart">{esc(t("Your cart"))}</a>'
+                f'<div class="betaal"><span>iDEAL</span><span>Visa</span><span>Mastercard</span></div></div></aside><div class="lade-achter"></div>')
     return (iconen_sprite() + band + zoek
             + f'<header class="top"><div class="wrap">'
             f'<div style="display:flex;align-items:center;gap:8px"><button id="menuknop" class="ikoon" aria-label="{esc(t("Menu"))}" style="width:42px;height:42px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer">{ic("menu")}</button>'
             f'<nav class="main" aria-label="{esc(t("Menu"))}"><div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Categories"))}{ic("neer", "ic klein")}</button><div class="mega">{cm}</div></div>'
             f'<div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Brands"))}{ic("neer", "ic klein")}</button><div class="mega" style="grid-template-columns:1fr">{mm}</div></div>'
-            f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/blogs/news">{esc(t("Journal"))}</a></nav></div>'
-            f'<a class="logo" href="{p or "/"}" aria-label="Revaleur">{LOGO_SVG}<b>REVALEUR</b></a>'
+            f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/blogs/news">{esc(t("Blog"))}</a></nav></div>'
+            f'<a class="logo" href="{p or "/"}"><img src="/assets/logo-navy.png" alt="Revaleur" width="94" height="64"></a>'
             f'<div class="tools">{taal_links}'
             f'<a href="{p}/search" class="ikoon" data-zoek aria-label="{esc(t("Search"))}">{ic("zoek")}</a>'
             f'<a class="ikoon cartlink" href="{p}/cart" aria-label="{esc(t("Cart"))}">{ic("tas")}<b style="display:none">0</b></a></div></div></header>'
@@ -423,17 +490,17 @@ def voet(taal):
     soc = (("ig", "https://www.instagram.com/revaleur_official/", "Instagram"), ("tt", "https://www.tiktok.com/@revaleur", "TikTok"),
            ("yt", "https://www.youtube.com/@revaleur", "YouTube"), ("pi", "https://nl.pinterest.com/revaleur/", "Pinterest"))
     return ('</main>'
-            f'<footer><div class="wrap"><div class="boven"><div><a class="logo" href="{p or "/"}">{LOGO_SVG}<b>REVALEUR</b></a>'
+            f'<footer><div class="wrap"><div class="boven"><div><a class="logo" href="{p or "/"}"><img src="/assets/logo-goud.png" alt="Revaleur" width="118" height="81" loading="lazy"></a>'
             f'<p>{esc(t("Vintage designer menswear from Bergen op Zoom. Every piece checked by hand, cleaned and sent within one business day."))}</p>'
             f'<div class="sociaal">' + "".join(f'<a href="{u}" aria-label="{n}" rel="noopener" target="_blank">{ic(k)}</a>' for k, u, n in soc) + '</div></div>'
             f'<div><h3>{esc(t("Shop"))}</h3><a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/collections/all">{esc(t("All products"))}</a>'
-            f'<a href="{p}/collections/ralph-lauren">Ralph Lauren</a><a href="{p}/collections/suitsupply">Suitsupply</a><a href="{p}/blogs/news">{esc(t("Journal"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a></div>'
+            f'<a href="{p}/collections/ralph-lauren">Ralph Lauren</a><a href="{p}/collections/suitsupply">Suitsupply</a><a href="{p}/blogs/news">{esc(t("Blog"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a></div>'
             f'<div><h3>{esc(t("Customer service"))}</h3><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a><a href="{p}/pages/order-status">{esc(t("Order status"))}</a>'
             f'<a href="{p}/pages/returns">{esc(t("Return an item"))}</a><a href="{p}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a><a href="mailto:{MAIL}">{MAIL}</a></div>'
             f'<div><h3>{esc(t("Policies"))}</h3><a href="{p}/policies/shipping-policy">{esc(t("Shipping policy"))}</a><a href="{p}/policies/refund-policy">{esc(t("Refund policy"))}</a>'
             f'<a href="{p}/policies/terms-of-service">{esc(t("Terms of service"))}</a><a href="{p}/policies/privacy-policy">{esc(t("Privacy policy"))}</a></div></div>'
             f'<div class="onder"><span>© {date.today().year} Revaleur · Kleine Melanen 5, 4614 RG Bergen op Zoom · KvK 86792423 · {"Btw-nr" if taal == "nl" else "VAT"} NL004117227B97 · +31 6 3745 5991</span>'
-            f'<div class="betaal"><span>iDEAL</span><span>VISA</span><span>Mastercard</span><span>Bancontact</span></div></div></div></footer>'
+            f'<div class="betaal"><span>iDEAL</span><span>Visa</span><span>Mastercard</span></div></div></div></footer>'
             f'<div class="lichtbak" role="dialog" aria-label="Foto"><img alt=""><button class="x" aria-label="{esc(t("Close"))}">{ic("x")}</button>'
             f'<button class="l" aria-label="{esc(t("Previous"))}">{ic("pijl-l")}</button><button class="r" aria-label="{esc(t("Next"))}">{ic("pijl")}</button><span class="n"></span></div>'
             + toestemming_sjabloon(taal)
@@ -504,7 +571,7 @@ def kaart(p, taal, nr, rv=False):
     rechts = f'<span class="label">{esc(maat)}</span>' if maat else ""
     twee = img(f[1]["src"], 600, "", "twee", sizes="(max-width:900px) 50vw, 25vw") if len(f) > 1 else ""
     return (f'<a class="kaart{"" if p["beschikbaar"] else " verkocht"}{" rv" if rv else ""}" href="{pr}/products/{p["handle"]}" data-merk="{esc(p["merk"])}" data-prijs="{p["prijs"]}" '
-            f'data-nr="{nr}" data-maat="{esc(maat)}" data-op="{1 if p["beschikbaar"] else 0}">'
+            f'data-nr="{nr}" data-maat="{esc(maat)}" data-op="{1 if p["beschikbaar"] else 0}" data-soort="{esc(soort(p, taal))}" data-staat="{staat_sleutel(p)}" data-band="{prijsband(p["prijs"])}">'
             f'<div class="foto">{img(f[0]["src"], 600, titel, "een", sizes="(max-width:900px) 50vw, 25vw") if f else ""}{twee}'
             f'<div class="labels">{links}{rechts}</div></div>'
             f'<div class="tekst"><div class="merk">{esc(p["merk"])}</div><div class="tit">{esc(titel)}</div><div class="prijs">{koop}</div></div></a>')
@@ -550,7 +617,9 @@ def productpagina(p, taal, cat):
     merklink = f'<a class="merknaam" href="{pr}/collections/{merkcol}">{esc(p["merk"])}</a>' if merkcol else f'<span class="merknaam">{esc(p["merk"])}</span>'
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["titel"], "sku": p["sku"],
           "image": [x["src"] for x in f[:6]], "description": p["tekst"][:500], "brand": {"@type": "Brand", "name": p["merk"]},
+          **({"size": maat_van(origineel)} if maat_van(origineel) else {}), "category": p.get("type") or "",
           "offers": {"@type": "Offer", "url": f'{DOMEIN}{pr}/products/{p["handle"]}', "priceCurrency": "EUR", "price": f'{p["prijs"]:.2f}',
+                     "seller": {"@type": "Organization", "name": "Revaleur"},
                      "itemCondition": "https://schema.org/UsedCondition",
                      "availability": "https://schema.org/InStock" if p["beschikbaar"] else "https://schema.org/SoldOut"}}
     rel = "".join(kaart(x, taal, i) for i, x in enumerate(verwant(origineel, cat)))
@@ -561,6 +630,8 @@ def productpagina(p, taal, cat):
             f'<div class="info">{merklink}<h1>{esc(p["titel"])}</h1>'
             f'<div class="prijsregel"><span class="nu">{euro(p["prijs"], taal)}</span>{retail}</div>'
             f'<div class="eigenschappen">{eig}</div>{uniek}{knop}'
+            f'<div class="koopzeker"><a href="{pr or "/"}#reviews"><span class="sterren">★★★★★</span> 5,0 · 715+ {esc(t("happy customers"))}</a>'
+            f'<span>{esc(t("Pay with"))} iDEAL, Visa, Mastercard</span></div>'
             f'<a class="maatlink tekstlink" href="{pr}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a>'
             f'<ul class="zekerheden">{zeker}</ul>'
             f'<div class="acc"><details open><summary>{esc(t("Description"))}</summary><div class="rte">{p["beschrijving"]}</div></details>'
@@ -583,26 +654,60 @@ def _volgorde(prods):
     return sorted(sorted(prods, key=lambda x: str(x.get("gemaakt") or ""), reverse=True), key=lambda x: not x["beschikbaar"])
 
 
+def _filtergroep(naam, sleutel, opties, open_=False, chips=False):
+    """opties: [(waarde, label)]; aantallen vult site.js in."""
+    if len(opties) < 2:
+        return ""
+    if chips:
+        inhoud = '<div class="maatchips">' + "".join(f'<label class="chip"><input type="checkbox" name="{sleutel}" value="{esc(w)}"><span>{esc(l)}</span></label>' for w, l in opties) + '</div>'
+    else:
+        inhoud = "".join(f'<label class="optie"><input type="checkbox" name="{sleutel}" value="{esc(w)}"><span>{esc(l)}</span><small data-tel-voor="{sleutel}|{esc(w)}"></small></label>' for w, l in opties)
+    return f'<details class="groep"{" open" if open_ else ""}><summary>{esc(naam)}</summary><div>{inhoud}</div></details>'
+
+
 def collectiepagina(c, prods, taal, cat):
     t = Tx(taal)
     pr = pre(taal)
     naam = col_naam(c, taal) if c["handle"] != "all" else ("All products" if taal == "en" else "Alle producten")
-    merken = sorted({p["merk"] for p in prods if p["merk"]})
-    opties = f'<option value="">{esc(t("Brand"))}: {esc(t("All"))}</option>' + "".join(f'<option>{esc(m)}</option>' for m in merken)
-    maten = sorted({maat_van(p) for p in prods if p["beschikbaar"] and maat_van(p)}, key=lambda m: (MATEN.index(m) if m in MATEN else 99, m))
-    chips = "".join(f'<button class="chip" data-maat="{esc(m)}">{esc(m)}</button>' for m in maten)
+    op = [p for p in prods if p["beschikbaar"]]
+    maten = sorted({maat_van(p) for p in op if maat_van(p)}, key=lambda m: (MATEN.index(m) if m in MATEN else (50 if m[:1].isdigit() else 60 if m[:1] == "W" else 99), m))
+    soorten = sorted({soort(p, taal) for p in op if soort(p, taal)})
+    merken = sorted({p["merk"] for p in op if p["merk"]})
+    banden = [b for b in ("0-25", "25-50", "50-100", "100+") if any(prijsband(p["prijs"]) == b for p in op)]
+    band_lbl = {"0-25": t("Under €25"), "25-50": "€25 – €50", "50-100": "€50 – €100", "100+": t("Over €100")}
+    staten = [k for k in ("nieuw", "zeer-goed", "goed") if any(staat_sleutel(p) == k for p in op)]
+    maatdelen = ""
+    for g in MAATGROEPEN:
+        lijst = sorted({maat_van(p) for p in op if maatgroep(p, maat_van(p)) == g}, key=lambda m: (MATEN.index(m) if m in MATEN else 99, m))
+        if lijst:
+            maatdelen += (f'<p class="maatkop">{esc(MAATGROEPEN[g][1 if taal == "nl" else 0])}</p>' if g != "letter" else "") + '<div class="maatchips">' + "".join(
+                f'<label class="chip"><input type="checkbox" name="maat" value="{esc(m)}"><span>{esc(m)}</span></label>' for m in lijst) + '</div>'
+    maatgroep_html = f'<details class="groep" open><summary>{esc(t("Size"))}</summary><div>{maatdelen}</div></details>' if len(maten) > 1 else ""
+    groepen = (maatgroep_html
+               + _filtergroep(t("Category"), "soort", [(x, x) for x in soorten], len(soorten) <= 8)
+               + _filtergroep(t("Brand"), "merk", [(x, x) for x in merken], len(merken) <= 8)
+               + _filtergroep(t("Price"), "band", [(b, band_lbl[b]) for b in banden], True)
+               + _filtergroep(t("Condition"), "staat", [(k, t(STAAT_LABEL[k])) for k in staten], True))
+    heeft_verkocht = len(op) < len(prods)
+    zijbalk = (f'<aside class="filters" id="filters" aria-label="{esc(t("Filters"))}"><div class="filters-kop"><h2>{esc(t("Filters"))}</h2>'
+               f'<button type="button" data-filters-dicht aria-label="{esc(t("Close"))}">{ic("x")}</button></div><div class="filters-inhoud">'
+               + (f'<label class="optie schakel"><input type="checkbox" name="beschikbaar" value="1" checked><span>{esc(t("Only available"))}</span></label>' if heeft_verkocht else "")
+               + groepen + f'</div><div class="filters-voet"><button type="button" class="knop rand" data-wis>{esc(t("Clear all"))}</button>'
+               f'<button type="button" class="knop" data-filters-dicht data-toon="{esc(t("Show {n} products"))}">{esc(t("Show {n} products").replace("{n}", str(len(op))))}</button></div></aside>')
     volg = _volgorde(prods)
     kaarten = "".join(kaart(p, taal, i, rv=False) for i, p in enumerate(volg))
     omschr_html = f'<p>{esc(c["omschrijving"])}</p>' if c.get("omschrijving") and len(c["omschrijving"]) < 400 else ""
     body = (f'<div class="wrap colkop">{kruimelpad(taal, [(naam, None)])}<h1>{esc(naam)}</h1>{omschr_html}</div>'
-            f'<div class="filterbalk"><div class="wrap">'
-            + (f'<select id="merkfilter" class="veld" aria-label="{esc(t("Brand"))}">{opties}</select>' if len(merken) > 1 else f'<select id="merkfilter" class="veld" hidden><option value=""></option></select>')
-            + f'<select id="sorteer" class="veld" aria-label="{esc(t("Sort by"))}"><option value="nieuw">{esc(t("Newest"))}</option><option value="laag">{esc(t("Price: low to high"))}</option><option value="hoog">{esc(t("Price: high to low"))}</option></select>'
-            + (f'<div class="maten" role="group" aria-label="{esc(t("Size"))}">{chips}</div>' if len(maten) > 1 else "")
-            + f'<span class="telling"><b id="telling">{len(prods)}</b> {esc(t("products"))}</span></div></div>'
-            f'<div class="wrap"><div class="raster" id="raster">{kaarten}</div><p class="geen" style="display:none">{esc(t("Nothing found"))}</p></div>')
+            f'<div class="wrap colgrid">{zijbalk}<div><div class="lijstbalk">'
+            f'<button type="button" class="knop rand filterknop" data-filters-open>{esc(t("Filters"))} <b id="filteraantal"></b></button>'
+            f'<span class="telling"><b id="telling">{len(op)}</b> {esc(t("products"))}</span><div id="actief" class="actief"></div>'
+            f'<select id="sorteer" class="veld" aria-label="{esc(t("Sort by"))}"><option value="nieuw">{esc(t("Newest"))}</option><option value="laag">{esc(t("Price: low to high"))}</option><option value="hoog">{esc(t("Price: high to low"))}</option></select></div>'
+            f'<div class="raster drie" id="raster">{kaarten}</div><p class="geen" style="display:none">{esc(t("Nothing found"))} <button type="button" class="tekstlink" data-wis style="background:none;border:0;cursor:pointer">{esc(t("Clear all"))}</button></p></div></div>'
+            f'<div class="lade-achter filters-achter"></div>')
     og = volg[0]["fotos"][0]["src"] if volg and volg[0]["fotos"] else None
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": c["titel"], "url": f'{DOMEIN}{pr}/collections/{c["handle"]}'}
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": c["titel"], "url": f'{DOMEIN}{pr}/collections/{c["handle"]}',
+          "mainEntity": {"@type": "ItemList", "numberOfItems": len(op),
+                         "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f'{DOMEIN}{pr}/products/{p["handle"]}'} for i, p in enumerate([x for x in volg if x["beschikbaar"]][:40])]}}
     return pagina(taal, f'/collections/{c["handle"]}', cat, f'{c["titel"]} | Revaleur', f'{c["titel"]} – authentic vintage designer clothing', body,
                   og=og, extra=_ld(ld))
 
@@ -695,7 +800,7 @@ def home(cat, taal):
               f'<div><h2>{esc(dk)}</h2><p>{esc(d1)}</p><p>{esc(d2)}</p><p class="naam">Daniel<small>{esc(rol)}</small></p>'
               f'<a class="tekstlink" href="{pr}/pages/our-mission">{esc(t("Read our mission"))}</a></div></div></div></section>')
     blogs = sorted(cat["artikelen"], key=lambda a: (bool(eigen_beeld(a)), a["datum"]), reverse=True)[:3]
-    blogblok = (f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("From the journal"))}</h2>'
+    blogblok = (f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("From the blog"))}</h2>'
                 f'<a class="pijllink" href="{pr}/blogs/news">{esc(t("View all"))}</a></div><div class="blogs">{"".join(_blogkaart(a, taal) for a in blogs)}</div></div></section>') if blogs else ""
     body = (intro + f'<div class="wrap"><div class="feiten">{feiten}</div></div>'
             + f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Our latest products, live now"))}</h2>'
@@ -741,7 +846,7 @@ def winkelmand(taal, cat):
             f'<div class="rij totaal"><span>{esc(t("Total"))}</span><span id="tot"></span></div>'
             f'<div class="melding" id="fout" style="display:none" role="alert"></div>'
             f'<button class="knop vol" id="afrekenen"><span class="lbl">{esc(t("Checkout"))}</span></button>'
-            f'<div class="betaal"><span>iDEAL</span><span>VISA</span><span>Mastercard</span><span>Bancontact</span></div>'
+            f'<div class="betaal"><span>iDEAL</span><span>Visa</span><span>Mastercard</span></div>'
             f'<small style="text-align:center;color:var(--stil)">{esc(t("Secure checkout via Stripe: iDEAL and cards"))}</small></div></div></div>')
     return pagina(taal, "/cart", cat, f'{t("Your cart")} – Revaleur', "", body, hreflang=False)
 
@@ -767,7 +872,7 @@ def blogindex(taal, cat):
     t = Tx(taal)
     arts = sorted(cat["artikelen"], key=lambda a: a["datum"], reverse=True)
     kaarten = "".join(_blogkaart(a, taal, "blogkaart") for a in arts)
-    body = (f'<div class="wrap colkop">{kruimelpad(taal, [(t("Journal"), None)])}<h1>{esc(t("Journal"))}</h1></div>'
+    body = (f'<div class="wrap colkop">{kruimelpad(taal, [(t("Blog"), None)])}<h1>{esc(t("Blog"))}</h1></div>'
             f'<div class="wrap" style="margin-top:24px"><div class="blogs" style="row-gap:42px">{kaarten}</div></div>')
     return pagina(taal, "/blogs/news", cat, "News – Revaleur", "Revaleur news", body)
 
@@ -807,7 +912,7 @@ def eigen_beeld(a):
 
 
 def omslag(titel):
-    return f'<div class="omslag">{LOGO_SVG}<span>Revaleur Journal</span></div>'
+    return f'<div class="omslag">{LOGO_SVG}<span>Revaleur Blog</span></div>'
 
 
 def artikel(a, taal, cat):
@@ -815,10 +920,10 @@ def artikel(a, taal, cat):
     titel, inhoud, omschr = _blog(a, taal)
     meer = [x for x in sorted(cat["artikelen"], key=lambda x: x["datum"], reverse=True) if x["handle"] != a["handle"]][:3]
     beeld_ = f'<div class="artikel-beeld">{img(eigen_beeld(a), 1400, titel, lazy=False, sizes="(max-width:1100px) 100vw, 1100px")}</div>' if eigen_beeld(a) else ""
-    body = (f'<article><div class="wrap"><div class="artikel-kop">{kruimelpad(taal, [(t("Journal"), pre(taal) + "/blogs/news"), (titel, None)])}'
+    body = (f'<article><div class="wrap"><div class="artikel-kop">{kruimelpad(taal, [(t("Blog"), pre(taal) + "/blogs/news"), (titel, None)])}'
             f'<h1>{esc(titel)}</h1><small style="color:var(--stil)">{esc(datum_tekst(a["datum"], taal))}</small></div>{beeld_}</div>'
             f'<div class="inhoud">{inhoud}</div></article>'
-            + (f'<section class="sectie zacht"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("From the journal"))}</h2><a class="pijllink" href="{pre(taal)}/blogs/news">{esc(t("View all"))}{ic("pijl")}</a></div>'
+            + (f'<section class="sectie zacht"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("From the blog"))}</h2><a class="pijllink" href="{pre(taal)}/blogs/news">{esc(t("View all"))}{ic("pijl")}</a></div>'
                f'<div class="blogs">{"".join(_blogkaart(x, taal) for x in meer)}</div></div></section>' if meer else ""))
     return pagina(taal, f'/blogs/news/{a["handle"]}', cat, f'{titel} – Revaleur', omschr, body, og=a.get("beeld") or None, og_type="article")
 

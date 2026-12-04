@@ -34,7 +34,7 @@ var lade=$('#mandlade');
 function tekenLade(){if(!lade)return;var c=get(),b=$('.lade-inhoud',lade),v=$('.lade-voet',lade);
  if(!c.length){b.innerHTML='<div class="leegmand">'+ic('tas')+'<p>'+T.leeg+'</p><a class="knop rand" href="'+P+'/collections/all">'+T.verder+'</a></div>';v.style.display='none';return}
  var sub=c.reduce(function(a,x){return a+x.p},0);v.style.display='';
- b.innerHTML=voortgang(sub)+c.map(function(x){return '<div class="mandregel"><img src="'+esc(x.img)+'" alt=""><div><a href="'+P+'/products/'+esc(x.h)+'">'+esc(x.t)+'</a><button class="weg" data-rm="'+esc(x.id)+'">'+T.weg+'</button></div><b>'+fmt(x.p)+'</b></div>'}).join('');
+ var lv=$('[data-land]',lade);b.innerHTML=((!lv||lv.value==='EU'||lv.value==='INT')?voortgang(sub):'')+c.map(function(x){return '<div class="mandregel"><img src="'+esc(x.img)+'" alt=""><div><a href="'+P+'/products/'+esc(x.h)+'">'+esc(x.t)+'</a><button class="weg" data-rm="'+esc(x.id)+'">'+T.weg+'</button></div><b>'+fmt(x.p)+'</b></div>'}).join('');
  $('.som b',v).textContent=fmt(sub);
  $$('[data-rm]',b).forEach(function(k){k.onclick=function(){rvCart.rm(k.dataset.rm);tekenWinkelmand()}})}
 $$('.cartlink').forEach(function(a){a.addEventListener('click',function(e){if(lade&&!$('#winkelmand')){e.preventDefault();tekenLade();open(lade)}})});
@@ -71,18 +71,44 @@ var sr=$('#zoekresultaat');
 if(sr){var q=(new URLSearchParams(location.search).get('q')||'').trim();$('#zoekterm').textContent=q;
  laadIdx().then(function(d){var h=q?zoekIn(d,q):[];$('#zoektelling').textContent=h.length;sr.innerHTML=h.length?h.map(kaartHtml).join(''):'<p class="geen">'+T.niets+'</p>'})}
 
-/* ---------- collectie: merk, maat, sortering */
-var raster=$('#raster');
-if(raster&&$('#sorteer')){
- var kaarten=$$('.kaart',raster),maat='';
- function toepas(){var s=$('#sorteer').value,m=$('#merkfilter').value;
-  var z=kaarten.filter(function(k){return(!m||k.dataset.merk===m)&&(!maat||k.dataset.maat===maat)});
-  z.sort(function(a,b){var v=(b.dataset.op-a.dataset.op);if(v)return v;return s==='laag'?a.dataset.prijs-b.dataset.prijs:s==='hoog'?b.dataset.prijs-a.dataset.prijs:a.dataset.nr-b.dataset.nr});
-  kaarten.forEach(function(k){k.style.display='none'});z.forEach(function(k,i){k.style.display='';raster.appendChild(k);if(!STIL&&i<12){k.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,delay:i*25,easing:'ease-out',fill:'backwards'})}});
-  $('#telling').textContent=z.length;var g=$('.geen',raster.parentNode);if(g)g.style.display=z.length?'none':''}
- $('#sorteer').onchange=toepas;$('#merkfilter').onchange=toepas;
- $$('.maten .chip').forEach(function(c){c.onclick=function(){maat=c.classList.contains('aan')?'':c.dataset.maat;$$('.maten .chip').forEach(function(x){x.classList.toggle('aan',x.dataset.maat===maat&&!!maat)});toepas()}});
- toepas();
+/* ---------- collectie: filters (maat, soort, merk, prijs, staat), meerdere tegelijk, aantallen, in de URL */
+var raster=$('#raster'),fz=$('#filters');
+if(raster&&fz){
+ var kaarten=$$('.kaart',raster),GROEPEN=['maat','soort','merk','band','staat'],ATTR={maat:'maat',soort:'soort',merk:'merk',band:'band',staat:'staat'};
+ var vinkjes=$$('input[type=checkbox]',fz),alleenOp=$('input[name=beschikbaar]',fz),sorteer=$('#sorteer');
+ function keuze(){var k={};GROEPEN.forEach(function(g){k[g]=$$('input[name='+g+']:checked',fz).map(function(i){return i.value})});return k}
+ function past(kaart,k,behalve){if(alleenOp&&alleenOp.checked&&kaart.dataset.op!=='1')return false;
+  return GROEPEN.every(function(g){return g===behalve||!k[g].length||k[g].indexOf(kaart.dataset[ATTR[g]])>-1})}
+ function toepas(urlOok){var k=keuze(),s=sorteer.value;
+  var z=kaarten.filter(function(x){return past(x,k)});
+  z.sort(function(a,b){var v=b.dataset.op-a.dataset.op;if(v)return v;return s==='laag'?a.dataset.prijs-b.dataset.prijs:s==='hoog'?b.dataset.prijs-a.dataset.prijs:a.dataset.nr-b.dataset.nr});
+  kaarten.forEach(function(x){x.style.display='none'});z.forEach(function(x){x.style.display='';raster.appendChild(x)});
+  $('#telling').textContent=z.length;var g=$('.geen',raster.parentNode);if(g)g.style.display=z.length?'none':'';
+  /* aantallen per optie, nul = uitgegrijsd */
+  vinkjes.forEach(function(i){if(i.name==='beschikbaar')return;var n=kaarten.filter(function(x){return past(x,k,i.name)&&x.dataset[ATTR[i.name]]===i.value}).length;
+   var lbl=i.closest('label');lbl.classList.toggle('nul',!n&&!i.checked);var t=$('small',lbl);if(t)t.textContent=n});
+  /* actieve filters als chips */
+  var act=[],n=0;GROEPEN.forEach(function(g){k[g].forEach(function(v){n++;var l=$('input[name='+g+'][value="'+v.replace(/"/g,'\\"')+'"]',fz).closest('label').querySelector('span').textContent;
+   act.push('<button type="button" class="chip aan" data-weg="'+g+'|'+esc(v)+'">'+esc(l)+' ✕</button>')})});
+  $('#actief').innerHTML=act.join('')+(n?'<button type="button" class="tekstlink" data-wis style="background:none;border:0;cursor:pointer">'+T.wis+'</button>':'');
+  $('#filteraantal').textContent=n?'('+n+')':'';
+  var toon=$('[data-toon]',fz);if(toon)toon.textContent=toon.dataset.toon.replace('{n}',z.length);
+  $$('[data-weg]').forEach(function(c){c.onclick=function(){var d=c.dataset.weg.split('|'),i=$('input[name='+d[0]+'][value="'+d[1].replace(/"/g,'\\"')+'"]',fz);if(i){i.checked=false;toepas(true)}}});
+  $$('#actief [data-wis]').forEach(function(w){w.onclick=wis});
+  if(urlOok){var q=new URLSearchParams();GROEPEN.forEach(function(g){if(k[g].length)q.set(g,k[g].join(','))});if(s!=='nieuw')q.set('sort',s);if(alleenOp&&!alleenOp.checked)q.set('ook','verkocht');
+   history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}}
+ function wis(){vinkjes.forEach(function(i){i.checked=i.name==='beschikbaar'});sorteer.value='nieuw';toepas(true)}
+ /* uit de URL */
+ var q0=new URLSearchParams(location.search);GROEPEN.forEach(function(g){(q0.get(g)||'').split(',').filter(Boolean).forEach(function(v){var i=$('input[name='+g+'][value="'+v.replace(/"/g,'\\"')+'"]',fz);if(i)i.checked=true})});
+ if(q0.get('sort'))sorteer.value=q0.get('sort');if(q0.get('ook')==='verkocht'&&alleenOp)alleenOp.checked=false;
+ vinkjes.forEach(function(i){i.onchange=function(){toepas(true)}});sorteer.onchange=function(){toepas(true)};
+ $$('[data-wis]').forEach(function(w){w.onclick=wis});
+ var fa=$('.filters-achter');
+ function fopen(){fz.classList.add('aan');if(fa)fa.classList.add('aan');D.body.style.overflow='hidden'}
+ function fdicht(){fz.classList.remove('aan');if(fa)fa.classList.remove('aan');D.body.style.overflow=''}
+ $$('[data-filters-open]').forEach(function(b){b.onclick=fopen});$$('[data-filters-dicht]').forEach(function(b){b.addEventListener('click',fdicht)});if(fa)fa.onclick=fdicht;
+ D.addEventListener('keydown',function(e){if(e.key==='Escape')fdicht()});
+ toepas(false);
 }
 
 /* ---------- galerij en lichtbak */
@@ -127,6 +153,26 @@ if('IntersectionObserver'in window&&!STIL){
  $$('.rv,[data-tel]').forEach(function(el,i){var p=el.parentNode;if(el.classList.contains('rv')&&p){var n=[].indexOf.call(p.children,el)%4;el.style.transitionDelay=(n*70)+'ms'}io.observe(el)});
 }else{$$('.rv').forEach(function(e){e.classList.add('in')})}
 
+/* ---------- afrekenen (lade en winkelmand-pagina) */
+var LK='revaleur_land';
+function standaardLand(){try{var l=localStorage.getItem(LK);if(l)return l}catch(e){}var n=(navigator.language||'').toLowerCase();
+ if(NL||n.indexOf('nl')===0)return n.indexOf('be')>-1?'BE':'NL';if(/^(fr-be|de-be)/.test(n))return 'BE';return /^(de|fr|es|it|pt|pl|da|sv|fi|cs|sk|hu|ro|bg|hr|sl|el|et|lv|lt)/.test(n)?'EU':'NL'}
+function bewaarLand(l){try{localStorage.setItem(LK,l)}catch(e){}}
+function afrekenen(land,k,m){var lbl=$('.lbl',k)||k,o=lbl.textContent;m.style.display='none';k.disabled=true;lbl.textContent=T.bezig;
+ fetch(API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:get().map(function(x){return x.id}),prijzen:get().reduce(function(a,x){a[x.id]=x.p;return a},{}),land:land,taal:NL?'nl':'en'})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(r){if(r.ok&&r.j.url){location.href=r.j.url;return}
+   var d=(r.j&&r.j.detail&&typeof r.j.detail==='object')?r.j.detail:(r.j||{});
+   if(d.verkocht&&d.verkocht.length){set(get().filter(function(x){return d.verkocht.indexOf(x.id)<0}));tekenWinkelmand();m.textContent=T.verkocht}
+   else if(d.prijs_gewijzigd){m.textContent=T.prijs}else{m.textContent=T.storing}
+   m.style.display='block';k.disabled=false;lbl.textContent=o})
+ .catch(function(){m.textContent=T.storing;m.style.display='block';k.disabled=false;lbl.textContent=o})}
+if(lade){var ll=$('[data-land]',lade);ll.value=standaardLand();
+ function ladeVerzend(){var sub=get().reduce(function(a,x){return a+x.p},0),sh=verzend(sub,ll.value);$('[data-verzend]',lade).textContent=sh?fmt(sh):T.gratis}
+ ll.onchange=function(){bewaarLand(ll.value);tekenLade()};ladeVerzend();
+ var _tl=tekenLade;tekenLade=function(){_tl();if(ll)ladeVerzend()};
+ $('[data-afrekenen]',lade).onclick=function(){afrekenen(ll.value,this,$('[data-fout]',lade))}}
+
 /* ---------- winkelmand-pagina */
 var wm=$('#winkelmand');
 function tekenWinkelmand(){if(!wm)return;var c=get(),land=$('#land'),b=$('#mandbody');
@@ -137,16 +183,8 @@ function tekenWinkelmand(){if(!wm)return;var c=get(),land=$('#land'),b=$('#mandb
  $('#sub').textContent=fmt(sub);$('#sh').textContent=sh?fmt(sh):T.gratis;$('#tot').textContent=fmt(sub+sh);
  $('#mandvoortgang').innerHTML=(land.value==='EU'||land.value==='INT')?voortgang(sub):'';
  $$('[data-rm]',b).forEach(function(k){k.onclick=function(){rvCart.rm(k.dataset.rm);tekenWinkelmand()}})}
-if(wm){var land=$('#land');land.onchange=tekenWinkelmand;tekenWinkelmand();
- $('#afrekenen').onclick=function(){var k=this,m=$('#fout'),lbl=$('.lbl',k),o=lbl.textContent;m.style.display='none';k.disabled=true;lbl.textContent=T.bezig;
-  fetch(API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:get().map(function(x){return x.id}),prijzen:get().reduce(function(a,x){a[x.id]=x.p;return a},{}),land:land.value,taal:NL?'nl':'en'})})
-  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-  .then(function(r){if(r.ok&&r.j.url){location.href=r.j.url;return}
-    var d=(r.j&&r.j.detail&&typeof r.j.detail==='object')?r.j.detail:(r.j||{});
-    if(d.verkocht&&d.verkocht.length){set(get().filter(function(x){return d.verkocht.indexOf(x.id)<0}));tekenWinkelmand();m.textContent=T.verkocht}
-    else if(d.prijs_gewijzigd){m.textContent=T.prijs}else{m.textContent=T.storing}
-    m.style.display='block';k.disabled=false;lbl.textContent=o})
-  .catch(function(){m.textContent=T.storing;m.style.display='block';k.disabled=false;lbl.textContent=o})}}
+if(wm){var land=$('#land');land.value=standaardLand();land.onchange=function(){bewaarLand(land.value);tekenWinkelmand()};tekenWinkelmand();
+ $('#afrekenen').onclick=function(){afrekenen(land.value,this,$('#fout'))}}
 
 /* ---------- toestemming (Google Consent Mode; Klaviyo en Metricool pas na "Accepteren") */
 var TK='revaleur_toestemming';
