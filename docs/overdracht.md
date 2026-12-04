@@ -663,3 +663,10 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Geplande taken gemeten 04-12: 27 mappen in `~/.claude/scheduled-tasks`; nieuw `omnivaleur-social-dagbericht` (09:00), `omnivaleur-railway-opvolging-2` (eenmalig, ETag-nameting) en `revaleur-koppelen-controle` (eenmalig). Bijlagen bijgewerkt: die drie plus `omnivaleur-seo-tweewekelijks` en `omnivaleur-social-videos-nl`; social-bijlagen lessen/voorbeelden/groepen. LaunchAgents en scripts ongewijzigd. Sleutelpatronen en klantadressen: geen treffers.
 - Open: [Daniel] video 'double' vandaag met de hand op TikTok en YouTube; [Daniel] antwoorden Egbert en Luuk Bron versturen (stand 03-12, niet nagekeken of al gedaan); [Daniel] Marktplaats Ondernemersdesk-gesprek: naam/kenmerk in team-notes; [Daniel] Mieneke terugvragen wat ze met 'betaalde advertenties' bedoelt; [Mac] bulkscan titel-tegen-maat; [Mac] waarom 2 herplaatsingen bij 3eeceb51 een tweede regel maakten; [Mac] 3bfbed2c verkopersnummer; [iedereen] Ilia-telling en de open IH-antwoorden in `docs/build-in-public-ideeen.md`; [Mac] uitslag social-test 07-12.
 
+
+
+## JouwWeb-koppeling: trouwrubriek, titelfilter, vanzelf plaatsen (04-12-2026)
+- `jouwweb_koppeling.py koppel ... --trouwkleding` zet nieuwe artikelen in rubriek 621/639 (server, `_MP_NUMMERS_VAN_DE_SERVER`).
+- `--plaats-op marktplaats,2dehands` plaatst vanzelf, max 20 per ronde; standaard uit.
+- `--alleen-titel "<regex>"` leest alleen producten waarvan de titel past (JouwWeb heeft geen leesbare categorieen).
+- Nikita Bruidsmode (771d4138-...) gekoppeld met `tweedehands|pre-?loved|re-?loved` (158 jurken), zonder plaatsen. Eerste echte ronde: de uurlijkse job.

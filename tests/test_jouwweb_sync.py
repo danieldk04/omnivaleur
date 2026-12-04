@@ -381,3 +381,14 @@ def test_plaatsen_slaat_artikel_met_ontbrekend_veld_over(monkeypatch):
     uit = {"geplaatst": 0, "niet_geplaatst": 0}
     asyncio.run(js._plaats("u", ["goed", "slecht"], ["marktplaats", "2dehands", "ebay"], uit))
     assert uit == {"geplaatst": 1, "niet_geplaatst": 1}
+
+
+def test_koppel_bewaart_titelfilter(monkeypatch):
+    opgeslagen = {}
+    monkeypatch.setattr(js, "get_db", lambda: object())
+    monkeypatch.setattr(js, "lees_rij", lambda db, u: {})
+    monkeypatch.setattr(js, "bewaar_rij", lambda db, u, d: opgeslagen.update(d))
+    js.koppel("u1", "https://www.voorbeeld.nl", None, None, "tweedehands")
+    assert opgeslagen["alleen_titel"] == "tweedehands"
+    js.koppel("u1", "https://www.voorbeeld.nl")
+    assert opgeslagen["alleen_titel"] is None

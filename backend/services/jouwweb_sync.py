@@ -156,13 +156,14 @@ CATEGORIE_TROUW = "kleding trouwkleding"
 
 
 def koppel(user_id: str, adres: str, categorie: str | None = None,
-           plaats_op: list | None = None) -> dict:
+           plaats_op: list | None = None, alleen_titel: str | None = None) -> dict:
     """Een winkeladres aan een account hangen. Leest nog niets en maakt niets aan."""
     db = get_db()
     basis = normaliseer(adres)
     oud = lees_rij(db, user_id) or {}
     nieuw = {"adres": basis, "aan": True, "categorie": categorie or oud.get("categorie"),
              "plaats_op": plaats_op if plaats_op is not None else (oud.get("plaats_op") or []),
+             "alleen_titel": alleen_titel if alleen_titel is not None else oud.get("alleen_titel"),
              "snap": oud.get("snap") or {}, "stand": oud.get("stand") or {}}
     bewaar_rij(db, user_id, nieuw)
     return nieuw
@@ -374,6 +375,15 @@ async def ronde_voor(user_id: str, droog: bool = False, negeer_vlag: bool = Fals
         if not droog:
             await naast_de_lus(lambda: bewaar_rij(db, user_id, {**rij, "stand": stand}))
         return {"overgeslagen": f"winkel niet gelezen: {e}"}
+
+    if rij.get("alleen_titel"):
+        # Alleen producten waarvan de titel past (bijv. "tweedehands|preloved"). De rest wordt
+        # niet gelezen als nieuw, maar blijft in_sitemap en telt dus nooit als "weg".
+        try:
+            past = re.compile(rij["alleen_titel"], re.I)
+            ronde.gelezen = [p for p in ronde.gelezen if past.search(p.get("title") or "")]
+        except re.error:
+            return {"overgeslagen": "ongeldig titelfilter"}
 
     snap = {k: dict(v) for k, v in (rij.get("snap") or {}).items()}
     acties = plan(snap, ronde)
