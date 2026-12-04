@@ -137,6 +137,13 @@ MAATTABEL_EN = ("Size chart and measurements\n Every item at Revaleur is measure
 _seo = SITE / "seo_shopify.json"
 SEO = json.loads(_seo.read_text()) if _seo.exists() else {}
 LOGO_OG = DOMEIN + "/assets/logo.jpg"
+NL_COLLECTIES = {"jassen-vesten": "outerwear", "broeken": "trousers", "polos-shirts": "tops-shirts",
+                 "truien-sweaters": "jumpers-sweaters-1", "schoenen": "shoes"}   # Shopify-NL-naam -> onze naam
+_oml = SITE / "omleidingen.json"
+# Doelpagina van een Shopify-doorverwijzing krijgt de zoekgegevens van het oude adres als die er zelf geen heeft.
+SEO_VIA_OMLEIDING = {**{f"{pr}/products/{naar}": f"{pr}/products/{van}"
+                        for van, naar in (json.loads(_oml.read_text()) if _oml.exists() else {}).items() for pr in ("", "/nl")},
+                     **{f"/nl/collections/{naar}": f"/nl/collections/{van}" for van, naar in NL_COLLECTIES.items()}}
 NL_WOORDEN = {"Grey": "Grijze", "Blue": "Blauwe", "Navy": "Marineblauwe", "Black": "Zwarte", "White": "Witte", "Red": "Rode",
               "Green": "Groene", "Dark Green": "Donkergroene", "Light Blue": "Lichtblauwe", "Brown": "Bruine", "Beige": "Beige",
               "Pink": "Roze", "Purple": "Paarse", "Yellow": "Gele", "Orange": "Oranje", "Burgundy": "Bordeauxrode",
@@ -435,6 +442,7 @@ def kruimels(taal, pad, titel):
 
 def pagina(taal, pad, cat, titel, omschr, body, og=None, extra="", hreflang=True, og_type="website"):
     vol = (pre(taal) + (pad if pad != "/" else "")) or "/"
+    vol = vol if vol in SEO else SEO_VIA_OMLEIDING.get(vol, vol)
     if SEO.get(vol, {}).get("title"):          # exact wat Shopify toonde
         titel = SEO[vol]["title"]
         omschr = SEO[vol].get("description") or omschr
@@ -467,7 +475,7 @@ def productpagina(p, taal, cat):
     t = Tx(taal)
     pr = pre(taal)
     if taal == "nl":
-        s = SEO.get(f'/nl/products/{p["handle"]}', {})
+        s = SEO.get(f'/nl/products/{p["handle"]}') or SEO.get(SEO_VIA_OMLEIDING.get(f'/nl/products/{p["handle"]}', ""), {})
         p = {**p, "titel": s.get("h1") or nl_titel(p["titel"]), "beschrijving": s.get("body") or p["beschrijving"]}
     f = p["fotos"]
     thumbs = "".join(f'<img class="{"aan" if i == 0 else ""}" src="{esc(_foto(x["src"], 160))}" data-groot="{esc(_foto(x["src"], 1200))}" alt="" loading="lazy" width="160" height="160">'
@@ -735,7 +743,7 @@ def bouw(dist: Path = SITE / "dist"):
     (dist / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
     oud = "".join(f"{pr}/products/{van} {pr}/products/{naar} 301\n" for van, naar in cat.get("omleidingen", {}).items() for pr in ("", "/nl"))
     # Shopify had vertaalde collectienamen in het NL en eigen pagina's; zelfde bestemming als de Engelse.
-    nl_col = {"jassen-vesten": "outerwear", "broeken": "trousers", "polos-shirts": "tops-shirts", "truien-sweaters": "jumpers-sweaters-1", "schoenen": "shoes"}
+    nl_col = NL_COLLECTIES
     vast = "".join(f"/nl/collections/{van} /nl/collections/{naar} 301\n" for van, naar in nl_col.items())
     vast += ("/pages/data-sharing-opt-out /policies/privacy-policy 301\n/nl/pages/data-sharing-opt-out /nl/policies/privacy-policy 301\n"
              "/account /pages/order-status 302\n/account/* /pages/order-status 302\n/nl/account /nl/pages/order-status 302\n/nl/account/* /nl/pages/order-status 302\n"
