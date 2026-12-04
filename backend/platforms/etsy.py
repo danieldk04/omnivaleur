@@ -689,13 +689,48 @@ def _beeldtype(data: bytes) -> str:
     return "image/jpeg"
 
 
+def _alt_reserve(tekst: str | None, nummer: int, aantal: int, taal: str) -> str | None:
+    """Alt-tekst als het model niets teruggeeft: nooit een kale foto. Foto 1 de tekst uit de
+    velden, de volgende dezelfde tekst met het fotonummer erachter zodat ze niet identiek zijn."""
+    if not tekst:
+        return None
+    if nummer == 1:
+        return tekst[:500]
+    achter = f" (foto {nummer} van {aantal})" if taal == "nl" else f" (photo {nummer} of {aantal})"
+    return tekst[: 500 - len(achter)] + achter
+
+
+def _foto_voor_model(afbeelding: bytes) -> bytes | None:
+    """De foto zoals het model hem mag krijgen: max 3,5 MB (API-grens 5 MB na base64).
+    Te groot: verkleind met Pillow; lukt dat niet, dan None."""
+    if len(afbeelding) <= 3_500_000:
+        return afbeelding
+    try:
+        import io
+        from PIL import Image
+        img = Image.open(io.BytesIO(afbeelding))
+        img.thumbnail((1600, 1600))
+        buf = io.BytesIO()
+        img.convert("RGB").save(buf, "JPEG", quality=85)
+        return buf.getvalue() if len(buf.getvalue()) <= 3_500_000 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def alt_tekst_uit_foto(item: dict, afbeelding: bytes, taal: str, nummer: int, aantal: int) -> str | None:
     """Alt-tekst voor één foto, door het model naar die foto te laten kijken. None bij elke
-    fout of lege uitkomst: de aanroeper houdt dan zijn eigen tekst."""
+    fout of lege uitkomst: de aanroeper houdt dan zijn eigen tekst.
+
+    Mieneke 03-12-2026: alleen foto 1 kreeg een alt-tekst. Oorzaak: max_tokens=200 terwijl
+    Haiku 5.5 uit zichzelf nadenkt en dat denken meetelt (zie crosslist.py), dus er bleef geen
+    tekst over, de aanroep gaf None en foto 2 en verder bleven leeg. Nu ruime ruimte, één
+    nieuwe poging, en de reden staat in het logboek."""
     try:
         import base64
         from backend.services.crosslist import _claude_client, VERTAAL_MODEL, pas_woordenlijst_toe
-        if not afbeelding or len(afbeelding) > 3_500_000:  # API-grens 5 MB na base64
+        afbeelding = _foto_voor_model(afbeelding) if afbeelding else None
+        if not afbeelding:
+            logger.warning(f"Etsy alt-tekst foto {nummer}: foto leeg of niet te verkleinen")
             return None
         taalnaam = {"nl": "Dutch", "en": "English"}.get(taal, "English")
         opdracht = (
@@ -705,12 +740,17 @@ def alt_tekst_uit_foto(item: dict, afbeelding: bytes, taal: str, nummer: int, aa
             "Name the item type, material, colour and any gemstone you can actually see. Do not guess "
             "what you cannot see, no marketing words, no quotes. Reply with the sentence only.\n"
             f"Item: {item.get('title')}\nMaterial: {item.get('material')}")
-        r = _claude_client().messages.create(model=VERTAAL_MODEL, max_tokens=200, messages=[{"role": "user", "content": [
-            {"type": "image", "source": {"type": "base64", "media_type": _beeldtype(afbeelding),
-                                         "data": base64.b64encode(afbeelding).decode()}},
-            {"type": "text", "text": opdracht}]}])
-        tekst = "".join(b.text for b in r.content if b.type == "text").strip().strip('"').replace("\n", " ")
-        return pas_woordenlijst_toe(tekst, taal)[:500] or None
+        for poging in (1, 2):
+            r = _claude_client().messages.create(model=VERTAAL_MODEL, max_tokens=2000, messages=[{"role": "user", "content": [
+                {"type": "image", "source": {"type": "base64", "media_type": _beeldtype(afbeelding),
+                                             "data": base64.b64encode(afbeelding).decode()}},
+                {"type": "text", "text": opdracht}]}])
+            tekst = "".join(b.text for b in r.content if getattr(b, "type", None) == "text").strip().strip('"').replace("\n", " ")
+            if tekst:
+                return pas_woordenlijst_toe(tekst, taal)[:500] or None
+            logger.warning(f"Etsy alt-tekst foto {nummer}: lege uitkomst (poging {poging}, "
+                           f"stop_reden {getattr(r, 'stop_reason', None)})")
+        return None
     except Exception as e:  # noqa: BLE001
         logger.warning(f"Etsy alt-tekst uit foto {nummer} mislukt: {e}")
         return None
@@ -1026,7 +1066,7 @@ class EtsyPlatform(PlatformBase):
                     try:
                         # rank = plek in de reeks: zonder staat de laatst geuploade foto vooraan.
                         await self._upload_image(c, shop_id, listing_id, foto, token, rank=i + 1,
-                                                 alt_text=(velden["alt_text"].get(primair) if i == 0 else None),
+                                                 alt_text=_alt_reserve(velden["alt_text"].get(primair), i + 1, len(fotos), primair),
                                                  item={**item, **tekst}, taal=primair, aantal=len(fotos))
                     except Exception as e:  # noqa: BLE001
                         fouten += 1
