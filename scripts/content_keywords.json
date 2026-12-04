@@ -1162,7 +1162,7 @@
       "pillar": "B",
       "format": "howto",
       "slug": "how-to-set-up-automatic-relisting-on-2dehands",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "hoe-stel-je-automatisch-opnieuw-adverteren-in-op-2dehands",
       "priority": 125
     },
@@ -2393,6 +2393,16 @@
       "action": "created",
       "url_path": "/vs/omnivaleur-vs-crosslee",
       "published_at": "2026-12-03T18:32:56.356376+00:00"
+    },
+    {
+      "keyword": "how to set up automatic relisting on 2dehands",
+      "slug": "how-to-set-up-automatic-relisting-on-2dehands",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "action": "created",
+      "url_path": "/reseller-tools/how-to-set-up-automatic-relisting-on-2dehands",
+      "published_at": "2026-12-04T16:37:37.823404+00:00"
     }
   ]
 }
