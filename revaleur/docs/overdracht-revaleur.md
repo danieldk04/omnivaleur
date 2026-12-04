@@ -105,3 +105,27 @@ Rapporteer aan Daniel in vier blokjes met urgentielabels, kort. Klanttekst altij
 - Shopify is niet meer nodig om nieuwe artikelen in de winkel te krijgen: Revaleur is een kanaal in Omnivaleur (zie `docs/koppeling.md`, "Revaleur als kanaal"). Live bewezen met sku 1011 via de herstelronde (zelfde weg als de Publish-knop): het bestaande product 16267884757322 is bijgewerkt, niet verdubbeld; de pagina op revaleur-shop.pages.dev toont de foto's van img.omnivaleur.com.
 - Collectiefoto's op de nieuwe site gaven 404 (`&width` zonder `?`); hersteld in `site/bouw.py`.
 - Nog open voor het opzeggen van Shopify: (a) de 307 artikelen die in Omnivaleur op Shopify staan ook op Revaleur publiceren (bulk; plaatsen werkt ze bij op sku, geen dubbelingen); (b) omzetten (stap 7): Custom domain revaleur.com op Pages-project `revaleur-shop`, api.revaleur.com op Railway, `REVALEUR_SITE_URL` (staat nog op revaleur.pages.dev, dus de advertentielinks in Omnivaleur wijzen daar nu heen) en `REVALEUR_EXTRA_ORIGINS`; (c) feeds in Merchant Center en Meta omzetten; (d) bestellingen en klanten uit Shopify exporteren (7 jaar bewaren); (e) daarna 30 dagen vangnet en dan pas opzeggen; (f) sleutels vervangen.
+
+## Stand 04-12-2026: alles wat Shopify deed, nagebouwd (omzetting voorbereid)
+- **Na de betaling** (`shop_api/nazorg.py`, tests `tests/test_nazorg.py`): Daniel krijgt bij elke bestelling een mail met verzendadres; op de
+  beheerpagina (`<api>/api/revaleur/beheer`, sleutel = HMAC van het koppelingsgeheim, link staat alleen in `~/.revaleur/beheer-link.txt`)
+  vult hij de track & trace in -> klant krijgt de verzendmail. PostNL-bezorging wordt elke 2 uur vanzelf herkend -> bezorgmail met
+  retourlink. Klant meldt retour aan via `/pages/returns` (14 dagen na bezorging) -> mail met retouradres en R-nummer, Daniel krijgt een
+  melding; "Ontvangen, terugbetalen" betaalt via Stripe terug (plus verzendkosten als alles terug is) en mailt. Terugbetalen vanuit het
+  Stripe-dashboard werkt ook (webhook `charge.refunded`, toegevoegd 04-12). Klant ziet status op `/pages/order-status`; contactformulier
+  mailt naar info@ (reply-to klant). `/account` verwijst naar de bestelstatus (geen klantaccounts meer).
+- **Database**: `sql/migratie_2026-12-04.sql` MOET nog gedraaid worden (Supabase SQL-editor van Revaleur). Daarna:
+  `python3 -m revaleur.site.blogs_importeren laden ~/.revaleur/blogs_shopify_2026-12-04.json` opnieuw voor de NL-blogs en
+  uitgelichte afbeeldingen (die json is van Shopify gehaald op 04-12 en staat alleen op Daniels Mac).
+- **Zoekmachines**: titels/omschrijvingen van 782 Shopify-pagina's in `site/seo_shopify.json` (762 exact gelijk, rest = bewuste 301's en 2
+  elders verkochte stukken). URL's zonder slash (`a/b.html`), echte 404, NL-collectienamen en nieuwe Shopify-handles als 301, og/twitter,
+  Organization/Breadcrumb/WebSite/MensClothingStore/CollectionPage/Product. Verificatie-metatags Google en Facebook, IndexNow-sleutel.
+  GA4 `G-66RFBFFDJ7`, Google Ads `AW-17809211600`, Klaviyo `TxjW8B`, Metricool: pas na "Accepteren" (Consent Mode v2); purchase-event op
+  `/bedankt`. Blogs: 110 (was 30), afbeeldingen in Supabase-bucket `blog`.
+- **Blogmachine** (`danieldk04/revaleur-blog`): schrijft naar de Revaleur-database zodra de GitHub-secrets `REVALEUR_SUPABASE_URL`,
+  `REVALEUR_SUPABASE_SERVICE_KEY` en `REVALEUR_DEPLOY_HOOK` staan (zetten bij de omzetting), met NL-vertaling per artikel.
+- **Omzetten, in deze volgorde**: (1) migratie draaien, blogs opnieuw laden; (2) Railway `revaleur-api`: `REVALEUR_SITE_URL=https://revaleur.com`,
+  `REVALEUR_EXTRA_ORIGINS=https://revaleur-shop.pages.dev`; (3) Cloudflare Pages `revaleur-shop` > Custom domains: `revaleur.com` en
+  `www.revaleur.com` (Cloudflare vervangt de A/AAAA/www-records van Shopify; MX, SPF, DKIM, Resend en verificatie-TXT blijven);
+  (4) GitHub-secrets blogmachine; (5) Omnivaleur-listings met `revaleur.pages.dev` in de url naar revaleur.com; (6) Shopify-winkel op
+  wachtwoord (geen bestellingen meer daar), 30 dagen vangnet. Rollback: zie hierboven.

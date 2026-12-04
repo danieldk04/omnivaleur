@@ -25,6 +25,9 @@ Controleer:
    en elk beschikbaar product heeft een Omnivaleur-rij `listings` platform revaleur. Gevonden: verbergen via de ondertekende koppeling
    (`/koppeling/verbergen`) en de Omnivaleur-rij op `delisted`; dat is de enige wijziging die deze routine zelf mag doen (Daniel, 04-12-2026).
 
+10. Nazorg: geen bestelling langer dan 2 werkdagen op `betaald` (niet verzonden) en geen retour langer dan 10 dagen op `aangevraagd`;
+    anders melden aan Daniel met bestelnummer. Bestellingen met `verzonden_op` ouder dan 10 dagen zonder `afgeleverd_op` (PostNL): melden.
+
 Sleutels: `~/.revaleur/env` op Daniels Mac (kopie van de Railway-variabelen van `revaleur-api`, sinds 04-12-2026).
 
 Verbeterpunten (snelheid, UX, SEO) alleen noemen als ze echt iets opleveren, met label volgens CLAUDE.md. Schrijf het resultaat in
