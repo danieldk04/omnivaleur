@@ -173,177 +173,147 @@ _pn = SITE / "pagina_nl.json"
 if _pn.exists():
     PAGINA_NL = json.loads(_pn.read_text())
 
-CSS = """
-@font-face{font-family:Montserrat;font-weight:500;src:url(/assets/m500.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Montserrat;font-weight:700;src:url(/assets/m700.woff2) format('woff2');font-display:swap}
-:root{--goud:#B89A50;--rood:#E02229;--inkt:#121212;--grijs:#f3f3f3;--lijn:#e5e5e5}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:500 15px/1.6 Montserrat,system-ui,sans-serif;color:var(--inkt);background:#fff}
-a{color:inherit}img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1600px;margin:0 auto;padding:0 20px}
-.bar1{background:var(--rood);color:#fff;text-align:center;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:10px 12px}
-.bar2{background:var(--goud);color:var(--inkt);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:8px 20px;display:flex;align-items:center;justify-content:center;gap:16px;position:relative}
-.bar2 .soc{position:absolute;left:20px;display:flex;gap:14px}.bar2 .soc a{text-decoration:none;font-size:12px}
-header.top{border-bottom:1px solid var(--lijn);background:#fff;position:sticky;top:0;z-index:20}
-header.top .wrap{display:flex;align-items:center;gap:28px;height:78px}
-header.top .logo img{height:62px;width:auto}
-nav.main{display:flex;gap:22px;flex:1;align-items:center}
-nav.main a,nav.main summary{text-transform:uppercase;font-size:13px;letter-spacing:.08em;text-decoration:none;cursor:pointer;list-style:none;opacity:.82}
-nav.main a:hover,nav.main summary:hover{opacity:1}
-nav.main details{position:relative}nav.main details>div{position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--lijn);padding:10px 0;min-width:220px;box-shadow:0 8px 24px #0001}
-nav.main details>div a{display:block;padding:7px 18px;text-transform:none;letter-spacing:0;font-size:14px;opacity:1}
-.tools{display:flex;gap:18px;align-items:center;font-size:13px}.tools a{text-decoration:none}
-.cartlink{position:relative;font-size:20px}.cartlink b{position:absolute;top:-8px;right:-12px;background:var(--inkt);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center}
-#menuknop{display:none;background:none;border:0;font-size:24px;cursor:pointer}
-h1,h2{text-transform:uppercase;letter-spacing:.02em;line-height:1.2}h1{font-size:30px;margin:28px 0 12px}h2{font-size:22px}
-.hero{position:relative;min-height:560px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#0b1220;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.hero>div{position:relative;padding:20px}
-.hero h1{font-size:44px;margin:0 0 10px}.hero p{font-weight:700;text-transform:uppercase;opacity:.85;margin:0 0 24px}
-.knop{display:inline-block;background:var(--inkt);color:#fff;border:0;border-radius:8px;padding:15px 30px;font:700 14px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:center}
-.knop.wit{background:#fff;color:var(--inkt)}.knop.rand{background:#fff;color:var(--inkt);border:1px solid var(--inkt)}.knop:disabled{background:#bbb;cursor:not-allowed}
-.raster{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 40px}
-.kaart{text-decoration:none;position:relative;display:block}.kaart .foto{aspect-ratio:3/4;background:var(--grijs);overflow:hidden}.kaart .foto img{width:100%;height:100%;object-fit:cover}
-.kaart .merk{font-size:12px;opacity:.6;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}.kaart .tit{font-size:14px;margin:2px 0}
-.prijs{font-weight:700}.prijs s{opacity:.55;font-weight:500;margin-right:6px}.prijs .nu{color:var(--inkt)}
-.badge{position:absolute;top:8px;left:8px;background:var(--rood);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}.badge.uit{background:var(--inkt)}
-.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 8px}.filters select,.filters input,input.veld,select.veld,textarea.veld{font:500 14px Montserrat,sans-serif;padding:10px 12px;border:1px solid #bbb;border-radius:8px;background:#fff}
-.pp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;margin:36px 0}
-.galerij .groot{background:var(--grijs)}.galerij .groot img{width:100%}.galerij .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}.galerij .thumbs img{cursor:pointer;aspect-ratio:1;object-fit:cover;border:2px solid transparent}.galerij .thumbs img.aan{border-color:var(--inkt)}
-.info{text-align:center}.info h1{font-size:25px}.info .prijsregel{font-size:20px;font-weight:700;margin:8px 0}.info .prijsregel s{color:var(--rood);margin-right:8px}
-.info .groen{color:#1a7a1a;font-size:13px;font-weight:700}.punten{list-style:none;padding:0;margin:20px 0;text-align:left;display:grid;gap:10px;font-weight:700;text-transform:uppercase;font-size:14px}.punten li:before{content:"✓ ";}
-.unik{color:#c0392b;font-weight:700;font-size:14px;margin:16px 0}.info .knop{width:100%;margin:6px 0}
-.beschr{text-align:left;margin-top:24px;font-weight:500}.beschr details{border-top:1px solid var(--lijn);padding:12px 0}.beschr summary{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em;cursor:pointer}
-.inhoud{max-width:860px;margin:0 auto;padding:12px 20px 60px}.inhoud h2,.inhoud h3{margin-top:30px}
-footer{background:var(--grijs);margin-top:60px;padding:40px 0;font-size:14px}footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}footer a{display:block;text-decoration:none;margin:4px 0}footer .klein{grid-column:1/-1;opacity:.7;font-size:12px}
-.winkelmand table{width:100%;border-collapse:collapse}.winkelmand td{padding:14px 8px;border-bottom:1px solid var(--lijn);vertical-align:middle}.winkelmand td:first-child{width:96px}.winkelmand td img{width:80px;min-width:80px;aspect-ratio:1;object-fit:cover}
-#toestemming{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#fff;border:1px solid var(--lijn);border-radius:12px;padding:16px 18px;box-shadow:0 6px 30px rgba(0,0,0,.15);max-width:560px;margin:0 auto;font-size:14px}#toestemming .knoppen{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:20px 0}.review{background:var(--grijs);border-radius:10px;padding:16px}.review p{margin:6px 0}.sterren{color:var(--goud);letter-spacing:2px}
-.kaartje{background:var(--grijs);border-radius:8px;padding:14px 18px;margin:14px 0}.melding{background:#fdecea;color:#7a1b13;border-radius:8px;padding:12px 16px;margin:14px 0}
-.zoek{display:none;background:#fff;border-bottom:1px solid var(--lijn);padding:12px 0}.zoek.aan{display:block}
-.pillen{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pillen a{border:1px solid var(--lijn);padding:7px 14px;border-radius:99px;text-decoration:none;font-size:13px}
-.taal a{font-weight:700;text-decoration:none}.taal a.huidig{text-decoration:underline}
-@media(max-width:900px){.raster{grid-template-columns:repeat(2,1fr);gap:10px}.pp{grid-template-columns:1fr;gap:20px}footer .wrap{grid-template-columns:1fr 1fr}
- .hero h1{font-size:28px}.hero{min-height:420px}nav.main{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:14px 20px;border-bottom:1px solid var(--lijn)}nav.main.open{display:flex}
- #menuknop{display:block}header.top .wrap{gap:12px;height:64px}header.top .logo img{height:46px;width:46px}header.top .tools{margin-left:auto}.tools .land{display:none}.bar2 .soc{display:none}nav.main details>div{position:static;box-shadow:none;border:0}}
-"""
+ONTWERP = SITE / "ontwerp"
+# Verkleinde foto's via Cloudflare Image Transformations op revaleur.com (uit: originelen). Lukt een verkleining niet, dan laadt de
+# browser het origineel (site.js), dus een storing daar kost alleen snelheid.
+VERKLEIN = False   # aan zodra Transformations op revaleur.com aanstaat (Cloudflare, Images > Transformations)
+_ASSET = {}   # naam -> /assets/naam.<hash>.ext, gezet in bouw()
 
-JS = r"""
-(function(){
-var L=document.documentElement.lang,NL=L==='nl',P=NL?'/nl':'';
-var API=window.REVALEUR_API,KEY='revaleur_cart_v1';
-function get(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
-function set(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}badge()}
-function badge(){var n=get().length,b=document.querySelector('.cartlink b');if(b){b.textContent=n;b.style.display=n?'block':'none'}}
-window.rvCart={get:get,set:set,add:function(p){var c=get();if(!c.some(function(x){return x.id===p.id}))c.push(p);set(c)},rm:function(id){set(get().filter(function(x){return x.id!==id}))}};
-badge();
-document.querySelectorAll('[data-add]').forEach(function(b){
- var p=JSON.parse(b.getAttribute('data-add'));
- function sync(){if(get().some(function(x){return x.id===p.id})){b.textContent=b.dataset.in;b.onclick=function(){location.href=P+'/cart'}}else{b.textContent=b.dataset.add_t}}
- b.dataset.add_t=b.textContent;sync();
- b.addEventListener('click',function(){if(!get().some(function(x){return x.id===p.id})){rvCart.add(p);sync();location.href=P+'/cart'}});
-});
-var m=document.getElementById('menuknop');if(m)m.onclick=function(){document.querySelector('nav.main').classList.toggle('open')};
-var zk=document.getElementById('zoekknop');if(zk)zk.onclick=function(e){e.preventDefault();var z=document.getElementById('zoek');z.classList.toggle('aan');var i=z.querySelector('input');i.focus()};
-document.querySelectorAll('.thumbs img').forEach(function(t){t.onclick=function(){document.querySelector('.groot img').src=t.dataset.groot;document.querySelectorAll('.thumbs img').forEach(function(x){x.classList.remove('aan')});t.classList.add('aan')}});
-// collectie: sorteren en filteren op merk
-var raster=document.getElementById('raster');
-if(raster&&document.getElementById('sorteer')){
- var kaarten=[].slice.call(raster.children);
- function toepas(){var s=document.getElementById('sorteer').value,m=document.getElementById('merkfilter').value;
-  var z=kaarten.filter(function(k){return !m||k.dataset.merk===m});
-  z.sort(function(a,b){return s==='laag'?a.dataset.prijs-b.dataset.prijs:s==='hoog'?b.dataset.prijs-a.dataset.prijs:b.dataset.nr-a.dataset.nr});
-  kaarten.forEach(function(k){k.style.display='none'});z.forEach(function(k){k.style.display='';raster.appendChild(k)});
-  var t=document.getElementById('telling');if(t)t.textContent=z.length}
- document.getElementById('sorteer').onchange=toepas;document.getElementById('merkfilter').onchange=toepas;toepas();
+T["nl"].update({
+    "Shop new arrivals": "Shop nieuw binnen", "Shop all": "Alles bekijken", "Shop by category": "Shop per categorie",
+    "Shop by brand": "Shop per merk", "View all": "Bekijk alles", "items": "artikelen", "New arrivals": "Nieuw binnen",
+    "Checked by hand, cleaned and one of a kind": "Met de hand gecontroleerd, gereinigd en uniek",
+    "Authentic designer pieces from Ralph Lauren, Suitsupply, Massimo Dutti and more, for a fraction of the retail price.":
+        "Authentieke designerstukken van Ralph Lauren, Suitsupply, Massimo Dutti en meer, voor een fractie van de nieuwprijs.",
+    "happy customers": "tevreden klanten", "pieces in stock": "stukken op voorraad", "average review": "gemiddelde review",
+    "Free shipping": "Gratis verzending", "NL & BE, EU from €100": "NL & BE, EU vanaf €100",
+    "100% authentic": "100% authentiek", "or 200% of your money back": "of 200% van je geld terug",
+    "14-day returns": "14 dagen retour", "Easy, via your order page": "Eenvoudig, via je bestelpagina",
+    "Secure payment": "Veilig betalen", "iDEAL, cards, via Stripe": "iDEAL en kaart, via Stripe",
+    "Why Revaleur": "Waarom Revaleur", "Read our mission": "Lees onze missie",
+    "Every piece is inspected, cleaned and measured before it goes online. You buy a garment with a story, at a fair price, and it saves new production.":
+        "Elk stuk wordt gecontroleerd, gereinigd en opgemeten voordat het online gaat. Je koopt een kledingstuk met een verhaal, voor een eerlijke prijs, en het bespaart nieuwe productie.",
+    "liters of water saved per piece": "liter water bespaard per stuk", "below the retail price on average": "onder de nieuwprijs, gemiddeld",
+    "pieces sold": "stukken verkocht", "every piece is unique": "elk stuk is uniek",
+    "Reviews": "Reviews", "Verified buyer": "Geverifieerde koper", "From the journal": "Uit het journal", "Journal": "Journal",
+    "Previous": "Vorige", "Next": "Volgende", "Close": "Sluiten", "Menu": "Menu", "Language": "Taal",
+    "Added to your cart": "Toegevoegd aan je winkelmand", "View cart & checkout": "Bekijk winkelmand en afrekenen",
+    "You may also like": "Misschien ook iets voor jou", "Recently viewed": "Onlangs bekeken",
+    "Save": "Bespaar", "Size": "Maat", "Condition": "Staat", "Brand": "Merk", "Type": "Soort",
+    "Only 1 available. Once it's gone, it's gone.": "Maar 1 beschikbaar. Weg is weg.",
+    "Shipped within 1 business day": "Binnen 1 werkdag verzonden", "Shipped within 1 business day.": "Binnen 1 werkdag verzonden.", "Free returns within 14 days": "14 dagen bedenktijd",
+    "Size: all": "Maat: alle", "Search for brand, item or size": "Zoek op merk, artikel of maat",
+    "Popular": "Populair", "results": "resultaten", "Order summary": "Overzicht", "Home": "Home",
+    "Free shipping to NL & BE · EU: {x} to go for free shipping": "Gratis verzending naar NL & BE · EU: nog {x} tot gratis verzending",
+    "Free shipping in the EU unlocked": "Gratis verzending in de EU", "View": "Bekijk", "See all {n} results": "Alle {n} resultaten",
+    "All products": "Alle producten", "Sold items": "Verkochte stukken",
+    "Customer service": "Klantenservice", "Shop": "Winkel",
+    "Vintage designer menswear from Bergen op Zoom. Every piece checked by hand, cleaned and sent within one business day.":
+        "Vintage designermode voor heren uit Bergen op Zoom. Elk stuk met de hand gecontroleerd, gereinigd en binnen een werkdag verzonden.",
+    "Read article": "Lees artikel",
+})
+
+ICONEN = {
+    "zoek": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
+    "tas": '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    "x": '<path d="M6 6l12 12M18 6L6 18"/>',
+    "pijl": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "pijl-l": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    "neer": '<path d="M6 9l6 6 6-6"/>',
+    "vink": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "schild": '<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M8.8 12l2.3 2.3 4.2-4.3"/>',
+    "truck": '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    "retour": '<path d="M4 9h11a5 5 0 010 10H9"/><path d="M8 5L4 9l4 4"/>',
+    "slot": '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',
+    "druppel": '<path d="M12 3s6 6.7 6 11a6 6 0 01-12 0c0-4.3 6-11 6-11z"/>',
+    "maat": '<path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',
+    "ster": '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/>',
+    "ig": '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>',
+    "yt": '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.3v5.4l4.6-2.7z"/>',
+    "tt": '<path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.5 2.6 2.3 4.3 5 4.5"/>',
+    "pi": '<circle cx="12" cy="12" r="9"/><path d="M11 8.5c3-.7 5 1 4.4 3.4-.5 2.1-2.5 2.6-3.6 1.6M11.2 9.8L9 20"/>',
 }
-// zoeken
-var zi=document.getElementById('zoekveld');
-if(zi){var idx=null;zi.addEventListener('focus',function(){if(!idx)fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){idx=d})});
- zi.closest('form').addEventListener('submit',function(e){e.preventDefault();location.href=P+'/search?q='+encodeURIComponent(zi.value)});}
-var sr=document.getElementById('zoekresultaat');
-if(sr){var q=(new URLSearchParams(location.search).get('q')||'').toLowerCase().trim();document.getElementById('zoekterm').textContent=q;
- fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){var w=q.split(/\s+/).filter(Boolean);
-  var hit=d.filter(function(p){var s=(p.t+' '+p.m+' '+p.y).toLowerCase();return w.every(function(x){return s.indexOf(x)>-1})});
-  sr.innerHTML=hit.length?hit.map(function(p){return '<a class="kaart" href="'+P+'/products/'+p.h+'"><div class="foto"><img loading="lazy" src="'+p.i+'" alt=""></div><div class="merk">'+p.m+'</div><div class="tit">'+p.t+'</div><div class="prijs">'+p.p+'</div></a>'}).join(''):'<p>'+sr.dataset.leeg+'</p>'});}
-// winkelmand
-var wm=document.getElementById('winkelmand');
-if(wm){
- var fmt=function(x){var s=x.toFixed(2);return '€'+(NL?s.replace('.',','):s)};
- var land=document.getElementById('land');
- function ship(sub){var z=land.value;if(z==='NL'||z==='BE')return 0;if(sub>=100)return 0;return z==='EU'?3.95:4.95}
- function teken(){var c=get(),b=document.getElementById('mandbody');
-  if(!c.length){wm.querySelector('.vol').style.display='none';wm.querySelector('.leeg').style.display='block';return}
-  wm.querySelector('.vol').style.display='';wm.querySelector('.leeg').style.display='none';
-  b.innerHTML=c.map(function(x){return '<tr><td><img src="'+x.img+'" alt=""></td><td><a href="'+P+'/products/'+x.h+'">'+x.t+'</a></td><td>'+fmt(x.p)+'</td><td><button class="knop rand" data-rm="'+x.id+'">'+wm.dataset.rm+'</button></td></tr>'}).join('');
-  var sub=c.reduce(function(a,x){return a+x.p},0),sh=ship(sub);
-  document.getElementById('sub').textContent=fmt(sub);document.getElementById('sh').textContent=sh?fmt(sh):wm.dataset.gratis;document.getElementById('tot').textContent=fmt(sub+sh);
-  b.querySelectorAll('[data-rm]').forEach(function(k){k.onclick=function(){rvCart.rm(k.dataset.rm);teken()}})}
- land.onchange=teken;teken();
- document.getElementById('afrekenen').onclick=function(){var k=this,m=document.getElementById('fout');m.style.display='none';
-  k.disabled=true;var o=k.textContent;k.textContent=wm.dataset.bezig;
-  fetch(API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:get().map(function(x){return x.id}),prijzen:get().reduce(function(a,x){a[x.id]=x.p;return a},{}),land:land.value,taal:NL?'nl':'en'})})
-  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-  .then(function(r){if(r.ok&&r.j.url){location.href=r.j.url;return}
-    var d=(r.j&&r.j.detail&&typeof r.j.detail==='object')?r.j.detail:(r.j||{});
-    if(d.verkocht&&d.verkocht.length){set(get().filter(function(x){return d.verkocht.indexOf(x.id)<0}));teken();m.textContent=wm.dataset.verkocht}
-    else if(d.prijs_gewijzigd){m.textContent=wm.dataset.prijs}else{m.textContent=wm.dataset.storing}
-    m.style.display='block';k.disabled=false;k.textContent=o})
-  .catch(function(){m.textContent=wm.dataset.storing;m.style.display='block';k.disabled=false;k.textContent=o})};
-}
-// toestemming (zoals Shopify: Google Consent Mode, Klaviyo en Metricool pas na "Accepteren")
-var TK='revaleur_toestemming';
-function laadExtra(){var c=window.REVALEUR_CFG||{};
- if(c.klaviyo&&!window._rvKl){window._rvKl=1;var k=document.createElement('script');k.async=1;k.src='https://static.klaviyo.com/onsite/js/'+c.klaviyo+'/klaviyo.js?company_id='+c.klaviyo;document.head.appendChild(k)}
- if(c.metricool&&!window._rvMc){window._rvMc=1;new Image().src='https://tracker.metricool.com/c3po.jpg?hash='+c.metricool+'&url='+encodeURIComponent(location.href)+'&ref='+encodeURIComponent(document.referrer)}}
-function toestaan(ja){try{localStorage.setItem(TK,ja?'ja':'nee')}catch(e){}
- var v=ja?'granted':'denied';gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});if(ja)laadExtra();
- var b=document.getElementById('toestemming');if(b)b.remove()}
-var keuze=null;try{keuze=localStorage.getItem(TK)}catch(e){}
-if(keuze==='ja')toestaan(true);else if(keuze!=='nee'){var tb=document.getElementById('toestemming-sjabloon');if(tb){document.body.insertAdjacentHTML('beforeend',tb.innerHTML);
- document.getElementById('tk-ja').onclick=function(){toestaan(true)};document.getElementById('tk-nee').onclick=function(){toestaan(false)}}}
-var bt=document.getElementById('bedankt');
-if(bt){var mand=get();if(mand.length&&window.gtag){var w=mand.reduce(function(a,x){return a+x.p},0);
-  gtag('event','purchase',{transaction_id:new URLSearchParams(location.search).get('sessie')||String(Date.now()),value:w,currency:'EUR',
-   items:mand.map(function(x){return{item_id:x.id,item_name:x.t,price:x.p,quantity:1}})});
-  gtag('event','conversion',{send_to:(window.REVALEUR_CFG||{}).ads,value:w,currency:'EUR'})}
- try{localStorage.removeItem(KEY)}catch(e){}}
-// formulieren: contact, bestelstatus, retour (API op Railway)
-function post(pad,body){return fetch(API+pad,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,s:r.status,j:j}})})}
-function veld(f,n){var e=f.querySelector('[name='+n+']');return e?e.value.trim():''}
-var cf=document.getElementById('contactform');
-if(cf)cf.onsubmit=function(e){e.preventDefault();var m=document.getElementById('contactmelding'),k=cf.querySelector('button');k.disabled=true;
- post('/contact',{naam:veld(cf,'naam'),email:veld(cf,'email'),bericht:veld(cf,'bericht'),website:veld(cf,'website'),taal:NL?'nl':'en'})
- .then(function(r){m.textContent=r.ok?cf.dataset.ok:cf.dataset.fout;m.style.display='block';if(r.ok)cf.reset();k.disabled=false})
- .catch(function(){m.textContent=cf.dataset.fout;m.style.display='block';k.disabled=false})};
-var sf=document.getElementById('statusform');
-if(sf){var uit=document.getElementById('statusuit'),T=JSON.parse(sf.dataset.t);
- var eur=function(x){var s=Number(x).toFixed(2);return '€'+(NL?s.replace('.',','):s)};
- var dag=function(s){return s?new Date(s).toLocaleDateString(NL?'nl-NL':'en-GB'):''};
- var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
- sf.onsubmit=function(e){e.preventDefault();var nr=veld(sf,'nummer'),em=veld(sf,'email');uit.innerHTML=T.bezig;
-  post('/bestelling-status',{nummer:nr,email:em}).then(function(r){if(!r.ok){uit.innerHTML='<p class="melding">'+T.nietgevonden+'</p>';return}
-   var b=r.j,st={betaald:T.betaald,verzonden:T.verzonden,afgeleverd:T.bezorgd,terugbetaald:T.terug,deels_terugbetaald:T.deels}[b.status]||b.status;
-   var h='<div class="kaartje"><p><b>#'+b.nummer+'</b> · '+esc(st)+'</p><p>'+T.betaald+': '+dag(b.betaald_op)+(b.verzonden_op?'<br>'+T.verzonden+': '+dag(b.verzonden_op):'')+(b.afgeleverd_op?'<br>'+T.bezorgd+': '+dag(b.afgeleverd_op):'')+'</p>'
-    +(b.tracking_url?'<p><a class="knop" href="'+esc(b.tracking_url)+'" target="_blank" rel="noopener">'+T.volg+'</a></p>':'')
-    +(b.terugbetaald>0?'<p>'+T.terug+': '+eur(b.terugbetaald)+'</p>':'')+'<ul>'+b.artikelen.map(function(a){return '<li>'+esc(a.titel)+' ('+eur(a.prijs)+')</li>'}).join('')+'</ul></div>';
-   if(sf.dataset.retour){if(!b.retour_open){h+='<p class="melding">'+T.termijn+'</p>'}else{
-    var kan=b.artikelen.filter(function(a){return a.retour_mogelijk});
-    h+='<form id="retourform"><p><b>'+T.welke+'</b></p>'+kan.map(function(a){return '<label style="display:block;margin:6px 0"><input type="checkbox" value="'+esc(a.product_id)+'"> '+esc(a.titel)+'</label>'}).join('')
-     +'<textarea class="veld" name="reden" rows="3" placeholder="'+T.reden+'" style="width:100%;margin:10px 0"></textarea><button class="knop">'+T.aanmelden+'</button><p class="melding" id="retourmelding" style="display:none"></p><p><small>'+T.tot+' '+dag(b.retour_tot)+'</small></p></form>'}}
-   uit.innerHTML=h;var rf=document.getElementById('retourform');
-   if(rf)rf.onsubmit=function(e){e.preventDefault();var ids=[].slice.call(rf.querySelectorAll('input:checked')).map(function(x){return x.value}),rm=document.getElementById('retourmelding');
-    if(!ids.length){rm.textContent=T.kies;rm.style.display='block';return}
-    post('/retour',{nummer:nr,email:em,product_ids:ids,reden:veld(rf,'reden')}).then(function(r){
-     if(r.ok){rf.innerHTML='<p class="kaartje">'+T.gelukt+'</p>'}else{rm.textContent=r.s===409?T.termijn:T.fout;rm.style.display='block'}})}
-  }).catch(function(){uit.innerHTML='<p class="melding">'+T.fout+'</p>'})}}
-})();
-"""
+
+
+def ic(naam, cls="ic"):
+    return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{naam}"/></svg>'
+
+
+def iconen_sprite():
+    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true">'
+            + "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in ICONEN.items()) + '</svg>')
+
+
+LOGO_SVG = ('<svg viewBox="0 0 64 50" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M32 14v-3.5a5 5 0 10-5-5"/><path d="M24 20L6 38h17M40 20l18 18H41"/></g>'
+            '<text x="32" y="44" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="30" fill="currentColor">R</text></svg>')
+
+
+def beeld(src, b):
+    """Verkleinde foto (Cloudflare) of het origineel."""
+    if not src:
+        return ""
+    if VERKLEIN and src.startswith("https://pub-"):
+        return f"{DOMEIN}/cdn-cgi/image/width={b},quality=80,format=auto/{src}"
+    return src
+
+
+def img(src, b, alt="", cls="", lazy=True, sizes=None, extra=""):
+    """Eén vaste breedte per soort foto (geen srcset): zo blijft het bij ca. 3.000 unieke verkleiningen, binnen Cloudflares
+    gratis 5.000 per maand. Grote productfoto's (b >= 1000) blijven het origineel."""
+    if not src:
+        return ""
+    bron = beeld(src, b) if b < 1000 else src
+    return (f'<img src="{esc(bron)}" data-orig="{esc(src)}" alt="{esc(alt)}"'
+            + (f' class="{cls}"' if cls else "") + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + f'{extra}>')
+
+
+def _foto(src, b):   # oud gedrag (zoekindex, winkelmand): kleine foto
+    return beeld(src, b)
+
+
+MATEN = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"]
+
+
+def maat_van(p):
+    """Maat uit de Shopify-titel ("... - Men XL - Very Good" -> XL; broeken: W32)."""
+    delen = [d.strip() for d in p["titel"].split(" - ")]
+    if len(delen) >= 2:
+        w = delen[1].split()
+        if w and w[0] in ("Men", "Women", "Boys", "Girls", "Unisex") and len(w) > 1:
+            return " ".join(w[1:])
+    m = re.search(r"\b(XXXL|XXL|XL|XS|XXS|S|M|L)\b", p["titel"])
+    return m.group(1) if m else ""
+
+
+def staat_van(p, taal):
+    delen = [d.strip() for d in p["titel"].split(" - ")]
+    s = delen[2] if len(delen) >= 3 and len(delen[2]) < 25 else ""
+    return NL_WOORDEN.get(s, s) if taal == "nl" else s
+
+
+def korting(p):
+    return round(100 - p["prijs"] / p["retail"] * 100) if p.get("retail") and p["retail"] > p["prijs"] else 0
+
+
+def _titel(p, taal):
+    return (SEO.get(f'/nl/products/{p["handle"]}', {}).get("h1") or nl_titel(p["titel"])) if taal == "nl" else p["titel"]
+
+
+def js_teksten(taal):
+    t = Tx(taal)
+    return {"leeg": t("Your cart is empty"), "verder": t("Continue shopping"), "weg": t("Remove"), "gratis": t("Free"),
+            "bezig": t("Checking…"), "verkocht": t("This item was just sold."),
+            "prijs": t("The price of an item changed. Please refresh the page."),
+            "storing": t("Checkout is temporarily unavailable. Your cart is saved, please try again in a few minutes."),
+            "toegevoegd": t("Added to your cart"), "niets": t("Nothing found"), "alle": t("See all {n} results"),
+            "nog": t("Free shipping to NL & BE · EU: {x} to go for free shipping"), "gratisEU": t("Free shipping in the EU unlocked")}
 
 
 def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra="", og_type="website"):
     nl = DOMEIN + "/nl" + (pad if pad != "/" else "")
     en = DOMEIN + (pad if pad != "/" else "/")
-    t = Tx(taal)
     kanon = nl if taal == "nl" else en
     hreflang = ""
     if kanon_en is not False:
@@ -355,60 +325,121 @@ def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra=
              f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(titel)}">'
              f'<meta name="twitter:description" content="{esc(omschr)}">')
     return (f'<!doctype html><html lang="{taal}"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
             f'<title>{esc(titel)}</title><meta name="description" content="{esc(omschr)}">'
             f'<link rel="canonical" href="{kanon}">{hreflang}'
             f'<meta property="og:title" content="{esc(titel)}"><meta property="og:description" content="{esc(omschr)}">{ogimg}'
-            f'<link rel="icon" href="/assets/logo.jpg"><link rel="preload" href="/assets/m500.woff2" as="font" type="font/woff2" crossorigin>'
+            f'<meta name="theme-color" content="#0b1220"><link rel="icon" href="/assets/logo.jpg"><link rel="apple-touch-icon" href="/assets/logo.jpg">'
+            f'<link rel="preload" href="/assets/m500.woff2" as="font" type="font/woff2" crossorigin>'
+            f'<link rel="preload" href="/assets/m700.woff2" as="font" type="font/woff2" crossorigin>'
+            f'<link rel="preconnect" href="https://pub-62b872fcfc544e398968b5274d2ee45a.r2.dev">'
             + "".join(f'<meta name="{k}" content="{v}">' for k, v in VERIFICATIE.items())
+            + '<script>document.documentElement.className+=" js"</script>'
             + f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}'
               f'gtag("consent","default",{{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500}});'
               f'gtag("js",new Date());gtag("config","{GA4}");gtag("config","{GOOGLE_ADS}");</script>'
               f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>'
-            f'<style>{CSS}</style>{extra}</head>')
+            f'<link rel="stylesheet" href="{_ASSET.get("site.css", "/assets/site.css")}">{extra}</head>')
+
+
+NM_NL = {"hoodies": "Hoodies", "outerwear": "Jassen", "shoes": "Schoenen", "chinos": "Chino's", "suits-blazers": "Pakken & blazers",
+         "tops-shirts": "Tops & overhemden", "trousers": "Broeken", "shorts": "Shorts", "activewear": "Sportkleding",
+         "jumpers-sweaters-1": "Truien", "latest-products-1": "Nieuw binnen", "all": "Alle producten"}
+CAT_HANDLES = ("jumpers-sweaters-1", "hoodies", "tops-shirts", "outerwear", "suits-blazers", "trousers", "chinos", "shorts", "shoes", "activewear")
+MERK_HANDLES = ("ralph-lauren", "suitsupply", "massimo-dutti", "profuomo", "stone-island")
+
+
+def col_naam(c, taal):
+    if taal == "nl" and c["handle"] in NM_NL:
+        return NM_NL[c["handle"]]
+    return c["titel"].title() if c["titel"].isupper() else c["titel"]
+
+
+_BY = {}
+
+
+def _leden(c, cat):
+    if _BY.get("cat") is not cat:
+        _BY.update(cat=cat, by={p["id"]: p for p in cat["producten"]})
+    by = _BY["by"]
+    return cat["producten"] if c["handle"] == "all" else [by[i] for i in c["producten"] if i in by]
 
 
 def kop(taal, pad, cat):
     t = Tx(taal)
     p = pre(taal)
-    merken = [c for c in cat["collecties"] if c["handle"] in ("ralph-lauren", "suitsupply", "profuomo", "massimo-dutti", "stone-island")]
-    cats = [c for c in cat["collecties"] if c["handle"] in ("hoodies", "outerwear", "shoes", "chinos", "suits-blazers", "tops-shirts",
-                                                             "trousers", "shorts", "activewear", "jumpers-sweaters-1")]
-    nm = {"nl": {"hoodies": "Hoodies", "outerwear": "Jassen", "shoes": "Schoenen", "chinos": "Chino's", "suits-blazers": "Pakken & blazers",
-                 "tops-shirts": "Tops & overhemden", "trousers": "Broeken", "shorts": "Shorts", "activewear": "Sportkleding",
-                 "jumpers-sweaters-1": "Truien"}}
-    def naam(c):
-        return nm["nl"].get(c["handle"], c["titel"]) if taal == "nl" else c["titel"]
-    cm = "".join(f'<a href="{p}/collections/{c["handle"]}">{esc(naam(c))}</a>' for c in cats)
-    mm = "".join(f'<a href="{p}/collections/{c["handle"]}">{esc(c["titel"])}</a>' for c in merken)
+    cols = {c["handle"]: c for c in cat["collecties"]}
+    def telt(h):
+        return sum(1 for x in _leden(cols[h], cat) if x["beschikbaar"]) if h in cols else 0
+    cats = [h for h in CAT_HANDLES if h in cols and telt(h)]
+    merken = [h for h in MERK_HANDLES if h in cols and telt(h)]
+    cm = (f'<a href="{p}/collections/all">{esc(t("All"))}<small>{telt("all")}</small></a>'
+          + "".join(f'<a href="{p}/collections/{h}">{esc(col_naam(cols[h], taal))}<small>{telt(h)}</small></a>' for h in cats))
+    mm = "".join(f'<a href="{p}/collections/{h}">{esc(col_naam(cols[h], taal))}<small>{telt(h)}</small></a>' for h in merken)
     anders = ("/" + pad.lstrip("/")) if pad != "/" else "/"
     en_href, nl_href = anders, "/nl" + (anders if anders != "/" else "")
-    return (f'<div class="bar1">{esc(t("€100 bonus mystery 3-for-1 flash deal — ends Sunday")) if taal=="nl" else "€100 BONUS MYSTERY 3-FOR-1 FLASH DEAL — ENDS SUNDAY"}</div>'
-            f'<div class="bar2"><span class="soc"><a href="https://www.instagram.com/revaleur_official/">IG</a><a href="https://www.youtube.com/@revaleur">YT</a><a href="https://www.tiktok.com/@revaleur">TT</a><a href="https://nl.pinterest.com/revaleur/">PI</a></span>'
-            f'<span>{esc(t("715+ happy customers"))}</span></div>'
-            f'<div class="zoek" id="zoek"><div class="wrap"><form action="{p}/search" role="search"><input class="veld" id="zoekveld" name="q" placeholder="{esc(t("Search"))}" style="width:100%" autocomplete="off"></form></div></div>'
-            f'<header class="top"><div class="wrap"><button id="menuknop" aria-label="Menu">☰</button>'
-            f'<a class="logo" href="{p or "/"}"><img src="/assets/logo.jpg" alt="Revaleur" width="62" height="62"></a>'
-            f'<nav class="main"><details><summary>{esc(t("Categories"))} ▾</summary><div><a href="{p}/collections/all">{esc(t("All"))}</a>{cm}</div></details>'
-            f'<details><summary>{esc(t("Brands"))} ▾</summary><div>{mm}</div></details>'
-            f'<a href="{p}/blogs/news">{esc(t("Blog"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a></nav>'
-            f'<div class="tools"><span class="taal"><a href="{en_href}" class="{"huidig" if taal=="en" else ""}">EN</a> · <a href="{nl_href}" class="{"huidig" if taal=="nl" else ""}">NL</a></span>'
-            f'<a href="#" id="zoekknop" aria-label="{esc(t("Search"))}">⌕</a>'
-            f'<a class="cartlink" href="{p}/cart" aria-label="{esc(t("Cart"))}">🛍<b style="display:none">0</b></a></div></div></header>')
+    deal = cols.get("1-2-vintage-deal")
+    dealtekst = "€100 mystery 3-voor-1 flash deal, eindigt zondag" if taal == "nl" else "€100 bonus mystery 3-for-1 flash deal, ends Sunday"
+    regels = [dealtekst, t("Free shipping to NL & BE"), t("100% authentic or 200% money-back"), t("715+ happy customers")]
+    loop = "".join(f"<span>{esc(r)}</span>" for r in regels) * 2
+    band = (f'<div class="band"><a href="{p}/collections/1-2-vintage-deal">' if deal else '<div class="band"><a>') + f'<div class="loop" aria-hidden="true">{loop}</div><span class="sr">{esc(dealtekst)}</span></a></div>'
+    taal_links = (f'<span class="taal" aria-label="{esc(t("Language"))}"><a href="{en_href}" hreflang="en" class="{"huidig" if taal=="en" else ""}">EN</a>'
+                  f'<a href="{nl_href}" hreflang="nl" class="{"huidig" if taal=="nl" else ""}">NL</a></span>')
+    zoek = (f'<div class="zoek" id="zoek" role="dialog" aria-label="{esc(t("Search"))}"><div class="paneel"><div class="wrap">'
+            f'<form action="{p}/search" role="search">{ic("zoek")}<input id="zoekveld" name="q" placeholder="{esc(t("Search for brand, item or size"))}" autocomplete="off" aria-label="{esc(t("Search"))}">'
+            f'<button type="button" class="sluit" aria-label="{esc(t("Close"))}">{ic("x")}</button></form>'
+            f'<div class="tips"><span class="veldlabel" style="align-self:center;margin-right:6px">{esc(t("Popular"))}</span>'
+            + "".join(f'<a class="chip" href="{p}/search?q={q}">{lbl}</a>' for q, lbl in (("ralph+lauren", "Ralph Lauren"), ("suitsupply", "Suitsupply"), ("half+zip", "Half zip"), ("polo", "Polo"), ("hoodie", "Hoodie"), ("XL", "XL")))
+            + '</div><div id="zoeksnel" class="raster"></div></div></div></div>')
+    menulade = (f'<aside class="lade links" id="menulade" aria-label="{esc(t("Menu"))}"><div class="lade-kop"><a class="logo" href="{p or "/"}">{LOGO_SVG}<b>REVALEUR</b></a>'
+                f'<button data-dicht aria-label="{esc(t("Close"))}">{ic("x")}</button></div><div class="lade-inhoud"><nav>'
+                f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a>'
+                f'<details open><summary>{esc(t("Categories"))}<span class="pijl">{ic("neer")}</span></summary>{cm}</details>'
+                f'<details><summary>{esc(t("Brands"))}<span class="pijl">{ic("neer")}</span></summary>{mm}</details>'
+                f'<a href="{p}/blogs/news">{esc(t("Journal"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a>'
+                f'<a href="{p}/pages/order-status">{esc(t("Order status"))}</a><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a></nav>'
+                f'<p style="margin-top:20px">{taal_links.replace("class=\"taal\"", "class=\"taal\" style=\"display:flex\"")}</p></div></aside>')
+    mandlade = (f'<aside class="lade rechts" id="mandlade" aria-label="{esc(t("Your cart"))}"><div class="lade-kop"><h2>{esc(t("Your cart"))}</h2>'
+                f'<button data-dicht aria-label="{esc(t("Close"))}">{ic("x")}</button></div><div class="lade-inhoud"></div>'
+                f'<div class="lade-voet"><div class="som"><span>{esc(t("Subtotal"))}</span><b></b></div>'
+                f'<a class="knop vol" href="{p}/cart">{esc(t("View cart & checkout"))}</a>'
+                f'<div class="betaal"><span>iDEAL</span><span>VISA</span><span>Mastercard</span><span>Bancontact</span></div></div></aside><div class="lade-achter"></div>')
+    return (iconen_sprite() + band + zoek
+            + f'<header class="top"><div class="wrap">'
+            f'<div style="display:flex;align-items:center;gap:8px"><button id="menuknop" class="ikoon" aria-label="{esc(t("Menu"))}" style="width:42px;height:42px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer">{ic("menu")}</button>'
+            f'<nav class="main" aria-label="{esc(t("Menu"))}"><div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Categories"))}{ic("neer", "ic klein")}</button><div class="mega">{cm}</div></div>'
+            f'<div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Brands"))}{ic("neer", "ic klein")}</button><div class="mega" style="grid-template-columns:1fr">{mm}</div></div>'
+            f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/blogs/news">{esc(t("Journal"))}</a></nav></div>'
+            f'<a class="logo" href="{p or "/"}" aria-label="Revaleur">{LOGO_SVG}<b>REVALEUR</b></a>'
+            f'<div class="tools">{taal_links}'
+            f'<a href="{p}/search" class="ikoon" data-zoek aria-label="{esc(t("Search"))}">{ic("zoek")}</a>'
+            f'<a class="ikoon cartlink" href="{p}/cart" aria-label="{esc(t("Cart"))}">{ic("tas")}<b style="display:none">0</b></a></div></div></header>'
+            + menulade + mandlade + '<main id="inhoud">')
 
 
 def voet(taal):
     t = Tx(taal)
     p = pre(taal)
-    return (f'<footer><div class="wrap"><div><strong>REVALEUR</strong><p>{esc(t("Quick delivery worldwide"))} · {esc(t("14 days return policy"))} · {esc(t("Professionally reviewed"))}</p>'
-            f'<p>{esc(t("Secure checkout via Stripe: iDEAL and cards"))}</p></div>'
-            f'<div><strong>{esc(t("Policies"))}</strong><a href="{p}/policies/shipping-policy">{esc(t("Shipping policy"))}</a><a href="{p}/policies/refund-policy">{esc(t("Refund policy"))}</a>'
-            f'<a href="{p}/policies/terms-of-service">{esc(t("Terms of service"))}</a><a href="{p}/policies/privacy-policy">{esc(t("Privacy policy"))}</a></div>'
-            f'<div><strong>Revaleur</strong><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a><a href="{p}/blogs/news">{esc(t("Blog"))}</a><a href="{p}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a></div>'
-            f'<div><strong>{esc(t("Contact us"))}</strong><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a><a href="{p}/pages/order-status">{esc(t("Order status"))}</a><a href="{p}/pages/returns">{esc(t("Return an item"))}</a><a href="mailto:{MAIL}">{MAIL}</a></div>'
-            f'<div class="klein">© {date.today().year} Revaleur · Kleine Melanen 5, 4614 RG Bergen op Zoom · KvK 86792423 · {"Btw-nr" if taal == "nl" else "VAT"} NL004117227B97 · +31 6 3745 5991</div></div></footer>'
+    soc = (("ig", "https://www.instagram.com/revaleur_official/", "Instagram"), ("tt", "https://www.tiktok.com/@revaleur", "TikTok"),
+           ("yt", "https://www.youtube.com/@revaleur", "YouTube"), ("pi", "https://nl.pinterest.com/revaleur/", "Pinterest"))
+    return ('</main>'
+            f'<footer><div class="wrap"><div class="boven"><div><a class="logo" href="{p or "/"}">{LOGO_SVG}<b>REVALEUR</b></a>'
+            f'<p>{esc(t("Vintage designer menswear from Bergen op Zoom. Every piece checked by hand, cleaned and sent within one business day."))}</p>'
+            f'<div class="sociaal">' + "".join(f'<a href="{u}" aria-label="{n}" rel="noopener" target="_blank">{ic(k)}</a>' for k, u, n in soc) + '</div></div>'
+            f'<div><h3>{esc(t("Shop"))}</h3><a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/collections/all">{esc(t("All products"))}</a>'
+            f'<a href="{p}/collections/ralph-lauren">Ralph Lauren</a><a href="{p}/collections/suitsupply">Suitsupply</a><a href="{p}/blogs/news">{esc(t("Journal"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a></div>'
+            f'<div><h3>{esc(t("Customer service"))}</h3><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a><a href="{p}/pages/order-status">{esc(t("Order status"))}</a>'
+            f'<a href="{p}/pages/returns">{esc(t("Return an item"))}</a><a href="{p}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a><a href="mailto:{MAIL}">{MAIL}</a></div>'
+            f'<div><h3>{esc(t("Policies"))}</h3><a href="{p}/policies/shipping-policy">{esc(t("Shipping policy"))}</a><a href="{p}/policies/refund-policy">{esc(t("Refund policy"))}</a>'
+            f'<a href="{p}/policies/terms-of-service">{esc(t("Terms of service"))}</a><a href="{p}/policies/privacy-policy">{esc(t("Privacy policy"))}</a></div></div>'
+            f'<div class="onder"><span>© {date.today().year} Revaleur · Kleine Melanen 5, 4614 RG Bergen op Zoom · KvK 86792423 · {"Btw-nr" if taal == "nl" else "VAT"} NL004117227B97 · +31 6 3745 5991</span>'
+            f'<div class="betaal"><span>iDEAL</span><span>VISA</span><span>Mastercard</span><span>Bancontact</span></div></div></div></footer>'
+            f'<div class="lichtbak" role="dialog" aria-label="Foto"><img alt=""><button class="x" aria-label="{esc(t("Close"))}">{ic("x")}</button>'
+            f'<button class="l" aria-label="{esc(t("Previous"))}">{ic("pijl-l")}</button><button class="r" aria-label="{esc(t("Next"))}">{ic("pijl")}</button><span class="n"></span></div>'
             + toestemming_sjabloon(taal)
-            + f'<script>window.REVALEUR_API="{API}";window.REVALEUR_CFG={{klaviyo:"{KLAVIYO}",metricool:"{METRICOOL}",ads:"{GOOGLE_ADS}"}};</script><script>{JS}</script></body></html>')
+            + f'<script>window.REVALEUR_API="{API}";window.REVALEUR_CFG={{klaviyo:"{KLAVIYO}",metricool:"{METRICOOL}",ads:"{GOOGLE_ADS}"}};'
+              f'window.RV_T={json.dumps(js_teksten(taal), ensure_ascii=False)};</script>'
+              f'<script src="{_ASSET.get("site.js", "/assets/site.js")}" defer></script></body></html>')
 
 
 def toestemming_sjabloon(taal):
@@ -441,6 +472,12 @@ def kruimels(taal, pad, titel):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
 
 
+def kruimelpad(taal, stappen):
+    t = Tx(taal)
+    delen = [f'<a href="{pre(taal) or "/"}">{esc(t("Home"))}</a>'] + [f'<a href="{u}">{esc(n)}</a>' if u else f'<span aria-current="page">{esc(n)}</span>' for n, u in stappen]
+    return '<nav class="kruimel" aria-label="Breadcrumb">' + '<span aria-hidden="true">/</span>'.join(delen) + '</nav>'
+
+
 def pagina(taal, pad, cat, titel, omschr, body, og=None, extra="", hreflang=True, og_type="website"):
     vol = (pre(taal) + (pad if pad != "/" else "")) or "/"
     vol = vol if vol in SEO else SEO_VIA_OMLEIDING.get(vol, vol)
@@ -449,64 +486,91 @@ def pagina(taal, pad, cat, titel, omschr, body, og=None, extra="", hreflang=True
         omschr = SEO[vol].get("description") or omschr
     extra = _ld(ORGANISATIE) + _ld(kruimels(taal, pad, titel)) + extra
     return (head(titel, omschr, pad, taal, None if hreflang else False, og=og, extra=extra, og_type=og_type)
-            + "<body>" + kop(taal, pad, cat) + body + voet(taal) + "")
+            + "<body>" + kop(taal, pad, cat) + body + voet(taal))
 
 
 # ---------------------------------------------------------------- onderdelen
-def kaart(p, taal, nr):
+def kaart(p, taal, nr, rv=False):
     t = Tx(taal)
     pr = pre(taal)
-    if taal == "nl":
-        p = {**p, "titel": SEO.get(f'/nl/products/{p["handle"]}', {}).get("h1") or nl_titel(p["titel"])}
-    foto = p["fotos"][0]["src"] if p["fotos"] else ""
-    koop = f'<span class="nu">{euro(p["prijs"], taal)}</span>'
+    titel = _titel(p, taal)
+    f = p["fotos"]
+    koop = f'<span>{euro(p["prijs"], taal)}</span>'
     if p["retail"] and p["retail"] > p["prijs"]:
         koop = f'<s>{euro(p["retail"], taal)}</s>' + koop
-    badge = "" if p["beschikbaar"] else f'<span class="badge uit">{esc(t("Sold"))}</span>'
-    return (f'<a class="kaart" href="{pr}/products/{p["handle"]}" data-merk="{esc(p["merk"])}" data-prijs="{p["prijs"]}" data-nr="{nr}">'
-            f'<div class="foto"><img loading="lazy" src="{esc(_foto(foto, 600)) if foto else ""}" alt="{esc(p["titel"])}" width="600" height="800">{badge}</div>'
-            f'<div class="merk">{esc(p["merk"])}</div><div class="tit">{esc(p["titel"])}</div><div class="prijs">{koop}</div></a>')
+    maat = maat_van(p)
+    links = (f'<span class="label uit">{esc(t("Sold"))}</span>' if not p["beschikbaar"]
+             else (f'<span class="label korting">-{korting(p)}%</span>' if korting(p) >= 10 else "<span></span>"))
+    rechts = f'<span class="label">{esc(maat)}</span>' if maat else ""
+    twee = img(f[1]["src"], 600, "", "twee", sizes="(max-width:900px) 50vw, 25vw") if len(f) > 1 else ""
+    return (f'<a class="kaart{"" if p["beschikbaar"] else " verkocht"}{" rv" if rv else ""}" href="{pr}/products/{p["handle"]}" data-merk="{esc(p["merk"])}" data-prijs="{p["prijs"]}" '
+            f'data-nr="{nr}" data-maat="{esc(maat)}" data-op="{1 if p["beschikbaar"] else 0}">'
+            f'<div class="foto">{img(f[0]["src"], 600, titel, "een", sizes="(max-width:900px) 50vw, 25vw") if f else ""}{twee}'
+            f'<div class="labels">{links}{rechts}</div></div>'
+            f'<div class="tekst"><div class="merk">{esc(p["merk"])}</div><div class="tit">{esc(titel)}</div><div class="prijs">{koop}</div></div></a>')
 
 
-def _foto(src, b):
-    return src + ("&" if "?" in src else "?") + f"width={b}"
+def verwant(p, cat, n=4):
+    kand = [x for x in cat["producten"] if x["beschikbaar"] and x["id"] != p["id"]]
+    kand.sort(key=lambda x: str(x.get("gemaakt") or ""), reverse=True)
+    kand.sort(key=lambda x: -(2 * (x["type"] == p["type"]) + (x["merk"] == p["merk"]) + (maat_van(x) == maat_van(p))))
+    return kand[:n]
 
 
 def productpagina(p, taal, cat):
     t = Tx(taal)
     pr = pre(taal)
+    origineel = p
     if taal == "nl":
         s = SEO.get(f'/nl/products/{p["handle"]}') or SEO.get(SEO_VIA_OMLEIDING.get(f'/nl/products/{p["handle"]}', ""), {})
         p = {**p, "titel": s.get("h1") or nl_titel(p["titel"]), "beschrijving": s.get("body") or p["beschrijving"]}
     f = p["fotos"]
-    thumbs = "".join(f'<img class="{"aan" if i == 0 else ""}" src="{esc(_foto(x["src"], 160))}" data-groot="{esc(_foto(x["src"], 1200))}" alt="" loading="lazy" width="160" height="160">'
-                     for i, x in enumerate(f))
-    groot = f'<img src="{esc(_foto(f[0]["src"], 1200))}" alt="{esc(p["titel"])}" width="1200" height="1200">' if f else ""
-    retail = f'<s>{esc(t("Retail"))}: {euro(p["retail"], taal)}</s>' if p["retail"] and p["retail"] > p["prijs"] else ""
-    data = json.dumps({"id": p["id"], "h": p["handle"], "t": p["titel"], "p": p["prijs"], "img": _foto(f[0]["src"], 160) if f else ""})
+    figs = "".join(f'<figure>{img(x["src"], 1200, p["titel"] if i == 0 else "", lazy=i > 0, sizes="(max-width:900px) 100vw, 58vw", extra=f" data-groot=\"{esc(x["src"])}\"")}</figure>'
+                   for i, x in enumerate(f))
+    thumbs = "".join(f'<button class="{"aan" if i == 0 else ""}" aria-label="Foto {i + 1}">{img(x["src"], 200, "")}</button>' for i, x in enumerate(f))
+    nav = (f'<button class="rond pijl-l" aria-label="{esc(t("Previous"))}">{ic("pijl-l")}</button><button class="rond pijl-r" aria-label="{esc(t("Next"))}">{ic("pijl")}</button>'
+           f'<span class="teller">1 / {len(f)}</span>') if len(f) > 1 else ""
+    retail = (f'<s>{euro(p["retail"], taal)}</s><span class="bespaar">{esc(t("Save"))} {korting(p)}%</span>') if korting(p) > 0 else ""
+    klein = beeld(f[0]["src"], 200) if f else ""
+    data = json.dumps({"id": p["id"], "h": p["handle"], "t": p["titel"], "p": p["prijs"], "img": klein})
+    maat, staat = maat_van(origineel), staat_van(origineel, taal)
+    eig = "".join(f'<div><small>{esc(t(k))}</small><b>{esc(v)}</b></div>' for k, v in (("Size", maat), ("Condition", staat), ("Brand", p["merk"])) if v)
     if p["beschikbaar"]:
-        knop = f'<button class="knop" data-in="{esc(t("In your cart"))}" data-add=\'{esc(data)}\'>{esc(t("Add to cart"))}</button>'
-        voorraad = (f'<div class="punten"><li style="text-transform:uppercase">{esc(t("Hurry up: only 1 available"))}</li></div>')
-        unik = f'<div class="unik">● {esc(t("Unique item — only 1 available. Once it\'s gone, it\'s gone forever."))}</div>'
+        knop = f'<button class="knop vol" data-in="{esc(t("In your cart"))}" data-add=\'{esc(data)}\'><span class="lbl">{esc(t("Add to cart"))}</span></button>'
+        uniek = f'<div class="uniek"><i></i>{esc(t("Only 1 available. Once it\'s gone, it\'s gone."))}</div>'
+        plak = (f'<div class="plakbalk" aria-hidden="true">{f"<img src=\"{esc(klein)}\" data-orig=\"{esc(f[0]["src"])}\" alt=\"\">" if f else ""}<div class="t"><b>{esc(p["titel"])}</b>{euro(p["prijs"], taal)}</div>'
+                f'<button class="knop" tabindex="-1" data-in="{esc(t("In your cart"))}" data-add=\'{esc(data)}\'><span class="lbl">{esc(t("Add to cart"))}</span></button></div>')
     else:
-        knop = f'<button class="knop" disabled>{esc(t("Sold"))}</button>'
-        voorraad = unik = ""
+        knop = f'<button class="knop vol" disabled>{esc(t("Sold"))}</button>'
+        uniek = plak = ""
+    zeker = "".join(f'<li>{esc(t(s))}</li>' for i, s in (
+        ("schild", "100% authentic or 200% money-back"), ("truck", "Free shipping to NL & BE"),
+        ("retour", "14 days return policy"), ("vink", "Verified Authentic & Cleaned")))
+    merkcol = next((c["handle"] for c in cat["collecties"] if c["handle"] in MERK_HANDLES and col_naam(c, "en").lower() == p["merk"].lower()), None)
+    merklink = f'<a class="merknaam" href="{pr}/collections/{merkcol}">{esc(p["merk"])}</a>' if merkcol else f'<span class="merknaam">{esc(p["merk"])}</span>'
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["titel"], "sku": p["sku"],
           "image": [x["src"] for x in f[:6]], "description": p["tekst"][:500], "brand": {"@type": "Brand", "name": p["merk"]},
           "offers": {"@type": "Offer", "url": f'{DOMEIN}{pr}/products/{p["handle"]}', "priceCurrency": "EUR", "price": f'{p["prijs"]:.2f}',
                      "itemCondition": "https://schema.org/UsedCondition",
                      "availability": "https://schema.org/InStock" if p["beschikbaar"] else "https://schema.org/SoldOut"}}
-    body = (f'<div class="wrap"><div class="pp"><div class="galerij"><div class="groot">{groot}</div><div class="thumbs">{thumbs}</div></div>'
-            f'<div class="info"><div style="font-size:12px;font-weight:700;letter-spacing:.08em">715+ ★★★★★ REVIEWS</div>'
-            f'<h1>{esc(p["titel"])}</h1><div class="prijsregel">{retail} {euro(p["prijs"], taal)}</div>'
-            f'<div class="groen">✓ {esc(t("Free shipping to NL & BE"))}</div>{voorraad}'
-            f'<ul class="punten"><li>{esc(t("100% authentic or 200% money-back"))}</li><li>{esc(t("Not satisfied? Easy returns"))}</li></ul>{unik}'
-            f'{knop}<div style="font-size:12px;margin:8px 0">✓ {esc(t("Verified Authentic & Cleaned"))}</div>'
-            f'<p><a href="{pr}/pages/size-chart-men">📏 {esc(t("See size chart & measurements"))}</a></p>'
-            f'<div class="beschr"><details open><summary>{esc(t("Description"))}</summary><div>{p["beschrijving"]}</div></details>'
-            f'<details><summary>{esc(t("Shipping"))}</summary><p>{esc(t("Free shipping to NL & BE"))} · EU €3,95 · International €4,95 · {esc(t("Free from €100"))}</p></details>'
-            f'<details><summary>{esc(t("Returns"))}</summary><p>{esc(t("14 days return policy"))}. <a href="{pr}/policies/refund-policy">{esc(t("Refund policy"))}</a></p></details></div>'
-            f'</div></div></div>')
+    rel = "".join(kaart(x, taal, i) for i, x in enumerate(verwant(origineel, cat)))
+    bekeken = json.dumps({"h": p["handle"], "t": origineel["titel"], "n": p["titel"] if taal == "nl" else "", "m": p["merk"], "y": p["type"],
+                          "i": beeld(f[0]["src"], 600) if f else "", "o": f[0]["src"] if f else "", "s": maat, "p": euro(p["prijs"], "en")}, ensure_ascii=False)
+    body = (f'<div class="wrap"><div style="padding-top:18px">{kruimelpad(taal, [(p["merk"], f"{pr}/collections/{merkcol}" if merkcol else None), (p["titel"], None)])}</div>'
+            f'<div class="pp" data-bekeken="{esc(bekeken)}"><div class="galerij"><div class="spoor">{figs}</div>{nav}<div class="thumbs">{thumbs if len(f) > 1 else ""}</div></div>'
+            f'<div class="info">{merklink}<h1>{esc(p["titel"])}</h1>'
+            f'<div class="prijsregel"><span class="nu">{euro(p["prijs"], taal)}</span>{retail}</div>'
+            f'<div class="eigenschappen">{eig}</div>{uniek}{knop}'
+            f'<a class="maatlink tekstlink" href="{pr}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a>'
+            f'<ul class="zekerheden">{zeker}</ul>'
+            f'<div class="acc"><details open><summary>{esc(t("Description"))}</summary><div class="rte">{p["beschrijving"]}</div></details>'
+            f'<details><summary>{esc(t("Shipping"))}</summary><div><p>{esc(t("Free shipping to NL & BE"))} · EU €3,95 · International €4,95 · {esc(t("Free from €100"))}. {esc(t("Shipped within 1 business day"))}.</p><a href="{pr}/policies/shipping-policy">{esc(t("Shipping policy"))}</a></div></details>'
+            f'<details><summary>{esc(t("Returns"))}</summary><div><p>{esc(t("14 days return policy"))}.</p><a href="{pr}/pages/returns">{esc(t("Return an item"))}</a> · <a href="{pr}/policies/refund-policy">{esc(t("Refund policy"))}</a></div></details></div>'
+            f'</div></div></div>'
+            + (f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("You may also like"))}</h2>'
+               f'<a class="pijllink" href="{pr}/collections/all">{esc(t("View all"))}{ic("pijl")}</a></div><div class="raster">{rel}</div></div></section>' if rel else "")
+            + f'<section class="sectie" id="onlangs" hidden style="padding-top:0"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Recently viewed"))}</h2></div><div class="raster"></div></div></section>'
+            + plak)
     omschr = (f'Ontdek {p["titel"]} bij Revaleur: authentiek vintage designer, duurzaam geproduceerd, slechts {euro(p["prijs"], taal)}!'
               if taal == "nl" else
               f'Discover {p["titel"]} at Revaleur: authentic vintage designer, sustainably sourced, only {euro(p["prijs"], taal)}!')
@@ -514,16 +578,30 @@ def productpagina(p, taal, cat):
                   og=f[0]["src"] if f else None, extra=_ld(ld), og_type="product")
 
 
+def _volgorde(prods):
+    """Nieuwste eerst; verkochte achteraan (dat doet site.js ook)."""
+    return sorted(sorted(prods, key=lambda x: str(x.get("gemaakt") or ""), reverse=True), key=lambda x: not x["beschikbaar"])
+
+
 def collectiepagina(c, prods, taal, cat):
     t = Tx(taal)
     pr = pre(taal)
-    merken = sorted({p["merk"] for p in prods})
+    naam = col_naam(c, taal) if c["handle"] != "all" else ("All products" if taal == "en" else "Alle producten")
+    merken = sorted({p["merk"] for p in prods if p["merk"]})
     opties = f'<option value="">{esc(t("Brand"))}: {esc(t("All"))}</option>' + "".join(f'<option>{esc(m)}</option>' for m in merken)
-    kaarten = "".join(kaart(p, taal, i) for i, p in enumerate(reversed(prods)))
-    body = (f'<div class="wrap"><h1>{esc(c["titel"])}</h1><div class="filters"><select id="merkfilter" class="veld">{opties}</select>'
-            f'<select id="sorteer" class="veld"><option value="nieuw">{esc(t("Newest"))}</option><option value="laag">{esc(t("Price: low to high"))}</option><option value="hoog">{esc(t("Price: high to low"))}</option></select>'
-            f'<span><b id="telling">{len(prods)}</b> {esc(t("products"))}</span></div><div class="raster" id="raster">{kaarten}</div></div>')
-    og = prods[-1]["fotos"][0]["src"] if prods and prods[-1]["fotos"] else None
+    maten = sorted({maat_van(p) for p in prods if p["beschikbaar"] and maat_van(p)}, key=lambda m: (MATEN.index(m) if m in MATEN else 99, m))
+    chips = "".join(f'<button class="chip" data-maat="{esc(m)}">{esc(m)}</button>' for m in maten)
+    volg = _volgorde(prods)
+    kaarten = "".join(kaart(p, taal, i, rv=False) for i, p in enumerate(volg))
+    omschr_html = f'<p>{esc(c["omschrijving"])}</p>' if c.get("omschrijving") and len(c["omschrijving"]) < 400 else ""
+    body = (f'<div class="wrap colkop">{kruimelpad(taal, [(naam, None)])}<h1>{esc(naam)}</h1>{omschr_html}</div>'
+            f'<div class="filterbalk"><div class="wrap">'
+            + (f'<select id="merkfilter" class="veld" aria-label="{esc(t("Brand"))}">{opties}</select>' if len(merken) > 1 else f'<select id="merkfilter" class="veld" hidden><option value=""></option></select>')
+            + f'<select id="sorteer" class="veld" aria-label="{esc(t("Sort by"))}"><option value="nieuw">{esc(t("Newest"))}</option><option value="laag">{esc(t("Price: low to high"))}</option><option value="hoog">{esc(t("Price: high to low"))}</option></select>'
+            + (f'<div class="maten" role="group" aria-label="{esc(t("Size"))}">{chips}</div>' if len(maten) > 1 else "")
+            + f'<span class="telling"><b id="telling">{len(prods)}</b> {esc(t("products"))}</span></div></div>'
+            f'<div class="wrap"><div class="raster" id="raster">{kaarten}</div><p class="geen" style="display:none">{esc(t("Nothing found"))}</p></div>')
+    og = volg[0]["fotos"][0]["src"] if volg and volg[0]["fotos"] else None
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": c["titel"], "url": f'{DOMEIN}{pr}/collections/{c["handle"]}'}
     return pagina(taal, f'/collections/{c["handle"]}', cat, f'{c["titel"]} | Revaleur', f'{c["titel"]} – authentic vintage designer clothing', body,
                   og=og, extra=_ld(ld))
@@ -536,23 +614,100 @@ REVIEWS = json.loads(_rv.read_text()) if _rv.exists() else []   # Judge.me-expor
 def reviewblok(taal):
     if not REVIEWS:
         return ""
-    kop = "Wat klanten zeggen" if taal == "nl" else "What customers say"
-    items = "".join(f'<div class="review"><div class="sterren">{"★" * r["sterren"]}</div>'
-                    + (f'<b>{esc(r["titel"])}</b><br>' if r["titel"] else "")
-                    + f'<p>{esc(r["tekst"])}</p><small>{esc(r["naam"])} · {r["datum"]}</small></div>' for r in REVIEWS[:12])
-    return f'<div class="wrap"><h2 style="text-align:center;margin-top:48px">{kop}</h2><div class="reviews">{items}</div></div>'
+    kop_ = "Wat klanten zeggen" if taal == "nl" else "What customers say"
+    goed = sorted(REVIEWS, key=lambda r: -len(r["tekst"]))[:16]
+    items = "".join(f'<div class="review"><span class="sterren" aria-label="{r["sterren"]}/5">{"★" * r["sterren"]}</span>'
+                    + (f' <b>{esc(r["titel"])}</b>' if r["titel"] else "")
+                    + f'<p>{esc(r["tekst"])}</p><small>{esc(r["naam"])}, {esc(datum_tekst(r["datum"], taal))}</small></div>' for r in goed)
+    onder = "715+ tevreden klanten, reviews via Judge.me" if taal == "nl" else "715+ happy customers, reviews via Judge.me"
+    return (f'<section class="sectie zacht" id="reviews"><div class="wrap"><div class="sectie-kop"><h2>{kop_}</h2><span class="score">{onder}</span></div>'
+            f'<div class="slider">{items}</div></div></section>')
+
+
+def _blogkaart(a, taal, cls="blogkaart"):
+    titel, inhoud, omschr = _blog(a, taal)
+    t = Tx(taal)
+    foto = f'<div class="foto">{img(eigen_beeld(a), 800, titel, sizes="(max-width:900px) 100vw, 33vw") if eigen_beeld(a) else omslag(titel)}</div>'
+    return (f'<a class="{cls}" href="{pre(taal)}/blogs/news/{a["handle"]}">{foto}<small>{esc(datum_tekst(a["datum"], taal))}</small>'
+            f'<h3>{esc(titel)}</h3><p>{esc(omschr)}</p></a>')
+
+
+MAANDEN = {"nl": "januari februari maart april mei juni juli augustus september oktober november december",
+           "en": "January February March April May June July August September October November December"}
+
+
+def datum_tekst(d, taal):
+    try:
+        j, m, dag = str(d)[:10].split("-")
+        return f"{int(dag)} {MAANDEN[taal].split()[int(m) - 1]} {j}"
+    except Exception:  # noqa: BLE001
+        return str(d or "")
+
+
+def daniel_foto(cat):
+    """Daniels foto staat (als data:-afbeelding) in het auteursblok van de artikelen; los bestand via _ontlast."""
+    for a in cat["artikelen"]:
+        m = re.search(r'data:image/(?:jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+', a.get("html") or "")
+        if m:
+            return _ontlast(m.group(0)).split('"')[0]
+    return ""
 
 
 def home(cat, taal):
     t = Tx(taal)
     pr = pre(taal)
-    nieuw = sorted([p for p in cat["producten"] if p["beschikbaar"]], key=lambda p: p["gemaakt"], reverse=True)[:8]
-    hero = nieuw[0]["fotos"][0]["src"] if nieuw else ""
-    body = (f'<section class="hero"><img src="{esc(_foto(hero, 1600))}" alt=""><div><h1>{esc(t("Vintage designer fashion for a timeless wardrobe"))}</h1>'
-            f'<p>{esc(t("Your #1 in vintage designer fashion"))}</p><a class="knop wit" href="{pr}/collections/latest-products-1">{esc(t("Shop the latest products"))}</a></div></section>'
-            f'<div class="wrap"><h2 style="text-align:center;margin-top:36px">{esc(t("Our latest products, live now"))}</h2>'
-            f'<div class="raster">{"".join(kaart(p, taal, i) for i, p in enumerate(nieuw))}</div></div>' + reviewblok(taal))
-    titel = "Revaleur | Authentieke Vintage Designer Kleding" if taal == "nl" else "Revaleur | Authentic Vintage Designer Clothing"
+    nl = taal == "nl"
+    op = [p for p in cat["producten"] if p["beschikbaar"]]
+    nieuw = sorted(op, key=lambda p: p["gemaakt"], reverse=True)
+    cols = {c["handle"]: c for c in cat["collecties"]}
+    h1 = "Tweedehands designer herenkleding, met de hand gecontroleerd" if nl else "Second-hand designer menswear, checked by hand"
+    lead = ("Ralph Lauren, Suitsupply, Massimo Dutti en meer, voor een deel van de nieuwprijs. Elk stuk is er maar één keer: verkocht is weg."
+            if nl else "Ralph Lauren, Suitsupply, Massimo Dutti and more, for a fraction of the new price. Every piece is one of a kind: once it's sold, it's gone.")
+    intro = (f'<section class="intro"><div class="wrap"><h1>{esc(h1)}</h1><div><p>{esc(lead)}</p><div class="knoppen">'
+             f'<a class="knop" href="{pr}/collections/latest-products-1">{esc(t("Shop new arrivals"))}</a>'
+             f'<a class="tekstlink" href="{pr}/collections/all">{"Alle" if nl else "All"} {len(op)} {"stukken" if nl else "pieces"}</a></div></div></div></section>')
+    feiten = "".join(f"<span>{esc(t(x))}</span>" for x in ("Free shipping to NL & BE", "14 days return policy", "100% authentic or 200% money-back",
+                                                       "Shipped within 1 business day", "715+ happy customers"))
+    tegels = []
+    for h in CAT_HANDLES:
+        if h not in cols:
+            continue
+        leden = [p for p in _leden(cols[h], cat) if p["beschikbaar"] and p["fotos"]]
+        if len(leden) < 3:
+            continue
+        foto = sorted(leden, key=lambda p: p["gemaakt"], reverse=True)[0]["fotos"][0]["src"]
+        tegels.append(f'<a class="cat" href="{pr}/collections/{h}"><div class="foto">{img(foto, 600, "", sizes="(max-width:900px) 42vw, 16vw")}</div>'
+                      f'<div class="onder"><b>{esc(col_naam(cols[h], taal))}</b><small>{len(leden)}</small></div></a>')
+    merken = "".join(f'<a class="merk-tegel" href="{pr}/collections/{h}"><b>{esc(col_naam(cols[h], taal))}</b><small>{sum(1 for p in _leden(cols[h], cat) if p["beschikbaar"])}</small></a>'
+                     for h in MERK_HANDLES if h in cols and any(p["beschikbaar"] for p in _leden(cols[h], cat)))
+    foto = daniel_foto(cat)
+    if nl:
+        dk, d1, d2, rol = ("Hoi, ik ben Daniel",
+                           "Ik run Revaleur vanuit Bergen op Zoom. Elk stuk zoek ik zelf uit, controleer ik op vlekken en gaatjes, maak ik schoon en meet ik op. De maten staan op de foto's, want het label in een vintage stuk zegt weinig.",
+                           "Past het toch niet? Stuur het binnen 14 dagen terug. Een vraag over een stuk? Mail naar info@revaleur.com, ik antwoord zelf.",
+                           "Oprichter van Revaleur")
+    else:
+        dk, d1, d2, rol = ("Hi, I'm Daniel",
+                           "I run Revaleur from Bergen op Zoom, the Netherlands. I pick every piece myself, check it for stains and holes, clean it and measure it. The measurements are in the photos, because the label in a vintage piece says little.",
+                           "Doesn't fit after all? Send it back within 14 days. A question about a piece? Email info@revaleur.com, I answer myself.",
+                           "Founder of Revaleur")
+    daniel = (f'<section class="sectie zacht"><div class="wrap"><div class="van-daniel">{f"<img src=\"{foto}\" alt=\"Daniel\" loading=\"lazy\">" if foto else "<span></span>"}'
+              f'<div><h2>{esc(dk)}</h2><p>{esc(d1)}</p><p>{esc(d2)}</p><p class="naam">Daniel<small>{esc(rol)}</small></p>'
+              f'<a class="tekstlink" href="{pr}/pages/our-mission">{esc(t("Read our mission"))}</a></div></div></div></section>')
+    blogs = sorted(cat["artikelen"], key=lambda a: (bool(eigen_beeld(a)), a["datum"]), reverse=True)[:3]
+    blogblok = (f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("From the journal"))}</h2>'
+                f'<a class="pijllink" href="{pr}/blogs/news">{esc(t("View all"))}</a></div><div class="blogs">{"".join(_blogkaart(a, taal) for a in blogs)}</div></div></section>') if blogs else ""
+    body = (intro + f'<div class="wrap"><div class="feiten">{feiten}</div></div>'
+            + f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Our latest products, live now"))}</h2>'
+              f'<a class="pijllink" href="{pr}/collections/latest-products-1">{esc(t("View all"))}</a></div>'
+              f'<div class="raster">{"".join(kaart(p, taal, i, rv=False) for i, p in enumerate(nieuw[:12]))}</div>'
+              f'<p style="text-align:center;margin-top:34px"><a class="knop rand" href="{pr}/collections/latest-products-1">{esc(t("Shop the latest products"))}</a></p></div></section>'
+            + daniel
+            + f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Shop by category"))}</h2>'
+              f'<a class="pijllink" href="{pr}/collections/all">{esc(t("View all"))}</a></div><div class="cats">{"".join(tegels[:6])}</div></div></section>'
+            + f'<section class="sectie" style="padding-top:0"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Shop by brand"))}</h2></div><div class="merken">{merken}</div></div></section>'
+            + reviewblok(taal) + blogblok)
+    titel = "Revaleur | Authentieke Vintage Designer Kleding" if nl else "Revaleur | Authentic Vintage Designer Clothing"
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Revaleur", "url": DOMEIN + (pr or "/"),
            "potentialAction": {"@type": "SearchAction", "target": f"{DOMEIN}{pr}/search?q={{search_term_string}}",
                                "query-input": "required name=search_term_string"}},
@@ -568,61 +723,104 @@ def tekstpagina(titel, tekst, taal, cat, pad, omschr=""):
     if regels and len(regels[0].strip()) < 70 and not regels[0].strip().endswith((".", ":")):
         titel = regels[0].strip().title() if regels[0].strip().isupper() else regels[0].strip()
         tekst = "\n".join(regels[1:])
-    body = f'<div class="inhoud"><h1>{esc(titel)}</h1>{tekst_naar_html(tekst)}</div>'
+    body = f'<div class="inhoud">{kruimelpad(taal, [(titel, None)])}<h1>{esc(titel)}</h1>{tekst_naar_html(tekst)}</div>'
     return pagina(taal, pad, cat, f"{titel} – Revaleur", omschr or tekst[:150], body)
 
 
 def winkelmand(taal, cat):
     t = Tx(taal)
     pr = pre(taal)
-    attrs = (f'data-rm="{esc(t("Remove"))}" data-gratis="{esc(t("Free"))}" data-bezig="{esc(t("Checking…"))}" '
-             f'data-verkocht="{esc(t("This item was just sold."))}" data-prijs="{esc(t("The price of an item changed. Please refresh the page."))}" '
-             f'data-storing="{esc(t("Checkout is temporarily unavailable. Your cart is saved, please try again in a few minutes."))}"')
-    body = (f'<div class="wrap winkelmand" id="winkelmand" {attrs}><h1>{esc(t("Your cart"))}</h1>'
-            f'<div class="leeg" style="display:none"><p>{esc(t("Your cart is empty"))}</p><a class="knop" href="{pr}/collections/all">{esc(t("Continue shopping"))}</a></div>'
-            f'<div class="vol"><table><tbody id="mandbody"></tbody></table>'
-            f'<p><label>{esc(t("Country"))} <select id="land" class="veld"><option value="NL">{esc(t("Netherlands"))}</option><option value="BE">{esc(t("Belgium"))}</option>'
-            f'<option value="EU">{esc(t("Rest of Europe"))}</option><option value="INT">{esc(t("Outside Europe"))}</option></select></label></p>'
-            f'<p>{esc(t("Subtotal"))}: <b id="sub"></b><br>{esc(t("Shipping costs"))}: <b id="sh"></b><br>{esc(t("Total"))}: <b id="tot"></b></p>'
-            f'<div class="melding" id="fout" style="display:none"></div>'
-            f'<button class="knop" id="afrekenen">{esc(t("Checkout"))}</button><p style="font-size:12px">{esc(t("Secure checkout via Stripe: iDEAL and cards"))}</p></div></div>')
+    body = (f'<div class="wrap" id="winkelmand"><div class="colkop">{kruimelpad(taal, [(t("Your cart"), None)])}<h1>{esc(t("Your cart"))}</h1></div>'
+            f'<div class="leegmand" style="display:none">{ic("tas")}<p>{esc(t("Your cart is empty"))}</p><a class="knop" href="{pr}/collections/latest-products-1">{esc(t("Continue shopping"))}</a></div>'
+            f'<div class="vol mand"><div><div id="mandbody"></div><p style="margin-top:18px"><a class="pijllink" href="{pr}/collections/all">{ic("pijl-l")}{esc(t("Continue shopping"))}</a></p></div>'
+            f'<div class="overzicht"><h2 style="font-size:16px;letter-spacing:.1em">{esc(t("Order summary"))}</h2>'
+            f'<label for="land" class="veldlabel">{esc(t("Country"))}</label><select id="land" class="veld"><option value="NL">{esc(t("Netherlands"))}</option><option value="BE">{esc(t("Belgium"))}</option>'
+            f'<option value="EU">{esc(t("Rest of Europe"))}</option><option value="INT">{esc(t("Outside Europe"))}</option></select>'
+            f'<div id="mandvoortgang"></div>'
+            f'<div class="rij"><span>{esc(t("Subtotal"))}</span><b id="sub"></b></div><div class="rij"><span>{esc(t("Shipping costs"))}</span><b id="sh"></b></div>'
+            f'<div class="rij totaal"><span>{esc(t("Total"))}</span><span id="tot"></span></div>'
+            f'<div class="melding" id="fout" style="display:none" role="alert"></div>'
+            f'<button class="knop vol" id="afrekenen"><span class="lbl">{esc(t("Checkout"))}</span></button>'
+            f'<div class="betaal"><span>iDEAL</span><span>VISA</span><span>Mastercard</span><span>Bancontact</span></div>'
+            f'<small style="text-align:center;color:var(--stil)">{esc(t("Secure checkout via Stripe: iDEAL and cards"))}</small></div></div></div>')
     return pagina(taal, "/cart", cat, f'{t("Your cart")} – Revaleur', "", body, hreflang=False)
 
 
 def zoekpagina(taal, cat):
     t = Tx(taal)
-    body = (f'<div class="wrap"><h1>{esc(t("Search results"))}: <span id="zoekterm"></span></h1>'
-            f'<div class="raster" id="zoekresultaat" data-leeg="{esc(t("Nothing found"))}"></div></div>')
+    body = (f'<div class="wrap colkop"><h1>{esc(t("Search results"))}: <span id="zoekterm"></span></h1><p><b id="zoektelling">0</b> {esc(t("results"))}</p></div>'
+            f'<div class="wrap" style="margin-top:20px"><div class="raster" id="zoekresultaat"></div></div>')
     return pagina(taal, "/search", cat, f'{t("Search results")} – Revaleur', "", body, hreflang=False)
 
 
 def bedankt(taal, cat):
     t = Tx(taal)
-    body = (f'<div class="inhoud" id="bedankt"><h1>{esc(t("Thank you for your order"))}</h1>'
+    body = (f'<div class="inhoud" id="bedankt" style="text-align:center"><div><div style="width:72px;height:72px;border-radius:50%;background:var(--goud-l);color:var(--goud-d);display:flex;align-items:center;justify-content:center;margin:0 auto 18px">{ic("vink")}</div>'
+            f'<h1>{esc(t("Thank you for your order"))}</h1>'
             f'<p>{esc(t("We have sent a confirmation to your email. You will get a tracking link when your order ships."))}</p>'
-            f'<a class="knop" href="{pre(taal) or "/"}">{esc(t("Back to the shop"))}</a></div>')
+            f'<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px"><a class="knop" href="{pre(taal) or "/"}">{esc(t("Back to the shop"))}</a>'
+            f'<a class="knop rand" href="{pre(taal)}/pages/order-status">{esc(t("Order status"))}</a></p></div></div>')
     return pagina(taal, "/bedankt", cat, f'{t("Thank you for your order")} – Revaleur', "", body, hreflang=False)
 
 
 def blogindex(taal, cat):
     t = Tx(taal)
-    pr = pre(taal)
-    li = "".join(f'<li style="margin:14px 0"><a href="{pr}/blogs/news/{a["handle"]}"><b>{esc(_blog(a, taal)[0])}</b></a><br><small>{a["datum"]}</small></li>'
-                 for a in sorted(cat["artikelen"], key=lambda a: a["datum"], reverse=True))
-    return pagina(taal, "/blogs/news", cat, "News – Revaleur", "Revaleur news", f'<div class="inhoud"><h1>{esc(t("News"))}</h1><ul style="list-style:none;padding:0">{li}</ul></div>')
+    arts = sorted(cat["artikelen"], key=lambda a: a["datum"], reverse=True)
+    kaarten = "".join(_blogkaart(a, taal, "blogkaart") for a in arts)
+    body = (f'<div class="wrap colkop">{kruimelpad(taal, [(t("Journal"), None)])}<h1>{esc(t("Journal"))}</h1></div>'
+            f'<div class="wrap" style="margin-top:24px"><div class="blogs" style="row-gap:42px">{kaarten}</div></div>')
+    return pagina(taal, "/blogs/news", cat, "News – Revaleur", "Revaleur news", body)
+
+
+_BLOBS = {}   # in de tekst geplakte afbeeldingen (data:-URL) -> los bestand in /assets/, geschreven in bouw()
+
+
+def _ontlast(h):
+    """Een data:-afbeelding (de auteursfoto stond 215 keer als 23 KB tekst in de artikelen) wordt een gecachet bestand."""
+    import base64
+    import hashlib
+
+    def vervang(m):
+        soort, data = m.group(1), m.group(2)
+        naam = f"blog-{hashlib.sha1(data.encode()).hexdigest()[:10]}.{'png' if 'png' in soort else 'jpg'}"
+        if naam not in _BLOBS:
+            try:
+                _BLOBS[naam] = base64.b64decode(data)
+            except Exception:  # noqa: BLE001
+                return m.group(0)
+        return f'/assets/{naam}" loading="lazy'
+    return re.sub(r'data:image/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)', vervang, h or "")
 
 
 def _blog(a, taal):
     """(titel, html, omschrijving) in de taal van de pagina; zonder NL-vertaling de Engelse tekst (zoals Shopify)."""
     if taal == "nl" and a.get("html_nl"):
-        return a.get("titel_nl") or a["titel"], a["html_nl"], a.get("beschrijving_nl") or _kort(a["html_nl"])
-    return a["titel"], a.get("html") or "", a.get("beschrijving") or _kort(a.get("html") or "")
+        return a.get("titel_nl") or a["titel"], _ontlast(a["html_nl"]), a.get("beschrijving_nl") or _kort(a["html_nl"])
+    return a["titel"], _ontlast(a.get("html") or ""), a.get("beschrijving") or _kort(a.get("html") or "")
+
+
+_STANDAARD_BEELD = set()   # og-afbeelding die bij veel artikelen gelijk is (het logo): geen echte foto
+
+
+def eigen_beeld(a):
+    return a.get("beeld") if a.get("beeld") and a["beeld"] not in _STANDAARD_BEELD else None
+
+
+def omslag(titel):
+    return f'<div class="omslag">{LOGO_SVG}<span>Revaleur Journal</span></div>'
 
 
 def artikel(a, taal, cat):
+    t = Tx(taal)
     titel, inhoud, omschr = _blog(a, taal)
-    return pagina(taal, f'/blogs/news/{a["handle"]}', cat, f'{titel} – Revaleur', omschr,
-                  f'<div class="inhoud"><h1>{esc(titel)}</h1><small>{a["datum"]}</small>{inhoud}</div>', og=a.get("beeld") or None, og_type="article")
+    meer = [x for x in sorted(cat["artikelen"], key=lambda x: x["datum"], reverse=True) if x["handle"] != a["handle"]][:3]
+    beeld_ = f'<div class="artikel-beeld">{img(eigen_beeld(a), 1400, titel, lazy=False, sizes="(max-width:1100px) 100vw, 1100px")}</div>' if eigen_beeld(a) else ""
+    body = (f'<article><div class="wrap"><div class="artikel-kop">{kruimelpad(taal, [(t("Journal"), pre(taal) + "/blogs/news"), (titel, None)])}'
+            f'<h1>{esc(titel)}</h1><small style="color:var(--stil)">{esc(datum_tekst(a["datum"], taal))}</small></div>{beeld_}</div>'
+            f'<div class="inhoud">{inhoud}</div></article>'
+            + (f'<section class="sectie zacht"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("From the journal"))}</h2><a class="pijllink" href="{pre(taal)}/blogs/news">{esc(t("View all"))}{ic("pijl")}</a></div>'
+               f'<div class="blogs">{"".join(_blogkaart(x, taal) for x in meer)}</div></div></section>' if meer else ""))
+    return pagina(taal, f'/blogs/news/{a["handle"]}', cat, f'{titel} – Revaleur', omschr, body, og=a.get("beeld") or None, og_type="article")
 
 
 def _kort(h):
@@ -642,11 +840,11 @@ def statuspagina(taal, cat, retour=False):
     titel = t("Return an item") if retour else t("Order status")
     uitleg = (t("You can return items within 14 days after delivery. Fill in your order number and email address, choose the items and you will get the return address by email. Return shipping is at your own cost; the refund follows within 5 business days after we receive the parcel.")
               if retour else t("Fill in your order number (from your confirmation email) and email address to see the status of your order."))
-    body = (f'<div class="inhoud"><h1>{esc(titel)}</h1><p>{esc(uitleg)}</p>'
-            f'<form id="statusform" data-t="{esc(json.dumps(teksten, ensure_ascii=False))}"{" data-retour=1" if retour else ""} style="display:grid;gap:10px;max-width:520px">'
-            f'<input class="veld" name="nummer" placeholder="{esc(t("Order number"))}" required inputmode="numeric">'
-            f'<input class="veld" type="email" name="email" placeholder="{esc(t("Email used for the order"))}" required>'
-            f'<button class="knop">{esc(t("Look up order"))}</button></form><div id="statusuit"></div>'
+    body = (f'<div class="inhoud">{kruimelpad(taal, [(titel, None)])}<h1>{esc(titel)}</h1><p>{esc(uitleg)}</p>'
+            f'<form id="statusform" class="formulier kaartje" data-t="{esc(json.dumps(teksten, ensure_ascii=False))}"{" data-retour=1" if retour else ""}>'
+            f'<label for="s-nr" class="veldlabel">{esc(t("Order number"))}</label><input class="veld" id="s-nr" name="nummer" placeholder="1234" required inputmode="numeric">'
+            f'<label for="s-em" class="veldlabel">{esc(t("Email used for the order"))}</label><input class="veld" id="s-em" type="email" name="email" required autocomplete="email">'
+            f'<button class="knop">{esc(t("Look up order"))}</button></form><div id="statusuit" aria-live="polite"></div>'
             + (f'<p style="margin-top:30px"><a href="{pre(taal)}/policies/refund-policy">{esc(t("Refund policy"))}</a></p>' if retour else "") + '</div>')
     pad = "/pages/returns" if retour else "/pages/order-status"
     return pagina(taal, pad, cat, f'{titel} – Revaleur', uitleg[:155], body)
@@ -654,21 +852,26 @@ def statuspagina(taal, cat, retour=False):
 
 def niet_gevonden(taal, cat):
     t = Tx(taal)
+    nieuw = sorted([p for p in cat["producten"] if p["beschikbaar"]], key=lambda p: p["gemaakt"], reverse=True)[:4]
     body = (f'<div class="inhoud" style="text-align:center"><h1>{esc(t("Page not found"))}</h1>'
             f'<p>{esc(t("This page doesn\'t exist (anymore). Perhaps the item has been sold: every piece is unique."))}</p>'
-            f'<p><a class="knop" href="{pre(taal)}/collections/all">{esc(t("See all products"))}</a></p></div>')
+            f'<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px"><a class="knop" href="{pre(taal)}/collections/latest-products-1">{esc(t("Shop new arrivals"))}</a>'
+            f'<a class="knop rand" href="{pre(taal)}/search" data-zoek>{esc(t("Search"))}</a></p></div>'
+            f'<div class="wrap"><div class="raster">{"".join(kaart(p, taal, i) for i, p in enumerate(nieuw))}</div></div>')
     return pagina(taal, "/404", cat, f'{t("Page not found")} – Revaleur', "", body, hreflang=False)
 
 
 def faq_pagina(taal, cat):
     t = Tx(taal)
     tekst = PAGINA_NL.get("contact-us", "") if taal == "nl" else lees_beleid("pages_contact-us")
-    vorm = (f'<form id="contactform" data-ok="{esc(t("Thanks! Your message has been sent. I\'ll get back to you soon."))}" data-fout="{esc(t("Sending failed. Please email info@revaleur.com."))}" style="display:grid;gap:10px;max-width:520px">'
-            f'<input class="veld" name="naam" placeholder="{esc(t("Name"))}"><input class="veld" type="email" name="email" placeholder="{esc(t("Email"))}" required>'
+    vorm = (f'<form id="contactform" class="formulier kaartje" data-ok="{esc(t("Thanks! Your message has been sent. I\'ll get back to you soon."))}" data-fout="{esc(t("Sending failed. Please email info@revaleur.com."))}">'
+            f'<label for="c-naam" class="veldlabel">{esc(t("Name"))}</label><input class="veld" id="c-naam" name="naam" autocomplete="name">'
+            f'<label for="c-em" class="veldlabel">{esc(t("Email"))}</label><input class="veld" id="c-em" type="email" name="email" required autocomplete="email">'
             f'<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">'
-            f'<textarea class="veld" name="bericht" rows="5" placeholder="{esc(t("Comment"))}" required></textarea><button class="knop">{esc(t("Send"))}</button>'
-            f'<p class="melding" id="contactmelding" style="display:none"></p></form>')
-    body = f'<div class="inhoud"><h1>{esc(t("Contact us"))}</h1><p>{MAIL}</p>{vorm}<hr style="margin:30px 0">{tekst_naar_html(tekst.split("Frequently Asked Questions",1)[-1] if taal == "en" else tekst)}</div>'
+            f'<label for="c-ber" class="veldlabel">{esc(t("Comment"))}</label><textarea class="veld" id="c-ber" name="bericht" rows="5" required></textarea><button class="knop">{esc(t("Send"))}</button>'
+            f'<p class="melding" id="contactmelding" style="display:none" role="status"></p></form>')
+    body = (f'<div class="inhoud">{kruimelpad(taal, [(t("Contact us"), None)])}<h1>{esc(t("Contact us"))}</h1><p><a href="mailto:{MAIL}">{MAIL}</a> · +31 6 3745 5991</p>{vorm}'
+            f'<div style="margin-top:40px">{tekst_naar_html(tekst.split("Frequently Asked Questions",1)[-1] if taal == "en" else tekst)}</div></div>')
     return pagina(taal, "/pages/contact-us", cat, f'{t("Contact us")} – Revaleur', "", body)
 
 
@@ -689,6 +892,16 @@ def bouw(dist: Path = SITE / "dist"):
         shutil.rmtree(dist)
     dist.mkdir(parents=True)
     shutil.copytree(SITE / "assets", dist / "assets")
+    import hashlib
+    for naam in ("site.css", "site.js"):   # naam met inhoudshash: /assets/* staat een jaar in de cache
+        inhoud = (ONTWERP / naam).read_bytes()
+        stam, ext = naam.split(".")
+        doel = f"{stam}.{hashlib.sha1(inhoud).hexdigest()[:10]}.{ext}"
+        (dist / "assets" / doel).write_bytes(inhoud)
+        _ASSET[naam] = f"/assets/{doel}"
+    from collections import Counter
+    _STANDAARD_BEELD.clear()
+    _STANDAARD_BEELD.update(b for b, n in Counter(a.get("beeld") for a in cat["artikelen"]).items() if b and n >= 5)
     by_id = {p["id"]: p for p in cat["producten"]}
     urls = []
     for taal in ("en", "nl"):
@@ -731,8 +944,11 @@ def bouw(dist: Path = SITE / "dist"):
         urls.append(f"{pr}/pages/returns")
         # Cloudflare Pages toont de dichtstbijzijnde 404.html met status 404 (zonder dit bestand: de homepage met 200)
         (dist / pr.lstrip("/") / "404.html").write_text(niet_gevonden(taal, cat), encoding="utf-8")
+    for naam, data in _BLOBS.items():
+        (dist / "assets" / naam).write_bytes(data)
     # zoekindex, sitemap, robots, headers
-    idx = [{"h": p["handle"], "t": p["titel"], "m": p["merk"], "y": p["type"], "i": _foto(p["fotos"][0]["src"], 600) if p["fotos"] else "",
+    idx = [{"h": p["handle"], "t": p["titel"], "n": _titel(p, "nl"), "m": p["merk"], "y": p["type"], "s": maat_van(p),
+            "i": beeld(p["fotos"][0]["src"], 600) if p["fotos"] else "", "o": p["fotos"][0]["src"] if p["fotos"] else "",
             "p": euro(p["prijs"], "en")} for p in cat["producten"] if p["beschikbaar"]]
     (dist / "search-index.json").write_text(json.dumps(idx, ensure_ascii=False))
     def x(v):
