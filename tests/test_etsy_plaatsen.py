@@ -549,3 +549,17 @@ def test_alt_reserve_is_nooit_kaal_en_verschilt_per_foto():
     assert etsy._alt_reserve("Gold ring", 2, 3, "en") == "Gold ring (photo 2 of 3)"
     assert etsy._alt_reserve("Gouden ring", 3, 3, "nl") == "Gouden ring (foto 3 van 3)"
     assert len(etsy._alt_reserve("x" * 600, 2, 3, "en")) <= 500 and etsy._alt_reserve(None, 2, 3, "en") is None
+
+
+def test_foto_voor_model_zet_onbekende_formaten_om_naar_jpeg():
+    # Regressie 04-12 (Mieneke): AVIF/TIFF-foto's werden als "jpeg" naar de API gestuurd en geweigerd.
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (40, 40), (200, 160, 40)).save(buf, "TIFF")
+    uit = etsy._foto_voor_model(buf.getvalue())
+    assert uit[:3] == b"\xff\xd8\xff" and etsy._beeldtype(uit) == "image/jpeg"
+    jpg = io.BytesIO()
+    Image.new("RGB", (40, 40)).save(jpg, "JPEG")
+    assert etsy._foto_voor_model(jpg.getvalue()) == jpg.getvalue()  # JPEG blijft ongemoeid
+    assert etsy._foto_voor_model(b"geen beeld") is None

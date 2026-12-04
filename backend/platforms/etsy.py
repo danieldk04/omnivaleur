@@ -701,19 +701,31 @@ def _alt_reserve(tekst: str | None, nummer: int, aantal: int, taal: str) -> str 
 
 
 def _foto_voor_model(afbeelding: bytes) -> bytes | None:
-    """De foto zoals het model hem mag krijgen: max 3,5 MB (API-grens 5 MB na base64).
-    Te groot: verkleind met Pillow; lukt dat niet, dan None."""
-    if len(afbeelding) <= 3_500_000:
-        return afbeelding
+    """De foto zoals het model hem mag krijgen: JPEG, PNG, WebP of GIF, max 3,5 MB (API-grens
+    5 MB na base64). Alles anders wordt met Pillow naar JPEG gezet.
+
+    Mieneke 04-12-2026, gemeten op productie: haar foto's zijn AVIF (Marktplaats-import) en de
+    API weigert die met "Image format image/jpeg not supported". Daardoor kreeg geen enkele foto
+    een eigen alt-tekst. AVIF lezen kan met pillow-avif-plugin (Pillow 11.0 kent het niet zelf)."""
+    d = afbeelding
+    bekend = (d[:3] == b"\xff\xd8\xff" or d[:8] == b"\x89PNG\r\n\x1a\n" or d[:6] in (b"GIF87a", b"GIF89a")
+              or (d[:4] == b"RIFF" and d[8:12] == b"WEBP"))
+    if bekend and len(d) <= 3_500_000:
+        return d
     try:
         import io
         from PIL import Image
-        img = Image.open(io.BytesIO(afbeelding))
+        try:
+            import pillow_avif  # noqa: F401  (registreert AVIF)
+        except Exception:  # noqa: BLE001
+            pass
+        img = Image.open(io.BytesIO(d))
         img.thumbnail((1600, 1600))
         buf = io.BytesIO()
         img.convert("RGB").save(buf, "JPEG", quality=85)
         return buf.getvalue() if len(buf.getvalue()) <= 3_500_000 else None
-    except Exception:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
+        logger.warning(f"Etsy alt-tekst: foto kon niet naar JPEG ({d[:12]!r}): {e}")
         return None
 
 
