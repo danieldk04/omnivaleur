@@ -152,3 +152,11 @@ Rapporteer aan Daniel in vier blokjes met urgentielabels, kort. Klanttekst altij
   Afrekenen kan direct vanuit de winkelmandlade (land kiezen en Stripe), dus in 2 klikken vanaf de productpagina.
 - Verkleinen: Cloudflare Transformations staat aan, met als toegestane bronnen het R2-bucket en img.omnivaleur.com. AVIF-bronnen kan Cloudflare niet verkleinen; die gaan ongewijzigd door.
 - Blogfoto's: de blogmachine (danieldk04/revaleur-blog) maakt de uitgelichte foto met Gemini. Sinds ongeveer 67 artikelen gaf dat HTTP 402 (prepaid-tegoed op), dus die artikelen hebben geen foto en de site toont een navy omslag. Na opwaarderen kan de workflow backfill.yml de foto's alsnog maken.
+- 04-12 avond 2: de kop heeft het logo in kleur (`assets/logo-kop.jpg`, uitsnede uit logo.jpg). Nieuw op de homepagina:
+  - kopband met 4 echte nieuwe stukken;
+  - "Shop op jouw maat";
+  - "Zo werkt het";
+  - een citaat van Daniel.
+  Verder: de missiepagina heeft een eigen opbouw (`missiepagina()`) en de maattabel een meetschema (SVG, `maatpagina()`). In beleidsteksten worden korte regels tussenkopjes. Het retourbeleid (EN en NL) verwijst nu naar /pages/returns.
+- Afgekapte blogs, oorzaak: bij web search knipt de Anthropic-API het antwoord op bij elke bronvermelding, en generate-blog.js nam alleen het blok met ===BODY===. Gerepareerd in danieldk04/revaleur-blog (extractOutputText). De 4 getroffen artikelen zijn opnieuw geschreven via backfill.yml. De adapter vertaalt het oude Shopify-artikelnummer nu naar de handle en vertaalt bij bijwerken ook het NL.
+- Blogfoto's: Daniel wil geen nieuwe AI-banners (04-12). Het Gemini-tegoed hoeft dus niet opgewaardeerd; artikelen zonder foto houden de navy omslag.
