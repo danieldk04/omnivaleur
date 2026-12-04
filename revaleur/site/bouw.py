@@ -487,7 +487,7 @@ def kop(taal, pad, cat):
     en_href, nl_href = anders, "/nl" + (anders if anders != "/" else "")
     deal = cols.get("1-2-vintage-deal")
     dealtekst = "€100 mystery 3-voor-1 flash deal, eindigt zondag" if taal == "nl" else "€100 bonus mystery 3-for-1 flash deal, ends Sunday"
-    regels = [dealtekst, t("Free shipping to NL & BE"), t("100% authentic or 200% money-back"), t("715+ happy customers")]
+    regels = [dealtekst, t("Free shipping to NL & BE"), t("100% authentic or 200% money-back"), "★ " + score_tekst(taal)]
     loop = "".join(f"<span>{esc(r)}</span>" for r in regels) * 2
     band = (f'<div class="band"><a href="{p}/collections/1-2-vintage-deal">' if deal else '<div class="band"><a>') + f'<div class="loop" aria-hidden="true">{loop}</div><span class="sr">{esc(dealtekst)}</span></a></div>'
     taal_links = (f'<span class="taal" aria-label="{esc(t("Language"))}"><a href="{en_href}" hreflang="en" class="{"huidig" if taal=="en" else ""}">EN</a>'
@@ -542,7 +542,7 @@ def voet(taal):
             f'<div><h3>{esc(t("Shop"))}</h3><a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/collections/all">{esc(t("All products"))}</a>'
             f'<a href="{p}/collections/ralph-lauren">Ralph Lauren</a><a href="{p}/collections/suitsupply">Suitsupply</a><a href="{p}/blogs/news">{esc(t("Blog"))}</a><a href="{p}/pages/our-mission">{esc(t("Our mission"))}</a></div>'
             f'<div><h3>{esc(t("Customer service"))}</h3><a href="{p}/pages/contact-us">{esc(t("Contact us"))}</a><a href="{p}/pages/order-status">{esc(t("Order status"))}</a>'
-            f'<a href="{p}/pages/returns">{esc(t("Return an item"))}</a><a href="{p}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a><a href="mailto:{MAIL}">{MAIL}</a></div>'
+            f'<a href="{p}/pages/returns">{esc(t("Return an item"))}</a><a href="{p}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a><a href="{p}/pages/reviews">Reviews</a><a href="mailto:{MAIL}">{MAIL}</a></div>'
             f'<div><h3>{esc(t("Policies"))}</h3><a href="{p}/policies/shipping-policy">{esc(t("Shipping policy"))}</a><a href="{p}/policies/refund-policy">{esc(t("Refund policy"))}</a>'
             f'<a href="{p}/policies/terms-of-service">{esc(t("Terms of service"))}</a><a href="{p}/policies/privacy-policy">{esc(t("Privacy policy"))}</a></div></div>'
             f'<div class="onder"><span>© {date.today().year} Revaleur · Kleine Melanen 5, 4614 RG Bergen op Zoom · KvK 86792423 · {"Btw-nr" if taal == "nl" else "VAT"} NL004117227B97 · +31 6 3745 5991</span>'
@@ -868,7 +868,7 @@ def productpagina(p, taal, cat):
             f'<div class="kerntegels">{tegels}</div>'
             f'<p class="maathulp">{ic("maat")}<span>{esc(t("Measurements are in the photos."))} <a href="{pr}/pages/size-chart-men">{esc(t("How to compare them"))}</a></span></p>'
             f'{uniek}{knoppen}{levering}'
-            f'<div class="koopzeker"><a href="{pr or "/"}#reviews"><span class="sterren">★★★★★</span> 5,0 · 715+ {esc(t("happy customers"))}</a>'
+            f'<div class="koopzeker"><a href="{pr}/pages/reviews"><span class="sterren">★★★★★</span> {esc(score_tekst(taal))}</a>'
             f'<span>{esc(t("Pay with"))} iDEAL, Visa, Mastercard</span></div>'
             f'<ul class="zekerheden">{zeker}</ul>{daniel}'
             f'<div class="acc"><details open><summary>{esc(t("Details"))}</summary><div>{details}</div></details>'
@@ -954,8 +954,18 @@ def collectiepagina(c, prods, taal, cat):
                   og=og, extra=_ld(ld))
 
 
+# Reviews komen van Daniels Vinted-profiel (@revaleurnl). Score en aantal met de hand bijwerken (stand 04-12-2026).
+VINTED_PROFIEL = "https://www.vinted.nl/member/35817973?tab=feedback"
+VINTED_SCORE, VINTED_AANTAL = 4.9, 790
+
+
+def score_tekst(taal):
+    s = f"{VINTED_SCORE:.1f}".replace(".", "," if taal == "nl" else ".")
+    return f"{s} · {VINTED_AANTAL} reviews" + (" op Vinted" if taal == "nl" else " on Vinted")
+
+
 _rv = SITE / "reviews.json"
-REVIEWS = json.loads(_rv.read_text()) if _rv.exists() else []   # Judge.me-export (alleen naam, tekst, sterren, datum)
+REVIEWS = json.loads(_rv.read_text()) if _rv.exists() else []   # export van de Vinted-reviews (naam = Vinted-gebruiker, tekst, sterren, datum)
 
 
 def reviewblok(taal):
@@ -966,9 +976,34 @@ def reviewblok(taal):
     items = "".join(f'<div class="review"><span class="sterren" aria-label="{r["sterren"]}/5">{"★" * r["sterren"]}</span>'
                     + (f' <b>{esc(r["titel"])}</b>' if r["titel"] else "")
                     + f'<p>{esc(r["tekst"])}</p><small>{esc(r["naam"])}, {esc(datum_tekst(r["datum"], taal))}</small></div>' for r in goed)
-    onder = "715+ tevreden klanten, reviews via Judge.me" if taal == "nl" else "715+ happy customers, reviews via Judge.me"
-    return (f'<section class="sectie zacht" id="reviews"><div class="wrap"><div class="sectie-kop"><h2>{kop_}</h2><span class="score">{onder}</span></div>'
+    alle = "Alle reviews" if taal == "nl" else "All reviews"
+    return (f'<section class="sectie zacht" id="reviews"><div class="wrap"><div class="sectie-kop"><h2>{kop_}</h2>'
+            f'<a class="pijllink" href="{pre(taal)}/pages/reviews">{alle} · {esc(score_tekst(taal))}{ic("pijl")}</a></div>'
             f'<div class="slider">{items}</div></div></section>')
+
+
+def reviewpagina(taal, cat):
+    nl = taal == "nl"
+    titel = "Reviews van klanten" if nl else "Customer reviews"
+    rijen = sorted(REVIEWS, key=lambda r: r["datum"], reverse=True)
+    items = "".join(f'<div class="review"><span class="sterren" aria-label="{r["sterren"]}/5">{"★" * r["sterren"]}</span>'
+                    + (f' <b>{esc(r["titel"])}</b>' if r["titel"] else "")
+                    + f'<p>{esc(r["tekst"])}</p><small>{esc(r["naam"])} · {esc(datum_tekst(r["datum"], taal))} · Vinted</small></div>' for r in rijen)
+    uitleg = ("Revaleur verkoopt ook op Vinted, als @revaleurnl. Daar laten kopers na elke bestelling een beoordeling achter, "
+              "en die kan niemand aanpassen of weghalen. Hieronder staat een deel ervan; de volledige lijst, ook de minder goede, staat op het profiel."
+              if nl else
+              "Revaleur also sells on Vinted, as @revaleurnl. Buyers leave a rating after every order there, and nobody can edit or remove it. "
+              "Below is a selection; the full list, including the less positive ones, is on the profile.")
+    knop = "Bekijk alle reviews op Vinted" if nl else "See all reviews on Vinted"
+    s = f"{VINTED_SCORE:.1f}".replace(".", "," if nl else ".")
+    body = (f'<div class="wrap" style="padding-top:18px">{kruimelpad(taal, [(titel, None)])}</div>'
+            f'<section class="sectie" style="padding-top:20px"><div class="wrap"><div class="reviewkop"><div class="getal"><b>{s}</b><span class="sterren">★★★★★</span>'
+            f'<small>{VINTED_AANTAL} reviews {"op" if nl else "on"} Vinted</small></div><div><h1>{esc(titel)}</h1><p>{esc(uitleg)}</p>'
+            f'<a class="knop" href="{VINTED_PROFIEL}" target="_blank" rel="noopener">{esc(knop)}{ic("pijl")}</a></div></div>'
+            f'<div class="slider" style="margin-top:36px">{items}</div></div></section>')
+    omschr = (f"{s} uit {VINTED_AANTAL} reviews op Vinted. Lees wat kopers van Revaleur zeggen, controleerbaar op ons Vinted-profiel."
+              if nl else f"{s} from {VINTED_AANTAL} reviews on Vinted. Read what buyers say about Revaleur, verifiable on our Vinted profile.")
+    return pagina(taal, "/pages/reviews", cat, f"{titel} | Revaleur", omschr, body)
 
 
 def _blogkaart(a, taal, cls="blogkaart"):
@@ -1026,7 +1061,7 @@ def home(cat, taal):
     hero = (f'<section class="kopband"><div class="wrap"><div class="kb-tekst"><img class="kb-logo" src="/assets/logo-goud.png" alt="" width="118" height="81">'
             f'<h1>{esc(h1)}</h1><p>{esc(lead)}</p><div class="knoppen"><a class="knop goud" href="{pr}/collections/latest-products-1">{esc(t("Shop new arrivals"))}</a>'
             f'<a class="knop licht" href="{pr}/collections/all">{"Alle" if nl else "All"} {len(op)} {"stukken" if nl else "pieces"}</a></div>'
-            f'<p class="kb-score"><span class="sterren">★★★★★</span> 5,0 · 715+ {esc(t("happy customers"))}</p></div>'
+            f'<p class="kb-score"><span class="sterren">★★★★★</span> {esc(score_tekst(taal))}</p></div>'
             f'<div class="kb-fotos">{fotos}</div></div></section>')
     feiten = "".join(f"<span>{esc(t(x))}</span>" for x in ("Free shipping to NL & BE", "14 days return policy", "100% authentic or 200% money-back",
                                                        "Shipped within 1 business day", "Secure checkout via Stripe: iDEAL and cards"))
@@ -1103,7 +1138,7 @@ def missiepagina(taal, cat):
                 ("Gecontroleerd", "Ik controleer labels, stiksels en details op echtheid. 100% authentiek of 200% van je geld terug."),
                 ("Verzonden", "Binnen 1 werkdag de deur uit, gratis in Nederland en België, en 14 dagen om te retourneren.")]
         citaat = "Ik wilde me altijd goed kleden: tijdloos, zelfverzekerd, scherp. Maar de winkelprijzen voelden gestoord. Honderden euro's voor een overhemd, duizenden voor een jas... het klopte gewoon niet. Revaleur was mijn antwoord: echte designermode, zonder de opslag, zonder de verspilling."
-        cijfers = [("aug. 2024", "begonnen"), ("715+", "tevreden klanten"), ("2.700 liter", "water bespaard per stuk ten opzichte van nieuw"), ("14 dagen", "om te retourneren")]
+        cijfers = [("aug. 2024", "begonnen"), (f"{VINTED_AANTAL}", "reviews op Vinted, gemiddeld 4,9"), ("2.700 liter", "water bespaard per stuk ten opzichte van nieuw"), ("14 dagen", "om te retourneren")]
         hoe, rol = "Hoe ik werk", "Daniel, oprichter van Revaleur"
     else:
         kop_, intro = "Our mission", "Making designer vintage trustworthy, transparent and sustainable. Since August 2024."
@@ -1116,7 +1151,7 @@ def missiepagina(taal, cat):
                 ("Checked", "I check labels, stitching and details for authenticity. 100% authentic or 200% of your money back."),
                 ("Shipped", "Out the door within 1 business day, free to the Netherlands and Belgium, with 14 days to return.")]
         citaat = "I always wanted to dress well: timeless, confident, sharp. But retail prices felt insane. Hundreds for a shirt, thousands for a jacket... it just didn't make sense. Revaleur was my answer: real designer fashion, without the markup, without the waste."
-        cijfers = [("Aug 2024", "founded"), ("715+", "happy customers"), ("2,700 litres", "of water saved per piece compared to new"), ("14 days", "to return")]
+        cijfers = [("Aug 2024", "founded"), (f"{VINTED_AANTAL}", "reviews on Vinted, 4.9 on average"), ("2,700 litres", "of water saved per piece compared to new"), ("14 days", "to return")]
         hoe, rol = "How I work", "Daniel, founder of Revaleur"
     nieuw = _nieuwste(cat)[:4]
     body = (f'<section class="kopband smal"><div class="wrap"><div class="kb-tekst">{kruimelpad(taal, [(kop_, None)])}<img class="kb-logo" src="/assets/logo-goud.png" alt="" width="118" height="81">'
@@ -1358,7 +1393,8 @@ def bouw(dist: Path = SITE / "dist"):
         _ASSET[naam] = f"/assets/{doel}"
     from collections import Counter
     _STANDAARD_BEELD.clear()
-    _STANDAARD_BEELD.update(b for b, n in Counter(a.get("beeld") for a in cat["artikelen"]).items() if b and n >= 5)
+    _STANDAARD_BEELD.update(b for b, n in Counter(a.get("beeld") for a in cat["artikelen"]).items()
+                            if b and (n >= 5 or "ae438542f50b5c62" in b))   # het logo blijft standaard, ook als er nog maar een paar over zijn
     by_id = {p["id"]: p for p in cat["producten"]}
     urls = []
     for taal in ("en", "nl"):
@@ -1386,7 +1422,8 @@ def bouw(dist: Path = SITE / "dist"):
         schrijf(dist, f"{pr}/pages/our-mission/", missiepagina(taal, cat))
         schrijf(dist, f"{pr}/pages/contact-us/", faq_pagina(taal, cat))
         schrijf(dist, f"{pr}/pages/size-chart-men/", maatpagina(taal, cat))
-        urls += [f"{pr}/pages/our-mission", f"{pr}/pages/contact-us", f"{pr}/pages/size-chart-men"]
+        schrijf(dist, f"{pr}/pages/reviews/", reviewpagina(taal, cat))
+        urls += [f"{pr}/pages/our-mission", f"{pr}/pages/contact-us", f"{pr}/pages/size-chart-men", f"{pr}/pages/reviews"]
         schrijf(dist, f"{pr}/blogs/news/", blogindex(taal, cat))
         urls.append(f"{pr}/blogs/news")
         for a in cat["artikelen"]:

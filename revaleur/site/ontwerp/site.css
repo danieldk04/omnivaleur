@@ -509,3 +509,10 @@ nav.main>a,nav.main .open-menu{white-space:nowrap}
  .spoor:not(.ingeklapt)~.allefotos{display:none}
 }
 @media(max-width:900px){.koopknoppen{grid-template-columns:1fr}.zekerheden{grid-template-columns:1fr}.ontdek{margin-top:8px}}
+
+/* ---------- reviewpagina (04-12) */
+.reviewkop{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;max-width:900px}
+.reviewkop .getal{border:1px solid var(--lijn);background:#fff;padding:24px;text-align:center;display:grid;gap:6px}
+.reviewkop .getal b{font-size:52px;line-height:1;font-variant-numeric:tabular-nums}.reviewkop .getal small{color:var(--stil)}
+.reviewkop h1{margin:0 0 10px}.reviewkop p{color:#3a3833;margin:0 0 18px;line-height:1.6}
+@media(max-width:700px){.reviewkop{grid-template-columns:1fr;gap:20px}.reviewkop .getal{max-width:220px}}
