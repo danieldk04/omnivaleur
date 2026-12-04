@@ -6,7 +6,7 @@ in git; alleen met wat de taak zelf op de omgeving heeft mag je bij de Revaleur-
 
 Controleer:
 1. Bereikbaarheid, met een gewone browser-User-Agent (Cloudflare weigert kale scripts): `https://revaleur.com/`, `/nl/`, een
-   productpagina, `/collections/all`, `/cart` geven 200 en laden binnen 3 s. Zolang revaleur.com nog naar Shopify wijst: `https://revaleur-shop.pages.dev` (Git-gekoppeld; `revaleur.pages.dev` is het oude project en staat stil).
+   productpagina, `/collections/all`, `/cart` geven 200 en laden binnen 3 s. Sinds 04-12-2026 draait revaleur.com op de eigen site (Pages-project `revaleur-shop`); www verwijst met 301 naar revaleur.com.
 2. API: `GET <api>/api/revaleur/health` geeft `{"ok":true}`. Een POST naar `/api/revaleur/checkout` met een bestaand, beschikbaar
    product-id geeft een Stripe-checkoutlink (NIET betalen) en de reservering verloopt daarna vanzelf; met een verkocht id geeft het 409.
 3. Foto's: steekproef van 10 producten uit `/search-index.json`, elke foto-URL geeft 200 met het juiste type (image/jpeg, png of webp).
@@ -24,6 +24,9 @@ Controleer:
 9. Verkocht elders: geen enkel beschikbaar product hoort bij een Omnivaleur-artikel met een `listings`-rij op `sold` (ander kanaal),
    en elk beschikbaar product heeft een Omnivaleur-rij `listings` platform revaleur. Gevonden: verbergen via de ondertekende koppeling
    (`/koppeling/verbergen`) en de Omnivaleur-rij op `delisted`; dat is de enige wijziging die deze routine zelf mag doen (Daniel, 04-12-2026).
+
+10. Nazorg: geen bestelling langer dan 2 werkdagen op `betaald` (niet verzonden) en geen retour langer dan 10 dagen op `aangevraagd`;
+    anders melden aan Daniel met bestelnummer. Bestellingen met `verzonden_op` ouder dan 10 dagen zonder `afgeleverd_op` (PostNL): melden.
 
 Sleutels: `~/.revaleur/env` op Daniels Mac (kopie van de Railway-variabelen van `revaleur-api`, sinds 04-12-2026).
 

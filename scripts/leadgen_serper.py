@@ -61,6 +61,17 @@ TERMEN = [
     "tweedehands merkkleding kinderen online", "vintage keramiek west germany webshop",
     "tweedehands hifi audio webshop", "vintage boeken en tijdschriften webshop",
     "pre-loved sneakers webshop", "tweedehands gereedschap vintage webshop",
+    # 04-12-2026: nieuwe niches, de termen van 03-12 waren uitgeput (0 nieuwe geschikt)
+    "tweedehands bordspellen en puzzels webshop", "vintage zilver en zilverwerk webshop",
+    "tweedehands tuinbeelden en ornamenten webshop", "retro radio's en televisies webshop",
+    "tweedehands fotolijsten en schilderijen webshop", "vintage kerstdecoratie webshop",
+    "tweedehands dansschoenen en balletkleding online", "vintage typemachines webshop",
+    "tweedehands hengelsport artikelen webshop", "vintage blikken en reclameborden webshop",
+    "tweedehands modeltreinen webshop", "vintage poppen en knuffels webshop",
+    "tweedehands golfspullen webshop", "vintage koperwerk en tin webshop",
+    "tweedehands motorkleding webshop", "pre-loved kinderkleding belgie webshop",
+    "tweedehands lederwaren en riemen webshop", "vintage stoffen en fournituren webshop",
+    "tweedehands kringloop webshop online", "curiosa en rariteiten webshop",
 ]
 STEDEN = ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groningen", "Tilburg",
           "Almere", "Breda", "Nijmegen", "Arnhem", "Haarlem", "Enschede", "Apeldoorn",
