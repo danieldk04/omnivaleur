@@ -259,7 +259,7 @@ def beeld(src, b):
     """Verkleinde foto (Cloudflare) of het origineel."""
     if not src:
         return ""
-    if VERKLEIN and src.startswith("https://pub-"):
+    if VERKLEIN and src.startswith(("https://pub-62b872fcfc544e398968b5274d2ee45a.r2.dev/", "https://img.omnivaleur.com/")):   # beide toegestaan in Cloudflare
         return f"{DOMEIN}/cdn-cgi/image/width={b},quality=80,format=auto/{src}"
     return src
 
