@@ -123,11 +123,20 @@ def lees_beleid(naam):
     return p.read_text() if p.exists() else ""
 
 
+def _linkjes(h):
+    h = re.sub(r"(info@revaleur\.com)", r'<a href="mailto:\1">\1</a>', h)
+    return re.sub(r"\brevaleur\.com(/[\w/-]+)", r'<a href="\1">revaleur.com\1</a>', h)
+
+
 def tekst_naar_html(t):
-    uit, lijst = [], []
+    """Korte regels zonder punt aan het eind zijn tussenkopjes; e-mail en paden van de site worden links."""
+    uit = []
     for r in [x.strip() for x in t.splitlines() if x.strip()]:
-        uit.append(f"<p>{esc(r)}</p>")
-    return "\n".join(uit + lijst)
+        if len(r) < 70 and not r.endswith((".", ":", "!", "?", ",")) and not r.startswith(("–", "-", "—", "\u201c", '"')):
+            uit.append(f"<h2>{esc(r)}</h2>")
+        else:
+            uit.append(f"<p>{_linkjes(esc(r))}</p>")
+    return "\n".join(uit)
 
 
 MAATTABEL_EN = ("Size chart and measurements\n Every item at Revaleur is measured by hand. The measurements are in the pictures of each product: usually chest width (armpit to armpit), length and sleeve length, in centimetres.\n"
@@ -453,7 +462,7 @@ def kop(taal, pad, cat):
             f'<div class="tips"><span class="veldlabel" style="align-self:center;margin-right:6px">{esc(t("Popular"))}</span>'
             + "".join(f'<a class="chip" href="{p}/search?q={q}">{lbl}</a>' for q, lbl in (("ralph+lauren", "Ralph Lauren"), ("suitsupply", "Suitsupply"), ("half+zip", "Half zip"), ("polo", "Polo"), ("hoodie", "Hoodie"), ("XL", "XL")))
             + '</div><div id="zoeksnel" class="raster"></div></div></div></div>')
-    menulade = (f'<aside class="lade links" id="menulade" aria-label="{esc(t("Menu"))}"><div class="lade-kop"><a class="logo" href="{p or "/"}"><img src="/assets/logo-navy.png" alt="Revaleur" width="94" height="64"></a>'
+    menulade = (f'<aside class="lade links" id="menulade" aria-label="{esc(t("Menu"))}"><div class="lade-kop"><a class="logo" href="{p or "/"}"><img src="/assets/logo-kop.jpg" alt="Revaleur" width="86" height="62"></a>'
                 f'<button data-dicht aria-label="{esc(t("Close"))}">{ic("x")}</button></div><div class="lade-inhoud"><nav>'
                 f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a>'
                 f'<details open><summary>{esc(t("Categories"))}<span class="pijl">{ic("neer")}</span></summary>{cm}</details>'
@@ -477,7 +486,7 @@ def kop(taal, pad, cat):
             f'<nav class="main" aria-label="{esc(t("Menu"))}"><div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Categories"))}{ic("neer", "ic klein")}</button><div class="mega">{cm}</div></div>'
             f'<div class="menu-item"><button class="open-menu" aria-haspopup="true">{esc(t("Brands"))}{ic("neer", "ic klein")}</button><div class="mega" style="grid-template-columns:1fr">{mm}</div></div>'
             f'<a href="{p}/collections/latest-products-1">{esc(t("New arrivals"))}</a><a href="{p}/blogs/news">{esc(t("Blog"))}</a></nav></div>'
-            f'<a class="logo" href="{p or "/"}"><img src="/assets/logo-navy.png" alt="Revaleur" width="94" height="64"></a>'
+            f'<a class="logo" href="{p or "/"}"><img src="/assets/logo-kop.jpg" alt="Revaleur" width="86" height="62"></a>'
             f'<div class="tools">{taal_links}'
             f'<a href="{p}/search" class="ikoon" data-zoek aria-label="{esc(t("Search"))}">{ic("zoek")}</a>'
             f'<a class="ikoon cartlink" href="{p}/cart" aria-label="{esc(t("Cart"))}">{ic("tas")}<b style="display:none">0</b></a></div></div></header>'
@@ -758,21 +767,39 @@ def daniel_foto(cat):
     return ""
 
 
+def _nieuwste(cat):
+    return sorted([p for p in cat["producten"] if p["beschikbaar"]], key=lambda p: p["gemaakt"], reverse=True)
+
+
 def home(cat, taal):
     t = Tx(taal)
     pr = pre(taal)
     nl = taal == "nl"
-    op = [p for p in cat["producten"] if p["beschikbaar"]]
-    nieuw = sorted(op, key=lambda p: p["gemaakt"], reverse=True)
+    nieuw = _nieuwste(cat)
+    op = nieuw
     cols = {c["handle"]: c for c in cat["collecties"]}
+    # hero: navy band in de huisstijl met vier echte, nieuwe stukken (verschillende soorten)
+    gezien, vier = set(), []
+    for p in nieuw:
+        if p["fotos"] and p["type"] not in gezien:
+            gezien.add(p["type"]); vier.append(p)
+        if len(vier) == 4:
+            break
+    fotos = "".join(f'<a href="{pr}/products/{p["handle"]}" class="hf">{img(p["fotos"][0]["src"], 600, _titel(p, taal), lazy=False)}'
+                    f'<span>{esc(p["merk"])} · {esc(maat_van(p))} · {euro(p["prijs"], taal)}</span></a>' for p in vier)
     h1 = "Tweedehands designer herenkleding, met de hand gecontroleerd" if nl else "Second-hand designer menswear, checked by hand"
     lead = ("Ralph Lauren, Suitsupply, Massimo Dutti en meer, voor een deel van de nieuwprijs. Elk stuk is er maar één keer: verkocht is weg."
             if nl else "Ralph Lauren, Suitsupply, Massimo Dutti and more, for a fraction of the new price. Every piece is one of a kind: once it's sold, it's gone.")
-    intro = (f'<section class="intro"><div class="wrap"><h1>{esc(h1)}</h1><div><p>{esc(lead)}</p><div class="knoppen">'
-             f'<a class="knop" href="{pr}/collections/latest-products-1">{esc(t("Shop new arrivals"))}</a>'
-             f'<a class="tekstlink" href="{pr}/collections/all">{"Alle" if nl else "All"} {len(op)} {"stukken" if nl else "pieces"}</a></div></div></div></section>')
+    hero = (f'<section class="kopband"><div class="wrap"><div class="kb-tekst"><img class="kb-logo" src="/assets/logo-goud.png" alt="" width="118" height="81">'
+            f'<h1>{esc(h1)}</h1><p>{esc(lead)}</p><div class="knoppen"><a class="knop goud" href="{pr}/collections/latest-products-1">{esc(t("Shop new arrivals"))}</a>'
+            f'<a class="knop licht" href="{pr}/collections/all">{"Alle" if nl else "All"} {len(op)} {"stukken" if nl else "pieces"}</a></div>'
+            f'<p class="kb-score"><span class="sterren">★★★★★</span> 5,0 · 715+ {esc(t("happy customers"))}</p></div>'
+            f'<div class="kb-fotos">{fotos}</div></div></section>')
     feiten = "".join(f"<span>{esc(t(x))}</span>" for x in ("Free shipping to NL & BE", "14 days return policy", "100% authentic or 200% money-back",
-                                                       "Shipped within 1 business day", "715+ happy customers"))
+                                                       "Shipped within 1 business day", "Secure checkout via Stripe: iDEAL and cards"))
+    # winkelen op maat (snelste weg voor wie zijn maat weet)
+    maten = [m for m in MATEN if sum(1 for p in op if maat_van(p) == m) >= 3]
+    maatblok = "".join(f'<a class="maatknop" href="{pr}/collections/all?maat={m}"><b>{m}</b><small>{sum(1 for p in op if maat_van(p) == m)}</small></a>' for m in maten)
     tegels = []
     for h in CAT_HANDLES:
         if h not in cols:
@@ -785,32 +812,36 @@ def home(cat, taal):
                       f'<div class="onder"><b>{esc(col_naam(cols[h], taal))}</b><small>{len(leden)}</small></div></a>')
     merken = "".join(f'<a class="merk-tegel" href="{pr}/collections/{h}"><b>{esc(col_naam(cols[h], taal))}</b><small>{sum(1 for p in _leden(cols[h], cat) if p["beschikbaar"])}</small></a>'
                      for h in MERK_HANDLES if h in cols and any(p["beschikbaar"] for p in _leden(cols[h], cat)))
+    stappen = ([("Elk stuk gecontroleerd", "Ik controleer op vlekken, gaatjes en echtheid, maak het schoon en meet het op. De maten staan op de foto's."),
+                ("Betalen en verzenden", "Betaal met iDEAL of kaart. Je pakket gaat binnen 1 werkdag de deur uit, gratis in Nederland en België."),
+                ("Past het niet?", "Je hebt 14 dagen. Meld je retour aan via je bestelpagina en je krijgt je geld terug.")] if nl else
+               [("Every piece checked", "I check for stains, holes and authenticity, clean it and measure it. The measurements are in the photos."),
+                ("Pay and ship", "Pay with iDEAL or card. Your parcel ships within 1 business day, free to the Netherlands and Belgium."),
+                ("Doesn't fit?", "You have 14 days. Register your return on your order page and you get your money back.")])
+    stapblok = "".join(f'<div class="stap"><span class="nr">{i + 1}</span><h3>{esc(k)}</h3><p>{esc(v)}</p></div>' for i, (k, v) in enumerate(stappen))
     foto = daniel_foto(cat)
-    if nl:
-        dk, d1, d2, rol = ("Hoi, ik ben Daniel",
-                           "Ik run Revaleur vanuit Bergen op Zoom. Elk stuk zoek ik zelf uit, controleer ik op vlekken en gaatjes, maak ik schoon en meet ik op. De maten staan op de foto's, want het label in een vintage stuk zegt weinig.",
-                           "Past het toch niet? Stuur het binnen 14 dagen terug. Een vraag over een stuk? Mail naar info@revaleur.com, ik antwoord zelf.",
-                           "Oprichter van Revaleur")
-    else:
-        dk, d1, d2, rol = ("Hi, I'm Daniel",
-                           "I run Revaleur from Bergen op Zoom, the Netherlands. I pick every piece myself, check it for stains and holes, clean it and measure it. The measurements are in the photos, because the label in a vintage piece says little.",
-                           "Doesn't fit after all? Send it back within 14 days. A question about a piece? Email info@revaleur.com, I answer myself.",
-                           "Founder of Revaleur")
+    citaat = ("Ik wilde me altijd goed kleden: tijdloos, zelfverzekerd, scherp. Maar de winkelprijzen voelden gestoord. Revaleur was mijn antwoord: echte designermode, zonder de opslag, zonder de verspilling."
+              if nl else "I always wanted to dress well: timeless, confident, sharp. But retail prices felt insane. Revaleur was my answer: real designer fashion, without the markup, without the waste.")
     daniel = (f'<section class="sectie zacht"><div class="wrap"><div class="van-daniel">{f"<img src=\"{foto}\" alt=\"Daniel\" loading=\"lazy\">" if foto else "<span></span>"}'
-              f'<div><h2>{esc(dk)}</h2><p>{esc(d1)}</p><p>{esc(d2)}</p><p class="naam">Daniel<small>{esc(rol)}</small></p>'
+              f'<div><h2>{"Hoi, ik ben Daniel" if nl else "Hi, I am Daniel"}</h2><blockquote>{esc(citaat)}</blockquote>'
+              f'<p>{"Ik run Revaleur sinds augustus 2024 vanuit Bergen op Zoom. Een vraag over een stuk? Mail naar info@revaleur.com, ik antwoord zelf." if nl else "I have run Revaleur from Bergen op Zoom since August 2024. A question about a piece? Email info@revaleur.com, I answer myself."}</p>'
+              f'<p class="naam">Daniel<small>{"Oprichter van Revaleur" if nl else "Founder of Revaleur"}</small></p>'
               f'<a class="tekstlink" href="{pr}/pages/our-mission">{esc(t("Read our mission"))}</a></div></div></div></section>')
     blogs = sorted(cat["artikelen"], key=lambda a: (bool(eigen_beeld(a)), a["datum"]), reverse=True)[:3]
     blogblok = (f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("From the blog"))}</h2>'
                 f'<a class="pijllink" href="{pr}/blogs/news">{esc(t("View all"))}</a></div><div class="blogs">{"".join(_blogkaart(a, taal) for a in blogs)}</div></div></section>') if blogs else ""
-    body = (intro + f'<div class="wrap"><div class="feiten">{feiten}</div></div>'
+    body = (hero + f'<div class="wrap"><div class="feiten">{feiten}</div></div>'
             + f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Our latest products, live now"))}</h2>'
               f'<a class="pijllink" href="{pr}/collections/latest-products-1">{esc(t("View all"))}</a></div>'
-              f'<div class="raster">{"".join(kaart(p, taal, i, rv=False) for i, p in enumerate(nieuw[:12]))}</div>'
+              f'<div class="raster">{"".join(kaart(p, taal, i) for i, p in enumerate([x for x in nieuw if x not in vier][:8]))}</div>'
               f'<p style="text-align:center;margin-top:34px"><a class="knop rand" href="{pr}/collections/latest-products-1">{esc(t("Shop the latest products"))}</a></p></div></section>'
-            + daniel
+            + (f'<section class="sectie zacht"><div class="wrap"><div class="sectie-kop"><h2>{"Shop op jouw maat" if nl else "Shop your size"}</h2>'
+               f'<span class="score">{"Alle maten zijn met de hand nagemeten" if nl else "Every size is measured by hand"}</span></div><div class="maatrij">{maatblok}</div></div></section>' if maatblok else "")
             + f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Shop by category"))}</h2>'
               f'<a class="pijllink" href="{pr}/collections/all">{esc(t("View all"))}</a></div><div class="cats">{"".join(tegels[:6])}</div></div></section>'
-            + f'<section class="sectie" style="padding-top:0"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Shop by brand"))}</h2></div><div class="merken">{merken}</div></div></section>'
+            + f'<section class="sectie" style="padding-top:0"><div class="wrap"><div class="sectie-kop"><h2>{"Zo werkt het" if nl else "How it works"}</h2></div><div class="stappen">{stapblok}</div></div></section>'
+            + daniel
+            + f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Shop by brand"))}</h2></div><div class="merken">{merken}</div></div></section>'
             + reviewblok(taal) + blogblok)
     titel = "Revaleur | Authentieke Vintage Designer Kleding" if nl else "Revaleur | Authentic Vintage Designer Clothing"
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Revaleur", "url": DOMEIN + (pr or "/"),
@@ -821,6 +852,94 @@ def home(cat, taal):
            "address": {"@type": "PostalAddress", "streetAddress": "Kleine Melanen 5", "postalCode": "4614 RG",
                        "addressLocality": "Bergen op Zoom", "addressCountry": "NL"}}]
     return pagina(taal, "/", cat, titel, t("Vintage designer fashion for a timeless wardrobe"), body, extra="".join(_ld(x) for x in ld))
+
+
+def missiepagina(taal, cat):
+    t = Tx(taal)
+    pr = pre(taal)
+    nl = taal == "nl"
+    foto = daniel_foto(cat)
+    if nl:
+        kop_, intro = "Onze missie", "Vintage designerkleding betrouwbaar, transparant en duurzaam maken. Sinds augustus 2024."
+        blokken = [("Waar we vandaan komen", ["We lanceerden Revaleur in augustus 2024 om op te lossen wat de meeste vintagewinkels over het hoofd zien: onduidelijke maten, verborgen gebreken en gebrek aan transparantie.",
+                                             "Wat begon als een persoonlijke frustratie werd een missie: vintage kopen net zo betrouwbaar en gemakkelijk maken als nieuw kopen."]),
+                   ("Waar we naartoe gaan", ["Revaleur groeit uit tot meer dan een webshop: misschien een showroom, een capsulelijn of een contentstudio. Altijd met duidelijkheid, vertrouwen en tijdloze stijl als basis.",
+                                            "Want tweedehands hoeft niet tweederangs te zijn. Het betekent slimmere keuzes, echte impact en mode die blijft."])]
+        werk = [("Opgemeten", "Elk stuk meet ik met de hand op: borstbreedte, lengte en mouwlengte, in centimeters op de foto's."),
+                ("Beoordeeld", "Elk stuk krijgt een eerlijke staat: nieuw met labels, zeer goed of goed. Gebreken staan op de foto's."),
+                ("Gecontroleerd", "Ik controleer labels, stiksels en details op echtheid. 100% authentiek of 200% van je geld terug."),
+                ("Verzonden", "Binnen 1 werkdag de deur uit, gratis in Nederland en België, en 14 dagen om te retourneren.")]
+        citaat = "Ik wilde me altijd goed kleden: tijdloos, zelfverzekerd, scherp. Maar de winkelprijzen voelden gestoord. Honderden euro's voor een overhemd, duizenden voor een jas... het klopte gewoon niet. Revaleur was mijn antwoord: echte designermode, zonder de opslag, zonder de verspilling."
+        cijfers = [("aug. 2024", "begonnen"), ("715+", "tevreden klanten"), ("2.700 liter", "water bespaard per stuk ten opzichte van nieuw"), ("14 dagen", "om te retourneren")]
+        hoe, rol = "Hoe ik werk", "Daniel, oprichter van Revaleur"
+    else:
+        kop_, intro = "Our mission", "Making designer vintage trustworthy, transparent and sustainable. Since August 2024."
+        blokken = [("Where we come from", ["We launched Revaleur in August 2024 to fix what most vintage shops overlook: unclear sizing, hidden flaws and a lack of transparency.",
+                                          "What started as a personal frustration became a mission: to make buying vintage feel as reliable and effortless as buying new."]),
+                   ("Where we are going", ["Revaleur is growing into more than a webshop: perhaps a showroom, a capsule line or a content studio. Always rooted in clarity, trust and timeless style.",
+                                          "Because secondhand shouldn't mean second-rate. It should mean smarter choices, real impact and fashion that lasts."])]
+        werk = [("Measured", "I measure every piece by hand: chest width, length and sleeve length, in centimetres in the photos."),
+                ("Graded", "Every piece gets an honest condition: new with tags, very good or good. Flaws are shown in the photos."),
+                ("Checked", "I check labels, stitching and details for authenticity. 100% authentic or 200% of your money back."),
+                ("Shipped", "Out the door within 1 business day, free to the Netherlands and Belgium, with 14 days to return.")]
+        citaat = "I always wanted to dress well: timeless, confident, sharp. But retail prices felt insane. Hundreds for a shirt, thousands for a jacket... it just didn't make sense. Revaleur was my answer: real designer fashion, without the markup, without the waste."
+        cijfers = [("Aug 2024", "founded"), ("715+", "happy customers"), ("2,700 litres", "of water saved per piece compared to new"), ("14 days", "to return")]
+        hoe, rol = "How I work", "Daniel, founder of Revaleur"
+    nieuw = _nieuwste(cat)[:4]
+    body = (f'<section class="kopband smal"><div class="wrap"><div class="kb-tekst">{kruimelpad(taal, [(kop_, None)])}<img class="kb-logo" src="/assets/logo-goud.png" alt="" width="118" height="81">'
+            f'<h1>{esc(kop_)}</h1><p>{esc(intro)}</p></div></div></section>'
+            f'<section class="sectie"><div class="wrap missie-grid"><div>'
+            + "".join(f'<h2>{esc(k)}</h2>' + "".join(f'<p>{esc(x)}</p>' for x in ps) for k, ps in blokken)
+            + f'</div><figure class="citaat">{f"<img src=\"{foto}\" alt=\"Daniel\">" if foto else ""}<blockquote>{esc(citaat)}</blockquote><figcaption>{esc(rol)}</figcaption></figure></div></section>'
+            f'<section class="sectie zacht"><div class="wrap"><div class="sectie-kop"><h2>{esc(hoe)}</h2></div><div class="stappen vier">'
+            + "".join(f'<div class="stap"><span class="nr">{i + 1}</span><h3>{esc(k)}</h3><p>{esc(v)}</p></div>' for i, (k, v) in enumerate(werk))
+            + f'</div></div></section><section class="sectie"><div class="wrap"><div class="cijferrij">'
+            + "".join(f'<div><b>{esc(k)}</b><small>{esc(v)}</small></div>' for k, v in cijfers)
+            + f'</div></div></section><section class="sectie" style="padding-top:0"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("New arrivals"))}</h2>'
+              f'<a class="pijllink" href="{pr}/collections/latest-products-1">{esc(t("View all"))}</a></div><div class="raster">{"".join(kaart(p, taal, i) for i, p in enumerate(nieuw))}</div></div></section>')
+    return pagina(taal, "/pages/our-mission", cat, f'{kop_} – Revaleur', intro, body)
+
+
+MEETSCHEMA = """<svg viewBox="0 0 640 300" role="img" aria-labelledby="ms-t" class="meetschema"><title id="ms-t">{titel}</title>
+<defs><marker id="pk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a7134"/></marker></defs>
+<g fill="#fff" stroke="#0b1220" stroke-width="2.5" stroke-linejoin="round">
+<path d="M120 40 L160 28 Q180 46 200 28 L240 40 L300 100 L272 124 L240 96 L240 250 L120 250 L120 96 L88 124 L60 100 Z"/>
+<path d="M430 30 L540 30 L548 270 L500 270 L486 110 L472 270 L424 270 Z"/></g>
+<g stroke="#8a7134" stroke-width="2" marker-start="url(#pk)" marker-end="url(#pk)" fill="none">
+<line x1="124" y1="112" x2="236" y2="112"/><line x1="104" y1="40" x2="104" y2="246"/><line x1="246" y1="44" x2="290" y2="94"/>
+<line x1="434" y1="20" x2="536" y2="20"/><line x1="490" y1="118" x2="498" y2="266"/></g>
+<g font-family="Montserrat,sans-serif" font-size="14" font-weight="700" fill="#0b1220">
+<text x="180" y="105" text-anchor="middle">A</text><text x="92" y="150" text-anchor="end">B</text><text x="282" y="64">C</text>
+<text x="485" y="14" text-anchor="middle">D</text><text x="506" y="200">E</text></g></svg>"""
+
+
+def maatpagina(taal, cat):
+    t = Tx(taal)
+    pr = pre(taal)
+    nl = taal == "nl"
+    titel = "Maattabel en afmetingen" if nl else "Size chart and measurements"
+    uitleg = (["Elk stuk bij Revaleur meet ik met de hand op. De maten staan op de foto's van elk product, in centimeters.",
+               "Vintage valt anders dan moderne kleding en het label zegt weinig. Leg een kledingstuk dat jou goed past plat neer, meet het op dezelfde manier en vergelijk het met de foto's."]
+              if nl else ["Every piece at Revaleur is measured by hand. The measurements are in the photos of each product, in centimetres.",
+                          "Vintage fits differently from modern clothing and the label says little. Lay a garment that fits you well flat, measure it the same way and compare it with the photos."])
+    punten = ([("A", "Borstbreedte", "van oksel tot oksel, plat gemeten. Keer twee is je borstomtrek."),
+               ("B", "Lengte", "vanaf het hoogste punt van de schouder tot de onderkant."),
+               ("C", "Mouwlengte", "vanaf de schoudernaad tot het einde van de manchet."),
+               ("D", "Taille", "plat over de bovenkant van de broek. Keer twee is je tailleomtrek."),
+               ("E", "Binnenbeen", "vanaf het kruis tot de onderkant van de pijp.")] if nl else
+              [("A", "Chest width", "armpit to armpit, measured flat. Double it for your chest circumference."),
+               ("B", "Length", "from the highest point of the shoulder to the hem."),
+               ("C", "Sleeve length", "from the shoulder seam to the end of the cuff."),
+               ("D", "Waist", "flat across the top of the trousers. Double it for your waist circumference."),
+               ("E", "Inseam", "from the crotch to the hem of the leg.")])
+    tip = ("Twijfel je? Mail naar info@revaleur.com met de naam van het artikel en je eigen maten, dan help ik je graag." if nl
+           else "Not sure? Email info@revaleur.com with the item name and your own measurements and I will gladly help.")
+    body = (f'<div class="inhoud breed">{kruimelpad(taal, [(titel, None)])}<h1>{esc(titel)}</h1>'
+            + "".join(f"<p>{esc(x)}</p>" for x in uitleg)
+            + f'<div class="meetblok">{MEETSCHEMA.format(titel=esc(titel))}<dl class="meetlijst">'
+            + "".join(f'<div><dt><span>{k}</span>{esc(n)}</dt><dd>{esc(v)}</dd></div>' for k, n, v in punten)
+            + f'</dl></div><p>{_linkjes(esc(tip))}</p><p><a class="knop" href="{pr}/collections/all">{esc(t("See all products"))}</a></p></div>')
+    return pagina(taal, "/pages/size-chart-men", cat, f"{titel} – Revaleur", uitleg[0], body)
 
 
 def tekstpagina(titel, tekst, taal, cat, pad, omschr=""):
@@ -1031,10 +1150,9 @@ def bouw(dist: Path = SITE / "dist"):
             schrijf(dist, f"{pr}/policies/{naam}/", tekstpagina(T_(titel), txt, taal, cat, f"/policies/{naam}"))
             urls.append(f"{pr}/policies/{naam}")
         mis = PAGINA_NL.get("our-mission", "") if taal == "nl" else ""
-        schrijf(dist, f"{pr}/pages/our-mission/", tekstpagina(T_("Our mission"), mis or lees_beleid("pages_our-mission"), taal, cat, "/pages/our-mission"))
+        schrijf(dist, f"{pr}/pages/our-mission/", missiepagina(taal, cat))
         schrijf(dist, f"{pr}/pages/contact-us/", faq_pagina(taal, cat))
-        maat = lees_beleid("pages_size-chart-men")
-        schrijf(dist, f"{pr}/pages/size-chart-men/", tekstpagina(T_("See size chart & measurements"), PAGINA_NL.get("size-chart-men", "") if taal == "nl" and PAGINA_NL.get("size-chart-men") else (maat or MAATTABEL_EN), taal, cat, "/pages/size-chart-men"))
+        schrijf(dist, f"{pr}/pages/size-chart-men/", maatpagina(taal, cat))
         urls += [f"{pr}/pages/our-mission", f"{pr}/pages/contact-us", f"{pr}/pages/size-chart-men"]
         schrijf(dist, f"{pr}/blogs/news/", blogindex(taal, cat))
         urls.append(f"{pr}/blogs/news")
