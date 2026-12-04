@@ -1046,23 +1046,32 @@ def home(cat, taal):
     nieuw = _nieuwste(cat)
     op = nieuw
     cols = {c["handle"]: c for c in cat["collecties"]}
-    # hero: navy band in de huisstijl met vier echte, nieuwe stukken (verschillende soorten)
-    gezien, vier = set(), []
-    for p in nieuw:
-        if p["fotos"] and p["type"] not in gezien:
-            gezien.add(p["type"]); vier.append(p)
-        if len(vier) == 4:
-            break
-    fotos = "".join(f'<a href="{pr}/products/{p["handle"]}" class="hf">{img(p["fotos"][0]["src"], 600, _titel(p, taal), lazy=False)}'
-                    f'<span>{esc(p["merk"])} · {esc(maat_van(p))} · {euro(p["prijs"], taal)}</span></a>' for p in vier)
-    h1 = "Tweedehands designer herenkleding, met de hand gecontroleerd" if nl else "Second-hand designer menswear, checked by hand"
+    # hero: navy band met een "rek" van echte stukken dat langzaam loopt (Daniel koos ontwerp E, 04-12-2026).
+    # Alleen foto's zonder nummers of verpakking: kop_stukken.json; aanvullen met de nieuwste die niet op de zwarte lijst staan.
+    ks = json.loads((SITE / "kop_stukken.json").read_text()) if (SITE / "kop_stukken.json").exists() else {"stukken": [], "niet": []}
+    per_handle = {p["handle"]: p for p in nieuw if p["fotos"]}
+    rek = [per_handle[h] for h in ks["stukken"] if h in per_handle]
+    rek += [p for p in nieuw if p["fotos"] and p["handle"] not in ks["niet"] and p not in rek][:max(0, 18 - len(rek))]
+    rek = rek[:18]
+    vier = []
+    def rekkaart(p, i, kopie):
+        verberg = ' aria-hidden="true" tabindex="-1"' if kopie else ""
+        return (f'<a href="{pr}/products/{p["handle"]}" class="rk"{verberg}>{img(p["fotos"][0]["src"], 600, "" if kopie else _titel(p, taal), lazy=kopie or i > 2)}'
+                f'<span class="rk-prijs">{esc(p["merk"])} <i>{esc(maat_van(p))}</i> {euro(p["prijs"], taal)}</span></a>')
+    kolommen = ""
+    for k, (richting, duur) in enumerate((("rek-op", 46), ("rek-neer", 54), ("rek-op", 40))):
+        deel = rek[k::3]
+        if deel:
+            kolommen += (f'<div class="rkol"><div class="rloop {richting}" style="--duur:{duur}s">'
+                         + "".join(rekkaart(p, i, False) for i, p in enumerate(deel)) + "".join(rekkaart(p, i, True) for i, p in enumerate(deel)) + "</div></div>")
+    h1 = (("Designer herenkleding.", "Tweedehands.", "Met de hand gecontroleerd.") if nl else ("Designer menswear.", "Second-hand.", "Checked by hand."))
     lead = ("Ralph Lauren, Suitsupply, Massimo Dutti en meer, voor een deel van de nieuwprijs. Elk stuk is er maar één keer: verkocht is weg."
             if nl else "Ralph Lauren, Suitsupply, Massimo Dutti and more, for a fraction of the new price. Every piece is one of a kind: once it's sold, it's gone.")
-    hero = (f'<section class="kopband"><div class="wrap"><div class="kb-tekst"><img class="kb-logo" src="/assets/logo-goud.png" alt="" width="118" height="81">'
-            f'<h1>{esc(h1)}</h1><p>{esc(lead)}</p><div class="knoppen"><a class="knop goud" href="{pr}/collections/latest-products-1">{esc(t("Shop new arrivals"))}</a>'
+    hero = (f'<section class="kopband rekkop"><div class="wrap"><div class="kb-tekst">'
+            f'<h1>{esc(h1[0])}<br><em>{esc(h1[1])}</em><br>{esc(h1[2])}</h1><p>{esc(lead)}</p><div class="knoppen"><a class="knop goud" href="{pr}/collections/latest-products-1">{esc(t("Shop new arrivals"))}</a>'
             f'<a class="knop licht" href="{pr}/collections/all">{"Alle" if nl else "All"} {len(op)} {"stukken" if nl else "pieces"}</a></div>'
             f'<p class="kb-score"><span class="sterren">★★★★★</span> {esc(score_tekst(taal))}</p></div>'
-            f'<div class="kb-fotos">{fotos}</div></div></section>')
+            f'<div class="rek" aria-label="{"Uitgelichte stukken" if nl else "Featured pieces"}">{kolommen}</div></div></section>')
     feiten = "".join(f"<span>{esc(t(x))}</span>" for x in ("Free shipping to NL & BE", "14 days return policy", "100% authentic or 200% money-back",
                                                        "Shipped within 1 business day", "Secure checkout via Stripe: iDEAL and cards"))
     # winkelen op maat (snelste weg voor wie zijn maat weet)
