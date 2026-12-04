@@ -540,7 +540,7 @@ def test_alt_tekst_uit_foto_geeft_ruimte_voor_denken_en_probeert_opnieuw(monkeyp
             return types.SimpleNamespace(stop_reason="end_turn", content=[types.SimpleNamespace(type="text", text="Close-up of the clasp.")])
 
     monkeypatch.setattr(crosslist, "_claude_client", lambda: types.SimpleNamespace(messages=Berichten()))
-    assert _ECHTE_ALT({"title": "x"}, b"\xff\xd8" + b"0" * 10, "en", 2, 3) == "Close-up of the clasp."
+    assert _ECHTE_ALT({"title": "x"}, b"\xff\xd8\xff" + b"0" * 10, "en", 2, 3) == "Close-up of the clasp."
     assert len(gezien) == 2 and all(k["max_tokens"] >= 1000 for k in gezien)
 
 
