@@ -27,6 +27,7 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 ## Toon en opbouw
 
 - Warm, informeel, "je", bij een bedrijf "jullie". Opent met een korte erkenning of direct de inhoud; erkennende zinnen als "Goed punt" schrapt hij, tenzij ze het antwoord zelf zijn. Mag wel: een warme persoonlijke zin met een concreet feit ("Fijn om weer even gesproken te hebben", "je bent al lekker veel tijd aan het besparen") of "Dank voor je reactie!".
+- Meerdere vragen in één mail: open met "Even je vragen op een rij:" en geef elke vraag een eigen alinea met dubbelepunt-label (2x). Twijfel over wat de klant bedoelt: één wedervraag in de alinea zelf ("Bedoel je X, of Y? Dan kijk ik of dat apart kan."). Iets wat in ontwikkeling is: "daar ben ik nu mee bezig" (2x), niet "daar kijk ik naar".
 - Eerlijk zeggen wat (nog) niet kan, zonder te verkopen en zonder te beloven. Eerst wat wel kan, dan de beperking. Een kanaal dat we niet hebben: "nog niet", reden in één zin, als wens genoteerd.
 - Altijd concrete getallen uit het account of de meting (aantallen, tijdstip, versienummer). Technische oorzaak in één zin, nadruk op wat de klant merkt en doet. Geen jargon.
 - Kanalen altijd volledig: Marktplaats, 2dehands, Vinted, eBay, Facebook Marketplace, Shopify en WooCommerce. Prijs kort, "eerste 7 dagen gratis", zonder "exclusief btw" bij de prijs in een gewone mail.
@@ -50,13 +51,15 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 
 - Hij voegt vooraan een eigen zin toe die uitlegt waarom hij mailt ("zag dat er bij jou plaatsingen misgingen", "even ter opvolging").
 - Bij een uitleg geeft hij een reden in plaats van een extra instructie ("Op deze manier voorkom je dat plaatsingen vastlopen").
-- Versievoorbehoud bij technische uitleg ("afhankelijk welke versie je hebt"); "daar ben ik nu mee bezig" i.p.v. "daar kijk ik naar".
+- Versievoorbehoud bij technische uitleg ("afhankelijk welke versie je hebt").
 - "dan kijk ik met je mee" als slot bij uitstel of afwijzing (6x, neigt naar vaste regel); "m.b.t." en "n.a.v." gebruikt hij zelf.
 - "Dank" i.p.v. "Thanks" in een Nederlandse mail; "Eerlijk is eerlijk:" mag hij zelf gebruiken bij een trage functie.
 - Bij een bevestigde afspraak schrapt hij uitleg over een niet-ondersteund kanaal en de planlink: alleen bedanken, opsommen wat doorgenomen wordt, "tot woensdag!" (1x). Afsluiting "Fijne avond (verder)!" mag voor de groet (2x). Bij een nee: "Dankjewel voor je reactie", "Dat snap ik helemaal", succeswens, kort "Omnivaleur opzoeken" als open deur met ":)" (1x).
 - Hij schrapt een ongevraagde beperking uit een uitleg ('verkoop in de winkel kan nog niet automatisch', 1x) en een opener "precies ... bedankt" (1x); bij een videolink voegt hij zelf een slot toe als het concept eindigt op de link ("Laat me weten wat je ervan vindt ... :)").
 - Nee van een bedrijf (1x): geen "ik mail er niet meer over" en geen "Omnivaleur opzoeken", wel een open vraag wat het voor hen zou moeten hebben om er later wel tijd mee te besparen, dan "Voor nu: Veel succes ...".
-- Een openingszin als "Fijn dat het een mooi begin is" vervangt hij door "Even je vragen op een rij:" (1x); lange antwoordmail op meerdere vragen sluit hij af met "Laat maar weten!" (1x).
+- Een openingszin als "Fijn dat het een mooi begin is" vervangt hij door "Even je vragen op een rij:"; lange antwoordmail op meerdere vragen sluit hij af met "Laat maar weten!" of "Dank voor je heldere punten weer :) fijne dag verder!" (elk 1x).
+- Formele aanvraag bij een platform of instantie (1x): "Beste meneer/mevrouw,", "u", feiten over het bedrijf, slot "Met vriendelijke groet," met volledige naam en "Oprichter, Omnivaleur". Antwoordt daar een medewerker met voornaam, dan wordt het "Hi Voornaam," en "je", maar het formele slot blijft.
+- Videomail als slotalinea na een inhoudelijk antwoord, met ":)" achter de laatste zin (1x).
 - Bij een voordeel noemt hij het gevolg voor de klant ("dus je hebt geen gaten in je aanbod", "loopt volledig op de achtergrond", 1x).
 - Of hij bij technische mails liever kort of volledig is; welke woorden hij nooit gebruikt.
 
@@ -75,3 +78,4 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - 01-12-2026: Gekeken: 165 mails in Verzonden (laatste 3 dagen), 21 van Daniel, 12 al verwerkt; 8 nieuw, 2 met concept. Nieuw: ongevraagde beperking geschrapt en slot na videolink toegevoegd (1x, onder Nog te leren), "kijk ik met je mee" nu 6x.
 - 02-12-2026: Gekeken: 145 mails in Verzonden (laatste 3 dagen), 14 van Daniel, 13 al verwerkt; 0 nieuw, 0 met concept. Niets te leren.
 - 03-12-2026: Gekeken: 144 mails in Verzonden (laatste 3 dagen), 18 van Daniel, 8 al verwerkt; 8 nieuw, 7 met concept (1 niet vergelijkbaar, 2 vrijwel woordelijk). Nieuw: videomail ook aan een bedrijf met "je", Google Meet voor calls en ":)" na reparatie nu 2x (naar regels), nee van een bedrijf met open toekomstvraag (onder Nog te leren).
+- 04-12-2026: Gekeken: 175 mails in Verzonden (laatste 3 dagen), 14 van Daniel, 8 al verwerkt; 5 nieuw (2 dubbel), 0 met concept. Nieuw: "Even je vragen op een rij:" en "daar ben ik nu mee bezig" nu 2x (naar regels), formele platformaanvraag met u/Met vriendelijke groet (onder Nog te leren).
