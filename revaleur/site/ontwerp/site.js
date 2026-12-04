@@ -173,6 +173,22 @@ if(lade){var ll=$('[data-land]',lade);ll.value=standaardLand();
  var _tl=tekenLade;tekenLade=function(){_tl();if(ll)ladeVerzend()};
  $('[data-afrekenen]',lade).onclick=function(){afrekenen(ll.value,this,$('[data-fout]',lade))}}
 
+/* ---------- productpagina: alle foto's, meeschuivende kolom, levering, direct afrekenen */
+var af=$('[data-allefotos]');if(af)af.onclick=function(){var sp=$('.spoor');sp.classList.toggle('ingeklapt',false);var m=$('figure.meer',sp);if(m)m.scrollIntoView({behavior:STIL?'auto':'smooth',block:'center'})};
+var inf=$('.pp .info');
+if(inf){var plak2=function(){if(innerWidth<901){inf.style.top='';return}inf.style.top=Math.min(84,innerHeight-inf.offsetHeight-24)+'px'};
+ addEventListener('resize',plak2);$$('details',inf).forEach(function(d){d.addEventListener('toggle',plak2)});plak2()}
+var lev=$('[data-levering]');
+if(lev){var ls=$('select',lev),pp0=+lev.dataset.prijs;ls.value=standaardLand();
+ var werkdag=function(d,n){d=new Date(d);while(n>0){d.setDate(d.getDate()+1);var w=d.getDay();if(w>0&&w<6)n--}return d};
+ var dag=function(d){return d.toLocaleDateString(NL?'nl-NL':'en-GB',{weekday:'short',day:'numeric',month:'short'})};
+ var levTeken=function(){var l=ls.value,r={NL:[1,2],BE:[1,2],EU:[2,5],INT:[5,10]}[l]||[1,2],uit=werkdag(new Date(),1),a=werkdag(uit,r[0]),b=werkdag(uit,r[1]);
+  $('[data-levdatum]',lev).textContent=T.lev.replace('{d}',dag(a)+' – '+dag(b));var sh=verzend(pp0,l);$('[data-levkost]',lev).textContent=sh?fmt(sh):T.gratis};
+ ls.onchange=function(){bewaarLand(ls.value);var lx=lade&&$('[data-land]',lade);if(lx){lx.value=ls.value;tekenLade()}levTeken()};levTeken()}
+$$('[data-direct]').forEach(function(b){b.onclick=function(){var p=JSON.parse(b.getAttribute('data-direct'));
+ if(!get().some(function(x){return x.id===p.id})){rvCart.add(p);$$('[data-add]').forEach(function(x){x.dispatchEvent(new Event('rv-sync'))})}
+ var ls2=$('[data-ppland]');afrekenen(ls2?ls2.value:standaardLand(),b,$('[data-ppfout]'))}});
+
 /* ---------- winkelmand-pagina */
 var wm=$('#winkelmand');
 function tekenWinkelmand(){if(!wm)return;var c=get(),land=$('#land'),b=$('#mandbody');

@@ -14,6 +14,7 @@ import shutil
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote_plus
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -224,6 +225,20 @@ T["nl"].update({
     "Category": "Soort", "Only available": "Alleen beschikbaar", "Under €25": "Onder €25", "Over €100": "Boven €100",
     "New with tags": "Nieuw met labels", "Very good": "Zeer goed", "Good": "Goed", "Checked by Daniel": "Gecontroleerd door Daniel",
     "Pay with": "Betaal met", "Checkout now": "Nu afrekenen", "Shipping to": "Verzenden naar",
+    "Show all {n} photos": "Toon alle {n} foto's", "New price": "Nieuwprijs", "Fit": "Pasvorm", "Buy now": "Direct afrekenen",
+    "One of a kind: there is only 1. Once it is gone, it is gone.": "Uniek stuk: er is er maar 1. Weg is weg.",
+    "This piece has been sold.": "Dit stuk is verkocht.", "See everything in size {m}": "Bekijk alles in maat {m}",
+    "Netherlands": "Nederland", "Belgium": "België", "Rest of Europe": "Rest van Europa", "Outside Europe": "Buiten Europa",
+    "Category": "Soort", "Material": "Materiaal", "Colour": "Kleur", "Item number": "Artikelnummer", "Details": "Details",
+    "Like new": "Als nieuw", "New": "Nieuw", "Question about": "Vraag over",
+    "10 new · 9 like new, never worn · 7–8 very good, light signs of wear marked with arrows in the photos · 5–6 good, visible wear":
+        "10 nieuw · 9 als nieuw, niet gedragen · 7–8 zeer goed, lichte draagsporen met pijlen op de foto's · 5–6 goed, zichtbare slijtage",
+    "I checked, cleaned, measured and photographed this piece myself. Flaws are marked with arrows in the photos.":
+        "Ik heb dit stuk zelf gecontroleerd, gereinigd, opgemeten en gefotografeerd. Gebreken staan met pijlen op de foto's.",
+    "Question about fit or measurements? Email me": "Vraag over pasvorm of maten? Mail me",
+    "Everything in size {m}": "Alles in maat {m}", "More {b}": "Meer {b}", "All {c}": "Alle {c}", "Shop more": "Meer bekijken",
+    "Also in size {m}": "Ook in maat {m}", "Just in": "Net binnen", "Measurements are in the photos.": "De afmetingen staan op de foto's.",
+    "How to compare them": "Zo vergelijk je ze", "Expected delivery {d}": "Verwacht in huis {d}",
     "Each piece checked, cleaned and measured by hand": "Elk stuk met de hand gecontroleerd, gereinigd en opgemeten",
 })
 
@@ -379,7 +394,7 @@ def js_teksten(taal):
             "prijs": t("The price of an item changed. Please refresh the page."),
             "storing": t("Checkout is temporarily unavailable. Your cart is saved, please try again in a few minutes."),
             "toegevoegd": t("Added to your cart"), "niets": t("Nothing found"), "alle": t("See all {n} results"),
-            "nog": t("Free shipping to NL & BE · EU: {x} to go for free shipping"), "gratisEU": t("Free shipping in the EU unlocked"), "wis": t("Clear all")}
+            "lev": t("Expected delivery {d}"), "nog": t("Free shipping to NL & BE · EU: {x} to go for free shipping"), "gratisEU": t("Free shipping in the EU unlocked"), "wis": t("Clear all")}
 
 
 def head(titel, omschr, pad, taal, kanon_en=None, kanon_nl=None, og=None, extra="", og_type="website"):
@@ -593,62 +608,256 @@ def verwant(p, cat, n=4):
     return kand[:n]
 
 
+MATERIAAL_NL = {"cotton": "katoen", "wool": "wol", "merino wool": "merinowol", "polyester": "polyester", "cashmere": "kasjmier",
+                "silk": "zijde", "linen": "linnen", "leather": "leer", "viscose": "viscose", "nylon": "nylon", "elastane": "elastaan",
+                "acrylic": "acryl", "velvet": "fluweel", "tencel": "tencel", "100% merino wool": "100% merinowol"}
+KLEUR_NL = {"grey": "grijs", "gray": "grijs", "blue": "blauw", "black": "zwart", "navy": "marineblauw", "beige": "beige",
+            "light blue": "lichtblauw", "white": "wit", "brown": "bruin", "red": "rood", "dark green": "donkergroen", "mint": "mint",
+            "purple": "paars", "green": "groen", "multi": "meerkleurig", "burgundy": "bordeaux", "yellow": "geel", "khaki": "kaki",
+            "pink": "roze", "lilac": "lila", "orange": "oranje", "coral": "koraal", "turquoise": "turquoise", "dark blue": "donkerblauw",
+            "cream": "crème", "olive": "olijfgroen", "dark grey": "donkergrijs", "light grey": "lichtgrijs"}
+# Vaste zinnen uit de omschrijvingen: die staan nu in de Details of zijn verkooppraat, dus weg uit de lopende tekst.
+_WEG = re.compile(r"^\s*(material|fit|grading|grade|original retailprice|materiaal|pasvorm|beoordeling|oorspronkelijke verkoopprijs)\s*:"
+                  r"|questions welcome|vragen zijn welkom|heeft u vragen|5% off|5% korting|feel free to ask|stel ze gerust", re.I)
+_SLIJT_NL = {"Any signs of wear that are subtle or hard to notice will be clearly highlighted with arrows in the photos":
+             "Kleine gebruikssporen staan met pijlen op de foto's, zodat je precies weet wat je koopt.",
+             "Some minor signs of wear that are visible in the pictures": "Lichte gebruikssporen, zichtbaar op de foto's.",
+             "This item is new, and comes with the original tags": "Nieuw, met de originele labels.",
+             "The item is brand new, and never worn": "Gloednieuw en nooit gedragen, zonder gebruikssporen."}
+_STANDAARD_ZIN = re.compile(r"^(Authentic( designer)? .+ (from|by) .+ in size|This item in .+ condition is|Sourced from trusted|We are recognised"
+                            r"|Shipping costs are optimized|🏷)", re.I)
+
+
+def _veld(k, tekst):
+    m = re.search(rf"^\s*{k}\s*:\s*(.+?)\s*$", tekst, re.M | re.I)
+    return m.group(1) if m else ""
+
+
+def kenmerken(p):
+    """Materiaal, pasvorm, kleur, staatcijfer en nieuwprijs uit de vaste opbouw van de omschrijving."""
+    tx = p.get("tekst") or ""
+    kl = re.search(r"comes in ([\w /-]+?)\s*!", tx)
+    gr = _veld("Grading", tx) or _veld("Grade", tx)
+    m = re.match(r"(\d+)(?:\s*-\s*(\d))?\s*/?\s*10", gr)
+    lo, hi = (int(m.group(1)), int(m.group(2) or m.group(1))) if m else (None, None)
+    if lo is not None and lo > 10:
+        lo = hi = None
+    if lo is None:
+        lo, hi = {"nieuw": (10, 10), "zeer-goed": (7, 8), "goed": (6, 6)}.get(staat_sleutel(p), (None, None))
+    rp = re.search(r"Original Retail\s*price:\s*±?\s*€\s*(\d+)", tx, re.I)
+    return {"materiaal": _veld("Material", tx), "pasvorm": _veld("Fit", tx), "kleur": kl.group(1).strip().lower() if kl else _veld("Colou?r", tx)[:40],
+            "lo": lo, "hi": hi, "labels": bool(re.search(r"with tags|original tags", tx + gr, re.I)),
+            "nieuwprijs": int(rp.group(1)) if rp else None}
+
+
+def _vertaal_lijst(s, tabel):
+    return re.sub(r"[A-Za-z][A-Za-z ]*[A-Za-z]|\b\w\b", lambda m: tabel.get(m.group(0).lower(), m.group(0)), s)
+
+
+def staat_tekst(k, taal):
+    t = Tx(taal)
+    if k["hi"] is None:
+        return ""
+    if k["hi"] == 10:
+        return t("New with tags") if k["labels"] else t("New")
+    if k["hi"] == 9:
+        return t("Like new")
+    if k["hi"] >= 7:
+        return t("Very good")
+    return t("Good")
+
+
+def schone_omschrijving(h):
+    """Laat de lopende tekst staan, zonder regels die nu in de Details staan en zonder verkooppraat."""
+    delen = re.split(r"(<br\s*/?>|</?p>)", h or "")
+    uit = []
+    for d in delen:
+        if re.fullmatch(r"<br\s*/?>|</?p>", d or ""):
+            uit.append(d)
+        elif not _WEG.search(re.sub(r"<[^>]+>", "", d)):
+            uit.append(d)
+    s = "".join(uit)
+    s = re.sub(r"(<br\s*/?>\s*){2,}", "<br>", s)
+    s = re.sub(r"<p>\s*(<br\s*/?>\s*)*", "<p>", s)
+    s = re.sub(r"(\s*<br\s*/?>)*\s*</p>", "</p>", s)
+    s = re.sub(r"<p>\s*</p>", "", s)
+    s = re.sub(r"^(\s*<br\s*/?>)+|(<br\s*/?>\s*)+$", "", s.strip())
+    return s.strip()
+
+
+def nl_omschrijving(p, k):
+    """Nieuwe stukken hebben (nog) geen Nederlandse tekst uit Shopify: maak er een uit de vaste opbouw, eigen opmerkingen blijven staan."""
+    sn = SOORT_NL.get(p.get("type") or "", p.get("type") or "stuk").lower()
+    zinnen = [f"Authentiek designerstuk: een {sn} van {p['merk']}" + (f" in maat {maat_van(p)}" if maat_van(p) else "") + "."
+              " De afmetingen staan op de foto's; leg ze naast een stuk dat je goed past."]
+    for regel in (p.get("tekst") or "").split("\n"):
+        r = regel.strip().rstrip(".!").strip()
+        if not r or _WEG.search(r) or _STANDAARD_ZIN.search(r):
+            continue
+        vast = next((v for k_, v in _SLIJT_NL.items() if r.startswith(k_)), None)
+        zinnen.append(vast or esc(regel.strip()))
+    return "<p>" + "<br>".join(zinnen) + "</p>"
+
+
+def staatmeter(k, taal):
+    if k["hi"] is None:
+        return ""
+    t = Tx(taal)
+    blokjes = "".join(f'<i class="{"aan" if i <= k["hi"] else ""}"></i>' for i in range(1, 11))
+    cijfer = f'{k["lo"]}–{k["hi"]}' if k["lo"] != k["hi"] else str(k["hi"])
+    return (f'<div class="staatmeter"><div class="kop"><b>{esc(staat_tekst(k, taal))}</b><span>{cijfer}/10</span></div>'
+            f'<div class="blokjes" aria-hidden="true">{blokjes}</div>'
+            f'<p>{esc(t("10 new · 9 like new, never worn · 7–8 very good, light signs of wear marked with arrows in the photos · 5–6 good, visible wear"))}</p></div>')
+
+
+MEERVOUD_NL = {"Trui": "Truien", "Bodywarmer": "Bodywarmers", "Overhemd": "Overhemden", "Polo": "Polo's", "Coltrui": "Coltruien",
+               "Half zip": "Half zips", "Hoodie": "Hoodies", "Pullover": "Pullovers", "Short": "Shorts", "Broek": "Broeken", "T-shirt": "T-shirts",
+               "Vest": "Vesten", "Pak & colbert": "Pakken & colberts", "Jas": "Jassen", "Fleecejas": "Fleecejassen", "Chino": "Chino's",
+               "Longsleeve": "Longsleeves"}
+_DF = {}
+
+
+def _daniel_cache(cat):
+    if "f" not in _DF:
+        _DF["f"] = daniel_foto(cat)
+    return _DF["f"]
+
+
+def _filterlink(pr, sleutel, waarde):
+    from urllib.parse import quote
+    return f'{pr}/collections/all?{sleutel}={quote(waarde)}'
+
+
 def productpagina(p, taal, cat):
     t = Tx(taal)
     pr = pre(taal)
     origineel = p
+    k = kenmerken(origineel)
+    s = {}
     if taal == "nl":
         s = SEO.get(f'/nl/products/{p["handle"]}') or SEO.get(SEO_VIA_OMLEIDING.get(f'/nl/products/{p["handle"]}', ""), {})
-        p = {**p, "titel": s.get("h1") or nl_titel(p["titel"]), "beschrijving": s.get("body") or p["beschrijving"]}
+        p = {**p, "titel": s.get("h1") or nl_titel(p["titel"]), "beschrijving": s.get("body") or nl_omschrijving(origineel, k)}
     f = p["fotos"]
-    figs = "".join(f'<figure>{img(x["src"], 1200, p["titel"] if i == 0 else "", lazy=i > 0, sizes="(max-width:900px) 100vw, 58vw", extra=f" data-groot=\"{esc(x["src"])}\"")}</figure>'
+    ZICHTBAAR = 7
+    figs = "".join(f'<figure{" class=\"meer\"" if i >= ZICHTBAAR else ""}>{img(x["src"], 1200, p["titel"] if i == 0 else f"{p["titel"]} – foto {i + 1}", lazy=i > 0, sizes="(max-width:900px) 100vw, " + ("58vw" if i == 0 else "29vw"), extra=f" data-groot=\"{esc(x["src"])}\"")}</figure>'
                    for i, x in enumerate(f))
+    meer_fotos = (f'<button type="button" class="knop rand allefotos" data-allefotos>{esc(t("Show all {n} photos").replace("{n}", str(len(f))))}</button>'
+                  if len(f) > ZICHTBAAR else "")
     thumbs = "".join(f'<button class="{"aan" if i == 0 else ""}" aria-label="Foto {i + 1}">{img(x["src"], 200, "")}</button>' for i, x in enumerate(f))
     nav = (f'<button class="rond pijl-l" aria-label="{esc(t("Previous"))}">{ic("pijl-l")}</button><button class="rond pijl-r" aria-label="{esc(t("Next"))}">{ic("pijl")}</button>'
            f'<span class="teller">1 / {len(f)}</span>') if len(f) > 1 else ""
-    retail = (f'<s>{euro(p["retail"], taal)}</s><span class="bespaar">{esc(t("Save"))} {korting(p)}%</span>') if korting(p) > 0 else ""
+    # prijs: echte adviesprijs, anders de nieuwprijs die in de omschrijving staat
+    if korting(p) > 0:
+        retail = f'<s>{euro(p["retail"], taal)}</s><span class="bespaar">{esc(t("Save"))} {korting(p)}%</span>'
+    elif k["nieuwprijs"] and k["nieuwprijs"] > p["prijs"] * 1.2:
+        retail = (f'<span class="nieuwprijs">{esc(t("New price"))} ± {euro(k["nieuwprijs"], taal).replace(",00", "").replace(".00", "")}</span>'
+                  f'<span class="bespaar">{esc(t("Save"))} {round(100 - 100 * p["prijs"] / k["nieuwprijs"])}%</span>')
+    else:
+        retail = ""
     klein = beeld(f[0]["src"], 200) if f else ""
     data = json.dumps({"id": p["id"], "h": p["handle"], "t": p["titel"], "p": p["prijs"], "img": klein})
-    maat, staat = maat_van(origineel), staat_van(origineel, taal)
-    eig = "".join(f'<div><small>{esc(t(k))}</small><b>{esc(v)}</b></div>' for k, v in (("Size", maat), ("Condition", staat), ("Brand", p["merk"])) if v)
+    maat = maat_van(origineel)
+    pasvorm = k["pasvorm"].replace(" Fit", "").replace(" fit", "") if k["pasvorm"] else ""
+    st_kort = (f'{k["lo"]}–{k["hi"]}/10' if k["lo"] != k["hi"] else f'{k["hi"]}/10') if k["hi"] else staat_van(origineel, taal)
+    tegels = "".join(f'<div><small>{esc(t(a))}</small><b>{esc(b)}</b></div>' for a, b in (("Size", maat), ("Fit", pasvorm), ("Condition", st_kort)) if b)
+    vers = False
+    try:
+        vers = (date.today() - date.fromisoformat(str(origineel.get("gemaakt") or "")[:10])).days <= 14
+    except ValueError:
+        pass
+    vers_html = f'<span class="vers">{esc(t("Just in"))}</span>' if vers and p["beschikbaar"] else ""
     if p["beschikbaar"]:
-        knop = f'<button class="knop vol" data-in="{esc(t("In your cart"))}" data-add=\'{esc(data)}\'><span class="lbl">{esc(t("Add to cart"))}</span></button>'
-        uniek = f'<div class="uniek"><i></i>{esc(t("Only 1 available. Once it\'s gone, it\'s gone."))}</div>'
+        knoppen = (f'<div class="koopknoppen"><button class="knop vol" data-in="{esc(t("In your cart"))}" data-add=\'{esc(data)}\'><span class="lbl">{esc(t("Add to cart"))}</span></button>'
+                   f'<button type="button" class="knop rand" data-direct=\'{esc(data)}\'><span class="lbl">{esc(t("Buy now"))}</span></button></div>'
+                   f'<div class="melding" data-ppfout style="display:none" role="alert"></div>')
+        uniek = f'<p class="uniek">{esc(t("One of a kind: there is only 1. Once it is gone, it is gone."))}</p>'
         plak = (f'<div class="plakbalk" aria-hidden="true">{f"<img src=\"{esc(klein)}\" data-orig=\"{esc(f[0]["src"])}\" alt=\"\">" if f else ""}<div class="t"><b>{esc(p["titel"])}</b>{euro(p["prijs"], taal)}</div>'
                 f'<button class="knop" tabindex="-1" data-in="{esc(t("In your cart"))}" data-add=\'{esc(data)}\'><span class="lbl">{esc(t("Add to cart"))}</span></button></div>')
+        levering = (f'<div class="levering" data-levering data-prijs="{p["prijs"]}">{ic("truck")}<div><b data-levdatum>{esc(t("Shipped within 1 business day"))}</b>'
+                    f'<label>{esc(t("Shipping to"))} <select data-ppland aria-label="{esc(t("Shipping to"))}"><option value="NL">{esc(t("Netherlands"))}</option><option value="BE">{esc(t("Belgium"))}</option>'
+                    f'<option value="EU">{esc(t("Rest of Europe"))}</option><option value="INT">{esc(t("Outside Europe"))}</option></select>'
+                    f' · <span data-levkost>{esc(t("Free"))}</span></label></div></div>')
     else:
-        knop = f'<button class="knop vol" disabled>{esc(t("Sold"))}</button>'
-        uniek = plak = ""
-    zeker = "".join(f'<li>{esc(t(s))}</li>' for i, s in (
+        alt = _filterlink(pr, "maat", maat) if maat else f"{pr}/collections/all"
+        knoppen = (f'<div class="verkochtblok"><b>{esc(t("This piece has been sold."))}</b>'
+                   f'<a class="knop vol" href="{alt}">{esc(t("See everything in size {m}").replace("{m}", maat) if maat else t("View all"))}</a></div>')
+        uniek = plak = levering = ""
+    zeker = "".join(f'<li>{ic(i)}<span>{esc(t(s_))}</span></li>' for i, s_ in (
         ("schild", "100% authentic or 200% money-back"), ("truck", "Free shipping to NL & BE"),
         ("retour", "14 days return policy"), ("vink", "Verified Authentic & Cleaned")))
     merkcol = next((c["handle"] for c in cat["collecties"] if c["handle"] in MERK_HANDLES and col_naam(c, "en").lower() == p["merk"].lower()), None)
     merklink = f'<a class="merknaam" href="{pr}/collections/{merkcol}">{esc(p["merk"])}</a>' if merkcol else f'<span class="merknaam">{esc(p["merk"])}</span>'
+    # details: alles wat een koper wil weten, als lijst (ook voor zoekmachines leesbaar)
+    mat = _vertaal_lijst(k["materiaal"], MATERIAAL_NL).capitalize() if taal == "nl" and k["materiaal"] else k["materiaal"]
+    kleur = (_vertaal_lijst(k["kleur"], KLEUR_NL) if taal == "nl" else k["kleur"]).capitalize() if k["kleur"] else ""
+    rijen = [("Brand", p["merk"]), ("Category", soort(origineel, taal)), ("Size", maat), ("Fit", k["pasvorm"]), ("Material", mat),
+             ("Colour", kleur), ("Condition", staat_tekst(k, taal) or staat_van(origineel, taal)), ("Item number", p["sku"])]
+    details = '<dl class="detaillijst">' + "".join(f'<div><dt>{esc(t(a))}</dt><dd>{esc(b)}</dd></div>' for a, b in rijen if b) + "</dl>" + staatmeter(k, taal)
+    foto_d = _daniel_cache(cat)
+    vraag = f'mailto:{MAIL}?subject={quote_plus((t("Question about") + " " + p["titel"]))}'.replace("+", "%20")
+    daniel = (f'<div class="daniel-check">{f"<img src=\"{esc(foto_d)}\" alt=\"Daniel\" width=\"56\" height=\"56\" loading=\"lazy\">" if foto_d else ""}<div>'
+              f'<b>{esc(t("Checked by Daniel"))}</b><p>{esc(t("I checked, cleaned, measured and photographed this piece myself. Flaws are marked with arrows in the photos."))}</p>'
+              f'<a class="tekstlink" href="{vraag}">{esc(t("Question about fit or measurements? Email me"))}</a></div></div>')
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["titel"], "sku": p["sku"],
-          "image": [x["src"] for x in f[:6]], "description": p["tekst"][:500], "brand": {"@type": "Brand", "name": p["merk"]},
-          **({"size": maat_van(origineel)} if maat_van(origineel) else {}), "category": p.get("type") or "",
+          "image": [x["src"] for x in f[:6]], "description": origineel["tekst"][:500], "brand": {"@type": "Brand", "name": p["merk"]},
+          **({"size": maat} if maat else {}), "category": p.get("type") or "",
+          **({"material": k["materiaal"]} if k["materiaal"] else {}), **({"color": k["kleur"]} if k["kleur"] else {}),
           "offers": {"@type": "Offer", "url": f'{DOMEIN}{pr}/products/{p["handle"]}', "priceCurrency": "EUR", "price": f'{p["prijs"]:.2f}',
                      "seller": {"@type": "Organization", "name": "Revaleur"},
-                     "itemCondition": "https://schema.org/UsedCondition",
-                     "availability": "https://schema.org/InStock" if p["beschikbaar"] else "https://schema.org/SoldOut"}}
-    rel = "".join(kaart(x, taal, i) for i, x in enumerate(verwant(origineel, cat)))
+                     "itemCondition": "https://schema.org/NewCondition" if k["hi"] == 10 else "https://schema.org/UsedCondition",
+                     "availability": "https://schema.org/InStock" if p["beschikbaar"] else "https://schema.org/SoldOut",
+                     "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "EUR"},
+                                         "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["NL", "BE"]},
+                                         "deliveryTime": {"@type": "ShippingDeliveryTime",
+                                                          "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY"},
+                                                          "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY"}}},
+                     "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "NL",
+                                                 "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                                                 "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail"}}}
+    gerel = verwant(origineel, cat)
+    rel = "".join(kaart(x, taal, i) for i, x in enumerate(gerel))
+    al = {x["id"] for x in gerel} | {origineel["id"]}
+    zelfde_maat = [x for x in _nieuwste(cat) if maat and maat_van(x) == maat and x["id"] not in al][:4] if maat else []
+    maatrij = "".join(kaart(x, taal, i) for i, x in enumerate(zelfde_maat))
+    op = [x for x in cat["producten"] if x["beschikbaar"]]
+    ontdek = []
+    if maat:
+        n = sum(1 for x in op if maat_van(x) == maat)
+        if n > 1:
+            ontdek.append((_filterlink(pr, "maat", maat), t("Everything in size {m}").replace("{m}", maat), n))
+    if merkcol:
+        n = sum(1 for x in op if x["merk"].lower() == p["merk"].lower())
+        if n > 1:
+            ontdek.append((f"{pr}/collections/{merkcol}", t("More {b}").replace("{b}", p["merk"]), n))
+    so = soort(origineel, taal)
+    if so:
+        n = sum(1 for x in op if soort(x, taal) == so)
+        if n > 1:
+            mv = (MEERVOUD_NL.get(so, so).lower() if taal == "nl" else (so if so.endswith(("s", "Wear")) else so + "s"))
+            ontdek.append((_filterlink(pr, "soort", so), t("All {c}").replace("{c}", mv), n))
+    ontdek_html = ('<nav class="ontdek" aria-label="' + esc(t("Shop more")) + '">' + "".join(
+        f'<a href="{u}">{esc(l)} <small>{n}</small></a>' for u, l, n in ontdek) + "</nav>") if ontdek else ""
     bekeken = json.dumps({"h": p["handle"], "t": origineel["titel"], "n": p["titel"] if taal == "nl" else "", "m": p["merk"], "y": p["type"],
                           "i": beeld(f[0]["src"], 600) if f else "", "o": f[0]["src"] if f else "", "s": maat, "p": euro(p["prijs"], "en")}, ensure_ascii=False)
     body = (f'<div class="wrap"><div style="padding-top:18px">{kruimelpad(taal, [(p["merk"], f"{pr}/collections/{merkcol}" if merkcol else None), (p["titel"], None)])}</div>'
-            f'<div class="pp" data-bekeken="{esc(bekeken)}"><div class="galerij"><div class="spoor">{figs}</div>{nav}<div class="thumbs">{thumbs if len(f) > 1 else ""}</div></div>'
-            f'<div class="info">{merklink}<h1>{esc(p["titel"])}</h1>'
+            f'<div class="pp" data-bekeken="{esc(bekeken)}"><div class="galerij"><div class="spoor{" ingeklapt" if meer_fotos else ""}">{figs}</div>{nav}{meer_fotos}<div class="thumbs">{thumbs if len(f) > 1 else ""}</div></div>'
+            f'<div class="info"><div class="bovenregel">{merklink}{vers_html}</div><h1>{esc(p["titel"])}</h1>'
             f'<div class="prijsregel"><span class="nu">{euro(p["prijs"], taal)}</span>{retail}</div>'
-            f'<div class="eigenschappen">{eig}</div>{uniek}{knop}'
+            f'<div class="kerntegels">{tegels}</div>'
+            f'<p class="maathulp">{ic("maat")}<span>{esc(t("Measurements are in the photos."))} <a href="{pr}/pages/size-chart-men">{esc(t("How to compare them"))}</a></span></p>'
+            f'{uniek}{knoppen}{levering}'
             f'<div class="koopzeker"><a href="{pr or "/"}#reviews"><span class="sterren">★★★★★</span> 5,0 · 715+ {esc(t("happy customers"))}</a>'
             f'<span>{esc(t("Pay with"))} iDEAL, Visa, Mastercard</span></div>'
-            f'<a class="maatlink tekstlink" href="{pr}/pages/size-chart-men">{esc(t("See size chart & measurements"))}</a>'
-            f'<ul class="zekerheden">{zeker}</ul>'
-            f'<div class="acc"><details open><summary>{esc(t("Description"))}</summary><div class="rte">{p["beschrijving"]}</div></details>'
+            f'<ul class="zekerheden">{zeker}</ul>{daniel}'
+            f'<div class="acc"><details open><summary>{esc(t("Details"))}</summary><div>{details}</div></details>'
+            f'<details><summary>{esc(t("Description"))}</summary><div class="rte">{schone_omschrijving(p["beschrijving"])}</div></details>'
             f'<details><summary>{esc(t("Shipping"))}</summary><div><p>{esc(t("Free shipping to NL & BE"))} · EU €3,95 · International €4,95 · {esc(t("Free from €100"))}. {esc(t("Shipped within 1 business day"))}.</p><a href="{pr}/policies/shipping-policy">{esc(t("Shipping policy"))}</a></div></details>'
             f'<details><summary>{esc(t("Returns"))}</summary><div><p>{esc(t("14 days return policy"))}.</p><a href="{pr}/pages/returns">{esc(t("Return an item"))}</a> · <a href="{pr}/policies/refund-policy">{esc(t("Refund policy"))}</a></div></details></div>'
-            f'</div></div></div>'
+            f'</div></div>{ontdek_html}</div>'
             + (f'<section class="sectie"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("You may also like"))}</h2>'
                f'<a class="pijllink" href="{pr}/collections/all">{esc(t("View all"))}{ic("pijl")}</a></div><div class="raster">{rel}</div></div></section>' if rel else "")
+            + (f'<section class="sectie" style="padding-top:0"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Also in size {m}").replace("{m}", maat))}</h2>'
+               f'<a class="pijllink" href="{_filterlink(pr, "maat", maat)}">{esc(t("View all"))}{ic("pijl")}</a></div><div class="raster">{maatrij}</div></div></section>' if len(zelfde_maat) >= 4 else "")
             + f'<section class="sectie" id="onlangs" hidden style="padding-top:0"><div class="wrap"><div class="sectie-kop"><h2>{esc(t("Recently viewed"))}</h2></div><div class="raster"></div></div></section>'
             + plak)
     omschr = (f'Ontdek {p["titel"]} bij Revaleur: authentiek vintage designer, duurzaam geproduceerd, slechts {euro(p["prijs"], taal)}!'
