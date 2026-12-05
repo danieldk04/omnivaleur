@@ -477,7 +477,7 @@ Draaien (aan):
 | `omnivaleur-dagelijkse-klantfouten` | dagelijks 08:00 (Opus) | `docs/routines/klantfouten.md` |
 | `omnivaleur-onboarding-nieuwe-klanten` | dagelijks 11:00 (Opus) | `docs/routines/onboarding-nieuwe-klanten.md` |
 | `omnivaleur-schrijfstijl-leren` | dagelijks 07:15 | leert uit Daniels verstuurde mail, past `docs/schrijfstijl-daniel.md` aan |
-| `omnivaleur-mailronde-ochtend` | dagelijks 07:35, alleen Daniels Mac (Zoho) | leest INBOX, Spam en Verzonden, bepaalt per gesprek wel/niet beantwoord, zet concepten in zijn stijl in de chat; opdracht `docs/routines/mailronde-ochtend.md`. Taak nog aan te maken op de Mac (05-12) |
+| `omnivaleur-mailronde-ochtend` | dagelijks 07:35, alleen Daniels Mac (Zoho) | leest INBOX, Spam en Verzonden, bepaalt per gesprek wel/niet beantwoord, zet concepten in zijn stijl in de chat; opdracht `docs/routines/mailronde-ochtend.md`. Zoho-connector verbonden en getest (05-12); taak moet Daniel zelf aanmaken in claude.ai Routines met die connector, zie het bestand |
 | `omnivaleur-platformcontrole` | om de dag 10:00 (oneven dagen van de maand) | `docs/routines/platformcontrole.md` |
 | `omnivaleur-facebook-reactiebot-verversen` | om de dag 07:30 | `docs/routines/facebook-reactiebot.md`, alleen lezen |
 | `omnivaleur-creator-outreach-status` | maandag en donderdag 09:00 | skill `creator-outreach` |

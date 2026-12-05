@@ -20801,7 +20801,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 05-12-2026: mailronde ochtend (Daniel, Claude)
 - Daniel wil elke ochtend dat de hele mailbox gelezen wordt, per gesprek vastgesteld wat wel en niet beantwoord is, en concepten in zijn schrijfstijl in de chat. Escaleren alleen als het moet.
-- Opdracht staat in `docs/routines/mailronde-ochtend.md`, taak `omnivaleur-mailronde-ochtend` 07:35, in `schema.json`. Draait alleen op Daniels Mac: de Zoho-koppeling en inlog (`~/.omnivaleur/zoho-mail.json`) bestaan niet op het tweede account of in cloudsessies. Taak zelf nog aan te maken in de Claude-app op de Mac (niet gedaan vanuit een cloudsessie).
+- Opdracht staat in `docs/routines/mailronde-ochtend.md`, taak `omnivaleur-mailronde-ochtend` 07:35, in `schema.json`. Daniel verbond later dezelfde dag de Zoho Mail-connector in claude.ai; lezen vanuit een cloudsessie werkt (gemeten). Een taak aanmaken met die connector kan een sessie niet (create_trigger weigert connectors, een taak zonder connector leest niets, proeftaak weer verwijderd). Daniel maakt de taak aan in claude.ai onder Routines, zie het bestand. Tot dan draait er nog niets.
 - Verstuurt nooit zelf; concepten alleen in de chat en bewaard via `schrijfstijl_leren.py concept`. Stand in `data/mailronde/laatste.json` (buiten git).
 
 ## 05-12-2026: Leadgen aanvullen (geplande taak, Claude)
