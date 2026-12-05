@@ -553,7 +553,11 @@ def upgrade_to_pro(user=Depends(get_current_user_full)):
         stripe.Subscription.modify(
             sub_id,
             items=[{"id": regels[0]["id"], "price": settings.stripe_price_id}],
-            proration_behavior="create_prorations",
+            # Het verschil meteen factureren, niet pas bij de volgende verlenging: wie
+            # kort na de upgrade opzegt (05-12-2026, 76 artikelen op Light betaald)
+            # betaalde anders nooit het verschil tussen Light en Pro.
+            proration_behavior="always_invoice",
+            metadata={"user_id": user.id, "plan": PLAN_PRO},
         )
         get_db().table("subscriptions").update({"plan": PLAN_PRO, "updated_at": _now()}).eq("user_id", user.id).execute()
         invalidate_access_cache(user.id)
