@@ -63,13 +63,32 @@ def is_bron(db, user_id: str) -> bool:
     return bool(rij)
 
 
+GROTE_VOORRAAD = 1000  # wachtende kandidaten waarboven nooit vanzelf alles binnenkomt
+
+
+def te_veel_wachtend(db, user_id: str, platform: str) -> bool:
+    """Wie duizenden producten liet scannen (een boekhandel met 16.000 titels) koos er
+    een selectie uit. De achterstandsronde en de standaardstand 'aan' zouden anders de
+    rest ook binnenhalen, en dan krijgt de klant een voorraad waar hij niet om vroeg.
+    Bij twijfel (fout) geldt: te veel."""
+    try:
+        r = (db.table("import_candidates").select("id", count="exact")
+             .eq("user_id", user_id).eq("platform", platform).eq("status", "pending")
+             .limit(1).execute())
+        n = r.count if r.count is not None else len(r.data or [])
+        return n > GROTE_VOORRAAD
+    except Exception as e:  # noqa: BLE001
+        logger.warning("auto-import: wachtende kandidaten niet geteld voor %s: %s", user_id, e)
+        return True
+
+
 def staat_aan(db, user_id: str, inst: dict) -> bool:
     """De bewuste keuze van de verkoper, anders: aan zodra Shopify zijn bron is."""
     keuze = inst.get(INSTELLING)
     if keuze is True or keuze is False:
         return keuze
     try:
-        return is_bron(db, user_id)
+        return is_bron(db, user_id) and not te_veel_wachtend(db, user_id, "shopify")
     except Exception as e:  # noqa: BLE001 — bij twijfel niets importeren
         logger.warning("shopify-auto-import: bron niet te bepalen voor %s: %s", user_id, e)
         return False
@@ -130,6 +149,8 @@ def _achterstand_aan_de_beurt(stand: dict, nu: datetime) -> bool:
 
 def _achterstand(db, user_id: str, producten: list[dict]) -> list[str]:
     """Kandidaten die nog 'pending' staan terwijl het product te koop is."""
+    if te_veel_wachtend(db, user_id, "shopify"):
+        return []
     from backend.services.shopify_scan import uitverkocht
 
     te_koop = {str(p["id"]) for p in producten if p.get("id") is not None and not uitverkocht(p)}

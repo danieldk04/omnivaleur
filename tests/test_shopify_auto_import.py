@@ -74,9 +74,10 @@ class _Q:
             return _R(hit)
         if hasattr(self, "rng"):
             hit = hit[self.rng[0]:self.rng[1] + 1]
+        totaal = len(hit)  # zoals PostgREST: count="exact" telt alles, ook met limit
         if hasattr(self, "lim"):
             hit = hit[:self.lim]
-        return _R(hit, count=len(hit) if self.cnt else None)
+        return _R(hit, count=totaal if self.cnt else None)
 
 
 class _DB:
@@ -348,3 +349,25 @@ def test_achterstand_hooguit_een_keer_per_dag():
     assert auto._achterstand_aan_de_beurt({}, NU)
     assert not auto._achterstand_aan_de_beurt({"achterstand_om": (NU - timedelta(hours=23)).isoformat()}, NU)
     assert auto._achterstand_aan_de_beurt({"achterstand_om": (NU - timedelta(hours=25)).isoformat()}, NU)
+
+
+# ── grote voorraad: nooit vanzelf alles binnenhalen (Martin Wilstra, 05-12-2026) ──
+def _groot_db():
+    kandidaten = [_cand(i, "pending") for i in range(auto.GROTE_VOORRAAD + 1)]
+    return _DB(import_candidates=kandidaten + [_cand(99999, "imported")])
+
+
+def test_grote_voorraad_staat_standaard_uit_maar_eigen_keuze_wint():
+    db = _groot_db()
+    assert auto.staat_aan(db, "u", {"shopify_auto_import": None}) is False
+    assert auto.staat_aan(db, "u", {"shopify_auto_import": True}) is True
+
+
+def test_grote_voorraad_haalt_de_achterstand_nooit_binnen():
+    assert auto._achterstand(_groot_db(), "u", [_product(1, "Boek")]) == []
+
+
+def test_kleine_voorraad_blijft_werken_zoals_voorheen():
+    db = _DB(import_candidates=[_cand(1, "pending"), _cand(2, "imported")])
+    assert auto.staat_aan(db, "u", {"shopify_auto_import": None}) is True
+    assert auto._achterstand(db, "u", [_product(1, "Boek")]) == ["c-1"]
