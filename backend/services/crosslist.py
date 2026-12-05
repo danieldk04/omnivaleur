@@ -2881,6 +2881,26 @@ async def handle_item_sold(item_id: str, sold_on_platform: str, sold_price: floa
                     "niets afgemeld", item_id, sold_on_platform)
         return
 
+    # HERDETECTIE (05-12-2026, klant 96e30080, gemeten op productie). De
+    # verkoopcontroles van WooCommerce en Shopify kijken bewust met overlap terug
+    # en zien een gewijzigde bestelling opnieuw. Elke keer kwam de verkoop hier
+    # terug, en omdat hieronder ook 'delisted'-rijen opnieuw worden afgemeld,
+    # kreeg één tafelkleed (WooCommerce-verkoop 04-12 13:32) zes rondes van drie
+    # verwijderopdrachten tot 14:13, waarvan de laatste op Vinted een fout gaf.
+    # Stond de verkoop op dit kanaal al geboekt, dan heeft de eerste ronde de
+    # andere kanalen al afgemeld: alleen wat nog leeft (of een fout had) gaat
+    # opnieuw. De knop van de verkoper (BEWIJS_VERKOPER) blijft alles nalopen,
+    # want daarmee herstelt hij juist een afmelding die stil mislukte.
+    al_geboekt = False
+    if bewijs != BEWIJS_VERKOPER:
+        try:
+            al_geboekt = any(r.get("status") == "sold" for r in (
+                (await naast_de_lus(lambda: db.table("listings").select("status")
+                 .eq("item_id", item_id).eq("platform", sold_on_platform)
+                 .execute())).data or []))
+        except Exception as e:  # noqa: BLE001 - dan geldt het oude gedrag
+            logger.warning("[sold] herdetectiecontrole mislukt voor %s: %s", item_id, e)
+
     from backend.services.verkoopdatum import als_datum, lees_verkoopdatum
     echte_datum = lees_verkoopdatum(sold_at) if sold_at is not None else None
 
@@ -3029,6 +3049,8 @@ async def handle_item_sold(item_id: str, sold_on_platform: str, sold_price: floa
         l for l in (all_rows.data or [])
         if l["platform"] not in sold_platforms
         and l["status"] in ("active", "relisting", "error", "delisted", "hidden", "pending")
+        # Herdetectie van een al geboekte verkoop: afgemeld is afgemeld.
+        and not (al_geboekt and l["status"] == "delisted")
         # Voorraad op bij een voorraadwinkel: het Shopify-product blijft staan
         # (Shopify toont het als uitverkocht) zodat het aangevuld kan worden.
         and not (voorraad == shopify_voorraad.OP and l["platform"] in ("shopify", "woocommerce"))

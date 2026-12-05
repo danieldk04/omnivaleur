@@ -138,3 +138,48 @@ Rapporteer aan Daniel in vier blokjes met urgentielabels, kort. Klanttekst altij
 - Omnivaleur: 302 `listings.platform_listing_url` van revaleur.pages.dev naar revaleur.com.
 - Merchant Center Revaleur (5649408640, Google-login authuser=2): nieuwe bron "PRODUCTS SOURCE 131" = `https://revaleur.com/feeds/google-merchant.xml`, dagelijks, feed label REVALEUR_EIGEN_SITE, 283 producten zonder fouten. LET OP: het gekoppelde Google Ads-account 467-261-9794 is opgeschort ("Abuse of the network"), daardoor tonen er nu al geen producten op Google; los van de omzetting, alleen Daniel kan bezwaar maken. De 121 Shopify-bronnen verdwijnen vanzelf als Shopify stopt.
 - Nog open: GitHub-secrets van de blogmachine (classifier blokkeerde, Daniel draait het commando), Shopify op wachtwoord en na 30 dagen opzeggen, Omnivaleur-kanaal Shopify uitzetten bij opzeggen, Meta-catalogus.
+
+## Stand 04-12 avond: nieuw ontwerp live
+- Ontwerp staat in `revaleur/site/ontwerp/site.css` en `site.js` (bouw.py schrijft ze met inhoudshash naar /assets/). Navy en goud uit het logo.
+- Bewust NIET "AI-achtig" (Daniel, 04-12): geen labeltjes boven koppen, geen pil-knoppen met pijl/glans, geen gloeiende hero of zwevende foto's, geen optellende cijferblokken, geen fade-in bij scrollen, geen icoonrijen. Wel: echte producten vooraan, blok "Hoi, ik ben Daniel" met zijn foto, reviews als citatenmuur. Houd dat zo bij uitbreidingen.
+- Nieuw: winkelmandlade, snelzoeken met resultaten, maatfilter, galerij met zoom en lichtbak, mobiele koopbalk, "misschien ook iets voor jou", onlangs bekeken.
+- De auteursfoto stond 215 keer als data:-tekst in de artikelen; bouw.py zet hem nu als /assets/blog-<hash>.jpg.
+- Foto's: `VERKLEIN = True` (Transformations aan sinds 04-12, bron R2-bucket toegestaan in Cloudflare Images > Transformations > revaleur.com) (kaarten 600px, thumbs 200px, binnen de gratis 5.000/maand; mislukt er een, dan laadt site.js het origineel).
+- 04-12 later: echt logo terug (`assets/logo-navy.png` en `logo-goud.png`, vrijgesteld uit logo.jpg), "Journal" heet weer Blog. Collecties hebben een filterzijbalk (op mobiel een lade):
+  - maat staat bovenaan en open, verdeeld in letter-, boord-, taille-, pak- en schoenmaat;
+  - verder soort, merk, prijs en staat;
+  - aantallen per optie, chips voor actieve filters, en de keuze staat in de URL.
+  Afrekenen kan direct vanuit de winkelmandlade (land kiezen en Stripe), dus in 2 klikken vanaf de productpagina.
+- Verkleinen: Cloudflare Transformations staat aan, met als toegestane bronnen het R2-bucket en img.omnivaleur.com. AVIF-bronnen kan Cloudflare niet verkleinen; die gaan ongewijzigd door.
+- Blogfoto's: de blogmachine (danieldk04/revaleur-blog) maakt de uitgelichte foto met Gemini. Sinds ongeveer 67 artikelen gaf dat HTTP 402 (prepaid-tegoed op), dus die artikelen hebben geen foto en de site toont een navy omslag. Na opwaarderen kan de workflow backfill.yml de foto's alsnog maken.
+- 04-12 avond 2: de kop heeft het logo in kleur (`assets/logo-kop.jpg`, uitsnede uit logo.jpg). Nieuw op de homepagina:
+  - kopband met 4 echte nieuwe stukken;
+  - "Shop op jouw maat";
+  - "Zo werkt het";
+  - een citaat van Daniel.
+  Verder: de missiepagina heeft een eigen opbouw (`missiepagina()`) en de maattabel een meetschema (SVG, `maatpagina()`). In beleidsteksten worden korte regels tussenkopjes. Het retourbeleid (EN en NL) verwijst nu naar /pages/returns.
+- Afgekapte blogs, oorzaak: bij web search knipt de Anthropic-API het antwoord op bij elke bronvermelding, en generate-blog.js nam alleen het blok met ===BODY===. Gerepareerd in danieldk04/revaleur-blog (extractOutputText). De 4 getroffen artikelen zijn opnieuw geschreven via backfill.yml. De adapter vertaalt het oude Shopify-artikelnummer nu naar de handle en vertaalt bij bijwerken ook het NL.
+- Blogfoto's: Daniel wil geen nieuwe AI-banners (04-12). Het Gemini-tegoed hoeft dus niet opgewaardeerd; artikelen zonder foto houden de navy omslag.
+
+### Stand 04-12 (avond): productpagina en NL-blogvertaling
+- Productpagina (`productpagina` in `site/bouw.py`): op desktop alle foto's in een raster (eerste groot, 7 zichtbaar, knop "Toon alle n foto's"), op mobiel de veegbalk.
+  Kerntegels maat/pasvorm/staat, "Direct afrekenen" naast "In winkelmand" (zet het stuk in de mand en rekent de hele mand af),
+  verwachte bezorgdatum per land (verzonden binnen 1 werkdag; NL/BE +1–2, EU +2–5, buiten EU +5–10 werkdagen, in `site.js`),
+  blok "Gecontroleerd door Daniel" met mailknop, Details-lijst en staatmeter (0–10) uit de vaste opbouw van de omschrijving
+  (`kenmerken()`: Material, Fit, Grading, Original Retailprice, "comes in <kleur>"), links "Alles in maat X / Meer merk / Alle soort",
+  rij "Ook in maat X". Nieuwprijs uit de omschrijving telt als ankerprijs als er geen retail is.
+  Nieuwe stukken zonder Shopify-NL-tekst krijgen een Nederlandse omschrijving uit die velden (`nl_omschrijving`); verkooppraat en
+  dubbele regels gaan uit de lopende tekst (`schone_omschrijving`). Schema: material, color, shippingDetails, hasMerchantReturnPolicy.
+- Blogmachine: NL-vertaling faalde ("onvolledige vertaling") omdat de auteursfoto als base64 in de html staat; `vertaal()` houdt
+  data:-afbeeldingen en JSON-LD nu apart. Workflow `backfill.yml` heeft input `nl_only` (slug mag een kommalijst zijn) die alleen de
+  NL-versie opnieuw maakt via `scripts/nl-opnieuw.mjs`.
+
+### Stand 04-12 (laat): gender, beheer, reviews, banners
+- Gender: `gender()` in `site/bouw.py` (titel Men/Women/Boys, anders tags; tag `gender:<heren|dames|kinderen|unisex>` gaat voor). Filter op
+  collectiepagina's en menu "Shop voor". Daniel zet het per stuk vast in de beheerpagina (`/api/revaleur/beheer`, tab "Producten (gender)",
+  endpoints `GET /beheer/producten`, `POST /beheer/product/{id}/gender`); `plaatsen.py` houdt die tag bij opnieuw publiceren.
+- Menu: Blog staat niet meer in de bovenbalk (wel in voet en mobiel menu); tekstlinks verdwijnen onder 1440px, tussen 901 en 1060px het hamburgermenu.
+- Reviews: `/pages/reviews` met de export (`site/reviews.json`, komt van Vinted) en een knop naar het Vinted-profiel. Score en aantal staan in
+  `VINTED_SCORE`/`VINTED_AANTAL` (4,9 en 790 op 04-12) en moeten met de hand bij; overal waar "5,0 · 715+" stond staat nu die Vinted-score.
+- Blogbanners: workflow `banners.yml` in revaleur-blog draait dagelijks 09:30 UTC, maakt maximaal 10 banners voor artikelen met het logo
+  (`ae438542f50b5c62.jpg`) als afbeelding en stopt stil bij Gemini 402/429. Op 04-12: 67 te gaan, tegoed op.

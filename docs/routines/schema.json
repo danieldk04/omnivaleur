@@ -12,6 +12,12 @@
       "max_minuten": 120
     },
     {
+      "id": "omnivaleur-mailronde-ochtend",
+      "cron": "35 7 * * *",
+      "max_minuten": 60,
+      "bewaken": false
+    },
+    {
       "id": "omnivaleur-schrijfstijl-leren",
       "cron": "15 7 * * *",
       "max_minuten": 60

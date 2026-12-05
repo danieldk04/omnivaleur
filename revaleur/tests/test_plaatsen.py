@@ -146,3 +146,12 @@ def test_koppelen_op_shopify_id_ook_als_het_artikelnummer_verschilt(db):
     # En een verkoop elders vindt het stuk nu op het Omnivaleur-nummer.
     run(rs.afmelden(R({"sku": "IMP-1"})))
     assert p2["status"] == "verkocht" or next(p for p in db.tabellen["producten"] if p["id"] == "p2")["status"] == "verkocht"
+
+
+def test_vastgezet_gender_blijft_bij_opnieuw_publiceren(db):
+    run(pl.plaatsen(R(ARTIKEL)))
+    p = next(p for p in db.tabellen["producten"] if p["id"] == "omv-1011")
+    p["tags"] = ["Vest", "gender:dames"]
+    run(pl.plaatsen(R({**ARTIKEL, "prijs": 39, "tags": ["Vest", "Mens Vest"]})))
+    p = next(p for p in db.tabellen["producten"] if p["id"] == "omv-1011")
+    assert p["tags"] == ["Vest", "Mens Vest", "gender:dames"] and p["prijs"] == 39

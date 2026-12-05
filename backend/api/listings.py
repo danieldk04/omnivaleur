@@ -213,14 +213,33 @@ def list_all_listings_route(
     """
     rijen = list_all_listings(limit=limit, platform=platform, status=status,
                               user_id=user_id)
-    return etag_antwoord(request, rijen)
+    return etag_antwoord(request, rijen, voor_tag=_zonder_controlestempel(rijen))
 
 
-def etag_antwoord(request: Request, data) -> Response:
+def _zonder_controlestempel(rijen: list[dict]) -> list[dict]:
+    """De lijst zoals de ETag hem ziet: zonder `last_checked` op levende advertenties.
+
+    WAAROM (05-12-2026, nameting na 477c28e4). De ETag hielp overdag nauwelijks:
+    ±75% van de volle lijst gaf nog 200. Gemeten op de echte gegevens van de acht
+    grootste verkopers, twee keer met 2 minuten ertussen: het ENIGE veld dat
+    veranderde was `last_checked` (bcdf9aa4: 571 van de 11.485 rijen), het
+    stempel dat de statuscontrole (services/polling.py) op elke nagelopen
+    advertentie zet. Het dashboard leest dat veld alleen bij weggehaalde
+    advertenties (verlopen-tegels en -datum in app.html); de extensie leest het
+    niet. Daarom telt het stempel alleen mee bij status `delisted`. Verandert er
+    iets anders (status, prijs, nieuwe rij), dan verandert de tag gewoon.
+    """
+    return [{k: v for k, v in r.items() if k != "last_checked"}
+            if r.get("status") != "delisted" else r for r in rijen]
+
+
+def etag_antwoord(request: Request, data, voor_tag=None) -> Response:
     lichaam = json.dumps(data, separators=(",", ":"), ensure_ascii=False,
                          default=str).encode("utf-8")
+    tag_bron = lichaam if voor_tag is None else json.dumps(
+        voor_tag, separators=(",", ":"), ensure_ascii=False, default=str).encode("utf-8")
     # Zwak ETag: Cloudflare laat een zwakke tag staan, ook als hij zelf inpakt.
-    etag = 'W/"' + hashlib.sha1(lichaam).hexdigest()[:20] + '"'
+    etag = 'W/"' + hashlib.sha1(tag_bron).hexdigest()[:20] + '"'
     kop = {"ETag": etag, "Cache-Control": "private, no-cache"}
     gevraagd = request.headers.get("if-none-match") or ""
     if etag in [t.strip() for t in gevraagd.split(",")]:

@@ -41,3 +41,4 @@ google-analytics-data==0.18.12
 # lazy geïmporteerd, dus zonder Pillow publiceert een artikel gewoon zonder
 # hero in plaats van te crashen — maar dan mist het wel zijn og:image.
 pillow==11.0.0
+pillow-avif-plugin==1.4.6

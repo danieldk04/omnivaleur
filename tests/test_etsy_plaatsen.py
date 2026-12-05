@@ -483,7 +483,8 @@ def test_elke_foto_krijgt_eigen_alt_tekst_bij_plaatsen(monkeypatch):
     fotos = bodies["img"]
     assert len(fotos) == 3
     assert b"foto1van" in fotos[0] and b"tekstalt" not in fotos[0]
-    assert b'name="alt_text"' not in fotos[1]  # model faalde, foto 2 had geen oude tekst
+    # model faalde voor foto 2: reservetekst met fotonummer, nooit kaal en niet gelijk aan foto 1
+    assert b"tekstalt (photo 2 of 3)" in fotos[1]
     assert b"foto3van3" in fotos[2]
 
 
@@ -523,3 +524,42 @@ def test_ring_nieuwe_stenen_en_synthetisch_blijft_een_steen_maar_niet_natural():
 def test_ring_zonder_steen_of_met_nep_blijft_leeg():
     assert _gem({"title": "Titanium 14 karaats gouden design ring", "description": "graveerplaatje"}) == (None, False)
     assert _gem({"title": "Ring met glazen kralen en imitatie robijn", "description": ""})[0] is None
+
+
+def test_alt_tekst_uit_foto_geeft_ruimte_voor_denken_en_probeert_opnieuw(monkeypatch):
+    # Regressie 03-12 (Mieneke): max_tokens 200 liet bij een denkend model geen tekst over.
+    from backend.services import crosslist
+    import types
+    gezien = []
+
+    class Berichten:
+        def create(self, **kw):
+            gezien.append(kw)
+            if len(gezien) == 1:  # eerste antwoord: alleen denken, geen tekst
+                return types.SimpleNamespace(stop_reason="max_tokens", content=[types.SimpleNamespace(type="thinking")])
+            return types.SimpleNamespace(stop_reason="end_turn", content=[types.SimpleNamespace(type="text", text="Close-up of the clasp.")])
+
+    monkeypatch.setattr(crosslist, "_claude_client", lambda: types.SimpleNamespace(messages=Berichten()))
+    assert _ECHTE_ALT({"title": "x"}, b"\xff\xd8\xff" + b"0" * 10, "en", 2, 3) == "Close-up of the clasp."
+    assert len(gezien) == 2 and all(k["max_tokens"] >= 1000 for k in gezien)
+
+
+def test_alt_reserve_is_nooit_kaal_en_verschilt_per_foto():
+    assert etsy._alt_reserve("Gold ring", 1, 3, "en") == "Gold ring"
+    assert etsy._alt_reserve("Gold ring", 2, 3, "en") == "Gold ring (photo 2 of 3)"
+    assert etsy._alt_reserve("Gouden ring", 3, 3, "nl") == "Gouden ring (foto 3 van 3)"
+    assert len(etsy._alt_reserve("x" * 600, 2, 3, "en")) <= 500 and etsy._alt_reserve(None, 2, 3, "en") is None
+
+
+def test_foto_voor_model_zet_onbekende_formaten_om_naar_jpeg():
+    # Regressie 04-12 (Mieneke): AVIF/TIFF-foto's werden als "jpeg" naar de API gestuurd en geweigerd.
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (40, 40), (200, 160, 40)).save(buf, "TIFF")
+    uit = etsy._foto_voor_model(buf.getvalue())
+    assert uit[:3] == b"\xff\xd8\xff" and etsy._beeldtype(uit) == "image/jpeg"
+    jpg = io.BytesIO()
+    Image.new("RGB", (40, 40)).save(jpg, "JPEG")
+    assert etsy._foto_voor_model(jpg.getvalue()) == jpg.getvalue()  # JPEG blijft ongemoeid
+    assert etsy._foto_voor_model(b"geen beeld") is None

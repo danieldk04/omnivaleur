@@ -371,3 +371,57 @@ async def beheer_retour_afwijzen(rid: str, x_beheer_sleutel: str | None = Header
     _check(x_beheer_sleutel)
     get_db().table("retouren").update({"status": "afgewezen", "afgehandeld_op": _nu().isoformat()}).eq("id", rid).execute()
     return {"ok": True}
+
+
+# ---------------------------------------------------------------- producten: gender (04-12-2026)
+# De site leidt het gender af uit de titel (Men/Women/Boys) of de tags. Wijkt dat af, dan zet Daniel het hier vast
+# als tag gender:<keuze>; die tag blijft staan als Omnivaleur het stuk opnieuw publiceert (plaatsen.py).
+GENDERS = ("heren", "dames", "kinderen", "unisex")
+
+
+def afgeleid_gender(titel: str, tags: list) -> str:
+    """Zelfde regel als gender() in site/bouw.py, zonder de handmatige tag."""
+    m = re.search(r"\b(Men|Mens|Women|Womens|Boys|Girls|Kids)\b", titel or "", re.I)
+    if m:
+        w = m.group(1).lower()
+        return "dames" if w.startswith("women") else "kinderen" if w in ("boys", "girls", "kids") else "heren"
+    t = " ".join(str(x) for x in tags or []).lower()
+    h, d = bool(re.search(r"\bmen'?s?\b", t)), bool(re.search(r"\bwomen'?s?\b", t))
+    return "unisex" if h and d else "dames" if d else "heren"
+
+
+class GenderIn(BaseModel):
+    gender: str = Field(..., description="heren, dames, kinderen, unisex of auto (= weer afleiden uit de titel)")
+
+
+@router.get("/beheer/producten")
+async def beheer_producten(x_beheer_sleutel: str | None = Header(None)):
+    _check(x_beheer_sleutel)
+    rijen = (get_db().table("producten").select("id,handle,titel,merk,tags,fotos,status")
+             .eq("status", "beschikbaar").order("gemaakt_op", desc=True).limit(1000).execute().data or [])
+    uit = []
+    for r in rijen:
+        vast = next((str(t)[7:] for t in r.get("tags") or [] if str(t).startswith("gender:")), "")
+        foto = (r.get("fotos") or [{}])[0].get("src", "")
+        uit.append({"id": r["id"], "handle": r["handle"], "titel": r["titel"], "merk": r.get("merk") or "", "foto": foto,
+                    "gender": vast or afgeleid_gender(r["titel"], r.get("tags")), "handmatig": bool(vast)})
+    return {"producten": uit}
+
+
+@router.post("/beheer/product/{pid}/gender")
+async def beheer_product_gender(pid: str, body: GenderIn, x_beheer_sleutel: str | None = Header(None)):
+    _check(x_beheer_sleutel)
+    keuze = body.gender.strip().lower()
+    if keuze not in GENDERS + ("auto",):
+        raise HTTPException(422, "Kies heren, dames, kinderen, unisex of auto")
+    db = get_db()
+    rij = db.table("producten").select("id,titel,tags").eq("id", pid).limit(1).execute().data
+    if not rij:
+        raise HTTPException(404, "Product niet gevonden")
+    tags = [t for t in (rij[0].get("tags") or []) if not str(t).startswith("gender:")]
+    if keuze != "auto":
+        tags.append(f"gender:{keuze}")
+    db.table("producten").update({"tags": tags, "bijgewerkt_op": _nu().isoformat()}).eq("id", pid).execute()
+    from . import koppeling
+    koppeling.bouw_site_opnieuw()
+    return {"ok": True, "gender": keuze if keuze != "auto" else afgeleid_gender(rij[0]["titel"], tags), "handmatig": keuze != "auto"}
