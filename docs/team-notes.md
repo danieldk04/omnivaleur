@@ -20798,3 +20798,8 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Usage cyclus 22-11 tot 05-12 10:40: USD 6,85 (geheugen 4,95, CPU 0,37, uitgaand 30,55 GB = 1,53). Sinds 03-12 per dag: geheugen 0,19, CPU 0,03, uitgaand 2,8 GB = 0,14. Prognose volle maand USD 11,10 (EUR 9,55) in plaats van 9,30; het verschil is uitgaand verkeer dat geen HTTP-antwoord is (vermoedelijk foto-uploads naar platformen en R2), niet aangeraakt. Railway schat de factuur 22-12 op USD 12,14.
 - Kostensheet: Railway EUR 8,00 naar EUR 9,55; totaal Omnivaleur EUR 88,30 naar EUR 89,85 per maand (F27 teruggelezen).
 - Claude in Chrome was om 10:30 verbonden (één browser), dus de escalatie `chrome-niet-verbonden` van vanochtend is mogelijk achterhaald.
+
+## 05-12-2026: mailronde ochtend (Daniel, Claude)
+- Daniel wil elke ochtend dat de hele mailbox gelezen wordt, per gesprek vastgesteld wat wel en niet beantwoord is, en concepten in zijn schrijfstijl in de chat. Escaleren alleen als het moet.
+- Opdracht staat in `docs/routines/mailronde-ochtend.md`, taak `omnivaleur-mailronde-ochtend` 07:35, in `schema.json`. Draait alleen op Daniels Mac: de Zoho-koppeling en inlog (`~/.omnivaleur/zoho-mail.json`) bestaan niet op het tweede account of in cloudsessies. Taak zelf nog aan te maken in de Claude-app op de Mac (niet gedaan vanuit een cloudsessie).
+- Verstuurt nooit zelf; concepten alleen in de chat en bewaard via `schrijfstijl_leren.py concept`. Stand in `data/mailronde/laatste.json` (buiten git).
