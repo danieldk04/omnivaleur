@@ -20849,3 +20849,4 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 05-12-2026: audioproef weer groen (Claude)
 - tests/test_audio_kenmerken.py faalde sinds 04-11 (c17c3c45 zette de tabellen boven await getJob()). Proef knipt nu tabellen en keuzefuncties apart, extensiecode ongewijzigd. Commit 54223d21. Les: een proef die een stuk broncode uitknipt moet mee als je code verplaatst; 28 andere suitefouten staan open en los hiervan.
+- 05-12 (later): vriendenblok (1/3/5 vrienden, €10 per maand, Ultra bij 5) toegevoegd aan Accountkaart en de slanke regel, op Daniels verzoek.
