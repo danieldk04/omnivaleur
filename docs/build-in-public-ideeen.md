@@ -61,6 +61,7 @@ Niets verzinnen: een cijfer staat hier alleen als het gemeten is, met datum en b
 
 | Datum | Van | Idee of vraag | Wat we ermee kunnen | Status |
 |---|---|---|---|---|
+| 05-12-2026 | Alex Chiotis (IH, dag 176) | Vraag: hoe signaleer je terugbetalingen na uitbetaling, of merk je het pas als een partner vraagt? | Beantwoord 05-12: nog geen signaal, door de 60 dagen nog niets uitbetaald; voor elke uitbetaling terugbetalingen in Stripe nalopen, automatiseren als het er meer worden | Beantwoord |
 | 03-12-2026 | Sean Kwon (Facebook #BuildInPublic, dag 173) | Vraag: maakt Marktplaats onderscheid tussen invulhulp in de browser en headless scraping? Tip: concept-en-controle, geen achtergrondwachtrij, geen opgeslagen wachtwoorden als argument bij het bureau | Meenemen in Daniels gesprek met het Marktplaats-bureau. Beantwoord 03-12 (tekst maakt geen onderscheid, vragen het bureau) | Beantwoord |
 | 03-12-2026 | mary715 (IH, dag 176) | Partnercode invullen bij aanmelden als er geen gevolgde link is (telefoon dan laptop) | Gebouwd en live 03-12 (/register). Beantwoord 03-12 | Beantwoord |
 | 03-12-2026 | jackoa (IH, dag 176) | Vraag: regels van een klant of eigen keuzes? | Eigen keuzes plus reacties hier. Beantwoord 03-12 | Beantwoord |
