@@ -670,3 +670,10 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - `--plaats-op marktplaats,2dehands` plaatst vanzelf, max 20 per ronde; standaard uit.
 - `--alleen-titel "<regex>"` leest alleen producten waarvan de titel past (JouwWeb heeft geen leesbare categorieen).
 - Nikita Bruidsmode (771d4138-...) gekoppeld met `tweedehands|pre-?loved|re-?loved` (158 jurken), zonder plaatsen. Eerste echte ronde: de uurlijkse job.
+
+## Nikita Bruidsmode: voorkeuren, jurkgegevens en proefplaatsing (05-12-2026)
+- Miranda liep vast op "verantwoordelijke partij". Voorkeuren van haar account (`771d4138…`) gezet via `instellingen.schrijf`: fabrikant = Nikita Bruidsmode B.V., Bosschebaan 6, 5363 SX Velp (NB), nikitabruidsmode.nl@gmail.com (uit haar handtekening); `slottekst` = de tekst uit Daniels mail van 05-12; `levering` = ophalen.
+- De JouwWeb-import vult geslacht, merk, maat en kleur niet, en daarom weigert `publish_to_platforms` elk artikel (`Item is missing required fields`). Voor haar 157 artikelen eenmalig ingevuld met een script uit titel en omschrijving: geslacht dames, merk uit een lijst bruidsmerken (anders "Overige merken", 23x), maat uit "maat NN" (11 zonder maat), kleur wit, of beige bij ivoor/blush/nude (een gok waar titel niets zegt).
+- 4 opdrachten in de wachtrij: Marylise maat 40 en Luce Sposa maat 46, op Marktplaats en 2dehands. Haar extensie pakt ze op zodra Chrome open staat. Uitkomst nog niet bekeken (rubriek 639, foto's, gratis limiet onbewezen).
+- OPEN: nieuwe JouwWeb-producten krijgen die velden nog niet vanzelf. Voordat vanzelf plaatsen (`--plaats-op`) aan gaat, moet `_artikel` in `backend/services/jouwweb_sync.py` merk, maat, geslacht en kleur uit titel en omschrijving afleiden, anders blijven ze hangen op "missing required fields".
+- Concept-mail aan Miranda: `data/schrijfstijl/concepten/20261205-110815.json`. Vraagt kleur te bevestigen en 11 ontbrekende maten.
