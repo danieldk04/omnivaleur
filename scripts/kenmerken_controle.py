@@ -44,6 +44,11 @@ def _versie(tekst) -> tuple:
 
 
 def extensie_leidt_ringmaat_af(p: dict, result: dict | None) -> bool:
+    # Antieke sieraden heeft op Marktplaats en 2dehands geen maatveld (live
+    # nagekeken 05-12-2026, 2dehands m2473526380: alleen Type en Materiaal),
+    # dus daar valt niets in te vullen. Elke ronde meldde dit als vals alarm.
+    if "sieraden antiek" in str(p.get("category") or "").lower():
+        return True
     versie = ((result or {}).get("_progress") or {}).get("versie")
     return bool(re.search(r"ring", str(p.get("category") or ""), re.I)) and \
         _versie(versie) >= RINGMAAT_VANAF
