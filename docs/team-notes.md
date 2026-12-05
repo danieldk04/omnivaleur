@@ -20786,3 +20786,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 05-12-2026: platformcontrole (geplande taak)
 - Niet gedraaid: Chrome draait, maar Claude in Chrome is niet verbonden (list_connected_browsers leeg, drie pogingen over enkele minuten). Geen Vinted, Marktplaats of 2dehands gecontroleerd, geen uitslag bewaard (laatste: 03-12). Op 04-12 was de extensie ook niet verbonden en is er geen platformcontrole geweest, dus twee dagen achter elkaar: gemeld via escaleren.py (sleutel chrome-niet-verbonden, vandaag).
+
+## 05-12-2026: kennisoverdracht ochtend (Claude, geplande taak)
+- Overdracht bijgewerkt (Aanvulling 05-12): Revaleur omgezet en nieuw ontwerp, Etsy AVIF-reparatie, JouwWeb-koppeling Nikita, platformcontrole stil door Chrome. Server 522a96df, extensie 1.0.439 in git.
+- Bijlagen: alleen social/lessen.md veranderd en gekopieerd; 27 geplande taken gelijk. Globale CLAUDE.md op de nieuwe Mac niet gevonden (niet onder ~ en ~/.claude).

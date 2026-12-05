@@ -4,6 +4,53 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ---
 
+## -Users-danieldekoning-Downloads / project-marktplaats-api-partner
+
+*04-12-2026*
+
+Stand 28-11-2026: Daniel wil Marktplaats API (v2, OAuth2, multi-tenant) als technisch partner. De Marktplaats-chatbot kent alleen twee routes (gecertificeerde integratiepartner of XML-feed per verkoper) en zet niets door naar een mens. Aanvraag loopt via help.marktplaats.nl/s/contact-us (tekst staat in docs/marktplaats-partneraanvraag.md); plan B is bellen met de Ondernemersdesk (088 008 26 26). Bedrijf staat bij de KvK als Revaleur (Bergen op Zoom), niet als Omnivaleur.
+
+**Why:** zonder directe API blijft Marktplaats-plaatsen afhankelijk van de extensie.
+
+**How to apply:** noem in aanvragen geen aantallen die je niet kon meten; Daniel wil een concept eerst zien en kort toestemming geven voor versturen. Zie ook [[feedback-maximale-autonomie]].
+
+Stand 03-12-2026: de aanvraag is opnieuw gemaild naar admarkt@marktplaats.nl; Marktplaats zet hem door naar de juiste afdeling (geen garantie) en vraagt om aanvulling: telefoonnummer, hoe lang Revaleur bestaat, welke diensten Omnivaleur biedt en aantallen klanten. Daniel levert het telefoonnummer zelf aan.
+
+---
+
+## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
+
+*04-12-2026*
+
+Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
+
+**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
+**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
+
+Aanvulling 29-11-2026: de aanbieding is 70% commissie de eerste 3 maanden, daarna 30% (hoger bij meer aangedragen accounts of een grotere creator). De routine moet automatisch en autonoom lopen: zoeken via mail, alle socialmediakanalen en andere plekken met creators met bereik, mikken op de hoogste kans op een ja, en leren van hoe mensen op mails reageren. Technisch verfijnen kan later; eerst mensen benaderen.
+
+Aanvulling 01-12-2026: de routine moet elke ronde zeker mensen benaderen, minimaal 8 per dag (DM's, mails of aanvragen, mix mag), zonder bovengrens zolang de kans op een ja groot is. Kanaal maakt niet uit (mail, Instagram, forums), de niche mag breed zijn, iedereen maar één keer ([[feedback-geen-dubbel-benaderen]]). Optimaliseer voor de plekken met de grootste kans op ja. Aanleiding: Charlotte Bonder zei in één keer ja (gratis toegang gegeven, account aangemaakt 30-11-2026).
+
+Aanvulling 03-12-2026 (toon van de affiliatemail): het voorstel moet vriendelijker en minder direct. Geen "Mijn voorstel:", geen "Geen verplichte posts" en geen harde slotvraag als "Zal ik je account klaarzetten?". Liever iets als "ik zou het leuk vinden om samen...". De tekst in de routine is aangepast.
+
+---
+
+## -Users-danieldekoning-Downloads / social-video-feedback-storytime
+
+*04-12-2026*
+
+Daniel (24-11-2026): de "buyer door video" is goed. Wil meer storytime, meer spanning en meer invalshoeken (hooks op alle bekende klantpijnpunten), kijken naar voorbeelden van andere accounts op Instagram (ingelogd) en optimaliseren voor conversie, plus een realistischere flow tussen stem en beeld.
+
+**Why:** de eerdere video's haalden nauwelijks weergaven.
+
+**How to apply:** bij nieuwe video's: haak in de eerste seconde per pijnpunt, verhaalopbouw, stemtiming strak op beeld. Aanvulling op [[social-videos-animatie]].
+
+Aanvulling 26-11-2026: let op beeldfouten (kleding die door een persoon heen gaat, laptop in widescreen-vervorming, uitgerekt Omnivaleur-logo) en verwerk echt dashboardbeeld in de video's. Ranking van de week: video met Kevin eerst, daarna 3d-B-toon-midnight-v2. Resultaten van de ingeplande posts ophalen op dinsdag 01-12-2026 en die lijn voortzetten. Build-in-public posts: kort voor X, langer voor Indie Hackers, in de stijl van zijn eerdere posts op beide platforms.
+
+Aanvulling 03-12-2026: "opzich prima", maar voortaan sneller tempo en afwisselende, passende muziek die niet als AI herkend wordt (geen zelf gegenereerde of code-achtige muziek; echte tracks, zoals van Mixkit, gebruikt met zijn toestemming). Minder promo-achtig: ook gewoon resellertips of storytime zonder directe promotie. Zie ook de omnivaleur-notitie feedback-videos-levendig-geen-telewinkel.
+
+---
+
 ## -Users-danieldekoning-Downloads / project-prijsafspraken-grote-verkopers
 
 *03-12-2026*
@@ -36,21 +83,6 @@ Daniel (01-12-2026): na de escalatie-bouw vroeg hij "dus alle routines liepen ge
 
 **Why:** stilte betekent voor hem onzeker: is er niets mis of draait er niets? Bevestiging geeft rust zonder dat hij hoeft te controleren.
 **How to apply:** blijf meldingen bundelen (niet per routine pingen) maar zorg dat er dagelijks één kort "gelukt"-overzicht komt; rondes die niets deden (bv. 0 van 8 outreach) horen daar zichtbaar in en gelden als te herstellen fout, zie [[project-creator-outreach-70-procent]]. Zie ook [[project-escalatie-telegram]].
-
----
-
-## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
-
-*01-12-2026*
-
-Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
-
-**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
-**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
-
-Aanvulling 29-11-2026: de aanbieding is 70% commissie de eerste 3 maanden, daarna 30% (hoger bij meer aangedragen accounts of een grotere creator). De routine moet automatisch en autonoom lopen: zoeken via mail, alle socialmediakanalen en andere plekken met creators met bereik, mikken op de hoogste kans op een ja, en leren van hoe mensen op mails reageren. Technisch verfijnen kan later; eerst mensen benaderen.
-
-Aanvulling 01-12-2026: de routine moet elke ronde zeker mensen benaderen, minimaal 8 per dag (DM's, mails of aanvragen, mix mag), zonder bovengrens zolang de kans op een ja groot is. Kanaal maakt niet uit (mail, Instagram, forums), de niche mag breed zijn, iedereen maar één keer ([[feedback-geen-dubbel-benaderen]]). Optimaliseer voor de plekken met de grootste kans op ja. Aanleiding: Charlotte Bonder zei in één keer ja (gratis toegang gegeven, account aangemaakt 30-11-2026).
 
 ---
 
@@ -116,18 +148,6 @@ Daniel (28-11-2026): als de AI-vinkje-stap geen goedkeuring krijgt, mag de ronde
 
 ---
 
-## -Users-danieldekoning-Downloads / project-marktplaats-api-partner
-
-*29-11-2026*
-
-Stand 28-11-2026: Daniel wil Marktplaats API (v2, OAuth2, multi-tenant) als technisch partner. De Marktplaats-chatbot kent alleen twee routes (gecertificeerde integratiepartner of XML-feed per verkoper) en zet niets door naar een mens. Aanvraag loopt via help.marktplaats.nl/s/contact-us (tekst staat in docs/marktplaats-partneraanvraag.md); plan B is bellen met de Ondernemersdesk (088 008 26 26). Bedrijf staat bij de KvK als Revaleur (Bergen op Zoom), niet als Omnivaleur.
-
-**Why:** zonder directe API blijft Marktplaats-plaatsen afhankelijk van de extensie.
-
-**How to apply:** noem in aanvragen geen aantallen die je niet kon meten; Daniel wil een concept eerst zien en kort toestemming geven voor versturen. Zie ook [[feedback-maximale-autonomie]].
-
----
-
 ## -Users-danieldekoning-Downloads / feedback-instagram-reacties-populaire-posts
 
 *28-11-2026*
@@ -159,20 +179,6 @@ Daniel (27-11-2026): revaleur.com draait op Shopify voor ca. €28/maand en leve
 Daniel plakte op 27-11-2026 in een Omnivaleur-sessie een Gemini-API-sleutel in de chat (waarde hier bewust niet bewaard). Omdat hij in een transcript staat, hoort hij geroteerd te worden zodra dat kan.
 
 **How to apply:** vraag bij gelegenheid of de sleutel al vervangen is; sla sleutels nooit in geheugen op, alleen in het daarvoor bedoelde sleutelbestand buiten git.
-
----
-
-## -Users-danieldekoning-Downloads / social-video-feedback-storytime
-
-*26-11-2026*
-
-Daniel (24-11-2026): de "buyer door video" is goed. Wil meer storytime, meer spanning en meer invalshoeken (hooks op alle bekende klantpijnpunten), kijken naar voorbeelden van andere accounts op Instagram (ingelogd) en optimaliseren voor conversie, plus een realistischere flow tussen stem en beeld.
-
-**Why:** de eerdere video's haalden nauwelijks weergaven.
-
-**How to apply:** bij nieuwe video's: haak in de eerste seconde per pijnpunt, verhaalopbouw, stemtiming strak op beeld. Aanvulling op [[social-videos-animatie]].
-
-Aanvulling 26-11-2026: let op beeldfouten (kleding die door een persoon heen gaat, laptop in widescreen-vervorming, uitgerekt Omnivaleur-logo) en verwerk echt dashboardbeeld in de video's. Ranking van de week: video met Kevin eerst, daarna 3d-B-toon-midnight-v2. Resultaten van de ingeplande posts ophalen op dinsdag 01-12-2026 en die lijn voortzetten. Build-in-public posts: kort voor X, langer voor Indie Hackers, in de stijl van zijn eerdere posts op beide platforms.
 
 ---
 
