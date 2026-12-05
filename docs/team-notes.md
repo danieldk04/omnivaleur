@@ -20831,3 +20831,13 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Nieuwe collectie erbij: titelfilter `tweedehands|pre-?loved|re-?loved` weghalen (`koppel` opnieuw). Sitemap had 04-12 622 producten, 571 zouden binnenkomen.
 - Niet bewezen: of Marktplaats ±600 jurken in Trouwkleding gratis laat staan, of een B.V. daar een betaalde (Pro-)route voor nodig heeft. Eerst twee jurken proefplaatsen. Prijs nu 19,99 zonder grens; de plannen van 1 januari (Plus 29,99 boven 250 artikelen) zijn niet in het concept gezet, beslissing Daniel.
 - Concept gaat via Daniel; niet verstuurd, niet bewaard met `schrijfstijl_leren.py` (cloud: bestand verdwijnt).
+
+## 05-12-2026: Onboarding nieuwe klanten (ochtend, Claude, geplande taak)
+- Vijf klanten, geen vrienden via een klant, geen creator-actie nodig behalve Charlotte. Trechter 30 dagen (n=19): aangemeld 19 > extensie 11 > artikel 10 > geplaatst 8 > betalend 2.
+- Mails van vorige dagen (5): 1 echt geopend, 0 klikken, 1 antwoord (Charlotte), 2 deden daarna iets (inloggen, Timothy extensie actief).
+- info@nikitabruidsmode.nl (771d4138): 157 jurken in voorraad, nog niets geplaatst. Daniel mailde 05-12 11:00, dus briefing, geen mailtje (zie kopje Nikita hierboven).
+- timothykuznecov88 (bfb46336): de 11 kaarten die 02-12 uit MP waren ingelezen zijn weg uit Omnivaleur, met hun advertentierijen en opdrachten; dat kan alleen via verwijderen in het dashboard (DELETE /items), dus door de klant zelf. 04-12 22:18 las hij "TCG Card Bulk Bundle" uit Vinted in en plaatste die op MP (eerste eigen plaatsing). Drie Vinted-scans "No tab with id" (achtergrondniveau, oordeel klant). Mailtje verstuurd: losse kaarten opnieuw inlezen als ze nog te koop staan.
+- gkhollander (135e5a72): 4 verkopen, extensie 1.0.438 stil sinds 02-12 20:35. Harry Potter Lego 76414 verkocht op Vinted, MP-advertentie nog actief, verwijderopdracht wacht sinds 04-12 09:59. Mailtje verstuurd: Chrome op de computer openen.
+- CREATOR Charlotte (2baf64b0): nog geen extensie, 0 artikelen. Ze antwoordde 04-12 11:15, Daniel 13:44, dus briefing.
+- chriskeijsers (1f331225): geen extensie, 0 artikelen, proef om 06-12 20:18. Mail 04-12 11:05 nog geen 44 uur oud, geen mailtje.
+- Geen codewijziging.
