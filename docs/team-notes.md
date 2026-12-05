@@ -20841,3 +20841,8 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - CREATOR Charlotte (2baf64b0): nog geen extensie, 0 artikelen. Ze antwoordde 04-12 11:15, Daniel 13:44, dus briefing.
 - chriskeijsers (1f331225): geen extensie, 0 artikelen, proef om 06-12 20:18. Mail 04-12 11:05 nog geen 44 uur oud, geen mailtje.
 - Geen codewijziging.
+## 05-12-2026: prijswijziging in het dashboard, persoonlijk en rustig (Daniel, Claude)
+- Daniel: veel nieuwe klanten sinds mail B (20-11), iedereen moet het weten zonder boze reacties, met reden en wat ze terugkrijgen. Werk van de andere ontwikkelaar overgenomen (nog niet begonnen).
+- Gebouwd: `GET /api/billing/plan-vooruitblik` (rekent alleen uit, wijzigt niets, 10 min onthouden, los van /status omdat tellen bij grote accounts duur is) en `plannen.vooruitblik` (Pro tot 250 verandert niets, boven 250 Plus, boven 1.500 Ultra met "persoonlijke mail", Pro met hooguit 20 mag naar Light). Dashboard: slanke sluitbare regel bovenaan (zichtbaar tot 15-01-2027, alleen actief/proef) en kaart bij Account (#plannen-vanaf-januari) met persoonlijke zin, reden (gegroeid, kosten groeien mee met aantal artikelen) en "wat je terugkrijgt". Bewust geen popup. Tweetalig via nl.json.
+- Reden-tekst is mijn formulering van Daniels woorden ("gegroeid"); geen kostencijfers genoemd. Etsy staat er als "zodra Etsy het goedkeurt", AI-pakket zoals al in #komt-eraan.
+- Zelfde dag Nikita (771d4138): `plaats_op` op marktplaats en 2dehands gezet in productie (`koppel ... --plaats-op marktplaats,2dehands`, teruggelezen). Nieuwe tweedehands-jurken plaatsen vanaf de volgende uurronde vanzelf (max 20 per uur); de 157 bestaande niet.

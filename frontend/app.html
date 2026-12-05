@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=c3b384f91f"></script>
+<script src="/i18n.js?v=f84dee9e6b"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -1231,6 +1231,10 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
       </div>
 
       <div id="trial-banner" class="trial-banner" style="display:none"></div>
+      <div id="plannen-banner" style="display:none;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding:10px 14px;background:#f8fafd;border:1px solid var(--border);border-radius:8px;font-size:12.5px;line-height:1.5;color:#15284b">
+        <div><b>New plans from 1 January.</b> <span id="plannen-banner-tekst"></span> <a href="#" onclick="showView('prijs');return false">What changes</a></div>
+        <button type="button" onclick="sluitPlannenBanner()" aria-label="Close" title="Close" style="flex-shrink:0;background:none;border:none;font-size:18px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px">&times;</button>
+      </div>
       <div id="jobs-banner" class="jobs-banner" style="display:none">
         <div style="display:flex;align-items:center;gap:8px">
           <span><svg class="ic" aria-hidden="true"><use href="#ic-clock"/></svg></span>
@@ -2576,7 +2580,20 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
              Stond er eerder niets: de klant landde op het prijsscherm zonder te horen of het gelukt was. -->
         <div id="billing-melding" style="display:none;margin-bottom:20px;padding:16px 18px;border-radius:8px;font-size:14px;font-weight:600;line-height:1.5"></div>
 
-        <div id="plannen-vanaf-januari" style="margin-bottom:20px;padding:12px 14px;background:#f8fafd;border:1px solid var(--border);border-radius:8px;font-size:12.5px;line-height:1.5;color:#15284b"><b>From 1 January 2027:</b> Light, Pro, Plus and Ultra, based on how many items you have active. <a href="#" onclick="showView('nieuw');return false">See the details</a></div>
+        <div id="plannen-vanaf-januari" style="margin-bottom:20px;padding:16px 18px;background:#f8fafd;border:1px solid var(--border);border-radius:8px;font-size:13px;line-height:1.55;color:#15284b">
+          <div style="font-size:14px;font-weight:800;margin-bottom:6px">What changes on 1 January 2027</div>
+          <p id="plannen-persoonlijk" style="margin:0 0 10px;font-weight:600">From 1 January your plan follows the number of items you have active.</p>
+          <p style="margin:0 0 10px;color:var(--muted)">Omnivaleur grew this year: more sellers, more channels and far more items. Every active item is checked, synced and stored for you every day, so what it costs us grows with the number of items. A plan that follows your item count keeps that fair: a small shop pays less, and a big shop pays for what it uses.</p>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#0649c7;margin-bottom:4px">What you get</div>
+          <ul style="margin:0 0 10px;padding-left:18px;color:var(--muted)">
+            <li>Pro stays €19.99 per month excl. VAT for up to 250 active items.</li>
+            <li>The new Light plan: €9.99 per month incl. VAT for up to 20 items.</li>
+            <li>Plus (€29.99) up to 1,500 items and Ultra (€49.00) without a limit. Ultra includes Etsy once Etsy approves it, the newest features first, the AI package and priority support.</li>
+            <li>Pay yearly and get 2 months free. Upgrading only costs the difference.</li>
+            <li>Going over your limit never switches anything off: what is online keeps working, only new items wait. The limits of Pro and Plus start on 15 January.</li>
+          </ul>
+          <a href="#" onclick="showView('nieuw');return false">See all the details</a>
+        </div>
 
         <!-- Account info — always visible -->
         <div class="card" style="margin-bottom:20px">
@@ -5304,6 +5321,66 @@ async function loadBillingStatus() {
   renderTrialBanner(_billingStatus);
   renderPlanKeuze(_billingStatus);
   toonAfrekenMelding(_billingStatus);
+  laadPlanVooruitblik();
+}
+
+// ── Nieuwe plannen per 1 januari: persoonlijke regel (Daniel, 05-12-2026) ──
+// Rustig, geen popup: een slanke regel op het dashboard (sluitbaar) en een kaart bij Account.
+// De server rekent het uit (/api/billing/plan-vooruitblik) en wijzigt niets.
+let _planVooruitblik;   // undefined = nog niet gevraagd
+const PLANNEN_BANNER_SLEUTEL = 'omni_plannen_banner_2027';
+
+function planVooruitblikTekst(v, lang) {
+  const n = v && v.aantal;
+  if (!v || v.soort === 'onbekend' || n == null) {
+    return 'From 1 January your plan follows the number of items you have active.';
+  }
+  if (v.soort === 'hoger') {
+    const plus = v.volgend === 'plus';
+    return lang
+      ? (plus ? `You have ${n} active items. When the limits start on 15 January, Plus (€29.99 per month excl. VAT) is the plan that fits. Nothing switches by itself, you choose when.`
+              : `You have ${n} active items. When the limits start on 15 January, Ultra (€49.00 per month excl. VAT) is the plan that fits. Nothing switches by itself, you choose when.`)
+      : (plus ? `With ${n} active items Plus (€29.99) fits you from 15 January.`
+              : `With ${n} active items Ultra (€49.00) fits you from 15 January.`);
+  }
+  if (v.soort === 'groot') {
+    return lang ? 'You have a lot of active items, so you got a personal email from Daniel about your plan.' : 'You got a personal email about your plan.';
+  }
+  if (v.soort === 'light') {
+    return lang ? `You have ${n} active items. Nothing changes for you. With 20 items or fewer you may also choose Light for €9.99 per month incl. VAT.`
+                : 'Nothing has to change for you. With 20 items or fewer you can choose Light (€9.99).';
+  }
+  return lang ? `You have ${n} active items. Nothing changes for you, your price stays the same.` : 'Nothing changes for you, your price stays the same.';
+}
+
+function renderPlanVooruitblik(v) {
+  const kaart = document.getElementById('plannen-persoonlijk');
+  if (kaart) kaart.textContent = planVooruitblikTekst(v, true);
+  const banner = document.getElementById('plannen-banner');
+  if (!banner) return;
+  let dicht = false;
+  try { dicht = !!localStorage.getItem(PLANNEN_BANNER_SLEUTEL); } catch (e) {}
+  const voorbij = Date.now() >= Date.UTC(2027, 0, 15);
+  const st = _billingStatus && _billingStatus.status;
+  const toon = !dicht && !voorbij && ['active', 'trialing', 'payment_processing'].includes(st);
+  if (toon) document.getElementById('plannen-banner-tekst').textContent = planVooruitblikTekst(v, false);
+  banner.style.display = toon ? 'flex' : 'none';
+}
+
+function sluitPlannenBanner() {
+  try { localStorage.setItem(PLANNEN_BANNER_SLEUTEL, '1'); } catch (e) {}
+  const b = document.getElementById('plannen-banner');
+  if (b) b.style.display = 'none';
+}
+
+async function laadPlanVooruitblik() {
+  if (_planVooruitblik === undefined) {
+    try {
+      const res = await apiFetch(`${API}/api/billing/plan-vooruitblik`);
+      _planVooruitblik = res.ok ? await res.json() : null;
+    } catch (e) { _planVooruitblik = null; }
+  }
+  renderPlanVooruitblik(_planVooruitblik);
 }
 
 // Na het afrekenen: zeggen of het gelukt is. De webhook van Stripe kan een paar

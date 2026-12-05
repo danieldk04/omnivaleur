@@ -151,6 +151,39 @@ def _get_or_create_subscription(user_id: str) -> dict:
         return {"user_id": user_id, "status": "trialing", "plan": "pro", "trial_ends_at": trial_ends_at}
 
 
+_VOORUITBLIK_CACHE: dict = {}
+_VOORUITBLIK_SEC = 600
+
+
+@router.get("/plan-vooruitblik")
+async def plan_vooruitblik(user=Depends(get_current_user_full)):
+    """Wat er per 1 januari voor deze klant verandert (melding in het dashboard).
+
+    Rekent alleen uit en wijzigt niets. Bewust los van /status: dat wordt bij elk
+    scherm gevraagd, en het tellen van actieve artikelen is bij grote accounts duur.
+    Het antwoord wordt 10 minuten onthouden. Faalt het tellen, dan krijgt de klant
+    geen persoonlijke regel (soort 'onbekend') in plaats van een gok.
+    """
+    import time
+    from backend.services.plannen import vooruitblik
+    if _is_owner_email(user.email):
+        return {"soort": "zelfde", "volgend": "ultra", "aantal": None}
+    nu = time.time()
+    hit = _VOORUITBLIK_CACHE.get(user.id)
+    if hit and nu - hit[0] < _VOORUITBLIK_SEC:
+        return hit[1]
+    try:
+        sub = _get_or_create_subscription(user.id)
+        plan = sub.get("plan") or PLAN_PRO
+        aantal = len(await asyncio.to_thread(actieve_artikelen, get_db(), user.id))
+        antwoord = {**vooruitblik(plan, aantal), "aantal": aantal, "huidig": plan}
+    except Exception:
+        logger.exception("Kon de plan-vooruitblik van %s niet bepalen", user.id)
+        return {"soort": "onbekend", "aantal": None}
+    _VOORUITBLIK_CACHE[user.id] = (nu, antwoord)
+    return antwoord
+
+
 @router.get("/status")
 async def billing_status(user=Depends(get_current_user_full)):
     user_id = user.id
