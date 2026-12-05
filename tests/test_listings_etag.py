@@ -51,3 +51,29 @@ def test_filters_gaan_door_naar_de_lijst(monkeypatch):
     assert r.status_code == 200 and r.json() == []
     assert gezien["platform"] == "vinted" and gezien["status"] == "active"
     assert gezien["user_id"] == "u9"
+
+
+def test_alleen_het_controlestempel_op_een_levende_advertentie_geeft_304(monkeypatch):
+    """05-12-2026: de statuscontrole zet elke ronde `last_checked` op honderden
+    advertenties; daardoor gaf de volle lijst bijna altijd 200. Het dashboard leest
+    dat stempel alleen bij weggehaalde advertenties, dus alleen daar telt het mee."""
+    rijen = {"nu": [
+        {"id": "a", "status": "active", "last_checked": "2026-12-05T10:00:00"},
+        {"id": "b", "status": "delisted", "last_checked": "2026-12-01T09:00:00",
+         "error_message": "Verlopen op het platform"},
+    ]}
+    c = _client(monkeypatch, rijen)
+    etag = c.get("/api/listings/").headers["etag"]
+
+    rijen["nu"] = [dict(rijen["nu"][0], last_checked="2026-12-05T10:01:00"), rijen["nu"][1]]
+    assert c.get("/api/listings/", headers={"If-None-Match": etag}).status_code == 304
+
+    # Bij een weggehaalde advertentie toont het dashboard de datum: die telt wel.
+    rijen["nu"] = [rijen["nu"][0], dict(rijen["nu"][1], last_checked="2026-12-05T10:02:00")]
+    r = c.get("/api/listings/", headers={"If-None-Match": etag})
+    assert r.status_code == 200 and r.json()[1]["last_checked"] == "2026-12-05T10:02:00"
+
+    # Een echte wijziging aan een levende advertentie blijft gewoon een 200.
+    etag2 = r.headers["etag"]
+    rijen["nu"] = [dict(rijen["nu"][0], status="sold"), rijen["nu"][1]]
+    assert c.get("/api/listings/", headers={"If-None-Match": etag2}).status_code == 200
