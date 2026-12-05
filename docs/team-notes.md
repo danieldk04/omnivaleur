@@ -20803,3 +20803,8 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Daniel wil elke ochtend dat de hele mailbox gelezen wordt, per gesprek vastgesteld wat wel en niet beantwoord is, en concepten in zijn schrijfstijl in de chat. Escaleren alleen als het moet.
 - Opdracht staat in `docs/routines/mailronde-ochtend.md`, taak `omnivaleur-mailronde-ochtend` 07:35, in `schema.json`. Draait alleen op Daniels Mac: de Zoho-koppeling en inlog (`~/.omnivaleur/zoho-mail.json`) bestaan niet op het tweede account of in cloudsessies. Taak zelf nog aan te maken in de Claude-app op de Mac (niet gedaan vanuit een cloudsessie).
 - Verstuurt nooit zelf; concepten alleen in de chat en bewaard via `schrijfstijl_leren.py concept`. Stand in `data/mailronde/laatste.json` (buiten git).
+
+## 05-12-2026: Leadgen aanvullen (geplande taak, Claude)
+- Wachtrij voor 32, na script 35, na extra bron 56. Marktplaats +3, 2dehands +0, Serper-webshops 0 en stedenronde 0 geschikt (termen van 04-12 uitgeput).
+- Extra bron: 20 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py` (voetbalshirts, pokemonkaarten, denim, leren jassen, bijouterie, wintersport, verkleedkleding, pins enz.). Ronde "auto 05-12b": +28 webshops (extra_leads 578 naar 606; 14 Shopify, 9 WooCommerce, 3 JouwWeb). Een paar verkopen vermoedelijk vooral nieuw (feestartikelenshop.com, festival.nl, copafootball.com, trueprodigy.de is Duits); filter niet aangescherpt. Kopie `~/.omnivaleur/backups/extra_leads-voor-ronde-auto-05-12b.json`.
+- Koude-mailronde: laatste 24 uur 5 geslaagde runs (laatste geplande 04-12 23:01 UTC), een run liep tijdens de controle. Geen gat, geen seintje nodig.
