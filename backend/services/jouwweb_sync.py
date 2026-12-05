@@ -186,7 +186,7 @@ def _norm(t: str | None) -> str:
 def _artikel(p: dict, staat: str, categorie: str | None = None) -> dict:
     from backend.models import ItemCreate
     nr = str(p["platform_listing_id"])
-    return ItemCreate(
+    kw: dict = dict(
         title=kort_titel(p.get("title") or "") or f"JouwWeb {nr}",
         description=p.get("description"),
         price=_prijs(p) or 0,
@@ -195,7 +195,15 @@ def _artikel(p: dict, staat: str, categorie: str | None = None) -> dict:
         brand=p.get("brand"),
         condition=staat,
         category=categorie or None,
-    ).model_dump()
+    )
+    if categorie == CATEGORIE_TROUW:
+        # Marktplaats en 2dehands eisen geslacht, merk, maat en kleur; zie bruidsgegevens.
+        from backend.services.bruidsgegevens import velden
+        extra = velden(p.get("title") or "", p.get("description") or "")
+        if kw["brand"]:
+            extra.pop("brand")
+        kw.update(extra)
+    return ItemCreate(**kw).model_dump()
 
 
 async def _maak_artikelen(db, user_id: str, nieuw: list[dict], staat: str, categorie: str | None = None) -> tuple[dict[str, str], int]:
