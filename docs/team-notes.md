@@ -20868,3 +20868,10 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 06-12-2026: leadgen aanvullen (Claude, geplande taak)
 - Wachtrij voor: onder 40 (script draaide); na: 38. Marktplaats +3, 2dehands +0 (25 gekwalificeerd, stonden er al). Serper-rondes `auto` en `auto-steden` gedraaid (100 + 648 zoekopdrachten, 1.5k nieuwe domeinen): 0 geschikt, dus geen extra bron die de wachtrij boven 40 brengt. Koude-mailronde draaide (laatste schedule 05-12 22:25, nu een run bezig), geen gat, geen seintje nodig.
+
+## 06-12-2026: Onboarding nieuwe klanten (ochtend, Claude, geplande taak)
+- Zes klanten, geen vrienden via een klant. Trechter 30 dagen (n=19): aangemeld 19 > bevestigd 17 > extensie 12 > artikel 11 > geplaatst 9 > betalend 2.
+- Mails vorige dagen (7): 2 echt geopend, 0 klikken, 1 antwoord, 4 deden daarna iets (inloggen, extensie, artikelen).
+- Mails verstuurd via het script (postvak was leesbaar): 423c6af9 (3 artikelen, eerste mail "Je account op Omnivaleur") en 1f331225 chriskeijsers (derde extensiemail, proef eindigt 06-12 20:18).
+- 771d4138 Nikita en CREATOR Charlotte (2baf64b0, nog geen extensie): Daniel had contact, briefing, geen mail. 2dehands-adresfout en vaste extend bij Nikita: klant/open. bfb46336 en 135e5a72: extensie stil, tabfouten klant-eigen, mail 05-12 nog binnen 44 uur.
+- Geen codewijziging.
