@@ -20858,3 +20858,10 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 06-12-2026: kennisoverdracht ochtend (Claude, geplande taak)
 - Overdracht bijgewerkt (Aanvulling 06-12): Light-Pro upgrade, auto-import begrenzing, prijswijzigingsmelding, Nikita 2dehands locatie. Server b0ec3425, extensie 1.0.439. Bijlage lessen.md gekopieerd; 25 geplande taken gelijk; mailronde-taak bestaat lokaal niet (Daniel).
+
+## 06-12-2026: Dagelijkse klantfouten ochtendronde (Claude, geplande taak)
+- Stap 2: 11 foutsoorten in 24 uur, 0 serverfouten (500). 4 open soorten allemaal klant-eigen (Vinted niet ingelogd, extensie stil sinds 29-11, tab gesloten); oordeel `klant` vastgelegd. Geen platformwijziging (geen nieuwe soort bij 2+ klanten).
+- Stap 2b: 236 gelukte plaatsingen bij 8 klanten; alleen 09e089ec 2x maat_leeg_maar_in_tekst (ringen, 14 karaats witgouden), al eerder beoordeeld, geen nieuw mechanisme.
+- Stap 2c: herplaatsingen 232 met eigen rubriek, 17 zonder (geen STORING). Goudlief (5aae4954): 0 accessoires in 628, kopje hieronder kan weg. 628-gevallen bij 26cf5471 (1) en 8f91a370 (4) zijn oud (m245x, geplaatst oktober, voor de fix). Titel/prijs/omschrijving-verschillen bij 3eeceb51, 96e30080, 8f91a370 zelfde beeld als eerder (klant past op het platform aan). 2dehands 09e089ec gaf bij de eerste meting 92 "weg" (990 van 1082 openbaar), bij herhaling 1082 van 1082 en 0 weg: meetfout openbare lijst, geen echte verdwijning.
+- Shopify-tweelingen: 10 klanten gecontroleerd, niets te koppelen of samen te voegen. 3eeceb51: Pickwick-theeblik verkocht in webshop 17-11 (#VIN2682), maar item 36b4341a (nieuw aangemaakt 04-12 18:59, ander sku, andere titel) staat op Marktplaats m2473515565. Niet afgemeld: lijkt een bewust nieuw item van de klant (tweede exemplaar), geen koppeling met de bestelling.
+- Geen codewijziging. Niet gedaan: Vinted-steekproef in Daniels Chrome (de script-controle las de openbare Marktplaats/2dehands-pagina's wel).
