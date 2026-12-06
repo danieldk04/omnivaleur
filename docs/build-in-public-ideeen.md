@@ -61,6 +61,8 @@ Niets verzinnen: een cijfer staat hier alleen als het gemeten is, met datum en b
 
 | Datum | Van | Idee of vraag | Wat we ermee kunnen | Status |
 |---|---|---|---|---|
+| 06-12-2026 | anthonypatural (IH, dag 176) | Vraag: krijgen partners een account of een link? Advies: server-side filteren per partner, test met ander partner-ID | Beantwoord 06-12: alleen link en partnercode bij aanmelden, geen partneraccount tot het dashboard er is | Beantwoord |
+| 06-12-2026 | xianwenbuilds (IH, dag 176) | Koppel elke commissieregel in het grootboek aan de klantbetaling, na terugbetaling; bij terugboeking zichtbaar welke regel en welke refund | Specificatie per klantbetaling bestaat; hoe een terugboeking op de specificatie komt is nog niet uitgewerkt. Gezien, niet beantwoord (geen vraag) | Idee |
 | 05-12-2026 | Alex Chiotis (IH, dag 176) | Vraag: hoe signaleer je terugbetalingen na uitbetaling, of merk je het pas als een partner vraagt? | Beantwoord 05-12: nog geen signaal, door de 60 dagen nog niets uitbetaald; voor elke uitbetaling terugbetalingen in Stripe nalopen, automatiseren als het er meer worden | Beantwoord |
 | 03-12-2026 | Sean Kwon (Facebook #BuildInPublic, dag 173) | Vraag: maakt Marktplaats onderscheid tussen invulhulp in de browser en headless scraping? Tip: concept-en-controle, geen achtergrondwachtrij, geen opgeslagen wachtwoorden als argument bij het bureau | Meenemen in Daniels gesprek met het Marktplaats-bureau. Beantwoord 03-12 (tekst maakt geen onderscheid, vragen het bureau) | Beantwoord |
 | 03-12-2026 | mary715 (IH, dag 176) | Partnercode invullen bij aanmelden als er geen gevolgde link is (telefoon dan laptop) | Gebouwd en live 03-12 (/register). Beantwoord 03-12 | Beantwoord |
