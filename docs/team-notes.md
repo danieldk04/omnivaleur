@@ -20855,3 +20855,6 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Klant a65cf085 (steentjesmeester): 04-12 00:34 Light (€9,99 betaald), 01:12 via /upgrade naar Pro, 01:15 61 artikelen erbij (76 totaal, Light-grens 20), 08:11 opgezegd per 04-01-2027. `/upgrade` gebruikte `create_prorations`: het verschil komt pas op de volgende factuur, en die komt niet. Stripe toont geen komende factuur, dus Pro gratis voor een maand.
 - Gerepareerd: `/upgrade` factureert nu direct (`always_invoice`, zoals `/wijzig-plan`) en zet `metadata.plan=pro`. Proef tests/test_upgrade_factureert_direct.py. Stripe-metadata van dit abonnement van light naar pro gezet (plan zelf kwam al uit de prijs, dus Pro was goed).
 - Open bij Daniel: het verschil (±€10) voor deze klant wel of niet nog innen.
+
+## 06-12-2026: kennisoverdracht ochtend (Claude, geplande taak)
+- Overdracht bijgewerkt (Aanvulling 06-12): Light-Pro upgrade, auto-import begrenzing, prijswijzigingsmelding, Nikita 2dehands locatie. Server b0ec3425, extensie 1.0.439. Bijlage lessen.md gekopieerd; 25 geplande taken gelijk; mailronde-taak bestaat lokaal niet (Daniel).

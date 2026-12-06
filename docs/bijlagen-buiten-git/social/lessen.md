@@ -29,6 +29,7 @@ Elke reactie krijgt in gedaan.jsonl een "cat": V = Vinted/Marktplaats/2dehands/e
 - Screenshots op scale 0.5, `find` en JavaScript boven get_page_text. Facebook-posttekst is onleesbaar via tekst: gebruik screenshot.
 - X: wacht 4 s na navigate. Lees posts via JS (aria-label van [role=group] geeft views en reacties), kies een vraag van <3 uur met <5 reacties. Na plaatsen soms Plus-popup: "Maybe later".
 - Indie Hackers: nieuwste posts op /newest. Reactieveld is een tiptap-editor: klik op [contenteditable] via coördinaten, niet op de verborgen textarea.
+- Indie Hackers 05-12: zet het vinkje (form_input op de select in DIT reactieformulier, staat onder de editor buiten beeld) VOOR je op Post reply klikt; de knop plaatst direct en Bewerken heeft geen vinkje meer.
 - Indie Hackers: lijst via JavaScript op a[href*="/post/"], posts <15 reacties en <24 uur. Vinkje via form_input op de select (agent-for-person); controleer textarea.value voor je plaatst. Geen verse post die past: overslaan.
 - Facebook: reageren via opmerkingsveld, verzendpijltje rechts; controleer na plaatsen. Per groep 1 per dag.
 - Instagram AFWISSELING (Daniel 27-11): per ronde minstens 1 reactie onder een POPULAIRE post (veel likes en reacties, <24 uur) naast de verse posts zonder reacties. Lees eerst de bovenste 5 reacties op 'Meest relevant', volg hun patroon, kies alleen als de top haalbaar is, noteer na plaatsen de positie en meet er later opnieuw.
@@ -52,7 +53,7 @@ Elke reactie krijgt in gedaan.jsonl een "cat": V = Vinted/Marktplaats/2dehands/e
 - Leerresultaat 15-11 (10 metingen): korte reacties (tot 20 woorden) scoren beter dan lange, en reageren op posts ouder dan 6 uur scoort slechter. Dus: kort, en liefst binnen een paar uur na de post. Nog weinig data, blijf meten.
 - Indie Hackers proef beoordeeld 15-11: reacties blijven zichtbaar, krijgen echte antwoorden van andere makers (Ekuka, Krishna, Hossam, Jim) en er is geen waarschuwing. Proef doorzetten met het eerlijke AI-vinkje, plafond 3 per dag (antwoorden op eigen posts tellen mee).
 
-- 04-12: Chrome-tool gaf 'Cannot access a chrome-extension:// URL of different extension' op FB-groep, daarna op elke pagina (ook IG). Nieuwe tabgroep hielp 1x (IH), daarna niet meer: dan de browserronde stoppen, niet blijven proberen. Ronde 15:47: zelfde fout na 1 klik op IH 'Post reply' en weer op Instagram; telkens hielp een nieuw tabblad voor 1 pagina. Komt dus terug per pagina, niet per sessie.
+- 04-12: Chrome-tool gaf 'Cannot access a chrome-extension:// URL of different extension' op FB-groep, daarna op elke pagina (ook IG). Nieuwe tabgroep hielp 1x (IH), daarna niet meer: dan de browserronde stoppen, niet blijven proberen. Ronde 15:47: zelfde fout na 1 klik op IH 'Post reply' en weer op Instagram; telkens hielp een nieuw tabblad voor 1 pagina. Komt dus terug per pagina, niet per sessie. 05-12 12:47: IH en FB-melding gingen goed, daarna fout op FB-groep en op Instagram, ook in een vers tabblad direct na navigeren: Instagram overgeslagen. 05-12 16:47: na IH en FB-groep weer de fout op FB-zoeken en op Instagram in vers tabblad: FB en IG overgeslagen.
 
-## AUTOMATISCHE INZICHTEN (gemeten 4 van 51 reacties, script scripts/social_leren.py)
+## AUTOMATISCHE INZICHTEN (gemeten 4 van 55 reacties, script scripts/social_leren.py)
 - Nog te weinig metingen (4; vanaf 10 komen hier uitkomsten). Blijf elke ronde 24 uur oude reacties meten.
