@@ -22,10 +22,19 @@ MP_JS = ROOT / "extension" / "content" / "marktplaats.js"
 
 
 def _blok() -> str:
-    """Het stuk marktplaats.js dat op zichzelf kan draaien: de tabellen en de
-    twee keuzefuncties, tot aan fillForm (die de pagina nodig heeft)."""
+    """De stukken marktplaats.js die op zichzelf kunnen draaien: de tabellen en
+    de keuzefuncties met hun hulpjes.
+
+    Sinds 04-11-2026 (c17c3c45) staan de tabellen bewust BOVEN `await getJob()`
+    (een const eronder stond nog in de TDZ en liet Type/Wattage stil leeg). Eén
+    aaneengesloten knip van tabellen tot fillForm sleept dan de jobcode met
+    top-level await mee; daarom twee knippen. Hulpfuncties zijn function-
+    declaraties en worden gehoist, dus de volgorde maakt niet uit."""
     src = MP_JS.read_text(encoding="utf-8")
-    return src[src.index("  const MP_AUDIO_TYPE = {"):src.index("  async function fillForm(item) {")]
+    tabellen = src[src.index("  const MP_AUDIO_TYPE = {"):src.index("  const job = await getJob();")]
+    functies = src[src.index("  function mpAudioRest(opties) {"):src.index("  async function fillForm(item) {")]
+    assert "await" not in tabellen + functies, "jobcode in de proefknip beland"
+    return tabellen + "\n" + functies
 
 
 def _tabel(naam: str) -> dict:

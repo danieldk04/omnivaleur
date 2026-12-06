@@ -108,3 +108,39 @@ def wissel_toegestaan(huidig: tuple[str, bool], doel: tuple[str, bool]) -> bool:
     if _RANG[p1] > _RANG[p0]:
         return not (j0 and not j1)      # van jaar naar maand omhoog is een portaalzaak
     return _RANG[p1] == _RANG[p0] and j1 and not j0
+
+
+# Prijzen per maand in euro, zoals in mail B en in het dashboard. Light incl. btw, de rest excl.
+PRIJZEN = {PLAN_LIGHT: "9.99", PLAN_PRO: "19.99", PLAN_PLUS: "29.99", PLAN_ULTRA: "49.00"}
+
+
+def passend_plan(aantal: int) -> str:
+    """Het plan dat bij zoveel actieve artikelen past, zoals mail B het uitlegt:
+    tot 250 Pro, tot 1.500 Plus, daarboven Ultra. Light blijft een eigen keuze."""
+    if aantal <= GRENZEN[PLAN_PRO]:
+        return PLAN_PRO
+    if aantal <= GRENZEN[PLAN_PLUS]:
+        return PLAN_PLUS
+    return PLAN_ULTRA
+
+
+def vooruitblik(huidig_plan: str | None, aantal: int) -> dict:
+    """Wat er per 1 januari voor DEZE klant verandert, voor de melding in het dashboard.
+
+    soort 'zelfde': niets verandert (Pro tot 250, Light, Ultra).
+    soort 'light': Pro-klant met hooguit 20 artikelen mag naar Light, hoeft niet.
+    soort 'hoger': de klant zit boven de grens van zijn plan; het passende plan is `volgend`.
+    soort 'groot': boven 1.500 actieve artikelen, die klanten kregen een persoonlijke mail.
+    Dit rekent alleen uit en wijzigt niets: niemand wisselt vanzelf van plan.
+    """
+    plan = (huidig_plan or PLAN_PRO).lower()
+    if plan in (PLAN_LIGHT, PLAN_ULTRA):
+        return {"soort": "zelfde", "volgend": plan, "prijs": PRIJZEN[plan]}
+    if aantal > GRENZEN[PLAN_PLUS]:
+        return {"soort": "groot", "volgend": PLAN_ULTRA, "prijs": PRIJZEN[PLAN_ULTRA]}
+    fit = passend_plan(aantal)
+    if _RANG[fit] > _RANG.get(plan, 1):
+        return {"soort": "hoger", "volgend": fit, "prijs": PRIJZEN[fit]}
+    if aantal <= GRENZEN[PLAN_LIGHT] and plan == PLAN_PRO:
+        return {"soort": "light", "volgend": PLAN_LIGHT, "prijs": PRIJZEN[PLAN_LIGHT]}
+    return {"soort": "zelfde", "volgend": plan, "prijs": PRIJZEN.get(plan, PRIJZEN[PLAN_PRO])}

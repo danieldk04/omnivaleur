@@ -1172,7 +1172,7 @@
       "pillar": "B",
       "format": "money_rules",
       "slug": "do-i-need-to-register-as-a-business-to-sell-on-marktplaats-and-ebay-in-the-netherlands",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "moet-ik-me-inschrijven-als-ondernemer-om-op-marktplaats-en-ebay-te-verkopen-in-nederland",
       "priority": 126
     },
@@ -2403,6 +2403,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-to-set-up-automatic-relisting-on-2dehands",
       "published_at": "2026-12-04T16:37:37.823404+00:00"
+    },
+    {
+      "keyword": "do I need to register as a business to sell on Marktplaats and eBay in the Netherlands",
+      "slug": "do-i-need-to-register-as-a-business-to-sell-on-marktplaats-and-ebay-in-the-netherlands",
+      "region": "nl",
+      "pillar": "B",
+      "format": "money_rules",
+      "action": "created",
+      "url_path": "/reseller-tools/do-i-need-to-register-as-a-business-to-sell-on-marktplaats-and-ebay-in-the-netherlands",
+      "published_at": "2026-12-05T16:47:10.106530+00:00"
     }
   ]
 }

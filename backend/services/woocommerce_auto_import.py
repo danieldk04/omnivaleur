@@ -47,7 +47,7 @@ def staat_aan(db, user_id: str, inst: dict) -> bool:
     if keuze is True or keuze is False:
         return keuze
     try:
-        return is_bron(db, user_id)
+        return is_bron(db, user_id) and not sai.te_veel_wachtend(db, user_id, PLATFORM)
     except Exception as e:  # noqa: BLE001 — bij twijfel niets importeren
         logger.warning("woocommerce-auto-import: bron niet te bepalen voor %s: %s", user_id, e)
         return False
@@ -83,6 +83,8 @@ def nieuwe_producten(producten: list[dict], bekend: set[str], nu: datetime) -> l
 
 def _achterstand(db, user_id: str, producten: list[dict]) -> list[str]:
     from backend.services.woocommerce_scan import uitverkocht
+    if sai.te_veel_wachtend(db, user_id, PLATFORM):
+        return []
     te_koop = {str(p["id"]) for p in producten if p.get("id") is not None and not uitverkocht(p)}
     return [c["id"] for c in fetch_all(
         lambda: db.table("import_candidates").select("id,platform_listing_id,status")

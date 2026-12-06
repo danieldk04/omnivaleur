@@ -392,3 +392,15 @@ def test_koppel_bewaart_titelfilter(monkeypatch):
     assert opgeslagen["alleen_titel"] == "tweedehands"
     js.koppel("u1", "https://www.voorbeeld.nl")
     assert opgeslagen["alleen_titel"] is None
+
+
+def test_trouwjurk_krijgt_merk_maat_kleur_geslacht():
+    from backend.services.jouwweb_sync import _artikel, CATEGORIE_TROUW
+    p = {"platform_listing_id": "1", "title": "Tweedehands Lillian West trouwjurk maat 40-42 – ivory code 1",
+         "description": "mooi", "price": 1000, "photo_urls": ["x"]}
+    a = _artikel(p, "good", CATEGORIE_TROUW)
+    assert (a["brand"], a["size"], a["color"], a["gender"]) == ("Lilian West", "40", "Beige", "dames")
+    b = _artikel({**p, "title": "Tweedehands trouwjurk code 2", "description": "Maat 38 gedragen"}, "good", CATEGORIE_TROUW)
+    assert (b["brand"], b["size"], b["color"]) == ("Overige merken", "38", "White")
+    c = _artikel(p, "good", None)
+    assert not c.get("brand") and not c.get("size")

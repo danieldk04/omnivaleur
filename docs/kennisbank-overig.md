@@ -4,6 +4,52 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ---
 
+## -Users-danieldekoning-Downloads / feedback-prijsverhoging-brengen
+
+*06-12-2026*
+
+Moet een klant iets minder leuks horen, zoals de prijswijziging van Omnivaleur per 01-01-2027, dan wil Daniel dat het rustig en mooi wordt gebracht: niet opvallend of schreeuwerig, en niet kortaf ("succes ermee"). Zeg altijd wat de klant ervoor terugkrijgt, geef een eerlijke reden (bijvoorbeeld "we zijn gegroeid") en beloof niets wat niet waar is. Persoonlijk (per klant uitgerekend) heeft de voorkeur, maar is geen eis als dat te veel werk is.
+
+**Why:** Daniel, 05-12-2026: na mail B kwamen veel nieuwe klanten bij die de prijswijziging misschien niet kennen; hij wil geen boze klanten en geen valse beloftes.
+
+**How to apply:** Bij dashboardmeldingen, mails en sjablonen over prijs, limieten of het wegvallen van iets: eerst wat er goed is of wat ze krijgen, dan de verandering, dan de reden. Past bij [[feedback-klantmail-niet-afraden]]; geen schuld aantrekken staat in CLAUDE.md van Omnivaleur.
+
+---
+
+## -Users-danieldekoning-Downloads / project-revaleur-shopify-verlaten
+
+*05-12-2026*
+
+Daniel (27-11-2026): revaleur.com draaide op Shopify voor ca. €28/maand met weinig sales. De site is herbouwd in `revaleur/` (losstaand van Omnivaleur) en op 04-12-2026 is het domein overgezet naar de nieuwe site ("100% volledig en veilig, alles meegenomen"), inclusief reviews (Judge.me-export) en Merchant Center.
+
+**Why:** €28 per maand is te duur voor te weinig omzet; er zijn zeer weinig pakketten.
+
+**How to apply:** geen Sendcloud/MyParcel voorstellen; Daniel maakt zelf zendingen aan in PostNL zakelijk. Stripe-klantmail voor geslaagde betalingen moet aan staan. Ontwerpvoorkeuren (04-12-2026): het mag niet kaal ogen (animaties, rijke home-, product- en missiepagina), logo rond of in elk geval niet blokkerig en minder prominent, in de merkkleuren; geen nummers boven artikelen in de eerste beelden; genderfilter en genderkeuze in het menu; blogbanners zijn niet belangrijk, dus geen AI-tegoed aan banners besteden. Zie ook [[feedback-ontwerpkeuze-als-beelden]].
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-ontwerpkeuze-als-beelden
+
+*05-12-2026*
+
+Daniel (04-12-2026, Revaleur-homepagina): "geef me verschillende designs ... als foto, als screenshot". Hij koos daarna ontwerp E (bewegend rek) en zei "deze bewegend".
+
+**Why:** hij beoordeelt ontwerp visueel en snel; tekstbeschrijvingen van opties werken niet voor hem. Past bij [[feedback-browservenster-zelf-kiezen]] (genummerde keuzes, Daniel kiest).
+
+**How to apply:** bij een ontwerpkeuze die niet vastligt: maak 3–5 echte varianten, toon ze als screenshots met letter/nummer, laat hem kiezen en bouw dan de gekozen variant af. Niet zelf één variant doorvoeren als hij om opties vraagt.
+
+---
+
+## -Users-danieldekoning-Downloads / reference-bing-indexering-sitemap
+
+*05-12-2026*
+
+Daniel (04-12-2026): ongeveer elke twee weken (14–17 dagen) zet hij de nieuw verschenen URL's van omnivaleur.com (blogs, NL- en EN-pagina's, vergelijkingen, tools) uit de sitemap in Bing Webmaster Tools om ze te laten indexeren. Hij weet zelf niet meer welke URL's sinds de vorige keer zijn bijgekomen.
+
+**How to apply:** vraagt hij om "de nieuwe URL's", neem voor de zekerheid de laatste 17 dagen en lever alleen de URL's, één per regel, zonder datums of kopjes, klaar om 1-op-1 te plakken (copy.txt-formaat). De lijst van 04-12-2026 staat in `scripts/output/bing-nieuwe-urls-2026-12-04.txt`; de volgende ronde rond 18-12-2026 kan vanaf die datum rekenen.
+
+---
+
 ## -Users-danieldekoning-Downloads / project-marktplaats-api-partner
 
 *04-12-2026*
@@ -157,18 +203,6 @@ Daniel (26-11-2026): de reageerronde reageert op Instagram te vaak op posts zond
 **Why:** reacties onder posts zonder bereik leveren weinig zichtbaarheid op.
 
 **How to apply:** meng in elke ronde posts zonder reacties en populaire posts. Zie ook [[social-video-feedback-storytime]] voor de stijl van build-in-public posts.
-
----
-
-## -Users-danieldekoning-Downloads / project-revaleur-shopify-verlaten
-
-*28-11-2026*
-
-Daniel (27-11-2026): revaleur.com draait op Shopify voor ca. €28/maand en levert weinig tot geen sales. Doel is de site herbouwen (in `revaleur/`, losstaand van Omnivaleur) en Shopify opzeggen. Een tweede ontwikkelaar bouwt, met alle context in de opdracht.
-
-**Why:** €28 per maand is te duur voor te weinig omzet; er zijn zeer weinig pakketten.
-
-**How to apply:** geen Sendcloud/MyParcel voorstellen; Daniel maakt zelf zendingen aan in PostNL zakelijk. Focus op landingspagina, werkende betaling en bevestigings-/factuurmails. Stripe-klantmail voor geslaagde betalingen moet aan staan.
 
 ---
 

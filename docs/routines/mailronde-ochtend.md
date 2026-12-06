@@ -1,5 +1,34 @@
 # Routine: mailronde ochtend (Daniel, 05-12-2026)
 
+## CLOUDVARIANT (05-12-2026, gemeten): dit is de variant die draait
+Daniel verbond de Zoho Mail-connector in claude.ai (account daniel@omnivaleur.nl, regio EU). Daarmee draait deze
+routine als geplande cloudtaak, ook met de Mac dicht. Verschillen met de Mac-beschrijving hieronder:
+- Lezen gaat met `ZohoMCP_executeTool` (service `ZohoMail`, eerst `ZohoMCP_getSchema` voor de tool): `ZohoMail_list_mails`
+  (accountId `me`, `folderId`, `limit` max 200, `start` voor volgende pagina), `ZohoMail_get_mail_plain_content` voor de tekst,
+  `ZohoMail_get_conversation_mails` voor een hele thread. Tijden zijn milliseconden sinds 1970. Namen en adressen komen
+  html-gecodeerd binnen (`&quot;`, `&lt;`): decodeer ze.
+- Mapnummers (gemeten 05-12): Inbox 486744000000002008, Sent 486744000000002012, Spam 486744000000002013, Klanten 486744000000095001,
+  Beantwoord 486744000000010002, Automatisch 486744000000010001, Notification 486744000000003001, Reactie-Notificaties 486744000000008001,
+  Archive 486744000000003011. Controleer met `ZohoMail_list_folders` of ze nog kloppen; staat er een nieuwe map, lees die ook.
+- Adressen: daniel@omnivaleur.nl en de alias info@omnivaleur.com landen in dezelfde Inbox. Klantmail komt vooral op de eerste binnen als
+  antwoord op de koude reeks (onderwerpen "Vraagje over ...", "je advertenties ook op Vinted en eBay?").
+- ALLEEN LEZEN. Gebruik nooit `ZohoMail_send_mail`, `save_mail_draft`, verplaatsen, verwijderen, markeren of labelen. De connector kan
+  dat wel; deze routine doet het niet.
+- Geen toestandsbestand: de cloudcontainer verdwijnt na de run. Er is dus geen `data/mailronde/laatste.json` en geen
+  `schrijfstijl_leren.py concept` (dat bestand zou ook weg zijn). Neem elke ochtend een vast venster: Inbox en Spam van de laatste 4 dagen,
+  Verzonden van de laatste 11 dagen, en bepaal wel/niet beantwoord elke keer opnieuw uit Verzonden. Een gesprek dat al langer open staat
+  noem je "nog open sinds <datum>".
+- Escaleren: `scripts/escaleren.py` heeft in de cloud geen Telegram of belconfig. Alleen echt dringend (klant dreigt op te zeggen of geld
+  terug te vragen, betaling mislukt, Zoho niet leesbaar) zet je bovenaan het bericht "ESCALATIE:" met één zin; de taak heeft een
+  pushmelding aan. Al het andere staat gewoon in het bericht, zonder push-woord.
+- Klaar of geen nieuwe mail: zeg dat in één regel, met hoeveel mappen je las en tot welke tijd.
+- AANMAKEN (gemeten 05-12): `create_trigger` vanuit een sessie kan de Zoho-connector niet aan de taak koppelen ("connectors niet beschikbaar voor deze
+  organisatie", en zonder connector leest de run niets). De taak moet dus door Daniel in claude.ai worden aangemaakt, onder Routines (geplande taken), met
+  de connector Zoho Mail aangevinkt, dagelijks 07:35 Europe/Amsterdam, pushmelding aan, en als opdracht de tekst: "Je werkt aan Omnivaleur in
+  /home/user/omnivaleur. Lees docs/routines/mailronde-ochtend.md, begin bij CLOUDVARIANT, en volg het precies." Een sessie kan hem niet voor hem maken.
+- Getest 05-12 in een gewone sessie met de connector: accounts, mappen, Inbox, Verzonden, Klanten en Spam lezen werkt.
+- Wat een Mac-sessie erbij doet (hartslag, Telegram) hoort niet bij de cloudvariant; de taak staat in schema.json met `bewaken: false`.
+
 Taak `omnivaleur-mailronde-ochtend`, dagelijks 07:35 lokale tijd, alleen op Daniels hoofdaccount
 (Mac): de Zoho-koppeling (`zoho-mail`, `scripts/zoho_mail_mcp.py`, inlog in `~/.omnivaleur/zoho-mail.json`)
 bestaat alleen daar. Draait na `omnivaleur-schrijfstijl-leren` (07:15), dus `docs/schrijfstijl-daniel.md`
