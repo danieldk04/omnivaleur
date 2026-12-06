@@ -6952,6 +6952,51 @@ def _rechtgezette_foutmelding(job: dict | None, body: dict, versie, kansloos: bo
     return body or {}
 
 
+# VINTED ZONDER RUBRIEK: ÉÉN KEER AUTOMATISCH OPNIEUW (06-12-2026, De Juiste Toon).
+#
+# GEMETEN 05-12-2026 in het opdrachtenlogboek: van 28 Vinted-plaatsingen tussen 15:19
+# en 16:04 mislukten er 6 met "Not published ... Kies een subcategorie" (prijs LEEG,
+# 0 kenmerkvelden: de rubriek is nooit gekozen), terwijl dezelfde rubrieken in
+# dezelfde ronde ook lukten. Zelfde signatuur op 29-11 (5 van 6). Een tijdskwestie,
+# geen vast pad, en de herkansing in de extensie (herkansRubriekVinted, 1.0.438)
+# voorkomt het niet. Die meldt "Still on /items/new": er is NIETS geplaatst, dus
+# opnieuw proberen kan geen dubbele advertentie geven.
+# Hier op de server en niet in de extensie: elke wijziging in de extensie is bij een
+# verkoper pas dagen later binnen via de Web Store; dit werkt zodra het live staat.
+# Eén extra poging, daarna de gewone foutmelding: een rubriek die echt niet bestaat
+# kost zo hoogstens één keer extra browsertijd.
+_VINTED_RUBRIEK_LEEG = re.compile(r"Not published.{0,400}?Kies een subcategorie", re.I | re.S)
+MAX_HERKANSING_VINTED_RUBRIEK = 1
+
+
+def _vinted_rubriek_herkansing(db, job_id: str, job: dict | None, body: dict | None) -> bool:
+    """Zet een Vinted-plaatsing zonder rubriek eenmalig terug in de wachtrij.
+
+    True als de opdracht is teruggezet (en dus niet als fout moet worden vastgelegd).
+    """
+    if not job or job.get("action") != "create" or job.get("platform") != "vinted":
+        return False
+    fout = str((body or {}).get("error") or "")
+    if not _VINTED_RUBRIEK_LEEG.search(fout):
+        return False
+    payload = dict(job.get("payload") or {})
+    pogingen = int(payload.get("_vinted_rubriek_pogingen") or 0)
+    if pogingen >= MAX_HERKANSING_VINTED_RUBRIEK:
+        return False
+    payload["_vinted_rubriek_pogingen"] = pogingen + 1
+    try:
+        execute_with_retry(db.table("jobs").update({
+            "status": "pending", "payload": payload, "claimed_at": None,
+            "result": None, "done_at": None,
+        }).eq("id", job_id))
+    except Exception:  # noqa: BLE001 - lukt dat niet, dan de gewone foutmelding
+        logger.warning("Vinted-rubriek: opdracht %s niet kunnen terugzetten", job_id)
+        return False
+    logger.warning("Vinted-plaatsing %s zonder rubriek: terug in de wachtrij (%d/%d)",
+                   job_id, pogingen + 1, MAX_HERKANSING_VINTED_RUBRIEK)
+    return True
+
+
 @router.post("/{job_id}/error")
 def fail_job(job_id: str, body: dict, user_id: str = Depends(get_current_user)):
     db = get_db()
@@ -7024,6 +7069,11 @@ def fail_job(job_id: str, body: dict, user_id: str = Depends(get_current_user)):
     zakelijk = (None if _kopbalk_heeft_gesproken(versie, (body or {}).get("error"))
                 else _is_zakelijk(db, job, body, user_id))
     body = _rechtgezette_foutmelding(job, body, versie, kansloos, zakelijk)
+
+    # VINTED KON DE RUBRIEK NIET VASTLEGGEN: EENMAAL AUTOMATISCH OPNIEUW.
+    # Zie _vinted_rubriek_herkansing.
+    if _vinted_rubriek_herkansing(db, job_id, job, body):
+        return {"ok": True, "requeued": True, "reason": "vinted_category_retry"}
 
     # EEN SMARTWATCH DIE GELD GAAT KOSTEN GAAT NAAR SPORTHORLOGES.
     #
