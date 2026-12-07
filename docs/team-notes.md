@@ -20921,3 +20921,11 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - OPEN: Vinted-rubrieken vallen geregeld verkeerd uit (herenoverhemd bij dames-T-shirts 11121221039, herenhoodie bij Kids, mutsen bij ruiterhelm, jassen bij trench coats). Route niet bewezen, als losse taak voorgesteld.
 - Tweede account kon de middagnotitie niet pushen (403), gemeld als `push-403-tweede-account`.
 - Nagemeten: de automatische tweede Vinted-poging (ae75722f) faalde bij Toon (96e30080) 4 van 4 keer met dezelfde lege rubriek (kussens, plaids, kleden en textiel); 1 keer slaagde hij bij een andere klant. Toeval als oorzaak is dus uitgesloten, zit in dezelfde losse taak.
+
+## 07-12-2026: Onboarding nieuwe klanten (ochtend, Claude, gedraaid ±16:30 na het slot van de klantfoutenronde)
+- Zes klanten plus CREATOR Charlotte, geen vrienden via een klant. Trechter 30 dagen (n=21): aangemeld 21 > bevestigd 19 > extensie 13 > artikel 12 > geplaatst 9 > betalend 2.
+- Mails verstuurd (alle drie nagekeken in Verzonden): tomvandenbroucke (extensie), spieddy (wachtende herplaatsing), gkhollander (8 verkocht, derde en laatste).
+- 423c6af9: binnen 44 uur, geen mail. bfb46336: niets veranderd, geen mail. Nikita (771d4138): 4 jurken op MP en 2dehands, adresfout weg, briefing. Charlotte: geen extensie, stil sinds 04-12, briefing.
+- Gezien: bij spieddy zette automatisch herplaatsen (standaard aan) 12 uur na aanmelding een geïmporteerde advertentie van 08-10 klaar om weg te halen en opnieuw te plaatsen, zonder dat de klant iets koos. Werkt zoals gebouwd; op de te-bouwen-lijst als Overwegen.
+- Tempo (maandag): VOOR n=42, live binnen 24u 33%, binnen 72u 33%; NA n=15, binnen 24u 29% (4/14), binnen 72u 67% (8/12). Kleine aantallen.
+- Geen codewijziging.
