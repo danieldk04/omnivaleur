@@ -20935,3 +20935,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Oudere accounts: niets veranderd. Gratis verlengen op 2dehands blijft aan tot iemand de schakelaar uitzet.
 - De al klaarstaande herplaatsing van spieddy (35e26f72) is niet aangeraakt, die stond in de mail van vandaag aangekondigd.
 - Dashboard- en sitetekst aangepast ("als je het aanzet"). Proef: tests/test_herplaatsen_eigen_keuze_nieuwe_accounts.py. De 17 andere rode proeven in de volle reeks waren al rood op de oude code.
+
+## 07-12-2026: gratis toegang gaf slotscherm; affiliate-ronde (Claude, geplande taak)
+- Janina (f0cead08) mailde 06-12 22:12: dashboard zei dat de proef voorbij was. Account stond goed op complimentary (server liet toe), maar `renderBilling` in app.html kende die status niet en viel in "proef verlopen" met slotscherm. Raakte beide complimentary-accounts (Janina, Charlotte 2baf64b0). Gerepareerd en live (50f76615), proef tests/test_gratis_toegang_dashboard.py faalt op de oude code. Janina 16:28 geantwoord. Niet op Janina's eigen scherm nagekeken.
+- Affiliate: 8 nieuwe benaderd (2 mail, 6 DM), 7 eerste herinneringen, 2 nee (happy_susan_blog: prijs en artikellimiet; maanrielle). Stand 51 benaderd, 5 ja, 4 nee. thriftfamily.nl heeft Daniels mail van 30-11 (vraag: staat Vinted dit toe) nog niet beantwoord.
