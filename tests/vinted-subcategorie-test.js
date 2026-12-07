@@ -107,6 +107,7 @@ function draai(bron, item, boom) {
     sleep: async () => {},
     clog: () => {},
     realClickEl: (el) => kiezer.klik(el),
+    rubriekVanOns: false, rubriekRoute: "geen", rubriekSpoor: [], 
     bladReden: null,
     console,
     BLAD_VOORKEUR: [],
@@ -118,6 +119,7 @@ function draai(bron, item, boom) {
     functieUit(bron, "catCellen") + "\n" +
     functieUit(bron, "catTitel") + "\n" +
     functieUit(bron, "kiesBlad") + "\n" +
+    ["wachtOpKiezer", "rubriekVast", "spoor", "vintedPadVoorItem", "unisexTak"].map((n) => functieUit(VINTED, n)).join("\n") + "\n" +
     src + "\n" +
     "globalThis.__uit = kiesRestSubcategorie(__item);", sandbox);
   return sandbox.__uit.then((ok) => ({ ok, veld: kiezer.veld.value, pad: kiezer.geklikt }));

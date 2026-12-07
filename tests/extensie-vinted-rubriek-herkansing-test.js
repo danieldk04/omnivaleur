@@ -16,6 +16,7 @@ check("fillForm roept de herkansing direct na de eerste poging aan",
   i1 > 0 && bron.slice(i1, i1 + 200).includes("await herkansRubriekVinted(item);"));
 
 function maak(slagenBijPoging) {
+  const moet = { zelf: false };
   const staat = { waarde: "", pogingen: 0, geklikt: 0, open: true };
   const qs = (sel) => sel.includes("catalog-select") ? ({ get value() { return staat.waarde; } })
     : sel.includes("title--input") ? ({}) : null;
@@ -26,12 +27,14 @@ function maak(slagenBijPoging) {
   const realClickEl = () => { staat.geklikt++; staat.open = false; };
   const document = { dispatchEvent: () => {} };   // kiezer sluit niet op Escape
   const KeyboardEvent = function () {};
-  const fillCategoryVinted = async () => { staat.pogingen++; if (staat.pogingen >= slagenBijPoging) staat.waarde = "Blankets"; };
+  const fillCategoryVinted = async () => { staat.pogingen++; if (staat.pogingen >= slagenBijPoging) { staat.waarde = "Blankets"; staat.vanOns = true; } };
   const V_PAD = { "wonen kussens": null };
-  const f = new Function("qs", "catCellen", "sleep", "step", "clog", "realClickEl", "document", "KeyboardEvent", "fillCategoryVinted", "V_PAD",
-    fnBron + "; return { herkansRubriekVinted, sluitKiezerVinted };")
-    (qs, catCellen, sleep, step, clog, realClickEl, document, KeyboardEvent, fillCategoryVinted, V_PAD);
-  return { f, staat };
+  const spoor = () => {};
+  const f = new Function("qs", "catCellen", "sleep", "step", "clog", "realClickEl", "document", "KeyboardEvent", "fillCategoryVinted", "V_PAD", "spoor", "staat", "moet",
+    "const moetZelfKiezenVinted = () => moet.zelf; " + fnBron.replace(/rubriekVanOns/g, "staat.vanOns")
+    + "; return { herkansRubriekVinted, sluitKiezerVinted };")
+    (qs, catCellen, sleep, step, clog, realClickEl, document, KeyboardEvent, fillCategoryVinted, V_PAD, spoor, staat, moet);
+  return { f, staat, moet };
 }
 (async () => {
   let t = maak(1); t.staat.waarde = "Blankets";
@@ -46,5 +49,8 @@ function maak(slagenBijPoging) {
   t = maak(99);
   await t.f.herkansRubriekVinted({ category: "wonen kussens" });
   check("rubriek zonder Vinted-plek: geen herkansing", t.staat.pogingen === 0);
+  t = maak(2); t.staat.waarde = "T-shirts"; t.moet.zelf = true;
+  await t.f.herkansRubriekVinted({ category: "heren t-shirts" });
+  check("Vinteds eigen gok bij kleding telt niet als gekozen", t.staat.pogingen === 2);
   process.exit(mislukt ? 1 : 0);
 })();

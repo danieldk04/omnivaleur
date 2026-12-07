@@ -97,6 +97,7 @@ async function draai(item, voorstellen) {
     sleep: async () => {},
     clog: () => {},
     realClickEl: (el) => k.klik(el),
+    rubriekVanOns: false, rubriekRoute: "geen", rubriekSpoor: [], 
     bladReden: null,
     console,
     BLAD_VOORKEUR: [[/ripped|kapot|gaten/i, /ripped/i]],
@@ -109,6 +110,8 @@ async function draai(item, voorstellen) {
   vm.runInContext(
     functieUit(BRON, "vintedPathFor") + "\n" +
     functieUit(BRON, "kiesBlad") + "\n" +
+    "function catCellen() { return [...document.querySelectorAll('[class*=\"Cell__clickable\"]')]; }\n" +
+    ["wachtOpKiezer", "rubriekVast", "spoor", "vintedPadVoorItem", "unisexTak"].map((n) => functieUit(BRON, n)).join("\n") + "\n" +
     functieUit(BRON, "walkVintedCategoryPath") + "\n" +
     "globalThis.__uit = walkVintedCategoryPath(__item, 'truien', 'dames');", zand);
   await zand.__uit;

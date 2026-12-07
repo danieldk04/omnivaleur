@@ -1830,6 +1830,10 @@
   // tests/test_vinted_categories.py::test_geen_hulpwaarden_na_de_hoofdstroom
   // stond daarom rood. Nieuwe const/let horen hier, niet verderop.
   let _catEn = null, _catLok = null, _catLokPad = null;
+  // Heeft de extensie de rubriek zelf vastgelegd, langs welke weg, en wat gebeurde
+  // er onderweg (gaat mee in het resultaat en in de foutmelding).
+  let rubriekVanOns = false, rubriekRoute = "geen";
+  const rubriekSpoor = [];
   const _kaalCat = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
   const KIND_KLEDING = /^((baby|peuter)kleding( jongens| meisjes)?|jongens kleding|meisjes kleding|tieners jongens|tieners meisjes)$/;
   const KIND_VOORKEUR = [
@@ -2029,7 +2033,8 @@
       // Use the origin we actually ended up on (Vinted redirects to the
       // account's country domain), so the stored URL is the real one this
       // item lives on — critical for a later delete to hit the right domain.
-      send("JOB_DONE", { platform_listing_id: id, platform_listing_url: `${location.origin}/items/${id}` });
+      send("JOB_DONE", { platform_listing_id: id, platform_listing_url: `${location.origin}/items/${id}`,
+        vinted_rubriek: { route: rubriekRoute, spoor: rubriekSpoor.slice(-6) } });
     }
   } catch (e) {
     // Ging het plaatsen mis terwijl Vinted onder het prijsveld nog klaagde? Dan
@@ -2038,7 +2043,9 @@
     const extra = prijsKlachtBijPlaatsen && !/price/i.test(String(e))
       ? ` (Vinted also showed under the price: ${prijsKlachtBijPlaatsen})`
       : prijsTwijfel ? ` (before publishing, ${prijsTwijfel})` : "";
-    send("JOB_ERROR", null, String(e) + extra);
+    const rubriek = /categor/i.test(String(e)) && rubriekSpoor.length
+      ? ` | Category route: ${rubriekRoute}; ${rubriekSpoor.slice(-6).join("; ")}` : "";
+    send("JOB_ERROR", null, String(e) + extra + rubriek);
   }
 
   // Light in-place edit: re-order the photos (a real change Vinted re-indexes on)
@@ -2925,6 +2932,10 @@
     await sleep(1500); // let Vinted run image recognition and render the suggestions
     await step("category",    () => fillCategoryVinted(item));
     await herkansRubriekVinted(item);
+    if (!rubriekVanOns && rubriekGekozenVinted() && moetZelfKiezenVinted(item)) {
+      throw new Error("Nothing was published: Vinted filled in its own category from the photos and it could not be changed to yours. "
+        + "Select a subcategory yourself or publish again.");
+    }
     await sleep(500); // category drives which attribute fields (size/brand/condition) render
     await step("price",       () => fillPriceVinted(item.price));
     await step("condition",   () => fillAttributeVinted(["condition", "status"], CONDITION_MAP[(item.condition || "").toLowerCase()] || CONDITION_MAP["good"]));
@@ -3435,7 +3446,7 @@
     if (!isHeren && !isDames) return null;   // kinderen/unisex: via zoeken
     const tak = isHeren ? "heren" : "dames";
     // "heren wielrenkleding" → "wielrenkleding"
-    const kaal = cat.replace(/^(heren|dames)\s+/, "");
+    const kaal = cat.replace(/^(heren|dames|unisex)\s+/, "");
     const rest = V_KLEDING[tak][kaal];
     if (!rest) return null;
     return [isHeren ? "Men" : "Women", "Clothing", ...rest];
@@ -3625,9 +3636,13 @@
       [/tafelloper/, ["Home", "Textiles", "Table linen", "Table runners"]],
       [/tafelkleed|tafellaken|kleedje|dekje|doily/, ["Home", "Textiles", "Table linen", "Tablecloths"]],
       [/tapijt|vloerkleed|kelim|karpet|\bloper\b/, ["Home", "Textiles", "Rugs & mats", "Rugs"]],
-      [/plaid|deken/, ["Home", "Textiles", "Blankets"]],
+      [/plaid|deken|foulard|sprei/, ["Home", "Textiles", "Blankets"]],
+      [/kussen/, ["Home", "Textiles", "Cushions"]],
     ];
     const hit = SOORTEN.find(([re]) => re.test(t));
+    // Antiek textiel zonder herkend soort (een zadeltas) had geen pad en het zoekwoord
+    // "antique textile" bestaat niet op Vinted: altijd "Kies een subcategorie" (Toon).
+    if (!hit && cat === "antiek kleden en textiel") return ["Home", "Textiles", "Tapestries"];
     return hit ? hit[1] : null;
   }
 
@@ -3758,12 +3773,30 @@
     const start = Date.now();
     await sleep(500);
     while (Date.now() - start < maxMs) {
-      if ((inp.value || "").trim()) return true;
       const nu = sleutel();
-      if (nu && nu !== voor) { await sleep(250); return true; }
+      if (nu !== voor) {
+        // Een lege lijst kan ook het moment tussen twee lagen zijn: nog even kijken.
+        await sleep(nu ? 250 : 600);
+        return true;
+      }
       await sleep(250);
     }
-    return !!(inp.value || "").trim() || !!sleutel();
+    return false;
+  }
+
+  // "ER STAAT IETS IN HET VELD" IS NIET "ONZE KEUZE LIGT VAST" (07-12-2026).
+  // Vinted vult het rubriekveld soms zelf al uit de foto's. De afdaling zag die
+  // tekst, klikte niet verder en meldde "gelukt": een herenhoodie bij Kids, een
+  // herenblazer bij dames (0b28c1ce, 19deaa3a). Vast ligt het pas als de kiezer
+  // na onze klik ook dichtgeklapt is.
+  function rubriekVast(inp) {
+    return !!(inp.value || "").trim() && !catCellen().length;
+  }
+
+  function spoor(regel) {
+    clog(regel);
+    rubriekSpoor.push(String(regel).replace(/^Vinted-categorie:? ?/, "").slice(0, 160));
+    if (rubriekSpoor.length > 12) rubriekSpoor.shift();
   }
 
   // KLIK DOOR TOT ER ECHT EEN CATEGORIE STAAT (05-09-2026, Amanda Haas).
@@ -3785,25 +3818,75 @@
     const kind = typeof KIND_KLEDING !== "undefined"
       && KIND_KLEDING.test(String(item.category || "").toLowerCase().trim());
     for (let i = 0; i < maxNiveaus; i++) {
-      if ((inp.value || "").trim()) return true;   // Vinted heeft het vastgelegd
       const opties = catCellen();
       if (!opties.length) break;
       const namen = opties.map(catTitel);
       const idx = kind ? kiesBladKind(namen, tekst) : kiesBlad(namen, tekst);
       const keuze = idx != null ? opties[idx] : opties[0];
-      clog(`Vinted-categorie: subcategorie nodig → "${catTitel(keuze)}" (${idx != null ? bladReden : "eerste"})`);
+      spoor(`Vinted-categorie: subcategorie nodig → "${catTitel(keuze)}" (${idx != null ? bladReden : "eerste"})`);
       const voor = opties.map((e) => (e.textContent || "").trim()).join("|");
       realClickEl(keuze);
       await wachtOpKiezer(inp, voor);
     }
-    return !!(inp.value || "").trim();
+    return rubriekVast(inp);
+  }
+
+  // Het vaste Vinted-pad voor dit artikel, of null als alleen zoeken kan.
+  function vintedPadVoorItem(item, cat, gender) {
+    return (typeof fleecejackPad === "function" && fleecejackPad(cat, item))
+      || (typeof kinderPad === "function" && kinderPad(cat, item))
+      || (typeof textielPad === "function" && textielPad(cat, item))
+      || (typeof keukenPad === "function" && keukenPad(cat, item))
+      || (typeof accessoirePad === "function" && accessoirePad(cat, item))
+      || vintedPathFor(cat, unisexTak(cat, gender, item));
+  }
+
+  // Vinted kent geen unisex: kleding daarvoor gaat naar Men, tenzij de titel dames
+  // zegt. Zonder pad liep "unisex jassen" via zoeken en won de gok uit de foto
+  // (8f91a370: een bodywarmer bij Trench coats).
+  function unisexTak(cat, gender, item) {
+    if (!/^unisex\b/.test(cat || "")) return gender;
+    return /\b(dames|women|womens|vrouwen)\b/i.test(item?.title || "") ? "dames" : "heren";
+  }
+
+  // ACCESSOIRES HEBBEN OOK EEN VAST PAD (07-12-2026). Via zoeken won "Riding hats"
+  // onder Sports van een gewone muts (0b28c1ce). Alleen op de titel; herkennen we
+  // het stuk niet, dan blijft het zoeken (met de takgrens in score).
+  function accessoirePad(cat, item) {
+    if (!/accessoires$/.test(cat || "") || /^(kinderen|jongens|meisjes|baby|peuter)/.test(cat)) return null;
+    let g = (item?.gender || "").toLowerCase().trim();
+    if (/^heren\b/.test(cat)) g = "heren";
+    if (/^dames\b/.test(cat)) g = "dames";
+    if (/^unisex\b/.test(cat) || g === "unisex") g = unisexTak("unisex", g, item);
+    const tak = /^(heren|men)$/.test(g) ? "Men" : /^(dames|women)$/.test(g) ? "Women" : null;
+    if (!tak) return null;
+    const t = (item?.title || "").toLowerCase();
+    const SOORTEN = [
+      [/\b(muts|mutsen|beanie)\b/, ["Hats & caps", "Beanies"]],
+      [/\b(pet|petje|petten|cap|caps)\b/, ["Hats & caps", "Caps"]],
+      [/\b(hoed|hoedje|hat)\b/, ["Hats & caps", "Hats"]],
+      [/\b(sjaal|shawl|scarf)\b/, ["Scarves & shawls"]],
+      [/\b(riem|belt)\b/, ["Belts"]],
+      [/\b(handschoenen|gloves)\b/, ["Gloves"]],
+      [/\b(zonnebril|sunglasses)\b/, ["Sunglasses"]],
+      [/\b(horloge|watch)\b/, ["Watches"]],
+    ];
+    if (tak === "Men") SOORTEN.push([/\b(stropdas|vlinderstrik|tie)\b/, ["Ties & bow ties"]]);
+    const hit = SOORTEN.find(([re]) => re.test(t));
+    return hit ? [tak, "Accessories", ...hit[1]] : null;
+  }
+
+  // Moet de extensie hier zelf kiezen? Bij een vast pad en bij kleding wel: dan mag
+  // Vinteds eigen gok uit de foto nooit ongemerkt meegeplaatst worden.
+  function moetZelfKiezenVinted(item) {
+    const cat = (item.category || "").toLowerCase().trim();
+    const gender = (item.gender || "").toLowerCase().trim();
+    return !!vintedPadVoorItem(item, cat, gender)
+      || /^(heren|dames|unisex|kinderen|jongens|meisjes|tieners|baby|peuter)/.test(cat);
   }
 
   async function walkVintedCategoryPath(item, cat, gender) {
-    let pad = (typeof fleecejackPad === "function" && fleecejackPad(cat, item))
-      || (typeof kinderPad === "function" && kinderPad(cat, item))
-      || (typeof textielPad === "function" && textielPad(cat, item))
-      || (typeof keukenPad === "function" && keukenPad(cat, item)) || vintedPathFor(cat, gender);
+    let pad = vintedPadVoorItem(item, cat, gender);
     if (!pad) return false;
     const kind = pad[0] === "Kids";
     const inp = qs(':is(input,button)[data-testid="catalog-select-dropdown-input"]');
@@ -3814,7 +3897,9 @@
     const titel = (e) => (typeof catEngels === "function" ? catEngels(e) : null)?.titel
       || (e.querySelector('[class*="Cell__title"]')?.textContent || e.textContent || "").trim();
     const klik = async (label) => {
-      const c = cellen().find((e) => titel(e).toLowerCase() === label.toLowerCase());
+      const zoek = () => cellen().find((e) => titel(e).toLowerCase() === label.toLowerCase());
+      let c = zoek();
+      for (const t0 = Date.now(); !c && Date.now() - t0 < 4000;) { await sleep(250); c = zoek(); }
       if (!c) return false;
       const voor = cellen().map((e) => (e.textContent || "").trim()).join("|");
       realClickEl(c);
@@ -3882,7 +3967,7 @@
 
     for (const stap of pad) {
       if (!(await klik(stap))) {
-        clog(`Vinted-categorie: stap "${stap}" niet gevonden — terug naar zoeken`);
+        spoor(`Vinted-categorie: stap "${stap}" niet gevonden (zichtbaar: ${cellen().slice(0, 6).map(titel).join(", ") || "niets"}) — terug naar zoeken`);
         return false;
       }
     }
@@ -3895,7 +3980,7 @@
     // woorden in enkelvoud in plaats van teken voor teken.
     const kaal = (s) => s.toLowerCase().replace(/&/g, " ").split(/[^a-z0-9-]+/)
       .filter(Boolean).map(enkelvoud).join(" ");
-    for (let i = 0; i < (kind ? 4 : 3) && !(inp.value || "").trim() && cellen().length; i++) {
+    for (let i = 0; i < (kind ? 4 : 3) && cellen().length; i++) {
       const opties = cellen();
       const namen = opties.map(titel);
       const idx = kind ? kiesBladKind(namen, tekst) : kiesBlad(namen, tekst);
@@ -3937,12 +4022,13 @@
       await wachtOpKiezer(inp, voor);
     }
 
-    const gekozen = (inp.value || "").trim();
-    if (gekozen) {
-      clog(`Vinted-categorie via de boom: ${pad.join(" > ")} → "${gekozen}"`);
+    if (rubriekVast(inp)) {
+      rubriekVanOns = true;
+      rubriekRoute = "boom";
+      spoor(`Vinted-categorie via de boom: ${pad.join(" > ")} → "${(inp.value || "").trim()}"`);
       return true;
     }
-    clog("Vinted-categorie: boom afgelopen maar niets vastgelegd — terug naar zoeken");
+    spoor("Vinted-categorie: boom afgelopen maar niets vastgelegd — terug naar zoeken");
     return false;
   }
 
@@ -3951,6 +4037,8 @@
     const gender = (item.gender || "").toLowerCase().trim(); // "heren"/"dames" if present
     const inp = qs(':is(input,button)[data-testid="catalog-select-dropdown-input"]');
     if (!inp) return false;
+    rubriekVanOns = false;
+    rubriekRoute = "geen";
     // De boom met regelnummers, zodat een Vinted in elke taal werkt (zie
     // "VINTED IN ELKE TAAL"). Lukt dat niet, dan gaat alles zoals vroeger.
     if (typeof laadCatalogus === "function") await laadCatalogus();
@@ -4164,6 +4252,7 @@
     // Returns -Infinity to HARD-exclude a row (niche sport shoe on a plain sneaker).
     const score = (c) => {
       const t = c.text;
+      if (typeof buitenDeTakVinted === "function" && buitenDeTakVinted(t, cat, gender)) return -Infinity;
       // Kleding hoort nooit bij schoenen of bij sportMATERIAAL. Vinted zet onder
       // "Sports" de spullen (fietsen, ski's, ballen) en heeft daarnaast losse
       // schoenbladen als "Cycling shoes". Een wielrenshirt scoorde daar juist
@@ -4322,7 +4411,28 @@
       // met een volgende laag, dan klikken we door tot Vinted de categorie echt
       // vastlegt — anders weigert het formulier met "Kies een subcategorie".
       await kiesRestSubcategorie(item);
-      return verifyCategory(hints, wantWomen);
+      const gelukt = verifyCategory(hints, wantWomen);
+      rubriekVanOns = rubriekVast(inp);
+      if (rubriekVanOns) rubriekRoute = "zoeken";
+      spoor(`Vinted-categorie via zoeken: "${choice.text.slice(0, 80)}" → ${rubriekVanOns ? `"${(inp.value || "").trim()}"` : "niet vastgelegd"}`);
+      return gelukt;
+    }
+    spoor("Vinted-categorie: zoeken vond geen passende regel");
+    return false;
+  }
+
+  // Een zoekresultaat of voorstel in de verkeerde afdeling is nooit goed.
+  // `tekst` is "blad | Hoofdtak > ... " in het Engels, of de losse regel.
+  function buitenDeTakVinted(tekst, cat, gender) {
+    const pad = tekst.includes(" | ") ? tekst.split(" | ")[1] : "";
+    const tak = (pad.split(/[>›]/)[0] || "").trim();
+    if (!tak) return false;
+    const kind = /^(kinderen|jongens|meisjes|tieners|baby|peuter)/.test(cat);
+    if (tak === "sports" && !/sport|fiets|ski|voetbal|wielren|hardloop|yoga|gym|training/.test(cat)) return true;
+    if (!kind && /^(heren|dames|unisex)\b/.test(cat)) {
+      if (tak === "kids") return true;
+      if (/^heren\b/.test(cat) && tak === "women") return true;
+      if (/^dames\b/.test(cat) && tak === "men") return true;
     }
     return false;
   }
@@ -4352,8 +4462,9 @@
   async function herkansRubriekVinted(item) {
     const cat = (item.category || "").toLowerCase().trim();
     if (Object.prototype.hasOwnProperty.call(V_PAD, cat) && V_PAD[cat] === null) return false;
-    for (let poging = 1; poging <= 2 && !rubriekGekozenVinted(); poging++) {
-      clog(`Vinted-categorie: nog niets gekozen, herkansing ${poging} van 2`);
+    const klaar = () => rubriekVanOns || (rubriekGekozenVinted() && !moetZelfKiezenVinted(item));
+    for (let poging = 1; poging <= 2 && !klaar(); poging++) {
+      spoor(`Vinted-categorie: nog niets gekozen, herkansing ${poging} van 2`);
       await sluitKiezerVinted();
       await sleep(2000);
       await step(`category (herkansing ${poging})`, () => fillCategoryVinted(item));

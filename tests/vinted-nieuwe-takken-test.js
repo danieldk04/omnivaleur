@@ -121,6 +121,7 @@ function sandboxVoor(kiezer) {
     qs: (sel) => kiezer.document.querySelector(sel),
     sleep: async () => {}, clog: () => {},
     realClickEl: (el) => kiezer.klik(el),
+    rubriekVanOns: false, rubriekRoute: "geen", rubriekSpoor: [], 
     bladReden: null, console, BLAD_VOORKEUR: [],
     enkelvoud: (w) => (w.length > 4 && /s$/.test(w) && !/ss$/.test(w) ? w.slice(0, -1) : w),
   };
@@ -130,6 +131,8 @@ function sandboxVoor(kiezer) {
     blokUit(VINTED, "const V_KLEDING = {"),
     functieUit(VINTED, "vintedPathFor"),
     functieUit(VINTED, "kiesBlad"),
+    functieUit(VINTED, "catCellen"),
+    ["wachtOpKiezer", "rubriekVast", "spoor", "vintedPadVoorItem", "unisexTak"].map((n) => functieUit(VINTED, n)).join("\n"),
     functieUit(VINTED, "walkVintedCategoryPath"),
     "globalThis.V_PAD = V_PAD; globalThis.vintedPathFor = vintedPathFor;",
     "globalThis.loop = walkVintedCategoryPath;",

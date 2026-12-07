@@ -6,7 +6,7 @@
 const fs = require("fs");
 const bron = fs.readFileSync(__dirname + "/../extension/content/vinted.js", "utf8");
 const a = bron.indexOf("async function wachtOpKiezer");
-const b = bron.indexOf("// KLIK DOOR TOT ER ECHT EEN CATEGORIE STAAT");
+const b = bron.indexOf('// "ER STAAT IETS IN HET VELD"');
 if (a < 0 || b < 0) { console.log("FOUT: wachtOpKiezer niet gevonden"); process.exit(1); }
 const fnBron = bron.slice(a, b).trim().replace(/\}\s*\/\/[^\n]*$/, "}");
 let mislukt = 0;
@@ -33,5 +33,11 @@ const maak = (staat) => new Function("catCellen", "sleep", `return (${fnBron.rep
   const t2 = Date.now();
   const r3 = await maak()(() => [{ textContent: "x" }], sleep)({ value: "" }, "x", 1500);
   check("geeft op na de maximale tijd", Date.now() - t2 >= 1500 && Date.now() - t2 < 3000);
+  // 4: het veld is al door Vinted gevuld: toch wachten op de volgende laag
+  let l4 = [{ textContent: "x" }];
+  setTimeout(() => { l4 = [{ textContent: "volgende" }]; }, 2000);
+  const t3 = Date.now();
+  await maak()(() => l4, sleep)({ value: "Hoodies" }, "x", 7000);
+  check("een al gevuld veld kort het wachten niet in", Date.now() - t3 >= 2000);
   process.exit(mislukt ? 1 : 0);
 })();

@@ -69,3 +69,9 @@ def test_andere_fouten_en_kanalen_blijven_met_rust():
     assert not J._vinted_rubriek_herkansing(db, "j", _job(action="delete"), {"error": FOUT})
     assert not J._vinted_rubriek_herkansing(db, "j", None, {"error": FOUT})
     assert db.geschreven == []
+
+
+def test_eigen_gok_van_vinted_telt_ook_als_rubriekfout():
+    """07-12: de extensie stopt zelf als Vinteds gok uit de foto bleef staan."""
+    assert jobs._VINTED_RUBRIEK_LEEG.search(
+        "Error: Nothing was published: Vinted filled in its own category from the photos and it could not be changed to yours.")

@@ -6965,7 +6965,11 @@ def _rechtgezette_foutmelding(job: dict | None, body: dict, versie, kansloos: bo
 # verkoper pas dagen later binnen via de Web Store; dit werkt zodra het live staat.
 # Eén extra poging, daarna de gewone foutmelding: een rubriek die echt niet bestaat
 # kost zo hoogstens één keer extra browsertijd.
-_VINTED_RUBRIEK_LEEG = re.compile(r"Not published.{0,400}?Kies een subcategorie", re.I | re.S)
+# De tweede vorm is van de extensie zelf (07-12): Vinteds gok uit de foto bleef
+# staan, dus is er niets geplaatst.
+_VINTED_RUBRIEK_LEEG = re.compile(
+    r"Not published.{0,400}?(Kies een subcategorie|Select a subcategory)"
+    r"|Nothing was published: Vinted filled in its own category", re.I | re.S)
 MAX_HERKANSING_VINTED_RUBRIEK = 1
 
 
