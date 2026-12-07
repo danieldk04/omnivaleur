@@ -59,8 +59,8 @@ def _laad(code=None):
     return mod
 
 
-def _draai(mod, jobs, monkeypatch):
-    tabellen = {"jobs": jobs}
+def _draai(mod, jobs, monkeypatch, listings=()):
+    tabellen = {"jobs": jobs, "listings": list(listings)}
     db = type("Db", (), {"table": lambda self, n: Vraag(tabellen, n)})()
     monkeypatch.setattr(mod, "get_db", lambda: db)
 
@@ -103,3 +103,12 @@ def test_lopende_reeks_duwt_andere_klanten_niet_uit_de_ronde(monkeypatch):
     jobs += [_baan("klaar", "goudlief", status="done", done_at=dag(1)), _baan("ander", "amanda")]
     s = _draai(_laad(), jobs, monkeypatch)
     assert s["ander"] == "error" and s["g0"] == "pending"
+
+
+def test_afmelding_van_een_verkocht_artikel_verloopt_niet(monkeypatch):
+    """07-12-2026: computer vijf dagen uit, verkochte stukken bleven daarna online staan."""
+    jobs = [_baan("verkocht", "g", action="delete"), _baan("gewoon", "g", action="delete"),
+            _baan("oud", "g", action="delete", created_at=dag(40))]
+    verkocht = [{"id": "l", "item_id": "i" + n, "status": "sold"} for n in ("verkocht", "oud")]
+    s = _draai(_laad(), jobs, monkeypatch, verkocht)
+    assert s == {"verkocht": "pending", "gewoon": "error", "oud": "error"}

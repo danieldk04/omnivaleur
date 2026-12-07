@@ -142,6 +142,8 @@ CONTENT_PRICE_JITTER_PCT = 0.02  # +/-2% nudge, rounded to a sane price
 # hooguit uren: hij loopt zodra de computer met de extensie aan staat. Drie dagen
 # is dus geen drukte meer maar een storing.
 VASTGELOPEN_NA_DAGEN = 3
+# Zo lang blijft de afmelding van een verkocht artikel op de computer wachten.
+VERKOCHT_AFMELDEN_DAGEN = 30
 
 # EEN GROTE REEKS DIE GEWOON LOOPT IS GEEN STORING (05-11-2026, Goudlief). Zij zette
 # op 31-10 duizenden plaatsingen klaar; de wachtrij deed er 50 tot 320 per kanaal per
@@ -486,6 +488,16 @@ async def herstel_vastgelopen_werk() -> dict:
             # De reden hoort in 'result'. De tabel heeft geen 'error'-kolom, en
             # daarop schrijven laat deze hele opruimronde stilletjes mislukken.
             nu = datetime.now(timezone.utc)
+            # VERKOCHT BLIJFT VERKOCHT (07-12-2026). Een afmelding van iets dat al
+            # verkocht is verliep na drie dagen met de computer uit, en daarna
+            # probeerde niemand het meer: bij Goudlief stonden stukken die op
+            # 27 en 28-11 in de webshop waren verkocht nog op Marktplaats.
+            if (baan.get("action") == "delete" and baan.get("item_id")
+                    and (baan.get("created_at") or "") > (nu - timedelta(days=VERKOCHT_AFMELDEN_DAGEN)).isoformat()
+                    and (await naast_de_lus(lambda b=baan: db.table("listings").select("id")
+                         .eq("item_id", b["item_id"]).eq("status", "sold")
+                         .limit(1).execute())).data):
+                continue
             wie = baan.get("user_id")
             if wie not in uitleg_per_klant:
                 uitleg_per_klant[wie] = await naast_de_lus(
