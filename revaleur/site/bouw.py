@@ -1387,6 +1387,8 @@ def schrijf(dist, pad, inhoud):
 
 def bouw(dist: Path = SITE / "dist"):
     cat = json.loads((SITE / "data" / "catalogus.json").read_text())
+    # De 3-voor-1 deal bestaat niet bij het afrekenen (Daniel, 07-12-2026): geen pagina, wel doorverwijzen.
+    cat["collecties"] = [c for c in cat["collecties"] if c["handle"] != "1-2-vintage-deal"]
     if dist.exists():
         shutil.rmtree(dist)
     dist.mkdir(parents=True)
@@ -1478,7 +1480,8 @@ def bouw(dist: Path = SITE / "dist"):
     vast = "".join(f"/nl/collections/{van} /nl/collections/{naar} 301\n" for van, naar in nl_col.items())
     vast += ("/pages/data-sharing-opt-out /policies/privacy-policy 301\n/nl/pages/data-sharing-opt-out /nl/policies/privacy-policy 301\n"
              "/account /pages/order-status 302\n/account/* /pages/order-status 302\n/nl/account /nl/pages/order-status 302\n/nl/account/* /nl/pages/order-status 302\n"
-             "/blogs/news.atom /blogs/news 301\n/blogs /blogs/news 301\n/nl/blogs /nl/blogs/news 301\n")
+             "/blogs/news.atom /blogs/news 301\n/blogs /blogs/news 301\n/nl/blogs /nl/blogs/news 301\n"
+             "/collections/1-2-vintage-deal /collections/all 301\n/nl/collections/1-2-vintage-deal /nl/collections/all 301\n")
     (dist / "_redirects").write_text(oud + vast + "/collections/*/products/* /products/:splat 301\n/nl/collections/*/products/* /nl/products/:splat 301\n")
     return len(urls)
 
