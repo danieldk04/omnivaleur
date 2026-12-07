@@ -121,6 +121,7 @@ Per week verandert er één ding. Elke ochtend 09:00 krijgt Daniel een Telegram-
 ### Logboek (uitslagen, door de dagroutine bijgehouden)
 | Datum | Test | Uitslag |
 |---|---|---|
+| 07-12 | Week 1: met de hand tegenover Schedchie (hoodie / vijf euro) | TikTok 0 / 0 weergaven: ook met de hand niets. YouTube 1.238 / 849: beide manieren werken. Instagram 293 / 147 (beide via Schedchie). Oordeel: plaatsen via Schedchie verklaart de 0 op TikTok niet; 1 video per kant, de reeks van 09-15 dec moet dit bevestigen. |
 
 ## 4. Wat Claude overneemt
 Video's maken (dinsdagroutine), ondertitels, beschrijvingen en hashtags, inplannen of als
