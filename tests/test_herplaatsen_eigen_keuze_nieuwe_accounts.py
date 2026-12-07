@@ -87,3 +87,20 @@ def test_merkje_is_niet_van_buiten_te_zetten(db):
 
 def test_onbekende_aanmelddatum_wacht(db):
     assert inst.lees("onbekend")["auto_relist"] is False
+
+
+_ECHTE_AANGEMELD_OP = inst._aangemeld_op
+
+
+def test_auth_stuk_dan_telt_de_abonnementsrij(monkeypatch):
+    class _Abo(_Db):
+        def execute(self):
+            return type("R", (), {"data": [{"created_at": "2026-10-01T10:00:00+00:00"}]})()
+
+    def kapot():
+        raise RuntimeError("User not allowed")
+
+    monkeypatch.setattr(inst, "get_admin_db", kapot)
+    monkeypatch.setattr(inst, "get_db", lambda: _Abo())
+    monkeypatch.setattr(inst, "_AANGEMELD", {})
+    assert _ECHTE_AANGEMELD_OP("x") == datetime(2026, 10, 1, 10, tzinfo=timezone.utc)

@@ -573,20 +573,33 @@ def vinted_slot_uit(inst: dict) -> str:
     return inst.get("slottekst") or ""
 
 
+def _als_tijd(waarde) -> datetime:
+    if isinstance(waarde, str):
+        waarde = datetime.fromisoformat(waarde.replace("Z", "+00:00"))
+    return waarde if waarde.tzinfo else waarde.replace(tzinfo=timezone.utc)
+
+
 def _aangemeld_op(user_id: str) -> datetime | None:
-    """Wanneer dit account is gemaakt; None als dat niet te lezen is."""
-    if user_id not in _AANGEMELD:
+    """Wanneer dit account is gemaakt; None als dat niet te lezen is.
+
+    Twee bronnen, want faalt dit voor iedereen dan staat herplaatsen bij alle oude
+    klanten stil zonder dat iemand het ziet. De abonnementsrij ontstaat bij het eerste
+    bezoek aan het dashboard en is dus nooit ouder dan het account."""
+    if user_id in _AANGEMELD:
+        return _AANGEMELD[user_id]
+    try:
+        waarde = _als_tijd(get_admin_db().auth.admin.get_user_by_id(user_id).user.created_at)
+    except Exception as e:  # noqa: BLE001
+        logger.error("aanmelddatum niet uit Auth gelezen voor %s: %s", user_id, e)
         try:
-            waarde = get_admin_db().auth.admin.get_user_by_id(user_id).user.created_at
-            if isinstance(waarde, str):
-                waarde = datetime.fromisoformat(waarde.replace("Z", "+00:00"))
-            if waarde.tzinfo is None:
-                waarde = waarde.replace(tzinfo=timezone.utc)
-        except Exception as e:  # noqa: BLE001
-            logger.warning("aanmelddatum niet gelezen voor %s: %s", user_id, e)
+            rij = (get_db().table("subscriptions").select("created_at")
+                   .eq("user_id", user_id).limit(1).execute().data or [])
+            waarde = _als_tijd(rij[0]["created_at"])
+        except Exception as e2:  # noqa: BLE001
+            logger.error("aanmelddatum ook niet uit subscriptions voor %s: %s", user_id, e2)
             return None
-        _AANGEMELD[user_id] = waarde
-    return _AANGEMELD[user_id]
+    _AANGEMELD[user_id] = waarde
+    return waarde
 
 
 def _met_herplaatskeuze(user_id: str, inst: dict) -> dict:
