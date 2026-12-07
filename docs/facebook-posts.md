@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 07-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 07-12], Startende Ondernemers, Ambitieuze Ondernemers
+Onderwerp: bedrag met een punt gelezen als komma. Geen introductie, geen merknaam, geen link.
+
+> Klein dingetje waar ik tegenaan liep bij het bouwen. Iemand typt 1.360 in een bedragveld, bedoelt dertienhonderdzestig, en het veld maakt er 1,36 van. Geen foutmelding, niks. Het ziet er gewoon uit als een getal.
+>
+> Sindsdien kijk ik toch anders naar mn eigen lijstjes haha. Een verkeerd totaal valt op, een verkeerd regeltje van 1 euro 36 tussen honderd andere niet per se.
+>
+> Controleren jullie je administratie ergens op, of kom je dit soort dingen pas tegen bij de aangifte?
+
+Check: "bij het bouwen" klopt (bron: bedragveld las duizendtalpunt als komma, lessenbank 12).
+
+## 07-12-2026, cluster FOUNDERS (EN) [KLAAR VOOR 07-12], #BuildInPublic, VibeCoders BuildInPublic
+Onderwerp: partnerlink die verloren gaat bij wisselen van apparaat. Geen link.
+
+> Someone clicks a partner link on their phone, thinks about it for a few days, then signs up on a laptop. The partner gets nothing, and nobody even notices. I hadnt thought about it until a reply under one of my posts pointed it out.
+>
+> So the Omnivaleur signup page now has a partner code field. It only shows when there is no tracked link, and a tracked link still wins. Took less time than I spent worrying about the commission percentage.
+>
+> What did strangers catch in your product that you would never have tested yourself?
+
+Check: gebouwd op 03-12 (jouw antwoord aan mary715 op Indie Hackers).
+
 ## 22-11-2026, cluster RESELLERS (NL) [KLAAR VOOR 22-11], Ebay Resellers & Thrifters, Reseller Community
 Onderwerp: verplichte maat op Vinted bij woontextiel. Geen introductie (die zat in de reseller-post van 20-11), geen merknaam, geen link.
 

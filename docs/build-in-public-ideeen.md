@@ -37,6 +37,7 @@ Niets verzinnen: een cijfer staat hier alleen als het gemeten is, met datum en b
 
 | Datum | Post | Wat is beloofd | Meting die nodig is | Terugkom op | Status |
 |---|---|---|---|---|---|
+| 07-12-2026 | Dag 176, antwoord aan Alex Chiotis | Na de eerste uitbetalingsronde een getal zetten op bij hoeveel terugbetalingen de controle geautomatiseerd wordt | Tijd die de handmatige Stripe-controle kost bij de eerste ronde | 15-02-2027 | Open |
 | 05-12-2026 | Dag 174, vraag van Ilia Pomirchi | Aan Ilia Pomirchi toegezegd (02-12): tellen hoeveel van de huidige gebruikers enig publiek hebben en daarop terugkomen onder de post | meting: Uit klantdata schatten (publiek is niet vastgelegd: eerst nagaan of dat uit data te halen is, anders eerlijk zeggen dat het niet te meten is) |
 | 01-12-2026 | Dag 174, affiliateprogramma | Aan listdraft: de commissieregels voor terugbetalingen, chargebacks en jaarabonnementen (is het 70% van een jaarbetaling in maand één?) opschrijven voordat de eerste creator iets promoot; en bij de volgende mail aan creators vragen of ze liever een snelle piek of een lange staart willen | Regels vastleggen in docs/routines/affiliate-outreach.md (nu alleen: percentage per factuur binnen 85 dagen na eerste betaling, creator_commissie.py); kortingscode naast de link is nog niet gebouwd | 08-12-2026 | Open |
 | 29-11-2026 | Dag 173, Marktplaats-voorwaarden | Aan mohdzaidbro (IH) en Sean Kwon (Facebook #BuildInPublic, 03-12): laten weten wat het Marktplaats-bureau zegt zodra Daniel gebeld heeft, ook of hun tekst onderscheid maakt tussen invulhulp in de browser en headless scraping | Uitkomst van het gesprek met Marktplaats | 06-12-2026 | Open |
@@ -61,6 +62,7 @@ Niets verzinnen: een cijfer staat hier alleen als het gemeten is, met datum en b
 
 | Datum | Van | Idee of vraag | Wat we ermee kunnen | Status |
 |---|---|---|---|---|
+| 07-12-2026 | hiredov (IH, dag 180) | Lopen voorraadaantallen uit elkaar als hetzelfde stuk op meerdere marktplaatsen staat, en hoe zie je dat? | Mogelijk onderwerp voor een update over verkoopcontrole en de tijd tussen verkoop en verwijderen | Beantwoord 07-12 |
 | 06-12-2026 | anthonypatural (IH, dag 176) | Vraag: krijgen partners een account of een link? Advies: server-side filteren per partner, test met ander partner-ID | Beantwoord 06-12: alleen link en partnercode bij aanmelden, geen partneraccount tot het dashboard er is | Beantwoord |
 | 06-12-2026 | xianwenbuilds (IH, dag 176) | Koppel elke commissieregel in het grootboek aan de klantbetaling, na terugbetaling; bij terugboeking zichtbaar welke regel en welke refund | Specificatie per klantbetaling bestaat; hoe een terugboeking op de specificatie komt is nog niet uitgewerkt. Gezien, niet beantwoord (geen vraag) | Idee |
 | 05-12-2026 | Alex Chiotis (IH, dag 176) | Vraag: hoe signaleer je terugbetalingen na uitbetaling, of merk je het pas als een partner vraagt? | Beantwoord 05-12: nog geen signaal, door de 60 dagen nog niets uitbetaald; voor elke uitbetaling terugbetalingen in Stripe nalopen, automatiseren als het er meer worden | Beantwoord |
