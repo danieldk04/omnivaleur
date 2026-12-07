@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=df40c50b36"></script>
+<script src="/i18n.js?v=b1cb697ea3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -2733,7 +2733,7 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
               <div id="billing-wissel-knoppen"></div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-              <button onclick="openPortal()" class="btn btn-primary" style="flex:1;justify-content:center;min-width:180px">Manage subscription →</button>
+              <button id="billing-beheer" onclick="openPortal()" class="btn btn-primary" style="display:flex;flex:1;justify-content:center;min-width:180px">Manage subscription →</button>
             </div>
             <div style="padding:10px 12px;background:#f8fafd;border-radius:8px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px">
               <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
@@ -5499,6 +5499,11 @@ function renderPlanKeuze(data) {
   const prijs = document.getElementById('billing-price-value');
   if (prijs) prijs.textContent = (isLight || huidig === 'pro') ? (isLight ? '€9.99 / month incl. VAT' : '€19.99 / month excl. VAT') : (PLAN_PRIJZEN[huidig][0] + ' / month excl. VAT');
   renderPlanWissel(data, huidig);
+  if (data && data.status === 'complimentary') {
+    if (prijs) prijs.textContent = 'Free';
+    const wissel = document.getElementById('billing-wissel');
+    if (wissel) wissel.style.display = 'none';
+  }
   const box = document.getElementById('billing-light-box');
   if (box) box.style.display = isLight ? 'block' : 'none';
   if (isLight) {
@@ -5602,7 +5607,22 @@ function renderBilling(data) {
   const graceBlock = data.access_allowed === false;
   renderPromo(data.promo);
 
-  if (status === 'active' && graceBlock) {
+  const beheerKnop = document.getElementById('billing-beheer');
+  if (beheerKnop) beheerKnop.style.display = status === 'complimentary' ? 'none' : 'flex';
+
+  if (status === 'complimentary') {
+    // Gratis toegang zonder einddatum (creators en partners). Zonder deze tak
+    // viel de status in "proef verlopen" en ging het account op slot (Janina 06-12).
+    hidePaywall();
+    upgradeCard.style.display = 'none';
+    activeCard.style.display  = 'block';
+    document.getElementById('billing-active-detail').textContent = 'Free access, no end date. There is nothing to pay.';
+    document.getElementById('billing-next-date').textContent = '—';
+    document.getElementById('billing-status-badge').textContent = 'Active';
+    document.getElementById('billing-status-badge').className = 'status-pill active';
+    document.getElementById('nav-prijs-label').textContent = 'Account';
+
+  } else if (status === 'active' && graceBlock) {
     // De server zegt "actief" maar weigert toegang: er hangt geen geldige
     // betaling aan deze rij. Zonder deze tak zag zo'n account een groen
     // "Active"-kaartje terwijl elke knop in de app een 402 opleverde.
