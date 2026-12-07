@@ -3789,7 +3789,8 @@ def _peil_aflopende_2dehands() -> int:
             continue
         uid = hb["user_id"]
         try:
-            if not _lees_instellingen(uid).get("auto_relist", True) or not _mag_nog_werken(uid):
+            inst = _lees_instellingen(uid)
+            if not inst.get("verlengen_aan", inst.get("auto_relist", True)) or not _mag_nog_werken(uid):
                 continue
             if (db.table("jobs").select("id").eq("user_id", uid).eq("platform", "2dehands")
                     .eq("action", "extend").gte("created_at", vandaag).limit(1).execute().data):
@@ -3887,7 +3888,8 @@ async def extend_expiring_2dehands():
 
     def auto_aan(uid: str) -> bool:
         if uid not in _auto_aan:
-            _auto_aan[uid] = bool(_lees_instellingen(uid).get("auto_relist", True))
+            inst = _lees_instellingen(uid)
+            _auto_aan[uid] = bool(inst.get("verlengen_aan", inst.get("auto_relist", True)))
         return _auto_aan[uid]
 
     _mag2: dict[str, bool] = {}

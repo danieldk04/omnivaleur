@@ -15,8 +15,9 @@ mag nooit tot een waarde leiden die zijn account in gevaar brengt.
 from __future__ import annotations
 
 import logging
+from datetime import datetime, timezone
 
-from backend.database import get_db, fetch_all
+from backend.database import get_admin_db, get_db, fetch_all
 
 logger = logging.getLogger(__name__)
 
@@ -332,6 +333,18 @@ VASTE_FOTOS = "vaste_fotos"
 VASTE_FOTOS_MAX = 3
 KANALEN_UIT_GELDIG = ("marktplaats", "2dehands", "vinted", "facebook")
 
+# AUTOMATISCH HERPLAATSEN IS BIJ NIEUWE ACCOUNTS EEN EIGEN KEUZE (07-12-2026, Daniel).
+# Bij spieddy stond 12 uur na aanmelding een geïmporteerde advertentie van twee maanden
+# oud klaar om weg te halen en opnieuw te plaatsen, zonder dat hij iets had gekozen.
+# Accounts vanaf EIGEN_KEUZE_VANAF herplaatsen pas als ze de schakelaar zelf omzetten;
+# oudere accounts houden het oude gedrag (aan). De opgeslagen waarde zegt niets over een
+# keuze, want elke opslag schrijft alle standaardwaarden mee: daarom het aparte merkje.
+# Gratis verlengen op 2dehands haalt niets weg en blijft aan (`verlengen_aan`).
+AUTO_RELIST_GEKOZEN = "auto_relist_gekozen"
+VERLENGEN_AAN = "verlengen_aan"
+EIGEN_KEUZE_VANAF = datetime(2026, 12, 6, tzinfo=timezone.utc)
+_AANGEMELD: dict[str, datetime] = {}
+
 STANDAARD = {"relist_dagen": RELIST_DAGEN_STANDAARD, KANALEN_UIT: [], "vinted_groepen": [],
              "auto_relist": True, VASTE_FOTOS: [], RELIST_MOMENT: None, "vinted_herplaatsen": False, VINTED_MODUS: "extensie", VERKOOPVRAAG: True, WEBSHOP_MET_RUST: False, VERZENDING_2DH_WOORDEN: [],
              VERZENDING_2DH_BRIEF_ONDER: 0, VERZENDING_2DH_MODUS: "standaard",
@@ -364,6 +377,8 @@ def _schoon(rauw: dict | None) -> dict:
     # listen op marktplaats" is een terechte klacht als je die knop niet hebt.
     if "auto_relist" in rauw:
         uit["auto_relist"] = bool(rauw.get("auto_relist"))
+    if rauw.get(AUTO_RELIST_GEKOZEN) is True:
+        uit[AUTO_RELIST_GEKOZEN] = True
     uit[RELIST_MOMENT] = schoon_moment(rauw.get(RELIST_MOMENT))
     # Vinted verbiedt sinds 05-10-2026 (voorwaarden par. 6) externe software en
     # het herhaaldelijk verwijderen en opnieuw plaatsen van hetzelfde artikel.
@@ -558,27 +573,68 @@ def vinted_slot_uit(inst: dict) -> str:
     return inst.get("slottekst") or ""
 
 
+def _aangemeld_op(user_id: str) -> datetime | None:
+    """Wanneer dit account is gemaakt; None als dat niet te lezen is."""
+    if user_id not in _AANGEMELD:
+        try:
+            waarde = get_admin_db().auth.admin.get_user_by_id(user_id).user.created_at
+            if isinstance(waarde, str):
+                waarde = datetime.fromisoformat(waarde.replace("Z", "+00:00"))
+            if waarde.tzinfo is None:
+                waarde = waarde.replace(tzinfo=timezone.utc)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("aanmelddatum niet gelezen voor %s: %s", user_id, e)
+            return None
+        _AANGEMELD[user_id] = waarde
+    return _AANGEMELD[user_id]
+
+
+def _met_herplaatskeuze(user_id: str, inst: dict) -> dict:
+    """Wat herplaatsen voor deze verkoper werkelijk doet. Zie AUTO_RELIST_GEKOZEN.
+
+    Is de aanmelddatum niet te lezen, dan wachten we: een ronde later herplaatsen kost
+    niets, een advertentie weghalen waar niemand om vroeg is niet terug te draaien."""
+    uit = dict(inst)
+    uit[VERLENGEN_AAN] = bool(inst.get("auto_relist", True))
+    if not inst.get(AUTO_RELIST_GEKOZEN):
+        aangemeld = _aangemeld_op(user_id)
+        if aangemeld is None or aangemeld >= EIGEN_KEUZE_VANAF:
+            uit["auto_relist"] = False
+    return uit
+
+
+def _opgeslagen(user_id: str) -> dict | None:
+    rij = (get_db().table("platform_credentials").select("extra_data")
+           .eq("user_id", user_id).eq("platform", RIJ).limit(1).execute().data or [])
+    return rij[0].get("extra_data") if rij else None
+
+
 def lees(user_id: str) -> dict:
     """De instellingen van één verkoper, altijd compleet en altijd binnen bereik."""
     try:
-        rij = (get_db().table("platform_credentials").select("extra_data")
-               .eq("user_id", user_id).eq("platform", RIJ).limit(1).execute().data or [])
+        rauw = _opgeslagen(user_id)
     except Exception as e:  # noqa: BLE001 — een instelling mag nooit een pagina slopen
         logger.warning("instellingen niet gelezen voor %s: %s", user_id, e)
-        return dict(STANDAARD)
-    return _schoon(rij[0].get("extra_data") if rij else None)
+        return _met_herplaatskeuze(user_id, dict(STANDAARD))
+    return _met_herplaatskeuze(user_id, _schoon(rauw))
 
 
 def schrijf(user_id: str, wijziging: dict) -> dict:
     """Instellingen bijwerken. Geeft terug wat er daadwerkelijk is opgeslagen,
     zodat het scherm de begrensde waarde toont en niet wat er is ingetikt."""
-    nieuw = _schoon({**lees(user_id), **(wijziging or {})})
+    wijziging = dict(wijziging or {})
+    wijziging.pop(AUTO_RELIST_GEKOZEN, None)
+    if "auto_relist" in wijziging:
+        wijziging[AUTO_RELIST_GEKOZEN] = True
+    # Van wat er OPGESLAGEN staat uitgaan, niet van `lees`: anders zou een opslag
+    # van iets anders de afgeleide "uit" als vaste waarde wegschrijven.
+    nieuw = _schoon({**_schoon(_opgeslagen(user_id)), **wijziging})
     db = get_db()
     db.table("platform_credentials").upsert(
         {"user_id": user_id, "platform": RIJ, "extra_data": nieuw},
         on_conflict="user_id,platform",
     ).execute()
-    return nieuw
+    return _met_herplaatskeuze(user_id, nieuw)
 
 
 VINTED_HERPLAATSEN_UIT = (

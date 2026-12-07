@@ -20929,3 +20929,9 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Gezien: bij spieddy zette automatisch herplaatsen (standaard aan) 12 uur na aanmelding een geïmporteerde advertentie van 08-10 klaar om weg te halen en opnieuw te plaatsen, zonder dat de klant iets koos. Werkt zoals gebouwd; op de te-bouwen-lijst als Overwegen.
 - Tempo (maandag): VOOR n=42, live binnen 24u 33%, binnen 72u 33%; NA n=15, binnen 24u 29% (4/14), binnen 72u 67% (8/12). Kleine aantallen.
 - Geen codewijziging.
+
+## 07-12-2026: automatisch herplaatsen bij nieuwe accounts is een eigen keuze (Daniel: "Ja, bouw dat", Claude)
+- Accounts vanaf 06-12-2026 herplaatsen pas nadat de klant de schakelaar zelf omzet. Merkje `auto_relist_gekozen`, want elke opslag schrijft de standaardwaarden mee. Aanmelddatum uit Supabase Auth; niet te lezen = niet herplaatsen.
+- Oudere accounts: niets veranderd. Gratis verlengen op 2dehands blijft aan tot iemand de schakelaar uitzet.
+- De al klaarstaande herplaatsing van spieddy (35e26f72) is niet aangeraakt, die stond in de mail van vandaag aangekondigd.
+- Dashboard- en sitetekst aangepast ("als je het aanzet"). Proef: tests/test_herplaatsen_eigen_keuze_nieuwe_accounts.py. De 17 andere rode proeven in de volle reeks waren al rood op de oude code.

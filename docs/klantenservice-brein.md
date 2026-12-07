@@ -502,6 +502,9 @@ Contact:
   verversen kan ook, onder Verversen: op Marktplaats hooguit 3 per dag, en
   dezelfde advertentie eens per 21 dagen. Een vast aantal per dag kan de klant
   nog niet zelf instellen.
+- Accounts die vanaf 06-12-2026 zijn gemaakt: automatisch herplaatsen staat uit tot de
+  klant het zelf aanzet (Voorkeuren, Automatisch herplaatsen op Marktplaats). Oudere
+  accounts houden het zoals ze het hadden. Gratis verlengen op 2dehands blijft aan.
 - Is een advertentie na herplaatsen van Marktplaats verdwenen (weggehaald, niet
   teruggekomen)? Op 29-09-2026 gebeurde dat 3 keer bij Zilverwebsite: de foto's
   stonden alleen bij Marktplaats en waren niet meer te downloaden. Sinds die
