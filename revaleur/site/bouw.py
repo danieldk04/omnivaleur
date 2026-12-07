@@ -485,11 +485,9 @@ def kop(taal, pad, cat):
                  for g in GENDER_LABEL if gtel[g])
     anders = ("/" + pad.lstrip("/")) if pad != "/" else "/"
     en_href, nl_href = anders, "/nl" + (anders if anders != "/" else "")
-    deal = cols.get("1-2-vintage-deal")
-    dealtekst = "€100 mystery 3-voor-1 flash deal, eindigt zondag" if taal == "nl" else "€100 bonus mystery 3-for-1 flash deal, ends Sunday"
-    regels = [dealtekst, t("Free shipping to NL & BE"), t("100% authentic or 200% money-back"), "★ " + score_tekst(taal)]
+    regels = [t("Free shipping to NL & BE"), t("100% authentic or 200% money-back"), "★ " + score_tekst(taal)]
     loop = "".join(f"<span>{esc(r)}</span>" for r in regels) * 2
-    band = (f'<div class="band"><a href="{p}/collections/1-2-vintage-deal">' if deal else '<div class="band"><a>') + f'<div class="loop" aria-hidden="true">{loop}</div><span class="sr">{esc(dealtekst)}</span></a></div>'
+    band = f'<div class="band"><a href="{p}/collections/all"><div class="loop" aria-hidden="true">{loop}</div><span class="sr">{esc(regels[0])}</span></a></div>'
     taal_links = (f'<span class="taal" aria-label="{esc(t("Language"))}"><a href="{en_href}" hreflang="en" class="{"huidig" if taal=="en" else ""}">EN</a>'
                   f'<a href="{nl_href}" hreflang="nl" class="{"huidig" if taal=="nl" else ""}">NL</a></span>')
     zoek = (f'<div class="zoek" id="zoek" role="dialog" aria-label="{esc(t("Search"))}"><div class="paneel"><div class="wrap">'
