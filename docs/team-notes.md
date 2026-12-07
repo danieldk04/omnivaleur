@@ -20892,3 +20892,11 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Niet gedraaid: Chrome draait, maar Claude in Chrome is niet verbonden (list_connected_browsers leeg, ook na enkele minuten). Geen formulierproef op Vinted, Marktplaats of 2dehands, geen uitslag bewaard; laatste volledige uitslag 03-12. Gemeld via escaleren.py (sleutel login-chrome).
 - Noodcontrole, alleen lezen (jobs, create, laatste 24 uur): Vinted 33 gelukt / 4 fout, Marktplaats 160 / 5, 2dehands 83 / 0. Geen teken dat een formulier stuk is, maar dit ziet een nieuwe maat of rubriek niet.
 - Gezien, niet van deze taak: 1x HTTP 500 op POST /api/jobs/{id}/complete (06-12 21:03, duplicate key listings_item_platform_advert_unique). Als losse taak voorgesteld.
+
+## 07-12-2026: kennisoverdracht (Claude, geplande taak)
+- Overdracht bijgewerkt (server ae75722f, extensie 1.0.439), bijlagen gelijk aan de bronnen.
+- Bottoken van de kwartaalcheck-bot stond sinds 22-11 in de openbare repo (bijlagenkopie van telegram.env). Kopie verwijderd en uitgesloten in .gitignore; historie niet herschreven, token moet Daniel intrekken.
+
+## 07-12-2026: leadgen aanvullen (Claude, geplande taak)
+- Wachtrij voor: 70, na: 70. Genoeg leads (drempel 40), dus niets opgehaald en geen extra bron nodig.
+- Koude-mailronde: er draait er nu een (workflow_dispatch 07-12 14:44 UTC), de vorige schedule-runs 06-12 slaagden. Tussen ongeveer 00:15 en 14:44 UTC op 07-12 staat geen run in de lijst; geen extra seintje gegeven omdat de ronde al loopt.
