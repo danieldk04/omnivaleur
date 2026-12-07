@@ -1182,7 +1182,7 @@
       "pillar": "B",
       "format": "strategy",
       "slug": "how-to-crosslist-from-woocommerce-to-vinted-and-2dehands-automatically",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "hoe-crosslist-je-automatisch-van-woocommerce-naar-vinted-en-2dehands",
       "priority": 127
     },
@@ -2413,6 +2413,16 @@
       "action": "created",
       "url_path": "/reseller-tools/do-i-need-to-register-as-a-business-to-sell-on-marktplaats-and-ebay-in-the-netherlands",
       "published_at": "2026-12-05T16:47:10.106530+00:00"
+    },
+    {
+      "keyword": "how to crosslist from WooCommerce to Vinted and 2dehands automatically",
+      "slug": "how-to-crosslist-from-woocommerce-to-vinted-and-2dehands-automatically",
+      "region": "nl",
+      "pillar": "B",
+      "format": "strategy",
+      "action": "created",
+      "url_path": "/reseller-tools/how-to-crosslist-from-woocommerce-to-vinted-and-2dehands-automatically",
+      "published_at": "2026-12-07T21:16:30.158115+00:00"
     }
   ]
 }
