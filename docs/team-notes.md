@@ -20901,3 +20901,10 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Wachtrij voor: 70, na: 70. Genoeg leads (drempel 40), dus niets opgehaald en geen extra bron nodig.
 - Koude-mailronde: er draait er nu een (workflow_dispatch 07-12 14:44 UTC), de vorige schedule-runs 06-12 slaagden. Tussen ongeveer 00:15 en 14:44 UTC op 07-12 staat geen run in de lijst; geen extra seintje gegeven omdat de ronde al loopt.
 - Kennisbank stond sinds 25-11 leeg door een vast pad naar de oude Mac in export_kennisbank.py. Hersteld (430 lessen, 0 kwijt t.o.v. 23-11); script vult nu alleen aan.
+
+## 07-12-2026: Revaleur-sitecheck (Claude, geplande taak)
+- Gezond: pagina's 200 binnen 1,1 s, www 301, API ok, checkout geeft Stripe-link (niet betaald; reservering sku 1390 verloopt vanzelf) en 409 bij verkocht, 278 beschikbaar = zoekindex = sitemap = feed, 278 hoofdfoto's en 87 steekproeffoto's goed, mobiel 390 px zonder overloop, Stripe-webhook aan, 0 bestellingen en retouren, 0 verkocht elders, 0 zonder Omnivaleur-rij. Railway Hobby (verbruik wordt gefactureerd, raming $13,05), foto's ±1 GB van 10 GB.
+- GEVONDEN: de balk "€100 mystery 3-voor-1 flash deal, eindigt zondag" staat vast in `revaleur/site/bouw.py:489` (ook op maandag). In de afrekencode zit geen korting of bundel: 3 stuks uit die collectie kosten de volle prijs. Niet aangepast, vraag aan Daniel (escalatie `revaleur-dealbalk`).
+- Klein: sku IMP-C2D18358 (blauwe RL half zip XL) staat op verborgen in de winkel (sinds 04-12), terwijl Omnivaleur de Revaleur-rij op actief heeft en het stuk nog op Vinted staat. Niet aangepast.
+- Niet gemeten: R2- en beeldbewerkingsverbruik (Cloudflare in Chrome uitgelogd, escalatie `login-cloudflare`). Aandachtspunt: de site vraagt per foto 2 formaten (±4.700 mogelijk) tegenover volgens mijn kennis 5.000 gratis bewerkingen per maand; die grens is niet nagezocht.
+- Claude in Chrome was om ±15:00 UTC wel verbonden (de platformcontrole van vanochtend kon dus opnieuw).
