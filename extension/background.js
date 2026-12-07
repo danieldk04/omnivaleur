@@ -4392,14 +4392,27 @@ async function vintedCatalogus(origin, taal) {
     const s = await chrome.storage.session.get(sleutel);
     if (vers(s[sleutel])) { _vintedCatalogusGeheugen.set(sleutel, s[sleutel]); return s[sleutel].boom; }
   } catch (_) {}
-  const stop = new AbortController();
-  const klok = setTimeout(() => stop.abort(), 12000);
+  // Eén mislukte poging mag de rubriek niet kosten (07-12-2026, Toon: "categorieboom
+  // niet op te halen", daarna matchte geen enkele Engelse stap op zijn Nederlandse
+  // Vinted en bleef de rubriek leeg). Eerst zonder koekjes, dan met, elk met een
+  // eigen klok.
+  let d = null;
+  for (const credentials of ["omit", "include", "omit"]) {
+    const stop = new AbortController();
+    const klok = setTimeout(() => stop.abort(), 9000);
+    try {
+      const r = await fetch(`${origin}/api/v2/item_upload/catalogs?locale=${taal}`, {
+        credentials, headers: { Accept: "application/json" }, signal: stop.signal,
+      });
+      if (r.ok) { d = await r.json(); if (d && d.catalogs && d.catalogs.length) break; d = null; }
+    } catch (e) {
+      console.warn("[Omnivaleur] Vinted-catalogus niet op te halen:", e?.message || e);
+    } finally {
+      clearTimeout(klok);
+    }
+  }
   try {
-    const r = await fetch(`${origin}/api/v2/item_upload/catalogs?locale=${taal}`, {
-      credentials: "omit", headers: { Accept: "application/json" }, signal: stop.signal,
-    });
-    if (!r.ok) return null;
-    const d = await r.json();
+    if (!d) return null;
     const boom = {};
     const loop = (lijst, ouder) => {
       for (const c of lijst || []) {
@@ -4415,8 +4428,6 @@ async function vintedCatalogus(origin, taal) {
   } catch (e) {
     console.warn("[Omnivaleur] Vinted-catalogus niet op te halen:", e?.message || e);
     return null;
-  } finally {
-    clearTimeout(klok);
   }
 }
 

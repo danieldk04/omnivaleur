@@ -3553,13 +3553,37 @@
       } catch (_) { klaar(null); }
     });
   }
+  // Terugval als de achtergrond de boom niet krijgt: vanaf de pagina zelf, met de
+  // koekjes van de ingelogde gebruiker.
+  async function _vraagCatalogusVanPagina(taal) {
+    try {
+      const r = await fetch(`${location.origin}/api/v2/item_upload/catalogs?locale=${taal}`,
+        { credentials: "include", headers: { Accept: "application/json" } });
+      if (!r.ok) return null;
+      const d = await r.json();
+      const boom = {};
+      const loop = (lijst, ouder) => {
+        for (const c of lijst || []) {
+          if (c && c.id != null) { boom[c.id] = [String(c.title || ""), ouder]; loop(c.catalogs, c.id); }
+        }
+      };
+      loop(d && d.catalogs, 0);
+      return Object.keys(boom).length >= 100 ? boom : null;
+    } catch (_) { return null; }
+  }
   async function laadCatalogus() {
     if (_catEn) return true;
     const taal = (String(document.documentElement.lang || "en").split("-")[0] || "en").toLowerCase();
-    const [en, lok] = await Promise.race([
+    let [en, lok] = await Promise.race([
       Promise.all([_vraagCatalogus("en"), taal === "en" ? null : _vraagCatalogus(taal)]),
       sleep(15000).then(() => [null, null]),
     ]);
+    if (!en || (taal !== "en" && !lok)) {
+      // Ontbreekt er een van de twee, dan klopt de vertaling niet: opnieuw, nu vanaf de pagina.
+      const en2 = en || await _vraagCatalogusVanPagina("en");
+      const lok2 = taal === "en" ? null : (lok || await _vraagCatalogusVanPagina(taal));
+      if (en2 && (taal === "en" || lok2)) { en = en2; lok = lok2; }
+    }
     if (!en) {
       clog("Vinted-categorie: categorieboom niet op te halen, alleen de zichtbare tekst");
       return false;
