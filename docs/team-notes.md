@@ -20908,3 +20908,4 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Klein: sku IMP-C2D18358 (blauwe RL half zip XL) staat op verborgen in de winkel (sinds 04-12), terwijl Omnivaleur de Revaleur-rij op actief heeft en het stuk nog op Vinted staat. Niet aangepast.
 - Niet gemeten: R2- en beeldbewerkingsverbruik (Cloudflare in Chrome uitgelogd, escalatie `login-cloudflare`). Aandachtspunt: de site vraagt per foto 2 formaten (±4.700 mogelijk) tegenover volgens mijn kennis 5.000 gratis bewerkingen per maand; die grens is niet nagezocht.
 - Claude in Chrome was om ±15:00 UTC wel verbonden (de platformcontrole van vanochtend kon dus opnieuw).
+- 07-12 (later, Daniel: "Ja, haal weg"): dealtekst uit de rode balk gehaald (`revaleur/site/bouw.py`), balk linkt nu naar alle stukken; gesynct en live nagekeken op / , /nl en /collections/all. De collectiepagina `/collections/1-2-vintage-deal` bestaat nog met "3-FOR-1 FLASH DEAL" als titel (niet aangepast).
