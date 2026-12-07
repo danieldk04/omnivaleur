@@ -531,7 +531,7 @@ def kop(taal, pad, cat):
 def voet(taal):
     t = Tx(taal)
     p = pre(taal)
-    soc = (("ig", "https://www.instagram.com/revaleur_official/", "Instagram"), ("tt", "https://www.tiktok.com/@revaleur", "TikTok"),
+    soc = (("ig", "https://www.instagram.com/revaleurshop/", "Instagram"), ("tt", "https://www.tiktok.com/@revaleurshop", "TikTok"),
            ("yt", "https://www.youtube.com/@revaleur", "YouTube"), ("pi", "https://nl.pinterest.com/revaleur/", "Pinterest"))
     return ('</main>'
             f'<footer><div class="wrap"><div class="boven"><div><a class="logo" href="{p or "/"}"><img src="/assets/logo-goud.png" alt="Revaleur" width="118" height="81" loading="lazy"></a>'
@@ -567,8 +567,8 @@ def toestemming_sjabloon(taal):
 
 
 ORGANISATIE = {"@context": "https://schema.org", "@type": "Organization", "name": "Revaleur", "url": DOMEIN + "/",
-               "logo": LOGO_OG, "email": MAIL, "sameAs": ["https://www.instagram.com/revaleur_official/", "https://www.youtube.com/@revaleur",
-                                                         "https://www.tiktok.com/@revaleur", "https://nl.pinterest.com/Revaleur/"]}
+               "logo": LOGO_OG, "email": MAIL, "sameAs": ["https://www.instagram.com/revaleurshop/", "https://www.youtube.com/@revaleur",
+                                                         "https://www.tiktok.com/@revaleurshop", "https://nl.pinterest.com/Revaleur/"]}
 
 
 def _ld(obj):
