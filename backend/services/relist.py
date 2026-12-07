@@ -909,6 +909,43 @@ def _update_listing_refresh_state(db, listing_id: str, fields: dict) -> None:
             raise
 
 
+def _bekende_rubriek(db, item_id: str, platform: str, categorie) -> tuple[dict, bool]:
+    """De rubriek van de laatste geslaagde plaatsing die er een meekreeg, plus of
+    de allerlaatste herplaatsing zonder uitging (dus met onze geraden rubriek).
+
+    WAAROM (07-12-2026): weigert Marktplaats onze server (403, dan 15 minuten
+    stil), dan kreeg elke herplaatsing in dat venster geen rubriek mee. Van 108
+    nagekeken stonden er 16 daarna ergens anders (vogelboek van Natuur naar
+    Boeken en Bijbels). Wat we de vorige keer meestuurden weten we zelf al.
+    Alleen als onze eigen categorie sindsdien niet veranderd is.
+    """
+    try:
+        rijen = (db.table("jobs")
+                 .select("created_at,payload->mp_category,payload->category,"
+                         "payload->_vervangt_listing_id")
+                 .eq("item_id", item_id).eq("platform", platform)
+                 .eq("action", "create").eq("status", "done")
+                 .order("created_at", desc=True).limit(10).execute().data or [])
+    except Exception as e:  # noqa: BLE001 -- een herplaatsing mag hier nooit op stuklopen
+        logger.warning("[relist] eerdere rubriek niet gelezen voor %s: %s", item_id, e)
+        return {}, False
+    if not rijen:
+        return {}, False
+    geraden = bool(rijen[0].get("_vervangt_listing_id")) and not rijen[0].get("mp_category")
+    nu = str(categorie or "").strip().lower()
+    from backend.api.jobs import _rubriek_past_niet_bij_accessoire
+    for r in rijen:
+        mc = r.get("mp_category") or {}
+        if not (mc.get("l1") and mc.get("l2")):
+            continue
+        if str(r.get("category") or "").strip().lower() != nu:
+            break
+        if _rubriek_past_niet_bij_accessoire(categorie, mc):
+            break
+        return dict(mc), geraden
+    return {}, geraden
+
+
 async def refresh_listing(item_id: str, platform: str, user_id: str, strategy: str,
                           new_price: float | None = None,
                           eigen_quotum: bool = False,
@@ -1229,6 +1266,13 @@ async def refresh_listing(item_id: str, platform: str, user_id: str, strategy: s
                 if (alsnog.get("mp_category") or {}).get("l1"):
                     kenmerken = alsnog
             mp_cat = kenmerken.get("mp_category") or {}
+            # Niet gelezen, of de vorige herplaatsing ging met een geraden
+            # rubriek de deur uit (dan zegt de huidige pagina de verkeerde):
+            # de rubriek die we eerder al meestuurden. Zie _bekende_rubriek.
+            eerder, vorige_geraden = await naast_de_lus(lambda: _bekende_rubriek(
+                db, item_id, platform, create_payload.get("category")))
+            if eerder and (vorige_geraden or not mp_cat):
+                mp_cat = eerder
             if mp_cat:
                 create_payload["mp_category"] = mp_cat
                 logger.info("[relist] item %s komt terug in zijn eigen categorie: %s",
