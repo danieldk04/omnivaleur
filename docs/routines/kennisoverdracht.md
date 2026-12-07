@@ -50,7 +50,8 @@ pagina die klopt "op dit moment". Deze routine houdt hem 1 op 1 gelijk aan de we
    kopieer opnieuw wat veranderde en zet nieuwe of verwijderde geplande taken, LaunchAgents en chats in de
    laatste sectie van overdracht.md. Bronnen: `~/.claude/scheduled-tasks/*/SKILL.md`, `~/Library/LaunchAgents/com.omnivaleur.*`,
    `~/Library/Application Support/omnivaleur/*.sh`, `data/social/{ronde-prompt.txt,lessen.md,voorbeelden.md,groepen.json}`,
-   `/Users/Danie/CLAUDE.md`. Controleer eerst op sleutelpatronen (sk-, sb_secret_, eyJ, AIza) en nieuwe klantadressen.
+   `/Users/Danie/CLAUDE.md`. Controleer eerst op sleutelpatronen (sk-, sb_secret_, eyJ, AIza, Telegram-token cijfers:AA) en nieuwe klantadressen.
+   De repo is openbaar: kopieer nooit een .env of een hele skillmap, alleen .md-bestanden en scripts.
    Draai ook `python3 scripts/export_kennisbank.py` (schrijft kennisbank.md en kennisbank-overig.md) en `git add` beide.
 
 ## Regels

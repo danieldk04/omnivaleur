@@ -30,3 +30,6 @@ data/revaleur-inventaris/
 
 # Escalatie: wachtrij, hartslagen en gesprekken (lokaal)
 data/escalaties/
+
+# Nooit sleutelbestanden in de bijlagen (07-12-2026: bottoken stond openbaar)
+docs/bijlagen-buiten-git/**/*.env

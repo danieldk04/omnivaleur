@@ -20900,3 +20900,4 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 ## 07-12-2026: leadgen aanvullen (Claude, geplande taak)
 - Wachtrij voor: 70, na: 70. Genoeg leads (drempel 40), dus niets opgehaald en geen extra bron nodig.
 - Koude-mailronde: er draait er nu een (workflow_dispatch 07-12 14:44 UTC), de vorige schedule-runs 06-12 slaagden. Tussen ongeveer 00:15 en 14:44 UTC op 07-12 staat geen run in de lijst; geen extra seintje gegeven omdat de ronde al loopt.
+- Kennisbank stond sinds 25-11 leeg door een vast pad naar de oude Mac in export_kennisbank.py. Hersteld (430 lessen, 0 kwijt t.o.v. 23-11); script vult nu alleen aan.
