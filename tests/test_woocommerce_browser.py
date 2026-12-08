@@ -259,8 +259,8 @@ def test_webhook_aanmaken_en_weer_aanzetten(monkeypatch):
     monkeypatch.setattr(database, "naast_de_lus", naast)
     uit = _met_browser("u1", winkel, lambda: wb.zorg_voor_webhook(db, "u1"))
     extra = db.t["platform_credentials"][0]["extra_data"]
-    assert "aangemaakt" in uit and len(winkel.webhooks) == 2
-    assert {h["topic"] for h in winkel.webhooks} == {"order.created", "order.updated"}
+    assert "aangemaakt" in uit and len(winkel.webhooks) == 4
+    assert {h["topic"] for h in winkel.webhooks} == set(wb.WEBHOOK_TOPICS)
     assert all(h["delivery_url"] == wb.webhook_url(extra["webhook_token"]) for h in winkel.webhooks)
     assert all(h["secret"] == extra["webhook_geheim"] for h in winkel.webhooks)
 
@@ -268,7 +268,7 @@ def test_webhook_aanmaken_en_weer_aanzetten(monkeypatch):
     winkel.webhooks[1]["status"] = "disabled"
     uit = _met_browser("u1", winkel, lambda: wb.zorg_voor_webhook(db, "u1"))
     assert "weer aangezet" in uit and winkel.webhooks[1]["status"] == "active"
-    assert len(winkel.webhooks) == 2
+    assert len(winkel.webhooks) == 4
     assert _met_browser("u1", winkel, lambda: wb.zorg_voor_webhook(db, "u1")) == "in orde"
 
 

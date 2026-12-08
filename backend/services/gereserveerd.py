@@ -98,7 +98,8 @@ def gereserveerd_beslissing(op_nummer: dict, onze: list[dict],
     return (([] if te_veel else vragen), intrekken, vergeten, te_veel)
 
 
-def _neem_herplaatsingen_terug(db, user_id: str, item_id: str, platform: str) -> int:
+def _neem_herplaatsingen_terug(db, user_id: str, item_id: str, platform: str,
+                              reden: str | None = None) -> int:
     """Klaargezette herplaatsingen van dit artikel terugnemen, op elk kanaal.
 
     Een herplaatsing haalt de advertentie weg en zet hem opnieuw als te koop.
@@ -107,7 +108,7 @@ def _neem_herplaatsingen_terug(db, user_id: str, item_id: str, platform: str) ->
     """
     from backend.api.jobs import _neem_herplaatsing_terug
     nu = datetime.now(timezone.utc).isoformat()
-    reden = "Niet opnieuw geplaatst: dit artikel staat als gereserveerd op het platform."
+    reden = reden or "Niet opnieuw geplaatst: dit artikel staat als gereserveerd op het platform."
     geraakt = 0
     for job in (db.table("jobs").select("id,user_id,item_id,platform,created_at,payload")
                 .eq("user_id", user_id).eq("item_id", item_id)

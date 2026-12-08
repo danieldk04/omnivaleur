@@ -223,7 +223,7 @@ class BrowserTransport(httpx.AsyncBaseTransport):
 
 # ── Webhook: de winkel meldt zelf een bestelling ─────────────────────────
 
-WEBHOOK_TOPICS = ("order.created", "order.updated")
+WEBHOOK_TOPICS = ("order.created", "order.updated", "product.updated", "product.deleted")
 WEBHOOK_NAAM = "Omnivaleur sales"
 WEBHOOK_BASIS = "https://omnivaleur.com/api/platforms/woocommerce/webhook/"
 
@@ -371,6 +371,9 @@ def _start_onderhoud(user_id: str) -> None:
             if time.time() - k.onderhoud > ONDERHOUD_S:
                 await zorg_voor_webhook(db, user_id)
                 k.onderhoud = time.time()
+            # Wat is er uit de winkel verdwenen? Alleen via de browser te lezen.
+            from backend.services.woocommerce_weg import controleer_winkel
+            await controleer_winkel(db, user_id)
         except Exception as e:  # noqa: BLE001 — volgende keer opnieuw
             logger.warning("woocommerce-browser: onderhoud voor %s mislukt: %s", user_id[:8], e)
         finally:

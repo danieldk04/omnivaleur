@@ -1089,6 +1089,19 @@ async def woocommerce_webhook(token: str, request: Request, background_tasks: Ba
         order = json.loads(inhoud)
     except ValueError:
         return {"ok": True}
+    onderwerp = request.headers.get("x-wc-webhook-topic") or ""
+    if onderwerp.startswith("product.") and isinstance(order, dict) and order.get("id"):
+        product_id = str(order["id"])
+        if onderwerp == "product.deleted" or order.get("status") == "trash" \
+                or order.get("stock_status") == "outofstock":
+            async def _weg():
+                from backend.services.woocommerce_weg import verwerk_producten
+                try:
+                    await verwerk_producten(get_db(), rij["user_id"], [product_id])
+                except Exception:  # noqa: BLE001
+                    logger.exception("woocommerce-webhook: product %s niet verwerkt", product_id)
+            background_tasks.add_task(_weg)
+        return {"ok": True}
     if isinstance(order, dict) and order.get("line_items") is not None:
         async def _verwerk():
             try:

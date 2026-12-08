@@ -1193,3 +1193,6 @@ Nog open: er staan nog geen echte verstuurde mails van Daniel in dit bestand als
 voorbeeld. De toonregels hierboven komen uit eerdere correcties van hem en zijn
 compleet, maar een paar echte voorbeelden maken de Gem scherper. Zodra Daniel er
 vijf tot tien aanlevert komen die onder Modelantwoorden.
+
+
+**WooCommerce (08-12-2026):** is de webshop de bron, dan haalt Omnivaleur een product dat in de prullenbak gaat of uitverkocht is zelf van Marktplaats, 2dehands, Vinted en eBay. Winkels die alleen via de browser bereikbaar zijn: dashboard af en toe openhouden; zonder controle in 72 uur wordt er niet herplaatst.

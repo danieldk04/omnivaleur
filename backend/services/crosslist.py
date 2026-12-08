@@ -7,7 +7,9 @@ import asyncio
 import logging
 import re
 from datetime import datetime, timedelta, timezone
+import functools
 import uuid
+import weakref
 
 from backend.database import execute_with_retry, fetch_all, get_db, naast_de_lus, eerste_rij
 from backend.services.light import publicatie_geblokkeerd
@@ -1642,6 +1644,26 @@ def is_dierenhuid_woonartikel(item: dict) -> bool:
 
 
 
+# Eén publicatie per artikel tegelijk (08-12-2026, De Juiste Toon, GF96). Hetzelfde
+# verzoek kwam twee keer binnen met 0,06 seconde ertussen; beide zagen nog geen
+# openstaande opdracht en hij stond dubbel op Marktplaats en 2dehands. Per event
+# loop, want geplande taken draaien in hun eigen loop.
+_PUBLICEER_SLOTEN: "weakref.WeakValueDictionary" = weakref.WeakValueDictionary()
+
+
+def _een_tegelijk_per_artikel(publiceer):
+    @functools.wraps(publiceer)
+    async def met_slot(item_id: str, platforms: list[str], user_id: str) -> list[dict]:
+        sleutel = (id(asyncio.get_running_loop()), item_id)
+        slot = _PUBLICEER_SLOTEN.get(sleutel)
+        if slot is None:
+            slot = _PUBLICEER_SLOTEN[sleutel] = asyncio.Lock()
+        async with slot:
+            return await publiceer(item_id, platforms, user_id)
+    return met_slot
+
+
+@_een_tegelijk_per_artikel
 async def publish_to_platforms(item_id: str, platforms: list[str], user_id: str) -> list[dict]:
     """
     Route each platform to the right handler:

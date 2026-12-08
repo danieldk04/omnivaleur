@@ -1085,6 +1085,13 @@ async def refresh_listing(item_id: str, platform: str, user_id: str, strategy: s
 
     if not negeer_afkoeling:
         _check_cooldown(listing, platform)
+    # NIET TERUGZETTEN WAT UIT DE WEBWINKEL IS (08-12-2026, De Juiste Toon).
+    # Na de gratis weigeringen, want dit leest de winkel.
+    if strategy == "relist":
+        from backend.services.woocommerce_weg import reden_om_niet_te_herplaatsen
+        reden = await reden_om_niet_te_herplaatsen(db, item_id, user_id)
+        if reden:
+            raise RefreshError(reden)
     # Foto's eerst naar ons, want straks zijn ze weg. Zie _fotos_veiligstellen.
     if strategy == "relist" and platform in _KANAAL_FOTOSERVERS:
         item = await _fotos_veiligstellen(db, item, platform, listing)
