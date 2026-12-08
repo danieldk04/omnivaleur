@@ -21004,3 +21004,10 @@ Gemeten: 31d28378 14 gearchiveerde producten nog online (10 daarvan kregen sinds
 ## 08-12-2026: Shopify verwijderd of gearchiveerd gaat nu overal af
 
 Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak voor een herplaatsing, alleen bij verkopers met Shopify als bron, met rem bij massaal verdwijnen. Uitverkocht wordt NIET verwijderd, alleen niet herplaatst (Goudlief: 587, eerst vragen). 16 artikelen van 31d28378 (14) en 5aae4954 (2) opgeruimd.
+
+## 08-12-2026: Nikita Bruidsmode (771d4138) gestopt, account gewist nagemeten (Claude, met Daniel)
+- Mail 08-12 11:37: te veel gedoe, en balken en meldingen op andere websites. Vroeg om wissen en bevestiging.
+- Gemeten: geen account, 0 rijen op haar accountnummer, geen JouwWeb-rij, geen foto's (Supabase en R2), niets in Stripe. Wie het wiste is niet vastgesteld. Op haar eigen kanalen staan nog 4 jurken op Marktplaats en 4 op 2dehands; niet aangeraakt.
+- JouwWeb vraagt geen toegangsrecht (alleen openbare pagina's). De extensie verwijderen kan alleen zij.
+- Balk: waarschijnlijk Chrome's foutopsporingsbalk (op alle tabbladen) tijdens het plaatsen op MP/2dehands; niet bij haar gemeten. Staat als nieuwe regel in de te-bouwen-lijst. De JouwWeb-koppeling heeft nu geen actieve gebruiker.
+- Concept van het antwoord klaargezet, Daniel verstuurt. Geen mail of routine meer voor dit account.

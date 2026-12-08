@@ -682,7 +682,7 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Nikita Bruidsmode (771d4138-...) gekoppeld met `tweedehands|pre-?loved|re-?loved` (158 jurken), zonder plaatsen. Eerste echte ronde: de uurlijkse job.
 
 ## Nikita Bruidsmode: voorkeuren, jurkgegevens en proefplaatsing (05-12-2026)
-- Miranda liep vast op "verantwoordelijke partij". Voorkeuren van haar account (`771d4138…`) gezet via `instellingen.schrijf`: fabrikant = Nikita Bruidsmode B.V., Bosschebaan 6, 5363 SX Velp (NB), nikitabruidsmode.nl@gmail.com (uit haar handtekening); `slottekst` = de tekst uit Daniels mail van 05-12; `levering` = ophalen.
+- Miranda liep vast op "verantwoordelijke partij". Voorkeuren van haar account (`771d4138…`) gezet via `instellingen.schrijf`: fabrikant = Nikita Bruidsmode B.V. (adres uit handtekening, na opzegging hier gewist) (uit haar handtekening); `slottekst` = de tekst uit Daniels mail van 05-12; `levering` = ophalen.
 - De JouwWeb-import vult geslacht, merk, maat en kleur niet, en daarom weigert `publish_to_platforms` elk artikel (`Item is missing required fields`). Voor haar 157 artikelen eenmalig ingevuld met een script uit titel en omschrijving: geslacht dames, merk uit een lijst bruidsmerken (anders "Overige merken", 23x), maat uit "maat NN" (11 zonder maat), kleur wit, of beige bij ivoor/blush/nude (een gok waar titel niets zegt).
 - 4 opdrachten in de wachtrij: Marylise maat 40 en Luce Sposa maat 46, op Marktplaats en 2dehands. Haar extensie pakt ze op zodra Chrome open staat. Uitkomst nog niet bekeken (rubriek 639, foto's, gratis limiet onbewezen).
 - Gebouwd (05-12): nieuwe JouwWeb-producten in de trouwrubriek krijgen geslacht, merk, maat en kleur vanzelf (`backend/services/bruidsgegevens.py`, aangeroepen in `_artikel`). Alleen voor `kleding trouwkleding`.
@@ -746,3 +746,5 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - 08-12 avond: Shopify nagekeken, zelfde gat. Herplaatsen van verwijderd/gearchiveerd/uitverkocht is geblokkeerd (shopify_weg.py). Open besluit Daniel: ook automatisch overal verwijderen, zoals bij WooCommerce (5aae4954: 589 artikelen, 31d28378: 14).
 
 - 08-12 avond: Shopify verwijderd/gearchiveerd gaat elk uur overal af (shopify_weg.py, besluit Daniel). Open: antwoord van Goudlief over 587 uitverkochte producten.
+
+- 08-12 Nikita Bruidsmode gestopt en gewist (team-notes 08-12). Open: [Daniel] bevestigingsmail versturen; gele Chrome-balk staat in de te-bouwen-lijst.
