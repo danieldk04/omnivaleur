@@ -740,3 +740,6 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 ## Aanvulling 08-12-2026 (Toon, verwijderde en dubbele advertenties)
 - Live eb851382: weg of uitverkocht in WooCommerce = van alle kanalen, nooit herplaatsen; slot tegen dubbel publiceren. Details in team-notes 08-12. Nameten: Toons verwijderopdrachten en of er morgen nog verdachte artikelen zijn (`woocommerce_weg.kandidaten`).
 - Open: Shopify op hetzelfde gat controleren (product gearchiveerd of verwijderd, advertenties blijven staan?).
+
+- 08-12 avond (Toon): opschoning nagemeten tegen zijn openbare Marktplaats- en 2dehandslijst: de 28 weggehaalde artikelen en de dubbele advertenties staan er niet meer. Extra reparatie 92fc49bd (live): uit de webshop = ook een tweede advertentie weg op een kanaal waar een andere al als verkocht staat. Open: Shopify op hetzelfde gat meten (te-bouwen-lijst); 24 oudere advertenties die Toon zelf mag nalopen, niet aangeraakt.
+
