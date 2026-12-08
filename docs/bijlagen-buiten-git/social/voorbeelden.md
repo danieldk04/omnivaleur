@@ -4,3 +4,7 @@
 2026-11-28 Instagram vinted (834 likes, 32 reacties, 23 u): top 5 waren korte complimenten met 1-2 likes; onze reactie met lichte vraag stond direct bovenaan bij Voor jou. Later meten op positie.
 - 03-12: studio_moonchild_ (verse post, eerste reactie met vakvraag 'geperst glas?') kreeg na een dag een like en een uitgebreid antwoord van de maker: een specifieke vraag over het object zelf lokt een echt antwoord uit.
 - 03-12 avond IG vinted "Vinted Wrapped" (1.556 likes, 8 u, top-reacties korte "relatable"-grapjes met 1-14 likes): onze reactie haalt een detail uit slide 3 (de strijkijzerdoos van je moeder) plus lichte vraag; positie direct na plaatsen bovenaan in eigen weergave, morgen opnieuw meten.
+
+## 07-12-2026
+- Vinted-reel (96 likes, 83 reacties): bovenaan staan korte reacties met hooguit 1 like ("This is what I bought"), dus de top is daar haalbaar.
+- Week 30-11 t/m 06-12: best gemeten was studio_moonchild_ (verse post, concreet detail plus vraag, 1 like en 1 antwoord) en thanda_anda op IH (1 like, antwoord van de maker). Zwakst waren lange eigen antwoorden op IH (0 likes). Te weinig metingen voor een top en flop van drie.

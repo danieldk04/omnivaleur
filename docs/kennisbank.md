@@ -17,6 +17,17 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## vinted-voorgevuld-veld
+
+*07-12-2026 — Vinted vult de rubriek zelf uit de foto's; "veld niet leeg" bewijst niet dat onze keuze vastligt*
+
+07-12-2026: Vinted vult op /items/new het rubriekveld soms zelf uit de foto's (gezien: Cushions, Shirts binnen 1 s). Code die "veld niet leeg = gelukt" aannam klikte niet door tot het blad en publiceerde Vinteds gok (herenblazer bij dames). Sinds extensie 1.0.440 telt: kiezer dicht na onze klik (`rubriekVast`, `rubriekVanOns`).
+
+**Why:** nagebouwde proeven hadden altijd een leeg beginveld en zagen dit nooit.
+**How to apply:** proef elke invulstap ook met een al gevuld veld; meet rubriekfouten aan `result.vinted_rubriek` (route, spoor). Niet bewezen: waarom Toons kussens en plaids leeg bleven (niet na te doen op Daniels Engelse account).
+
+---
+
 ## feedback-actions-log-print
 
 *03-12-2026 — In GitHub Actions-scripts van Omnivaleur verschijnt logger.info niet; gebruik print voor wat je moet kunnen nalezen*
