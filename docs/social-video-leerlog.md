@@ -17,7 +17,7 @@ Bijgehouden door de wekelijkse routine `docs/routines/social-videos.md`. Nieuwst
 | ma 14 | ninety (30 s) | reeks, feit, delen, promo 1 | feit als haak | Schedchie |
 | di 15 | profit (31 s) | mini-drama, inzet, proef, promo 2 | alleen pijnpunt anders dan de hoodie | met de hand |
 Alle voorbeelden in de scripts (bedragen, 94 dagen, 9 pakketten) zijn verzonnen verhaalcijfers, geen klantcijfers.
-**Open:** stem niet beluisterd; vier muzieknummers voor zeven video's (herhaling van vorige week onvermijdelijk); nummers 872, 801, 282 en 644 van Mixkit voorgesteld.
+**Open:** stem niet beluisterd; vier muzieknummers voor zeven video's (herhaling van vorige week onvermijdelijk); nummers 872, 801, 282 en 644 van Mixkit op 08-12 gedownload (Daniel akkoord), te gebruiken vanaf de volgende reeks (NL 10-12, EN 15-12).
 
 ## Week 49, 02-12-2026 (later): poppenspel ook afgekeurd, taalfout
 Daniel: de oma-video (verhaal) is goed, maar springen en schudden van stills is geen echte beweging; hij wil gevonden voorbeelden van echt bewegende video's om over te oordelen, en een snelle feedbacklus (korte proef eerst). Fout van mij: deze dinsdagroutine is Engels, de vier video's waren Nederlands (horen bij de donderdagroutine). Onderzoek (blogs, geen platformdata): Google Flow geeft gratis 50 dagcredits (Veo 3.1 Lite 10 credits per clip, ca. 5 clips per dag, bron Google-help); Kling en Hailuo hebben dagcredits (hoeveelheid verschilt per bron); Hedra Character-3 animeert een plaatje met audio tot pratend personage (freemium); gangbare werkwijze: consistente keyframes genereren, dan image-to-video, dan monteren. Nog niet geprobeerd: vereist Chrome of een account van Daniel.

@@ -71,6 +71,12 @@ De zelfgemaakte muziek van `music3d.py` blijft alleen als noodoplossing. Voor al
 | mixkit-529-acoustic.mp3 | Walking in the Park | akoestisch, luchtig | price (tip) |
 | mixkit-135-lofi.mp3 | Sleepy Cat | lo-fi, rustig | time (dag uit het leven) |
 | mixkit-480-chill.mp3 | Curiosity | chill, nieuwsgierig | shelf |
+| mixkit-872-funk.mp3 | Gimme that Groove! | funk | nog niet gebruikt (toestemming 08-12) |
+| mixkit-801-acoustic.mp3 | Happy Home | akoestisch | nog niet gebruikt (toestemming 08-12) |
+| mixkit-282-lofi.mp3 | Sweet September | lo-fi | nog niet gebruikt (toestemming 08-12) |
+| mixkit-644-jazz.mp3 | Upbeat Jazz | jazz | nog niet gebruikt (toestemming 08-12) |
+
+Licentie nagelopen op 08-12-2026 (mixkit.co/license): Stock Music Free License staat social video's en advertenties toe, ook commercieel; niet voor tv, radio of games, niet remixen of claimen.
 - Koppeling: `"track": {"file", "title", "source", "start"}` in `scripts.json`; `audio3d.py` knipt het stuk, zet het op een vaste luidheid en ducked het onder de stem (ca. 11 dB onder de stem in de spraakmomenten).
 - **Nieuwe nummers downloaden mag alleen met Daniels toestemming per download** (bestandsnaam, bron, grootte noemen). De routine kiest dus uit deze bibliotheek en zet in het rapport een actiepunt als er meer variatie nodig is, met 4 voorgestelde nummers (Mixkit-ID's, titels, sfeer, grootte). Hetzelfde nummer niet twee weken achter elkaar op hetzelfde platform.
-- Kandidaten voor later (alleen genoemd, niet gedownload): funk 872 Gimme that Groove, 1141 Funky Triplets; akoestisch 801 Happy Home, 963 Just Keep Walking; lo-fi 282 Sweet September, 766 Lo-Fi 04; jazz 644 Upbeat Jazz, 502 Smooth Like Jazz; chill 695 Pop 05.
+- Kandidaten voor later (alleen genoemd, niet gedownload): funk 1141 Funky Triplets; akoestisch 963 Just Keep Walking; lo-fi 766 Lo-Fi 04; jazz 502 Smooth Like Jazz; chill 695 Pop 05.

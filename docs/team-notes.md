@@ -20974,7 +20974,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Meting week 49: hoodie YouTube 1.237 en Instagram 294, vijf euro 855 en 147, TikTok 0 bij alles (ook met de hand), 0 aanmeldingen met een social-bron (5 aanmeldingen sinds 01-12). Backtest kan nog niet (1 week): geen winnaar.
 - Gemaakt en ingepland 9 t/m 15 dec 16:00: jacket, lowball, photo, typing, parcels, ninety, profit. TikTok en YouTube met de hand op 9, 11, 13 en 15 (staan in het dagbericht), via Schedchie op 10, 12 en 14. Bestanden in `~/Downloads/omnivaleur-week-50/`.
 - Nieuw: locaties (`places.ts`, `week_specs.py`), geluid in twee stappen op -15 LUFS (`mux.sh`), `trend_scores.py --aantal` crashte (gerepareerd), NL-meetrijen verhuisd naar `social-video-metingen-nl.csv`.
-- Open: Google Drive niet gekoppeld op de Mac (geen kopie in de weekmap), GA4-sleutels niet lokaal (bezoek per platform niet gemeten), nieuwe muziek vraagt Daniels toestemming.
+- Open: Google Drive niet gekoppeld op de Mac (geen kopie in de weekmap), GA4-sleutels niet lokaal (bezoek per platform niet gemeten). Vier nieuwe Mixkit-nummers (872, 801, 282, 644) op 08-12 gedownload met Daniels akkoord; gebruik ze vanaf de volgende reeks.
 
 ## 08-12-2026: Onboarding nieuwe klanten (ochtend, Claude, gedraaid ±17:00 na het slot van de klantfoutenronde, op verzoek van Daniel)
 - Vijf klanten plus CREATOR Charlotte, geen vrienden via een klant. Trechter 30 dagen (n=20): aangemeld 20 > bevestigd 18 > extensie 12 > artikel 11 > geplaatst 8 > betalend 2.
