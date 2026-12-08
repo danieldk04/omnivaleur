@@ -3619,6 +3619,8 @@ async def bulk_import_candidates(body: dict = None, user_id: str = Depends(requi
 
     linked, created, failed = 0, 0, 0
     now = datetime.now(timezone.utc).isoformat()
+    # Twijfel die pas tijdens deze lading ontstaat (zie _process).
+    laat_geparkeerd = 0
 
     await shopify_nummers_aanvullen(db, user_id, candidates)
 
@@ -3654,6 +3656,7 @@ async def bulk_import_candidates(body: dict = None, user_id: str = Depends(requi
 
     def _process():
         nonlocal linked, created, failed, light_ruimte, light_vol, light_geparkeerd
+        nonlocal laat_geparkeerd
         # Harde tijdgrens. Elke kandidaat kost hier een handvol losse
         # database-aanroepen, en bij een verkoper met duizenden advertenties
         # tikt dat op tot voorbij de tijd die de gateway een verzoek gunt — dan
@@ -3678,6 +3681,16 @@ async def bulk_import_candidates(body: dict = None, user_id: str = Depends(requi
                 if match_id and reden == "same_title" and _tweede_advertentie(
                         db, match_id, cand["platform"], cand.get("platform_listing_id")):
                     match_id = None
+                # De twijfelcontrole hierboven kent alleen wat er vóór deze lading
+                # al stond. Een artikel dat deze lading zelf aanmaakte kreeg het
+                # volgende stuk met dezelfde titel en een andere prijs er stil
+                # onder (Deco & Stones, 08-12-2026: vijf boekensteunen, vijf
+                # prijzen, één artikel). Dus hier nog een keer.
+                if match_id and _twijfelreden(cand, match_id, reden, verkocht,
+                                              _shopify_van_item(listings_by_id),
+                                              listings_by_id):
+                    laat_geparkeerd += 1
+                    continue
                 if match_id:
                     velden = {
                         "platform_listing_id": cand["platform_listing_id"],
@@ -3791,8 +3804,9 @@ async def bulk_import_candidates(body: dict = None, user_id: str = Depends(requi
     # fetch the same rows forever and never reach the rest of the queue.
     return {
         "linked": linked, "created": created, "failed": failed,
-        "parked": parked, "remaining": remaining,   # remaining still counts parked rows
-        "next_offset": offset + parked + light_geparkeerd,
+        "parked": parked + laat_geparkeerd,
+        "remaining": remaining,   # remaining still counts parked rows
+        "next_offset": offset + parked + laat_geparkeerd + light_geparkeerd,
         "light_parked": light_geparkeerd,
         # Light zit vol: het scherm legt uit waarom de rest blijft wachten.
         "light_limit": LIGHT_LIMIET_MELDING if light_vol else None,

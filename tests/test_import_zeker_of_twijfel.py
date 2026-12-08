@@ -224,8 +224,24 @@ def test_tweede_ronde_voegt_niets_toe():
     assert len(db.t["items"]) == voor
 
 
+def test_zelfde_titel_andere_prijs_binnen_een_lading():
+    """Deco & Stones, 08-12-2026: unieke stenen met dezelfde titel en een andere
+    prijs kwamen in één lading binnen en belandden samen onder het eerste."""
+    cands = [_cand(f"c-b{i}", "woocommerce", str(2800 + i), "Agaat boekensteunen", price=p)
+             for i, p in enumerate((139, 45, 117))]
+    db, uit = _draai([], [], cands)
+    aan = [_item_van(db, "woocommerce", c["platform_listing_id"]) for c in cands]
+    check("zelfde titel, andere prijs, één lading: niet samengevoegd",
+          len(aan[0]) == 1 and aan[1:] == [[], []], f"hangen aan {aan}")
+    check("de twee andere blijven staan als vraag",
+          [_status(db, c["id"]) for c in cands[1:]] == ["pending", "pending"]
+          and uit["parked"] == 2, f"parked {uit['parked']}")
+    assert not FOUT, FOUT
+
+
 if __name__ == "__main__":
-    for t in (test_zeker_koppelen_twijfel_laten_staan, test_tweede_ronde_voegt_niets_toe):
+    for t in (test_zeker_koppelen_twijfel_laten_staan, test_tweede_ronde_voegt_niets_toe,
+              test_zelfde_titel_andere_prijs_binnen_een_lading):
         try:
             t()
         except AssertionError:
