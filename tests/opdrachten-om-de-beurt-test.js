@@ -146,6 +146,7 @@ async function draai({ mp, tweedehands, vinted = 0, facebook = 0, rondes,
     // Calm mode: sinds 19-09-2026 één klok PER KANAAL. Marktplaats ziet niet wat
     // er op Vinted gebeurt, en één klok voor alles zou het naast elkaar
     // publiceren meteen weer ongedaan maken.
+    actiefVlag: async () => "",
     calmMagNu: async (platform) => (calm ? nu >= (opslag[`calmNa_${platform}`] || 0) : true),
     calmVolgendeInplannen: async (platform) => {
       if (calm) opslag[`calmNa_${platform}`] = nu + CALM_MS;

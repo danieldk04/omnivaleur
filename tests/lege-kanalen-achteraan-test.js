@@ -59,6 +59,7 @@ async function draai(bron, werk, rondes) {
     } } },
     getServerUrl: async () => "https://server", getAuthHeaders: async () => ({}),
     flushFinaliseQueue: async () => {}, reportError: async () => {},
+    actiefVlag: async () => "",
     calmMagNu: async () => true, calmVolgendeInplannen: async () => {},
     setTimeout: () => {},
     fetch: async (url) => {

@@ -21011,3 +21011,9 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - JouwWeb vraagt geen toegangsrecht (alleen openbare pagina's). De extensie verwijderen kan alleen zij.
 - Balk: waarschijnlijk Chrome's foutopsporingsbalk (op alle tabbladen) tijdens het plaatsen op MP/2dehands; niet bij haar gemeten. Staat als nieuwe regel in de te-bouwen-lijst. De JouwWeb-koppeling heeft nu geen actieve gebruiker.
 - Concept van het antwoord klaargezet, Daniel verstuurt. Geen mail of routine meer voor dit account.
+
+## 08-12-2026: minder balken tijdens het werk van de klant (opdracht Daniel: zo min mogelijk ruis)
+- De gele Chrome-balk zelf kan niet weg: zonder `chrome.debugger` geen echte klik en staat een verborgen formulier stil (gemeten 15-09 en 18-09).
+- Gebouwd: extensie 1.0.443 meldt `actief=1` (muis of toetsenbord binnen 3 minuten); de server (`_kan_wachten_tot_rust`) houdt dan verlengen, de verwijder-en-herplaatsronde en verzendkosten vast. Niet vastgehouden: eigen klik, losse verwijdering, prijswijziging, scan, verlenging binnen 24 uur voor de einddatum, alles wat 6 uur wacht. Zulk wachtend werk staat voor die kopie niet in de dashboardbalk.
+- Niet geraakt: automatisch plaatsen van nieuwe webshopproducten loopt nog direct. Werkt pas na upload naar de Web Store; niet in een echte Chrome gezien.
+- 5 proeven rood die ook zonder deze wijziging rood zijn (kopie_werkt_zichzelf_niet_bij, vinted_titelgenoten, vinted_vaste_staat).

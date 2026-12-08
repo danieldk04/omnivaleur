@@ -2445,6 +2445,59 @@ def _lees_wachtrij(db, user_id: str, platform: str) -> list[dict]:
                     if j["id"] not in gezien]
 
 
+# RUSTIG WACHTEN TERWIJL DE VERKOPER ZELF WERKT (08-12-2026, Nikita Bruidsmode).
+# Elke schrijvende klus zet Chrome's foutopsporingsbalk boven ALLE tabbladen. Voor
+# onderhoud waar niemand op wacht (verlengen, de verwijder-en-herplaatsronde,
+# verzendkosten) hoeft dat niet terwijl iemand achter de computer zit.
+VERLENGEN_NIET_WACHTEN = timedelta(hours=24)   # zo dicht op de einddatum: meteen
+
+
+def _kan_wachten_tot_rust(jobs: list[dict], now_dt: datetime) -> set:
+    """De ids van onderhoudsklussen die mogen wachten tot de verkoper weg is.
+
+    Nooit: wat de verkoper zelf aanklikte, een losse verwijdering (verkocht
+    artikel), een herplaatsing waarvan de oude advertentie al weg is, een
+    verlenging vlak voor de einddatum, of werk dat al NACHTRONDE_GEDULD wacht."""
+    sleutel = lambda j: (j.get("item_id"), j.get("platform"))
+    verwijderingen = {sleutel(j) for j in jobs if j.get("action") == "delete"}
+    herplaatsingen = {sleutel(j) for j in jobs
+                      if j.get("action") == "create" and j.get("scheduled_for")}
+    wacht = set()
+    for j in jobs:
+        actie = j.get("action")
+        if actie == "extend":
+            sluit = _parse_ts(j.get("sluit") or (j.get("payload") or {}).get("_sluit"))
+            if sluit and sluit - now_dt < VERLENGEN_NIET_WACHTEN:
+                continue
+        elif actie == "delete":
+            if sleutel(j) not in herplaatsingen:
+                continue
+        elif actie == "create":
+            if not (j.get("scheduled_for") and sleutel(j) in verwijderingen):
+                continue
+        elif not (_is_2dh_bijwerking(j) and not _is_prijs_opdracht(j)):
+            continue
+        tijden = [t for t in (_parse_ts(j.get("created_at")),
+                              _parse_ts(j.get("scheduled_for"))) if t]
+        if tijden and now_dt - max(tijden) >= NACHTRONDE_GEDULD:
+            continue
+        wacht.add(j.get("id"))
+    return wacht
+
+
+RUSTIG_VANAF_VERSIE = (1, 0, 443)   # vanaf deze kopie meldt de extensie "actief"
+
+
+def _kopie_wacht_op_rust(db, user_id: str) -> bool:
+    try:
+        rij = (db.table("extension_heartbeat").select("ext_version")
+               .eq("user_id", user_id).limit(1).execute().data or [])
+        versie = _kopstuk_versie(rij[0].get("ext_version")) if rij else None
+        return bool(versie and versie >= RUSTIG_VANAF_VERSIE)
+    except Exception:  # noqa: BLE001 — bij twijfel tellen we gewoon alles
+        return False
+
+
 def _wachtrij_volgorde(licht: list[dict], now_dt: datetime) -> list[dict]:
     """De hele wachtrij op urgentie zetten (alleen met de lichte velden)."""
     # Welke verwijderingen staan er nog te wachten? Staat de verwijdering die bij
@@ -2793,7 +2846,8 @@ def _vinted_schoenmaat_als_eu(payload: dict) -> dict:
 
 
 @router.get("/pending")
-def get_pending_jobs(request: Request, platform: str = None, user_id: str = Depends(require_active_subscription)):
+def get_pending_jobs(request: Request, platform: str = None, user_id: str = Depends(require_active_subscription),
+                     actief: int = 0):
     # Een kanaal dat de verkoper heeft losgekoppeld krijgt geen enkele opdracht,
     # ook niet voor een oude extensiekopie: zie instellingen.KANALEN_UIT.
     if platform is not None:
@@ -2883,6 +2937,10 @@ def get_pending_jobs(request: Request, platform: str = None, user_id: str = Depe
         licht = _lees_wachtrij(db, user_id, platform)
         licht = _ruim_dubbele_scans_op(db, licht, now)
         licht = [j for j in licht if not bijwerking_moet_wachten(j)]
+        # actief=1: de extensie zegt dat de verkoper nu zelf achter de computer zit.
+        if actief:
+            wacht = _kan_wachten_tot_rust(licht, now_dt)
+            licht = [j for j in licht if j["id"] not in wacht]
         kop =[j["id"] for j in _wachtrij_volgorde(licht, now_dt)[:WACHTRIJ_KOP]]
         rijen = []
         if kop:
@@ -3042,6 +3100,9 @@ def get_pending_jobs(request: Request, platform: str = None, user_id: str = Depe
                 anderen = [j for j in anderen if not _wacht_op_rubriek(j, now_dt)
                            and not _wacht_op_fotos(j, now_dt)
                            and not bijwerking_moet_wachten(j)]
+                if actief:
+                    wacht = _kan_wachten_tot_rust(anderen, now_dt)
+                    anderen = [j for j in anderen if j["id"] not in wacht]
                 if anderen:
                     logger.info("Beurt doorgegeven aan %s: %s had de vorige "
                                 "publicatie (gebruiker %s)",
@@ -3950,7 +4011,8 @@ def active_jobs(user_id: str = Depends(get_current_user)):
     db = get_db()
     rows = (
         db.table("jobs")
-        .select("id,action,platform,item_id,status,scheduled_for,claimed_at,result")
+        .select("id,action,platform,item_id,status,scheduled_for,claimed_at,result,"
+                "created_at,sluit:payload->>_sluit")
         .eq("user_id", user_id)
         .in_("status", ["pending", "claimed"])
         .order("created_at")
@@ -4001,6 +4063,12 @@ def active_jobs(user_id: str = Depends(get_current_user)):
         except Exception as e:  # never let the banner endpoint fail on a sweep
             logger.warning(f"active_jobs: stale-claim sweep failed: {e}")
 
+    # Wie het dashboard bekijkt zit achter zijn computer: onderhoud dat daarom
+    # wacht hoort niet als "begint zo" in de balk te staan.
+    wachtend = [j for j in rows if j["status"] == "pending"]
+    rust = _kan_wachten_tot_rust(wachtend, now_dt)
+    if rust and not _kopie_wacht_op_rust(db, user_id):
+        rust = set()
     working, queued = [], []
     for j in rows:
         if j["status"] == "claimed":
@@ -4016,7 +4084,7 @@ def active_jobs(user_id: str = Depends(get_current_user)):
                 # Don't leak the raw progress/result blob to the client.
                 j.pop("result", None)
                 working.append(j)
-        elif _is_2dh_bijwerking(j):
+        elif _is_2dh_bijwerking(j) or j.get("id") in rust:
             continue
         elif not j.get("scheduled_for") or j["scheduled_for"] <= now:
             j.pop("result", None)
@@ -4046,6 +4114,13 @@ def active_jobs(user_id: str = Depends(get_current_user)):
                          .limit(1).execute())
             if telling.count is not None:
                 queued_total = telling.count - (onderhoud.count or 0)
+                if rust:    # grote rij: ook de wachtende verlengingen niet meetellen
+                    verlengen = (db.table("jobs").select("id", count="exact")
+                                 .eq("user_id", user_id).eq("status", "pending")
+                                 .eq("action", "extend")
+                                 .or_(f"scheduled_for.is.null,scheduled_for.lte.{now}")
+                                 .limit(1).execute())
+                    queued_total = max(len(queued), queued_total - (verlengen.count or 0))
         except Exception as e:  # noqa: BLE001 — een teller mag de balk nooit slopen
             logger.warning("active_jobs: wachtrij niet te tellen: %s", e)
     # Het gemeten tempo mee terug: het dashboard beloofde "within ~15 seconds"

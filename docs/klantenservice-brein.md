@@ -921,6 +921,8 @@ Wat je wel kunt zien tijdens het plaatsen is een gele balk bovenin je browser
 over foutopsporing; dat hoort erbij en verdwijnt vanzelf zodra de advertentie
 klaar is. Niet wegklikken, want dan valt het alsnog stil.
 
+Die balk staat boven alle tabbladen zolang Omnivaleur iets plaatst of verwijdert; weghalen kan niet, dat is Chrome zelf. Vanaf extensie 1.0.443 wacht onderhoud (verlengen, de herplaatsronde, verzendkosten bijwerken) tot er 3 minuten geen muis of toetsenbord is gebruikt, hooguit 6 uur. Wat de klant zelf aanklikt en verkochte artikelen verwijderen gebeurt direct.
+
 Eén ding dat geen storing is: we plaatsen per kanaal om de beurt en een voor een.
 Vier kanalen kosten daardoor al gauw een kwartier per artikel. Marktplaats kan dus
 gewoon nog aan de beurt moeten komen terwijl Vinted al klaar is.

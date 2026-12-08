@@ -2247,6 +2247,18 @@ function wakkerHouden(aan) {
   } catch (_) {}
 }
 
+// ZIT DE VERKOPER NU ZELF ACHTER DE COMPUTER? (08-12-2026)
+// Dan houdt de server onderhoud (verlengen, herplaatsronde) nog even vast, zodat
+// Chrome's balk niet boven zijn eigen werk verschijnt. Drie minuten zonder muis
+// of toetsenbord telt als weg. Weten we het niet, dan sturen we niets mee en
+// loopt alles zoals vroeger.
+const WEG_NA_SECONDEN = 180;
+async function actiefVlag() {
+  try {
+    return (await chrome.idle.queryState(WEG_NA_SECONDEN)) === "active" ? "&actief=1" : "";
+  } catch (_) { return ""; }
+}
+
 async function pollJobsEenRonde() {
   let verzet = false;
   let werkKlaar = false;
@@ -2276,7 +2288,7 @@ async function pollJobsEenRonde() {
     // gedaan — en bij vier kanalen elke ronde is dat zonde.
     if (_lopendePublicaties.has(platform)) continue;
     try {
-      const res = await fetch(`${serverUrl}/api/jobs/pending?platform=${platform}`, { headers, signal: AbortSignal.timeout(POLL_FETCH_MAX_MS) });
+      const res = await fetch(`${serverUrl}/api/jobs/pending?platform=${platform}${await actiefVlag()}`, { headers, signal: AbortSignal.timeout(POLL_FETCH_MAX_MS) });
       if (!res.ok) continue;
       const jobs = await res.json();
       if (Array.isArray(jobs) && jobs.length) werkKlaar = true;
@@ -6062,7 +6074,7 @@ const KETEN_PAUZE_MS = [6000, 12000];
 async function haalVolgendeVerlenging(serverUrl) {
   try {
     const headers = await getAuthHeaders();
-    const res = await fetch(`${serverUrl}/api/jobs/pending?platform=2dehands`,
+    const res = await fetch(`${serverUrl}/api/jobs/pending?platform=2dehands${await actiefVlag()}`,
       { headers, signal: AbortSignal.timeout(POLL_FETCH_MAX_MS) });
     if (!res.ok) return null;
     const jobs = await res.json();
