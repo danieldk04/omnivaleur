@@ -7358,10 +7358,24 @@ async function bgDeleteVinted(job, serverUrl) {
 // Read-only — only reports candidates to /api/imports for manual review,
 // never touches items/listings directly.
 
+// Op welk domein begint de scan? Op dat waar de verkoper is ingelogd, net als bij
+// plaatsen. Tot 1.0.441 stond hier vast vinted.nl: 0b28c1ce plaatste op 06 en
+// 07-12-2026 vijftig advertenties via vinted.com, terwijl elke scan ertussen
+// meldde dat er niemand was ingelogd, dus ook geen verkopen zag. Weten we het
+// niet, dan blijft het vinted.nl zoals voorheen.
+async function vintedScanStart() {
+  try {
+    const origin = await vintedIngelogdOrigin(null);
+    if (typeof origin === "string") return origin;
+  } catch (_) {}
+  return "https://www.vinted.nl";
+}
+
 async function bgScanVinted(job, serverUrl) {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const startOrigin = await vintedScanStart();
   const tabId = await new Promise((res, rej) =>
-    openWorkerTab("https://www.vinted.nl/", t =>
+    openWorkerTab(`${startOrigin}/`, t =>
       t ? res(t.id) : rej(new Error("could not open worker tab")), { silent: true }
     )
   );
