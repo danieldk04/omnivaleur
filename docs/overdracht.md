@@ -729,3 +729,7 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Routines: de ochtendtaken van 08-12 draaiden pas rond 15:35. Vier wachtten bij deze meting op `global_limit` (nightly-dreaming, leadgen, social-dagbericht, affiliate-outreach). 27 taakmappen, alle SKILL.md en de 4 LaunchAgents gelijk aan de bijlagen; `social/lessen.md` en `voorbeelden.md` opnieuw gekopieerd, sleutel- en adresscan zonder treffers. Globale CLAUDE.md nog steeds niet op deze Mac.
 - Token kwartaalcheck-bot: `telegram.env` is niet gewijzigd sinds 24-11, dus er staat waarschijnlijk nog het gelekte token in (intrekken zelf niet gecontroleerd).
 - Open: [Daniel] token intrekken; [Mac] bij Toon nameten op 1.0.441 of "categorieboom niet op te halen" nog voorkomt; [Mac] 1.0.442 afronden en committen door de sessie die eraan werkt, daarna [Daniel] uploaden; de overige open punten van 05, 06 en 07-12 staan niet opnieuw nagemeten.
+
+## Aanvulling 08-12-2026 (social week 50)
+- Zeven EN-video's ingepland in Schedchie (9 t/m 15 dec 16:00); handmatige TikTok/YouTube-dagen 9, 11, 13, 15 in `data/social/dagplanning.json`. Voor nieuwe video's: `week_specs.py` (meerdere plekken), niet meer `build_specs.py`; zie `docs/video-3d-pijplijn.md`. Geldt ook voor de NL-run van 10-12.
+- Google Drive for desktop staat niet op de Mac gekoppeld; GA4 is lokaal niet geconfigureerd.

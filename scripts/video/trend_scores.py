@@ -116,7 +116,7 @@ def advies(vids, nu, n, nuttig):
     return plan, lv
 
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith('--')]; pad = a[0] if a else 'docs/social-video-metingen.csv'
+    a = [x for i, x in enumerate(sys.argv[1:], 1) if not x.startswith('--') and sys.argv[i - 1] != '--aantal']; pad = a[0] if a else 'docs/social-video-metingen.csv'
     n = int(sys.argv[sys.argv.index('--aantal') + 1]) if '--aantal' in sys.argv else 4
     rows = prepare(pad)
     if not rows: print('Nog geen gemeten plaatsingen: trendanalyse start zodra de eerste week is ingevuld.'); return

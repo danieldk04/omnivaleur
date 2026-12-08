@@ -11,6 +11,8 @@ export const PALS: Record<string, Pal> = {
   b: { wall: "#cfe3d4", wain: "#d89a62", rug: "#4a6fb5", accent: "#c25a7a" },
   c: { wall: "#f0d3c4", wain: "#6d7fb0", rug: "#e0b04a", accent: "#2f8f6a" },
   d: { wall: "#d8dcec", wain: "#c46a6a", rug: "#5aa58a", accent: "#e8963a" },
+  e: { wall: "#8f9bd0", wain: "#4a4f7a", rug: "#c25a7a", accent: "#e8c45a" },
+  f: { wall: "#f3e7b8", wain: "#5aa58a", rug: "#e2453c", accent: "#2f4a8a" },
 };
 export const LAPTOP = { pos: [0, 1.03, -2.9] as [number, number, number], w: 0.72, h: 0.45 };
 const col = (c: string) => lam("c" + c, () => ({ color: c }));
@@ -31,7 +33,7 @@ const cardboard = () => ctex("cardboard", 256, 256, (g, r) => {
   for (let i = 0; i < 40; i++) { g.fillStyle = r() > 0.5 ? "rgba(255,230,180,0.18)" : "rgba(90,60,30,0.12)"; g.fillRect(r() * 256, r() * 256, 40 + r() * 80, 5 + r() * 12); }
   g.fillStyle = "#e8d3a8"; g.fillRect(0, 108, 256, 40);
 });
-const hoodieMesh = (b: Batch, x: number, y: number, z: number, c: string) => {
+export const hoodieMesh = (b: Batch, x: number, y: number, z: number, c: string) => {
   const m = col(c), dark = col("#2a2530");
   box(b, m, x, y, z, 0.5, 0.62, 0.14); box(b, m, x - 0.3, y + 0.05, z, 0.14, 0.5, 0.12, 0.2); box(b, m, x + 0.3, y + 0.05, z, 0.14, 0.5, 0.12, -0.2);
   box(b, m, x, y + 0.36, z - 0.01, 0.3, 0.14, 0.18); box(b, dark, x, y + 0.5, z, 0.04, 0.34, 0.04);

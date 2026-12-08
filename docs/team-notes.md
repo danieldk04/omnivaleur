@@ -20969,3 +20969,9 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Opgelost bevestigd: Toons Vinted-rubrieken, 13 van 13 gelukt sinds 1.0.441.
 - Klant-eigen: ecbceba1 niet ingelogd op Vinted (verwijderen), gesloten tabbladen.
 - OPEN: (1) herplaatsingen zonder eigen rubriek (35 van 323); bij 3eeceb51 ging een kaptafel naar Curiosa, mechanisme niet bewezen (oude rubriek stond alleen in de scan als naam). (2) Waarom de verwijderknop bij Esthers drie advertenties niet gevonden werd: onbekend, ze zijn nu weg. (3) Goudlief 628: 137, geen nieuwe (hoogste nog m2460825436), nog niet ververst. (4) tests/annuleerknop-wachtrij-test.js faalt al op _andereBrowser (niet door deze ronde).
+
+## 08-12-2026: social week 50, zeven Engelse video's met meerdere plekken (Claude, geplande taak)
+- Meting week 49: hoodie YouTube 1.237 en Instagram 294, vijf euro 855 en 147, TikTok 0 bij alles (ook met de hand), 0 aanmeldingen met een social-bron (5 aanmeldingen sinds 01-12). Backtest kan nog niet (1 week): geen winnaar.
+- Gemaakt en ingepland 9 t/m 15 dec 16:00: jacket, lowball, photo, typing, parcels, ninety, profit. TikTok en YouTube met de hand op 9, 11, 13 en 15 (staan in het dagbericht), via Schedchie op 10, 12 en 14. Bestanden in `~/Downloads/omnivaleur-week-50/`.
+- Nieuw: locaties (`places.ts`, `week_specs.py`), geluid in twee stappen op -15 LUFS (`mux.sh`), `trend_scores.py --aantal` crashte (gerepareerd), NL-meetrijen verhuisd naar `social-video-metingen-nl.csv`.
+- Open: Google Drive niet gekoppeld op de Mac (geen kopie in de weekmap), GA4-sleutels niet lokaal (bezoek per platform niet gemeten), nieuwe muziek vraagt Daniels toestemming.

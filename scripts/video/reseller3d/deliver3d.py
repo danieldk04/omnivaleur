@@ -13,10 +13,12 @@ META = {
  'shelf': ('Do you know how much stock is sitting on your shelf? Know what you have, sell what you know. Omnivaleur. List once. Sell everywhere.',
            '#reselling #resellertips #vinted #stock #thrifting #sidehustle #marktplaats', 'The Shelf That Ate 900 Euros'),
 }
-WHEN = 'Geen data over plaatstijd: test 18:00 tot 20:00 lokale tijd op Instagram en TikTok, YouTube Shorts rond 17:00. Noteer het moment in het CSV.'
+WHEN = 'Vaste plaatstijd Engels: 16:00 Nederlandse tijd.'
 # NL-lijn (03-12-2026): scripts waarvan de naam met "nl-" begint, eigen map, bijschrift/hashtags/titel in het script zelf
 NL = '--nl' in sys.argv
 S = {n: v for n, v in S.items() if n.startswith('nl-') == NL}
+if '--only' in sys.argv:  # alleen deze week, in plaatsvolgorde (08-12-2026): --only a,b,c
+    S = {n: S[n] for n in sys.argv[sys.argv.index('--only') + 1].split(',')}
 out = os.path.expanduser(f'~/Downloads/omnivaleur-nl-week-{week}' if NL else f'~/Downloads/omnivaleur-week-{week}'); os.makedirs(out, exist_ok=True)
 small = {}
 for i, (n, v) in enumerate(S.items(), 1):

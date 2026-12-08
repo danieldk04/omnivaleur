@@ -2,6 +2,23 @@
 
 Bijgehouden door de wekelijkse routine `docs/routines/social-videos.md`. Nieuwste bovenaan.
 
+## Week 50, dinsdag 08-12-2026: meting week 49 en zeven video's met meerdere plekken
+**Meting (Schedchie, 08-12):** Engels, vier video's. Hoodie (mini-drama, proef, met de hand) YouTube 1.237, Instagram 294 (kijktijd 14,0 s, 4 likes, 1 bewaard). Vijf euro (via Schedchie) YouTube 855, Instagram 147 (13,9 s). Zondag en voorraad YouTube 0 en 1, Instagram 142 en 133 (9,5 en 9,7 s). TikTok 0 bij alle vier, ook met de hand. Gedeeld: 0 overal. Aanmeldingen sinds 01-12: 5 (Google 1, AI 1, anders 3), 0 met een social-bron. Bezoek per platform niet gemeten: GA4-sleutels staan niet op deze Mac.
+**Backtest:** kan nog niet (1 week, 0 voorspellingen). Geen winnaar, alleen vermoeden: de hoodie (dubbel verkocht) doet het het best op twee platforms (n=1).
+**Gezien (Instagram, 08-12):** semigenius en nuri.sse blijven in de tweede persoon met grote ondertitels en veel verschillende plekken; renno heeft uitschieters met een alledaagse vergelijking. Zoekresultaat (zwak bewijs): ruzies met kopers zijn een veel gebruikte storytime bij resellers; gebruikt in "lowball".
+**Gemaakt (9 t/m 15 dec, 16:00):** nieuwe plekken (straat, fotomuur, pakketpunt, rolluik, markt, park, slaapkamer, keuken).
+| Dag | Video | Soort | Test | Plaatsen TikTok/YouTube |
+|---|---|---|---|---|
+| wo 9 | jacket (33 s) | mini-drama, inzet, proef, promo 2 | herhaling van de winnaar | met de hand |
+| do 10 | lowball (32 s) | storytime, absurd, delen, promo 0 | levert delen op? | Schedchie |
+| vr 11 | photo (17 s) | tip, vraag, volgen, promo 0 | kort | met de hand |
+| za 12 | typing (17 s) | som, getal, merk, promo 1 | kort | Schedchie |
+| zo 13 | parcels (29 s) | dag uit het leven, reageren, promo 0 | vraag om reacties | met de hand |
+| ma 14 | ninety (30 s) | reeks, feit, delen, promo 1 | feit als haak | Schedchie |
+| di 15 | profit (31 s) | mini-drama, inzet, proef, promo 2 | alleen pijnpunt anders dan de hoodie | met de hand |
+Alle voorbeelden in de scripts (bedragen, 94 dagen, 9 pakketten) zijn verzonnen verhaalcijfers, geen klantcijfers.
+**Open:** stem niet beluisterd; vier muzieknummers voor zeven video's (herhaling van vorige week onvermijdelijk); nummers 872, 801, 282 en 644 van Mixkit voorgesteld.
+
 ## Week 49, 02-12-2026 (later): poppenspel ook afgekeurd, taalfout
 Daniel: de oma-video (verhaal) is goed, maar springen en schudden van stills is geen echte beweging; hij wil gevonden voorbeelden van echt bewegende video's om over te oordelen, en een snelle feedbacklus (korte proef eerst). Fout van mij: deze dinsdagroutine is Engels, de vier video's waren Nederlands (horen bij de donderdagroutine). Onderzoek (blogs, geen platformdata): Google Flow geeft gratis 50 dagcredits (Veo 3.1 Lite 10 credits per clip, ca. 5 clips per dag, bron Google-help); Kling en Hailuo hebben dagcredits (hoeveelheid verschilt per bron); Hedra Character-3 animeert een plaatje met audio tot pratend personage (freemium); gangbare werkwijze: consistente keyframes genereren, dan image-to-video, dan monteren. Nog niet geprobeerd: vereist Chrome of een account van Daniel.
 

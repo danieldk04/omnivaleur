@@ -9,9 +9,17 @@ import nlDubbel from "./nl-dubbel.json";
 import nlPrijs from "./nl-prijs.json";
 import nlOverzicht from "./nl-overzicht.json";
 import nlUren from "./nl-uren.json";
+import jacket from "./jacket.json";
+import lowball from "./lowball.json";
+import photo from "./photo.json";
+import typing from "./typing.json";
+import parcels from "./parcels.json";
+import ninety from "./ninety.json";
+import profit from "./profit.json";
 const mk = (j: any) => ({ spec: j.spec, words: j.words });
 export default {
   double: mk(double), price: mk(price), time: mk(time), shelf: mk(shelf),
   "nl-avond": mk(nlAvond), "nl-laatsteprijs": mk(nlLaatsteprijs), "nl-foto": mk(nlFoto), "nl-dubbel": mk(nlDubbel),
   "nl-prijs": mk(nlPrijs), "nl-overzicht": mk(nlOverzicht), "nl-uren": mk(nlUren),
+  jacket: mk(jacket), lowball: mk(lowball), photo: mk(photo), typing: mk(typing), parcels: mk(parcels), ninety: mk(ninety), profit: mk(profit),
 } as Record<string, { spec: any; words: any }>;

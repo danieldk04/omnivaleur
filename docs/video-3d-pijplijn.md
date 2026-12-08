@@ -21,6 +21,12 @@ De skill levert alleen de brug-video; de **reseller-wereld** is door ons gebouwd
 3. `npm install` met exact: remotion 4.0.250, three 0.169, @react-three/fiber 8, @react-three/postprocessing 2, postprocessing 6, **typescript 5.6** (TypeScript 6 breekt de bundler).
 4. Zet `REMOTION_TMP=~/remotion-tmp` (elke bundel is ca. 1,3 GB; ruim op na elke run).
 
+## Meerdere plekken per video (sinds 08-12-2026)
+Naast de kamer zijn er `street`, `wall` (straat met effen fotomuur), `parcel`, `closed` (pakketpunt met rolluik), `market`, `park`, `bedroom` en `kitchen`
+(`remotion/src/videos/reseller/places.ts`). Shotlijsten staan in `week_specs.py`: `b.go('street', cam, cast, screens, fx)` verschuift alles naar die plek en
+zet de plek vanzelf in `room.places` (vergeet je dat, dan is het beeld leeg blauw). Gebruik voor nieuwe video's `week_specs.py`, niet meer `build_specs.py`.
+Leveren: `deliver3d.py <week> --only naam1,naam2,...` (in plaatsvolgorde).
+
 ## Een nieuwe video maken (ongeveer 45 minuten werk plus 8 minuten renderen)
 1. Voeg een blok toe aan `scripts.json` (`title`, `pain`, `form`, `hook`, `cta`, `lines`: 10 zinnen, korte gesproken Engelse zinnen, emotietag vooraan waar het past:
    `[curious] [serious] [sighs] [excited]`). Product pas in zin 7 tot 9, CTA in de laatste zin.

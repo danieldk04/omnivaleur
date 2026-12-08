@@ -8,10 +8,18 @@ w48-nl-pov,48,DIALOOG,PIJN,elevenlabs-multi,24,tiktok,2026-11-26,0,,,,,,,,,,,,Po
 w48-nl-sven,48,TIJDSPRONG,PIJN,elevenlabs-multi,27,youtube,2026-11-26,405,,,,2,,,,,,,,Elf dagen lang posten (Sven); gemeten 03-12 via Schedchie; oude dialoogstijl,,,3d-dialoog,1,
 w48-nl-sven,48,TIJDSPRONG,PIJN,elevenlabs-multi,27,instagram,2026-11-26,123,,,,,,,,,,,,Elf dagen lang posten (Sven); gemeten 03-12 via Schedchie; oude dialoogstijl,,,3d-dialoog,1,
 w48-nl-sven,48,TIJDSPRONG,PIJN,elevenlabs-multi,27,tiktok,2026-11-26,0,,,,,,,,,,,,Elf dagen lang posten (Sven); gemeten 03-12 via Schedchie; oude dialoogstijl,,,3d-dialoog,1,
-w49-3d-nl-avond,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-charlie-v3,25.7,,2026-12-04,,,,,,,,,,,,,gepland 18:00; replicatie avonden,volgen,uren kwijt,3d-reseller,1,mixkit-135-lofi
-w49-3d-nl-laatsteprijs,49,STORYTIME,ABSURD,elevenlabs-charlie-v3,21.7,,2026-12-05,,,,,,,,,,,,,gepland 18:00,delen,prijs,3d-reseller,0,mixkit-1140-funk
-w49-3d-nl-foto,49,TIP,VRAAG,elevenlabs-charlie-v3,23.6,,2026-12-06,,,,,,,,,,,,,gepland 18:00,delen,prijs,3d-reseller,0,mixkit-529-acoustic
-w49-3d-nl-dubbel,49,MINI_DRAMA,PIJN,elevenlabs-charlie-v3,21.3,,2026-12-07,,,,,,,,,,,,,gepland 18:00,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
 w49-3d-nl-prijs,49,FEIT_MYTHE,FEIT,elevenlabs-charlie-v3,21.8,,2026-12-08,,,,,,,,,,,,,gepland 18:00,volgen,prijs,3d-reseller,0,mixkit-529-acoustic
 w49-3d-nl-overzicht,49,VRAAG,VRAAG,elevenlabs-charlie-v3,19.9,,2026-12-09,,,,,,,,,,,,,gepland 18:00; korte test,merk,overzicht,3d-reseller,1,mixkit-480-chill
 w49-3d-nl-uren,49,SOM,GETAL,elevenlabs-charlie-v3,18.3,,2026-12-10,,,,,,,,,,,,,gepland 18:00,proef,uren kwijt,3d-reseller,2,mixkit-480-chill
+w49-3d-nl-avond,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-charlie-v3,25.7,instagram,2026-12-04,126,7.4,28.8,,0,,0,0,,,,,"NL Danieldevs; overslaan 43,8%; gemeten 07-12; bijgewerkt 08-12",volgen,uren kwijt,3d-reseller,1,mixkit-135-lofi
+w49-3d-nl-avond,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-charlie-v3,25.7,youtube,2026-12-04,872,,,,5,,,,,,,,NL Danieldevs; gemeten 07-12; bijgewerkt 08-12,volgen,uren kwijt,3d-reseller,1,mixkit-135-lofi
+w49-3d-nl-avond,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-charlie-v3,25.7,tiktok,2026-12-05,0,0,0.0,,,,,,,,,,NL Danieldevs; met de hand 05-12; gemeten 07-12,volgen,uren kwijt,3d-reseller,1,mixkit-135-lofi
+w49-3d-nl-laatsteprijs,49,STORYTIME,ABSURD,elevenlabs-charlie-v3,21.7,instagram,2026-12-05,143,9.3,42.9,,0,,0,0,,,,,NL Danieldevs; overslaan 50%; gemeten 07-12; bijgewerkt 08-12,delen,prijs,3d-reseller,0,mixkit-1140-funk
+w49-3d-nl-laatsteprijs,49,STORYTIME,ABSURD,elevenlabs-charlie-v3,21.7,youtube,2026-12-05,904,,,,5,,,,,,,,NL Danieldevs; gemeten 07-12; bijgewerkt 08-12,delen,prijs,3d-reseller,0,mixkit-1140-funk
+w49-3d-nl-laatsteprijs,49,STORYTIME,ABSURD,elevenlabs-charlie-v3,21.7,tiktok,2026-12-05,0,0,0.0,,,,,,,,,,NL Danieldevs; via Schedchie; gemeten 07-12,delen,prijs,3d-reseller,0,mixkit-1140-funk
+w49-3d-nl-foto,49,TIP,VRAAG,elevenlabs-charlie-v3,23.6,instagram,2026-12-06,129,8.7,,,0,,0,0,,,,,"NL Danieldevs; overslaan 47,8%; gemeten 08-12",delen,prijs,3d-reseller,0,mixkit-529-acoustic
+w49-3d-nl-foto,49,TIP,VRAAG,elevenlabs-charlie-v3,23.6,youtube,2026-12-06,632,,,,8,,,,,,,,NL Danieldevs; gemeten 07-12; bijgewerkt 08-12,delen,prijs,3d-reseller,0,mixkit-529-acoustic
+w49-3d-nl-foto,49,TIP,VRAAG,elevenlabs-charlie-v3,23.6,tiktok,2026-12-06,0,,,,,,,,,,,,NL Danieldevs; handmatige plaatsing 06-12 niet gevonden op 07-12,delen,prijs,3d-reseller,0,mixkit-529-acoustic
+w49-3d-nl-dubbel,49,MINI_DRAMA,PIJN,elevenlabs-charlie-v3,21.3,instagram,2026-12-07,214,12.7,,,0,,,,,,,,"overslaan 36,1%; gemeten 08-12, 1 dag oud",proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
+w49-3d-nl-dubbel,49,MINI_DRAMA,PIJN,elevenlabs-charlie-v3,21.3,youtube,2026-12-07,281,,,,4,,,,,,,,"gemeten 08-12, 1 dag oud",proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
+w49-3d-nl-dubbel,49,MINI_DRAMA,PIJN,elevenlabs-charlie-v3,21.3,tiktok,2026-12-07,0,,,,0,,,,,,,,"gemeten 08-12, 1 dag oud",proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk

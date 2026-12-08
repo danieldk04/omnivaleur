@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { Batch } from "./geo";
 import { buildRoom, PALS, LAPTOP } from "./set";
+import { buildPlaces } from "./places";
 import { screenTex, Screen } from "./ui";
 import { cloudHD } from "./paint";
 import { Pen, Expr, Outfit, SKINS, INK, fxBurst, fxNote, fxPill, fxStarsRow, fxCheck, fxCross, fxPing, fxCoinC, fxSweat, fxExclaim, fxQuestion } from "./toon";
@@ -17,7 +18,7 @@ export type CastSpec = { id: string; x: number; z: number; x1?: number; z1?: num
 export type ScreenSpec = { at: "laptop" | V3; w?: number; h?: number; yaw?: number; pitch?: number; st: [number, Screen][]; pxw?: number };
 export type FxSpec = { t: number; kind: string; pos: V3; size?: number; dur?: number; text?: string; bg?: string; n?: number; col?: string; rise?: number };
 export type ShotSpec = { a: number; b: number; light?: "day" | "golden"; cam: Key[]; cast?: CastSpec[]; screens?: ScreenSpec[]; fx?: FxSpec[]; dof?: { c: number; focus?: V3 }; kicks?: number[]; sunAz?: number; sunEl?: number };
-export type RoomSpec = { pal: string; rail?: boolean; shelves?: boolean; parcels?: boolean; desk?: boolean; sale?: boolean };
+export type RoomSpec = { pal: string; rail?: boolean; shelves?: boolean; parcels?: boolean; desk?: boolean; sale?: boolean; places?: string[] };
 export type VideoSpec = { name: string; total: number; room: RoomSpec; shots: ShotSpec[]; sfx?: [number, string][] };
 
 export const OUTFITS: Record<string, Outfit> = {
@@ -103,7 +104,7 @@ export class World {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: cloudHD(i % 4, LOOK.day.cloud), color: new THREE.Color(1.1, 1.1, 1.1), transparent: true, depthWrite: false, fog: false }));
       const w = 130 + (i % 4) * 30; m.position.set(Math.cos(a) * d, 100 + (i % 4) * 30, Math.sin(a) * d); m.scale.set(w, w / 2, 1); m.layers.set(NOINK); this.clouds.push(m); R.add(m);
     }
-    const r = spec.room; buildRoom(R, PALS[r.pal] ?? PALS.a, r);
+    const r = spec.room; buildRoom(R, PALS[r.pal] ?? PALS.a, r); buildPlaces(R, r.places ?? []);
     // screens (one reusable plane per screen slot, textured per state)
     const nScreens = Math.max(0, ...spec.shots.map((s) => s.screens?.length ?? 0));
     for (let i = 0; i < nScreens; i++) {
@@ -134,7 +135,7 @@ export class World {
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
     const Rr = THREE.MathUtils.clamp(dist * 1.1 + 6, 9, 14);
-    this.sun.position.copy(new THREE.Vector3(0, 1.2, -0.5)).addScaledVector(sunDir, 60); this.sun.target.position.set(0, 1.2, -0.5);
+    const sx = Math.round(c.look[0] / 60) * 60; this.sun.position.set(sx, 1.2, -0.5).addScaledVector(sunDir, 60); this.sun.target.position.set(sx, 1.2, -0.5);
     const sc = this.sun.shadow.camera; sc.left = -9; sc.right = 9; sc.top = 9; sc.bottom = -9; sc.near = 5; sc.far = 140; sc.updateProjectionMatrix();
     void Rr;
     this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * 0.8;

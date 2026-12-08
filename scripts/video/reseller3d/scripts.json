@@ -307,5 +307,208 @@
   "tags": "#vinted #marktplaats #2dehands #reseller #crosslisten #tijdbesparen #bijverdienen",
   "yt_title": "Resellers verliezen 5 uur per week aan kopiëren en plakken",
   "hypothese": "Tweede proef-CTA (promo 2) met een som als haak: meer bio-klikken dan het mini-drama?"
+ },
+ "jacket": {
+  "title": "The Jacket That Sold On The Way Home",
+  "pain": "dubbel verkocht",
+  "form": "MINI_DRAMA",
+  "hook": "INZET",
+  "cta": "proef",
+  "lines": [
+   "[serious] Mina sold a leather jacket at the market. Cash in hand. Done.",
+   "On the walk home, her phone buzzed.",
+   "[shocked] Item sold. On Vinted. The same jacket.",
+   "She ran all the way back to the stall.",
+   "[serious] The man was gone. So was the jacket.",
+   "[sighs] So she cancelled the order, with a very red face.",
+   "One jacket, listed in three places, and only her memory keeping track.",
+   "[excited] Now she taps sold once, and Omnivaleur takes it down everywhere else.",
+   "Try it free for seven days. omnivaleur dot com."
+  ],
+  "music": "funk",
+  "promo": 2,
+  "track": {
+   "file": "mixkit-1140-funk.mp3",
+   "title": "Funkee Monkeee",
+   "source": "Mixkit #1140 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 12
+  },
+  "caption": "She sold it at the market. Then her phone buzzed. One jacket in three places is a memory game you will lose sooner or later. Mark it sold once and it comes off everywhere else. Free for 7 days, link in bio.",
+  "tags": "#reselling #vinted #fleamarket #resellertips #thrifting #sidehustle",
+  "yt_title": "She Sold The Same Jacket Twice",
+  "hypothese": "Herhaling van de winnaar (mini-drama, inzet, proef, dubbel) met nieuw verhaal en meer plekken: houdt de winst van de hoodie stand?"
+ },
+ "lowball": {
+  "title": "The Man Who Offered Two Euros",
+  "pain": "prijs",
+  "form": "STORYTIME",
+  "hook": "ABSURD",
+  "cta": "delen",
+  "lines": [
+   "[serious] This man offered Jay two euros for a winter coat.",
+   "Jay said no. The man asked, what's your last price?",
+   "[sighs] Jay said thirty. The man said three.",
+   "[shocked] Then he showed up at the door.",
+   "With two euros fifty, and a bag.",
+   "Jay didn't argue. He had a card by the kitchen table.",
+   "[curious] On it, one number. The lowest he would take, picked before anyone asked.",
+   "Under that number, the answer is no. No debate. No essay.",
+   "[excited] Send this to someone who says yes too fast."
+  ],
+  "music": "lofi",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-135-lofi.mp3",
+   "title": "Sleepy Cat",
+   "source": "Mixkit #135 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 20
+  },
+  "caption": "What is your last price? Pick it before they ask. Then under that number the answer is simply no. Send this to the friend who always says yes too fast.",
+  "tags": "#reselling #vinted #marktplaats #lowball #resellertips #thrifting",
+  "yt_title": "He Offered 2 Euros For A Winter Coat",
+  "hypothese": "Koperverhaal zonder product (trend: ruzie met kopers), deel-oproep: levert het gedeelde per 1000 weergaven op?"
+ },
+ "photo": {
+  "title": "Why Nobody Clicks Your Hoodie",
+  "pain": "fotos",
+  "form": "TIP",
+  "hook": "VRAAG",
+  "cta": "volgen",
+  "lines": [
+   "[curious] Why is nobody clicking your hoodie?",
+   "Look at the photo. Messy bed. Yellow lamp. A sock.",
+   "[excited] Take it outside. Hang it on a plain wall.",
+   "Daylight, straight on, then one close-up of the label.",
+   "Follow for one reseller tip a week."
+  ],
+  "music": "acoustic",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-529-acoustic.mp3",
+   "title": "Walking in the Park",
+   "source": "Mixkit #529 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 8
+  },
+  "caption": "Same hoodie, different photo. Daylight, a plain wall, and one close-up of the label. Follow for one reseller tip a week.",
+  "tags": "#vintedtips #reselling #resellertips #productphotography #thrifting",
+  "yt_title": "Why Nobody Clicks Your Vinted Photo",
+  "hypothese": "Kort (15 tot 20 s) en puur tip: hoger percentage bekeken dan de lange video's?",
+  "sfx_gain": 0.55
+ },
+ "typing": {
+  "title": "Eighty Listings Before Midnight",
+  "pain": "uren kwijt",
+  "form": "SOM",
+  "hook": "GETAL",
+  "cta": "merk",
+  "lines": [
+   "[serious] Twenty items. Four sites. Eighty listings to type.",
+   "[sighs] Jay was still typing at midnight.",
+   "Jade typed twenty, once, and let Omnivaleur post the rest.",
+   "Then she went for a walk.",
+   "[excited] Omnivaleur. List once. Sell everywhere."
+  ],
+  "music": "chill",
+  "promo": 1,
+  "track": {
+   "file": "mixkit-480-chill.mp3",
+   "title": "Curiosity",
+   "source": "Mixkit #480 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 30
+  },
+  "caption": "Twenty items on four sites is eighty listings. Type them once instead. Omnivaleur. List once. Sell everywhere.",
+  "tags": "#reselling #vinted #marktplaats #ebay #resellertips #sidehustle",
+  "yt_title": "80 Listings Before Midnight",
+  "hypothese": "Kort (15 tot 20 s) met getal als haak en alleen de merkzin: houdt kort langer vast?"
+ },
+ "parcels": {
+  "title": "Nine Parcels And Twenty Minutes",
+  "pain": "verzenden",
+  "form": "DAG_UIT_HET_LEVEN",
+  "hook": "INZET",
+  "cta": "reageren",
+  "lines": [
+   "[shocked] Sam has twenty minutes to post nine parcels.",
+   "One roll of tape. No labels on anything.",
+   "He grabs the boxes and runs.",
+   "[curious] Halfway there he stops. Which hoodie is in which box?",
+   "[sighs] He opens one. Wrong. He opens another. Also wrong.",
+   "[serious] The shutter comes down right in front of him.",
+   "The fix is boring. Label the box the second you close it.",
+   "Then stack them by the door, first drop off on top.",
+   "[curious] What goes wrong on your shipping day? Tell me."
+  ],
+  "music": "funk",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-1140-funk.mp3",
+   "title": "Funkee Monkeee",
+   "source": "Mixkit #1140 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 44
+  },
+  "caption": "Twenty minutes, nine parcels, no labels. Label the box the second you close it. What goes wrong on your shipping day?",
+  "tags": "#reselling #vinted #shipping #resellerlife #smallbusiness #december",
+  "yt_title": "9 Parcels, 20 Minutes, No Labels",
+  "hypothese": "Decemberverzenddag zonder product, eindigt op een vraag: komen er reacties?"
+ },
+ "ninety": {
+  "title": "Ninety Four Days On The Rack",
+  "pain": "overzicht",
+  "form": "REEKS_HOOFDPERSOON",
+  "hook": "FEIT",
+  "cta": "delen",
+  "lines": [
+   "[serious] This coat has been online for ninety-four days.",
+   "Mina walks past it every single morning.",
+   "She says the same thing. Someone will want it.",
+   "[sighs] Nobody does. Not at that price, not with that photo.",
+   "So today it gets one more week, and a new photo in daylight.",
+   "A new first line. Five euros lower.",
+   "[curious] Omnivaleur shows her which items have sat the longest.",
+   "[excited] Then, a ping. Coat gone. Shelf free.",
+   "Send this to the friend with a full rack."
+  ],
+  "music": "acoustic",
+  "promo": 1,
+  "track": {
+   "file": "mixkit-529-acoustic.mp3",
+   "title": "Walking in the Park",
+   "source": "Mixkit #529 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 40
+  },
+  "caption": "A coat that sat for 94 days will not sell by waiting. One week, one new photo, a new first line, a lower price. Send this to the friend with a full rack.",
+  "tags": "#reselling #vinted #stock #resellertips #declutter #thrifting",
+  "yt_title": "This Coat Has Been Online For 94 Days",
+  "hypothese": "Feit als haak bij oude voorraad: beter vastgehouden dan de vraaghaak van vorige week?"
+ },
+ "profit": {
+  "title": "Forty Sales And No Money",
+  "pain": "prijs",
+  "form": "MINI_DRAMA",
+  "hook": "INZET",
+  "cta": "proef",
+  "lines": [
+   "[serious] Jade sold forty things this month and has no money.",
+   "She checked her coat. Her bag. Under the bed.",
+   "[curious] So she picked one sale. A hoodie, twelve euros.",
+   "She paid six for it. Free shipping, so four fifty came from her.",
+   "A bag and tape, one more euro.",
+   "[shocked] Profit, fifty cents.",
+   "[sighs] You can be busy all month and still earn nothing.",
+   "[excited] Omnivaleur has a margin calculator built in, so she checks first.",
+   "Try it free for seven days. omnivaleur dot com."
+  ],
+  "music": "lofi",
+  "promo": 2,
+  "track": {
+   "file": "mixkit-135-lofi.mp3",
+   "title": "Sleepy Cat",
+   "source": "Mixkit #135 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 50
+  },
+  "caption": "Twelve euro sale, fifty cents profit. Busy is not the same as earning. Do the sum before you list. Margin calculator built in, free for 7 days, link in bio.",
+  "tags": "#reselling #vinted #resellertips #profit #sidehustle #ebay",
+  "yt_title": "40 Sales And Almost No Money",
+  "hypothese": "Zelfde vorm, haak en oproep als de winnaar, alleen een ander pijnpunt (marge in plaats van dubbel verkocht)."
  }
 }

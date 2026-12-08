@@ -54,6 +54,7 @@ for w in words: sp[int(max(0, w['s'] - 0.08) * SR):int((w['e'] + 0.15) * SR)] = 
 duck = 1 - 0.6 * uniform_filter1d(sp, int(0.25 * SR)); mus *= duck
 fade = np.ones(N, np.float32); fi = int(0.6 * SR); fade[:fi] = np.linspace(0, 1, fi); fo = int(1.4 * SR); fade[N - fo:] *= np.linspace(1, 0, fo); mus *= fade
 m_ = sp > 0.5; db = lambda a: 20 * np.log10(np.sqrt(np.mean(a[m_] ** 2)) + 1e-9)
+sfx *= SCR.get('sfx_gain', 1.0)  # per video zachter als de effecten te dicht op de stem zitten (08-12)
 mix = voice * 1.0 + mus * 0.8 + sfx * 0.7
 print(n, 'dB in spraakvenster: stem', round(db(voice), 1), 'muziek', round(db(mus * 0.8), 1), 'sfx', round(db(sfx * 0.7), 1))
 x = (np.clip(mix / max(1e-6, np.abs(mix).max()) * 0.9, -1, 1) * 32767).astype(np.int16)
