@@ -453,8 +453,16 @@ def pas_woordenlijst_toe(tekst: str, target_lang: str) -> str:
     return tekst
 
 
+# Losse Nederlandse woorden die een model voor Engels aanziet. Een titel van een
+# woord heeft geen zinsverband om de taal aan te zien: "Commode" ging bij
+# ecbceba1 als "Comfortabel" naar Marktplaats en 2dehands (24-11 en 03-12-2026).
+_AL_NEDERLANDS = {"commode"}
+
+
 def _vertaal(text: str, target_lang: str, brand: str | None = None) -> str:
     """`_vertaal_model` plus de vaste woordenlijst."""
+    if target_lang == "nl" and (text or "").strip().lower() in _AL_NEDERLANDS:
+        return text
     return pas_woordenlijst_toe(_vertaal_model(text, target_lang, brand), target_lang)
 
 
