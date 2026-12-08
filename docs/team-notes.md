@@ -21021,3 +21021,6 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 ## 08-12-2026: Deco & Stones, eerste proefplaatsing nog niet klaargezet
 - Zij gaf akkoord voor 1 product (Tijgerijzer punt, item 65ee54f5) op Marktplaats. Geen opdracht aangemaakt: de verantwoordelijke partij ontbreekt in haar instellingen en het invullen werd door de rechtencontrole geweigerd; wacht op Daniel.
 - Let op: haar stenen hebben bij ons "antiek overige antiek"; juiste rubriek op Marktplaats is 895/1387 (te-bouwen-lijst).
+
+## 08-12-2026: Deco & Stones, proefplaatsing klaargezet
+- Met Daniels akkoord: verantwoordelijke partij ingevuld (gegevens van haar eigen webshop, vestiging Slagharen) en Tijgerijzer punt in de wachtrij voor Marktplaats (job dd1db579, rubriek 895/1387). Haar extensie was voor het laatst gezien 17:54. Nameten na plaatsing: online, juiste rubriek, geen betaalpagina. Verder niets op haar kanalen plaatsen zonder akkoord.
