@@ -7997,6 +7997,25 @@ def cancel_job(job_id: str, user_id: str = Depends(get_current_user)):
     return {"ok": True, "status": "cancelled"}
 
 
+def _afmeldingen_van_verkocht(db, rijen: list) -> set:
+    """De id's van wachtende verwijderingen (geen herplaatsing) van een verkocht artikel."""
+    kandidaten = [j for j in rijen if j.get("action") == "delete" and j.get("item_id")
+                  and "_refresh_rollback" not in (j.get("payload") or {})]
+    item_ids = list(dict.fromkeys(j["item_id"] for j in kandidaten))
+    verkocht: set = set()
+    for i in range(0, len(item_ids), 100):
+        brok = item_ids[i:i + 100]
+        try:
+            antwoord = (db.table("listings").select("item_id")
+                        .in_("item_id", brok).eq("status", "sold").execute())
+        except Exception as e:  # noqa: BLE001 -- niet te lezen = laten staan, niet weggooien
+            logger.warning("cancel-queued: verkoopstand niet gelezen: %s", e)
+            verkocht.update(brok)
+            continue
+        verkocht.update(r["item_id"] for r in antwoord.data or [])
+    return {j["id"] for j in kandidaten if j["item_id"] in verkocht}
+
+
 @router.post("/cancel-queued")
 def cancel_queued_jobs(user_id: str = Depends(get_current_user)):
     """De hele wachtrij leegmaken, en niet alleen het stukje dat het scherm zag.
@@ -8033,6 +8052,12 @@ def cancel_queued_jobs(user_id: str = Depends(get_current_user)):
         .eq("user_id", user_id).eq("status", "pending")
         .or_(f"scheduled_for.is.null,scheduled_for.lte.{now}"),
         order_by="created_at")
+    # Afmeldingen van iets wat al verkocht is blijven staan (08-12-2026, 5aae4954:
+    # 798 opdrachten in een klik geannuleerd, ook de afmeldingen van uitverkochte
+    # artikelen, die daarna op Marktplaats en 2dehands te koop bleven). De knop
+    # gaat over plaatsingen; los annuleren kan nog steeds.
+    behouden = _afmeldingen_van_verkocht(db, rijen)
+    rijen = [j for j in rijen if j["id"] not in behouden]
     if not rijen:
         return {"ok": True, "cancelled": 0}
 
