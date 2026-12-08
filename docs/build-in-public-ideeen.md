@@ -62,6 +62,7 @@ Niets verzinnen: een cijfer staat hier alleen als het gemeten is, met datum en b
 
 | Datum | Van | Idee of vraag | Wat we ermee kunnen | Status |
 |---|---|---|---|---|
+| 08-12-2026 | Alex Chiotis (IH, dag 176) | Log bij de eerste uitbetalingsronde hoeveel terugbetalingen je vindt en hoe lang de controle duurt; zet je het getal meteen of na meer uitbetalingen? | Hoort bij de open belofte van 15-02-2027: beide meten. Beantwoord 08-12: meteen na de eerste ronde, later bijstellen | Beantwoord |
 | 07-12-2026 | hiredov (IH, dag 180) | Lopen voorraadaantallen uit elkaar als hetzelfde stuk op meerdere marktplaatsen staat, en hoe zie je dat? | Mogelijk onderwerp voor een update over verkoopcontrole en de tijd tussen verkoop en verwijderen | Beantwoord 07-12 |
 | 06-12-2026 | anthonypatural (IH, dag 176) | Vraag: krijgen partners een account of een link? Advies: server-side filteren per partner, test met ander partner-ID | Beantwoord 06-12: alleen link en partnercode bij aanmelden, geen partneraccount tot het dashboard er is | Beantwoord |
 | 06-12-2026 | xianwenbuilds (IH, dag 176) | Koppel elke commissieregel in het grootboek aan de klantbetaling, na terugbetaling; bij terugboeking zichtbaar welke regel en welke refund | Specificatie per klantbetaling bestaat; hoe een terugboeking op de specificatie komt is nog niet uitgewerkt. Gezien, niet beantwoord (geen vraag) | Idee |
