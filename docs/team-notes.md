@@ -20989,3 +20989,10 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Dubbelen: GF96 kwam door twee publiceerverzoeken 0,06 s na elkaar; nu een slot per artikel. Oudere dubbelen (spr11, GR39, GR114, GR61, TK38) komen van de dubbele herplaatsketens van september (gerepareerd 02-11), die zichzelf in stand hielden.
 - Met Daniels akkoord opgeschoond: 28 artikelen van alle kanalen en 9 overtollige advertenties (verwijderopdrachten via zijn extensie, eBay direct).
 - Open: Toons "Vrolijk retro vintage kleed" komt niet uit zijn webshop maar uit zijn Vinted-kast (niet aangeraakt). Bij hem staan ook advertenties online die bij ons als verkocht op Marktplaats geboekt zijn zonder "gereserveerd", en enkele die wij niet kennen; niet aangeraakt. Niet gebouwd: hetzelfde vangnet voor Shopify (niet gemeten of dat daar ook speelt).
+
+## 08-12-2026: Deco & Stones, losse stukken stil samengevoegd bij importeren (Claude, uurtaak bewaking, 18:14)
+- Oorzaak: de twijfelcontrole van "Import all" keek alleen naar artikelen van vóór de lading. Een artikel uit dezelfde lading kreeg het volgende stuk met dezelfde titel en een andere prijs eronder. Bij haar 5 artikelen met 9 stukken te veel eronder (4 webshop, 1 Marktplaats). Gevolg bij verkoop: de andere stukken waren mee afgemeld.
+- Gerepareerd en live (b4011015, `backend/api/imports.py`), proef in tests/test_import_zeker_of_twijfel.py faalt op de oude code. `test_woocommerce_browser_e2e` is rood op deze Mac, ook zonder de wijziging (Playwright-browser niet geïnstalleerd).
+- Data: de 9 stukken zijn eigen artikelen (349 naar 358), advertenties onveranderd, niets op haar kanalen gedaan. Reservekopie ~/.omnivaleur/herstel/deco_stones_splitsen*_20261208.json.
+- Niet nagekeken: of dit eerder ook bij andere klanten is gebeurd.
+- Verder: 46 webshopproducten wachten bij Import op haar keuze; de verzameladvertentie "Amethist cluster" (Marktplaats) naast webshopstuk #3002 is zo gelaten. 2dehands niet ingelogd (bekend).
