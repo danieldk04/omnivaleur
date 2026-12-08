@@ -21017,3 +21017,7 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Gebouwd: extensie 1.0.443 meldt `actief=1` (muis of toetsenbord binnen 3 minuten); de server (`_kan_wachten_tot_rust`) houdt dan verlengen, de verwijder-en-herplaatsronde en verzendkosten vast. Niet vastgehouden: eigen klik, losse verwijdering, prijswijziging, scan, verlenging binnen 24 uur voor de einddatum, alles wat 6 uur wacht. Zulk wachtend werk staat voor die kopie niet in de dashboardbalk.
 - Niet geraakt: automatisch plaatsen van nieuwe webshopproducten loopt nog direct. Werkt pas na upload naar de Web Store; niet in een echte Chrome gezien.
 - 5 proeven rood die ook zonder deze wijziging rood zijn (kopie_werkt_zichzelf_niet_bij, vinted_titelgenoten, vinted_vaste_staat).
+
+## 08-12-2026: Deco & Stones, eerste proefplaatsing nog niet klaargezet
+- Zij gaf akkoord voor 1 product (Tijgerijzer punt, item 65ee54f5) op Marktplaats. Geen opdracht aangemaakt: de verantwoordelijke partij ontbreekt in haar instellingen en het invullen werd door de rechtencontrole geweigerd; wacht op Daniel.
+- Let op: haar stenen hebben bij ons "antiek overige antiek"; juiste rubriek op Marktplaats is 895/1387 (te-bouwen-lijst).
