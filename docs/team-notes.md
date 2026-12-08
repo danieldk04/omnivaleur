@@ -20956,3 +20956,6 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 08-12-2026: kennisoverdracht (Claude, geplande taak)
 - Overdracht bijgewerkt: server b7420c71, Web Store 1.0.441, 1.0.442 nog ongecommit bij een lopende sessie. Oude kopregels uit overdracht.md gehaald (staan in git).
+
+## 08-12-2026: leadgen aanvullen (Claude, geplande taak)
+- Wachtrij 59, na afloop 59 (drempel 40): niets opgehaald. Koude mail: ronde van 08-12 06:22 UTC geslaagd, die van 14:35 UTC liep tijdens de controle; geen seintje nodig.
