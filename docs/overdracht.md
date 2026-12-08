@@ -733,3 +733,4 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 ## Aanvulling 08-12-2026 (social week 50)
 - Zeven EN-video's ingepland in Schedchie (9 t/m 15 dec 16:00); handmatige TikTok/YouTube-dagen 9, 11, 13, 15 in `data/social/dagplanning.json`. Voor nieuwe video's: `week_specs.py` (meerdere plekken), niet meer `build_specs.py`; zie `docs/video-3d-pijplijn.md`. Geldt ook voor de NL-run van 10-12.
 - Google Drive for desktop staat niet op de Mac gekoppeld; GA4 is lokaal niet geconfigureerd.
+- 08-12 (onboardingronde): maillogboek was door een leesstoring overschreven, hersteld en het lek gedicht (`_lees_streng`, zie team-notes 08-12). In deze checkout stond tegelijk ongecommit WooCommerce-werk van een andere sessie; niet aangeraakt.

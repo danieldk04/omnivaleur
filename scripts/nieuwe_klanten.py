@@ -476,12 +476,19 @@ def staat() -> dict:
     return A._lees(STAAT_SLEUTEL, {}) or {}
 
 
+def _staat_om_te_schrijven() -> dict | None:
+    """De hele stand, of None als hij niet te lezen was (dan niets terugschrijven)."""
+    try:
+        return A._lees_streng(STAAT_SLEUTEL, {}) or {}
+    except Exception as e:  # noqa: BLE001
+        print(f"Gedeelde opslag niet te lezen ({e}); niets vastgelegd.")
+        return None
+
+
 def gezien(uid: str, samenvatting: str) -> bool:
-    fout = A._bereikbaar()
-    if fout:
-        print(f"Gedeelde opslag niet te lezen ({fout}); niets vastgelegd.")
+    alles = _staat_om_te_schrijven()
+    if alles is None:
         return False
-    alles = staat()
     oud = alles.get(uid) or {}
     alles[uid] = {**oud, "eerst_gezien": oud.get("eerst_gezien") or _nu().isoformat(),
                   "laatst": _nu().isoformat(), "rondes": int(oud.get("rondes") or 0) + 1,
@@ -492,11 +499,9 @@ def gezien(uid: str, samenvatting: str) -> bool:
 def mailtje(uid: str, tekst_: str) -> bool:
     """Legt vast dat er een mailtje voor Daniel klaarstaat, met de tekst, zodat de
     volgende ronde in het postvak ziet of hij het echt verstuurde (Daniel, 24-10-2026)."""
-    fout = A._bereikbaar()
-    if fout:
-        print(f"Gedeelde opslag niet te lezen ({fout}); niets vastgelegd.")
+    alles = _staat_om_te_schrijven()
+    if alles is None:
         return False
-    alles = staat()
     alles[uid] = {**(alles.get(uid) or {}), "mailtje_klaar": _nu().isoformat(),
                   "mailtje_tekst": tekst_.strip()[:3000]}
     return A._schrijf(STAAT_SLEUTEL, alles)

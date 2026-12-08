@@ -187,13 +187,16 @@ def test_gezien_telt_rondes_en_weigert_bij_onleesbare_opslag(monkeypatch):
     opslag = {}
     monkeypatch.setattr(N.A, "_bereikbaar", lambda: "")
     monkeypatch.setattr(N.A, "_lees", lambda k, d: opslag.get(k, d))
+    monkeypatch.setattr(N.A, "_lees_streng", lambda k, d: opslag.get(k, d))
     monkeypatch.setattr(N.A, "_schrijf", lambda k, v: opslag.__setitem__(k, v) or True)
     assert N.gezien("u1", "eerste ronde")
     assert N.gezien("u1", "tweede ronde")
     assert opslag[N.STAAT_SLEUTEL]["u1"]["rondes"] == 2
     assert opslag[N.STAAT_SLEUTEL]["u1"]["samenvatting"] == "tweede ronde"
 
-    monkeypatch.setattr(N.A, "_bereikbaar", lambda: "time-out")
+    def weg(k, d):
+        raise OSError("Connection reset by peer")
+    monkeypatch.setattr(N.A, "_lees_streng", weg)
     assert not N.gezien("u1", "derde ronde")
     assert opslag[N.STAAT_SLEUTEL]["u1"]["rondes"] == 2
 

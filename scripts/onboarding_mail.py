@@ -183,7 +183,17 @@ def stuur(args) -> int:
     sys.path.insert(0, str(N.REPO))
     from backend.database import get_admin_db, get_db
     onderwerp, tekst = args.onderwerp, sys.stdin.read().strip()
-    nu, log = _nu(), _log()
+    nu = _nu()
+    try:
+        # Streng: dit logboek schrijven we straks terug, en de grenzen (44 uur,
+        # drie per klant, tien per dag) hangen eraan.
+        log = A._lees_streng(LOG_SLEUTEL, [])
+    except Exception as e:  # noqa: BLE001
+        print(f"NIET VERSTUURD: maillogboek niet te lezen ({e}).")
+        return 2
+    if not isinstance(log, list):
+        print("NIET VERSTUURD: maillogboek heeft niet de verwachte vorm.")
+        return 2
     fouten = tekstfouten(onderwerp, tekst, args.taal)
     if args.test_naar:
         adres, uid, p = args.test_naar.lower(), None, None
@@ -257,15 +267,18 @@ def rapport(args) -> int:
         acc = alle.get(r["user_id"])
         if acc:
             p = N.profiel(db, r["user_id"], acc, nu)
+            # Uit Verzonden hersteld (08-12-2026): de stand van toen is onbekend,
+            # dus daar vergelijken we niet mee.
             voor = r.get("voor") or {}
+            bekend = not r.get("hersteld")
             if acc.get("laatste_login") and acc["laatste_login"] > op:
                 acties.append("logde in")
             if p["extensie"]["laatst"] and p["extensie"]["laatst"] > op:
-                acties.append("extensie actief" if voor.get("extensie") else "extensie geïnstalleerd")
-            if p["voorraad"]["aantal"] > voor.get("artikelen", 0):
+                acties.append("extensie actief" if voor.get("extensie") or not bekend else "extensie geïnstalleerd")
+            if bekend and p["voorraad"]["aantal"] > voor.get("artikelen", 0):
                 acties.append(f"+{p['voorraad']['aantal'] - voor.get('artikelen', 0)} artikelen")
             actief = sum(n for kk, n in p["advertenties"] if kk.endswith(":active"))
-            if actief > voor.get("actief", 0):
+            if bekend and actief > voor.get("actief", 0):
                 acties.append(f"+{actief - voor.get('actief', 0)} live")
         snel = o and (N._tijd(o["eerst"]) - op).total_seconds() < 120 and _agent(o) != "Gmail"
         geopend = (f"geopend {N._lokaal(N._tijd(o['eerst']))} ({_agent(o)}"

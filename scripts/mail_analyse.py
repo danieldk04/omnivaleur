@@ -105,6 +105,16 @@ def _lees(sleutel: str, standaard):
         return standaard
 
 
+def _lees_streng(sleutel: str, standaard):
+    """Voor lezen-aanvullen-terugschrijven. Bij een storing een fout, nooit de lege
+    standaard: op 08-12-2026 viel de leesactie van het maillogboek weg en schreef
+    onboarding_mail.py een logboek van 1 regel over alle eerdere heen."""
+    uit = L._db_lees(sleutel, standaard)
+    if uit is None and standaard is not None:
+        raise L.OpslagOnbereikbaar(f"{sleutel} niet gelezen: geen databaseverbinding")
+    return uit
+
+
 def _bereikbaar() -> str:
     """Lege string als de opslag werkt, anders waaróm niet.
 

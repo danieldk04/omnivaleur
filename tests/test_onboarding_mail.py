@@ -137,3 +137,23 @@ def test_klik_en_pixel_worden_geteld(monkeypatch):
     assert db.rijen["mail_kliks"]["anne@voorbeeld.nl"]["onboarding1"]["aantal"] == 1
     c.get(f"/t/o/{code}", headers={"user-agent": "Mozilla/5.0 (via ggpht.com GoogleImageProxy)"})
     assert O._agent(db.rijen["mail_opens"]["anne@voorbeeld.nl"]["onboarding1"]) == "Gmail"
+
+
+def test_onleesbaar_logboek_verstuurt_en_overschrijft_niets(monkeypatch):
+    """08-12-2026: een weggevallen leesactie maakte van 12+ regels er 1."""
+    import io
+    from types import SimpleNamespace
+
+    def weg(naam, standaard):
+        raise OSError("Connection reset by peer")
+
+    gedaan = []
+    monkeypatch.setattr(O.A.L, "_db_lees", weg)
+    monkeypatch.setattr(O.A, "_schrijf", lambda k, v: gedaan.append(k))
+    monkeypatch.setattr(O, "_verstuur", lambda msg: gedaan.append("mail"))
+    monkeypatch.setattr(O.A, "_bereikbaar", lambda: "")
+    monkeypatch.setattr(sys, "stdin", io.StringIO(GOED))
+    args = SimpleNamespace(onderwerp="x", taal="nl", echt=True, user_id=None,
+                           test_naar=sorted(O.TEST_ADRESSEN)[0])
+    assert O.stuur(args) == 2
+    assert gedaan == []

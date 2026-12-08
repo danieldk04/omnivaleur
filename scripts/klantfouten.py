@@ -282,7 +282,11 @@ def oordeel_vastleggen(sleutel: str, uitkomst: str, zin: str) -> bool:
     if uitkomst not in STILTE:
         print(f"Onbekend oordeel '{uitkomst}'; kies uit {', '.join(STILTE)}.")
         return False
-    alles = oordelen()
+    try:
+        alles = A._lees_streng(OORDEEL_SLEUTEL, {}) or {}
+    except Exception as e:  # noqa: BLE001
+        print(f"Oordelen niet te lezen ({e}); niets vastgelegd.")
+        return False
     alles[sleutel] = {"oordeel": uitkomst, "zin": zin, "wanneer": _nu().isoformat()}
     # Oude oordelen opruimen, anders groeit dit eindeloos.
     grens = _nu() - timedelta(days=30)
@@ -340,7 +344,11 @@ def ronde_begin(wie: str) -> tuple[bool, str]:
 
 
 def ronde_klaar(wie: str, samenvatting: str) -> bool:
-    nu_ = A._lees(RONDE_SLEUTEL, {}) or {}
+    try:
+        nu_ = A._lees_streng(RONDE_SLEUTEL, {}) or {}
+    except Exception as e:  # noqa: BLE001
+        print(f"Slot niet te lezen ({e}); niet aangeraakt, probeer opnieuw.")
+        return False
     if nu_.get("wie") not in (None, wie) and nu_.get("status") == "bezig":
         print(f"Het slot is van '{nu_.get('wie')}', niet van '{wie}'; niet aangeraakt.")
         return False
