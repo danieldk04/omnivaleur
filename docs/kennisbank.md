@@ -27,6 +27,8 @@ Tot 08-12-2026 volgden wij bij WooCommerce alleen bestellingen; weggegooide prod
 
 **How to apply:** bij elke nieuwe bronkoppeling (Shopify, JouwWeb) ook verwijderen en uitverkocht afhandelen, niet alleen orders.
 
+Shopify (08-12-2026): zelfde gat gemeten; herplaatsen geblokkeerd via shopify_weg.py, automatisch verwijderen nog niet (wacht op Daniel).
+
 ---
 
 ## vinted-voorgevuld-veld

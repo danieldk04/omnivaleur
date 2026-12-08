@@ -743,3 +743,4 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 - 08-12 avond (Toon): opschoning nagemeten tegen zijn openbare Marktplaats- en 2dehandslijst: de 28 weggehaalde artikelen en de dubbele advertenties staan er niet meer. Extra reparatie 92fc49bd (live): uit de webshop = ook een tweede advertentie weg op een kanaal waar een andere al als verkocht staat. Open: Shopify op hetzelfde gat meten (te-bouwen-lijst); 24 oudere advertenties die Toon zelf mag nalopen, niet aangeraakt.
 
+- 08-12 avond: Shopify nagekeken, zelfde gat. Herplaatsen van verwijderd/gearchiveerd/uitverkocht is geblokkeerd (shopify_weg.py). Open besluit Daniel: ook automatisch overal verwijderen, zoals bij WooCommerce (5aae4954: 589 artikelen, 31d28378: 14).

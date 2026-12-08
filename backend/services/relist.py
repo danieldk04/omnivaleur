@@ -1089,7 +1089,9 @@ async def refresh_listing(item_id: str, platform: str, user_id: str, strategy: s
     # Na de gratis weigeringen, want dit leest de winkel.
     if strategy == "relist":
         from backend.services.woocommerce_weg import reden_om_niet_te_herplaatsen
-        reden = await reden_om_niet_te_herplaatsen(db, item_id, user_id)
+        from backend.services import shopify_weg
+        reden = (await reden_om_niet_te_herplaatsen(db, item_id, user_id)
+                 or await shopify_weg.reden_om_niet_te_herplaatsen(db, item_id, user_id))
         if reden:
             raise RefreshError(reden)
     # Foto's eerst naar ons, want straks zijn ze weg. Zie _fotos_veiligstellen.

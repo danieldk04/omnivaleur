@@ -20996,3 +20996,7 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 - Data: de 9 stukken zijn eigen artikelen (349 naar 358), advertenties onveranderd, niets op haar kanalen gedaan. Reservekopie ~/.omnivaleur/herstel/deco_stones_splitsen*_20261208.json.
 - Niet nagekeken: of dit eerder ook bij andere klanten is gebeurd.
 - Verder: 46 webshopproducten wachten bij Import op haar keuze; de verzameladvertentie "Amethist cluster" (Marktplaats) naast webshopstuk #3002 is zo gelaten. 2dehands niet ingelogd (bekend).
+
+## 08-12-2026: Shopify had hetzelfde gat als WooCommerce
+
+Gemeten: 31d28378 14 gearchiveerde producten nog online (10 daarvan kregen sinds 08-11 een nieuwe plaatsing), 5aae4954 587 uitverkochte en 2 verwijderde, 3eeceb51 4 en 26cf5471 2 uitverkochte. Gedaan en live: verwijderd, gearchiveerd of uitverkocht in Shopify wordt niet meer herplaatst (backend/services/shopify_weg.py). Bestaande advertenties zijn NIET verwijderd: dat wacht op besluit van Daniel (klantaccounts, niet terug te draaien).
