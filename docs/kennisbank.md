@@ -17,6 +17,18 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## webshop-bron-verwijderingen
+
+*08-12-2026 — Webshop als bron - alleen bestellingen volgen is niet genoeg, ook prullenbak en uitverkocht*
+
+Tot 08-12-2026 volgden wij bij WooCommerce alleen bestellingen; weggegooide producten werden eindeloos herplaatst (De Juiste Toon). Nu: backend/services/woocommerce_weg.py (webhook, uurronde, controle vóór herplaatsen).
+
+**Why:** verkopers verkopen ook buiten de winkel en gooien het product dan weg.
+
+**How to apply:** bij elke nieuwe bronkoppeling (Shopify, JouwWeb) ook verwijderen en uitverkocht afhandelen, niet alleen orders.
+
+---
+
 ## vinted-voorgevuld-veld
 
 *07-12-2026 — Vinted vult de rubriek zelf uit de foto's; "veld niet leeg" bewijst niet dat onze keuze vastligt*
