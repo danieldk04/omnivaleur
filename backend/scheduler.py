@@ -616,6 +616,19 @@ def start_scheduler():
         coalesce=True,
         next_run_time=_dt2.now() + _td2(minutes=6),
     )
+    # Hetzelfde voor Shopify: verwijderd of gearchiveerd (08-12-2026).
+    from backend.services.shopify_weg import controleer_alle_winkels as shopify_weg_ronde
+
+    _scheduler.add_job(
+        _off_the_request_loop(shopify_weg_ronde),
+        "interval",
+        hours=1,
+        id="shopify_weg",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+        next_run_time=_dt2.now() + _td2(minutes=8),
+    )
     # JouwWeb als bron (04-12-2026): elk uur de winkel lezen bij verkopers die
     # hem koppelden. Alleen met de vlag JOUWWEB_KOPPELING_AAN; zonder doet de ronde niets.
     from backend.services.jouwweb_sync import ronde_alle_winkels as jouwweb_ronde

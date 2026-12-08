@@ -1198,3 +1198,5 @@ vijf tot tien aanlevert komen die onder Modelantwoorden.
 **WooCommerce (08-12-2026):** is de webshop de bron, dan haalt Omnivaleur een product dat in de prullenbak gaat of uitverkocht is zelf van Marktplaats, 2dehands, Vinted en eBay. Winkels die alleen via de browser bereikbaar zijn: dashboard af en toe openhouden; zonder controle in 72 uur wordt er niet herplaatst.
 
 Shopify (08-12-2026): een product dat verwijderd, gearchiveerd of uitverkocht is wordt niet meer opnieuw geplaatst. Bestaande advertenties blijven staan tot de verkoper ze weghaalt.
+
+Aanvulling Shopify (08-12-2026): verwijderde of gearchiveerde producten worden nu binnen een uur ook van de andere kanalen gehaald, als de Shopify-winkel de bron is. Uitverkochte blijven staan maar worden niet herplaatst.

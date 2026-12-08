@@ -74,7 +74,8 @@ def kandidaten(per_item: dict[str, list[dict]]) -> dict[str, list[str]]:
     return uit
 
 
-async def haal_weg(db, user_id: str, item_id: str) -> int:
+async def haal_weg(db, user_id: str, item_id: str, bron: str = PLATFORM,
+                   reden: str = REDEN) -> int:
     """Dit artikel is uit de winkel: elders afmelden. Geeft het aantal kanalen."""
     from backend.services.crosslist import delist_all_platforms
     from backend.services.gereserveerd import _neem_herplaatsingen_terug
@@ -82,7 +83,7 @@ async def haal_weg(db, user_id: str, item_id: str) -> int:
     rijen = ((await naast_de_lus(lambda: db.table("listings").select("id,platform,status,platform_listing_id")
               .eq("item_id", item_id).execute(), herkans=True)).data or [])
     kanalen = {r["platform"] for r in rijen
-               if r["platform"] != PLATFORM and r.get("status") in LEVEND}
+               if r["platform"] != bron and r.get("status") in LEVEND}
     if not kanalen:
         return 0
     # Net geprobeerd en mislukt: niet elk uur opnieuw een tabblad openen.
@@ -95,7 +96,7 @@ async def haal_weg(db, user_id: str, item_id: str) -> int:
     if not kanalen:
         return 0
     for kanaal in sorted(kanalen):
-        await naast_de_lus(lambda k=kanaal: _neem_herplaatsingen_terug(db, user_id, item_id, k, REDEN))
+        await naast_de_lus(lambda k=kanaal: _neem_herplaatsingen_terug(db, user_id, item_id, k, reden))
     # Een openstaande vraag "is dit verkocht?" is hiermee beantwoord: het product
     # is uit de winkel. delist_all_platforms slaat die stand anders over.
     await naast_de_lus(lambda: db.table("listings").update({"status": "active", "error_message": None})
@@ -103,8 +104,8 @@ async def haal_weg(db, user_id: str, item_id: str) -> int:
                        .in_("platform", sorted(kanalen)).execute())
     await delist_all_platforms(item_id, user_id, alleen_platforms=kanalen,
                                ook_naast_verkocht=True)
-    logger.info("woocommerce-weg: %s item %s uit de winkel, afgemeld op %s",
-                user_id[:8], item_id, ", ".join(sorted(kanalen)))
+    logger.info("%s-weg: %s item %s uit de winkel, afgemeld op %s",
+                bron, user_id[:8], item_id, ", ".join(sorted(kanalen)))
     return len(kanalen)
 
 
