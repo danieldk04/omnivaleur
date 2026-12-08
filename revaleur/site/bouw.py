@@ -833,7 +833,8 @@ def productpagina(p, taal, cat):
                                                           "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY"}}},
                      "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "NL",
                                                  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                                                 "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail"}}}
+                                                 "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail",
+                                                 "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"}}}
     gerel = verwant(origineel, cat)
     rel = "".join(kaart(x, taal, i) for i, x in enumerate(gerel))
     al = {x["id"] for x in gerel} | {origineel["id"]}
