@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 08-12-2026, cluster RESELLERS (NL) [KLAAR VOOR 08-12], Ebay Resellers & Thrifters, Reseller Community
+Onderwerp: Marktplaats vult bij sieraden zelf al "Zilver" in. Geen introductie, geen merknaam, geen link.
+
+> Als je sieraden op Marktplaats zet, kijk even bij Materiaal. Bij ringen en kettingen stond daar al Zilver ingevuld voordat je iets had aangeklikt. Het veld is niet verplicht, dus je scrolt er zo langs en dan staat je gouden ring als zilver online.
+>
+> Ik kwam er pas achter bij een advertentie waar kleur goud en materiaal zilver onder elkaar stonden haha. Niemand die dat zelf zo had ingevuld.
+>
+> Welk veld heeft een platform bij jou weleens stiekem voor je ingevuld?
+
+Check: gemeten op 29-10 (kennisbank, marktplaats-zet-materiaal-zelf-op-zilver). "Ik kwam er pas achter" klopt als je dit als jouw vondst bij het bouwen wilt vertellen. Kijk even of Zilver er nu nog voorgevuld staat.
+
+## 08-12-2026, cluster EIGEN GROEP (Engels) [KLAAR VOOR 08-12], EU Resellers: Vinted, eBay & Crosslisting Community
+Onderwerp: DAC7. Geen introductie.
+
+> December, so a lot of us are probably adding up the year. Quick reminder that platforms like Vinted and Marktplaats pass seller data to the tax office once you go over 30 items or 2,000 euros in a year. Not new, but it still catches people off guard.
+>
+> What it means for you is a question for your accountant or the tax office, not for me haha.
+>
+> How do you keep track of your sales? Spreadsheet, app, or just scrolling back through your payouts in January?
+
+Check: drempels uit docs/facebook-actueel.md (DAC7).
+
 ## 07-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 07-12], Startende Ondernemers, Ambitieuze Ondernemers
 Onderwerp: bedrag met een punt gelezen als komma. Geen introductie, geen merknaam, geen link.
 
