@@ -1,6 +1,7 @@
 # Overdracht: lees dit als eerste
 
 Bijgewerkt 08-12-2026 (kennisoverdracht, gedraaid ±15:45, Daniels hoofdaccount): server gemeten op commit b7420c71 (laatste code 61e34d18), Web Store en dus klanten op extensie 1.0.441, zie onderaan 'Aanvulling 08-12'. Oudere kopregels staan in git.
+Aangevuld 08-12-2026 (ochtendronde klantfouten): Vinted-scan volgt nu het ingelogde domein (extensie in git 1.0.442, nog niet in de Web Store), 'wachtrij leegmaken' laat afmeldingen van verkochte artikelen staan, zie team-notes 08-12.
 Bijgewerkt 07-12-2026 (±17:30): Revaleur-voettekst en schema wijzen voor Instagram en TikTok nu naar de juiste accounts (Instagram @revaleurshop, TikTok @revaleurvestige; @revaleurshop bestaat niet op TikTok), gemeten op revaleur.com (EN en NL). De eerste Cloudflare-bouw mislukte (reden niet bekeken), opnieuw starten via `REVALEUR_DEPLOY_HOOK` lukte: controleer na een sync de check op `revaleur-shop`.
 Bijgewerkt 07-12-2026 (±17:00, affiliate-ronde): dashboard toonde bij gratis toegang (complimentary) het slotscherm 'proef verlopen'; gerepareerd en live (50f76615), zie team-notes 07-12.
 Bijgewerkt 07-12-2026 (avond, onboardingsessie): accounts vanaf 06-12 herplaatsen pas na een eigen keuze (`backend/services/instellingen.py`, `auto_relist_gekozen`); ouder blijft aan, 2dehands verlengen blijft aan.

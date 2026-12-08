@@ -20959,3 +20959,13 @@ Na vergelijking met Crosslist (25% 6 mnd, $50 minimum, aanmeldingen naar eigen o
 
 ## 08-12-2026: leadgen aanvullen (Claude, geplande taak)
 - Wachtrij 59, na afloop 59 (drempel 40): niets opgehaald. Koude mail: ronde van 08-12 06:22 UTC geslaagd, die van 14:35 UTC liep tijdens de controle; geen seintje nodig.
+
+## 08-12-2026: Dagelijkse klantfouten (ochtendronde, gedraaid ±15:35 tot 17:00, Claude)
+- Stap 2: 1.755 opdrachten afgerond in 24 uur (877 gelukt, 800 geannuleerd waarvan 798 door Goudlief zelf met "wachtrij leegmaken", 78 fouten bij 9 klanten). Server zonder 500-fouten. 2b: 308 plaatsingen, alleen sokken en een schapenvacht zonder maatveld (op Vinted stond de maat er wel).
+- GEREPAREERD f6f27e94 (extensie 1.0.442, nog uploaden): de Vinted-scan opende vast vinted.nl. 0b28c1ce plaatst sinds 06-12 via vinted.com, dus elke scan meldde "niet ingelogd" en zag geen verkopen.
+- GEREPAREERD ce5d8e6a: "wachtrij leegmaken" annuleerde ook afmeldingen van verkochte artikelen. 6 afmeldingen van 4 uitverkochte stukken van 5aae4954 opnieuw klaargezet (voorraad 0 in Shopify nagekeken; logboek ~/.omnivaleur/herstel/verkocht_afmelden_20261208.jsonl).
+- GEREPAREERD 51387775: "Commode" werd als "Comfortabel" vertaald (ecbceba1).
+- Data: 3eeceb51 drie webshopverkopen stonden nog 'active' terwijl Marktplaats 410 gaf: op 'delisted' (reservekopie esther_weg_20261208.json). Antilope houtsnijwerk (bestelling #VIN2713) geboekt als verkocht, verwijderopdracht staat klaar. 0b28c1ce: "5 bollen Bourrask" was door onze herplaatsing weg (klik gelukt, controle 403, 1 keer in 30 dagen), opnieuw klaargezet.
+- Opgelost bevestigd: Toons Vinted-rubrieken, 13 van 13 gelukt sinds 1.0.441.
+- Klant-eigen: ecbceba1 niet ingelogd op Vinted (verwijderen), gesloten tabbladen.
+- OPEN: (1) herplaatsingen zonder eigen rubriek (35 van 323); bij 3eeceb51 ging een kaptafel naar Curiosa, mechanisme niet bewezen (oude rubriek stond alleen in de scan als naam). (2) Waarom de verwijderknop bij Esthers drie advertenties niet gevonden werd: onbekend, ze zijn nu weg. (3) Goudlief 628: 137, geen nieuwe (hoogste nog m2460825436), nog niet ververst. (4) tests/annuleerknop-wachtrij-test.js faalt al op _andereBrowser (niet door deze ronde).
