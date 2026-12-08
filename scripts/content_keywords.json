@@ -1192,7 +1192,7 @@
       "pillar": "B",
       "format": "niche",
       "slug": "vintage-camera-reselling-how-to-price-and-list-on-ebay-and-etsy",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "vintage-cameras-verkopen-prijzen-en-adverteren-op-ebay-en-etsy",
       "priority": 128
     }
@@ -2423,6 +2423,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-to-crosslist-from-woocommerce-to-vinted-and-2dehands-automatically",
       "published_at": "2026-12-07T21:16:30.158115+00:00"
+    },
+    {
+      "keyword": "vintage camera reselling: how to price and list on eBay and Etsy",
+      "slug": "vintage-camera-reselling-how-to-price-and-list-on-ebay-and-etsy",
+      "region": "nl",
+      "pillar": "B",
+      "format": "niche",
+      "action": "created",
+      "url_path": "/reseller-tools/vintage-camera-reselling-how-to-price-and-list-on-ebay-and-etsy",
+      "published_at": "2026-12-08T19:58:07.565780+00:00"
     }
   ]
 }
