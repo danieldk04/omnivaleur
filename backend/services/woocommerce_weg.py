@@ -101,7 +101,8 @@ async def haal_weg(db, user_id: str, item_id: str) -> int:
     await naast_de_lus(lambda: db.table("listings").update({"status": "active", "error_message": None})
                        .eq("item_id", item_id).eq("status", "sold_unconfirmed")
                        .in_("platform", sorted(kanalen)).execute())
-    await delist_all_platforms(item_id, user_id, alleen_platforms=kanalen)
+    await delist_all_platforms(item_id, user_id, alleen_platforms=kanalen,
+                               ook_naast_verkocht=True)
     logger.info("woocommerce-weg: %s item %s uit de winkel, afgemeld op %s",
                 user_id[:8], item_id, ", ".join(sorted(kanalen)))
     return len(kanalen)

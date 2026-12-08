@@ -82,3 +82,16 @@ def test_publiceren_van_een_artikel_loopt_nooit_dubbel():
 
     asyncio.run(twee())
     assert ergste[0] == 1
+
+
+def test_tweede_advertentie_naast_een_verkochte_gaat_ook_weg():
+    """Het poefkussen van 08-12: oude advertentie verkocht, een tweede bleef staan."""
+    from backend.services.crosslist import _kanaal_afgesloten
+    verkocht = _rij("marktplaats", "m1", "sold")
+    tweede = _rij("marktplaats", "m2")
+    rijen = [verkocht, tweede, _rij("vinted", "9")]
+    assert _kanaal_afgesloten(tweede, rijen, False)
+    assert not _kanaal_afgesloten(tweede, rijen, True)
+    assert _kanaal_afgesloten(_rij("marktplaats", "m1"), rijen, True)
+    assert _kanaal_afgesloten(_rij("marktplaats", None, "pending"), rijen, True)
+    assert not _kanaal_afgesloten(rijen[2], rijen, False)

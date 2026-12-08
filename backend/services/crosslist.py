@@ -2390,9 +2390,20 @@ def _last_listed_title(db, item_id: str, platform: str, fallback: str) -> str:
     return fallback
 
 
+def _kanaal_afgesloten(rij: dict, rijen: list[dict], ook_naast_verkocht: bool) -> bool:
+    """Verkocht op dit kanaal = afblijven, behalve (op verzoek) van een andere advertentie."""
+    verkocht = {l.get("platform_listing_id") for l in rijen
+                if l["platform"] == rij["platform"] and l["status"] == "sold"}
+    if not verkocht:
+        return False
+    nummer = rij.get("platform_listing_id")
+    return not (ook_naast_verkocht and nummer and nummer not in verkocht)
+
+
 async def delist_all_platforms(item_id: str, user_id: str,
                                alleen_platforms: set[str] | None = None,
-                               bronwinkel_sparen: bool = False) -> list[dict]:
+                               bronwinkel_sparen: bool = False,
+                               ook_naast_verkocht: bool = False) -> list[dict]:
     """Delist an item from every platform it is currently active on.
 
     `alleen_platforms` beperkt de ronde tot die kanalen. Alleen het vangnet in
@@ -2400,6 +2411,9 @@ async def delist_all_platforms(item_id: str, user_id: str,
     en een kanaal waar de afmelding blijft mislukken moet het kunnen overslaan
     zonder de andere kanalen van hetzelfde artikel mee te slepen. None betekent
     "alle kanalen", precies zoals het altijd werkte.
+
+    `ook_naast_verkocht` is voor een product dat uit de webshop is: dan gaat ook
+    een TWEEDE advertentie weg op een kanaal waar al een andere als verkocht staat.
     """
     db = get_db()
     listings_resp = (
@@ -2430,7 +2444,6 @@ async def delist_all_platforms(item_id: str, user_id: str,
     # something the seller had already sold there. One sold row therefore blocks
     # the whole platform, not just its own row.
     sold_platforms = {l["platform"] for l in listings_resp.data if l["status"] == "sold"}
-
     # Eén verwijdering per ADVERTENTIE, niet per platform. Bij een dubbele import
     # of meerdere herplaatsingen staan er twee VERSCHILLENDE advertenties op
     # hetzelfde platform (verschillend platform_listing_id); de oude "één per
@@ -2443,7 +2456,7 @@ async def delist_all_platforms(item_id: str, user_id: str,
     rijen = [l for l in listings_resp.data
              if alleen_platforms is None or l.get("platform") in alleen_platforms]
     for l in rijen:
-        if l["status"] not in _LEVEND or l["platform"] in sold_platforms:
+        if l["status"] not in _LEVEND or _kanaal_afgesloten(l, listings_resp.data, ook_naast_verkocht):
             continue
         platforms_met_levende_rij.add(l["platform"])
         pid = l.get("platform_listing_id")
