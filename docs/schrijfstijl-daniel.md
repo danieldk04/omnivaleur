@@ -63,6 +63,7 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - Afspraak voorstellen: "Top, dan stel ik dinsdag 8 december om 16:00 voor", Meet-link los, "Ben je er dan nog niet, dan stuur ik je even een appje." (1x). Opleveringsmail na een instelling die hij voor de klant deed: "Dit heb ik voor je geregeld in je account:" met streepjeslijst en twijfelpunten als "Twee dingetjes die ik niet zeker weet:" genummerd (1x, ondanks regel 4; lijsten in mails zonder concept blijven staan als hij ze zelf schrijft).
 - Videomail als slotalinea na een inhoudelijk antwoord, met ":)" achter de laatste zin (1x).
 - Bij een voordeel noemt hij het gevolg voor de klant ("dus je hebt geen gaten in je aanbod", "loopt volledig op de achtergrond", 1x).
+- Uitleg vóór de videolink aan een lead die vraagt wat het is (1x): "Kort gezegd: ..." in één zin, "In dit filmpje van een minuut zie je hoe het werkt:", dan "hoor ik graag wat je ervan vindt" en het aanbod om een paar advertenties als proef erop te zetten.
 - Of hij bij technische mails liever kort of volledig is; welke woorden hij nooit gebruikt.
 
 ## Logboek van de routine
@@ -84,3 +85,4 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - 05-12-2026: Gekeken: 193 mails in Verzonden (laatste 3 dagen), 22 van Daniel, 13 al verwerkt; 8 nieuw, 1 met concept (vrijwel woordelijk). Nieuw: ":)" na "niks voor te doen" bij reparatie (3x) en "Even je vragen op een rij:" met slot "Laat maar weten!" bevestigd, gemiste call verzetten (onder Nog te leren).
 - 06-12-2026: Gekeken: 197 mails in Verzonden (laatste 3 dagen), 18 van Daniel, 13 al verwerkt; 5 nieuw, 0 met concept. Nieuw: "Fijn weekend!" ook bij lange antwoordmail (nu ook weer vrijdag/zaterdag), nee van bedrijf mét "niet meer mailen", afspraak met appje-optie en opleveringsmail met lijst (onder Nog te leren).
 - 07-12-2026: Gekeken: 184 mails in Verzonden (laatste 3 dagen), 13 van Daniel, 13 al verwerkt; 0 nieuw, 0 met concept. Niets te leren.
+- 08-12-2026: Gekeken: 184 mails in Verzonden (laatste 3 dagen), 6 van Daniel, 5 al verwerkt; 1 nieuw, 0 met concept. Nieuw: korte uitleg vóór de videolink met proefaanbod (1x, onder Nog te leren).
