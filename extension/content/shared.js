@@ -514,6 +514,18 @@ window.CL = (() => {
     }
 
     const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+    // Staat de lijst al op de gewenste waarde (Mineralen en Fossielen heeft geen
+    // lege keuze en begint op Vraagprijs), dan geeft React bij dezelfde waarde
+    // geen change en blijft de vorm bij Marktplaats "niet gekozen" (Deco &
+    // Stones, 09-12-2026). Eerst kort naar een andere keuze en dan terug.
+    if (String(sel.value) === String(optie.value)) {
+      const andere = opties.find((o) => String(o.value) !== String(optie.value));
+      if (andere) {
+        setter.call(sel, andere.value);
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        await sleep(400);
+      }
+    }
     setter.call(sel, optie.value);
     sel.dispatchEvent(new Event("change", { bubbles: true }));
     await sleep(400);
@@ -1856,10 +1868,32 @@ window.CL = (() => {
     return (gekozen && heeft(gekozen)) || overig;
   }
 
+  // Mineralen en Fossielen (895/1387): Type is verplicht en bleef LEEG (Deco &
+  // Stones, 09-12-2026). Lijst op het echte formulier nagemeten: Fossiel,
+  // Mineraal, Schelp(en), Overige typen.
+  const MINERALEN_LIJST = ["Fossiel", "Mineraal", "Schelp(en)", "Overige typen"];
+  function mineraalTypeKeuze(item) {
+    const t = `${(item && item.title) || ""}`.toLowerCase();
+    if (/\b(fossiel|fossielen|ammoniet|trilobiet)\b/.test(t)) return "Fossiel";
+    if (/\b(schelp|schelpen|koraal)\b/.test(t)) return "Schelp(en)";
+    return "Mineraal";
+  }
+  function zetMineraalType(el, item) {
+    const wil = mineraalTypeKeuze(item);
+    const optie = [...el.options].find((o) => o.text.trim() === wil);
+    if (!optie) return false;
+    if ((el.options[el.selectedIndex]?.text || "").trim() === wil) return true;
+    Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(el, optie.value);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    clog(`mineraal-type: "${wil}" gezet`);
+    return (el.options[el.selectedIndex]?.text || "").trim() === wil;
+  }
+
   async function vulSieraadType(item) {
     const el = qs('select[name="singleSelectAttribute[type]"]');
     if (!el) return true;                       // deze categorie kent het veld niet
     const namen = [...el.options].filter((o) => o.value !== "" && !o.disabled).map((o) => o.text.trim());
+    if (MINERALEN_LIJST.every((n) => namen.includes(n))) return zetMineraalType(el, item);
     // Alleen de sieradenlijst: Type bij sportkleding of audio heeft eigen stappen.
     if (!SIERAAD_LIJST.every((n) => namen.includes(n))) return true;
     const wil = sieraadTypeKeuze(item, namen);
