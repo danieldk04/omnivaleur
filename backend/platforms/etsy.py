@@ -223,6 +223,7 @@ def etsy_prijs(prijs: float, pct: float) -> float:
     return float(round(prijs * (1 + pct / 100)))
 
 
+_HANGER_LOS = 6427  # Craft Supplies > Charms & Pendants > Pendants (gemeten 09-12-2026)
 _HANGER_BLAD = 1229  # Pendant Necklaces; kies_taxonomie zoekt eerst het losse blad "Pendants"
 
 
@@ -288,22 +289,28 @@ def juwelen_blad(item: dict):
     return 1214
 
 
+def _is_supply(taxonomy_id) -> bool:
+    """Bladen onder Craft Supplies (zoals de losse hanger, 6427) moeten is_supply=true krijgen."""
+    tid = int(taxonomy_id)
+    if tid == _HANGER_LOS:
+        return True
+    return any(i == tid and pad and pad[0].lower().startswith("craft supplies")
+               for i, pad in _taxonomie_cache.get("knopen", []))
+
+
 def kies_taxonomie(bladeren: list, item: dict):
     """Kiest het Etsy-blad dat het best bij categorie, titel en doelgroep past, of None."""
     jw = juwelen_blad(item)
     if jw == _HANGER_BLAD:
-        # Mieneke, 28-11-2026: een kettinghanger is alleen de hanger, geen "ketting met hanger".
-        # Zoek het blad "Pendants" onder Jewelry in Etsy's eigen lijst; vind je het niet, dan
-        # blijft het oude blad (Pendant Necklaces) als vangnet.
-        for tid, pad in bladeren:
-            if pad and pad[0] == "Jewelry" and pad[-1].strip().lower() in ("pendants", "pendant") \
-                    and not any("necklace" in x.lower() for x in pad):
+        # Mieneke, 28-11 en 09-12-2026: een hanger zonder ketting hoort niet bij "Pendant Necklaces".
+        # Gemeten in Etsy's eigen lijst (09-12): onder Jewelry bestaat GEEN "Pendants"; het enige
+        # blad voor losse hangers is Craft Supplies > Beads, Gems & Cabochons > Charms & Pendants >
+        # Pendants (6427). Dat is ook de categorie die zij zelf kiest (Materiaal, Breedte, Lengte).
+        for tid, pad in list(bladeren) + list(_taxonomie_cache.get("knopen", [])):
+            if len(pad) >= 2 and pad[-1].strip().lower() == "pendants" and pad[-2].strip().lower() == "charms & pendants" \
+                    and pad[0].lower().startswith("craft supplies"):
                 return tid
-        for tid, pad in _taxonomie_cache.get("knopen", []):
-            if pad and pad[0] == "Jewelry" and pad[-1].strip().lower() in ("pendants", "pendant") \
-                    and not any("necklace" in x.lower() for x in pad):
-                return tid
-        logger.warning("Etsy: blad 'Pendants' niet in de taxonomielijst; hanger valt terug op Pendant Necklaces")
+        logger.warning("Etsy: blad Charms & Pendants > Pendants niet in de taxonomielijst; hanger valt terug op Pendant Necklaces")
         return jw
     if jw:
         return jw
@@ -701,6 +708,12 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
         if wv and sc:
             uit[prm["property_id"]] = {"property_id": prm["property_id"], "value_ids": [wv[1]["value_id"]],
                                        "values": [wv[1]["name"]], "scale_id": sc}
+
+    # Losse hanger (Craft Supplies, 6427): één Materiaal, het metaal van de hanger.
+    pgm = per_naam.get("General material")
+    if pgm and metalen:
+        zet_p(pgm, {"Gold": ["Gold"], "White gold": ["White gold", "Gold"], "Rose gold": ["Rose gold", "Gold"],
+                    "Silver": ["Silver", "Sterling silver"], "Sterling silver": ["Sterling silver", "Silver"]}[metalen[0]])
 
     # Afmetingen van hanger, broche en oorbel (Mieneke 09-12-2026: Etsy vroeg Breedte en Lengte met
     # eenheid). Alleen uit de tekst: "breedte 12 mm", "lengte 6 cm", of "afmetingen 13x12mm"
@@ -1220,7 +1233,7 @@ class EtsyPlatform(PlatformBase):
                 "quantity": 1,
                 "who_made": "someone_else",
                 "when_made": when_made,
-                "is_supply": "false",
+                "is_supply": "true" if _is_supply(taxonomy_id) else "false",
                 "taxonomy_id": int(taxonomy_id),
                 "shipping_profile_id": verzend,
                 "readiness_state_id": gereed,

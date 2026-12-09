@@ -21071,3 +21071,10 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Bijvangst: "witgouden uitvoeringen worden zelden aangeboden" gaf bij een gele gouden broche Materiaal White gold; die zin telt niet meer mee.
 - Alt-tekst: het model krijgt nu de omschrijving mee als bron voor materiaal en steen (witgoud, diamanten) in plaats van kleurgokken ("zilverkleurig", "lichte steentjes").
 - Tests: 6 nieuwe in tests/test_etsy_plaatsen.py (53 groen in de Etsy-set).
+
+## 09-12-2026 (later): Etsy-lijst nu GEMETEN, hangers en eigenschappen bewezen tegen de echte taxonomie
+- Daniel gaf de Etsy-sleutel in het gesprek (alleen-lezen taxonomie opgehaald, nergens opgeslagen). Wijzig/roteer hem bij gelegenheid, want hij stond zichtbaar in de chat.
+- Oorzaak hangers: onder Etsy's `Jewelry` bestaat GEEN "Pendants" (de eerdere test met id 1226 klopte niet: 1226 = Lockets). Het enige blad voor losse hangers is `Craft Supplies > Beads, Gems & Cabochons > Charms & Pendants > Pendants` (6427), met Materiaal/Breedte/Lengte, precies Mieneke's screenshot. Nu: soort hanger gaat naar 6427 met `is_supply=true` (`_is_supply`), vangnet 1229. Etsy kent daar geen Edelsteen/Goudgehalte: alleen Material (metaal), Breedte, Lengte (mm uit "26x15mm").
+- Echte namen: Spinner (draaiend), Raw/"Raw stone", Band color, Cut type, Gem color (Colorless), Small jewelry width/length (oorbel, broche), Earring location (Earlobe), Necklace length, Bracelet length, General material (hanger). Mijn herkenningspatronen raken ze allemaal.
+- Gemeten op haar 1000 artikelen met de echte lijsten per gekozen categorie: elke gekozen waarde en eenheid bestaat in Etsy's lijst (assert geslaagd). Vulgraad: ring Band color 212/232, Cut type 149, Spinner/Raw stone 232; oorbel Locatie 108, Lengte 69; hanger Materiaal 207/209, Breedte 133, Lengte 165.
+- NIET gezien: een echte plaatsing van een hanger in 6427 (is_supply=true). Etsy accepteerde eerder ook craft-bladen met is_supply false, dus verwacht geen weigering, maar de eerste hanger nakijken.

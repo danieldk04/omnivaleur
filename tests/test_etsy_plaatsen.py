@@ -389,10 +389,11 @@ def test_etsy_prijs_hele_euros():
 
 def test_kettinghanger_zoekt_losse_hanger_in_etsy_lijst():
     bladeren = [(1229, ("Jewelry", "Necklaces", "Pendant Necklaces")),
-                (1226, ("Jewelry", "Charms & Pendants", "Pendants")),
+                (6427, ("Craft Supplies & Tools", "Beads, Gems & Cabochons", "Charms & Pendants", "Pendants")),
                 (1221, ("Jewelry", "Necklaces", "Chain Necklaces"))]
     hanger = {"title": "Kruis ketting hanger", "category": "sieraden kettinghangers"}
-    assert etsy.kies_taxonomie(bladeren, hanger) == 1226
+    assert etsy.kies_taxonomie(bladeren, hanger) == 6427
+    assert etsy._is_supply(6427) is True and etsy._is_supply(1229) is False
     assert etsy.kies_taxonomie(bladeren[:1], hanger) == 1229       # vangnet
     assert etsy.kies_taxonomie(bladeren, {"title": "Ketting 43cm", "category": "sieraden kettingen"}) == 1221
 
@@ -651,3 +652,24 @@ def test_alt_tekst_krijgt_specificatie_mee(monkeypatch):
     assert _ECHTE_ALT(it, png, "nl", 2, 3) == "Oorbel van witgoud met diamant."
     tekst = gezien[0]["messages"][0]["content"][1]["text"]
     assert "witgouden oorbellen met diamanten" in tekst and "white gold" in tekst
+
+
+def test_echte_etsy_namen_ring_oorbel_hanger():
+    """Namen en waarden zoals Etsy ze op 09-12-2026 teruggaf (seller-taxonomy .../properties)."""
+    ring = [_prop(1, "Gemstone type", ["Diamond"]), _prop(2, "Gem color", ["Colorless", "Red"]),
+            _prop(3, "Band color", ["Gold", "Yellow", "White"]), _prop(4, "Spinner", ["Yes", "No"]),
+            {**_prop(5, "Raw", ["Yes", "No"]), "display_name": "Raw stone"}, _prop(6, "Cut type", ["Brilliant", "Oval"])]
+    g = _gekozen(ring, {"title": "14k geelgouden ring met briljant geslepen diamant", "category": "sieraden ringen"})
+    assert g["Gem color"] == ["Colorless"] and g["Band color"] == ["Yellow"] and g["Cut type"] == ["Brilliant"]
+    assert g["Spinner"] == ["No"] and g["Raw"] == ["No"]
+    oor = [_prop(7, "Small jewelry width", scales=["Centimeters", "Inches", "Millimeters"]),
+           _prop(8, "Small jewelry length", scales=["Centimeters", "Inches", "Millimeters"]),
+           _prop(9, "Earring location", ["Cartilage", "Earlobe"], True), _prop(10, "Shape", ["Heart", "Circle"])]
+    g = _gekozen(oor, {"title": "oorbellen", "category": "sieraden oorbellen", "description": "hartvormig, afmetingen knop 13x12mm"})
+    assert g["Small jewelry width"] == ["12", "s3"] and g["Small jewelry length"] == ["13", "s3"]
+    assert g["Earring location"] == ["Earlobe"] and g["Shape"] == ["Heart"]
+    hanger = [_prop(11, "General material", ["Gold", "Silver"]), _prop(12, "Width", scales=["Centimeters", "Millimeters"]),
+              _prop(13, "Small jewelry length", scales=["Centimeters", "Inches", "Millimeters"])]
+    g = _gekozen(hanger, {"title": "14k gouden ketting hanger", "category": "sieraden kettinghangers",
+                          "description": "Afmetingen zijn 26x15mm, levering exclusief collier."})
+    assert g["General material"] == ["Gold"] and g["Width"] == ["15", "s2"] and g["Small jewelry length"] == ["26", "s3"]
