@@ -21054,3 +21054,7 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Goudlief, accessoires in 628: 135 (27-11 telde 115; zelfde groep, alle 135 geplaatst 28 en 31-10, geen nieuwe na 02-11, dus de fix werkt voor nieuwe plaatsingen). Ze blijven omdat de verversing niet loopt: extensie van Goudlief voor het laatst gezien 08-12 05:13 (offline-mail 09-12), herplaatsopdrachten zijn geannuleerd. Klant-eigen, geen actie nodig; kopje blijft staan tot na terugkeer van de extensie.
 - Ook accessoires/patches in 628 bij 26cf5471, 8f91a370, 96e30080 en bcdf9aa4 (22 stuks op 2dehands): leeftijd niet uitgezocht, volgende ronde nagaan of dit ook oude plaatsingen zijn.
 - 09-12 later: opdracht dd1db579 (Tijgerijzer punt, Marktplaats) opnieuw klaargezet op Daniels akkoord ("zet klaar is akkoord"). Slaagt pas met extensie 1.0.444; met 1.0.443 faalt hij weer, zonder iets te plaatsen. Nameten na plaatsing: online, rubriek 895/1387, Type Mineraal, geen betaalpagina.
+
+## 09-12-2026: bewaking Deco & Stones, ronde 17:14 (geplande taak)
+- Opdracht dd1db579 (Tijgerijzer punt) faalde weer met "geen advertentievorm gekozen": verwacht, extensie 1.0.443 draait nog bij haar, de fix zit pas in 1.0.444 (nog niet in de Web Store). Niets geplaatst. Extensie stil sinds 10+ minuten. 2dehands nog niet ingelogd (bekend).
+- Stand: 358 artikelen, MP actief 67 (14:19 was 57), 1 MP-fout. Geen herplaatsing of verwijdering door ons gedaan; dubbelen niet apart gezocht.
