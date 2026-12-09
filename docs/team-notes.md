@@ -21030,3 +21030,6 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 
 ## 09-12-2026: kennisoverdracht (ochtendtaak)
 - overdracht.md bijgewerkt tot 09-12 (server bb2808d3, extensie 1.0.443 in git). Bijlagen gelijkgetrokken. Chrome niet verbonden: platformcontrole weer niet gedraaid.
+
+## 09-12-2026: leadgen aanvullen (geplande taak)
+- Wachtrij voor 57, na 57 (genoeg, niets gedaan). Koude-mailronde draaide (laatste 24 uur, geen gat; er loopt nu een).
