@@ -154,7 +154,7 @@ def jaar_uit_item(item: dict):
     return None
 
 
-_taxonomie_cache: dict = {"tot": 0.0, "bladeren": []}
+_taxonomie_cache: dict = {"tot": 0.0, "bladeren": [], "knopen": []}
 
 
 def _bladeren(knopen: list, pad: tuple = ()) -> list:
@@ -167,6 +167,16 @@ def _bladeren(knopen: list, pad: tuple = ()) -> list:
             uit += _bladeren(kinderen, nieuw)
         else:
             uit.append((k["id"], nieuw))
+    return uit
+
+
+def _knopen(knopen: list, pad: tuple = ()) -> list:
+    """Alle knopen (ook met kinderen) als (id, pad): Etsy accepteert ook een bovenliggende categorie."""
+    uit = []
+    for k in knopen:
+        nieuw = pad + ((k.get("name") or ""),)
+        uit.append((k["id"], nieuw))
+        uit += _knopen(k.get("children") or [], nieuw)
     return uit
 
 
@@ -203,7 +213,7 @@ _JW_SOORT = (  # (soort, patroon); bij gelijke plek wint de eerste
     ("oorbel", r"oorbel|oorstekers?|oorknop|creool|creolen"),
 )
 _JW_CATEGORIE = {"ringen": "ring", "armbanden": "armband", "kettingen": "ketting",
-                 "kettinghangers": "hanger", "oorbellen": "oorbel", "broches": "broche"}
+                 "kettinghangers": "hanger", "hangers": "hanger", "hanger": "hanger", "oorbellen": "oorbel", "broches": "broche"}
 _JW_KRALEN = re.compile(r"kraal|kralen|bolletjes|koraal|koralen|parel|edelsteen|granaa?t|amethist|lapis|toermalijn|agaat|"
                         r"barnsteen|turkoois|jade|bead|coral|pearl")
 
@@ -216,17 +226,21 @@ def etsy_prijs(prijs: float, pct: float) -> float:
 _HANGER_BLAD = 1229  # Pendant Necklaces; kies_taxonomie zoekt eerst het losse blad "Pendants"
 
 
-def juwelen_blad(item: dict):
-    """Etsy-categorie voor een sieraad, rechtstreeks uit soort en kenmerken (Mieneke, 28-11-2026:
-    een ring kwam bij Art Objects en alle ringen bij Midi Rings). None als het geen sieraad is."""
+# Mieneke, 09-12-2026: een hanger "zonder ketting" (omschrijving: "levering exclusief collier/ketting")
+# kwam bij "Kettingen met hanger" terecht. Dat staat letterlijk in de omschrijving.
+_ZONDER_KETTING = re.compile(r"(?:levering|geleverd|verkocht|prijs)\s+(?:is\s+)?(?:exclusief|excl\.?|zonder)\s+"
+                             r"(?:\w+\s+){0,2}?(?:collier|ketting|kettinkje|koord|snoer)|"
+                             r"(?:exclusief|excl\.?|zonder)\s+(?:de\s+|het\s+|een\s+)?(?:collier|ketting|kettinkje|koord|snoer)", re.I)
+
+
+def jw_soort(item: dict):
+    """ring, armband, ketting, hanger, broche of oorbel; None als het geen sieraad is."""
     titel = str(item.get("title") or "").lower()
     cat = str(item.get("category") or "").lower().strip()
     if not cat.startswith("sieraden"):
         return None
     soort = _JW_CATEGORIE.get(cat.replace("sieraden", "").strip())
     if not soort:
-        if not cat.startswith("sieraden"):
-            return None
         plek = []
         for naam, pat in _JW_SOORT:
             m = re.search(pat, titel)
@@ -235,6 +249,18 @@ def juwelen_blad(item: dict):
         if not plek:
             return None
         soort = min(plek)[2]
+    if soort == "ketting" and _ZONDER_KETTING.search(f"{titel} {str(item.get('description') or '')}"):
+        soort = "hanger"
+    return soort
+
+
+def juwelen_blad(item: dict):
+    """Etsy-categorie voor een sieraad, rechtstreeks uit soort en kenmerken (Mieneke, 28-11-2026:
+    een ring kwam bij Art Objects en alle ringen bij Midi Rings). None als het geen sieraad is."""
+    titel = str(item.get("title") or "").lower()
+    soort = jw_soort(item)
+    if not soort:
+        return None
     tekst = f"{titel} {str(item.get('description') or '')[:400].lower()}"
     if soort == "ring":
         return 2152 if re.search(r"signet|zegel", titel) else 1238 if re.search(r"solitair|solitaire", titel) else 1240
@@ -270,8 +296,14 @@ def kies_taxonomie(bladeren: list, item: dict):
         # Zoek het blad "Pendants" onder Jewelry in Etsy's eigen lijst; vind je het niet, dan
         # blijft het oude blad (Pendant Necklaces) als vangnet.
         for tid, pad in bladeren:
-            if pad and pad[0] == "Jewelry" and pad[-1].strip().lower() == "pendants":
+            if pad and pad[0] == "Jewelry" and pad[-1].strip().lower() in ("pendants", "pendant") \
+                    and not any("necklace" in x.lower() for x in pad):
                 return tid
+        for tid, pad in _taxonomie_cache.get("knopen", []):
+            if pad and pad[0] == "Jewelry" and pad[-1].strip().lower() in ("pendants", "pendant") \
+                    and not any("necklace" in x.lower() for x in pad):
+                return tid
+        logger.warning("Etsy: blad 'Pendants' niet in de taxonomielijst; hanger valt terug op Pendant Necklaces")
         return jw
     if jw:
         return jw
@@ -311,14 +343,54 @@ def kies_taxonomie(bladeren: list, item: dict):
     return beste
 
 
-_TYPE_STAMMEN = (  # (woorden in titel/categorie, stam in de sectienaam van de verkoper)
-    (("bracelet", "armband", "bangle"), "armband"),
-    (("necklace", "ketting", "collier", "choker"), ("ketting", "collier")),
-    (("earring", "oorbel", "oorbellen"), "oorbel"),
-    (("brooch", "broche"), "broche"),
-    (("pendant", "hanger"), "hanger"),
-    (("ring", "ringen"), "ring"),
+_TYPE_STAMMEN = (  # (woorden in titel/categorie, regex op een woord in de sectienaam van de verkoper)
+    (("bracelet", "armband", "bangle"), r"armband\w*|bracelets?|bangles?"),
+    (("necklace", "ketting", "collier", "choker"), r"kettingen|ketting|colliers?|necklaces?"),
+    (("earring", "oorbel", "oorbellen"), r"oorbellen|oorbel|earrings?"),
+    (("brooch", "broche"), r"broches?|brooch(?:es)?"),
+    (("pendant", "hanger"), r"hangers?|pendants?"),
+    (("ring", "ringen"), r"ringen|ring|rings"),
 )
+# Mieneke, 09-12-2026: haar secties heten deels Engels ("Antique Bracelets", "Vintage Earrings"),
+# deels Nederlands ("Antiek en Vintage Ringen"). Alleen de Nederlandse kwamen vroeger langs.
+_ERA_ANTIEK = re.compile(r"\b(antiek|antieke|antique)\b")
+_ERA_VINTAGE = re.compile(r"\bvintage\b")
+
+
+def kies_sectie(secties: list, item: dict, jaar) -> int | None:
+    """Het winkelsectie-id waar dit artikel in hoort, of None.
+
+    Mieneke (Voordeelsieraden) heeft secties als "Antique Bracelets", "Vintage Bracelets" en
+    "Antiek en Vintage Ringen". Voorkeur: de sectie met de soort sieraad EN het leeftijdswoord
+    (antiek = 100+ jaar, anders vintage); daarna een sectie met alleen de soort ("Pendants",
+    "Earrings"). Geen duidelijke match: geen sectie; een verkeerde sectie is erger dan geen."""
+    soort = jw_soort(item)
+    stam = {"armband": _TYPE_STAMMEN[0][1], "ketting": _TYPE_STAMMEN[1][1], "oorbel": _TYPE_STAMMEN[2][1],
+            "broche": _TYPE_STAMMEN[3][1], "hanger": _TYPE_STAMMEN[4][1], "ring": _TYPE_STAMMEN[5][1]}.get(soort)
+    if not stam:
+        tekst = f"{item.get('category') or ''} {item.get('title') or ''}".lower()
+        woorden = set(re.findall(r"[a-zà-ÿ]+", tekst))
+        for sleutels, rx in _TYPE_STAMMEN:
+            if any(x.startswith(sl) for x in woorden for sl in sleutels):
+                stam = rx
+                break
+    if not stam:
+        return None
+    try:
+        antiek = int(jaar) <= datetime.now(timezone.utc).year - 100
+    except (TypeError, ValueError):
+        antiek = False
+    era = _ERA_ANTIEK if antiek else _ERA_VINTAGE
+    soort_rx = re.compile(r"\b(?:" + stam + r")\b")
+    lijst = [(sec, (sec.get("title") or "").lower()) for sec in secties or []]
+    for sec, titel in lijst:
+        if era.search(titel) and soort_rx.search(titel):
+            return int(sec["shop_section_id"])
+    # Alleen de soort, zonder leeftijdswoord (een sectie voor het andere leeftijdswoord telt niet).
+    for sec, titel in lijst:
+        if soort_rx.search(titel) and not _ERA_ANTIEK.search(titel) and not _ERA_VINTAGE.search(titel):
+            return int(sec["shop_section_id"])
+    return None
 
 
 def eigen_artikelnummer(item: dict, user_id) -> str | None:
@@ -428,10 +500,37 @@ def strengen_uit_tekst(tekst: str) -> int:
     return _TELWOORD[m.group(1)] if m else 1
 
 
+def _getal(x) -> str:
+    return (f"{x:.1f}".rstrip("0").rstrip(".")) if isinstance(x, float) else str(x)
+
+
+def afmetingen_mm(tekst: str):
+    """(breedte, lengte) in mm uit de tekst, of (None, None). Eenheid moet er staan."""
+    t = tekst.lower().replace(",", ".")
+    getal = r"(\d{1,3}(?:\.\d{1,2})?)"
+    eenh = lambda u: 10.0 if u.startswith("c") else 1.0  # noqa: E731
+    breed = lang = None
+    m = re.search(r"(?:breedte|width)\D{0,30}" + getal + r"\s?(mm|cm)\b", t) or re.search(getal + r"\s?(mm|cm)\s?breed\b", t)
+    if m:
+        breed = float(m.group(1)) * eenh(m.group(2))
+    m = re.search(r"(?:lengte|length|hoogte|height)\D{0,30}" + getal + r"\s?(mm|cm)\b", t) or re.search(getal + r"\s?(mm|cm)\s?(?:lang|hoog)\b", t)
+    if m:
+        lang = float(m.group(1)) * eenh(m.group(2))
+    if breed is None and lang is None:
+        m = re.search(getal + r"\s?(?:x|×|\*)\s?" + getal + r"(?!\s?(?:x|×|\*)\s?\d)\s?(mm|cm)\b", t)
+        if m:
+            a, b = float(m.group(1)) * eenh(m.group(3)), float(m.group(2)) * eenh(m.group(3))
+            lang, breed = max(a, b), min(a, b)
+    f = lambda v: None if v is None or not (0 < v <= 400) else round(v, 1)  # noqa: E731
+    return f(breed), f(lang)
+
+
 def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
     """Geeft [{property_id, value_ids, values, scale_id}] voor de eigenschappen die
     uit het artikel blijken. `eigenschappen` = Etsy seller-taxonomy .../properties."""
     tekst = " ".join(str(item.get(k) or "") for k in ("title", "material", "description", "category")).lower()
+    # Zinnen die een metaal juist uitsluiten ("witgouden uitvoeringen worden zelden aangeboden").
+    tekst = re.sub(r"(?:wit|rood|roze|rose|geel)gouden uitvoeringen?[^.\n]*", " ", tekst)
     titel = str(item.get("title") or "")
     per_naam = {p.get("name"): p for p in eigenschappen if p.get("supports_attributes")}
 
@@ -445,6 +544,41 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
         return None
 
     uit: dict = {}
+    soort = jw_soort(item)
+
+    def vind(patroon, uitsluiten=None):
+        """Eigenschap waarvan interne of getoonde naam het patroon bevat (Etsy-namen verschillen per categorie)."""
+        for p in per_naam.values():
+            n = f"{p.get('name') or ''} {p.get('display_name') or ''}"
+            if re.search(patroon, n, re.I) and not (uitsluiten and re.search(uitsluiten, n, re.I)):
+                return p
+        return None
+
+    def zet_p(p, kandidaten, meer=False):
+        """Zet eigenschap p op de eerste waarde uit `kandidaten` die in Etsy's lijst staat."""
+        if not p:
+            return False
+        waarden = p.get("possible_values") or []
+        gevonden = []
+        for k in kandidaten:
+            for v in waarden:
+                if _norm_waarde(v["name"]) == _norm_waarde(k) and v not in gevonden:
+                    gevonden.append(v)
+            if gevonden and not meer:
+                break
+        if not gevonden:
+            return False
+        if not p.get("is_multivalued"):
+            gevonden = gevonden[:1]
+        elif p.get("max_values_allowed"):
+            gevonden = gevonden[: int(p["max_values_allowed"])]
+        uit[p["property_id"]] = {"property_id": p["property_id"], "value_ids": [v["value_id"] for v in gevonden],
+                                 "values": [v["name"] for v in gevonden], "scale_id": None}
+        return True
+
+    def _zet_eerste(naam, kandidaten):
+        p = per_naam.get(naam) or vind(r"^\s*" + re.escape(naam) + r"\b")
+        zet_p(p, kandidaten)
 
     def zet(naam, gewenst_lijst):
         gevonden = [waarde(naam, g) for g in gewenst_lijst]
@@ -502,6 +636,11 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
                 kleur = "Red"
             if kleur and len(stenen) == 1:
                 zet("Gem color", [kleur])
+        # Diamant (alleen, of met parel/bijzaak): kleurloos, bij Etsy "Clear", "Colorless" of "White"
+        # (Mieneke 09-12-2026: Etsy raadde "Kleurloos" en "Wit" aan).
+        if hoofd == ["Diamond"] or (stenen and set(stenen) <= {"Diamond", "Pearl"} and "Diamond" in stenen):
+            if not re.search(r"cognac|champagne|zwarte diamant|black diamond|\bfancy\b|gele diamant|yellow diamond", tekst):
+                _zet_eerste("Gem color", ["Clear", "Colorless", "White"])
         if not _SYNTHETISCH.search(tekst):
             zet("Stone source", ["Natural"])
 
@@ -539,7 +678,9 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
             zet("Gold solidity", ["Solid gold"])
 
     # Maat: lengte van een armband of ketting, alleen als die er letterlijk staat.
-    pl = per_naam.get("Length")
+    # Voor hangers, broches en oorbellen zijn lengte en breedte afmetingen in mm (hieronder).
+    pl = None if soort in ("hanger", "broche", "oorbel") else (
+        per_naam.get("Length") or vind(r"(necklace|chain|bracelet).{0,3}length|length.{0,3}(necklace|chain|bracelet)"))
     if pl:
         m = re.search(r"(?<![\d.,])(\d{1,3}(?:[.,]\d)?)\s?cm\b", titel.lower())
         if not m:
@@ -560,6 +701,60 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
         if wv and sc:
             uit[prm["property_id"]] = {"property_id": prm["property_id"], "value_ids": [wv[1]["value_id"]],
                                        "values": [wv[1]["name"]], "scale_id": sc}
+
+    # Afmetingen van hanger, broche en oorbel (Mieneke 09-12-2026: Etsy vroeg Breedte en Lengte met
+    # eenheid). Alleen uit de tekst: "breedte 12 mm", "lengte 6 cm", of "afmetingen 13x12mm"
+    # (grootste = lengte, kleinste = breedte). Zonder eenheid in de tekst: leeg.
+    if soort in ("hanger", "broche", "oorbel"):
+        breed, lang = afmetingen_mm(tekst)
+        for naam_rx, waarde_mm in ((r"width|breedte", breed), (r"length|height|lengte|hoogte", lang)):
+            pw = vind(naam_rx, uitsluiten=r"necklace|chain|bracelet|ring size|strand")
+            if pw and waarde_mm:
+                schaal = {str(x.get("display_name", "")).lower(): x["scale_id"] for x in pw.get("scales") or []}
+                mm = schaal.get("millimeters") or schaal.get("millimeter")
+                cm = schaal.get("centimeters") or schaal.get("centimeter")
+                if mm:
+                    uit[pw["property_id"]] = {"property_id": pw["property_id"], "value_ids": [],
+                                              "values": [_getal(waarde_mm)], "scale_id": mm}
+                elif cm:
+                    uit[pw["property_id"]] = {"property_id": pw["property_id"], "value_ids": [],
+                                              "values": [_getal(waarde_mm / 10)], "scale_id": cm}
+
+    # Ringen: draaiend en ruwe steen zijn standaard Nee (Mieneke 09-12-2026), Ja alleen als het er staat.
+    if soort == "ring":
+        zet_p(vind(r"\b(swivel|spinn|rotat|draai)"), ["Yes"] if re.search(r"draaiend|draaibaar|spinner|swivel", tekst) else ["No"])
+        zet_p(vind(r"\b(raw|rough|uncut|ruw)"), ["Yes"] if re.search(r"\bruwe?\b|onbewerkt|ongeslepen|\braw\b|uncut", tekst) else ["No"])
+    # Kleur van de band (ring) uit het metaal.
+    if soort == "ring" and metalen and not verguld:
+        bandkleur = {"Gold": ["Yellow", "Gold"], "White gold": ["White", "Silver"], "Rose gold": ["Pink", "Rose", "Rose gold"],
+                     "Silver": ["Silver", "Gray"], "Sterling silver": ["Silver", "Gray"]}.get(metalen[0])
+        if bandkleur and not (len(metalen) > 1 and "Gold" in metalen[0] and "ilver" in metalen[1]):
+            zet_p(vind(r"band.{0,3}colou?r|colou?r.{0,3}band"), bandkleur)
+    # Slijpvorm: alleen als de tekst een slijpvorm noemt.
+    snede = (("briljant|brilliant|brillant", ["Brilliant", "Round brilliant"]), ("roos(?:geslepen| ?diamant)|rose cut", ["Rose", "Rose cut"]),
+             ("smaragdslijp|emerald cut", ["Emerald"]), ("princess", ["Princess"]), ("cabochon", ["Cabochon"]),
+             ("peervorm|pear cut", ["Pear"]), ("markies|marquise", ["Marquise"]), ("ovaal geslepen|oval cut", ["Oval"]))
+    pcut = vind(r"\b(gem(stone)? )?cut\b|slijp")
+    if pcut:
+        for rx, kand in snede:
+            if re.search(rx, tekst):
+                zet_p(pcut, kand)
+                break
+    # Vorm (broche/oorbel/hanger): alleen een uitdrukkelijk genoemde vorm.
+    if soort in ("oorbel", "broche", "hanger"):
+        pv = vind(r"^\s*shape\b|\bshape\b", uitsluiten=r"gem|stone|bead")
+        for rx, kand in ((r"\bhart\b|hartvorm|hartje|heart", ["Heart"]), (r"druppel|teardrop", ["Teardrop", "Drop"]),
+                         (r"ovaal|oval", ["Oval"]), (r"vierkant|square", ["Square"]), (r"\bbloem|flower", ["Flower"]),
+                         (r"\bkruis\b|cross", ["Cross"]), (r"\bstrik\b|bow", ["Bow"])):
+            if pv and re.search(rx, titel.lower()) :
+                zet_p(pv, kand)
+                break
+        else:
+            if pv and re.search(r"\bhart(?:vormig|je)?\b|heart", tekst) and soort == "oorbel":
+                zet_p(pv, ["Heart"])
+    # Plek aan het oor: oorbellen hangen aan de lel (Mieneke: aanbevolen "Oorlel").
+    if soort == "oorbel":
+        zet_p(vind(r"placement|location|locatie|position"), ["Earlobe", "Ear lobe", "Lobe", "Ear"])
 
     # Verstelbaar: standaard Nee (Mieneke), Ja alleen als het er staat.
     zet("Adjustable", ["Yes" if re.search(r"verstelbaar|adjustable", tekst) else "No"])
@@ -618,34 +813,6 @@ def kies_eigenschappen(eigenschappen: list, item: dict) -> list:
         else:
             zet("Recipient", ["Women"])
     return list(uit.values())
-
-
-def kies_sectie(secties: list, item: dict, jaar) -> int | None:
-    """Het winkelsectie-id waar dit artikel in hoort, of None.
-
-    Mieneke (Voordeelsieraden) heeft secties als "Antieke Armbanden" en "Vintage
-    Armbanden". We zoeken de sectie met de soort sieraad EN de leeftijdswoord
-    (antiek = 100+ jaar, anders vintage). Geen duidelijke match: geen sectie; een
-    verkeerde sectie is erger dan geen."""
-    tekst = f"{item.get('category') or ''} {item.get('title') or ''}".lower()
-    woorden = set(re.findall(r"[a-zà-ÿ]+", tekst))
-    stammen = None
-    for sleutels, stam in _TYPE_STAMMEN:
-        if any(x.startswith(sl) for x in woorden for sl in sleutels):
-            stammen = (stam,) if isinstance(stam, str) else stam
-            break
-    if not stammen:
-        return None
-    try:
-        antiek = int(jaar) <= datetime.now(timezone.utc).year - 100
-    except (TypeError, ValueError):
-        antiek = False
-    era = "antiek" if antiek else "vintage"
-    for sec in secties or []:
-        titel = (sec.get("title") or "").lower()
-        if era in titel and any(st in titel for st in stammen):
-            return int(sec["shop_section_id"])
-    return None
 
 
 def _etsy_woorden(lijst, maximaal: int, lengte: int, koppelteken: bool = True) -> list:
@@ -749,9 +916,12 @@ def alt_tekst_uit_foto(item: dict, afbeelding: bytes, taal: str, nummer: int, aa
             f"This is photo {nummer} of {aantal} of one Etsy listing. Write the alt text for THIS photo: one "
             f"factual {taalnaam} sentence, max 250 characters, saying what is visible (for example "
             "'close-up of the clasp', 'detail of the hallmark', 'worn on a hand', 'full view on white background'). "
-            "Name the item type, material, colour and any gemstone you can actually see. Do not guess "
-            "what you cannot see, no marketing words, no quotes. Reply with the sentence only.\n"
-            f"Item: {item.get('title')}\nMaterial: {item.get('material')}")
+            "Name the item type, material and gemstone. The seller's specification below is the truth for "
+            "material and stones: use ITS terms (for example 'white gold' and 'diamonds', not 'silver-coloured' "
+            "and 'small light stones'), but only for what that photo can show. Never mention anything that is "
+            "not in the photo or the specification. No marketing words, no quotes. Reply with the sentence only.\n"
+            f"Item: {item.get('title')}\nMaterial: {item.get('material')}\n"
+            f"Specification: {str(item.get('description') or '')[:1200]}")
         for poging in (1, 2):
             r = _claude_client().messages.create(model=VERTAAL_MODEL, max_tokens=2000, messages=[{"role": "user", "content": [
                 {"type": "image", "source": {"type": "base64", "media_type": _beeldtype(afbeelding),
@@ -780,7 +950,8 @@ def genereer_etsy_velden(item: dict, talen: list) -> dict:
             f"Languages needed: {', '.join(talen)} (ISO codes).\n"
             "Return ONLY JSON: {\"tags\": {<lang>: [13 tags]}, \"materials\": [up to 6 materials in the "
             f"FIRST language ({talen[0]})], \"alt_text\": {{<lang>: \"one factual sentence describing the main photo, "
-            "max 300 chars\"}}}.\n"
+            "max 300 chars, using the material and stone terms of the description (white gold, diamonds), "
+            "not colour guesses\"}}}.\n"
             "Tags: exactly 13 per language, each max 20 characters, letters/digits/spaces only, lowercase, "
             "buyer search phrases (type of jewelry, material, style, era like vintage or antique, occasion/gift, "
             "colour). No brand-less guessing of facts that are not given.\n\n"
@@ -902,6 +1073,7 @@ class EtsyPlatform(PlatformBase):
                                 headers={"x-api-key": _api_key()})
                 r.raise_for_status()
                 _taxonomie_cache["bladeren"] = _bladeren(r.json().get("results") or [])
+                _taxonomie_cache["knopen"] = _knopen(r.json().get("results") or [])
                 # Etsy: andere inhoud maximaal 24 uur bewaren (API-voorwaarden §5).
                 _taxonomie_cache["tot"] = time.time() + 20 * 3600
         return kies_taxonomie(_taxonomie_cache["bladeren"], item)
@@ -1172,7 +1344,12 @@ class EtsyPlatform(PlatformBase):
             waarschuwingen.append(f"eigenschappen niet opgehaald: {e}")
             return gezet
         namen = {p.get("property_id"): p.get("display_name") or p.get("name") for p in lijst}
-        for keuze in kies_eigenschappen(lijst, item):
+        keuzes = kies_eigenschappen(lijst, item)
+        gekozen = {k["property_id"] for k in keuzes}
+        # Wat Etsy wel kent maar wij niet invulden, met de echte namen: zo is na te kijken wat nog mist.
+        gezet["_open"] = [f"{p.get('name')} / {p.get('display_name')}" for p in lijst
+                          if p.get("supports_attributes") and p.get("property_id") not in gekozen]
+        for keuze in keuzes:
             data = {"value_ids": ",".join(str(v) for v in keuze["value_ids"]),
                     "values": ",".join(keuze["values"])}
             if keuze.get("scale_id"):

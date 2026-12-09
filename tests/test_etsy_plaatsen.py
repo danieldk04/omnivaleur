@@ -563,3 +563,91 @@ def test_foto_voor_model_zet_onbekende_formaten_om_naar_jpeg():
     Image.new("RGB", (40, 40)).save(jpg, "JPEG")
     assert etsy._foto_voor_model(jpg.getvalue()) == jpg.getvalue()  # JPEG blijft ongemoeid
     assert etsy._foto_voor_model(b"geen beeld") is None
+
+
+# --- Mieneke 09-12-2026: secties, hangers, aanbevolen eigenschappen, alt-tekst ---
+_MIENEKE_SECTIES = [{"shop_section_id": i, "title": t} for i, t in enumerate(
+    ["Antiek en Vintage Ringen", "Bracelets", "Pendants", "Earrings", "Antique Bracelets", "Vintage Bracelets",
+     "Antique Necklaces", "Vintage Necklaces", "Antique Earrings", "Vintage Earrings", "Antique Brooches",
+     "Vintage Brooches"], start=1)]
+
+
+def _sec(titel, cat, jaar):
+    sid = etsy.kies_sectie(_MIENEKE_SECTIES, {"title": titel, "category": cat}, jaar)
+    return next((s["title"] for s in _MIENEKE_SECTIES if s["shop_section_id"] == sid), None)
+
+
+def test_secties_engelse_en_nederlandse_namen():
+    assert _sec("Gouden ring", "sieraden ringen", 1960) == "Antiek en Vintage Ringen"
+    assert _sec("Gouden armband", "sieraden armbanden", 1960) == "Vintage Bracelets"
+    assert _sec("Gouden armband", "sieraden armbanden", 1890) == "Antique Bracelets"
+    assert _sec("Gouden ketting", "sieraden kettingen", 1960) == "Vintage Necklaces"
+    assert _sec("Gouden oorbellen", "sieraden oorbellen", 1890) == "Antique Earrings"
+    assert _sec("Gouden broche", "sieraden broches", 1960) == "Vintage Brooches"
+    assert _sec("Gouden ketting hanger", "sieraden kettinghangers", 1960) == "Pendants"
+    # "ring" mag niet in "Earrings" blijven hangen
+    assert _sec("Gouden ring", "sieraden ringen", 1890) == "Antiek en Vintage Ringen"
+
+
+def test_hanger_zonder_ketting_uit_omschrijving():
+    it = {"title": "Gouden hanger robijn", "category": "sieraden kettingen",
+          "description": "Fraaie hanger, levering exclusief collier."}
+    assert etsy.jw_soort(it) == "hanger"
+    assert etsy.jw_soort({**it, "description": "Mooie ketting met slot."}) == "ketting"
+    assert etsy.jw_soort({"title": "Hanger", "category": "sieraden hangers"}) == "hanger"
+
+
+def _prop(pid, naam, vals=(), multi=False, scales=(), mx=None):
+    return {"property_id": pid, "name": naam, "display_name": naam, "supports_attributes": True, "is_multivalued": multi,
+            "possible_values": [{"value_id": i + 1, "name": v} for i, v in enumerate(vals)],
+            "scales": [{"scale_id": i + 1, "display_name": x} for i, x in enumerate(scales)], "max_values_allowed": mx}
+
+
+def _gekozen(props, item):
+    namen = {p["property_id"]: p["name"] for p in props}
+    return {namen[k["property_id"]]: k["values"] + ([f"s{k['scale_id']}"] if k["scale_id"] else [])
+            for k in etsy.kies_eigenschappen(props, item)}
+
+
+def test_ring_aanbevolen_eigenschappen_uit_tekst():
+    props = [_prop(1, "Gemstone type", ["Diamond"], True), _prop(2, "Gem color", ["Clear", "Red"]),
+             _prop(3, "Band color", ["Yellow", "White"]), _prop(4, "Swivel", ["Yes", "No"]),
+             _prop(5, "Raw stone", ["Yes", "No"]), _prop(6, "Gem cut", ["Brilliant", "Rose"])]
+    it = {"title": "14k gouden ring met briljant geslepen diamant", "category": "sieraden ringen",
+          "description": "14 karaats geelgouden ring met diamant."}
+    g = _gekozen(props, it)
+    assert g["Gem color"] == ["Clear"] and g["Band color"] == ["Yellow"] and g["Gem cut"] == ["Brilliant"]
+    assert g["Swivel"] == ["No"] and g["Raw stone"] == ["No"]
+    wit = _gekozen(props, {**it, "title": "14k witgouden ring met diamant", "description": ""})
+    assert wit["Band color"] == ["White"] and "Gem cut" not in wit
+
+
+def test_afmetingen_hanger_broche_oorbel_met_eenheid():
+    assert etsy.afmetingen_mm("afmetingen zijn 26x15mm, gewicht 1,3 gram") == (15.0, 26.0)
+    assert etsy.afmetingen_mm("lengte van dit sieraad is 53mm") == (None, 53.0)
+    assert etsy.afmetingen_mm("breedte 12 mm en lengte 6 cm") == (12.0, 60.0)
+    assert etsy.afmetingen_mm("gewicht 4 gram, 13x12") == (None, None)     # zonder eenheid: leeg
+    props = [_prop(7, "Width", scales=["Millimeters", "Centimeters"]), _prop(8, "Length", scales=["Millimeters", "Centimeters"]),
+             _prop(9, "Shape", ["Heart", "Round"]), _prop(10, "Placement", ["Earlobe"], True, mx=5),
+             _prop(11, "Gem color", ["Clear", "White"]), _prop(12, "Gemstone type", ["Diamond", "Pearl"], True)]
+    oor = {"title": "18k witgouden oorbellen zoetwaterparel en diamant", "category": "sieraden oorbellen",
+           "description": "oorbellen met parel en 5 diamanten in hartvormige zetting, afmetingen knop 13x12mm"}
+    g = _gekozen(props, oor)
+    assert g["Width"] == ["12", "s1"] and g["Length"] == ["13", "s1"]
+    assert g["Placement"] == ["Earlobe"] and g["Gem color"] in (["Clear"], ["White"])
+
+
+def test_witgoud_uitsluitzin_telt_niet():
+    props = [_prop(1, "Material multi", ["Gold", "White gold"], True)]
+    it = {"title": "14k gouden broche", "category": "sieraden broches",
+          "description": "witgouden uitvoeringen worden zelden aangeboden"}
+    assert _gekozen(props, it)["Material multi"] == ["Gold"]
+
+
+def test_alt_tekst_krijgt_specificatie_mee(monkeypatch):
+    gezien = _nep_model(monkeypatch, "Oorbel van witgoud met diamant.")
+    png = b"\x89PNG\r\n\x1a\n" + b"0" * 20
+    it = {"title": "Oorbellen", "material": "goud", "description": "18 karaats witgouden oorbellen met diamanten"}
+    assert _ECHTE_ALT(it, png, "nl", 2, 3) == "Oorbel van witgoud met diamant."
+    tekst = gezien[0]["messages"][0]["content"][1]["text"]
+    assert "witgouden oorbellen met diamanten" in tekst and "white gold" in tekst
