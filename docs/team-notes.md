@@ -21024,3 +21024,6 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 
 ## 08-12-2026: Deco & Stones, proefplaatsing klaargezet
 - Met Daniels akkoord: verantwoordelijke partij ingevuld (gegevens van haar eigen webshop, vestiging Slagharen) en Tijgerijzer punt in de wachtrij voor Marktplaats (job dd1db579, rubriek 895/1387). Haar extensie was voor het laatst gezien 17:54. Nameten na plaatsing: online, juiste rubriek, geen betaalpagina. Verder niets op haar kanalen plaatsen zonder akkoord.
+
+## 09-12-2026: platformcontrole (geplande taak)
+- Niet gedraaid: Claude in Chrome niet verbonden (list_connected_browsers leeg, twee pogingen). Geen formulierproef op Vinted, Marktplaats of 2dehands, geen uitslag bewaard; laatste volledige uitslag 03-12. Eerder ook niet op 05-12 en 07-12. Gemeld via escaleren.py (sleutel chrome-niet-verbonden, vandaag).
