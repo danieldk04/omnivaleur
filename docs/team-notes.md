@@ -21033,3 +21033,7 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 
 ## 09-12-2026: leadgen aanvullen (geplande taak)
 - Wachtrij voor 57, na 57 (genoeg, niets gedaan). Koude-mailronde draaide (laatste 24 uur, geen gat; er loopt nu een).
+
+## 09-12-2026: bewaking Deco & Stones, ronde 14:19 (geplande taak)
+- Proefplaatsing Tijgerijzer punt (job dd1db579, MP rubriek 895/1387) mislukt: "Je hebt geen advertentievorm gekozen", prijs 45 wel ingevuld, Attribute fields type=LEEG, "Free option: knop niet gevonden". Niets geplaatst, geen herpoging (grens: geen plaatsing zonder akkoord). Oorzaak niet vastgesteld: vorm-keuze in kiesPrijsvorm (extension/content/shared.js) vond waarschijnlijk geen select in deze rubriek; Chrome niet verbonden dus formulier niet nagemeten. Gemeld via escaleren.py (sleutel deco-stones-proefplaatsing-mislukt).
+- Verder: 358 artikelen, 57 MP actief, 2dehands nog niet ingelogd (bekend). Geen dubbelen of verwijderingen gezocht buiten de momentopname.
