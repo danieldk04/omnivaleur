@@ -8,3 +8,7 @@
 ## 07-12-2026
 - Vinted-reel (96 likes, 83 reacties): bovenaan staan korte reacties met hooguit 1 like ("This is what I bought"), dus de top is daar haalbaar.
 - Week 30-11 t/m 06-12: best gemeten was studio_moonchild_ (verse post, concreet detail plus vraag, 1 like en 1 antwoord) en thanda_anda op IH (1 like, antwoord van de maker). Zwakst waren lange eigen antwoorden op IH (0 likes). Te weinig metingen voor een top en flop van drie.
+
+## 08-12-2026
+- IG: vraag over iets concreets uit de video (prelovedvibesbyc) gaf een antwoord van de maker; kringloop-reactie (eline_westervaarder) 1 like en hartje van de maker. Beide waren vroeg en bovenaan.
+- IG vinted verpakkingsreel (23 u, top 118 tot 181 likes): niet haalbaar, overgeslagen.

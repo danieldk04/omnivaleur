@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Bijgewerkt 09-12-2026 (kennisoverdracht, gedraaid ±15:20, Daniels hoofdaccount): server gemeten op commit bb2808d3 (= laatste code, extensie 1.0.443 in git), zie onderaan 'Aanvulling 09-12'.
 Bijgewerkt 08-12-2026 (kennisoverdracht, gedraaid ±15:45, Daniels hoofdaccount): server gemeten op commit b7420c71 (laatste code 61e34d18), Web Store en dus klanten op extensie 1.0.441, zie onderaan 'Aanvulling 08-12'. Oudere kopregels staan in git.
 Aangevuld 08-12-2026 (±18:20, bewaking Deco & Stones): 'Import all' voegde losse stukken met dezelfde titel binnen één lading samen; gerepareerd en live (b4011015), haar 9 stukken gesplitst. Bij andere klanten nog niet nagekeken, zie team-notes 08-12.
 Aangevuld 08-12-2026 (±17:00, affiliate-ronde): nieuwe ja-creator ozzyforscale (link gemaild); zodra die zich aanmeldt zet Daniel Ultra erop. Stand 59 benaderd, 6 ja, zie `docs/affiliate-leerlog.md`.
@@ -748,3 +749,10 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - 08-12 avond: Shopify verwijderd/gearchiveerd gaat elk uur overal af (shopify_weg.py, besluit Daniel). Open: antwoord van Goudlief over 587 uitverkochte producten.
 
 - 08-12 Nikita Bruidsmode gestopt en gewist (team-notes 08-12). Open: [Daniel] bevestigingsmail versturen; gele Chrome-balk staat in de te-bouwen-lijst.
+
+## Aanvulling 09-12-2026 (kennisoverdracht, Daniels hoofdaccount)
+- Gemeten 09-12 ±15:20: health ok op commit bb2808d3, Google-sleutel 279422aa, `nieuwe_plannen_aan` false. Extensie in git 1.0.443 (rustig: werk wacht zolang de verkoper achter de computer zit, zie team-notes 08-12); Web Store-versie niet opnieuw gemeten (08-12: 1.0.441), dus 1.0.442 en 1.0.443 zijn waarschijnlijk nog niet geupload.
+- Sinds 08-12 21:20: Shopify verwijderd/gearchiveerd gaat elk uur overal af, Nikita Bruidsmode gewist, Deco & Stones proefplaatsing (Tijgerijzer punt, Marktplaats 895/1387) klaargezet met Daniels akkoord (nameten na plaatsing: online, rubriek, geen betaalpagina). Nieuwe uurtaak `omnivaleur-bewaking-deco-stones` (07 min na het uur, 08-22 u, alleen lezen); opdracht `docs/routines/bewaking-deco-stones.md`, schema-regel en `scripts/klant_bewaken.py` stonden bij deze meting nog ongecommit in de werkmap van de sessie die eraan werkt.
+- Platformcontrole 09-12 niet gedraaid: Claude in Chrome niet verbonden (ook 05 en 07-12 niet); laatste volledige uitslag 03-12, gemeld via escaleren (sleutel chrome-niet-verbonden).
+- Bijlagen gelijkgetrokken: bewaking-taak, `social/lessen.md`, `voorbeelden.md`; op deze Mac bestaat geen ~/CLAUDE.md, de globale kopie in de bijlagen is dus niet bijgewerkt. 28 taakmappen.
+- Open: [Daniel] Chrome-extensie op deze Mac verbinden (platformcontrole); [Daniel] 1.0.443 (en 1.0.442) uploaden naar de Web Store; [Daniel] bevestigingsmail Nikita versturen; [Daniel] kwartaalcheck-bottoken intrekken (niet gecontroleerd); [Mac] Deco & Stones proefplaatsing nameten; [Mac] sessie met bewaking-taak commit de losse bestanden.

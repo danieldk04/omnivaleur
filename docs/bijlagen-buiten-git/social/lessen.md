@@ -55,5 +55,9 @@ Elke reactie krijgt in gedaan.jsonl een "cat": V = Vinted/Marktplaats/2dehands/e
 
 - 04-12: Chrome-tool gaf 'Cannot access a chrome-extension:// URL of different extension' op FB-groep, daarna op elke pagina (ook IG). Nieuwe tabgroep hielp 1x (IH), daarna niet meer: dan de browserronde stoppen, niet blijven proberen. Ronde 15:47: zelfde fout na 1 klik op IH 'Post reply' en weer op Instagram; telkens hielp een nieuw tabblad voor 1 pagina. Komt dus terug per pagina, niet per sessie. 05-12 12:47: IH en FB-melding gingen goed, daarna fout op FB-groep en op Instagram, ook in een vers tabblad direct na navigeren: Instagram overgeslagen. 05-12 16:47: na IH en FB-groep weer de fout op FB-zoeken en op Instagram in vers tabblad: FB en IG overgeslagen.
 
-## AUTOMATISCHE INZICHTEN (gemeten 7 van 65 reacties, script scripts/social_leren.py)
-- Nog te weinig metingen (7; vanaf 10 komen hier uitkomsten). Blijf elke ronde 24 uur oude reacties meten.
+- 08-12: IH heeft per reactieformulier een eigen AI-select; `find` pakt die van het bovenste. Kies de combobox direct boven 'Post Reply' (read_page interactive) en controleer de waarde voor je plaatst.
+
+## AUTOMATISCHE INZICHTEN (gemeten 9 van 68 reacties, script scripts/social_leren.py)
+- Nog te weinig metingen (9; vanaf 10 komen hier uitkomsten). Blijf elke ronde 24 uur oude reacties meten.
+
+- 09-12 14:12: Claude in Chrome niet verbonden (extensie reageert niet, 2 pogingen): ronde zonder browser, alleen Bluesky gelezen (geen nieuwe reacties). X sowieso overgeslagen (x-stop.txt).

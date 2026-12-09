@@ -4,6 +4,17 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ---
 
+## -Users-danieldekoning-Downloads / project-deco-stones-proefplaatsing
+
+*09-12-2026*
+
+Joannine van Deco & Stones koppelt haar WooCommerce-webshop (±312 artikelen) aan Omnivaleur. Omnivaleur leest de shop in, maar plaatst pas op Marktplaats als zij zelf op Plaatsen klikt (geen honderden ongewenste of dubbele advertenties). Stand 09-12-2026: 21 actief op Marktplaats; zij zag nog niet meer advertenties, dus Daniel legde uit dat er nog niets geplaatst is en stelde een proef met één product voor (bv. de Tijgerijzer-punt). Ze is enthousiast maar overweldigd en wil nog een uitlegmoment. De 2dehands-scan faalde omdat de browser daar niet was ingelogd. Daniel wil dat artikelen direct (via id/metadata) aan het webshopproduct gekoppeld worden.
+
+**Why:** Eerste webshop-klant; rubriek "mineralen" ontbrak eerder bij Marktplaats.
+**How to apply:** Check bij vragen over haar account eerst `docs/routines/bewaking-deco-stones.md` en `scripts/klant_bewaken.py`; leg bij uitleg aan haar kort en in stappen uit. Zie ook [[webshop-bron-verwijderingen]].
+
+---
+
 ## -Users-danieldekoning-Downloads / feedback-prijsverhoging-brengen
 
 *06-12-2026*

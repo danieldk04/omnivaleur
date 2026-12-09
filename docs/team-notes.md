@@ -21027,3 +21027,6 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 
 ## 09-12-2026: platformcontrole (geplande taak)
 - Niet gedraaid: Claude in Chrome niet verbonden (list_connected_browsers leeg, twee pogingen). Geen formulierproef op Vinted, Marktplaats of 2dehands, geen uitslag bewaard; laatste volledige uitslag 03-12. Eerder ook niet op 05-12 en 07-12. Gemeld via escaleren.py (sleutel chrome-niet-verbonden, vandaag).
+
+## 09-12-2026: kennisoverdracht (ochtendtaak)
+- overdracht.md bijgewerkt tot 09-12 (server bb2808d3, extensie 1.0.443 in git). Bijlagen gelijkgetrokken. Chrome niet verbonden: platformcontrole weer niet gedraaid.
