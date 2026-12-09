@@ -21071,3 +21071,7 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Bijvangst: "witgouden uitvoeringen worden zelden aangeboden" gaf bij een gele gouden broche Materiaal White gold; die zin telt niet meer mee.
 - Alt-tekst: het model krijgt nu de omschrijving mee als bron voor materiaal en steen (witgoud, diamanten) in plaats van kleurgokken ("zilverkleurig", "lichte steentjes").
 - Tests: 6 nieuwe in tests/test_etsy_plaatsen.py (53 groen in de Etsy-set).
+
+## 09-12-2026: bewaking Deco & Stones, ronde 19:07 (geplande taak)
+- Zelfde stand: plaatsopdracht faalt nog met "geen advertentievorm gekozen" (extensie 1.0.443 bij haar, fix in 1.0.444 wacht op de Web Store). Niets geplaatst. 2dehands nog niet ingelogd (bekend). Extensie stil 10+ min.
+- Stand: 358 artikelen, MP actief 66, pending 1, fout 1. Geen herplaatsing of verwijdering door ons. Dubbelen niet apart gezocht.
