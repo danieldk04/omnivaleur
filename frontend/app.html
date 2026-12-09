@@ -2110,6 +2110,13 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
             <option value="uit">Switch it off</option>
           </select>
         </div>
+        <!-- De enige Save-knop stond bovenaan dit blok, boven het bedrag: wie zelf verzenden
+             koos en een bedrag typte, zag geen knop meer in beeld en sloeg niets op
+             (Egbert, Papa's Plectrums, 09-12-2026). -->
+        <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
+          <button class="btn btn-sm btn-primary" onclick="saveVerzenden()">Save</button>
+          <span id="verzenden-status-onder" style="font-size:12px;color:var(--muted)"></span>
+        </div>
       </div>
       <!-- Bieden toestaan op elke advertentie (Mieneke van Voordeelsieraden,
            30-10-2026). Zonder deze keuze beslist het vinkje Allow bidding per
@@ -15365,7 +15372,11 @@ async function loadRelistDagen() {
 // vraag ("hoe gaat dit naar de koper") en twee losse knoppen naast elkaar
 // leveren gegarandeerd de helft opgeslagen op.
 async function saveVerzenden() {
-  const melding = document.getElementById('verzenden-status');
+  const boven = document.getElementById('verzenden-status');
+  const onder = document.getElementById('verzenden-status-onder');
+  const melding = {
+    set textContent(t) { boven.textContent = t; if (onder) onder.textContent = t; },
+  };
   // "Zelf verzenden" zonder bedrag zou stil niets doen: dan zet Marktplaats de
   // verzendkosten gewoon zelf, en dat is precies wat deze keuze moet voorkomen.
   let mpZelfVerzendenCents = null;
