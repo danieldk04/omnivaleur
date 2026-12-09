@@ -21046,3 +21046,10 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 ## 09-12-2026: Deco & Stones, reparatie proefplaatsing (extensie 1.0.444, nog niet in de Web Store)
 - Formulier 895/1387 nagemeten in Daniels Chrome (Revaleur-account, niets ingevuld of verstuurd): Advertentievorm-lijst begint op Vraagprijs zonder lege keuze, Type is een verplichte lijst (Fossiel, Mineraal, Schelp(en), Overige typen).
 - Gebouwd: kiesPrijsvorm schakelt kort om als de waarde al goed staat (React geeft dan geen change); Type wordt gevuld voor deze categorie (Mineraal, tenzij titel fossiel/schelp). Tests groen. Niet in een echte plaatsing gezien: wacht op upload naar de Web Store en akkoord van Joannine voor een nieuwe poging.
+
+## 09-12-2026: Dagelijkse klantfouten (ochtendronde)
+- Stap 2: 20 foutsoorten in 24 uur, 0 open, 0 serverfouten (500); alles klant-eigen (uitgelogd 2dehands/Vinted, computer uit, Toon-opruiming). Niets gerepareerd.
+- Stap 2b: 129 gelukte plaatsingen bij 6 klanten, geen verdachte kleur of maat.
+- Stap 2c: herplaatsingen 236 met en 12 zonder eigen rubriek (geen storing). Rubriekverschillen blijven beperkt tot oude plaatsingen; prijs- en titelverschillen bij 3eeceb51 en 96e30080 lijken eigen aanpassingen van de verkoper op Marktplaats (niet verder uitgezocht).
+- Goudlief, accessoires in 628: 135 (27-11 telde 115; zelfde groep, alle 135 geplaatst 28 en 31-10, geen nieuwe na 02-11, dus de fix werkt voor nieuwe plaatsingen). Ze blijven omdat de verversing niet loopt: extensie van Goudlief voor het laatst gezien 08-12 05:13 (offline-mail 09-12), herplaatsopdrachten zijn geannuleerd. Klant-eigen, geen actie nodig; kopje blijft staan tot na terugkeer van de extensie.
+- Ook accessoires/patches in 628 bij 26cf5471, 8f91a370, 96e30080 en bcdf9aa4 (22 stuks op 2dehands): leeftijd niet uitgezocht, volgende ronde nagaan of dit ook oude plaatsingen zijn.
