@@ -30,6 +30,12 @@ rm -f "$out"
     -x "*.map" \
     -x "__MACOSX/*" )
 
+# Daniel (09-12-2026): de uploadmap is ~/Documents/omnivaleur/dist, daar zoekt hij de zip.
+UPLOAD_DIR="$HOME/Documents/omnivaleur/dist"
+mkdir -p "$UPLOAD_DIR"
+cp -f "$out" "$UPLOAD_DIR/"
+echo "Ook gezet in $UPLOAD_DIR"
+
 echo "Built $out"
 echo "manifest version: $version"
 echo
