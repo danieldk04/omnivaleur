@@ -64,6 +64,7 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - Videomail als slotalinea na een inhoudelijk antwoord, met ":)" achter de laatste zin (1x).
 - Bij een voordeel noemt hij het gevolg voor de klant ("dus je hebt geen gaten in je aanbod", "loopt volledig op de achtergrond", 1x).
 - Uitleg vóór de videolink aan een lead die vraagt wat het is (1x): "Kort gezegd: ..." in één zin, "In dit filmpje van een minuut zie je hoe het werkt:", dan "hoor ik graag wat je ervan vindt" en het aanbod om een paar advertenties als proef erop te zetten.
+- Proefeinde-mail (1x, 08-12): hij voegt vooraan zelf de voorstelzin toe ("Ik ben Daniel, de oprichter van Omnivaleur. Zelf kijk ik naar ieder account wat zich aanmeld.") en laat de rest woordelijk staan; concept mag dus beginnen bij de aantallen, maar zet de voorstelzin er alvast in als de klant hem nog niet eerder kreeg.
 - Of hij bij technische mails liever kort of volledig is; welke woorden hij nooit gebruikt.
 
 ## Logboek van de routine
@@ -86,3 +87,4 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - 06-12-2026: Gekeken: 197 mails in Verzonden (laatste 3 dagen), 18 van Daniel, 13 al verwerkt; 5 nieuw, 0 met concept. Nieuw: "Fijn weekend!" ook bij lange antwoordmail (nu ook weer vrijdag/zaterdag), nee van bedrijf mét "niet meer mailen", afspraak met appje-optie en opleveringsmail met lijst (onder Nog te leren).
 - 07-12-2026: Gekeken: 184 mails in Verzonden (laatste 3 dagen), 13 van Daniel, 13 al verwerkt; 0 nieuw, 0 met concept. Niets te leren.
 - 08-12-2026: Gekeken: 184 mails in Verzonden (laatste 3 dagen), 6 van Daniel, 5 al verwerkt; 1 nieuw, 0 met concept. Nieuw: korte uitleg vóór de videolink met proefaanbod (1x, onder Nog te leren).
+- 09-12-2026: Gekeken: 179 mails in Verzonden (laatste 3 dagen), 2 van Daniel, 1 al verwerkt; 1 nieuw, 1 met concept. Nieuw: voorstelzin van de oprichter zelf toegevoegd aan proefeinde-mail, rest woordelijk (onder Nog te leren).
