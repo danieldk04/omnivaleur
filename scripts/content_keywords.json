@@ -1195,6 +1195,56 @@
       "status": "published",
       "nl_slug": "vintage-cameras-verkopen-prijzen-en-adverteren-op-ebay-en-etsy",
       "priority": 128
+    },
+    {
+      "keyword": "how to list boots on Marktplaats: pricing and shipping guide",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "slug": "how-to-list-boots-on-marktplaats-pricing-and-shipping-guide",
+      "status": "published",
+      "nl_slug": "laarzen-verkopen-op-marktplaats-prijs-en-verzending",
+      "priority": 129
+    },
+    {
+      "keyword": "do you owe tax on Marktplaats and Vinted sales in Belgium: DAC7 rules 2024",
+      "region": "nl",
+      "pillar": "B",
+      "format": "money_rules",
+      "slug": "do-you-owe-tax-on-marktplaats-and-vinted-sales-in-belgium-dac7-rules-2024",
+      "status": "pending",
+      "nl_slug": "belasting-op-marktplaats-en-vinted-verkopen-in-belgi-dac7-regels-2024",
+      "priority": 130
+    },
+    {
+      "keyword": "how to sell bundles on Vinted: step by step for resellers",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "slug": "how-to-sell-bundles-on-vinted-step-by-step-for-resellers",
+      "status": "pending",
+      "nl_slug": "bundels-verkopen-op-vinted-stap-voor-stap-handleiding",
+      "priority": 131
+    },
+    {
+      "keyword": "how many active listings do resellers need to make consistent sales",
+      "region": "nl",
+      "pillar": "B",
+      "format": "strategy",
+      "slug": "how-many-active-listings-do-resellers-need-to-make-consistent-sales",
+      "status": "pending",
+      "nl_slug": "hoeveel-actieve-advertenties-hebben-resellers-nodig-voor-regelmatige-verkopen",
+      "priority": 132
+    },
+    {
+      "keyword": "how to crosslist from Etsy to Vinted: sync inventory across platforms",
+      "region": "nl",
+      "pillar": "A",
+      "format": "combo",
+      "slug": "how-to-crosslist-from-etsy-to-vinted-sync-inventory-across-platforms",
+      "status": "pending",
+      "nl_slug": "van-etsy-naar-vinted-crosslisten-voorraad-synchroniseren",
+      "priority": 133
     }
   ],
   "published": [
@@ -2433,6 +2483,16 @@
       "action": "created",
       "url_path": "/reseller-tools/vintage-camera-reselling-how-to-price-and-list-on-ebay-and-etsy",
       "published_at": "2026-12-08T19:58:07.565780+00:00"
+    },
+    {
+      "keyword": "how to list boots on Marktplaats: pricing and shipping guide",
+      "slug": "how-to-list-boots-on-marktplaats-pricing-and-shipping-guide",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "action": "created",
+      "url_path": "/reseller-tools/how-to-list-boots-on-marktplaats-pricing-and-shipping-guide",
+      "published_at": "2026-12-09T23:00:46.008950+00:00"
     }
   ]
 }
