@@ -21059,3 +21059,7 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Opdracht dd1db579 (Tijgerijzer punt) faalde weer met "geen advertentievorm gekozen": verwacht, extensie 1.0.443 draait nog bij haar, de fix zit pas in 1.0.444 (nog niet in de Web Store). Niets geplaatst. Extensie stil sinds 10+ minuten. 2dehands nog niet ingelogd (bekend).
 - Stand: 358 artikelen, MP actief 67 (14:19 was 57), 1 MP-fout. Geen herplaatsing of verwijdering door ons gedaan; dubbelen niet apart gezocht.
 - 09-12-2026 (Daniel): nieuwe extensie-zips staan altijd in ~/Documents/omnivaleur/dist. scripts/build-extension.sh kopieert er nu zelf naartoe. 1.0.444 staat er.
+
+## 09-12-2026: bewaking Deco & Stones, ronde 18:14 (geplande taak)
+- Zelfde stand: opdracht dd1db579 faalt nog met "geen advertentievorm gekozen" (extensie 1.0.443 bij haar, fix zit in 1.0.444, nog niet in de Web Store). Niets geplaatst. 2dehands nog niet ingelogd (bekend). Extensie stil 10+ min.
+- Stand: 358 artikelen, MP actief 66 (17:14: 67), pending 1, fout 1. Geen herplaatsing of verwijdering door ons; het verschil is waarschijnlijk haar eigen werk of de pending. Niet verder uitgezocht.
