@@ -21092,3 +21092,8 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 ## 10-12-2026: Egbert, Marktplaats vinkt bij een nieuwe advertentie Budbee, PostNL en DHL aan (extensie 1.0.445, nog niet in de Web Store)
 - Zijn screenshot (09-12 23:35): formulier met Budbee in een eigen kaart (nieuw sinds de meting van 29-10), PostNL en DHL aangevinkt, Zelf Verzenden leeg. Is zijn instelling `mp_zelf_verzenden_cents` opgeslagen, dan had de extensie zelf verzenden gezet of de plaatsing tegengehouden ("shipping cost" in missing); dit beeld wijst dus op een nog niet opgeslagen instelling (Save-knop, zie hierboven). NIET bewezen: zijn account is in de cloud niet te lezen.
 - Toch aangescherpt (shared.js): zelf verzenden telt pas als geen andere vervoerder meer aangevinkt staat, en `zetMpVerzending` klikt achterblijvers (Budbee) zelf uit. Echte code op een nagebouwd formulier gemeten, ook met Budbee dat aan blijft. Het echte nieuwe formulier is niet gezien.
+
+## 10-12-2026: leadgen aanvullen (Claude, geplande taak)
+- Wachtrij voor: onder 40 (script draaide), na script 38, na extra bron 46. Marktplaats +7, 2dehands +0, Serper-stedenronde +1 (raysboutique.nl).
+- Extra bron: 20 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py`. Ronde "auto 10-12b": +8 webshops (extra_leads 607 naar 615; 6 WooCommerce, 1 Shopify, 1 JouwWeb, dus meestal geen webshopkoppeling beloven). Niet op de site nagekeken; op naam te oordelen zijn werkenmetpoppetjes.nl en zwangerinarnhem.nl mogelijk geen handelaar in tweedehands.
+- Koude-mailronde draaide (laatste start 10-12 07:41 UTC, geslaagd), geen seintje nodig.

@@ -83,6 +83,17 @@ TERMEN = [
     "tweedehands cd's en lp's belgie webshop", "vintage hippie en festivalkleding webshop",
     "tweedehands handwerk en borduurwerk webshop", "vintage religieuze objecten webshop",
     "pre-loved designer kleding belgie webshop", "vintage sporttassen en rugzakken webshop",
+    # 10-12-2026: nieuwe niches, de termen van 05-12 leverden 0 nieuwe geschikt
+    "vintage band shirts webshop", "tweedehands dirndl en lederhosen webshop",
+    "vintage zijden blouses webshop", "tweedehands wielerkleding webshop",
+    "vintage Levi's jeans webshop", "tweedehands zwangerschapskleding webshop",
+    "vintage bontjassen en wollen mantels webshop", "tweedehands tennis en hockey spullen webshop",
+    "vintage fournituren knopen en kant webshop", "retro lunchtrommels en blikjes webshop",
+    "tweedehands playmobil webshop", "vintage Barbie en poppenkleertjes webshop",
+    "tweedehands vulpennen en schrijfwaren webshop", "vintage aanstekers en rookaccessoires webshop",
+    "tweedehands naaimachines webshop", "vintage landkaarten en atlassen webshop",
+    "tweedehands manga en anime verzamelfiguren webshop", "vintage scheepslampen en nautische decoratie webshop",
+    "tweedehands zakmessen en kampeerspullen verzamelen webshop", "vintage Delfts blauw en aardewerk webshop",
 ]
 STEDEN = ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groningen", "Tilburg",
           "Almere", "Breda", "Nijmegen", "Arnhem", "Haarlem", "Enschede", "Apeldoorn",
