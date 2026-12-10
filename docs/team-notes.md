@@ -21085,3 +21085,6 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 ## 09-12-2026: Egbert (Papa's Plectrums), geen plek om 2,95 verzending op Marktplaats in te stellen
 - Hij plaatste 1 van de 500 en zag op Marktplaats alleen T&T-verzending, "geen mogelijkheid dit aan te passen". De instelling bestaat (Voorkeuren > Delivery on Marktplaats & 2dehands > "I ship myself, for a fixed amount", `mp_zelf_verzenden_cents`, extensie 1.0.408+), maar de enige Save-knop stond bovenaan het blok, boven het bedragveld: bedrag typen zonder opslaan = niets gezet. Tweede Save-knop onderaan het blok gezet (frontend/app.html), geen nieuwe tekst dus geen vertaling nodig.
 - Tests: verzend- en i18n-tests groen. NIET gezien: zijn account in de database (geen sleutel in de cloud), dus of `mp_zelf_verzenden_cents` bij hem al op 295 staat is onbekend. Die ene al geplaatste advertentie blijft T&T tot hij opnieuw wordt geplaatst; Marktplaats-advertenties zijn niet achteraf te wijzigen. 2dehands (3,95) loopt apart via Items > Verzending 2dehands….
+
+## 10-12-2026: kennisoverdracht (ochtendtaak)
+- Overdracht bijgewerkt: server dba06582, Web Store op 1.0.444, Deco & Stones wacht op haar computer. Geen nieuwe besluiten.

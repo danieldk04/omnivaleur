@@ -57,7 +57,7 @@ Elke reactie krijgt in gedaan.jsonl een "cat": V = Vinted/Marktplaats/2dehands/e
 
 - 08-12: IH heeft per reactieformulier een eigen AI-select; `find` pakt die van het bovenste. Kies de combobox direct boven 'Post Reply' (read_page interactive) en controleer de waarde voor je plaatst.
 
-## AUTOMATISCHE INZICHTEN (gemeten 9 van 68 reacties, script scripts/social_leren.py)
+## AUTOMATISCHE INZICHTEN (gemeten 9 van 74 reacties, script scripts/social_leren.py)
 - Nog te weinig metingen (9; vanaf 10 komen hier uitkomsten). Blijf elke ronde 24 uur oude reacties meten.
 
-- 09-12 14:12: Claude in Chrome niet verbonden (extensie reageert niet, 2 pogingen): ronde zonder browser, alleen Bluesky gelezen (geen nieuwe reacties). X sowieso overgeslagen (x-stop.txt).
+- 09-12 21:25: ronde 2 van vandaag, Chrome werkte (IH, FB #BuildInPublic, IG). FB Startende Ondernemers sloeg ik over (al 1 reactie vandaag). Nieuwe Bluesky/IH-reacties onder eigen posts: geen.

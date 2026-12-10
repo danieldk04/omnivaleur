@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Bijgewerkt 10-12-2026 (kennisoverdracht, gedraaid ±08:45, Daniels hoofdaccount): server gemeten op commit dba06582 (= HEAD), extensie 1.0.444 staat in git EN in de Web Store, zie onderaan 'Aanvulling 10-12'.
 Bijgewerkt 09-12-2026 (kennisoverdracht, gedraaid ±15:20, Daniels hoofdaccount): server gemeten op commit bb2808d3 (= laatste code, extensie 1.0.443 in git), zie onderaan 'Aanvulling 09-12'.
 Bijgewerkt 08-12-2026 (kennisoverdracht, gedraaid ±15:45, Daniels hoofdaccount): server gemeten op commit b7420c71 (laatste code 61e34d18), Web Store en dus klanten op extensie 1.0.441, zie onderaan 'Aanvulling 08-12'. Oudere kopregels staan in git.
 Aangevuld 08-12-2026 (±18:20, bewaking Deco & Stones): 'Import all' voegde losse stukken met dezelfde titel binnen één lading samen; gerepareerd en live (b4011015), haar 9 stukken gesplitst. Bij andere klanten nog niet nagekeken, zie team-notes 08-12.
@@ -145,7 +146,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 
 - Mailsjablonen (28-11): `docs/mailsjablonen.md` + Google Doc "Mailsjablonen" in Drive staan klaar. Ze staan ook als 9 sjablonen in Zoho Mail (via Chrome gezet, 28-11). Zie team-notes 28-11.
 
-- 22-11 ochtend (klantfouten): Marktplaats-herplaatsingen zoeken hun eigen rubriek ALLEEN bij het aanmaken (relist.py). Remt Marktplaats af tijdens de nachtelijke reeks, dan gaan ze stil met de geraden rubriek de deur uit (01:07: 33 stuks bij 1ba42900 en 31d28378, hersteld met scripts/herstel_herplaatsrubriek.py --schrijf, 4 nog zonder). Open codewerk: dezelfde opzoeking vlak voor uitgifte ook voor Marktplaats-herplaatsingen zonder mp_category (zoals jobs._zet_rubriek_van_marktplaats voor 2dehands). (Extensie-uploads van toen zijn gedaan, Web Store staat op 1.0.441.) Op Daniels Mac staan weer 2.695 .git-bestanden dataless (iCloud): pushen ging via een verse kloon in de scratchpad.
+- 22-11 ochtend (klantfouten): Marktplaats-herplaatsingen zoeken hun eigen rubriek ALLEEN bij het aanmaken (relist.py). Remt Marktplaats af tijdens de nachtelijke reeks, dan gaan ze stil met de geraden rubriek de deur uit (01:07: 33 stuks bij 1ba42900 en 31d28378, hersteld met scripts/herstel_herplaatsrubriek.py --schrijf, 4 nog zonder). Open codewerk: dezelfde opzoeking vlak voor uitgifte ook voor Marktplaats-herplaatsingen zonder mp_category (zoals jobs._zet_rubriek_van_marktplaats voor 2dehands). (Extensie-uploads van toen zijn gedaan, Web Store staat op 1.0.444, gemeten 10-12.) Op Daniels Mac staan weer 2.695 .git-bestanden dataless (iCloud): pushen ging via een verse kloon in de scratchpad.
 
 - 20-11 avond (Esther): rubrieken spaarpotten, retro, borduren en breien/haken gebouwd en live voor Marktplaats en 2dehands; Vinted-deel zit in de extensie die nu in de Web Store staat (1.0.441). Loskoppelen van Marktplaats, 2dehands, Vinted en Facebook gebouwd (instelling kanalen_uit, uitgifte geeft niets meer). Beslissing Daniel: haar ~15 bestaande verkeerd ingedeelde artikelen omzetten? Schermknop nog niet in een echt dashboard bekeken. Details in team-notes 20-11 avond.
 
@@ -756,3 +757,12 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Platformcontrole 09-12 niet gedraaid: Claude in Chrome niet verbonden (ook 05 en 07-12 niet); laatste volledige uitslag 03-12, gemeld via escaleren (sleutel chrome-niet-verbonden).
 - Bijlagen gelijkgetrokken: bewaking-taak, `social/lessen.md`, `voorbeelden.md`; op deze Mac bestaat geen ~/CLAUDE.md, de globale kopie in de bijlagen is dus niet bijgewerkt. 28 taakmappen.
 - Open: [Daniel] Chrome-extensie op deze Mac verbinden (platformcontrole); [Daniel] 1.0.443 (en 1.0.442) uploaden naar de Web Store; [Daniel] bevestigingsmail Nikita versturen; [Daniel] kwartaalcheck-bottoken intrekken (niet gecontroleerd); [Mac] Deco & Stones proefplaatsing nameten; [Mac] sessie met bewaking-taak commit de losse bestanden.
+
+## Aanvulling 10-12-2026 (kennisoverdracht, Daniels hoofdaccount)
+- Gemeten 10-12 ±08:45: health ok op commit dba06582, Google-sleutel 279422aa, `nieuwe_plannen_aan` false. Web Store (updatecheck van Google) geeft 1.0.444, dus de uploads 1.0.442 t/m 444 zijn klaar.
+- Sinds 09-12 15:20: Mieneke vijfde Etsy-ronde (secties tweetalig, losse hanger naar `Craft Supplies > Pendants` 6427, eigenschappen getoetst aan Etsy's echte lijst; eerste echte hangerplaatsing nog niet gezien), Egbert tweede Save-knop onder Marktplaats-verzending (of zijn bedrag nu staat is niet gecontroleerd), `build-extension.sh` zet zips ook in `~/Documents/omnivaleur/dist`.
+- Deco & Stones, gemeten 10-12 08:41: extensie voor het laatst gezien 09-12 14:56 UTC op versie 1.0.442, 358 webshopartikelen, Marktplaats 66 actief. Proefplaatsing dd1db579 staat op fout (oude versie); een nieuwe create-opdracht b2373cc5 staat pending en gaat pas lopen als haar computer weer aan is. [Mac] daarna nameten: versie 1.0.444, online, rubriek 895/1387, geen betaalpagina.
+- Claude in Chrome werkte 09-12 om 21:25 weer (sociale ronde); platformcontrole van 11-12 moet dat bevestigen.
+- Bewakingstaak draait 09, 14 en 19 uur (gemeten in de geplande taken), niet elk uur. Regel in `docs/routines/schema.json` lokaal daarop gezet; die regel, `docs/routines/bewaking-deco-stones.md` (zegt nog "elk uur") en `scripts/klant_bewaken.py` staan nog ongecommit in de werkmap. [Mac] committen.
+- `nightly-dreaming-geheugen` is vannacht niet gestart (wacht op de gebruikslimiet van de app).
+- Open uit 'Aanvulling 09-12': de upload en de Chrome-verbinding zijn klaar. Nog open: [Daniel] kwartaalcheck-bottoken intrekken en bevestigingsmail Nikita versturen (beide niet gecontroleerd), [Daniel] Etsy-sleutel vernieuwen (stond 09-12 zichtbaar in een chat).

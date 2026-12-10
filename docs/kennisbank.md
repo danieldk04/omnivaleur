@@ -17,6 +17,18 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## feedback-extensie-zip-in-documents-dist
+
+*09-12-2026 — Nieuwe extensie-zips altijd ook in ~/Documents/omnivaleur/dist zetten (daar uploadt Daniel vandaan)*
+
+Elke nieuwe versie van de extensie (zip voor de Chrome Web Store) komt in `~/Documents/omnivaleur/dist/`, niet alleen in `dist/` van de repo.
+
+**Why:** Daniel zoekt de zip in Finder onder Documenten > omnivaleur > dist (09-12-2026); die map liep achter op 1.0.434 terwijl de repo al 1.0.443 had.
+
+**How to apply:** draai `scripts/build-extension.sh` (kopieert sinds 09-12 zelf naar die map) na elke manifest-versieverhoging, en noem in je bericht dat de zip daar staat. Zie ook "escalatie-via-telegram" niet nodig; dit is los.
+
+---
+
 ## webshop-bron-verwijderingen
 
 *08-12-2026 — Webshop als bron - alleen bestellingen volgen is niet genoeg, ook prullenbak en uitverkocht*
