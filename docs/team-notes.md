@@ -21107,3 +21107,8 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Vrienden via een klant (48 uur): 0. Creators in venster: geen. Trechter 30 dagen: aangemeld 21 > extensie 13 > artikel 12 > geplaatst 9 (betalend 2).
 - Mails 03-12 t/m 08-12: 12, waarvan 5 echt geopend, 0 geklikt, 1 antwoord, 6 deden daarna iets.
 - Geen codewijziging.
+
+## 10-12-2026: bewaking Deco & Stones, ronde 14:07 (Claude)
+- Geen nieuwe fout. Haar computer staat uit sinds 09-12 15:56 (extensie 1.0.442, in de Web Store staat 1.0.445). Het systeem stuurde haar 10-12 10:02 UTC zelf de offline-mail.
+- Marktplaats actief 66; de klaargezette Mosagaat-hanger (b2373cc5) wacht op haar computer. Oude fouten ongewijzigd (Tijgerijzer punt, 2dehands niet ingelogd).
+- Gecontroleerd: geen dubbele webshop- of Marktplaats-id's, geen advertentie verwijderd of herplaatst. Gelijke titels zijn aparte producten/advertenties met eigen id.
