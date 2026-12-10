@@ -21097,3 +21097,13 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Wachtrij voor: onder 40 (script draaide), na script 38, na extra bron 46. Marktplaats +7, 2dehands +0, Serper-stedenronde +1 (raysboutique.nl).
 - Extra bron: 20 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py`. Ronde "auto 10-12b": +8 webshops (extra_leads 607 naar 615; 6 WooCommerce, 1 Shopify, 1 JouwWeb, dus meestal geen webshopkoppeling beloven). Niet op de site nagekeken; op naam te oordelen zijn werkenmetpoppetjes.nl en zwangerinarnhem.nl mogelijk geen handelaar in tweedehands.
 - Koude-mailronde draaide (laatste start 10-12 07:41 UTC, geslaagd), geen seintje nodig.
+
+## 10-12-2026: Onboarding nieuwe klanten (ochtend, Claude, geplande taak, gedraaid ±13:45)
+- Later gestart: de klantfouten-ochtendronde crashte om ±10:05 op een netwerkfout en liet het slot staan; gewacht tot het na 4 uur verviel, niets geforceerd. Die klantfoutenronde is dus niet afgemaakt.
+- Deco & Stones (a88de325): 358 artikelen, MP actief 66, computer uit sinds 09-12 15:56 UTC (extensie 1.0.442). De fix voor "geen advertentievorm" zit nu in de Web Store (1.0.445). 2dehands niet ingelogd. Geen mail (Daniel had contact), bewaking-routine volgt.
+- tomvandenbroucke (14c93182): nog geen extensie, 0 artikelen. Tweede extensiemail verstuurd, proef tot 13-12.
+- spieddy (35e26f72): eerste plaatsing gelukt 09-12 (herplaatsing bagagedrager), nu op MP en Vinted. Mail verstuurd: dvd-collectie ook op Vinted. Een Vinted-scan wacht op zijn computer.
+- mimaradnankoyuncu (423c6af9): niets veranderd, extensie stil sinds 06-12, al twee mails. Geen mail.
+- Vrienden via een klant (48 uur): 0. Creators in venster: geen. Trechter 30 dagen: aangemeld 21 > extensie 13 > artikel 12 > geplaatst 9 (betalend 2).
+- Mails 03-12 t/m 08-12: 12, waarvan 5 echt geopend, 0 geklikt, 1 antwoord, 6 deden daarna iets.
+- Geen codewijziging.
