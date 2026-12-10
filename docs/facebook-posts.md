@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 10-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 10-12], Startende Ondernemers, Ambitieuze Ondernemers
+Onderwerp: voorraad opbouwen voor je tools koopt. Geen introductie, geen merknaam, geen link.
+
+> Iets wat ik niet had verwacht. Toen ik keek wie er bij mij echt ging betalen, hadden ze allemaal al meer dan 100 artikelen online staan. Niemand met een paar dingen uit de kast.
+>
+> Voor die tweede groep is software gewoon te vroeg denk ik. Eerst spullen, dan pas handigheidjes haha.
+>
+> Welk hulpmiddel kocht jij achteraf gezien veel te vroeg?
+
+Check: "meer dan 100 artikelen" komt uit de meting van 27-09 (lessenbank 13). Kijk of je dat cijfer zo wilt delen.
+
+## 10-12-2026, cluster FOUNDERS (EN) [KLAAR VOOR 10-12], #BuildInPublic, VibeCoders BuildInPublic
+Onderwerp: Etsy eerst afgewezen, tweede aanvraag goedgekeurd.
+
+> Etsy rejected my first API application. The second one got approved about nine days later.
+>
+> The biggest thing I changed was the description. I took the pricing line out. No idea if that was the reason, they dont really tell you haha.
+>
+> Has anyone here been rejected by a platform and got in on the second try? What did you change?
+
+Check: afwijzing 16-11, goedkeuring 25-11 op de omschrijving zonder prijszin (team-notes 25-11).
+
 ## 08-12-2026, cluster RESELLERS (NL) [KLAAR VOOR 08-12], Ebay Resellers & Thrifters, Reseller Community
 Onderwerp: Marktplaats vult bij sieraden zelf al "Zilver" in. Geen introductie, geen merknaam, geen link.
 
