@@ -1939,7 +1939,11 @@ window.CL = (() => {
     const diy = qs('input[name="shippingMethod"][value="diy"]');
     if (!diy) return true;                      // geen verzending op dit formulier (alleen ophalen)
     const veld = qs('input[name="othersPrice"]');
-    return !!(diy.checked && veld && centenUitTekst(veld.value) === cents);
+    // Sinds 09-12-2026 (Egbert, Papa's Plectrums) staat Budbee in een eigen kaart op het
+    // formulier met PostNL en DHL eronder: zelf verzenden telt pas als de rest uit staat.
+    const anderen = [...document.querySelectorAll('input[name="shippingMethod"]')]
+      .filter((x) => x !== diy && x.checked);
+    return !!(diy.checked && !anderen.length && veld && centenUitTekst(veld.value) === cents);
   }
 
   async function zetMpVerzending(item) {
@@ -1948,6 +1952,9 @@ window.CL = (() => {
     const diy = await wachtOpElement('input[name="shippingMethod"][value="diy"]', 3000);
     if (!diy) return "dit formulier heeft geen keuze voor zelf verzenden";
     if (!diy.checked) { diy.click(); await sleep(500); }
+    for (const x of document.querySelectorAll('input[name="shippingMethod"]')) {
+      if (x !== diy && x.checked) { x.click(); await sleep(300); }
+    }
     const bedrag = (cents / 100).toFixed(2).replace(".", ",");
     const veld = await wachtOpElement('input[name="othersPrice"]', 3000);
     if (veld && centenUitTekst(veld.value) !== cents) { fillInput(veld, bedrag); await sleep(400); }

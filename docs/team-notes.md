@@ -21088,3 +21088,7 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 
 ## 10-12-2026: kennisoverdracht (ochtendtaak)
 - Overdracht bijgewerkt: server dba06582, Web Store op 1.0.444, Deco & Stones wacht op haar computer. Geen nieuwe besluiten.
+
+## 10-12-2026: Egbert, Marktplaats vinkt bij een nieuwe advertentie Budbee, PostNL en DHL aan (extensie 1.0.445, nog niet in de Web Store)
+- Zijn screenshot (09-12 23:35): formulier met Budbee in een eigen kaart (nieuw sinds de meting van 29-10), PostNL en DHL aangevinkt, Zelf Verzenden leeg. Is zijn instelling `mp_zelf_verzenden_cents` opgeslagen, dan had de extensie zelf verzenden gezet of de plaatsing tegengehouden ("shipping cost" in missing); dit beeld wijst dus op een nog niet opgeslagen instelling (Save-knop, zie hierboven). NIET bewezen: zijn account is in de cloud niet te lezen.
+- Toch aangescherpt (shared.js): zelf verzenden telt pas als geen andere vervoerder meer aangevinkt staat, en `zetMpVerzending` klikt achterblijvers (Budbee) zelf uit. Echte code op een nagebouwd formulier gemeten, ook met Budbee dat aan blijft. Het echte nieuwe formulier is niet gezien.
