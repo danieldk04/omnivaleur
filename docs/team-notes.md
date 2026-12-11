@@ -21135,3 +21135,8 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Stap 2b: 326 gelukte plaatsingen bij 8 klanten, niets verdachts.
 - Stap 2c: herplaatsingen 184 met en 38 zonder eigen rubriek. 2dehands niet volledig meetbaar (HTTP 403, o.a. 09e089ec). Goudlief 628: 114, alle oud. Goudlief: 5 in Shopify verkochte artikelen staan nog online, verwijderopdrachten wachten op de computer; concept klaar. 26cf5471: 1 Shopify-tweeling samengevoegd.
 - scripts/escaleren.py: de hulpvlag doet niets meer (maakte een leeg punt).
+
+## 11-12-2026: leadgen aanvullen (Claude, geplande taak)
+- Wachtrij voor: 27. Na het script 35 (Marktplaats +7, 2dehands +0, beide Serper-rondes 0: de oude termen waren uitgeput), na extra bron 45.
+- Extra bron: 25 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py`, ronde "auto 11-12b": +15 webshops (extra_leads 615 naar 630). Niet op de site nagekeken; op naam te oordelen verkopen o.a. lampen24.nl, kroonluchters.com, dutchovenshop.nl, wijmakenbrillen.nl en kvproducts.com mogelijk (ook) nieuw, dus het tweedehands-filter laat ruis door.
+- Koude-mailronde draaide (laatste start 11-12 11:19 UTC, liep nog; die van 10-12 geslaagd), geen seintje nodig.
