@@ -21112,3 +21112,6 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Geen nieuwe fout. Haar computer staat uit sinds 09-12 15:56 (extensie 1.0.442, in de Web Store staat 1.0.445). Het systeem stuurde haar 10-12 10:02 UTC zelf de offline-mail.
 - Marktplaats actief 66; de klaargezette Mosagaat-hanger (b2373cc5) wacht op haar computer. Oude fouten ongewijzigd (Tijgerijzer punt, 2dehands niet ingelogd).
 - Gecontroleerd: geen dubbele webshop- of Marktplaats-id's, geen advertentie verwijderd of herplaatst. Gelijke titels zijn aparte producten/advertenties met eigen id.
+
+## 11-12-2026: kennisoverdracht (ochtendtaak)
+- Overdracht bijgewerkt: server 8706d25d, extensie 1.0.445. Geen nieuwe besluiten. Bewaking-bestanden van Deco & Stones staan nog ongecommit.

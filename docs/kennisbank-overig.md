@@ -6,12 +6,24 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ## -Users-danieldekoning-Downloads / project-deco-stones-proefplaatsing
 
-*09-12-2026*
+*10-12-2026*
 
-Joannine van Deco & Stones koppelt haar WooCommerce-webshop (±312 artikelen) aan Omnivaleur. Omnivaleur leest de shop in, maar plaatst pas op Marktplaats als zij zelf op Plaatsen klikt (geen honderden ongewenste of dubbele advertenties). Stand 09-12-2026: 21 actief op Marktplaats; zij zag nog niet meer advertenties, dus Daniel legde uit dat er nog niets geplaatst is en stelde een proef met één product voor (bv. de Tijgerijzer-punt). Ze is enthousiast maar overweldigd en wil nog een uitlegmoment. De 2dehands-scan faalde omdat de browser daar niet was ingelogd. Daniel wil dat artikelen direct (via id/metadata) aan het webshopproduct gekoppeld worden.
+Joannine van Deco & Stones koppelt haar WooCommerce-webshop (±312 artikelen) aan Omnivaleur. Omnivaleur leest de shop in, maar plaatst pas op Marktplaats als zij zelf op Plaatsen klikt (geen honderden ongewenste of dubbele advertenties). Stand 09-12-2026: 21 actief op Marktplaats; zij zag nog niet meer advertenties, dus Daniel legde uit dat er nog niets geplaatst is en stelde een proef met één product voor (bv. de Tijgerijzer-punt). Ze is enthousiast maar overweldigd en wil nog een uitlegmoment. De 2dehands-scan faalde omdat de browser daar niet was ingelogd. Daniel wil dat artikelen direct (via id/metadata) aan het webshopproduct gekoppeld worden. Stand 10-12-2026: extensie 1.0.444 (met de fix voor haar proefplaatsing) staat in de Chrome Web Store; de proef wacht tot Chrome op haar computer openstaat en is nog niet bevestigd geslaagd.
 
 **Why:** Eerste webshop-klant; rubriek "mineralen" ontbrak eerder bij Marktplaats.
 **How to apply:** Check bij vragen over haar account eerst `docs/routines/bewaking-deco-stones.md` en `scripts/klant_bewaken.py`; leg bij uitleg aan haar kort en in stappen uit. Zie ook [[webshop-bron-verwijderingen]].
+
+---
+
+## -Users-danieldekoning-Downloads / reference-sleutel-in-chat-roteren
+
+*10-12-2026*
+
+Daniel plakte op 27-11-2026 in een Omnivaleur-sessie een Gemini-API-sleutel in de chat (waarde hier bewust niet bewaard). Omdat hij in een transcript staat, hoort hij geroteerd te worden zodra dat kan.
+
+Op 09-12-2026 gaf Daniel ook de Etsy-sleutel in een gesprek (alleen gebruikt om te lezen, nergens opgeslagen). Ook die hoort geroteerd te worden.
+
+**How to apply:** vraag bij gelegenheid of de sleutel al vervangen is; sla sleutels nooit in geheugen op, alleen in het daarvoor bedoelde sleutelbestand buiten git.
 
 ---
 
@@ -214,16 +226,6 @@ Daniel (26-11-2026): de reageerronde reageert op Instagram te vaak op posts zond
 **Why:** reacties onder posts zonder bereik leveren weinig zichtbaarheid op.
 
 **How to apply:** meng in elke ronde posts zonder reacties en populaire posts. Zie ook [[social-video-feedback-storytime]] voor de stijl van build-in-public posts.
-
----
-
-## -Users-danieldekoning-Downloads / reference-sleutel-in-chat-roteren
-
-*27-11-2026*
-
-Daniel plakte op 27-11-2026 in een Omnivaleur-sessie een Gemini-API-sleutel in de chat (waarde hier bewust niet bewaard). Omdat hij in een transcript staat, hoort hij geroteerd te worden zodra dat kan.
-
-**How to apply:** vraag bij gelegenheid of de sleutel al vervangen is; sla sleutels nooit in geheugen op, alleen in het daarvoor bedoelde sleutelbestand buiten git.
 
 ---
 

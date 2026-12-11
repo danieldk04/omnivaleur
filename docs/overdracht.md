@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Bijgewerkt 11-12-2026 (kennisoverdracht, gedraaid ±13:25, Daniels hoofdaccount): server gemeten op commit 8706d25d (alle latere commits zijn alleen documentatie), extensie in git 1.0.445, zie onderaan 'Aanvulling 11-12'.
 Bijgewerkt 10-12-2026 (kennisoverdracht, gedraaid ±08:45, Daniels hoofdaccount): server gemeten op commit dba06582 (= HEAD), extensie 1.0.444 staat in git EN in de Web Store, zie onderaan 'Aanvulling 10-12'.
 Bijgewerkt 09-12-2026 (kennisoverdracht, gedraaid ±15:20, Daniels hoofdaccount): server gemeten op commit bb2808d3 (= laatste code, extensie 1.0.443 in git), zie onderaan 'Aanvulling 09-12'.
 Bijgewerkt 08-12-2026 (kennisoverdracht, gedraaid ±15:45, Daniels hoofdaccount): server gemeten op commit b7420c71 (laatste code 61e34d18), Web Store en dus klanten op extensie 1.0.441, zie onderaan 'Aanvulling 08-12'. Oudere kopregels staan in git.
@@ -146,7 +147,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 
 - Mailsjablonen (28-11): `docs/mailsjablonen.md` + Google Doc "Mailsjablonen" in Drive staan klaar. Ze staan ook als 9 sjablonen in Zoho Mail (via Chrome gezet, 28-11). Zie team-notes 28-11.
 
-- 22-11 ochtend (klantfouten): Marktplaats-herplaatsingen zoeken hun eigen rubriek ALLEEN bij het aanmaken (relist.py). Remt Marktplaats af tijdens de nachtelijke reeks, dan gaan ze stil met de geraden rubriek de deur uit (01:07: 33 stuks bij 1ba42900 en 31d28378, hersteld met scripts/herstel_herplaatsrubriek.py --schrijf, 4 nog zonder). Open codewerk: dezelfde opzoeking vlak voor uitgifte ook voor Marktplaats-herplaatsingen zonder mp_category (zoals jobs._zet_rubriek_van_marktplaats voor 2dehands). (Extensie-uploads van toen zijn gedaan, Web Store staat op 1.0.444, gemeten 10-12.) Op Daniels Mac staan weer 2.695 .git-bestanden dataless (iCloud): pushen ging via een verse kloon in de scratchpad.
+- 22-11 ochtend (klantfouten): Marktplaats-herplaatsingen zoeken hun eigen rubriek ALLEEN bij het aanmaken (relist.py). Remt Marktplaats af tijdens de nachtelijke reeks, dan gaan ze stil met de geraden rubriek de deur uit (01:07: 33 stuks bij 1ba42900 en 31d28378, hersteld met scripts/herstel_herplaatsrubriek.py --schrijf, 4 nog zonder). Open codewerk: dezelfde opzoeking vlak voor uitgifte ook voor Marktplaats-herplaatsingen zonder mp_category (zoals jobs._zet_rubriek_van_marktplaats voor 2dehands). (Extensie-uploads van toen zijn gedaan, Web Store staat op 1.0.445, team-notes 10-12.) Op Daniels Mac staan weer 2.695 .git-bestanden dataless (iCloud): pushen ging via een verse kloon in de scratchpad.
 
 - 20-11 avond (Esther): rubrieken spaarpotten, retro, borduren en breien/haken gebouwd en live voor Marktplaats en 2dehands; Vinted-deel zit in de extensie die nu in de Web Store staat (1.0.441). Loskoppelen van Marktplaats, 2dehands, Vinted en Facebook gebouwd (instelling kanalen_uit, uitgifte geeft niets meer). Beslissing Daniel: haar ~15 bestaande verkeerd ingedeelde artikelen omzetten? Schermknop nog niet in een echt dashboard bekeken. Details in team-notes 20-11 avond.
 
@@ -766,3 +767,11 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Bewakingstaak draait 09, 14 en 19 uur (gemeten in de geplande taken), niet elk uur. Regel in `docs/routines/schema.json` lokaal daarop gezet; die regel, `docs/routines/bewaking-deco-stones.md` (zegt nog "elk uur") en `scripts/klant_bewaken.py` staan nog ongecommit in de werkmap. [Mac] committen.
 - `nightly-dreaming-geheugen` is vannacht niet gestart (wacht op de gebruikslimiet van de app).
 - Open uit 'Aanvulling 09-12': de upload en de Chrome-verbinding zijn klaar. Nog open: [Daniel] kwartaalcheck-bottoken intrekken en bevestigingsmail Nikita versturen (beide niet gecontroleerd), [Daniel] Etsy-sleutel vernieuwen (stond 09-12 zichtbaar in een chat).
+
+## Aanvulling 11-12-2026 (kennisoverdracht, Daniels hoofdaccount)
+- Gemeten 11-12 ±13:25: health ok op commit 8706d25d, Google-sleutel 279422aa, `nieuwe_plannen_aan` false, extensie in git 1.0.445. Volgens de onboardingronde van 10-12 staat 1.0.445 ook in de Web Store (niet opnieuw gemeten).
+- Sinds 10-12 08:45: extensie 1.0.445 (Marktplaats zelf verzenden zet ook Budbee uit; het echte nieuwe formulier is niet gezien, en bij Egbert is niet bewezen dat zijn instelling is opgeslagen), leadgen 20 nieuwe zoektermen en 8 webshops erbij, nieuwe Facebook-conceptposten (10 en 11-12, Daniel plaatst zelf).
+- Klanten (onboarding 10-12): proef van tomvandenbroucke loopt tot 13-12 (nog geen extensie), proef van Deco & Stones tot 15-12 (haar computer stond bij 10-12 14:07 nog uit, hanger b2373cc5 wacht daarop). spieddy plaatst, mimaradnankoyuncu stil.
+- De klantfouten-ochtendronde van 10-12 crashte ±10:05 op een netwerkfout en is niet afgemaakt. De ochtendtaken van 11-12 startten pas ±12:19; bij deze meting stond er nog geen notitie van klantfouten of onboarding. Vijf taken wachtten op de gebruikslimiet van de app (nightly-dreaming, leadgen-aanvullen, affiliate, social-dagbericht, bewaking Deco & Stones).
+- Nog altijd alleen op deze Mac (niet in git, de andere ontwikkelaar ziet ze niet): `docs/routines/bewaking-deco-stones.md`, `scripts/klant_bewaken.py`, de regel in `docs/routines/schema.json`, en lopend social-videowerk. [Mac] de eigen sessie commit ze.
+- Bijlagen gelijkgetrokken: `social/lessen.md` en `voorbeelden.md`; alle taakbestanden en LaunchAgents waren al gelijk. Sleutel- en adresscan zonder treffers.

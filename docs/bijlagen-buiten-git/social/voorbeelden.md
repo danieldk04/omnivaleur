@@ -12,3 +12,7 @@
 ## 08-12-2026
 - IG: vraag over iets concreets uit de video (prelovedvibesbyc) gaf een antwoord van de maker; kringloop-reactie (eline_westervaarder) 1 like en hartje van de maker. Beide waren vroeg en bovenaan.
 - IG vinted verpakkingsreel (23 u, top 118 tot 181 likes): niet haalbaar, overgeslagen.
+
+## 10-12-2026
+- IG-meting: vragen over iets concreets in de post gaven 4 van de 4 keer een antwoord van de maker (bomacollectibles, vint.home, eline_westervaarder, prelovedvibesbyc).
+- IG vinted kluisjesreel (83 likes, 39 reacties, 19 u): top was 4 likes, dus haalbaar; onze reactie met keuzevraag stond na plaatsen bovenaan in eigen weergave.
