@@ -6153,6 +6153,44 @@ def _verwijdering_openbaar_bewezen(job: dict, fout) -> bool:
         return False
 
 
+_OVERZICHT_LEEG_PAGINA_STORING = re.compile(
+    r"Couldn't read your .* listings overview.*Advert page: (?:HTTP 5\d\d|HTTP 4(?:03|29)|no answer)",
+    re.I | re.S)
+
+
+def _verwijdering_nooit_online_maar_pagina_weg(job: dict, fout) -> bool:
+    """Overzicht leeg, eigen pagina van de advertentie gaf een storing: is hij openbaar weg?
+
+    WAAROM (11-12-2026, De Juiste Toon, rendiervacht Rh1). Het product was uit zijn
+    webshop gehaald, de verwijdering van de 2dehands-advertentie mislukte met
+    "Couldn't read your 2dehands listings overview ... Advert page: HTTP 500", en
+    daarna bleef hij staan: elke 20 uur dezelfde fout. De openbare pagina
+    (https://www.2dehands.be/m2414173792) gaf al die tijd 410. In de ingelogde
+    sessie gaf de pagina een storing, en de extensie neemt dan terecht niets aan.
+
+    Alleen deze vorm: een verwijdering, met een advertentienummer, waarvan de
+    extensie het overzicht niet kon lezen en op de eigen pagina niets bewezen
+    kreeg. Dan kijkt de server anoniem op de openbare pagina. Alleen 404/410 is
+    bewijs (200 = staat er nog, 403/429/5xx = niets bewezen).
+    """
+    if not job or job.get("action") != "delete":
+        return False
+    site = {"marktplaats": "www.marktplaats.nl", "2dehands": "www.2dehands.be"}.get(job.get("platform"))
+    m = re.fullmatch(r"m\d+", str((job.get("payload") or {}).get("platform_listing_id") or "").strip().lower())
+    if not site or not m or not _OVERZICHT_LEEG_PAGINA_STORING.search(str(fout or "")):
+        return False
+    try:
+        import httpx
+        from backend.services.mp_enrich import UA
+        r = httpx.get(f"https://{site}/{m.group(0)}",
+                      headers={"User-Agent": UA, "Accept": "text/html"},
+                      timeout=8, follow_redirects=True)
+        return r.status_code in (404, 410)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("%s %s niet na te kijken: %s", site, m.group(0), e)
+        return False
+
+
 def _kanaal_bevestigde_verwijdering(job: dict) -> bool:
     """Zegt de diagnostiek van deze mislukte verwijdering dat het kanaal zelf 404/410 gaf?
 
@@ -7213,6 +7251,26 @@ def fail_job(job_id: str, body: dict, user_id: str = Depends(get_current_user)):
         }).eq("id", job_id).eq("user_id", user_id))
         logger.info("job %s: verwijdering meldde een fout zonder antwoord van het kanaal, "
                     "maar de openbare pagina is weg; afgerond als gelukt", job_id)
+        return {"ok": True, "completed": True, "reason": "public_page_gone"}
+
+    # Zelfde bewijs, andere vorm: overzicht leeg en de eigen pagina gaf een storing,
+    # terwijl de openbare pagina 404/410 geeft. Hier moet de rij ook echt op
+    # "delisted", anders blijft de advertentie als actief in het dashboard staan en
+    # probeert het weghalen na 20 uur opnieuw. Verkopen blijven een eindpunt.
+    if job and _verwijdering_nooit_online_maar_pagina_weg(job, (body or {}).get("error")):
+        execute_with_retry(db.table("jobs").update({
+            "status": "done",
+            "result": {"note": "already_absent",
+                       "correctie": "De openbare pagina van het kanaal gaf 404/410; de extensie kreeg een storing.",
+                       "oorspronkelijke_fout": (body or {}).get("error")},
+            "done_at": datetime.now(timezone.utc).isoformat(),
+        }).eq("id", job_id).eq("user_id", user_id))
+        for rij in _verwijderdoelen(db, job):
+            if rij.get("status") in ("sold", "sold_unconfirmed"):
+                continue
+            execute_with_retry(db.table("listings").update({"status": "delisted"}).eq("id", rij["id"]))
+        logger.info("job %s: overzicht leeg en eigen pagina in storing, maar de openbare pagina is weg; "
+                    "afgerond als gelukt", job_id)
         return {"ok": True, "completed": True, "reason": "public_page_gone"}
 
     # Een scan die door een verouderde kopie van de extensie is opgepakt telt
