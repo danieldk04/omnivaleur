@@ -21126,3 +21126,12 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Fout: 6 artikelen staan dubbel op Marktplaats (twee advertentienummers per artikel, geplaatst 12:28-12:31). De eerste opdracht (11:44-11:53) bleef openstaan, ±11:56-11:58 kwam er een tweede opdracht bij, en beide plaatsten. Afgeleid, niet gezien: de eerste was toen al als mislukt gemeld (5 minuten zonder voortgang), anders had publiceren die opdracht hergebruikt. Waarom de tabbladen een halfuur wachtten is niet bekend. Code niet aangepast.
 - Niets verwijderd. Wacht op haar akkoord; concept in data/schrijfstijl/deco-stones-dubbel.md (alleen op Daniels Mac), melding deco-stones-dubbel-1112.
 - Ook gezien: 2dehands rekent geld voor "Wonen overige huis en inrichting" (niets geplaatst, niets betaald via ons); zoekertjes zonder vraagprijs mislukten op 2dehands (keuzelijst "Zie omschrijving" ontbreekt). De 94x "geen advertentievorm" van 10-12 is vandaag niet meer voorgekomen.
+
+## 11-12-2026: Dagelijkse klantfouten (ochtendronde, gedraaid ±08:45 tot 13:00, Claude)
+- Stap 2: 21 foutsoorten in 24 uur, alle 12 open beoordeeld (11 klant-eigen, 1 onbekend: 2dehands "Zie omschrijving"), 0 serverfouten.
+- Deco & Stones: 95 mislukte Marktplaats-plaatsingen op 10-12 14:00 tot 18:25 UTC ("geen advertentievorm") en 6 op 2dehands. Op 11-12 slagen dezelfde rubrieken; oorzaak niet vastgesteld. 16 artikelen uit die reeks staan nog niet op Marktplaats; niet opnieuw klaargezet (geen akkoord).
+- Deco & Stones, 2dehands: 7 zoekertjes die als "Zie omschrijving" verstuurd zijn tonen een bedrag (9,95 tot 14,50) dat nergens in onze gegevens staat. Marktplaats toont wel "Zie omschrijving". Vermoedelijk zelf ingevuld, niet bewezen.
+- Dubbele plaatsingen (melding deco-stones-dubbel-1112): job 1 hing ruim 30 minuten, job 2 kwam erbij, beide plaatsten. Aparte taak voorgesteld.
+- Stap 2b: 326 gelukte plaatsingen bij 8 klanten, niets verdachts.
+- Stap 2c: herplaatsingen 184 met en 38 zonder eigen rubriek. 2dehands niet volledig meetbaar (HTTP 403, o.a. 09e089ec). Goudlief 628: 114, alle oud. Goudlief: 5 in Shopify verkochte artikelen staan nog online, verwijderopdrachten wachten op de computer; concept klaar. 26cf5471: 1 Shopify-tweeling samengevoegd.
+- scripts/escaleren.py: de hulpvlag doet niets meer (maakte een leeg punt).

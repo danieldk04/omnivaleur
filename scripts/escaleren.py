@@ -823,7 +823,8 @@ def koppel() -> str:
 
 # ------------------------------------------------------------------ opdrachtregel
 def main(argv: list[str]) -> int:
-    if len(argv) < 2:
+    # De hulpvlag mag nooit iets doen: "melden -h" maakte een leeg punt in de wachtrij (11-12).
+    if len(argv) < 2 or "-h" in argv[2:] or "--help" in argv[2:]:
         print(__doc__)
         return 2
     c, rest = argv[1], argv[2:]

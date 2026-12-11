@@ -776,3 +776,6 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Platformcontrole 11-12 gedraaid: geen afwijking op Vinted, Marktplaats en 2dehands. De proefloader vult Merk nu met de echte code (c20c2828); eerdere uitslagen "brand NIET gelukt" waren van de proef.
 - Nog altijd alleen op deze Mac (niet in git, de andere ontwikkelaar ziet ze niet): `docs/routines/bewaking-deco-stones.md`, `scripts/klant_bewaken.py`, de regel in `docs/routines/schema.json`, en lopend social-videowerk. [Mac] de eigen sessie commit ze.
 - Bijlagen gelijkgetrokken: `social/lessen.md` en `voorbeelden.md`; alle taakbestanden en LaunchAgents waren al gelijk. Sleutel- en adresscan zonder treffers.
+
+## 11-12-2026: klantfoutenronde
+- Open: dubbele plaatsingen als een tabblad lang hangt (Deco & Stones), en wacht op akkoord van de klant voor het weghalen. Details in team-notes van 11-12.
