@@ -21124,5 +21124,5 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 ## 11-12-2026: bewaking Deco & Stones, ronde 12:35 (Claude)
 - Ze is actief (extensie 1.0.445): 131 advertenties actief op Marktplaats, 116 op 2dehands. Plaatsingen vanaf ±13:00 liepen vlot.
 - Fout: 6 artikelen staan dubbel op Marktplaats (twee advertentienummers per artikel, geplaatst 12:28-12:31). De eerste opdracht (11:44-11:53) bleef openstaan, ±11:56-11:58 kwam er een tweede opdracht bij, en beide plaatsten. Afgeleid, niet gezien: de eerste was toen al als mislukt gemeld (5 minuten zonder voortgang), anders had publiceren die opdracht hergebruikt. Waarom de tabbladen een halfuur wachtten is niet bekend. Code niet aangepast.
-- Niets verwijderd. Wacht op haar akkoord; concept in data/concepten/deco-stones-dubbel.md (alleen op Daniels Mac), melding deco-stones-dubbel-1112.
+- Niets verwijderd. Wacht op haar akkoord; concept in data/schrijfstijl/deco-stones-dubbel.md (alleen op Daniels Mac), melding deco-stones-dubbel-1112.
 - Ook gezien: 2dehands rekent geld voor "Wonen overige huis en inrichting" (niets geplaatst, niets betaald via ons); zoekertjes zonder vraagprijs mislukten op 2dehands (keuzelijst "Zie omschrijving" ontbreekt). De 94x "geen advertentievorm" van 10-12 is vandaag niet meer voorgekomen.
