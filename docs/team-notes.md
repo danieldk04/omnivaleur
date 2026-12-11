@@ -21140,3 +21140,10 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Wachtrij voor: 27. Na het script 35 (Marktplaats +7, 2dehands +0, beide Serper-rondes 0: de oude termen waren uitgeput), na extra bron 45.
 - Extra bron: 25 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py`, ronde "auto 11-12b": +15 webshops (extra_leads 615 naar 630). Niet op de site nagekeken; op naam te oordelen verkopen o.a. lampen24.nl, kroonluchters.com, dutchovenshop.nl, wijmakenbrillen.nl en kvproducts.com mogelijk (ook) nieuw, dus het tweedehands-filter laat ruis door.
 - Koude-mailronde draaide (laatste start 11-12 11:19 UTC, liep nog; die van 10-12 geslaagd), geen seintje nodig.
+
+## 11-12-2026: de 6 dubbele Marktplaats-advertenties van Deco & Stones, oorzaak en reparatie (Claude)
+- Oorzaak: de eerste plaatsingen (geclaimd 09:44-09:56 UTC) meldde het invulscript zelf als mislukt, waarna de ingevulde tabbladen openbleven "om af te maken". Ze publiceerde opnieuw (09:56), kreeg een tweede stel tabbladen, en beide stellen zijn tussen 10:28 en 10:31 verstuurd, 8 s na elkaar in omgekeerde volgorde (afgeleid: met de hand doorgeklikt). Bewijs: op één kanaal werd om de 90 s opnieuw geclaimd, wat niet kan zolang de vorige "claimed" is; _recover_stale_claims grijpt pas na 5 minuten. Welke formulierfout het was is niet meer te zien (afmelden overschrijft de fout).
+- Reparatie: extensie 1.0.446 sluit bij een nieuwe plaatsing het oude formulier van hetzelfde artikel en kanaal (`sluitVervangenTabbladen`, alleen als het nog op een plaatsformulier staat). Server: komt een oude poging alsnog binnen als geplaatst, dan vervalt de nog wachtende tweede (`_annuleer_herkansingen`). Proef: tests/test_oud_tabblad_geen_dubbele.py.
+- Een controle vlak voor het klikken op Plaatsen is niet gebouwd: hier klikte een mens, niet de extensie.
+- 1.0.446 moet nog naar de Web Store. Tot die tijd kan het bij haar opnieuw gebeuren als ze een mislukt tabblad openlaat en opnieuw publiceert.
+- Aan haar advertenties is niets veranderd; het verwijderen van de 6 dubbele wacht op haar ja.

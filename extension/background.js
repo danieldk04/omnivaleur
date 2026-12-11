@@ -3342,6 +3342,38 @@ async function siteToegangOntbreekt(platform, payload) {
   }
 }
 
+// EEN OUD TABBLAD VAN HETZELFDE ARTIKEL MOET DICHT (11-12-2026, Deco & Stones).
+//
+// Mislukt een plaatsing, dan laten we het ingevulde tabblad open zodat de
+// verkoper hem kan afmaken. Publiceerde die daarna opnieuw, dan stond er een
+// tweede tabblad naast, en wie ze allebei afmaakt (of de tweede vanzelf laat
+// lopen) heeft het artikel dubbel online: zes keer op Marktplaats. De nieuwe
+// opdracht vervangt de oude, dus gaat het oude formulier dicht voor het nieuwe
+// opengaat. Alleen een tabblad dat nog op een plaatsformulier staat: staat het
+// ergens anders, dan is het van de verkoper en vergeten we alleen onze notitie.
+const PLAATSFORMULIER = /\/plaats\/|\/syi\b|\/items\/new\b|\/marketplace\/(?:[^/?#]+\/)*create\//i;
+
+async function sluitVervangenTabbladen(job) {
+  if (job.action !== "create" || !job.item_id) return;
+  let alles;
+  try { alles = await chrome.storage.local.get(null); } catch (_) { return; }
+  for (const [key, meta] of Object.entries(alles)) {
+    if (!key.startsWith("jobtab_") || !meta) continue;
+    if (meta.item_id !== job.item_id || meta.platform !== job.platform
+        || (meta.action || "create") !== "create") continue;
+    const tabId = Number(key.slice("jobtab_".length));
+    // Eerst vergeten, dan pas sluiten: anders meldt tabs.onRemoved de oude
+    // opdracht alsnog af en raakt dat de advertentie van de nieuwe.
+    await chrome.storage.local.remove(key);
+    clearJobWatchdog(tabId);
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (tab && PLAATSFORMULIER.test(tab.url || tab.pendingUrl || "")) {
+      console.log(`[Omnivaleur] Oud formulier van job ${meta.jobId} (${meta.platform}) gesloten: job ${job.id} vervangt hem.`);
+      sluitWerkTabblad(tabId);
+    }
+  }
+}
+
 async function processJob(job, serverUrl) {
   const headers = await getAuthHeaders();
   // Claim job first
@@ -3470,6 +3502,7 @@ async function processJob(job, serverUrl) {
   // werk in één aanvraag aan de site zelf en merkt van een trage klok niets, dus
   // dat blijft zonder koppeling en dus zonder Chrome's gele balk.
   const klokVast = SCHRIJVENDE_ACTIES.has(job.action);
+  await sluitVervangenTabbladen(job).catch((e) => console.warn("[Omnivaleur] Oud tabblad sluiten mislukt:", e));
   openWorkerTab(url, (tab) => {
     if (!tab) {
       reportError(job.id, serverUrl, "tabs.create failed: could not open a tab");

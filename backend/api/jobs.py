@@ -4467,6 +4467,31 @@ def report_job_progress(job_id: str, body: dict, user_id: str = Depends(get_curr
 FB_EIGEN_ADVERTENTIES = "https://www.facebook.com/marketplace/you/selling"
 
 
+def _annuleer_herkansingen(db, job: dict) -> int:
+    """Staat het artikel online, dan vervalt een nog wachtende tweede poging.
+
+    11-12-2026 (Deco & Stones): een mislukte plaatsing laat een ingevuld tabblad
+    open. Wie opnieuw publiceert en daarna dat oude tabblad zelf afmaakt, had een
+    opdracht in de rij die hetzelfde artikel nog eens zou plaatsen. Een geplande
+    herplaatsing (scheduled_for) blijft staan: die hoort bij een verwijdering.
+    """
+    if not job.get("item_id"):
+        return 0
+    wachtend = (db.table("jobs").select("id,scheduled_for")
+                .eq("user_id", job["user_id"]).eq("item_id", job["item_id"])
+                .eq("platform", job["platform"]).eq("action", "create")
+                .eq("status", "pending").execute().data or [])
+    ids = [j["id"] for j in wachtend if j["id"] != job["id"] and not j.get("scheduled_for")]
+    if ids:
+        db.table("jobs").update({
+            "status": "cancelled",
+            "result": {"cancelled": "already_listed_by_earlier_attempt"},
+            "done_at": datetime.now(timezone.utc).isoformat(),
+        }).in_("id", ids).eq("status", "pending").execute()
+        logger.info("job %s geplaatst; %d wachtende tweede poging(en) vervallen", job["id"], len(ids))
+    return len(ids)
+
+
 async def _rond_publicatie_af(db, job: dict, body: dict) -> None:
     """Schrijf het resultaat van een geslaagde publicatie naar `listings`.
 
@@ -4905,6 +4930,7 @@ async def complete_job(job_id: str, body: dict, user_id: str = Depends(get_curre
 
     if job["action"] == "create":
         await _rond_publicatie_af(db, job, body)
+        await naast_de_lus(lambda: _annuleer_herkansingen(db, job))
         await naast_de_lus(lambda: _verzending_alsnog_bijwerken(db, job, body))
 
     elif job["action"] == "delete":  # noqa: SIM114
