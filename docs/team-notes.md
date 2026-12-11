@@ -21170,3 +21170,8 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 ## 11-12-2026: Deco & Stones, meting 13:30 en afspraak over bellen
 - Daniel: bellen met Joannine is qua tijd geen optie; hulp gaat via berichtjes.
 - Gemeten (scan 13:26): 80 van onze plaatsingen van vandaag zichtbaar met juiste prijs, 8 van na de scan; alle 552 eigen advertenties online. Nog 6 artikelen dubbel (de extra Kyaniet en Aquaprase zijn weg).
+
+## 11-12-2026: Deco & Stones, 2dehands-prijsfout opgelost: lijst heet nu "Prijsklasse" (Claude, extensie 1.0.447)
+- Oorzaak, op het echte formulier nagemeten: 2dehands hernoemde de prijskeuzelijst naar `Dropdown-prijsklasse` (label "Prijsklasse"). De extensie zocht alleen Prijstype/Advertentievorm. Het prijsveld bestaat alleen bij "Vraagprijs"; stond het formulier op iets anders, dan kon de extensie het niet terugzetten. Dat verklaart ook de ontbrekende "Zie omschrijving" van die ochtend. Waarom haar formulier rond 12:50-13:07 van Vraagprijs afweek is niet gezien (afgeleid: 2dehands onthoudt de vorige keuze). Marktplaats heet nog "Prijstype".
+- Reparatie: `prijsvormLijst()` in shared.js. Nagemeten met de gerepareerde code op 2dehands 895/1387: van "Zie omschrijving" naar Vraagprijs, 34,50 ingevuld, niets geplaatst. 1.0.447 (met ook de dubbele-tabbladenfix van 1.0.446) moet naar de Web Store; haar zoekertjes slagen pas daarna, of zodra ze zelf een keer met "Vraagprijs" plaatst (niet bewezen).
+- Rubriek Mineralen en Fossielen: niet opnieuw aangezet. De 3 Marktplaats-plaatsingen die daar "geen advertentievorm gekozen" gaven (12:08-12:13 UTC) staan later toch als geplaatst, prijs stond ingevuld. Marktplaats weigerde bij het nameten het formulier te tonen ("deze pagina kan niet getoond worden"), dus niet nagemeten.

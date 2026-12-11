@@ -782,3 +782,6 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## 11-12-2026: dubbele plaatsingen na een mislukt tabblad gerepareerd
 - Server live (9b61d196); extensie 1.0.446 staat in git, de zip staat in ~/Documents/omnivaleur/dist. [Daniel] uploaden in de Web Store. Weghalen van de 6 dubbele bij Deco & Stones wacht nog op haar akkoord. Details in team-notes 11-12.
+
+## 11-12-2026: 2dehands-prijsfout opgelost (extensie 1.0.447)
+- 2dehands noemt de prijskeuzelijst nu "Prijsklasse"; de extensie vond hem niet. Gerepareerd en op het echte formulier nagemeten. [Daniel] 1.0.447 uploaden in de Web Store (vervangt 1.0.446). Tot dan mislukken haar 2dehands-zoekertjes zodra het formulier niet op "Vraagprijs" start. Details in team-notes 11-12.
