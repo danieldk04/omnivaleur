@@ -2985,13 +2985,29 @@ window.CL = (() => {
     // pagina, maar niet in de staat waarop het formulier zijn oordeel baseert.
     // Zonder die keuze doet de plaatsknop niets, zonder klacht en zonder rood
     // veld. Nog een keer echt klikken kan geen kwaad: het is dezelfde keuze.
-    const gratisGekozen = await new Promise((res) => {
+    //
+    // WACHTEN TOT DIE KEUZE ER STAAT (11-12-2026, Deco & Stones).
+    // Drie zoekertjes in Kettinghangers bleven onderaan hangen bij "Plaats je
+    // gratis advertentie" met "Free option: knop niet gevonden" en "Je hebt geen
+    // advertentievorm gekozen". De opdrachten ervoor en erna, in dezelfde rubriek
+    // en dezelfde minuut, lukten wel: het blok "Hoe wil je adverteren?" was op dat
+    // moment gewoon nog niet getekend, en we klikten één keer en gingen door.
+    // Nu kijken we tot 15 seconden of hij er komt en klikken pas dan; staat hij er
+    // daarna nog niet (betalende rubriek), dan gaat het zoals eerst.
+    const gratisKnop = '[data-testid="bundle-option-FREE"]';
+    for (let i = 0; i < 30 && !qs(gratisKnop); i++) await sleep(500);
+    const klikGratis = () => new Promise((res) => {
       try {
         chrome.runtime.sendMessage(
-          { type: "KLIK_ECHT", selector: '[data-testid="bundle-option-FREE"]' },
+          { type: "KLIK_ECHT", selector: gratisKnop },
           (r) => res(r || "geen antwoord"));
       } catch (_) { res("niet bereikbaar"); }
     });
+    let gratisGekozen = await klikGratis();
+    for (let i = 0; i < 3 && /niet gevonden/i.test(String(gratisGekozen)) && qs(gratisKnop); i++) {
+      await sleep(700);
+      gratisGekozen = await klikGratis();
+    }
     clog(`gratis-keuze: ${gratisGekozen}`);
     _laatsteGratisKlik = gratisGekozen;
     await sleep(400);
