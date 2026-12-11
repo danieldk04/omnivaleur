@@ -21147,3 +21147,11 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Een controle vlak voor het klikken op Plaatsen is niet gebouwd: hier klikte een mens, niet de extensie.
 - 1.0.446 moet nog naar de Web Store. Tot die tijd kan het bij haar opnieuw gebeuren als ze een mislukt tabblad openlaat en opnieuw publiceert.
 - Aan haar advertenties is niets veranderd; het verwijderen van de 6 dubbele wacht op haar ja.
+
+## 11-12-2026: Onboarding nieuwe klanten (ochtend, Claude, geplande taak, gedraaid ±12:50 na het slot van de klantfoutenronde)
+- tfezza85 (3d83a7f5, NIEUW, aangemeld 12:20 na drie koude mails): extensie 1.0.445, scans gelukt (MP 69, Vinted 356 online), 10 artikelen geïmporteerd. Welkomstmail verstuurd.
+- vanmunsterenkai (8395ab84): scans mislukt, niet ingelogd op Marktplaats en Vinted. Het mailtje dat vanochtend alleen klaarstond nu verstuurd (zonder de afmeldzin).
+- Deco & Stones (a88de325): actief, 145 MP en 117 2dehands live. Fouten zijn vandaag al door klantfouten en bewaking behandeld; Daniel heeft contact, geen mail.
+- tomvandenbroucke en spieddy: mail van 10-12 binnen 44 uur, geen mail. mimaradnankoyuncu: niets veranderd, proef loopt af 12-12, geen mail.
+- Vrienden via een klant: 0. Creators in venster: geen. Trechter 30 dagen: aangemeld 22 > extensie 14 > artikel 11 > geplaatst 9 (betalend 2).
+- Mailrapport vóór deze ronde: 12 mails, 4 echt geopend, 0 geklikt, 1 antwoord, 4 deden daarna iets. Geen codewijziging.
