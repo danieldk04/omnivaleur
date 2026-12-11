@@ -1212,7 +1212,7 @@
       "pillar": "B",
       "format": "money_rules",
       "slug": "do-you-owe-tax-on-marktplaats-and-vinted-sales-in-belgium-dac7-rules-2024",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "belasting-op-marktplaats-en-vinted-verkopen-in-belgi-dac7-regels-2024",
       "priority": 130
     },
@@ -2493,6 +2493,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-to-list-boots-on-marktplaats-pricing-and-shipping-guide",
       "published_at": "2026-12-09T23:00:46.008950+00:00"
+    },
+    {
+      "keyword": "do you owe tax on Marktplaats and Vinted sales in Belgium: DAC7 rules 2024",
+      "slug": "do-you-owe-tax-on-marktplaats-and-vinted-sales-in-belgium-dac7-rules-2024",
+      "region": "nl",
+      "pillar": "B",
+      "format": "money_rules",
+      "action": "created",
+      "url_path": "/reseller-tools/do-you-owe-tax-on-marktplaats-and-vinted-sales-in-belgium-dac7-rules-2024",
+      "published_at": "2026-12-11T00:57:31.289771+00:00"
     }
   ]
 }
