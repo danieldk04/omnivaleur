@@ -21163,5 +21163,6 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 
 ## 11-12-2026: Deco & Stones, vaste rubriek Mineralen en Fossielen geprobeerd en teruggedraaid
 - Haar klacht over de rubriek klopt: haar eigen 552 advertenties staan in Mineralen en Fossielen (422) en Edelstenen (128), onze webshopplaatsingen in Antiek, Kunst, Kettinghangers en Overige Huis en Inrichting.
-- Geprobeerd (±14:00-14:15): nieuwe plaatsingen naar 895/1387 via `mp_category` (b3e0bfde). Meteen mis: op 2dehands "asking price did not end up on the form" (±9 stuks), op Marktplaats "geen advertentievorm gekozen" (type=Mineraal wel gezet). Teruggedraaid.
-- Les: plaatsen op 895/1387 zonder bestaande advertentie als voorbeeld werkt nog niet in de extensie. Eerst dat formulier op beide sites echt nameten (prijs en prijsvorm), dan pas weer aanzetten. De 2dehands-successen van die ochtend zeggen niets over dit pad.
+- Geprobeerd (±13:00-13:16): nieuwe plaatsingen naar 895/1387 via `mp_category` (b3e0bfde). Teruggedraaid omdat de eerste plaatsingen mislukten.
+- Nameting daarna: de 2dehands-fout "asking price did not end up on the form" zit in ALLE rubrieken (ook 1500 en ook na het terugdraaien), 27x vanaf 13:07, alleen bij haar. Laatste geslaagde 2dehands-plaatsing 12:50. Oorzaak onbekend; het formulier bij haar is niet gezien. De rubriekfix is dus niet bewezen de oorzaak. Marktplaats liep door (71 geslaagd op 11-12).
+- Voor een nieuwe poging met de rubriek: eerst een proefplaatsing in 895/1387 op Marktplaats nameten.
