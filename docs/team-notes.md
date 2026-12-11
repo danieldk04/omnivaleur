@@ -21166,3 +21166,7 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Geprobeerd (±13:00-13:16): nieuwe plaatsingen naar 895/1387 via `mp_category` (b3e0bfde). Teruggedraaid omdat de eerste plaatsingen mislukten.
 - Nameting daarna: de 2dehands-fout "asking price did not end up on the form" zit in ALLE rubrieken (ook 1500 en ook na het terugdraaien), 27x vanaf 13:07, alleen bij haar. Laatste geslaagde 2dehands-plaatsing 12:50. Oorzaak onbekend; het formulier bij haar is niet gezien. De rubriekfix is dus niet bewezen de oorzaak. Marktplaats liep door (71 geslaagd op 11-12).
 - Voor een nieuwe poging met de rubriek: eerst een proefplaatsing in 895/1387 op Marktplaats nameten.
+
+## 11-12-2026: Deco & Stones, meting 13:30 en afspraak over bellen
+- Daniel: bellen met Joannine is qua tijd geen optie; hulp gaat via berichtjes.
+- Gemeten (scan 13:26): 80 van onze plaatsingen van vandaag zichtbaar met juiste prijs, 8 van na de scan; alle 552 eigen advertenties online. Nog 6 artikelen dubbel (de extra Kyaniet en Aquaprase zijn weg).
