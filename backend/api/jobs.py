@@ -5,6 +5,7 @@ from backend.services.light import neem_plaatsing_terug_boven_limiet
 from backend.api.deps import get_current_user, require_active_subscription
 from backend.api.imports import _backfill_item_from_candidate
 from backend.services.crosslist import handle_item_sold, BEWIJS_KANAAL_ZEGT_VERKOCHT
+from backend.services.verkoopdatum import als_datum
 from backend.services.kleur import normaliseer_kleur, canonieke_kleur
 from datetime import datetime, timezone, timedelta
 from types import SimpleNamespace
@@ -5227,6 +5228,68 @@ def _te_jong_om_weg_te_zijn(listing: dict, nu: datetime) -> bool:
     return nu - t < VERDWIJN_JONGER_DAN
 
 
+# ── VERKOCHT, MAAR NOG TE KOOP IN DE KAST (11-12-2026, De Juiste Toon) ──────
+# Boekt een verkoper een artikel als verkocht "op Vinted" terwijl het in de winkel
+# of op de markt is verkocht, dan sloot die verkocht-rij Vinted af (zie
+# _kanaal_afgesloten) en bleef de advertentie voorgoed te koop. Gemeten bij hem:
+# 47 stuks. Vinted sluit een daar verkochte advertentie zelf (is_closed), dus een
+# OPEN advertentie met een verkocht-rij is niet daar verkocht en moet weg.
+# Alleen voor verkopen vanaf de ingangsdatum: wat al langer zo staat, weghalen we
+# niet zonder dat de verkoper het zegt.
+VERKOCHT_AFHALEN_VANAF = datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc)
+VERKOCHT_OPEN_GEDULD = timedelta(hours=6)     # Vinted mag achterlopen
+VERKOCHT_OPEN_PER_SCAN = 15
+
+
+async def _haal_verkochte_open_advertenties_weg(db, user_id: str, scraped: list[dict],
+                                                item_ids: list[str],
+                                                vanaf: datetime = VERKOCHT_AFHALEN_VANAF) -> int:
+    open_ids = {str(r["platform_listing_id"]) for r in scraped
+                if r.get("platform_listing_id") is not None and not r.get("is_closed")
+                and not r.get("is_draft") and not r.get("is_hidden")}
+    if not open_ids or not item_ids:
+        return 0
+    rijen = await naast_de_lus(lambda: fetch_all_in(
+        lambda: db.table("listings")
+        .select("id,item_id,platform_listing_id,platform_listing_url,status,sold_at")
+        .eq("platform", "vinted"), "item_id", item_ids))
+    nog_te_koop = {str(r.get("platform_listing_id")) for r in rijen
+                   if r.get("status") in ("active", "relisting", "pending", "sold_unconfirmed")}
+    nu = datetime.now(timezone.utc)
+    sinds = (nu - timedelta(hours=20)).isoformat()
+    klaar = 0
+    for r in rijen:
+        pid = str(r.get("platform_listing_id") or "")
+        if r.get("status") != "sold" or pid not in open_ids or pid in nog_te_koop:
+            continue
+        verkocht = als_datum(r.get("sold_at"))
+        if not verkocht or verkocht < vanaf or nu - verkocht < VERKOCHT_OPEN_GEDULD:
+            continue
+        eerder = ((await naast_de_lus(lambda i=r["item_id"]: db.table("jobs")
+                   .select("status,payload,created_at").eq("user_id", user_id).eq("item_id", i)
+                   .eq("platform", "vinted").eq("action", "delete").execute())).data or [])
+        if any((j.get("payload") or {}).get("platform_listing_id") == r["platform_listing_id"]
+               and (j.get("status") in ("pending", "claimed") or str(j.get("created_at")) >= sinds)
+               for j in eerder):
+            continue
+        item = ((await naast_de_lus(lambda i=r["item_id"]: db.table("items").select("*")
+                 .eq("id", i).limit(1).execute())).data or [None])[0]
+        if not item:
+            continue
+        payload = {**item, "platform_listing_id": r["platform_listing_id"],
+                   "platform_listing_url": r.get("platform_listing_url")}
+        await naast_de_lus(lambda i=r["item_id"], p=payload: db.table("jobs").insert({
+            "user_id": user_id, "item_id": i, "platform": "vinted",
+            "action": "delete", "status": "pending", "payload": p}).execute())
+        klaar += 1
+        if klaar >= VERKOCHT_OPEN_PER_SCAN:
+            break
+    if klaar:
+        logger.info("[sold] %s: %d verkochte artikelen stonden nog open op Vinted, "
+                    "verwijderen klaargezet", user_id, klaar)
+    return klaar
+
+
 async def _reconcile_vinted_sales(db, job, scraped: list[dict], scan_meta: dict | None = None):
     """
     Vinted has no webhook and (deliberately, after a past incident with a stale
@@ -5315,6 +5378,11 @@ async def _reconcile_vinted_sales(db, job, scraped: list[dict], scan_meta: dict 
             own_title_counts[key] = own_title_counts.get(key, 0) + 1
     if not item_ids:
         return
+
+    try:
+        await _haal_verkochte_open_advertenties_weg(db, job["user_id"], scraped, item_ids)
+    except Exception as e:  # noqa: BLE001 — mag de verkoopcontrole niet tegenhouden
+        logger.warning("[sold] verkocht-maar-open niet nagelopen voor %s: %s", job["user_id"], e)
 
     # Plaatselijke import: listings.py leunt op dit bestand, dus bovenaan zou
     # dit een kringetje worden (zelfde reden als bij 'verdwenen_te_jong').
