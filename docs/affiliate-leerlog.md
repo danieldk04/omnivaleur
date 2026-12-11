@@ -5,12 +5,17 @@ mailadressen of echte namen hier: alleen handles zonder adres, varianten en uitk
 elke eerste run van de dag. Startdatum 30-11-2026.
 
 ## Wat werkt (bijwerken, nieuwste bovenaan)
+- Week 2 (tot 11-12, steekproef klein): ja's komen vooral via DM bij kleine verkopers. De mails aan webshops van 07-12 t/m 10-12 (onderwerp B) gaven nog geen enkele inhoudelijke reactie. Nog geen 15 per variant, dus variant B houden en opnieuw tellen rond 18-12.
 - Week 1 (29-11 t/m 03-12, 23 benaderd, steekproef klein): de twee ja's kwamen van een verkoper-blog met een zakelijk mailadres (Charlotte, variant C) en een kleine ondernemer met een eigen product via DM (Atelier La Nouk). Influencers en accounts met alleen Vinted-humor reageren niet. Doel per run: kleine verkopers en ondernemers met eigen product, opener uit een post van de laatste 14 dagen. Snelste bron: hashtag-zoekpagina laden en per post via fetch het og:description ophalen (handle, datum, bijschrift in een keer), dan pas profielen openen.
 
 ## Varianten en uitkomsten (een regel per mail)
 datum | kanaal van herkomst | type | grootte | onderwerp A/B/C | tijdstip | woorden | uitkomst (open/ja/nee/vraag/geen)
 29-11 (zondag, op verzoek van Daniel) | Google, Vinted-verdienblog | verkoper-blog (geldkwebbel) | onbekend | B | ~10:30 | 185 | open (DUBBEL: Daniel sprak haar al via Instagram)
 29-11 (zondag) | Google, Vinted-verdienblog | verkoper-blog (mijnpassiefinkomen) | onbekend | C | ~11:00 | 187 | vraag (ja-kans, reactie dezelfde dag 11:35: "I am in", vraagt om meer uitleg)
+
+11-12 | Instagram accountzoeken "vintage verlichting", mail van haar site | vintage meubels en lampen, begonnen als Vinted-shop (wolf_and_storm, 8,2K) | klein | B ("Over je Vinted-shopje dat zo uitgroeide") | 12:34 | ~165 | open
+11-12 | Instagram accountzoeken "vintage design", mail van haar site | vintage designwinkel Eindhoven (vintagedesignenco, 8,4K) | klein | B ("Over jullie 48 uur design in Eindhoven") | 12:44 | ~155 | open
+11-12 | idem (Engelstalig account, winkel Breda) | mid-century meubelwinkel met webshop (vintagedesignstorenl, 4,1K) | klein | B, Engels ("About your 1970s daybed with the chaise") | 12:55 | ~165 | open
 
 ## Wat al geprobeerd en laten vallen is
 (nog niets)
@@ -185,3 +190,6 @@ verkopers met een publiek en een sterker aanbod.
 11-12 | idem | brocanteverkoper via IG, "reageer met Vendu" (brocante.contente.vie.grandeur, 3,4K) | klein | DM | 12:27 | 4 zinnen | open
 11-12 | idem | brocante- en kringloopwinkel Doetinchem (brocante_kringloop_deopslag, 4,2K) | klein | DM | 12:33 | 4 zinnen | open
 - 11-12 12:22 tot 12:33: de drie DM's van de run van 10-12 13:30 alsnog verstuurd na Daniels ja (de rechtencontrole had ze zonder zijn akkoord geweigerd). Chats waren leeg, minstens 5 minuten ertussen. Les: Claude in Chrome was eerst niet verbonden; Daniel moest opnieuw inloggen in de extensie.
+
+- 11-12 run 10:30 (gestart 12:27, dag 12, mailmax 8): reactieronde: geen nieuwe affiliate-reacties in Zoho, geen bounces. Tegelijk verstuurde de doorlopende sessie van 10-12 drie DM's (bijzonderoud_brocante_en_meer, brocante.contente.vie.grandeur, brocante_kringloop_deopslag), dus deze run alleen mail, met minstens 10 minuten ertussen: 3 nieuw. Stap 1b: logboek, repo, Zoho alle mappen, leadsheet, DM-zoekbalk alleen "Meer accounts", profielen tonen "Volgen". Dagtotaal 6 van 8, achterstand 2 voor 13:30/16:30. Overgeslagen: save_this_lamp en lichtvanons (laatste posts ouder dan 30 dagen, bovenste post kan vastgezet of oud zijn, dus datum controleren), vintagedesign_by_klaas (verse post, geen mailadres, DM-kandidaat voor later).
+- Les: een carrouselpost waarin iemand zelf vertelt dat de shop op Vinted begon is de sterkste opener die we vonden; blader door de carrousel in plaats van alleen de omslag.
