@@ -465,6 +465,20 @@ window.CL = (() => {
     return "Bieden";
   }
 
+  // Waar de keuzelijst staat. 2dehands hernoemde hem op 11-12-2026 naar
+  // "Prijsklasse" (Dropdown-prijsklasse); Marktplaats heet nog "Prijstype".
+  // Vonden we hem niet, dan bleef het formulier op de vorm van de vorige
+  // advertentie staan, zonder prijsveld (Deco & Stones, 27 mislukte zoekertjes).
+  function prijsvormLijst() {
+    return qs("select#Dropdown-prijsklasse")
+        || qs("select#Dropdown-prijstype")
+        || qs('select[name="priceType"]')
+        || qs('select[name="price.priceType"]')
+        || findFieldByLabel("Prijsklasse")
+        || findFieldByLabel("Prijstype")
+        || findFieldByLabel("Advertentievorm");
+  }
+
   // De keuzelijst omzetten, en daarna nakijken of hij ook echt om is. React zet
   // een waarde die hij niet aannam gewoon terug, en dan zou de advertentie
   // alsnog op een lege vraagprijs stranden zonder dat iemand weet waarom.
@@ -477,11 +491,7 @@ window.CL = (() => {
     const pogingen = Number.isFinite(instel.pogingen) ? instel.pogingen : 15;
     let sel = null;
     for (let i = 0; i < pogingen; i++) {
-      sel = qs("select#Dropdown-prijstype")
-         || qs('select[name="priceType"]')
-         || qs('select[name="price.priceType"]')
-         || findFieldByLabel("Prijstype")
-         || findFieldByLabel("Advertentievorm");
+      sel = prijsvormLijst();
       if (sel && sel.tagName === "SELECT") break;
       sel = null;
       await sleep(200);
@@ -589,8 +599,7 @@ window.CL = (() => {
       if (nu && cijfers(nu.value).startsWith(verwacht) && verwacht) return vormError;
       await sleep(200);
     }
-    const staat = qs('select#Dropdown-prijstype') || qs('select[name="priceType"]')
-               || qs('select[name="price.priceType"]');
+    const staat = prijsvormLijst();
     const gekozen = staat ? (staat.options[staat.selectedIndex]?.text || staat.value || "").trim() : "";
     throw new Error(`The asking price (${gewild}) did not end up on the form`
       + (gekozen ? ` — the listing type is set to "${gekozen}", and that hides the price field` : "")
@@ -3247,7 +3256,7 @@ window.CL = (() => {
   // any element whose text read "bieden" — neither exists here, and the blind
   // text click could just as easily hit the switch and turn bidding OFF.
   // What the page actually has (verified live):
-  //   • select#Dropdown-prijstype  — price TYPE, must stay FIXED (Vraagprijs);
+  //   • select#Dropdown-prijstype (2dehands: -prijsklasse) — must stay FIXED;
   //     FAST_BID would turn the ad into a bidding-only listing.
   //   • input#syi-bidding-switch-input — "Bieden toestaan", on by default.
   //   • input[name="price.minimumBidPrice"] — the "Bieden vanaf" amount, a TEXT

@@ -79,9 +79,9 @@ Object.defineProperty(FakeInput.prototype, "value", {
 
 // startvorm: wat Marktplaats zelf al klaarzet. "SEE_DESCRIPTION" is de stand
 // waar Jaap in terechtkwam.
-function nieuwFormulier({ startvorm = "SEE_DESCRIPTION", opties = MP_OPTIES, lijst = true } = {}) {
-  const select = lijst ? new FakeSelect("Dropdown-prijstype", opties, startvorm) : null;
-  const f = { select, prijs: new FakeInput("price.value"), startvorm };
+function nieuwFormulier({ startvorm = "SEE_DESCRIPTION", opties = MP_OPTIES, lijst = true, naam = "Dropdown-prijstype" } = {}) {
+  const select = lijst ? new FakeSelect(naam, opties, startvorm) : null;
+  const f = { naam, select, prijs: new FakeInput("price.value"), startvorm };
   f.prijsWeg = lijst ? !["FIXED", "MIN_BID"].includes(startvorm) : false;
   if (select) select.formulier = f;
   return f;
@@ -102,8 +102,7 @@ function laadCL(formulier, bron) {
   const document = {
     querySelector(sel) {
       if (!formulier) return null;
-      if (sel === "select#Dropdown-prijstype" || sel === 'select[name="priceType"]'
-          || sel === 'select[name="price.priceType"]') return formulier.select;
+      if (sel === `select#${formulier.naam}`) return formulier.select;
       if (sel === 'input[name="price.value"]') return formulier.prijsWeg ? null : formulier.prijs;
       return null;
     },
@@ -240,6 +239,16 @@ try {
     try { await CL.kiesPrijsvorm("Vraagprijs", { terugval: false }); } catch (e) { fout = e; }
     ok(fout !== null, "ontbreekt Vraagprijs, dan stopt het");
     ok(f.select.value !== "FAST_BID", "en wordt het zeker geen Bieden");
+  }
+
+  console.log("\n8. 2dehands noemt de lijst sinds 11-12-2026 'Dropdown-prijsklasse'");
+  {
+    const f = nieuwFormulier({ naam: "Dropdown-prijsklasse" });
+    const CL = laadCL(f, NU);
+    let fout = null;
+    try { await CL.zetPrijs({ price: 34.5 }); } catch (e) { fout = e; }
+    ok(fout === null && f.select.value === "FIXED", "de lijst wordt gevonden en op Vraagprijs gezet");
+    ok(f.prijs.value === "34,50", "en de prijs staat op het formulier");
   }
 
   console.log(mislukt === 0 ? "\nAlles goed.\n" : `\n${mislukt} proef(en) mislukt.\n`);
