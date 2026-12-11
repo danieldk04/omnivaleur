@@ -14,6 +14,12 @@
   const get = async (p) => (await fetch(RAW + p + "?x=" + Date.now())).text();
   const siteFile = P.site === "2dehands" ? "tweedehands.js" : "marktplaats.js";
   let [shared, site] = await Promise.all([get("extension/content/shared.js"), get("extension/content/" + siteFile)]);
+  // Merk vult de achtergrond in de paginawereld (FILL_BRAND). Zonder dit stuk meldde de proef
+  // "brand NIET gelukt" op elk formulier met een Merk-veld (gemeten 11-12-2026).
+  const bg = await get("extension/background.js");
+  const a = bg.indexOf("async function _mwFillBrand(");
+  if (a < 0) throw new Error("_mwFillBrand weg uit background.js: loader bijwerken");
+  const mwFillBrand = (0, eval)("(" + bg.slice(a, bg.indexOf("\n}\n", a) + 2) + ")");
   const marker = 'btn.click();\n    clog("plaatsen: op de knop geklikt';
   if (!shared.includes(marker)) throw new Error("plaatsklik-marker weg: NIET draaien");
   shared = shared.replace(marker, 'throw new Error("PROEF: niet geklikt");\n    clog("plaatsen: op de knop geklikt');
@@ -36,6 +42,7 @@
   const stub = { runtime: { lastError: undefined, id: "proef", getManifest: () => ({ version: "proef" }), getURL: (p) => p, onMessage: { addListener() {} },
     sendMessage(m, f) {
       if (m.type === "GET_JOB") return cb(f, { job: { id: "proef-1", serverUrl: "https://omnivaleur.com", action: "create", payload: P.item } });
+      if (m.type === "FILL_BRAND") { mwFillBrand(m.brand).then((x) => f && f(x), (e) => { lg("merk FOUT " + e); f && f(false); }); return true; }
       if (m.type === "LOG") { lg(m.text); return cb(f, true); }
       if (m.type === "OV_WEKKER") return setTimeout(() => f && f(true), Math.min(m.ms || 0, 25000));
       if (m.type === "JOB_DONE" || m.type === "JOB_ERROR") { __DONE = { t: m.type, e: m.error }; lg("EINDE " + m.type + " " + (m.error || "")); return cb(f, true); }
