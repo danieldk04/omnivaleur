@@ -17,6 +17,18 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## mislukt-tabblad-kan-nog-plaatsen
+
+*11-12-2026 — Dubbele advertentie na herpubliceren - bewaard formulier van mislukte poging wordt later alsnog verzonden; late /complete wist de fout*
+
+11-12-2026 (klant a88de325, 6 dubbel op Marktplaats): create mislukte na ~80 s, de extensie hield het tabblad open ("maak hem zelf af"), de verkoper klikte opnieuw op Plaatsen en verzond 40 minuten later alle tabbladen met de hand. Niet `_recover_stale_claims`, al leek het daarop (hoge doorlooptijd, status done, fout gewist door /complete).
+
+**Why:** de databasestand na een late afronding verbergt de mislukking; alleen de serverlog laat claim, /error en later /complete zien.
+
+**How to apply:** bij "dubbel" eerst `npx -y @railway/cli logs <deploy> --filter <job-id> --json` (vanuit de hoofdcheckout), en kijk of claims elkaar opvolgen terwijl de vorige nog "open" leek. Sinds extensie 1.0.446 sluit een nieuwe poging het oude formulier, en de eerdere fout staat in `result._eerdere_fout`.
+
+---
+
 ## feedback-extensie-zip-in-documents-dist
 
 *09-12-2026 — Nieuwe extensie-zips altijd ook in ~/Documents/omnivaleur/dist zetten (daar uploadt Daniel vandaan)*

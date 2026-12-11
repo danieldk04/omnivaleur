@@ -21161,3 +21161,8 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Wat al geplaatst is blijft staan; verplaatsen betekent verwijderen en opnieuw plaatsen en mag alleen met haar akkoord.
 - Wens voor later: de rubriek van een verkoper vanzelf afleiden uit zijn eigen advertenties in plaats van een regel per account.
 - Op 11-12 12:05 stonden al haar 552 oude advertenties nog online (zij had het Marktplaats-abonnement niet verlengd; wat dat op termijn doet is niet uitgezocht).
+
+## 11-12-2026: aanvulling op de dubbele plaatsingen (tweede sessie, Claude)
+- Los hiervan bevestigd uit de serverlogs (deploy 54234b0f): per opdracht claim, na ~75 s `/error`, en `/complete` pas om 10:28-10:31. `_recover_stale_claims` speelde geen rol.
+- Toegevoegd: een late afronding bewaart de eerdere fout in `result._eerdere_fout`.
+- 24 JS-proeven en 28 Python-proeven in `tests/` falen ook op main zonder deze wijzigingen (zelfde lijst voor en na gemeten).

@@ -4957,6 +4957,10 @@ async def complete_job(job_id: str, body: dict, user_id: str = Depends(get_curre
     nieuw_result = {**body} if isinstance(body, dict) else {"result": body}
     if oud_progress and "_progress" not in nieuw_result:
         nieuw_result["_progress"] = oud_progress
+    # Een late afronding wiste de eerdere fout, en daarmee elk spoor dat deze
+    # advertentie met de hand is afgemaakt (11-12-2026, dubbele plaatsingen).
+    if job["status"] == "error" and isinstance(job.get("result"), dict) and job["result"].get("error"):
+        nieuw_result["_eerdere_fout"] = job["result"]["error"]
     (await naast_de_lus(lambda: db.table("jobs").update({
         "status": "done",
         "result": nieuw_result,
