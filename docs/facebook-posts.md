@@ -3,6 +3,26 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 11-12-2026, cluster RESELLERS (NL) [KLAAR VOOR 11-12], Ebay Resellers & Thrifters, Reseller Community
+Onderwerp: verlopen advertenties. Geen introductie, geen merknaam, geen link.
+
+> Kleine vraag voor wie ook op 2dehands staat. Advertenties daar verlopen gewoon, en als je er veel hebt merk je dat niet meteen. Dan denk je dat iets niet verkoopt, terwijl het al een tijdje niet meer online staat haha.
+>
+> Ik zou er een vaste dag voor prikken, even door je lijst en verlengen wat nog te koop is. En wat al weg is meteen eruit, anders ga je dat ook weer verlengen.
+>
+> Doen jullie dat met de hand, en hoe vaak? Of laat je gewoon lopen tot iemand ernaar vraagt
+
+Check: lessenbank 10 (2dehands-advertenties verlopen). Geen eigen ervaring geclaimd.
+
+## 11-12-2026, cluster EIGEN GROEP (Engels) [KLAAR VOOR 11-12], EU Resellers: Vinted, eBay & Crosslisting Community
+Onderwerp: welk platform geeft de beste kopers. Geen introductie.
+
+> What helped me most was having stuff up in more than one place at the same time. Every platform seems to have its own kind of buyer, and I still cant really predict which one will bite haha.
+>
+> Which platform gets you the best buyers, and for what kind of items? Bonus if its a niche one most of us dont know about
+
+Check: "What helped me most" komt uit je eigen eerdere reactie (lessenbank 5). Klopt dat nog zo?
+
 ## 10-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 10-12], Startende Ondernemers, Ambitieuze Ondernemers
 Onderwerp: voorraad opbouwen voor je tools koopt. Geen introductie, geen merknaam, geen link.
 
