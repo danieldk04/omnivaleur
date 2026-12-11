@@ -779,3 +779,6 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## 11-12-2026: klantfoutenronde
 - Open: dubbele plaatsingen als een tabblad lang hangt (Deco & Stones), en wacht op akkoord van de klant voor het weghalen. Details in team-notes van 11-12.
+
+## 11-12-2026: dubbele plaatsingen na een mislukt tabblad gerepareerd
+- Server live (9b61d196); extensie 1.0.446 staat in git, de zip staat in ~/Documents/omnivaleur/dist. [Daniel] uploaden in de Web Store. Weghalen van de 6 dubbele bij Deco & Stones wacht nog op haar akkoord. Details in team-notes 11-12.
