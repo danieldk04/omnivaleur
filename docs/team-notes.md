@@ -21122,8 +21122,8 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Waargenomen, niet gerepareerd (geen platformwijziging): kinderschoenen eerste run rubriek pas bij de derde poging (tweede run meteen goed); "kinderen schoenen" EU 26 zonder schoensoort in de titel komt op "Baby shoes", en een meisjes-winterjas op "Windbreakers".
 
 ## 11-12-2026: bewaking Deco & Stones, ronde 12:35 (Claude)
-- Ze is actief (extensie 1.0.445): 131 advertenties actief op Marktplaats, 116 op 2dehands. Plaatsingen vanaf ±12:00 liepen vlot.
-- Fout: 6 artikelen staan dubbel op Marktplaats (twee advertentienummers per artikel, geplaatst 11:28-11:31). De eerste opdracht (10:44-10:53) bleef openstaan, ±10:56-10:58 kwam er een tweede opdracht bij, en beide plaatsten. Afgeleid, niet gezien: de eerste was toen al als mislukt gemeld (5 minuten zonder voortgang), anders had publiceren die opdracht hergebruikt. Waarom de tabbladen een halfuur wachtten is niet bekend. Code niet aangepast.
+- Ze is actief (extensie 1.0.445): 131 advertenties actief op Marktplaats, 116 op 2dehands. Plaatsingen vanaf ±13:00 liepen vlot.
+- Fout: 6 artikelen staan dubbel op Marktplaats (twee advertentienummers per artikel, geplaatst 12:28-12:31). De eerste opdracht (11:44-11:53) bleef openstaan, ±11:56-11:58 kwam er een tweede opdracht bij, en beide plaatsten. Afgeleid, niet gezien: de eerste was toen al als mislukt gemeld (5 minuten zonder voortgang), anders had publiceren die opdracht hergebruikt. Waarom de tabbladen een halfuur wachtten is niet bekend. Code niet aangepast.
 - Niets verwijderd. Wacht op haar akkoord; concept in data/schrijfstijl/deco-stones-dubbel.md (alleen op Daniels Mac), melding deco-stones-dubbel-1112.
 - Ook gezien: 2dehands rekent geld voor "Wonen overige huis en inrichting" (niets geplaatst, niets betaald via ons); zoekertjes zonder vraagprijs mislukten op 2dehands (keuzelijst "Zie omschrijving" ontbreekt). De 94x "geen advertentievorm" van 10-12 is vandaag niet meer voorgekomen.
 
@@ -21156,13 +21156,12 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 - Vrienden via een klant: 0. Creators in venster: geen. Trechter 30 dagen: aangemeld 22 > extensie 14 > artikel 11 > geplaatst 9 (betalend 2).
 - Mailrapport vóór deze ronde: 12 mails, 4 echt geopend, 0 geklikt, 1 antwoord, 4 deden daarna iets. Geen codewijziging.
 
-## 11-12-2026: Deco & Stones, rubriek Mineralen en Fossielen (op verzoek van Daniel)
-- Haar klacht "niet altijd de juiste rubriek": haar eigen 552 advertenties staan in Mineralen en Fossielen (422) en Edelstenen (128), de onze gingen naar Antiek, Kunst, Kettinghangers en Overige Huis en Inrichting. Nieuwe plaatsingen van haar account gaan nu naar 895/1387 (`_zet_vaste_rubriek` in backend/api/jobs.py); armbanden, oorbellen, ringen en lampen houden hun eigen rubriek. Geen nieuwe extensie nodig.
-- Wat al geplaatst is blijft staan; verplaatsen betekent verwijderen en opnieuw plaatsen en mag alleen met haar akkoord.
-- Wens voor later: de rubriek van een verkoper vanzelf afleiden uit zijn eigen advertenties in plaats van een regel per account.
-- Op 11-12 12:05 stonden al haar 552 oude advertenties nog online (zij had het Marktplaats-abonnement niet verlengd; wat dat op termijn doet is niet uitgezocht).
-
 ## 11-12-2026: aanvulling op de dubbele plaatsingen (tweede sessie, Claude)
 - Los hiervan bevestigd uit de serverlogs (deploy 54234b0f): per opdracht claim, na ~75 s `/error`, en `/complete` pas om 10:28-10:31. `_recover_stale_claims` speelde geen rol.
 - Toegevoegd: een late afronding bewaart de eerdere fout in `result._eerdere_fout`.
 - 24 JS-proeven en 28 Python-proeven in `tests/` falen ook op main zonder deze wijzigingen (zelfde lijst voor en na gemeten).
+
+## 11-12-2026: Deco & Stones, vaste rubriek Mineralen en Fossielen geprobeerd en teruggedraaid
+- Haar klacht over de rubriek klopt: haar eigen 552 advertenties staan in Mineralen en Fossielen (422) en Edelstenen (128), onze webshopplaatsingen in Antiek, Kunst, Kettinghangers en Overige Huis en Inrichting.
+- Geprobeerd (±14:00-14:15): nieuwe plaatsingen naar 895/1387 via `mp_category` (b3e0bfde). Meteen mis: op 2dehands "asking price did not end up on the form" (±9 stuks), op Marktplaats "geen advertentievorm gekozen" (type=Mineraal wel gezet). Teruggedraaid.
+- Les: plaatsen op 895/1387 zonder bestaande advertentie als voorbeeld werkt nog niet in de extensie. Eerst dat formulier op beide sites echt nameten (prijs en prijsvorm), dan pas weer aanzetten. De 2dehands-successen van die ochtend zeggen niets over dit pad.

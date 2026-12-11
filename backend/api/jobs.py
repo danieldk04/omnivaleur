@@ -306,40 +306,6 @@ def _rubriek_past_niet_bij_accessoire(categorie, mc) -> bool:
         return False
 
 
-# VERKOPERS MET EEN EIGEN VASTE RUBRIEK (11-12-2026, Deco & Stones).
-#
-# Joannine zette al haar eigen advertenties in Verzamelen > Mineralen en
-# Fossielen (422 van 552) of Edelstenen (128). Uit haar webshop raden wij
-# "antiek woonaccessoires", "kunst beelden" of "overige huis en inrichting", dus
-# onze plaatsingen kwamen naast haar eigen advertenties in een heel andere hoek.
-# Sieraden die geen hanger zijn en lampen houden hun eigen rubriek.
-_MINERALEN = {"l1": 895, "l2": 1387, "l1_naam": "Verzamelen",
-              "l2_naam": "Mineralen en Fossielen"}
-_VASTE_RUBRIEK_VERKOPER = {"a88de325-7aa6-4a84-89cb-df7f4405f695": _MINERALEN}
-_VASTE_RUBRIEK_NIET = ("lampen", "armbanden", "oorbellen", "ringen")
-
-
-def _zet_vaste_rubriek(user_id: str, jobs: list, db=None) -> int:
-    """Zet de vaste rubriek van deze verkoper in een uitgaande nieuwe plaatsing.
-    Een rubriek die er al in staat (van de oude advertentie, of na uitwijken
-    voor een betaalde rubriek) gaat voor."""
-    rubriek = _VASTE_RUBRIEK_VERKOPER.get(user_id)
-    if not rubriek:
-        return 0
-    aangepast = 0
-    for j in jobs or []:
-        pl = j.get("payload")
-        if (j.get("action") != "create" or j.get("platform") not in ("marktplaats", "2dehands")
-                or not isinstance(pl, dict) or pl.get("mp_category") or pl.get("_uitgeweken_van")):
-            continue
-        categorie = str(pl.get("category") or "").lower()
-        if any(woord in categorie for woord in _VASTE_RUBRIEK_NIET):
-            continue
-        j["payload"] = {**pl, "mp_category": dict(rubriek)}
-        aangepast += 1
-    return aangepast
-
-
 def _mp_nummers_van_de_server(jobs: list) -> int:
     """Zet de Marktplaats-nummers in een uitgaande plaatsing waarvan de rubriek
     alleen hier bekend is. Alleen in de uitgaande opdracht, nooit in de database.
@@ -3628,7 +3594,6 @@ def get_pending_jobs(request: Request, platform: str = None, user_id: str = Depe
             # database, en de rubriek met geslacht moet daar blijven staan.
             _rubriek_voor_de_kopie(uit, versie_van_de_kopie)
             _mp_nummers_van_de_server(uit)
-            _zet_vaste_rubriek(user_id, uit, db)
             return uit
     return []
 
