@@ -21203,5 +21203,5 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - 2dehands 33 geannuleerd: "Huis en Inrichting Overige" is er betalend (agaat boekensteunen, schaaltjes); bewust niets geplaatst. Open: ze op 2dehands naar Mineralen en Fossielen (895/1387) zetten, pas na een bewezen proef.
 - WooCommerce: 153 van 389 producten hebben varianten; wij nemen de laagste prijs. Maten, gewicht en variantprijzen komen niet in de tekst (haar winkel heeft nergens gewicht of afmetingen ingevuld). Niet gebouwd; op de te-bouwen-lijst.
 - Tekst: van 358 artikelen komt de tekst bij 354 overeen met de site; 4 hebben haar Marktplaatstekst (Moldaviet hangertjes, Elderiet hanger, Ametrien hanger met zilveren stift en hangeroogje, Quantum Quattro). Niet aangepast.
-- Dubbelen: ze vroeg zelf "graag de dubbele eruit halen" (akkoord). Scan 13:55 UTC toont zes groepen van ons plus agaat boekensteunen (65, 69, 135) en Pinguïn 115 met vier exemplaren. Verwijderen overgedragen aan een aparte sessie (task_9c977d7d); niets verwijderd.
+- Dubbelen: ze vroeg zelf "graag de dubbele eruit halen" (akkoord). Dat is door een andere sessie afgehandeld (zie de vorige kop: 6 verwijderopdrachten klaar, de boekensteunen zijn geen dubbelen). Hier niets verwijderd.
 - Proeven: dezelfde 30 JS-proeven falen voor en na de wijziging.
