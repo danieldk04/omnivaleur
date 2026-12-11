@@ -21115,3 +21115,8 @@ Besluit Daniel: net als bij WooCommerce. Elk uur (scheduler shopify_weg) en vlak
 
 ## 11-12-2026: kennisoverdracht (ochtendtaak)
 - Overdracht bijgewerkt: server 8706d25d, extensie 1.0.445. Geen nieuwe besluiten. Bewaking-bestanden van Deco & Stones staan nog ongecommit.
+
+## 11-12-2026: platformcontrole, geen afwijking
+- Vinted (7 proefartikelen), Marktplaats en 2dehands (laptop-accu's, laptop-opladers, laptophoezen): geen afwijking. Bekende artefacten: beschrijving valt in de proef uit; boek zonder maat/kleur; halswijdte en kleur "NIET gelukt" (deze proef gaat uit van rubrieken zonder die velden). Niets geplaatst, tabblad gesloten.
+- Proef gerepareerd (c20c2828): mp_loader.js deed FILL_BRAND niet na, dus "brand NIET gelukt" op elk formulier met Merk was van de proef, niet van Marktplaats. Met de echte _mwFillBrand: brand ok op alle zes. Les voor de loader: raw.githubusercontent op main kan een paar minuten oud zijn na een push; gebruik dan de commit in de URL.
+- Waargenomen, niet gerepareerd (geen platformwijziging): kinderschoenen eerste run rubriek pas bij de derde poging (tweede run meteen goed); "kinderen schoenen" EU 26 zonder schoensoort in de titel komt op "Baby shoes", en een meisjes-winterjas op "Windbreakers".
