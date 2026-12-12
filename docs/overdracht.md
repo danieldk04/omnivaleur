@@ -795,3 +795,5 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Geplande taken gemeten (list_scheduled_tasks): alle taken uit de routinetabel staan en draaien. `nightly-dreaming-geheugen` wacht op de gebruikslimiet. Bewaking Deco & Stones draait 09, 14 en 19 uur.
 - Open: [Daniel] extensie 1.0.448 uploaden in de Web Store (vervangt 1.0.446 en 1.0.447; zip in ~/Documents/omnivaleur/dist). [Daniel] kwartaalcheck-bottoken intrekken en Etsy-sleutel vernieuwen (uit 'Aanvulling 09-12', niet gecontroleerd). [Mac] nameting 6 dubbelen Deco & Stones.
 - Bijlagen gelijkgetrokken: `social/lessen.md` en `voorbeelden.md`; taakbestanden en LaunchAgents waren al gelijk. Globale CLAUDE.md niet vergeleken (bestaat niet op deze Mac). Sleutel- en adresscan zonder treffers.
+
+- (12-12) Telegram-dagbericht: video stond uitgerekt omdat `sendVideo` geen maten meekreeg (bestanden boven 10 MB). `scripts/social_dagbericht.py` geeft nu width, height, duration en thumbnail mee (ffprobe/ffmpeg); gebruik dat ook bij elke andere video die via de bot gaat.
