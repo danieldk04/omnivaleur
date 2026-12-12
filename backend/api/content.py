@@ -273,11 +273,23 @@ TOOL_BIJ_ARTIKEL: dict[str, tuple[str, str]] = {
     "marktplaats-kosten-overzicht-nl": ("kostenrekenaar", ""),
     "how-to-price-second-hand-items": ("afprijsplanner", ""),
     "how-to-avoid-selling-the-same-item-twice": ("voorraadsheet", ""),
+    "how-to-organize-inventory-for-reselling": ("voorraadsheet", ""),
+    "reseller-voorraad-organiseren-nl": ("voorraadsheet", ""),
+    "voorraadbeheer-opbouwen-voor-wederverkoop-nl": ("voorraadsheet", ""),
+    "how-to-calculate-profit-margin-reselling": ("winstmarge", ""),
+    "winstmarge-berekenen-tweedehands-verkoop-nl": ("winstmarge", ""),
+    "margin-scheme-vat-second-hand-goods": ("margeregeling", ""),
+    "btw-margeregeling-tweedehands-nl": ("margeregeling", ""),
+    "dac7-vinted-reporting-rules-netherlands": ("dac7", ""),
+    "dac7-vinted-belastingdienst-regels-nl": ("dac7", ""),
+    "belastingdienst-second-hand-selling-rules-netherlands": ("belastingcheck", ""),
+    "belastingdienst-regels-tweedehands-verkopen-nl": ("belastingcheck", ""),
+    "relisting-vs-bumping-second-hand": ("afprijsplanner", ""),
 }
 
 
 def _tool_kaart(slug: str, language: str) -> dict | None:
-    keuze = TOOL_BIJ_ARTIKEL.get(slug)
+    keuze = TOOL_BIJ_ARTIKEL.get(slug) or TOOL_BIJ_ARTIKEL.get(slug.removesuffix("-nl"))
     if not keuze or language not in ("en", "nl"):
         return None
     tool = next((t for t in TOOLS if t["key"] == keuze[0]), None)
@@ -443,7 +455,7 @@ def _reading_minutes(words: int) -> int:
 
 BLOG_INDEX_COPY = {
     "en": {
-        "title": "Blog | Omnivaleur",
+        "title": "Reselling guides and platform comparisons | Omnivaleur",
         "meta": "Guides on cross-listing across Marktplaats, 2dehands, Vinted, eBay, Etsy, Shopify and WooCommerce.",
         "h1": "Cross-listing guides",
         "subtitle": "Platform comparisons, DAC7 rules and reselling tips, updated for 2026.",
@@ -455,7 +467,7 @@ BLOG_INDEX_COPY = {
         "switch": "Lees deze gidsen in het Nederlands",
     },
     "nl": {
-        "title": "Blog | Omnivaleur",
+        "title": "Gidsen over tweedehands verkopen en crosslisten | Omnivaleur",
         "meta": "Gidsen over crosslisten naar Marktplaats, 2dehands, Vinted, eBay, Etsy, Shopify en WooCommerce.",
         "h1": "Crosslist-gidsen",
         "subtitle": "Platformvergelijkingen, DAC7-regels en verkooptips, bijgewerkt voor 2026.",

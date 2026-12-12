@@ -21298,3 +21298,10 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 ## 12-12-2026: prijstool uit klantverkopen uitgezocht, niet bouwen (Claude, vraag Daniel)
 
 2.360 verkochte artikelen, 24 verkopers, drie daarvan goed voor 65%, 46% Shopify. Geen enkel merk haalt 20 verkopen van 5 verschillende verkopers; 5 van 189 categorieën wel. Op de te-bouwen-lijst als Uitgesteld, opnieuw tellen juni 2027.
+
+## 12-12-2026: top 5 per zoekwoord en technische SEO (Claude, opdracht Daniel)
+
+- Technisch nagelopen: 280 pagina's, geen fouten in status, canonical, H1, structured data of alt-teksten. Wel: 9 te lange titels, 3 pagina's zonder Analytics, 4 interne links via een doorverwijzing. Gerepareerd.
+- 55 zoekopdrachten via Serper vergeleken (script stond in de scratchpad, niet in de repo). We staan bij de meeste niet in de top 10. Zwakke concurrentie (kans): advertentietekst maken, Marktplaats-titel tellen, margeregeling berekenen. Sterke concurrentie (officiële helppagina's, grote rekenmachines): kosten Marktplaats, fee calculator, profit margin, Vinted-bundels.
+- Gedaan: titels van 13 tools en 5 artikelen, rekentabellen bij margeregeling, afprijsplanner en titelteller, toolblok op meer artikelen (ook de NL-versie). Lengte is niet het probleem: onze gidsen zijn al langer dan de concurrentie.
+- Meten rond 09-01-2027. Oude artikeltitels staan in deze sessie vastgelegd: bij een daling terug te zetten.
