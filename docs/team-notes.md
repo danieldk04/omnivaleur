@@ -21236,3 +21236,12 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Uitgezet op Daniels Mac: klantfouten-ochtend, onboarding, schrijfstijl leren, kennisoverdracht-ochtend. Deco & Stones nog 14:00 en 19:00, platformcontrole naar 12:00 (gedeeld slot tegen botsingen).
 - Tweede ontwikkelaar: jouw middagronden repareren alleen, ze mailen klanten niet meer.
 - Gemeten: de mailronde van 05-12 was nooit ingepland, en de zoho-mail MCP-koppeling staat niet in de Claude-config van deze Mac (script en inlog werken wel).
+
+## 12-12-2026 10:50: eerste klantronde (Claude)
+- Verstuurd: Egbert (eigen 2dehands-bedrag instellen, vast 3,95 en pakjes apart), Mieneke (Etsy-filter), welkomstmail nieuwe klant c71632dc (Märklin).
+- Gebouwd en live (2cc00086): filter "Etsy" en "Nog niet op Etsy" bij Items, alleen met Etsy-toegang.
+- Janina: alle Vinted-scans sinds 07-12 falen met "niet ingelogd", daarom staan haar artikelen nog op verborgen. Drie van vier steekproeven staan openbaar op Vinted; status niet aangepast. Concept voor Daniel (creator). Verwijderen in Omnivaleur haalt niets van Vinted (api/items.py).
+- Open: tfezza85, 8x "Kies een pakketgrootte" op 11-12 13:25 (Marktplaats, heren truien, geen pakket ingesteld, 88 andere lukten); mechanisme onbekend, niet gerepareerd.
+- Correctie op de ochtendronde: de Fisher-Price stapelringen zijn van 3eeceb51, niet 09e089ec, en zijn al goed (Shopify verkocht 12-12 01:26, Marktplaats delisted).
+- Toon: Vinted 11142381587 geeft nu 404; 10819769591 staat nog online, extensie vandaag actief.
+- WhatsApp niet gelezen of klaargezet: computerbediening kan in een geplande run niet worden goedgekeurd. "stop" van kakelbont-assen niet op de blokkadelijst nagekeken (privacyplugin weigerde het commando).

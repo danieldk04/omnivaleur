@@ -58,6 +58,7 @@ Met computer use in de WhatsApp-app (`net.whatsapp.WhatsApp`), via de app_*-tool
 - Na de reparatie: typ het bericht in het invoerveld, **zonder regeleinden** (Enter verstuurt). Druk nooit op
   Enter of de verzendknop. Zet dezelfde tekst in het rapport. Daarna `app_release`.
 - Geen toegang tot WhatsApp in deze run: zet de tekst alleen in het rapport en zeg dat erbij.
+  Gemeten 12-12: in een geplande run (ook met de hand gestart) kan die toegang niet worden goedgekeurd. Probeer het één keer.
 
 ## Tweede account
 De middagronden daar (onboarding-middag 10:00, klantfouten 14:00) repareren en sturen GEEN mail meer: alle

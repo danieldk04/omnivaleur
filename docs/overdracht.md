@@ -801,3 +801,8 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Bijlagen gelijkgetrokken: `social/lessen.md` en `voorbeelden.md`; taakbestanden en LaunchAgents waren al gelijk. Globale CLAUDE.md niet vergeleken (bestaat niet op deze Mac). Sleutel- en adresscan zonder treffers.
 
 - (12-12) Telegram-dagbericht: video stond uitgerekt omdat `sendVideo` geen maten meekreeg (bestanden boven 10 MB). `scripts/social_dagbericht.py` geeft nu width, height, duration en thumbnail mee (ffprobe/ffmpeg); gebruik dat ook bij elke andere video die via de bot gaat.
+
+## Aanvulling 12-12 (klantronde, ±10:50)
+- Server op 2cc00086: Items-filter kent nu Etsy. Klantmail beantwoord: Egbert en Mieneke; welkomstmail aan de nieuwe Märklin-verkoper.
+- Open (iedereen): "Kies een pakketgrootte" bij tfezza85 (8x op 11-12, mechanisme onbekend); Janina's Vinted-status lost op zodra haar scan lukt. Extensie 1.0.449 wacht op de Web Store.
+- Open (Daniel): concept Janina versturen; WhatsApp zelf nakijken (kan niet vanuit de geplande run).
