@@ -83,7 +83,7 @@
       '<p class="kr-hint">' + T.uitleg + '</p>';
     var na = document.createElement('p');
     na.className = 'kr-na'; na.hidden = true;
-    na.innerHTML = T.na + ' <a href="/register">' + T.proef + '</a>';
+    na.innerHTML = T.na + ' <a href="/register' + (nl ? '?taal=nl' : '') + '" data-cta="tool_uitkomst">' + T.proef + '</a>';
     res.insertAdjacentElement('afterend', na);
     res.insertAdjacentElement('afterend', form);
     res.insertAdjacentElement('afterend', bar);

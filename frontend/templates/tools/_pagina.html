@@ -25,6 +25,13 @@
 <meta name="twitter:image" content="https://omnivaleur.com/logo.png">
 <script type="application/ld+json">{{ json_ld|safe }}</script>
 <link rel="stylesheet" href="/assets/tools.css?v={{ css_v }}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ5BVD3GCH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VJ5BVD3GCH', (function(){try{if(/[?&]intern=1/.test(location.search))localStorage.setItem('ov_intern','1');if(/[?&]intern=0/.test(location.search))localStorage.removeItem('ov_intern');return localStorage.getItem('ov_intern')==='1'?{traffic_type:'internal'}:{};}catch(e){return{};}})());
+</script>
 {% include "_site_chrome_style.html" %}
 </head>
 <body>
@@ -56,10 +63,10 @@
     <h2>{{ 'Alles op één plek plaatsen?' if nl else 'List everywhere in one go?' }}</h2>
     {% if nl %}
     <p>Omnivaleur zet één artikel in één keer op Marktplaats, 2dehands, Vinted en eBay, met per kanaal een eigen prijs en een titel die binnen de grens past. Verkoop je het ergens, dan haalt het de andere advertenties weg. 7 dagen gratis, geen creditcard nodig.</p>
-    <a class="kr-knop" href="/register">Probeer 7 dagen gratis</a>
+    <a class="kr-knop" href="/register?taal=nl" data-cta="tool_onder">Probeer 7 dagen gratis</a>
     {% else %}
     <p>Omnivaleur puts one item on Marktplaats, 2dehands, Vinted and eBay in one go, with its own price per marketplace and a title that fits each limit. When it sells somewhere, the other listings come down. 7 days free, no credit card needed.</p>
-    <a class="kr-knop" href="/register">Try it free for 7 days</a>
+    <a class="kr-knop" href="/register" data-cta="tool_onder">Try it free for 7 days</a>
     {% endif %}
   </div>
 </div>
@@ -72,5 +79,23 @@
 {%- if tool %}
 <script src="/assets/tools/ux.js?v={{ ux_v }}" data-tool="{{ toolkey }}"></script>
 {%- endif %}
+<script>
+  // Meting (12-12-2026): welke tool echt gebruikt wordt en welke aanmeldknop werkt.
+  (function(){
+    var tool={{ (toolkey or 'hub')|tojson }}, gedaan=false, gebruikt=false;
+    function gebruik(e){
+      var t=e.target;
+      if(gebruikt||!e.isTrusted||!t||!t.closest||!t.closest('.tool-main')||t.closest('.kr-mail')) return;
+      gebruikt=true; gtag('event','tool_gebruikt',{tool:tool});
+    }
+    addEventListener('input',gebruik,true); addEventListener('change',gebruik,true);
+    addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a'):null;
+      if(!a||!/register/.test(a.getAttribute('href')||'')) return;
+      gtag('event','cta_click',{cta_location:a.getAttribute('data-cta')||'tool_menu'});
+      if(!gedaan){ gedaan=true; gtag('event','verkoper_intentie',{doel:'aanmelden'}); }
+    },{capture:true,passive:true});
+  })();
+</script>
 </body>
 </html>

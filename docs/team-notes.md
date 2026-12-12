@@ -21277,3 +21277,9 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Kyaniet, Aquaprase, Turks Agaat, Angeliet en Chalcopyriet hanger: elk één advertentie online, de tweede geeft 410 maar staat bij ons nog op 'active'. Geen verwijderopdracht van ons. Niets aan gewijzigd.
 - 5 advertenties staan op "mogelijk verkocht" (gereserveerd op Marktplaats) en wachten op haar bevestiging.
 - 2dehands "2 Kleurige Seleniet theelichtje" wacht op de rubriek van haar eigen oude Marktplaats-advertentie (andere titel, wordt niet teruggevonden); na 6 uur (±17:14 NL) valt de wachttijd weg.
+
+## 12-12-2026: gebruik gratis tools en blogs (Claude, vraag Daniel)
+
+- De pagina's onder /tools en /nl/tools hadden geen Analytics-code: gebruik was nooit gemeten. Toegevoegd, met gebeurtenis `tool_gebruikt` en knopnamen `tool_onder`, `tool_uitkomst`, `tool_menu`. Cijfers tellen vanaf vandaag.
+- Downloads achter e-mail (tool_aanmeldingen): 2 sinds de start, allebei de voorraadsheet.
+- Blogs, 14-11 t/m 11-12, uit zoekmachines: gidsen (/reseller-tools) 201 bezoeken, 0 aanmeldingen; overstappagina's (/crosslisting, /crosslisten) 43 bezoeken, 4 aanmeldingen; vergelijkingen 13, 0. Ongeveer 219 "direct" instappen met 5% betrokkenheid zijn vrijwel zeker bots.
