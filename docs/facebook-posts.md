@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 12-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 12-12], Startende Ondernemers, Ambitieuze Ondernemers
+Onderwerp: wat een klant ziet als er bij jou iets stuk is. Geen introductie, geen merknaam, geen link.
+
+> Bij mij lag een keer de database plat. Een klant heeft een uur naar "nog even laden" zitten kijken, en de knop om het opnieuw te proberen deed zichtbaar niets. Dat vond ik eigenlijk erger dan de storing zelf.
+>
+> Nu staat er gewoon dat het een storing is, dat het aan mijn kant zit en dat er niks kwijt is. Klein stukje tekst, had ik veel eerder moeten doen haha.
+>
+> Wat krijgt jouw klant te zien als er bij jou iets uitvalt? Of weet je dat eigenlijk niet
+
+Check: storing van rond 19-09 (CLAUDE.md, voorbeeldbericht). "Aan mijn kant" is jouw formulering op Facebook, niet in klantmail.
+
+## 12-12-2026, cluster FOUNDERS (EN) [KLAAR VOOR 12-12], #BuildInPublic, VibeCoders BuildInPublic
+Onderwerp: een fout die weken stil werd opgevangen. Geen link.
+
+> For weeks every new lead got the same default email from me and I had no idea. I had added one new setting to an AI call, the older library on my server didnt know it, and my code quietly caught the error and sent the fallback instead.
+>
+> Nothing looked broken. Mails went out, no crash, no red anything haha.
+>
+> Do you get a warning when your app falls back to plan B, or only when it actually crashes?
+
+Check: gebeurd rond 27-08 (CLAUDE.md, output_config bij de mailagent).
+
 ## 11-12-2026, cluster RESELLERS (NL) [KLAAR VOOR 11-12], Ebay Resellers & Thrifters, Reseller Community
 Onderwerp: verlopen advertenties. Geen introductie, geen merknaam, geen link.
 
