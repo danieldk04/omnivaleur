@@ -21208,3 +21208,8 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 
 ## 12-12-2026: kennisoverdracht (ochtend)
 - overdracht.md bijgewerkt tot en met 1.0.448 en de notities van 11-12 avond; bijlagen social gelijkgetrokken.
+
+## 12-12-2026 09:10: Deco & Stones, uurmeting (Claude, bewaking)
+- Haar extensie is sinds 11-12 16:25 UTC niet gezien (computer uit, versie 1.0.447). De 6 verwijderopdrachten staan daarom nog pending; nameting volgt na uitvoering.
+- Na de meting van 11-12 13:49-13:53 UTC geen nieuwe fouten.
+- Kyaniet m2475909777 en Aquaprase m2475909986: openbare pagina geeft 410 en ze zaten niet in de scan van 13:55, maar staan bij ons nog op 'active'. Geen echte dubbelen meer; niets aan gewijzigd.
