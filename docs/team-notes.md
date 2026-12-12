@@ -21321,3 +21321,7 @@ Daniel vond de gratis tools karig en visueel niet aantrekkelijk. Nu: tool meteen
 - Malachiet m2475877668 staat nog dubbel; niet opnieuw klaargezet, zij haalt hem zelf weg.
 - Help: vier vragen erbij (Standaard, verlengen, dubbel, pakketgrens). Plan-regel zegt nu dat ze tot 15 januari onbeperkt kan plaatsen.
 - Automatisch herplaatsen pas aanraden als 1.0.451 bij haar staat, anders gaat een advertentie weg en blijft de nieuwe op "Standaard" hangen.
+
+## 12-12-2026 19:15: bewaking Deco & Stones (Claude)
+- Haar extensie draait nu 1.0.451 (heartbeat 18:09 UTC), de upload is dus uitgerold. De gratis-keuzefix is nog niet nagemeten: haar laatste Marktplaats-plaatsing (14:41 UTC, "Free option: knop niet gevonden") was van vóór de uitrol. Volgende ronde: kijk bij de eerste nieuwe plaatsingen.
+- Sinds 14:20 geen nieuwe fouten, niets open in de wachtrij. Scan van 14:40 UTC: de 5 verwijderde dubbelen zijn weg, Malachiet staat nog dubbel. 2dehands Ruwe Sodaliet verwijderd om 14:23 UTC, naar de vorm van de opdracht via de verwijderknop in het dashboard (niet in de serverlog nagekeken). Niets aangeraakt.
