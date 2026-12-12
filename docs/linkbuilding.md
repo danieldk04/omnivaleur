@@ -98,3 +98,6 @@ Daniel de Koning, Founder, Omnivaleur
 ## Bewust niet
 
 Blogs van concurrerende crosslisters (Flipsail, Reclaim, ResaleOS, Flowlister), forumdraden uit 2010 (Higherlevel), kvk.nl en belastingdienst.nl (verwijzen niet naar bedrijven), betaalde vermeldingen.
+
+## Verstuurd 12-12-2026 (groep 2, vanaf daniel@omnivaleur.nl)
+paperdork, e-boekhouden, niessink, emmastaxlaw, cloudhints (vergelijk-boekhoudprogramma), thegreenlist, awkwardduckling, ecogoodies. Elk 1 mail. Hoogstens 1 herinnering vanaf 22-12, en alleen als er niet geantwoord is. Afmelding of nee: in mail_unsubscribed. Nog open: groep 1, groep 3, circulairambachtscentrum (contactformulier).
