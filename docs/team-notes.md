@@ -21245,3 +21245,4 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Correctie op de ochtendronde: de Fisher-Price stapelringen zijn van 3eeceb51, niet 09e089ec, en zijn al goed (Shopify verkocht 12-12 01:26, Marktplaats delisted).
 - Toon: Vinted 11142381587 geeft nu 404; 10819769591 staat nog online, extensie vandaag actief.
 - WhatsApp niet gelezen of klaargezet: computerbediening kan in een geplande run niet worden goedgekeurd. "stop" van kakelbont-assen niet op de blokkadelijst nagekeken (privacyplugin weigerde het commando).
+- Janina: antwoord verstuurd na akkoord van Daniel (12-12).
