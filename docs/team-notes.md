@@ -21270,3 +21270,10 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Blog/gidsen: ±560 bezoeken per 28 dagen, 26% betrokken, 0 aanmeldingen. Knop toegevoegd direct onder het korte antwoord, onderste knop boven "Verder lezen", beide naar /register in plaats van de startpagina; meet cta_click met cta_location artikel_boven/artikel_onder.
 - GA4: dashboards "Omnivaleur gebruik" en "Landingspagina's" stonden in geen menugroep; nu onder "Aangepaste dashboards". Landingspagina's filtert China en Singapore weg, kaarten hebben duidelijke namen; in het gebruiksdashboard is "Verkoopcategorie" vervangen door apparaatsoort.
 - 19 node-proeven rond background.js/app.html waren al rood vóór deze wijziging (zelfde lijst voor en na). Niet onderzocht.
+
+## 12-12-2026 14:20: bewaking Deco & Stones, nameting dubbele advertenties (Claude)
+- Extensie actief (1.0.449). Vandaag 104 Marktplaats- en 117 2dehands-plaatsingen gelukt; 1 Marktplaats-fout ("geen advertentievorm", Carneool armband 10:16 UTC), om 11:02 alsnog gelukt. 377 artikelen.
+- Nameting van de 6 verwijderingen (akkoord Joannine 11-12): 5 weg (openbare pagina 410). NIET weg: Malachiet m2475877668, verwijderen brak om 08:55 UTC af op "Frame with ID 0 was removed"; m2475877668 en m2475876846 staan allebei online. Niet opnieuw klaargezet (grens van de bewakingstaak): wacht op Daniel.
+- Kyaniet, Aquaprase, Turks Agaat, Angeliet en Chalcopyriet hanger: elk één advertentie online, de tweede geeft 410 maar staat bij ons nog op 'active'. Geen verwijderopdracht van ons. Niets aan gewijzigd.
+- 5 advertenties staan op "mogelijk verkocht" (gereserveerd op Marktplaats) en wachten op haar bevestiging.
+- 2dehands "2 Kleurige Seleniet theelichtje" wacht op de rubriek van haar eigen oude Marktplaats-advertentie (andere titel, wordt niet teruggevonden); na 6 uur (±17:14 NL) valt de wachttijd weg.
