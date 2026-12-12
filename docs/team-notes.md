@@ -21313,3 +21313,11 @@ Lijst met doelsites en teksten in docs/linkbuilding.md. Niets verstuurd of aange
 ## 12-12-2026: toolpagina's nieuw vormgegeven (Claude, op verzoek van Daniel)
 
 Daniel vond de gratis tools karig en visueel niet aantrekkelijk. Nu: tool meteen in beeld, voorbeelduitkomst in plaats van een leeg vak (margeregeling, advertentietekst, belastingcheck), kaarten voor tekst, tabellen en het overzicht. Code: backend/api/tools.py (_indeling), frontend/assets/tools.css.
+
+## 12-12-2026: Deco & Stones, vijf vragen van Joannine nagelopen (Claude, opdracht Daniel)
+
+- "Standaard" zelf aanvinken: een zakelijk account heeft onder "Hoe wil je adverteren?" andere namen dan `bundle-option-FREE`. Vandaag 84 van 109 Marktplaats-plaatsingen zonder gevonden gratis keuze, 56 keer handwerk. Gerepareerd in extensie 1.0.451 (kiest alleen een vakje zonder bedrag boven nul). Haar formulier zelf niet gezien: na de Web Store-upload nameten ("Free option" in de jobs).
+- Dubbel: 724 advertenties live, 455 daarvan niet in Omnivaleur (haar oude). Lijst met 15 naamgelijke paren plus Malachiet: data/deco-stones-mogelijk-dubbel.html (alleen Daniels Mac). Advies aan haar: de oude weghalen.
+- Malachiet m2475877668 staat nog dubbel; niet opnieuw klaargezet, zij haalt hem zelf weg.
+- Help: vier vragen erbij (Standaard, verlengen, dubbel, pakketgrens). Plan-regel zegt nu dat ze tot 15 januari onbeperkt kan plaatsen.
+- Automatisch herplaatsen pas aanraden als 1.0.451 bij haar staat, anders gaat een advertentie weg en blijft de nieuwe op "Standaard" hangen.
