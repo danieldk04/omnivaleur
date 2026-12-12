@@ -1222,7 +1222,7 @@
       "pillar": "B",
       "format": "howto",
       "slug": "how-to-sell-bundles-on-vinted-step-by-step-for-resellers",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "bundels-verkopen-op-vinted-stap-voor-stap-handleiding",
       "priority": 131
     },
@@ -2503,6 +2503,16 @@
       "action": "created",
       "url_path": "/reseller-tools/do-you-owe-tax-on-marktplaats-and-vinted-sales-in-belgium-dac7-rules-2024",
       "published_at": "2026-12-11T00:57:31.289771+00:00"
+    },
+    {
+      "keyword": "how to sell bundles on Vinted: step by step for resellers",
+      "slug": "how-to-sell-bundles-on-vinted-step-by-step-for-resellers",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "action": "created",
+      "url_path": "/reseller-tools/how-to-sell-bundles-on-vinted-step-by-step-for-resellers",
+      "published_at": "2026-12-12T01:01:33.309774+00:00"
     }
   ]
 }
