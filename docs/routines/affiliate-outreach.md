@@ -81,7 +81,9 @@ voor de mail klaarstaat, alle vier:
 1. Zoho Verzonden en Inbox doorzoeken op adres, domein, naam en handle (niet alleen het exacte adres).
 2. Het tabblad Creators in "Omnivaleur E-mail outreach" en `creator_outreach_meting.py stand`.
 3. De Instagram-DM's van Daniel in Claude in Chrome (ingelogd): zoek het handle of de naam in Berichten, ook
-   in berichtverzoeken. Staat er een gesprek, hoe oud ook: overslaan en in het leerlog noteren.
+   in berichtverzoeken, en OPEN daarna altijd de chat zelf. Zoeken op handle toont een bestaand gesprek niet
+   altijd (12-12: alleen "Meer accounts" terwijl er al een DM in stond). Alleen een lege chat telt als schoon.
+   Staat er een gesprek, hoe oud ook: overslaan en in het leerlog noteren.
 4. Is Chrome of Instagram niet bereikbaar in jouw sessie, of kun je niet uitsluiten dat Daniel de persoon al
    kent: NIET mailen. Zoek het zelf uit (punt 5) en ga door met de volgende; zet de kandidaat niet als "check bij Daniel" in je rapport.
 5. Zelf uitzoeken, nooit aan Daniel vragen (Daniel, 30-11-2026: "ik hoef niks te doen, ik antwoord wel zelf").
