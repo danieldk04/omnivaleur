@@ -21283,3 +21283,8 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - De pagina's onder /tools en /nl/tools hadden geen Analytics-code: gebruik was nooit gemeten. Toegevoegd, met gebeurtenis `tool_gebruikt` en knopnamen `tool_onder`, `tool_uitkomst`, `tool_menu`. Cijfers tellen vanaf vandaag.
 - Downloads achter e-mail (tool_aanmeldingen): 2 sinds de start, allebei de voorraadsheet.
 - Blogs, 14-11 t/m 11-12, uit zoekmachines: gidsen (/reseller-tools) 201 bezoeken, 0 aanmeldingen; overstappagina's (/crosslisting, /crosslisten) 43 bezoeken, 4 aanmeldingen; vergelijkingen 13, 0. Ongeveer 219 "direct" instappen met 5% betrokkenheid zijn vrijwel zeker bots.
+
+## 12-12-2026: "verkocht op Revaleur" kwam niet op revaleur.com (Claude, melding Daniel)
+- Oorzaak: `meld_aan_revaleur` stuurde niets als het verkoopkanaal `revaleur` was, ook niet als Daniel dat zelf zei (verkoop aan de deur). Gerepareerd in a8d470e1: alleen bij een bestelling uit de webshop zelf gaat er niets terug.
+- Vest (954) was in Omnivaleur niet geregistreerd (alles stond nog actief; waardoor is niet vastgesteld). Nu geboekt als verkocht op Revaleur, zonder prijs. Truien (1116) en (1125) opnieuw gemeld. Alle drie "Sold" op de site en van Marktplaats, 2dehands en Vinted af.
+- Open: Massimo Dutti coltrui (1071), verkocht op Vinted 28-09, staat nog te koop op revaleur.com. Wacht op akkoord van Daniel.
