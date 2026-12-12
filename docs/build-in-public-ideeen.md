@@ -62,6 +62,7 @@ Niets verzinnen: een cijfer staat hier alleen als het gemeten is, met datum en b
 
 | Datum | Van | Idee of vraag | Wat we ermee kunnen | Status |
 |---|---|---|---|---|
+| 12-12-2026 | Alex Chiotis (IH, dag 176) | Vraag: worden partners uitbetaald voor of na het sluiten van de terugbetaaltermijn? | Beantwoord 12-12: meestal erna (uitbetaalbaar 60 dagen na betaling, incasso tot 8 weken terug te draaien), latere terugbetaling verrekenen met de volgende uitbetaling | Beantwoord |
 | 09-12-2026 | Alex Chiotis (IH, dag 176) | Waar komt het log van terugbetalingen en minuten te staan: bij de Stripe-controle of apart? | Beantwoord 09-12: apart notitieblad, Stripe-controle leest alleen betalingen; koppelen pas bij echte partners | Beantwoord |
 | 08-12-2026 | Alex Chiotis (IH, dag 176) | Log bij de eerste uitbetalingsronde hoeveel terugbetalingen je vindt en hoe lang de controle duurt; zet je het getal meteen of na meer uitbetalingen? | Hoort bij de open belofte van 15-02-2027: beide meten. Beantwoord 08-12: meteen na de eerste ronde, later bijstellen | Beantwoord |
 | 07-12-2026 | hiredov (IH, dag 180) | Lopen voorraadaantallen uit elkaar als hetzelfde stuk op meerdere marktplaatsen staat, en hoe zie je dat? | Mogelijk onderwerp voor een update over verkoopcontrole en de tijd tussen verkoop en verwijderen | Beantwoord 07-12 |
