@@ -17,6 +17,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
+import subprocess
 import sys
 import urllib.request
 import uuid
@@ -62,13 +64,45 @@ def _tg_json(methode: str, body: dict) -> dict:
         return json.loads(r.read())
 
 
+def _programma(naam: str) -> str:
+    """ffmpeg/ffprobe, ook als de geplande taak Homebrew niet in het pad heeft."""
+    pad = shutil.which(naam) or f"/opt/homebrew/bin/{naam}"
+    if not Path(pad).exists():
+        raise SystemExit(f"{naam} niet gevonden; zonder kan de video niet goed op Telegram")
+    return pad
+
+
+def video_maten(pad: Path) -> dict:
+    """Breedte, hoogte en duur zoals de video op het scherm hoort te staan."""
+    uit = subprocess.run([_programma("ffprobe"), "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream=width,height:stream_side_data=rotation:format=duration", "-of", "json", str(pad)],
+                         capture_output=True, check=True, text=True).stdout
+    d = json.loads(uit)
+    s = d["streams"][0]
+    b, h = int(s["width"]), int(s["height"])
+    if any(abs(int(z.get("rotation", 0))) % 180 == 90 for z in s.get("side_data_list", [])):
+        b, h = h, b
+    return {"width": b, "height": h, "duration": round(float(d["format"]["duration"]))}
+
+
+def voorbeeldplaatje(pad: Path) -> bytes:
+    """Eerste beeld als JPEG van hoogstens 320 px, zoals Telegram een thumbnail wil."""
+    return subprocess.run([_programma("ffmpeg"), "-v", "error", "-i", str(pad), "-frames:v", "1",
+                           "-vf", "scale=320:320:force_original_aspect_ratio=decrease", "-f", "image2pipe",
+                           "-vcodec", "mjpeg", "-"], capture_output=True, check=True).stdout
+
+
 def _tg_video(pad: Path, bijschrift: str) -> dict:
+    # Maten zelf meegeven: boven 10 MB leest Telegram ze niet uit en toont het een uitgerekt vierkant (12-12-2026).
     grens = uuid.uuid4().hex
     delen = []
-    for naam, waarde in (("chat_id", _chat()), ("caption", bijschrift[:1000]), ("supports_streaming", "true")):
+    velden = {"chat_id": _chat(), "caption": bijschrift[:1000], "supports_streaming": "true", **video_maten(pad)}
+    for naam, waarde in velden.items():
         delen.append(f"--{grens}\r\nContent-Disposition: form-data; name=\"{naam}\"\r\n\r\n{waarde}\r\n".encode())
-    delen.append(f"--{grens}\r\nContent-Disposition: form-data; name=\"video\"; filename=\"{pad.name}\"\r\n"
-                 f"Content-Type: video/mp4\r\n\r\n".encode() + pad.read_bytes() + b"\r\n")
+    for veld, bestandsnaam, soort, inhoud in (("video", pad.name, "video/mp4", pad.read_bytes()),
+                                              ("thumbnail", "thumb.jpg", "image/jpeg", voorbeeldplaatje(pad))):
+        delen.append(f"--{grens}\r\nContent-Disposition: form-data; name=\"{veld}\"; filename=\"{bestandsnaam}\"\r\n"
+                     f"Content-Type: {soort}\r\n\r\n".encode() + inhoud + b"\r\n")
     delen.append(f"--{grens}--\r\n".encode())
     req = urllib.request.Request(f"https://api.telegram.org/bot{_token()}/sendVideo", method="POST",
                                  headers={"Content-Type": f"multipart/form-data; boundary={grens}"}, data=b"".join(delen))

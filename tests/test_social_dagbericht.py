@@ -82,3 +82,30 @@ def test_oude_planning_zonder_lijn_telt_als_en(D):
     D.plan("2026-12-04", None, "nieuw nl", lijn="NL")
     d = D._dag(D._lees(D.PLANNING, {}), "2026-12-04")
     assert d["EN"]["taak"] == "oud" and d["NL"]["taak"] == "nieuw nl"
+
+
+def test_video_gaat_met_eigen_maten_naar_telegram(D, tmp_path, monkeypatch):
+    """Zonder width/height toont Telegram een video boven 10 MB uitgerekt (12-12-2026)."""
+    v = tmp_path / "v.mp4"
+    v.write_bytes(b"film")
+    (tmp_path / "tok.txt").write_text("123:abc")
+    monkeypatch.setenv("TELEGRAM_TOKEN_BESTAND", str(tmp_path / "tok.txt"))
+    monkeypatch.setattr(D, "video_maten", lambda p: {"width": 1080, "height": 1920, "duration": 17})
+    monkeypatch.setattr(D, "voorbeeldplaatje", lambda p: b"jpg")
+    gezien = []
+
+    class Antwoord:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b'{"ok": true}'
+
+    monkeypatch.setattr(D.urllib.request, "urlopen", lambda req, timeout: gezien.append(req.data) or Antwoord())
+    D._tg_video(v, "Video van vandaag")
+    for naam, waarde in (("width", b"1080"), ("height", b"1920"), ("duration", b"17")):
+        assert b'name="%s"\r\n\r\n%s\r\n' % (naam.encode(), waarde) in gezien[0]
+    assert b'name="thumbnail"; filename="thumb.jpg"' in gezien[0]
