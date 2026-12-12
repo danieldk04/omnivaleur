@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=87ddb833f9"></script>
+<script src="/i18n.js?v=18ad8c1b17"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -5455,10 +5455,10 @@ function planVooruitblikTekst(v, lang) {
   if (v.soort === 'hoger') {
     const plus = v.volgend === 'plus';
     return lang
-      ? (plus ? `You have ${n} active items. When the limits start on 15 January, Plus (€29.99 per month excl. VAT) is the plan that fits. Nothing switches by itself, you choose when.`
-              : `You have ${n} active items. When the limits start on 15 January, Ultra (€49.00 per month excl. VAT) is the plan that fits. Nothing switches by itself, you choose when.`)
-      : (plus ? `With ${n} active items Plus (€29.99) fits you from 15 January.`
-              : `With ${n} active items Ultra (€49.00) fits you from 15 January.`);
+      ? (plus ? `You have ${n} active items. When the limits start on 15 January, Plus (€29.99 per month excl. VAT) is the plan that fits. Until then you can place as many items as you like. Nothing switches by itself, you choose when.`
+              : `You have ${n} active items. When the limits start on 15 January, Ultra (€49.00 per month excl. VAT) is the plan that fits. Until then you can place as many items as you like. Nothing switches by itself, you choose when.`)
+      : (plus ? `With ${n} active items Plus (€29.99) fits you from 15 January. Until then you can place as many as you like.`
+              : `With ${n} active items Ultra (€49.00) fits you from 15 January. Until then you can place as many as you like.`);
   }
   if (v.soort === 'groot') {
     return lang ? 'You have a lot of active items, so you got a personal email from Daniel about your plan.' : 'You got a personal email about your plan.';
@@ -17647,7 +17647,7 @@ function renderAnalytics(force) {
   ['f-title', 'f-desc'].forEach((id) => { const el = $(id); if (el) el.addEventListener('input', plan); });
 })();
 </script>
-<script src="/onboarding.js?v=20261106a"></script>
+<script src="/onboarding.js?v=20261212a"></script>
 <script src="/poort.js?v=20261117k"></script>
 </body>
 </html>

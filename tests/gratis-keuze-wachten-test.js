@@ -12,7 +12,7 @@ const src = fs.readFileSync(__dirname + "/../extension/content/shared.js", "utf8
 let fout = 0;
 const eis = (ok, tekst) => { if (!ok) { fout++; console.error("FOUT: " + tekst); } else console.log("ok: " + tekst); };
 
-const wacht = src.indexOf("for (let i = 0; i < 30 && !qs(gratisKnop); i++) await sleep(500);");
+const wacht = src.indexOf("for (let i = 0; i < 30 && !vindGratisKeuze(); i++) await sleep(500);");
 const klik = src.indexOf("let gratisGekozen = await klikGratis();");
 const plaats = src.indexOf("btn.click();\n    clog(\"plaatsen: op de knop geklikt");
 eis(wacht > 0, "er wordt tot 15 seconden op de gratis-keuze gewacht");

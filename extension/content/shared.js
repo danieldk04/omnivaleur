@@ -2314,8 +2314,43 @@ window.CL = (() => {
     return false;
   }
 
+  // DE GRATIS KEUZE HEET NIET OVERAL "FREE" (12-12-2026, Deco & Stones).
+  //
+  // Marktplaats noemt elk vakje onder "Hoe wil je adverteren?" naar het soort
+  // pakket: bundle-option-{bundleType}. Particulieren krijgen FREE, zakelijke
+  // accounts andere namen (in hun code staan o.a. SMB_CORE_BUNDLE_BASIC en
+  // BUSINESS_BUNDLE_BASIC). Bij haar vond de extensie de keuze daardoor niet en
+  // moest ze "Standaard" zelf aanvinken. Zonder FREE kiezen we daarom op wat er
+  // staat, en alleen als er nergens een bedrag boven nul in het vakje staat.
+  function keuzeTekst(el) {
+    const bladeren = [...((el.querySelectorAll && el.querySelectorAll("*")) || [])]
+      .filter((e) => !e.children.length)
+      .map((e) => (e.textContent || "").replace(/\s+/g, " ").trim())
+      .filter(Boolean);
+    return bladeren.length ? bladeren : [(el.textContent || "").replace(/\s+/g, " ").trim()];
+  }
+
+  function vindGratisKeuze() {
+    const free = qs('[data-testid="bundle-option-FREE"]');
+    if (free) return free;
+    const zonderPrijs = [...document.querySelectorAll('[data-testid^="bundle-option-"]')]
+      .map((el) => ({ el, stukken: keuzeTekst(el) }))
+      .filter(({ stukken }) => !/€\s*[\d.,]*[1-9]/.test(stukken.join(" | ")));
+    const opNaam = zonderPrijs.find(({ stukken }) => /^(gratis|standaard|gratuit)\b/i.test(stukken[0]));
+    const opPrijs = zonderPrijs.find(({ stukken }) => /€\s*0(?!\d)/.test(stukken.join(" | ")));
+    return (opNaam || opPrijs || {}).el || null;
+  }
+
+  // Staat er geen gratis keuze, dan moet in de melding staan welke er wel waren.
+  function keuzesKort() {
+    return [...document.querySelectorAll('[data-testid^="bundle-option-"]')]
+      .map((el) => `${el.getAttribute("data-testid").slice(14)}=${keuzeTekst(el).slice(0, 2).join(" ").slice(0, 30)}`)
+      .join("; ").slice(0, 200) || "geen";
+  }
+
   function selectBundleFree() {
-    const bundleEl = qs('[data-testid="bundle-option-FREE"] input');
+    const keuze = vindGratisKeuze();
+    const bundleEl = keuze && keuze.querySelector && keuze.querySelector("input");
     if (bundleEl) { bundleEl.click(); return; }
     clickRadioByValue("FREE");
   }
@@ -2821,7 +2856,7 @@ window.CL = (() => {
     const betaaldeRubriek = /betalende (?:categorie|rubriek)|cat[ée]gorie payante/i.test(paginaTekst);
     const betaalknop = /^(?:naar betalen|betalen|doorgaan naar betalen|vers le paiement|payer)$/i
       .test(knoptekst);
-    if (!betaalknop && !(betaaldeRubriek && !qs('[data-testid="bundle-option-FREE"]'))) return null;
+    if (!betaalknop && !(betaaldeRubriek && !vindGratisKeuze())) return null;
     const site = /2dehands\.be/.test((location && location.hostname) || "")
       ? "2dehands (2dehands.be)" : "Marktplaats (marktplaats.nl)";
     const rubriek = (paginaTekst.match(/Gekozen categorie\s+(.{2,80}?)\s+Wijzigen/i) || [])[1]
@@ -3008,8 +3043,11 @@ window.CL = (() => {
     // moment gewoon nog niet getekend, en we klikten één keer en gingen door.
     // Nu kijken we tot 15 seconden of hij er komt en klikken pas dan; staat hij er
     // daarna nog niet (betalende rubriek), dan gaat het zoals eerst.
-    const gratisKnop = '[data-testid="bundle-option-FREE"]';
-    for (let i = 0; i < 30 && !qs(gratisKnop); i++) await sleep(500);
+    for (let i = 0; i < 30 && !vindGratisKeuze(); i++) await sleep(500);
+    const gevonden = vindGratisKeuze();
+    const gratisKnop = gevonden && gevonden.getAttribute
+      ? `[data-testid="${gevonden.getAttribute("data-testid")}"]`
+      : '[data-testid="bundle-option-FREE"]';
     const klikGratis = () => new Promise((res) => {
       try {
         chrome.runtime.sendMessage(
@@ -3022,6 +3060,7 @@ window.CL = (() => {
       await sleep(700);
       gratisGekozen = await klikGratis();
     }
+    if (/niet gevonden/i.test(String(gratisGekozen))) gratisGekozen += ` (keuzes: ${keuzesKort()})`;
     clog(`gratis-keuze: ${gratisGekozen}`);
     _laatsteGratisKlik = gratisGekozen;
     await sleep(400);
