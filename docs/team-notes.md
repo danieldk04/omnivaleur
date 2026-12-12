@@ -21287,7 +21287,7 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 ## 12-12-2026: "verkocht op Revaleur" kwam niet op revaleur.com (Claude, melding Daniel)
 - Oorzaak: `meld_aan_revaleur` stuurde niets als het verkoopkanaal `revaleur` was, ook niet als Daniel dat zelf zei (verkoop aan de deur). Gerepareerd in a8d470e1: alleen bij een bestelling uit de webshop zelf gaat er niets terug.
 - Vest (954) was in Omnivaleur niet geregistreerd (alles stond nog actief; waardoor is niet vastgesteld). Nu geboekt als verkocht op Revaleur, zonder prijs. Truien (1116) en (1125) opnieuw gemeld. Alle drie "Sold" op de site en van Marktplaats, 2dehands en Vinted af.
-- Open: Massimo Dutti coltrui (1071), verkocht op Vinted 28-09, staat nog te koop op revaleur.com. Wacht op akkoord van Daniel.
+- Coltrui (1071): na akkoord opnieuw gemeld. Staat niet in sitemap, collecties of productfeed en een vers verzoek geeft 404 (dus niet te koop), maar geen Sold-pagina; vermoedelijk ander artikelnummer in de Revaleur-database. Het adres zonder parameter toonde nog een oude kopie uit de cache: controleer de site daarom altijd met `?v=<iets>`.
 
 ## 12-12-2026: overstappagina's, tools en blogs op zoekcijfers (Claude, opdracht Daniel)
 

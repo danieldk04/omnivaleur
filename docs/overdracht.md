@@ -1,6 +1,6 @@
 # Overdracht: lees dit als eerste
 
-Aangevuld 12-12-2026 (Revaleur): zelf 'verkocht op Revaleur' zeggen zet het artikel nu ook in de webshop op verkocht (a8d470e1). Open: coltrui (1071) afmelden na akkoord Daniel, zie team-notes 12-12.
+Aangevuld 12-12-2026 (Revaleur): zelf 'verkocht op Revaleur' zeggen zet het artikel nu ook in de webshop op verkocht (a8d470e1). Coltrui (1071) is van de site, zie team-notes 12-12.
 Aangevuld 12-12-2026 (Analytics-ronde): uitlogfout gerepareerd (app.html live, extensie 1.0.450 wacht op Web Store-upload door Daniel; een week daarna /login.html?verlopen=1 in GA4 nameten), aanmeldknoppen op blog/gidsen, GA4-dashboards in het menu. Zie team-notes 12-12 'Analytics doorgelicht'.
 Bijgewerkt 12-12-2026 (kennisoverdracht, gedraaid ±09:00, Daniels hoofdaccount): server gemeten op commit d3086115 (= HEAD, laatste code ef31e5da), extensie in git 1.0.448, zie onderaan 'Aanvulling 12-12'.
 Bijgewerkt 11-12-2026 (kennisoverdracht, gedraaid ±13:25, Daniels hoofdaccount): server gemeten op commit 8706d25d (alle latere commits zijn alleen documentatie), extensie in git 1.0.445, zie onderaan 'Aanvulling 11-12'.
