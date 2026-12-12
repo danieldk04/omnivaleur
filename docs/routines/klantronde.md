@@ -5,6 +5,10 @@ klantfouten (ochtend), onboarding (ochtend), schrijfstijl leren, kennisoverdrach
 ingeplande mailronde. Doel: Daniel hoeft geen mail meer door te plakken en niet te onthouden wie al antwoord kreeg.
 
 ## Regels die boven de deelbestanden gaan
+0. **Altijd het maximale (Daniel, 12-12-2026).** Voor nieuwe en bestaande klanten: doe alles wat je zelf kunt en
+   laat niets aan het toeval over. Kijk ook waar de klant nog niet over klaagde, repareer de oorzaak én de
+   gevolgen, meet na tot het echt klopt, en stop niet bij "waarschijnlijk". Alleen wat echt niet zonder Daniel of
+   de klant kan, blijft open, met wat je al probeerde.
 1. **Eerst fixen, dan antwoorden.** Oorzaak 100% bewezen, gerepareerd, live, nagemeten op de plek waar de klant het
    ziet. Pas dan een bericht, met wat er nu werkt. Nooit "ik ga het nakijken". Niet 100% zeker: niets sturen.
 2. **Alleen escaleren als Daniel nodig is** (besluit, geld, een stap die alleen hij kan):
