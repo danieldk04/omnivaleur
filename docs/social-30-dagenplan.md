@@ -145,3 +145,4 @@ Beginstand 03-12 (eerste ronde, via Schedchie): YouTube 1.439 / 734 / 405, Insta
 ### Logboek NL
 | Datum | Test | Uitslag |
 |---|---|---|
+| 12-12 | Week A: TikTok NL met de hand tegenover Schedchie | Met de hand (avond, prijs) 0 / 0 weergaven. Via Schedchie (vijf euro, hoodie, voorraadvraag) 0 / 0 / 159. Met de hand is niet beter, dus TikTok NL blijft via Schedchie. Weinig video's; foto (06-12) en uren (10-12) zijn met de hand niet gevonden. |
