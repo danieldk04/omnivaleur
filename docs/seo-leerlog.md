@@ -36,3 +36,6 @@ Beoordeling: vanaf 29-12 (28 dagen na de wijziging) vergelijken met bovenstaande
 
 ## Ahrefs
 Crawl gestart 01-12 (project 10426457), uitkomst staat in team-notes.
+
+## 12-12-2026: ronde buiten de routine om (opdracht Daniel)
+Titels gewijzigd van alle gratis tools (13) en van: best-time-to-post-on-vinted, how-to-create-bundles-on-vinted, bundel-maken-op-vinted, bestelling-annuleren-op-vinted, verzendlabel-marktplaats-printen, marktplaats-kosten-overzicht. Voor de 8-wekenregel telt 12-12: niet opnieuw wijzigen voor 06-02-2027. Oude titels staan in team-notes. Linkbuilding: docs/linkbuilding.md.
