@@ -21257,3 +21257,9 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Gebouwd (9881591a): kaartje "Wil je een review achterlaten?" rechtsonder op het dashboard, alleen voor betalende klanten (status active, dus geen proef of gratis toegang) met een artikel van 30+ dagen oud. Voor iedereen die daaraan voldoet, niet alleen tevreden klanten. "Niet nu" of het kruisje: na 60 dagen nog 1 keer. "Niet meer vragen" of "Review schrijven": nooit meer. Stand staat in de instellingen (`trustpilot_vraag`).
 - Bewust geen beloning: Trustpilot verbiedt elke beloning voor een review.
 - Idee, niet besloten: beloning voor een klantverhaal op de eigen site ("winkel uitgelicht", met vermelding dat de klant iets kreeg). Staat op de te-bouwen-lijst.
+
+## 12-12-2026: leadbron OpenStreetMap erbij (Claude, Daniel: "Andere bron zoeken")
+- Nieuw: `scripts/leadgen_osm.py` (NL en BE: winkels met label tweedehands, antiek, vintage of verzamel; e-mail uit de kaart of de eigen site). Gratis, geen Serper-tegoed. Goede doelen, kringloop en Belgische winkels zonder Nederlandstalige site vallen af.
+- Gedraaid: 1.728 winkels, 56 toegevoegd (extra_leads 641 naar 697), wachtrij 29 naar 84. Niet in de sheet gezet. Namen niet stuk voor stuk op de site nagekeken.
+- `leadgen_aanvullen.py` draait dit nu vóór de Serper-rondes. De bron is klein: een volgende keer levert hij alleen nieuwe winkels op de kaart op.
+- De openbare kaartserver (Overpass) is soms vol; het script probeert dan opnieuw.

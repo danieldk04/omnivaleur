@@ -76,7 +76,11 @@ def main() -> None:
     wacht = len(lm._wachtrij(lm._db_lees("mail_state", {}) or {}, 10 ** 6))
     print(f"nieuw: {len(nieuw_mp)} Marktplaats, {len(nieuw_dh)} 2dehands; wachtrij nu {wacht}")
     if wacht < DREMPEL:
-        # Marktplaats en 2dehands zijn bijna leeggetrokken (29-11-2026): daarna Serper.
+        # Marktplaats en 2dehands zijn bijna leeggetrokken (29-11-2026): eerst
+        # OpenStreetMap (gratis, 12-12-2026), dan pas Serper (betaald tegoed).
+        _stap("scripts/leadgen_osm.py", "--schrijf")
+        wacht = len(lm._wachtrij(lm._db_lees("mail_state", {}) or {}, 10 ** 6))
+    if wacht < DREMPEL:
         from datetime import date
         _stap("scripts/leadgen_serper.py", "--ronde", f"auto {date.today():%d-%m}",
               "--max", "60", "--schrijf")

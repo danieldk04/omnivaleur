@@ -810,3 +810,6 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 ## Aanvulling 12-12 (middag): review-vraag in het dashboard
 - Live: wegklikbare Trustpilot-vraag voor betalende klanten (9881591a), zie team-notes 12-12. Nog niet bij een echte klant gezien.
 - Open bij Daniel: of "winkel uitgelicht" (beloning voor een klantverhaal) gebouwd wordt.
+
+## Aanvulling 12-12 (leadgen)
+- Nieuwe gratis leadbron `scripts/leadgen_osm.py` (OpenStreetMap); zit in `leadgen_aanvullen.py` vóór Serper. Wachtrij 84 op 12-12. Serper-tegoed circa 310 zoekopdrachten, gedeeld met de blogresearch.
