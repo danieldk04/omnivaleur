@@ -21224,3 +21224,9 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Joannine (WhatsApp 11-12 21:37-21:38): de Marktplaatstekst bij de 4 artikelen is goed zo, niet aanpassen. Klanten willen maten en gewicht; die staan op MP en volgens haar op de website, maar komen niet mee.
 - Gemeten op de openbare Store API: 230 van 389 producten hebben een korte beschrijving (daar staat o.a. "ca. 18-20 mm"), 199 hebben kenmerken (Maat, Steensoort). Wij nemen alleen de lange beschrijving. Dit corrigeert de notitie van 11-12 "nergens maten ingevuld"; gewicht- en afmetingsvelden zijn wel leeg. Op de te-bouwen-lijst, niet gebouwd.
 - WhatsApp-proef (Daniel): via computerbediening lezen en een concept typen werkt op zijn Mac; niets verstuurd. Berichten aan haar gaan alleen na zijn ja.
+
+## 12-12-2026 09:55: Deco & Stones, maten gaan nu mee (Claude, live f06f0ab2)
+- Regel van Daniel: stuurt een klant iets, dan eerst repareren en daarna pas het bericht met wat gefixt is (staat in docs/routines/bewaking-deco-stones.md).
+- WooCommerce-import neemt nu lange en korte beschrijving samen (geldt voor alle WooCommerce-klanten, voor producten die vanaf nu worden ingelezen). Bestaande artikelen van andere klanten zijn niet aangevuld.
+- Bij haar 255 artikelen aangevuld en 1 wachtende 2dehands-opdracht; de 4 met eigen Marktplaatstekst niet aangeraakt. Oude teksten: data/deco-stones-teksten-voor-1212.json (alleen Daniels Mac). Online advertenties niet aangepast.
+- Concept voor haar staat onverstuurd in WhatsApp op Daniels Mac.
