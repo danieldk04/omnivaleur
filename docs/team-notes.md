@@ -21213,3 +21213,9 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Haar extensie is sinds 11-12 16:25 UTC niet gezien (computer uit, versie 1.0.447). De 6 verwijderopdrachten staan daarom nog pending; nameting volgt na uitvoering.
 - Na de meting van 11-12 13:49-13:53 UTC geen nieuwe fouten.
 - Kyaniet m2475909777 en Aquaprase m2475909986: openbare pagina geeft 410 en ze zaten niet in de scan van 13:55, maar staan bij ons nog op 'active'. Geen echte dubbelen meer; niets aan gewijzigd.
+
+## 12-12-2026: Dagelijkse klantfouten (ochtendronde, Claude)
+- Stap 2: 1532 jobs in 24 uur. Fouten vooral bij Deco & Stones (a88de325: 2dehands-prijsfout, laatste voor 13:53 UTC, sinds 1.0.447 weg; MP "geen advertentievorm", gerepareerd in 1.0.448) en de nieuwe klant tfezza85 (3d83a7f5).
+- tfezza85: merk "New Amsterdam Surf Association" (30 tekens) gaf op Marktplaats "Invoer te lang 30/25"; de plaatsing stopte. Gerepareerd in extensie 1.0.449 (`merkTekortOpLengte` in shared.js, proef tests/merk-te-lang-test.js, voor/na gemeten). Haar extensie draait 1.0.448; 1.0.449 moet naar de Web Store. "Universele maat" (3x) is 1.0.448. Vinted-verwijdering 3x niet ingelogd (klant-eigen).
+- Stap 2b: 359 plaatsingen bij 8 klanten, geen verdachte kleur of maat.
+- Stap 2c: herplaatsingen 201 met en 20 zonder eigen rubriek (geen STORING). Goudlief 628: 88 (was 114), allemaal oud (m245x-m246x), geen nieuwe; daalt dus door verversing. 96e30080: titel/prijs-verschillen door klant zelf. Deco & Stones: 7 boekensteunen staan in 1387 (haar eigen rubriek), 2 hangers niet meer op haar openbare lijst. 09e089ec: Fisher-Price stapelringen verkocht op Shopify en nog live op MP (open, tweeling-script: alleen overgeslagen paren). 2dehands-nacontrole niet apart afgemaakt (de gecombineerde run toonde alleen MP).

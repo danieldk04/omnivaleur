@@ -1513,10 +1513,24 @@ window.CL = (() => {
     return !!el && !!(el.value || "").trim();
   }
 
+  // MERK LANGER DAN HET VELD TOESTAAT (12-12-2026, tfezza85): "New Amsterdam Surf
+  // Association" (30 tekens) gaf op Marktplaats "Invoer te lang" (30/25) en de
+  // advertentie werd niet geplaatst. Het merkveld neemt maximaal 25 tekens; we
+  // korten af op een woordgrens, zoals een verkoper zelf zou doen.
+  function merkTekortOpLengte(brand, el) {
+    const max = el && el.maxLength > 0 ? el.maxLength : 25;
+    const b = String(brand || "").trim();
+    if (b.length <= max) return b;
+    const knip = b.slice(0, max);
+    const sp = knip.lastIndexOf(" ");
+    return (sp >= 8 ? knip.slice(0, sp) : knip).trim();
+  }
+
   async function fillBrandField(brand) {
     const el = brandField();
     if (!el || !brand) return false;
     if (el.tagName === "SELECT") return fillNativeSelect(el, brand) || kiesOverigMerk(el);
+    brand = merkTekortOpLengte(brand, el);
     // Het merkveld is een autocomplete: gewoon tekst erin zetten wordt door de
     // pagina teruggedraaid. De beproefde route loopt via de main world.
     await fillBrand(brand);
