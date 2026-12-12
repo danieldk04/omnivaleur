@@ -12,13 +12,10 @@ Zonder --echt wordt er niets verstuurd. Toestemming: Daniel, 12-12-2026.
 from __future__ import annotations
 
 import argparse
-import contextlib
 import email.utils
-import imaplib
 import re
 import smtplib
 import sys
-import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -152,9 +149,7 @@ def antwoord(uid: str, mapnaam: str, tekst: str, echt: bool) -> int:
         with smtplib.SMTP_SSL(c["smtp_host"], 465, timeout=30) as smtp:
             smtp.login(c["gebruiker"], c["wachtwoord"])
             smtp.send_message(msg)
-        with contextlib.suppress(Exception):
-            imap.append(Z.q(Z.speciale_map(imap, "\\Sent", "Sent")), "\\Seen",
-                        imaplib.Time2Internaldate(time.time()), msg.as_bytes())
+        # Niet zelf in Verzonden zetten: Zoho bewaart een SMTP-verzending al (anders staat hij er twee keer).
     print(f"Verstuurd aan {aan}: {msg['Subject']}")
     return 0
 

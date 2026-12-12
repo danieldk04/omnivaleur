@@ -434,10 +434,7 @@ def _server():
             with smtplib.SMTP_SSL(c["smtp_host"], 465, timeout=30) as smtp:
                 smtp.login(c["gebruiker"], c["wachtwoord"])
                 smtp.send_message(msg)
-            verstuurd = speciale_map(imap, "\\Sent", "Sent")
-            with contextlib.suppress(Exception):
-                imap.append(q(verstuurd), "\\Seen",
-                            imaplib.Time2Internaldate(time.time()), msg.as_bytes())
+            # Niet zelf in Verzonden zetten: Zoho bewaart een SMTP-verzending al (anders staat hij er twee keer).
         return f"Verstuurd aan {aan}, onderwerp '{onderwerp}'."
 
     return mcp
