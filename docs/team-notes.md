@@ -21246,3 +21246,9 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Toon: Vinted 11142381587 geeft nu 404; 10819769591 staat nog online, extensie vandaag actief.
 - WhatsApp niet gelezen of klaargezet: computerbediening kan in een geplande run niet worden goedgekeurd. "stop" van kakelbont-assen niet op de blokkadelijst nagekeken (privacyplugin weigerde het commando).
 - Janina: antwoord verstuurd na akkoord van Daniel (12-12).
+
+## 12-12-2026: leadgen aanvullen (Claude, geplande taak)
+- Wachtrij voor: 18. Na het script 20 (Marktplaats +2, 2dehands +0, beide Serper-rondes 0), na extra bron 29. Nog onder 40.
+- Extra bron: 40 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py`, rondes "auto 12-12b" (+7) en "auto 12-12c" (+4), extra_leads 630 naar 641. Niet op de site nagekeken.
+- Serper-tegoed: nog ongeveer 310 zoekopdrachten (gemeten 325 vóór ronde c, die maximaal 15 kostte); de blogresearch gebruikt hetzelfde tegoed. Marktplaats, 2dehands en de zoektermen leveren weinig meer op, dus de koude mail droogt binnenkort op.
+- Koude mail: rondes van 11-12 geslaagd, ronde van 12-12 07:57 UTC liep nog. Geen seintje gegeven.
