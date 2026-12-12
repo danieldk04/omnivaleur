@@ -286,6 +286,10 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 
 ## De vaste routines (alles staat als bestand in de repo)
 
+**12-12-2026:** op Daniels Mac zijn klantfouten, onboarding, schrijfstijl leren en kennisoverdracht (ochtend)
+samengevoegd tot `omnivaleur-klantronde` (08:00, `docs/routines/klantronde.md`). Jouw middagronden repareren
+alleen en sturen geen klantmail meer. De rijen hieronder over die taken zijn daarmee achterhaald.
+
 | Routine | Wie / wanneer | Bestand |
 |---|---|---|
 | Klantfouten | Daniels Mac 08:00 (`ochtendronde`), **jouw account 14:00** (`middagronde`) | `docs/routines/klantfouten.md` |

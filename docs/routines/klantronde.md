@@ -1,0 +1,64 @@
+# Routine: klantronde (Daniel, 12-12-2026)
+
+Eén ronde per dag om 08:00 op Daniels Mac, taak `omnivaleur-klantronde`. Vervangt de losse taken voor
+klantfouten (ochtend), onboarding (ochtend), schrijfstijl leren, kennisoverdracht (ochtend) en de nooit
+ingeplande mailronde. Doel: Daniel hoeft geen mail meer door te plakken en niet te onthouden wie al antwoord kreeg.
+
+## Regels die boven de deelbestanden gaan
+1. **Eerst fixen, dan antwoorden.** Oorzaak 100% bewezen, gerepareerd, live, nagemeten op de plek waar de klant het
+   ziet. Pas dan een bericht, met wat er nu werkt. Nooit "ik ga het nakijken". Niet 100% zeker: niets sturen.
+2. **Alleen escaleren als Daniel nodig is** (besluit, geld, een stap die alleen hij kan):
+   `escaleren.py melden`. Al het andere doe je zelf.
+3. **Geen botsingen.** Pak bij de start het gedeelde slot: `python3.13 scripts/klantfouten.py ronde begin klantronde`.
+   Exit 3: wacht niet en repareer niets, meld wie bezig is en stop. Sla de eigen "ronde begin/klaar", hartslag en
+   eindrapport van de deelbestanden over: er is er één, die van de klantronde. Duurt de ronde langer dan 4 uur, dan
+   vervalt het slot: rond af. Commit alleen je eigen bestanden, bij naam.
+4. Hartslag: `python3.13 scripts/escaleren.py routine begin omnivaleur-klantronde`, eindig met `routine klaar ...`
+   of `routine mislukt ...`, en lees bij het begin `escaleren.py antwoorden`.
+
+## Vaste volgorde
+Houd per klant één regel bij (wat speelde, gerepareerd, bericht ja/nee) en ga pas door als de stap af is.
+1. **Begin:** CLAUDE.md "Begin elke sessie", slot, hartslag.
+2. **Schrijfstijl:** `python3.13 scripts/schrijfstijl_leren.py ophalen --dagen 3`, werk `docs/schrijfstijl-daniel.md`
+   bij (alleen patronen, geen namen, onder ±120 regels, een regel pas na twee keer, logregel met de cijfers), dan
+   `schrijfstijl_leren.py klaar`. Faalt ophalen: storing, niet "niets nieuws".
+3. **Mail:** `python3.13 scripts/klant_mail.py overzicht`. Lees elk OPEN bericht dat van een mens komt met
+   `lees <uid> --map <map>`, met de hele draad (ook Verzonden, via Zoho-zoeken in `scripts/zoho_mail_mcp.py`).
+   Een klant die vanaf een ander adres schrijft staat als "overig": herken hem, dan concept voor Daniel.
+4. **WhatsApp:** zie hieronder.
+5. **Klantfouten:** [klantfouten.md](klantfouten.md) stap 1 t/m 5, inclusief 2b en 2c. Begin met wie mailde of appte.
+6. **Nieuwe klanten:** [onboarding-nieuwe-klanten.md](onboarding-nieuwe-klanten.md) stap 1 t/m 7 (de mails zoals daar,
+   via `onboarding_mail.py`). Wie vandaag al antwoord kreeg, krijgt geen onboardingmail.
+7. **Deco & Stones (t/m 17-12-2026):** [bewaking-deco-stones.md](bewaking-deco-stones.md), stap 2 t/m 4.
+8. **Antwoorden** (pas nu, na alle reparaties en metingen).
+9. **Overdracht:** [kennisoverdracht.md](kennisoverdracht.md), alle stappen.
+10. **Rapport** en slot vrijgeven: `klantfouten.py ronde klaar klantronde "..."`.
+
+## Antwoorden
+Stijl: `docs/schrijfstijl-daniel.md` en `docs/mailsjablonen.md`.
+- **Vanzelf versturen:** alleen antwoorden aan geregistreerde klanten waarvan de oplossing is nagemeten, of een
+  vraag die je met een gemeten feit kunt beantwoorden. Altijd eerst proef, dan `--echt`:
+  `python3.13 scripts/klant_mail.py antwoord <uid> --map <map> [--echt]` met de tekst via stdin.
+  Weigert het script, dan niet omzeilen: concept voor Daniel.
+- **Concept voor Daniel:** geld, prijs, voorwaarden, opzeggen, boze klant, partners en creators, reacties op koude
+  mail, niet-klanten, en alles waarbij je twijfelt. Volledig in het rapport tonen en bewaren met
+  `schrijfstijl_leren.py concept --aan <adres> --onderwerp "..."`.
+- Draden van affiliate- en creator-outreach zijn van `omnivaleur-affiliate-outreach`: niet aanraken.
+- Uitschrijfverzoek ("stop"): controleer dat het adres op de blokkadelijst van de koude mail staat en noem het.
+
+## WhatsApp: alleen klaarzetten, nooit versturen
+Drie klanten, in Daniels contacten als "Janneke Omnivaleur", "Joannine Omnivaleur" en "Toon Omnivaleur".
+Met computer use in de WhatsApp-app (`net.whatsapp.WhatsApp`), via de app_*-tools.
+- Open alleen deze drie gesprekken (zoek op "Omnivaleur"); lees of noteer niets uit andere gesprekken.
+- Staat er al onverstuurde tekst in het invoerveld, blijf eraf en meld het.
+- Na de reparatie: typ het bericht in het invoerveld, **zonder regeleinden** (Enter verstuurt). Druk nooit op
+  Enter of de verzendknop. Zet dezelfde tekst in het rapport. Daarna `app_release`.
+- Geen toegang tot WhatsApp in deze run: zet de tekst alleen in het rapport en zeg dat erbij.
+
+## Tweede account
+De middagronden daar (onboarding-middag 10:00, klantfouten 14:00) repareren en sturen GEEN mail meer: alle
+klantmail gaat via deze ronde, anders krijgt een klant dubbele post.
+
+## Rapport (één scherm, vier blokjes uit CLAUDE.md)
+Verstuurd (aan wie, waarover, één regel), klaargezet voor Daniel (WhatsApp en mail, volledig), nog open met
+reden, en wat niet gelezen kon worden. Actiepunten alleen wat alleen Daniel kan. Niets? "Niets, klaar."

@@ -6,6 +6,10 @@ eerste winst. Ze is niet technisch (whiplash, moeite met onthouden). Draait elk 
 - Account `a88de325-7aa6-4a84-89cb-df7f4405f695` (adres en telefoon staan in de maildraad). Webshop decoandstones.nl (WooCommerce, gekoppeld),
   Marktplaats 552 advertenties (zakelijk pakket). Proef tot 15-12.
 
+Sinds 12-12-2026: de ochtendcontrole zit in [klantronde.md](klantronde.md); de losse taak draait nog om 14:00 en
+19:00. Repareer je code, pak dan eerst het slot (`python3.13 scripts/klantfouten.py ronde begin bewaking-deco`) en
+geef het vrij met `ronde klaar`; is het bezet, noteer de fout dan alleen.
+
 ## Elke ronde
 1. `python3.13 scripts/escaleren.py routine begin omnivaleur-bewaking-deco-stones`
 2. `python3.13 scripts/klant_bewaken.py a88de325-7aa6-4a84-89cb-df7f4405f695`

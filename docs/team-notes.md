@@ -21230,3 +21230,9 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - WooCommerce-import neemt nu lange en korte beschrijving samen (geldt voor alle WooCommerce-klanten, voor producten die vanaf nu worden ingelezen). Bestaande artikelen van andere klanten zijn niet aangevuld.
 - Bij haar 255 artikelen aangevuld en 1 wachtende 2dehands-opdracht; de 4 met eigen Marktplaatstekst niet aangeraakt. Oude teksten: data/deco-stones-teksten-voor-1212.json (alleen Daniels Mac). Online advertenties niet aangepast.
 - Concept voor haar staat onverstuurd in WhatsApp op Daniels Mac.
+
+## 12-12-2026: Klantroutines samengevoegd tot één klantronde (Daniel)
+- Besluit Daniel: één ronde om 08:00 (`omnivaleur-klantronde`, `docs/routines/klantronde.md`). Eerst fixen (100% zeker), dan pas antwoorden. Antwoorden aan klanten met een gecontroleerde oplossing gaan vanzelf de deur uit (`scripts/klant_mail.py`); geld, opzeggen, partners, koude leads en twijfel blijven concept. WhatsApp (Janneke, Joannine, Toon): alleen klaarzetten.
+- Uitgezet op Daniels Mac: klantfouten-ochtend, onboarding, schrijfstijl leren, kennisoverdracht-ochtend. Deco & Stones nog 14:00 en 19:00, platformcontrole naar 12:00 (gedeeld slot tegen botsingen).
+- Tweede ontwikkelaar: jouw middagronden repareren alleen, ze mailen klanten niet meer.
+- Gemeten: de mailronde van 05-12 was nooit ingepland, en de zoho-mail MCP-koppeling staat niet in de Claude-config van deze Mac (script en inlog werken wel).

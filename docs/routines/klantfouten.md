@@ -1,5 +1,8 @@
 # Routine: dagelijkse klantfouten
 
+**Sinds 12-12-2026** draait de ochtendronde als onderdeel van [klantronde.md](klantronde.md). De
+middagronde repareert alleen en stuurt geen klantmail.
+
 De vaste opdracht voor de klantfoutenronde. Daniels Mac draait hem om 08:00 (rondenaam
 `ochtendronde`), het account van de tweede ontwikkelaar om 14:00 (rondenaam
 `middagronde`, geplande taak `omnivaleur-klantfouten-middagronde`). De geplande taken

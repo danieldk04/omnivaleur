@@ -36,6 +36,10 @@ Python: gebruik er een die `supabase` kan importeren. Op Daniels Mac is dat
 `/Library/Frameworks/Python.framework/Versions/3.13/bin/python3` (homebrew-python mist
 supabase). Hieronder staat `PY` voor die python.
 
+**Sinds 12-12-2026** draait de ochtendronde als onderdeel van [klantronde.md](klantronde.md).
+De middagronde (`onboarding-middag`) repareert alleen en verstuurt GEEN mail meer: sla stap 5 en de
+mailsjablonen over, anders krijgt een klant dubbele post.
+
 ## Stap 0: één ronde tegelijk
 
 `PY scripts/klantfouten.py ronde begin <rondenaam>` met rondenaam `onboarding-ochtend` of

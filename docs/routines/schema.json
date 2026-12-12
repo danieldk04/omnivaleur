@@ -2,29 +2,43 @@
   "uitleg": "Bron voor de waakhond (scripts/escaleren.py). Per routine: cron zoals in de geplande taak (lokale tijd), max_minuten voor een vastloper. aan=false of bewaken=false slaat een routine over. Wijzig je een geplande taak, wijzig hem hier ook. Eenmalige taken staan er bewust niet in. Cloudtaken van het tweede account (middagronde, onboarding-middag, kennisoverdracht-avond) staan erin met bewaken=false: ze geven geen hartslag aan de Mac-waakhond.",
   "routines": [
     {
+      "id": "omnivaleur-klantronde",
+      "cron": "0 8 * * *",
+      "max_minuten": 240
+    },
+  {
+   "id": "omnivaleur-bewaking-deco-stones",
+   "cron": "0 14,19 * * *",
+   "max_minuten": 30
+  },
+    {
       "id": "omnivaleur-dagelijkse-klantfouten",
+      "aan": false,
       "cron": "0 8 * * *",
       "max_minuten": 120
     },
     {
       "id": "omnivaleur-onboarding-nieuwe-klanten",
+      "aan": false,
       "cron": "0 11 * * *",
       "max_minuten": 120
     },
     {
       "id": "omnivaleur-mailronde-ochtend",
+      "aan": false,
       "cron": "35 7 * * *",
       "max_minuten": 60,
       "bewaken": false
     },
     {
       "id": "omnivaleur-schrijfstijl-leren",
+      "aan": false,
       "cron": "15 7 * * *",
       "max_minuten": 60
     },
     {
       "id": "omnivaleur-platformcontrole",
-      "cron": "0 10 1-31/2 * *",
+      "cron": "0 12 1-31/2 * *",
       "max_minuten": 120
     },
     {
@@ -49,6 +63,7 @@
     },
     {
       "id": "omnivaleur-kennisoverdracht-ochtend",
+      "aan": false,
       "cron": "45 7 * * *",
       "max_minuten": 60
     },

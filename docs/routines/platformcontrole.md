@@ -1,5 +1,9 @@
 # Platformcontrole (dagelijks 06:00)
 
+**Slot (12-12-2026):** begin met `python3.13 scripts/klantfouten.py ronde begin platformcontrole` en eindig met
+`ronde klaar platformcontrole "..."`. Exit 3 (klantronde of andere ronde bezig): wacht een half uur en probeer
+opnieuw, zodat de controle niet vervalt. Nooit zonder slot code wijzigen.
+
 Daniel, 24-10-2026. Doel: weten dat een platform zijn velden, knoppen of maten heeft veranderd VOORDAT een
 klant het merkt. Aanleiding: 23-10 liet Vinted de maat bij kinderschoenen "EU 26" heten, 12 plaatsingen van
 Janneke mislukten. Kanalen: Vinted, Marktplaats, 2dehands. (eBay, Facebook, Shopify, WooCommerce bewust niet; Daniel kan ze later toevoegen.)

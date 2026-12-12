@@ -1,5 +1,7 @@
 # Routine: mailronde ochtend (Daniel, 05-12-2026)
 
+**Vervallen op 12-12-2026:** nooit ingepland, opgegaan in [klantronde.md](klantronde.md). Niet aanmaken.
+
 ## CLOUDVARIANT (05-12-2026, gemeten): dit is de variant die draait
 Daniel verbond de Zoho Mail-connector in claude.ai (account daniel@omnivaleur.nl, regio EU). Daarmee draait deze
 routine als geplande cloudtaak, ook met de Mac dicht. Verschillen met de Mac-beschrijving hieronder:

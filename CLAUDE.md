@@ -11,9 +11,8 @@ Twee ontwikkelaars werken aan dit project en moeten altijd exact weten waar de a
 gebleven is. Daarom: aan het eind van elke sessie waarin je iets bouwde, repareerde,
 besliste of ontdekte dat iets niet meer klopte, werk je `docs/overdracht.md` bij volgens
 [docs/routines/kennisoverdracht.md](docs/routines/kennisoverdracht.md), zonder dat Daniel
-erom vraagt, en push. Daarnaast draait er per account een dagelijkse taak
-(`omnivaleur-kennisoverdracht-avond` 22:30 tweede account, `omnivaleur-kennisoverdracht-ochtend`
-07:45 Daniels hoofdaccount). Ontbreekt jouw taak, maak hem dan aan.
+erom vraagt, en push. Daarnaast doet het tweede account dit dagelijks met
+`omnivaleur-kennisoverdracht-avond` (22:30); op Daniels hoofdaccount zit het in `omnivaleur-klantronde`.
 
 ## EERSTE STAP op een ander account dan Daniels: docs/overdracht.md
 
@@ -81,12 +80,14 @@ zelf te vinden: skill `interview-daniel` in `.claude/skills/`.
 
 ## Vaste routines (dagelijks, op twee accounts)
 
-- Klantfouten: ochtend ±08:00 (Daniels Mac), middag 14:00 (tweede account).
+- **Klantronde (Daniel, 12-12-2026):** dagelijks 08:00 op Daniels Mac, taak `omnivaleur-klantronde`, opdracht
+  [docs/routines/klantronde.md](docs/routines/klantronde.md): mail, WhatsApp-concepten, klantfouten, onboarding,
+  schrijfstijl en overdracht in één. Maak de losse ochtendtaken daarvoor niet opnieuw aan.
+- Klantfouten: middag 14:00 (tweede account), alleen repareren, geen klantmail.
 - Onboarding nieuwe klanten (sinds 29-09-2026): elke klant in zijn eerste week wordt
   dagelijks nagelopen, gerepareerd waar het kan, en krijgt een mailtje dat Daniel
-  verstuurt. De opdracht staat in `docs/routines/onboarding-nieuwe-klanten.md`; de
-  geplande taken zeggen alleen "volg dat bestand". Daniels Mac: taak
-  `omnivaleur-onboarding-nieuwe-klanten`, 11:00 (was 06:30), rondenaam `onboarding-ochtend`.
+  verstuurt. De opdracht staat in `docs/routines/onboarding-nieuwe-klanten.md`; op Daniels
+  Mac zit dit in de klantronde.
 
 - Social video's (sinds 10-11-2026): elke dinsdag 09:30 taak `omnivaleur-social-videos`, 3 tot 4 geanimeerde video's in renno-stijl voor Daniel om te plaatsen, met meting van vorige week; opdracht in `docs/routines/social-videos.md`, leerlog `docs/social-video-leerlog.md`, recept `docs/video-recept.md`.
 

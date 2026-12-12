@@ -416,7 +416,8 @@ def _server():
                       cc: str = "", bcc: str = "", antwoord_op_uid: str = "",
                       antwoord_map: str = "INBOX") -> str:
         """Verstuur echt een mail vanuit Zoho. Alleen aanroepen nadat Daniel in de chat
-        uitdrukkelijk ja heeft gezegd op deze tekst en deze ontvanger; zonder bevestigd=True
+        uitdrukkelijk ja heeft gezegd op deze tekst en deze ontvanger (de klantronde verstuurt
+        antwoorden aan klanten via scripts/klant_mail.py, niet via deze tool); zonder bevestigd=True
         weigert de tool. Platte tekst. Een kopie komt in Sent. Met antwoord_op_uid blijft
         de mail in dezelfde draad."""
         if not bevestigd:

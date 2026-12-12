@@ -10,8 +10,8 @@ pagina die klopt "op dit moment". Deze routine houdt hem 1 op 1 gelijk aan de we
    dat niet meer klopte: doe de stappen hieronder voor je afrondt. Niet wachten op een verzoek.
 2. **Dagelijks als vangnet**, door een geplande taak per account:
    - `omnivaleur-kennisoverdracht-avond`, 22:30, op het account van de tweede ontwikkelaar.
-   - `omnivaleur-kennisoverdracht-ochtend`, 07:45, op Daniels hoofdaccount. Staat hij daar
-     nog niet, maak hem dan aan in je eerstvolgende sessie, zet in team-notes dat hij staat.
+   - Op Daniels hoofdaccount zit dit sinds 12-12-2026 in `omnivaleur-klantronde` (08:00). Maak daar geen losse
+     kennisoverdracht-taak meer aan.
    De taaktekst: "Je werkt aan Omnivaleur in <repomap>. Lees docs/routines/kennisoverdracht.md
    in die repo en volg het precies."
 
