@@ -47,8 +47,8 @@ function sessieCode() {
 }
 
 // Een JWT met een echte vervaltijd erin; alleen het middenstuk wordt gelezen.
-function bewijs(geldigSeconden) {
-  const lading = Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + geldigSeconden }))
+function bewijs(geldigSeconden, sub) {
+  const lading = Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + geldigSeconden, sub }))
     .toString("base64").replace(/=+$/, "");
   return `kop.${lading}.handtekening`;
 }
@@ -184,6 +184,18 @@ const FOUT = (status) => ({ ok: false, status, json: async () => ({ detail: "nee
           "een dode sessie bleef staan, en dan werkt er niets meer zonder uitleg");
   }
 
+  // ── Dashboard stond dicht, alleen de extensie heeft de verse sleutel ─────
+  console.log("\nHet dashboard stond dicht en de extensie antwoordt iets later:");
+  {
+    const { sandbox, staat, opslag } = dashboard({
+      sleutel: "R0", token: bewijs(-60),
+      antwoord: (url, lading) => (lading.refresh_token === "R5" ? OK("R6") : FOUT(401)),
+    });
+    setTimeout(() => { opslag.cl_refresh = "R5"; }, 600);   // content script is er nu
+    await sandbox.vernieuwToken();
+    check("de verkoper blijft ingelogd", opslag.cl_refresh === "R6" && !staat.gewist && !staat.naarLogin);
+  }
+
   // ── De extensie moet de verse sleutel teruggeven ──────────────────────────
   console.log("\nDe extensie draait de sleutel door:");
   {
@@ -216,12 +228,13 @@ const FOUT = (status) => ({ ok: false, status, json: async () => ({ detail: "nee
       apply: () => Promise.resolve(),
     });
     const lokaal = opslag();
+    const berichtLuisteraars = [];
     const sandbox = {
       chrome: {
         storage: { local: lokaal, session: opslag(), sync: opslag(), onChanged: luisteraar },
         alarms: { create() {}, clear() {}, clearAll() {}, get: async () => null, onAlarm: luisteraar },
         runtime: {
-          onInstalled: luisteraar, onMessage: luisteraar, onStartup: luisteraar,
+          onInstalled: luisteraar, onMessage: { addListener: (f) => berichtLuisteraars.push(f), removeListener() {} }, onStartup: luisteraar,
           onConnect: luisteraar, onSuspend: luisteraar, onUpdateAvailable: luisteraar,
           getManifest: () => ({ version: "test" }), getURL: (p) => p, lastError: null,
         },
@@ -263,6 +276,23 @@ const FOUT = (status) => ({ ok: false, status, json: async () => ({ detail: "nee
           "er ging niets naar het openstaande dashboard");
     check("met zowel het bewijs als de sleutel erbij",
           !!bericht && !!bericht.msg.token && bericht.msg.refresh === "R1");
+
+    console.log("\nHet dashboard gaat open met de oude sleutel:");
+    const sync = async (token, refresh) => {
+      verstuurd.length = 0;
+      for (const f of berichtLuisteraars) {
+        f({ type: "SYNC_TOKEN", token, refresh, email: "x@y.nl" }, { tab: { id: 7 } }, () => {});
+      }
+      await new Promise((r) => setTimeout(r, 50));
+      return (await lokaal.get(["refreshToken"])).refreshToken;
+    };
+    const vers = bewijs(3600, "klant");
+    await lokaal.set({ authToken: vers, refreshToken: "R1" });
+    check("de extensie houdt haar eigen sleutel", (await sync(bewijs(-600, "klant"), "R0")) === "R1");
+    const terug = verstuurd.find((v) => v.msg && v.msg.type === "TOKEN_VERNIEUWD");
+    check("en geeft die aan de pagina", !!terug && terug.msg.refresh === "R1" && terug.msg.token === vers);
+    check("een verse login wordt wel aangenomen", (await sync(bewijs(7200, "klant"), "R9")) === "R9");
+    check("een ander account ook", (await sync(bewijs(600, "ander"), "Q1")) === "Q1");
   }
 
   console.log(mislukt ? `\n${mislukt} controle(s) mislukt` : "\nAlles in orde");

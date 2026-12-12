@@ -80,6 +80,13 @@
 
     <blockquote>{{ page.quick_answer }}</blockquote>
 
+    {# Alleen de knop onderaan haalde 0 aanmeldingen uit ±560 bezoeken per 28 dagen
+       (12-12-2026): driekwart van de lezers komt daar nooit. #}
+    <p style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-md);margin:var(--space-lg) 0">
+      <span style="flex:1 1 260px">{% if page.language == 'nl' %}<strong>Verkoop je op meer dan één platform?</strong> Zet je item één keer in Omnivaleur en plaats het op Marktplaats, Vinted, eBay en meer.{% else %}<strong>Selling on more than one marketplace?</strong> Add an item once in Omnivaleur and list it on Vinted, Marktplaats, eBay and more.{% endif %}</span>
+      <a class="btn btn-primary" data-cta="artikel_boven" href="/register{% if page.language == 'nl' %}?taal=nl{% endif %}">{{ 'Start 7 dagen gratis' if page.language == 'nl' else 'Start 7 days free' }}</a>
+    </p>
+
     {% if toc|length >= 3 %}
     <nav class="toc" aria-label="{{ 'Inhoudsopgave' if page.language == 'nl' else 'Table of contents' }}">
       <p class="toc-label">{{ 'In dit artikel' if page.language == 'nl' else 'In this article' }}</p>
@@ -135,6 +142,20 @@
     {% endfor %}
     {% endif %}
 
+    {% if page.language == 'nl' %}
+    <div class="cta-box on-field">
+      <h3>Stop met listings handmatig kopiëren</h3>
+      <p>Omnivaleur publiceert je item in één keer op elk platform en synchroniseert de voorraad automatisch zodra iets verkocht is.</p>
+      <a class="cta-btn btn btn-primary" data-cta="artikel_onder" href="/register?taal=nl">Start 7 dagen gratis</a>
+    </div>
+    {% else %}
+    <div class="cta-box on-field">
+      <h3>Stop copying listings by hand</h3>
+      <p>Omnivaleur publishes your item to every platform at once and syncs stock automatically when something sells.</p>
+      <a class="cta-btn btn btn-primary" data-cta="artikel_onder" href="/register">Start 7 days free</a>
+    </div>
+    {% endif %}
+
     {% if related_pages %}
     <section class="related">
       <h2>{{ 'Verder lezen' if page.language == 'nl' else 'Keep reading' }}</h2>
@@ -149,23 +170,23 @@
     </section>
     {% endif %}
 
-    {% if page.language == 'nl' %}
-    <div class="cta-box on-field">
-      <h3>Stop met listings handmatig kopiëren</h3>
-      <p>Omnivaleur publiceert je item in één keer op elk platform en synchroniseert de voorraad automatisch zodra iets verkocht is.</p>
-      <a class="cta-btn btn btn-primary" href="https://omnivaleur.com/nl">Start gratis proefperiode</a>
-    </div>
-    {% else %}
-    <div class="cta-box on-field">
-      <h3>Stop copying listings by hand</h3>
-      <p>Omnivaleur publishes your item to every platform at once and syncs stock automatically when something sells.</p>
-      <a class="cta-btn btn btn-primary" href="https://omnivaleur.com">Start free trial</a>
-    </div>
-    {% endif %}
   </article>
 </div>
 </main>
 
 {% include "_footer.html" %}
+<script>
+  // Zelfde meting als op de startpagina (verkoper_intentie), plus welke knop het was.
+  (function(){
+    var gedaan=false;
+    addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a'):null;
+      if(!a) return;
+      var plek=a.getAttribute('data-cta');
+      if(plek) gtag('event','cta_click',{cta_location:plek});
+      if(!gedaan&&/register/.test(a.getAttribute('href')||'')){ gedaan=true; gtag('event','verkoper_intentie',{doel:'aanmelden'}); }
+    },{capture:true,passive:true});
+  })();
+</script>
 </body>
 </html>

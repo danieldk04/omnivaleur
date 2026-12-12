@@ -1803,6 +1803,17 @@ function _jwtExp(token) {
   } catch (e) { return null; }
 }
 
+// Is `nieuw` een ouder bewijs van hetzelfde account dan `eigen`? Een ander
+// account of een onleesbaar bewijs telt niet als ouder: dan wint de pagina.
+function _isOuderBewijs(nieuw, eigen) {
+  const lading = (t) => {
+    try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); }
+    catch (e) { return null; }
+  };
+  const a = lading(nieuw || ""), b = lading(eigen || "");
+  return !!(a && b && a.sub === b.sub && a.exp < b.exp);
+}
+
 // Exchange the stored refresh token for a fresh access token via the backend.
 // Deduped so a burst of parallel calls triggers a single refresh. Returns the
 // new access token, or null if we can't refresh (no refresh token / rejected).
@@ -11203,6 +11214,22 @@ async function _mwFillBrand(brand) {
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === "SYNC_TOKEN" && msg.token) {
+   // Stond het dashboard dicht terwijl wij de sleutel doordraaiden, dan komt het
+   // hier met de oude, dode sleutel aan. Die overschreef de onze, en daarna vloog
+   // de verkoper er op beide plekken uit (12-12-2026: 34 klanten samen 402 keer
+   // in 28 dagen op het inlogscherm). Een ouder bewijs nemen we dus niet aan: we
+   // geven de pagina het onze terug.
+   chrome.storage.local.get(["authToken", "refreshToken"], (eigen) => {
+    if (eigen.refreshToken && _isOuderBewijs(msg.token, eigen.authToken)) {
+      if (sender && sender.tab) {
+        chrome.tabs.sendMessage(sender.tab.id,
+          { type: "TOKEN_VERNIEUWD", token: eigen.authToken, refresh: eigen.refreshToken },
+          () => chrome.runtime.lastError);
+      }
+      sendResponse({ ok: true });
+      pollJobs();
+      return;
+    }
     const patch = { authToken: msg.token, userEmail: msg.email || "" };
     // Only overwrite the stored refresh token when the page actually sent one —
     // an older dashboard build syncs just the access token, and we must not wipe
@@ -11215,6 +11242,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ ok: true });
       pollJobs();
     });
+   });
     return true;
   }
 

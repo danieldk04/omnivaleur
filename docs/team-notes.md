@@ -21263,3 +21263,10 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Gedraaid: 1.728 winkels, 56 toegevoegd (extra_leads 641 naar 697), wachtrij 29 naar 84. Niet in de sheet gezet. Namen niet stuk voor stuk op de site nagekeken.
 - `leadgen_aanvullen.py` draait dit nu vóór de Serper-rondes. De bron is klein: een volgende keer levert hij alleen nieuwe winkels op de kaart op.
 - De openbare kaartserver (Overpass) is soms vol; het script probeert dan opnieuw.
+
+## 12-12-2026: Analytics doorgelicht, uitlogfout, blogknoppen, dashboards (Claude, opdracht Daniel)
+- Gemeten over 14-11 t/m 11-12 (GA4 Data API): 2.022 sessies, 1.027 gebruikers, 32 sign_up-gebeurtenissen (23 gebruikers). Google organisch levert de meeste (23 van 32). China + Singapore (±150 sessies, vrijwel 0% betrokkenheid) is botverkeer.
+- Uitlogfout: /login.html?verlopen=1 kreeg 402 weergaven van 34 gebruikers. Oorzaak in de code: de extensie draait de vernieuwsleutel door terwijl het dashboard dicht is, de pagina stuurde bij openen de oude sleutel terug en overschreef de goede. Fix: extensie 1.0.450 neemt geen ouder bewijs aan en geeft het hare terug; app.html wacht 3 s op die sleutel voor hij uitlogt. Werkt bij klanten pas na de Web Store-upload van 1.0.450. NOG NIET GEMETEN bij echte klanten: kijk een week na de uitrol of verlopen=1 daalt.
+- Blog/gidsen: ±560 bezoeken per 28 dagen, 26% betrokken, 0 aanmeldingen. Knop toegevoegd direct onder het korte antwoord, onderste knop boven "Verder lezen", beide naar /register in plaats van de startpagina; meet cta_click met cta_location artikel_boven/artikel_onder.
+- GA4: dashboards "Omnivaleur gebruik" en "Landingspagina's" stonden in geen menugroep; nu onder "Aangepaste dashboards". Landingspagina's filtert China en Singapore weg, kaarten hebben duidelijke namen; in het gebruiksdashboard is "Verkoopcategorie" vervangen door apparaatsoort.
+- 19 node-proeven rond background.js/app.html waren al rood vóór deze wijziging (zelfde lijst voor en na). Niet onderzocht.

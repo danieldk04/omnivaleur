@@ -4420,6 +4420,7 @@ async function vernieuwToken() {
       try {
         let sleutel = SESSIE.lees('cl_refresh') || '';
         if (!sleutel) return OPNIEUW_INLOGGEN;
+        let extensieGevraagd = false;
         for (let poging = 0; poging < 2; poging++) {
           let r;
           try {
@@ -4447,7 +4448,14 @@ async function vernieuwToken() {
           // (500, 502, 503, 504) is de server die even niet kan, en dan hoort de
           // sessie gewoon te blijven staan.
           if (r.status !== 401 && r.status !== 403) return VERBINDINGSHIK;
-          const nu = SESSIE.lees('cl_refresh') || '';
+          let nu = SESSIE.lees('cl_refresh') || '';
+          // Stond dit tabblad dicht, dan heeft alleen de extensie de verse
+          // sleutel, en die is er bij het laden nog niet. Eén keer vragen en
+          // even wachten voor we iemand naar het inlogscherm sturen.
+          if (nu === sleutel && !extensieGevraagd) {
+            extensieGevraagd = true;
+            nu = await wachtOpExtensieSleutel(sleutel);
+          }
           if (!nu || nu === sleutel) return OPNIEUW_INLOGGEN;
           sleutel = nu;                       // iemand anders was ons net voor
         }
@@ -4456,6 +4464,24 @@ async function vernieuwToken() {
     })();
   }
   return _tokenVernieuwing;
+}
+
+// Vraagt de extensie om haar sleutel en wacht hooguit 3 seconden tot er een
+// andere in de opslag staat. Zonder extensie verandert er niets.
+async function wachtOpExtensieSleutel(dood) {
+  for (let i = 0; i < 12; i++) {
+    const nu = SESSIE.lees('cl_refresh') || '';
+    if (nu !== dood) return nu;
+    // Elke seconde opnieuw vragen: bij het laden luistert de extensie nog niet.
+    if (i % 4 === 0) {
+      try {
+        window.postMessage({ source: EXT_PAGE_SOURCE, type: 'EXT_SYNC_TOKEN' },
+                           window.location.origin);
+      } catch (e) {}
+    }
+    await new Promise((klaar) => setTimeout(klaar, 250));
+  }
+  return dood;
 }
 
 // Hoeveel seconden het huidige toegangsbewijs nog geldig is. null = onleesbaar,

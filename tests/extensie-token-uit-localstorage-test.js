@@ -52,6 +52,7 @@ async function draai(bron, { local = {}, session = {} }) {
       runtime: {
         lastError: null,
         id: "test",
+        onMessage: { addListener: () => {} },
         getManifest: () => ({ version: "1.0.314" }),
         sendMessage: (msg, cb) => {
           verstuurd.push(msg);
