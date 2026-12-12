@@ -15,6 +15,7 @@ mag nooit tot een waarde leiden die zijn account in gevaar brengt.
 from __future__ import annotations
 
 import logging
+import re
 from datetime import datetime, timezone
 
 from backend.database import get_admin_db, get_db, fetch_all
@@ -248,6 +249,9 @@ IMPORT_STAAT = "import_staat"
 # (NIEUWS_ID in frontend/app.html). Op de server en niet alleen in de browser:
 # anders krijgt hij hetzelfde bericht op elke computer opnieuw (09-10-2026).
 NIEUWS_GEZIEN = "nieuws_gezien"
+# De vraag om een Trustpilot-review (Daniel, 12-12-2026): wegklikken en "niet meer
+# vragen" gelden op elk apparaat, dus de stand staat hier en niet in de browser.
+TRUSTPILOT_VRAAG = "trustpilot_vraag"
 
 # De naam waaronder deze verkoper op het maandelijkse klassement van de
 # uitnodigactie staat (services/klassement.py). Leeg = doet niet mee, dan is hij
@@ -354,7 +358,7 @@ STANDAARD = {"relist_dagen": RELIST_DAGEN_STANDAARD, KANALEN_UIT: [], "vinted_gr
              "levering": "beide", "pakket_grens": 0, "slottekst": "",
              SHOPIFY_AUTO_IMPORT: None, SHOPIFY_AUTO_IMPORT_STAND: {}, "vinted_taal": "zelf",
              WOO_AUTO_IMPORT: None, WOO_AUTO_IMPORT_STAND: {}, IMPORT_STAAT: None,
-             NIEUWS_GEZIEN: None, KLASSEMENT_NAAM: None, VINTED_STAAT: None, VINTED_PAKKET: None,
+             NIEUWS_GEZIEN: None, TRUSTPILOT_VRAAG: None, KLASSEMENT_NAAM: None, VINTED_STAAT: None, VINTED_PAKKET: None,
              VINTED_SLOT: "zelfde", SLOTTEKST_VINTED: "",
              MP_ZELF_VERZENDEN: None, MP_KOPERSBESCHERMING: "volg",
              VERZENDING_2DH_VAST: None, BIEDEN_STANDAARD: "volg"}
@@ -392,6 +396,17 @@ def _schoon(rauw: dict | None) -> dict:
     gezien = rauw.get(NIEUWS_GEZIEN)
     if isinstance(gezien, str) and 0 < len(gezien.strip()) <= 60:
         uit[NIEUWS_GEZIEN] = gezien.strip()
+    vraag = rauw.get(TRUSTPILOT_VRAAG)
+    if isinstance(vraag, dict):
+        try:
+            keer = max(0, min(int(vraag.get("keer") or 0), 9))
+        except (TypeError, ValueError):
+            keer = 0
+        tot = vraag.get("tot")
+        uit[TRUSTPILOT_VRAAG] = {
+            "keer": keer, "klaar": vraag.get("klaar") is True,
+            "tot": tot[:10] if isinstance(tot, str) and re.match(r"\d{4}-\d{2}-\d{2}", tot) else None,
+        }
     if rauw.get(KLASSEMENT_NAAM):
         from backend.services.referral_codes import schoon_code
         uit[KLASSEMENT_NAAM] = schoon_code(str(rauw[KLASSEMENT_NAAM]))

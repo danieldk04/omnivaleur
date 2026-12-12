@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=d713aae819"></script>
+<script src="/i18n.js?v=87ddb833f9"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -1218,6 +1218,20 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
 
     <!-- ── DASHBOARD VIEW ──────────────────────────────────────────── -->
     <div id="view-dashboard" class="view active">
+      <!-- Review-vraag (Daniel, 12-12-2026). Geen beloning: Trustpilot verbiedt dat.
+           Voor alle betalende vaste klanten, niet alleen de tevreden. -->
+      <!-- Rechtsonder staat ook de belknop: erboven blijven, en wachten zolang het belwolkje open is. -->
+      <style>body:has(#founder-call-bubble:not([hidden])) #trustpilot-kaart { display: none !important; }</style>
+      <div id="trustpilot-kaart" style="display:none;position:fixed;right:16px;bottom:84px;z-index:400;width:320px;max-width:calc(100vw - 32px);background:var(--card,#fff);border:1px solid var(--border,#d0d8e1);border-radius:10px;box-shadow:0 10px 30px rgba(10,25,54,.18);padding:16px 18px;font-size:12.5px;line-height:1.5">
+        <button type="button" onclick="trustpilotLater()" aria-label="Close" title="Close" style="position:absolute;top:6px;right:8px;background:none;border:none;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 6px">&times;</button>
+        <b style="display:block;font-size:13.5px;margin-bottom:4px;padding-right:22px">Would you leave a review?</b>
+        <div style="color:var(--muted)">You have been using Omnivaleur for a while. An honest review on Trustpilot, good or critical, helps other sellers decide.</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <a id="trustpilot-link" href="https://www.trustpilot.com/evaluate/omnivaleur.com" target="_blank" rel="noopener" onclick="trustpilotKlaar()" class="btn btn-sm btn-primary" style="text-decoration:none">Write a review</a>
+          <button type="button" class="btn btn-sm btn-outline" onclick="trustpilotLater()">Not now</button>
+        </div>
+        <button type="button" onclick="trustpilotKlaar()" style="background:none;border:none;padding:0;margin-top:8px;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:11.5px">Don't ask again</button>
+      </div>
 
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px">
         <div class="view-header" style="margin-bottom:0">
@@ -5349,6 +5363,56 @@ async function loadBillingStatus() {
   renderPlanKeuze(_billingStatus);
   toonAfrekenMelding(_billingStatus);
   laadPlanVooruitblik();
+  renderTrustpilotVraag();
+}
+
+// ── Review-vraag (Trustpilot), Daniel 12-12-2026 ──
+// Alleen betalende klanten ('active', dus geen proef en geen gratis toegang: dat
+// telt bij Trustpilot als beloning) die er minstens 30 dagen zijn. Wegklikken:
+// een keer komt hij na 60 dagen terug, de tweede keer nooit meer.
+const TRUSTPILOT_NA_DAGEN = 30;
+const TRUSTPILOT_PAUZE_DAGEN = 60;
+let _trustpilotWeg = false;   // deze sessie al beantwoord
+
+function trustpilotMagGetoond() {
+  if (_trustpilotWeg || !state.settings || !('relist_dagen' in state.settings)) return false;
+  if (!_billingStatus || _billingStatus.status !== 'active') return false;
+  const v = state.settings.trustpilot_vraag || {};
+  if (v.klaar || (v.tot && v.tot > new Date().toISOString().slice(0, 10))) return false;
+  try { if (localStorage.getItem('omni_trustpilot_klaar')) return false; } catch (e) {}
+  const grens = Date.now() - TRUSTPILOT_NA_DAGEN * 86400000;
+  return (state.items || []).some(i => i.created_at && Date.parse(i.created_at) < grens);
+}
+
+function renderTrustpilotVraag() {
+  const kaart = document.getElementById('trustpilot-kaart');
+  if (!kaart) return;
+  const toon = trustpilotMagGetoond();
+  if (toon && window.OmniI18n && OmniI18n.taal === 'nl') {
+    document.getElementById('trustpilot-link').href = 'https://nl.trustpilot.com/evaluate/omnivaleur.com';
+  }
+  kaart.style.display = toon ? 'block' : 'none';
+}
+
+function _trustpilotBewaar(vraag) {
+  _trustpilotWeg = true;
+  renderTrustpilotVraag();
+  state.settings = { ...(state.settings || {}), trustpilot_vraag: vraag };
+  apiFetch(`${API}/api/items/settings`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ trustpilot_vraag: vraag }),
+  }).catch(() => {});
+}
+
+function trustpilotKlaar() {
+  try { localStorage.setItem('omni_trustpilot_klaar', '1'); } catch (e) {}
+  _trustpilotBewaar({ keer: ((state.settings || {}).trustpilot_vraag || {}).keer || 0, klaar: true, tot: null });
+}
+
+function trustpilotLater() {
+  const keer = (((state.settings || {}).trustpilot_vraag || {}).keer || 0) + 1;
+  const tot = new Date(Date.now() + TRUSTPILOT_PAUZE_DAGEN * 86400000).toISOString().slice(0, 10);
+  _trustpilotBewaar({ keer, klaar: keer >= 2, tot });
 }
 
 // ── Nieuwe plannen per 1 januari: persoonlijke regel (Daniel, 05-12-2026) ──
@@ -6815,6 +6879,7 @@ function renderDashboard() {
   document.getElementById('dashboard-items-body').innerHTML = rows || LEEG_DASHBOARD;
   if (window.OB) OB.opDashboard();
   toonNieuws(false);
+  renderTrustpilotVraag();
 }
 
 // ── Gescand, nooit ingelezen ──────────────────────────────────────
