@@ -21252,3 +21252,8 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Extra bron: 40 nieuwe niche-termen in `TERMEN` van `scripts/leadgen_serper.py`, rondes "auto 12-12b" (+7) en "auto 12-12c" (+4), extra_leads 630 naar 641. Niet op de site nagekeken.
 - Serper-tegoed: nog ongeveer 310 zoekopdrachten (gemeten 325 vóór ronde c, die maximaal 15 kostte); de blogresearch gebruikt hetzelfde tegoed. Marktplaats, 2dehands en de zoektermen leveren weinig meer op, dus de koude mail droogt binnenkort op.
 - Koude mail: rondes van 11-12 geslaagd, ronde van 12-12 07:57 UTC liep nog. Geen seintje gegeven.
+
+## 12-12-2026: review-vraag in het dashboard (Claude, opdracht Daniel)
+- Gebouwd (9881591a): kaartje "Wil je een review achterlaten?" rechtsonder op het dashboard, alleen voor betalende klanten (status active, dus geen proef of gratis toegang) met een artikel van 30+ dagen oud. Voor iedereen die daaraan voldoet, niet alleen tevreden klanten. "Niet nu" of het kruisje: na 60 dagen nog 1 keer. "Niet meer vragen" of "Review schrijven": nooit meer. Stand staat in de instellingen (`trustpilot_vraag`).
+- Bewust geen beloning: Trustpilot verbiedt elke beloning voor een review.
+- Idee, niet besloten: beloning voor een klantverhaal op de eigen site ("winkel uitgelicht", met vermelding dat de klant iets kreeg). Staat op de te-bouwen-lijst.
