@@ -3023,7 +3023,7 @@ async def handle_item_sold(item_id: str, sold_on_platform: str, sold_price: floa
     # haalt het artikel ook daar van de site. Nooit een reden om de verkoop hier te laten mislukken.
     try:
         from backend.api.revaleur_koppeling import meld_aan_revaleur
-        await meld_aan_revaleur(db, item_id, sold_on_platform)
+        await meld_aan_revaleur(db, item_id, sold_on_platform, via_bestelling=bewijs == BEWIJS_BESTELLING)
     except Exception as e:  # noqa: BLE001
         logger.warning("[sold] melding aan Revaleur mislukt voor %s: %s", item_id, e)
 

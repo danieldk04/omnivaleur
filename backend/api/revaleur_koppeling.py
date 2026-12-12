@@ -46,11 +46,15 @@ async def verkocht(request: Request):
     return {"gevonden": True}
 
 
-async def meld_aan_revaleur(db, item_id: str, sold_on_platform: str) -> bool:
-    """Omnivaleur naar Revaleur: dit artikel is elders verkocht, haal het van revaleur.com. Alleen voor Revaleurs eigen
-    artikelen, en alleen als de koppeling is ingesteld. True als Revaleur het heeft ontvangen."""
+async def meld_aan_revaleur(db, item_id: str, sold_on_platform: str, via_bestelling: bool = False) -> bool:
+    """Omnivaleur naar Revaleur: dit artikel is verkocht, zet het op revaleur.com op verkocht. Alleen voor Revaleurs eigen
+    artikelen, en alleen als de koppeling is ingesteld. True als Revaleur het heeft ontvangen.
+
+    via_bestelling: de verkoop komt van een betaalde bestelling in de webshop zelf, die weet het dus al. Zegt de
+    verkoper zelf "verkocht op Revaleur" (bijvoorbeeld aan de deur, 12-12-2026), dan weet de winkel van niets en
+    moet het bericht wel degelijk weg: anders blijft het daar te koop staan."""
     import httpx
-    if sold_on_platform == "revaleur" or not (settings.revaleur_api_url and settings.revaleur_koppeling_geheim):
+    if (sold_on_platform == "revaleur" and via_bestelling) or not (settings.revaleur_api_url and settings.revaleur_koppeling_geheim):
         return False
     rij = await naast_de_lus(lambda: db.table("items").select("user_id,sku").eq("id", item_id).limit(1).execute())
     if not rij.data or rij.data[0].get("user_id") != settings.revaleur_user_id or not rij.data[0].get("sku"):

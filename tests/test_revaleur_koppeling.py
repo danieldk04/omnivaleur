@@ -84,7 +84,11 @@ def test_verkoop_elders_wordt_aan_revaleur_gemeld_op_sku(monkeypatch):
     assert url == "https://api.revaleur.test/api/revaleur/koppeling/afmelden" and json.loads(body) == {"sku": "42"}
     assert kop["X-Revaleur-Signature"] == hmac.new(b"g", body, hashlib.sha256).hexdigest()
     assert asyncio.run(k.meld_aan_revaleur(_Db(db.rijen), "item-2", "vinted")) is False      # niet van Revaleur
-    assert asyncio.run(k.meld_aan_revaleur(_Db(db.rijen), "item-1", "revaleur")) is False    # komt van Revaleur zelf
+    # Een bestelling in de webshop zelf: die weet het al. Geen bericht terug.
+    assert asyncio.run(k.meld_aan_revaleur(_Db(db.rijen), "item-1", "revaleur", via_bestelling=True)) is False
     assert len(posts) == 1
+    # "Verkocht op Revaleur" met de knop (aan de deur): de winkel weet van niets en moet het horen (12-12-2026).
+    assert asyncio.run(k.meld_aan_revaleur(_Db(db.rijen), "item-1", "revaleur")) is True
+    assert len(posts) == 2 and json.loads(posts[1][1]) == {"sku": "42"}
     monkeypatch.setattr(k.settings, "revaleur_api_url", "")
     assert asyncio.run(k.meld_aan_revaleur(_Db(db.rijen), "item-1", "vinted")) is False      # niet ingesteld = stil
