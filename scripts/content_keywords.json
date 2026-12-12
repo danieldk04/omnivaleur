@@ -1232,7 +1232,7 @@
       "pillar": "B",
       "format": "strategy",
       "slug": "how-many-active-listings-do-resellers-need-to-make-consistent-sales",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "hoeveel-actieve-advertenties-hebben-resellers-nodig-voor-regelmatige-verkopen",
       "priority": 132
     },
@@ -2513,6 +2513,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-to-sell-bundles-on-vinted-step-by-step-for-resellers",
       "published_at": "2026-12-12T01:01:33.309774+00:00"
+    },
+    {
+      "keyword": "how many active listings do resellers need to make consistent sales",
+      "slug": "how-many-active-listings-do-resellers-need-to-make-consistent-sales",
+      "region": "nl",
+      "pillar": "B",
+      "format": "strategy",
+      "action": "created",
+      "url_path": "/reseller-tools/how-many-active-listings-do-resellers-need-to-make-consistent-sales",
+      "published_at": "2026-12-12T23:35:32.735901+00:00"
     }
   ]
 }
