@@ -129,6 +129,14 @@
 
     {{ page.body_html | safe }}
 
+    {% if tool_kaart %}
+    <aside class="takeaways">
+      <p class="takeaways-label">{{ 'Gratis tool, geen inlog' if page.language == 'nl' else 'Free tool, no login' }}</p>
+      <p><strong>{{ tool_kaart.naam }}.</strong> {{ tool_kaart.kort }}</p>
+      <p><a class="btn btn-primary" data-cta="artikel_tool" href="{{ tool_kaart.pad }}">{{ 'Open de tool' if page.language == 'nl' else 'Open the tool' }}</a></p>
+    </aside>
+    {% endif %}
+
     {% if page.faq %}
     <h2>{{ 'Veelgestelde vragen' if page.language == 'nl' else 'Frequently asked questions' }}</h2>
     {% for item in page.faq %}

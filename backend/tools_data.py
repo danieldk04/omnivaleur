@@ -115,7 +115,7 @@ TOOLS: list[dict] = [
                "meta": "Free profit margin calculator for resellers: enter purchase price, selling price, fees and shipping and see profit, margin and markup."},
         "nl": {"naam": "Winstmarge berekenen",
                "kort": "Winst, marge en opslag van een artikel na kosten en verzending, en de prijs die je nodig hebt voor je gewenste marge.",
-               "titel": "Winstmarge berekenen voor tweedehands verkoop | Omnivaleur",
+               "titel": "Winstmarge berekenen uit inkoop en verkoopprijs | Omnivaleur",
                "meta": "Gratis winstmarge berekenen voor verkopers: vul inkoop, verkoopprijs, kosten en verzending in en zie winst, marge en opslag of je doelprijs."},
     },
     {
@@ -130,7 +130,7 @@ TOOLS: list[dict] = [
                "meta": "Free listing generator for Marktplaats, 2dehands, Vinted and eBay: fill in brand, size and condition and get a title within the limit plus a description."},
         "nl": {"naam": "Advertentietekst-generator",
                "kort": "Een titel binnen de grens en een heldere beschrijving voor Marktplaats, Vinted of eBay, in vier talen.",
-               "titel": "Advertentietekst maken voor Marktplaats en Vinted | Omnivaleur",
+               "titel": "Advertentietekst maken, met voorbeelden | Omnivaleur",
                "meta": "Gratis advertentietekst-generator voor Marktplaats, 2dehands, Vinted en eBay: vul merk, maat en staat in en krijg een titel binnen de grens plus beschrijving."},
     },
 ]

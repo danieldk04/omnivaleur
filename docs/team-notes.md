@@ -21288,3 +21288,9 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Oorzaak: `meld_aan_revaleur` stuurde niets als het verkoopkanaal `revaleur` was, ook niet als Daniel dat zelf zei (verkoop aan de deur). Gerepareerd in a8d470e1: alleen bij een bestelling uit de webshop zelf gaat er niets terug.
 - Vest (954) was in Omnivaleur niet geregistreerd (alles stond nog actief; waardoor is niet vastgesteld). Nu geboekt als verkocht op Revaleur, zonder prijs. Truien (1116) en (1125) opnieuw gemeld. Alle drie "Sold" op de site en van Marktplaats, 2dehands en Vinted af.
 - Open: Massimo Dutti coltrui (1071), verkocht op Vinted 28-09, staat nog te koop op revaleur.com. Wacht op akkoord van Daniel.
+
+## 12-12-2026: overstappagina's, tools en blogs op zoekcijfers (Claude, opdracht Daniel)
+
+- Vijf Nederlandse pagina's gepubliceerd: vinted-naar-2dehands, 2dehands-naar-marktplaats, shopify-naar-marktplaats, woocommerce-naar-2dehands, woocommerce-naar-vinted. eBay en Etsy als bron bewust overgeslagen: die kan de app niet importeren.
+- Search Console (12-09 t/m 10-12) terugzoeken kan ook zonder Analytics-code: `railway run` met `backend/services/search_console.py`. Gidsen 235 klikken uit 72.426 vertoningen, overstappagina's 87 uit 7.388, tools 9 uit 1.487. best-time-to-post-on-vinted: 20.593 vertoningen, 55 klikken.
+- Gedaan: toolblok op 8 drukke artikelen (TOOL_BIJ_ARTIKEL in backend/api/content.py, knopnaam artikel_tool), rekentabel op winstmarge, 4 voorbeeldteksten op advertentietekst, twee titels, titel bundelgids, tijdzonevraag bij best-time. Effect meten rond 09-01-2027.

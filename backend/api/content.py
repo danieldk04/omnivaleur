@@ -23,7 +23,7 @@ from backend.content.branding import (  # noqa: F401  (her-geëxporteerd voor de
 )
 from backend.content.pipeline import run_pipeline, _software_json_ld
 from backend.database import get_db, naast_de_lus
-from backend.tools_data import sitemap_paden
+from backend.tools_data import TOOLS, sitemap_paden, tool_pad
 
 router = APIRouter(tags=["content"])
 
@@ -262,6 +262,31 @@ SAMENGEVOEGD: dict[str, dict[str, str]] = {
 SAMENGEVOEGD["B"]["how-to-bundle-items-on-ebay-for-resellers"] = "how-to-create-a-bundle-on-ebay-for-resellers"
 
 
+# Gratis tool die bij een artikel past (12-12-2026). De tools kregen in 90 dagen
+# 9 klikken uit Google, de artikelen erboven tienduizenden vertoningen.
+TOOL_BIJ_ARTIKEL: dict[str, tuple[str, str]] = {
+    "best-time-to-post-on-vinted": ("advertentietekst", "at-kanaal=vinted&at-taal=en"),
+    "how-to-use-marktplaats-in-english": ("advertentietekst", "at-kanaal=marktplaats&at-taal=nl"),
+    "how-to-get-more-views-on-vinted": ("titelchecker", ""),
+    "marktplaats-fees-explained": ("kostenrekenaar", ""),
+    "how-does-marktplaats-buyer-protection-work": ("kostenrekenaar", ""),
+    "marktplaats-kosten-overzicht-nl": ("kostenrekenaar", ""),
+    "how-to-price-second-hand-items": ("afprijsplanner", ""),
+    "how-to-avoid-selling-the-same-item-twice": ("voorraadsheet", ""),
+}
+
+
+def _tool_kaart(slug: str, language: str) -> dict | None:
+    keuze = TOOL_BIJ_ARTIKEL.get(slug)
+    if not keuze or language not in ("en", "nl"):
+        return None
+    tool = next((t for t in TOOLS if t["key"] == keuze[0]), None)
+    if not tool:
+        return None
+    pad = tool_pad(tool, language) + (f"?{keuze[1]}" if keuze[1] else "")
+    return {"naam": tool[language]["naam"], "kort": tool[language]["kort"], "pad": pad}
+
+
 def _render_page(request: Request, language: str, pillar: str, slug: str) -> HTMLResponse:
     doel = SAMENGEVOEGD.get(pillar, {}).get(slug)
     if doel:
@@ -342,6 +367,7 @@ def _render_page(request: Request, language: str, pillar: str, slug: str) -> HTM
             "breadcrumb_json_ld": breadcrumb_json_ld,
             "language_switch": language_switch,
             "toc": toc,
+            "tool_kaart": _tool_kaart(page["slug"], page.get("language", "en")),
             "related_pages": _related_pages(page),
             "og_image": og_image,
             "published_at": (article_json_ld.get("datePublished") or page.get("published_at") or "")[:10],
