@@ -109,6 +109,22 @@ def heeft_meerdere_stuks(product: dict) -> bool:
     return n is not None and n > 1
 
 
+def omschrijving_van(product: dict) -> str:
+    """Lange en korte beschrijving samen.
+
+    Deco & Stones (12-12-2026): de maten ("ca. 18-20 mm") staan bij 230 van de
+    389 producten alleen in de korte beschrijving. Die namen we alleen mee als de
+    lange leeg was, dus stond de maat in geen enkele advertentie."""
+    lang = platte_tekst(product.get("description"))
+    kort = platte_tekst(product.get("short_description"))
+    plat = lambda t: " ".join(t.lower().split())
+    if not lang or plat(lang) in plat(kort):
+        return kort or lang
+    if plat(kort) in plat(lang):
+        return lang
+    return f"{lang}\n\n{kort}"
+
+
 def naar_scanregel(product: dict) -> dict:
     """Eén WooCommerce-product in de vorm die _store_scan_results verwacht."""
     eig = _eigenschappen(product)
@@ -132,7 +148,7 @@ def naar_scanregel(product: dict) -> dict:
         from backend.api.imports import _kindermaat
         if _kindermaat(f"maat {maat}"):
             gender = "kinderen"
-    omschrijving = platte_tekst(product.get("description")) or platte_tekst(product.get("short_description"))
+    omschrijving = omschrijving_van(product)
     sku = (product.get("sku") or "").strip() or None
     gemaakt = product.get("date_created_gmt")
     return {
