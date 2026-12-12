@@ -91,3 +91,4 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - 09-12-2026: Gekeken: 179 mails in Verzonden (laatste 3 dagen), 2 van Daniel, 1 al verwerkt; 1 nieuw, 1 met concept. Nieuw: voorstelzin van de oprichter zelf toegevoegd aan proefeinde-mail, rest woordelijk (onder Nog te leren).
 - 10-12-2026: Gekeken: 177 mails in Verzonden (laatste 3 dagen), 2 van Daniel, 2 al verwerkt; 0 nieuw, 0 met concept. Niets te leren.
 - 11-12-2026: Gekeken: 174 mails in Verzonden (laatste 3 dagen), 2 van Daniel, 1 al verwerkt; 1 nieuw, 0 met concept. Nieuw: slot "Laat maar weten of het lukt!" na een instructie (naar Vorm).
+- 12-12-2026: Gekeken: 175 mails in Verzonden (laatste 3 dagen), 1 van Daniel, 1 al verwerkt; 0 nieuw, 0 met concept. Niets te leren.
