@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Bijgewerkt 12-12-2026 (kennisoverdracht, gedraaid ±09:00, Daniels hoofdaccount): server gemeten op commit d3086115 (= HEAD, laatste code ef31e5da), extensie in git 1.0.448, zie onderaan 'Aanvulling 12-12'.
 Bijgewerkt 11-12-2026 (kennisoverdracht, gedraaid ±13:25, Daniels hoofdaccount): server gemeten op commit 8706d25d (alle latere commits zijn alleen documentatie), extensie in git 1.0.445, zie onderaan 'Aanvulling 11-12'.
 Bijgewerkt 10-12-2026 (kennisoverdracht, gedraaid ±08:45, Daniels hoofdaccount): server gemeten op commit dba06582 (= HEAD), extensie 1.0.444 staat in git EN in de Web Store, zie onderaan 'Aanvulling 10-12'.
 Bijgewerkt 09-12-2026 (kennisoverdracht, gedraaid ±15:20, Daniels hoofdaccount): server gemeten op commit bb2808d3 (= laatste code, extensie 1.0.443 in git), zie onderaan 'Aanvulling 09-12'.
@@ -785,3 +786,12 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## 11-12-2026: 2dehands-prijsfout opgelost (extensie 1.0.447)
 - 2dehands noemt de prijskeuzelijst nu "Prijsklasse"; de extensie vond hem niet. Gerepareerd en op het echte formulier nagemeten. [Daniel] 1.0.447 uploaden in de Web Store (vervangt 1.0.446). Tot dan mislukken haar 2dehands-zoekertjes zodra het formulier niet op "Vraagprijs" start. Details in team-notes 11-12.
+
+## Aanvulling 12-12-2026 (kennisoverdracht, Daniels hoofdaccount)
+- Gemeten 12-12 ±09:00: health ok op commit d3086115 (alleen een auto-commit voor content), Google-sleutel 279422aa, `nieuwe_plannen_aan` false, extensie in git 1.0.448. De Web Store staat volgens de laatste notitie op 1.0.445 (niet opnieuw gemeten).
+- Sinds 11-12 ±13:25: extensie 1.0.446 (dubbele plaatsingen na mislukt tabblad), 1.0.447 (2dehands noemt prijskeuzelijst "Prijsklasse") en 1.0.448 (Marktplaats wacht tot de gratis-keuze er staat). Servers: verkochte-maar-open advertenties van een Vinted-kast gaan alsnog weg; verwijdering 2dehands met 500 op het overzicht telt als gelukt als de openbare pagina 404/410 geeft. Details in team-notes 11-12.
+- De Juiste Toon: 46 verkochte advertenties van Vinted gehaald (op Daniels akkoord), rendiervachten gerepareerd; 3 producten uit de winkel staan nog online elders (uitgelogd, 5 opdrachten wachten).
+- Deco & Stones: 6 dubbele Marktplaats-advertenties kregen verwijderopdrachten (pending, lopen zodra haar Chrome aanstaat); nameting na uitvoering nog te doen. Rubriek Mineralen en Fossielen alleen voor Marktplaats gebruikt; op 2dehands pas na een bewezen proef.
+- Geplande taken gemeten (list_scheduled_tasks): alle taken uit de routinetabel staan en draaien. `nightly-dreaming-geheugen` wacht op de gebruikslimiet. Bewaking Deco & Stones draait 09, 14 en 19 uur.
+- Open: [Daniel] extensie 1.0.448 uploaden in de Web Store (vervangt 1.0.446 en 1.0.447; zip in ~/Documents/omnivaleur/dist). [Daniel] kwartaalcheck-bottoken intrekken en Etsy-sleutel vernieuwen (uit 'Aanvulling 09-12', niet gecontroleerd). [Mac] nameting 6 dubbelen Deco & Stones.
+- Bijlagen gelijkgetrokken: `social/lessen.md` en `voorbeelden.md`; taakbestanden en LaunchAgents waren al gelijk. Globale CLAUDE.md niet vergeleken (bestaat niet op deze Mac). Sleutel- en adresscan zonder treffers.

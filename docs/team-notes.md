@@ -21205,3 +21205,6 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Tekst: van 358 artikelen komt de tekst bij 354 overeen met de site; 4 hebben haar Marktplaatstekst (Moldaviet hangertjes, Elderiet hanger, Ametrien hanger met zilveren stift en hangeroogje, Quantum Quattro). Niet aangepast.
 - Dubbelen: ze vroeg zelf "graag de dubbele eruit halen" (akkoord). Dat is door een andere sessie afgehandeld (zie de vorige kop: 6 verwijderopdrachten klaar, de boekensteunen zijn geen dubbelen). Hier niets verwijderd.
 - Proeven: dezelfde 30 JS-proeven falen voor en na de wijziging.
+
+## 12-12-2026: kennisoverdracht (ochtend)
+- overdracht.md bijgewerkt tot en met 1.0.448 en de notities van 11-12 avond; bijlagen social gelijkgetrokken.

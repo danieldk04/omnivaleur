@@ -57,14 +57,14 @@ Elke reactie krijgt in gedaan.jsonl een "cat": V = Vinted/Marktplaats/2dehands/e
 
 - 08-12: IH heeft per reactieformulier een eigen AI-select; `find` pakt die van het bovenste. Kies de combobox direct boven 'Post Reply' (read_page interactive) en controleer de waarde voor je plaatst.
 
-## AUTOMATISCHE INZICHTEN (gemeten 11 van 78 reacties, script scripts/social_leren.py)
-- Gemiddelde score alle reacties: 5.6 (likes + 3 per antwoord + 5 bovenaan).
-- Beter dan gemiddeld: platform = instagram (n=6, score 8.7, +3.0). Doe dit vaker.
-- Beter dan gemiddeld: cat = V (n=6, score 8.7, +3.0). Doe dit vaker.
-- Beter dan gemiddeld: post leeftijd = <60 min (n=5, score 8.6, +3.0). Doe dit vaker.
-- Beter dan gemiddeld: slordig = ja (n=6, score 7.8, +2.2). Doe dit vaker.
-- Beter dan gemiddeld: eindigt op vraag = ja (n=6, score 7.8, +2.2). Doe dit vaker.
-- Slechter dan gemiddeld: lengte = lang (>40) (n=4, score 2.5, -3.1). Doe dit minder.
-- Slechter dan gemiddeld: platform = indiehackers (n=5, score 2.0, -3.6). Doe dit minder.
-- Slechter dan gemiddeld: cat = antwoord (n=4, score 1.5, -4.1). Doe dit minder.
+## AUTOMATISCHE INZICHTEN (gemeten 16 van 83 reacties, script scripts/social_leren.py)
+- Gemiddelde score alle reacties: 4.8 (likes + 3 per antwoord + 5 bovenaan).
+- Beter dan gemiddeld: post leeftijd = <60 min (n=6, score 8.5, +3.8). Doe dit vaker.
+- Beter dan gemiddeld: platform = instagram (n=8, score 8.1, +3.4). Doe dit vaker.
+- Beter dan gemiddeld: cat = V (n=8, score 8.1, +3.4). Doe dit vaker.
+- Beter dan gemiddeld: eindigt op vraag = ja (n=9, score 6.7, +1.9). Doe dit vaker.
+- Beter dan gemiddeld: slordig = ja (n=10, score 6.1, +1.3). Doe dit vaker.
+- Slechter dan gemiddeld: lengte = lang (>40) (n=5, score 2.0, -2.8). Doe dit minder.
+- Slechter dan gemiddeld: cat = antwoord (n=4, score 1.5, -3.2). Doe dit minder.
+- Slechter dan gemiddeld: platform = indiehackers (n=7, score 1.4, -3.3). Doe dit minder.
 - 80% van de reacties volgt de beste vorm, 20% is een bewuste proef (zet dan veld variant in gedaan.jsonl).

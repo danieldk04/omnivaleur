@@ -16,3 +16,5 @@
 ## 10-12-2026
 - IG-meting: vragen over iets concreets in de post gaven 4 van de 4 keer een antwoord van de maker (bomacollectibles, vint.home, eline_westervaarder, prelovedvibesbyc).
 - IG vinted kluisjesreel (83 likes, 39 reacties, 19 u): top was 4 likes, dus haalbaar; onze reactie met keuzevraag stond na plaatsen bovenaan in eigen weergave.
+
+- 11-12 Vinted (1,5K likes, 21 u): bovenste reacties zijn 1 korte zin over de eigen meetlint-ergernis, 1 tot 8 likes, dus de top is haalbaar.
