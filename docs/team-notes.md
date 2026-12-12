@@ -21294,3 +21294,7 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 - Vijf Nederlandse pagina's gepubliceerd: vinted-naar-2dehands, 2dehands-naar-marktplaats, shopify-naar-marktplaats, woocommerce-naar-2dehands, woocommerce-naar-vinted. eBay en Etsy als bron bewust overgeslagen: die kan de app niet importeren.
 - Search Console (12-09 t/m 10-12) terugzoeken kan ook zonder Analytics-code: `railway run` met `backend/services/search_console.py`. Gidsen 235 klikken uit 72.426 vertoningen, overstappagina's 87 uit 7.388, tools 9 uit 1.487. best-time-to-post-on-vinted: 20.593 vertoningen, 55 klikken.
 - Gedaan: toolblok op 8 drukke artikelen (TOOL_BIJ_ARTIKEL in backend/api/content.py, knopnaam artikel_tool), rekentabel op winstmarge, 4 voorbeeldteksten op advertentietekst, twee titels, titel bundelgids, tijdzonevraag bij best-time. Effect meten rond 09-01-2027.
+
+## 12-12-2026: prijstool uit klantverkopen uitgezocht, niet bouwen (Claude, vraag Daniel)
+
+2.360 verkochte artikelen, 24 verkopers, drie daarvan goed voor 65%, 46% Shopify. Geen enkel merk haalt 20 verkopen van 5 verschillende verkopers; 5 van 189 categorieën wel. Op de te-bouwen-lijst als Uitgesteld, opnieuw tellen juni 2027.
