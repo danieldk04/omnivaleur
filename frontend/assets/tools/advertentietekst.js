@@ -60,10 +60,10 @@
   if (typeof document === 'undefined') return;
 
   var G = root.ToolsGedeeld, nl = G.taal === 'nl';
-  var T = nl ? { leeg: 'Vul minstens wat het is in (bijvoorbeeld "jas").', titel: 'Titel', beschr: 'Beschrijving', kopieer: 'Kopieer', ok: 'Gekopieerd', tekens: 'tekens',
+  var T = nl ? { voorbeeld: 'Voorbeeld. Vul hierboven in wat jij verkoopt.', titel: 'Titel', beschr: 'Beschrijving', kopieer: 'Kopieer', ok: 'Gekopieerd', tekens: 'tekens',
                  afgekapt: 'Je titel was langer dan de grens van dit kanaal en is op een heel woord afgekapt.', geengrens: 'Voor Vinted is de titelgrens niet gemeten, houd hem kort.',
                  gebreken: 'Tip: vul gebreken in. Kopers vragen er altijd naar, en een eerlijke omschrijving voorkomt discussie achteraf.' }
-             : { leeg: 'Fill in at least what it is (for example "jacket").', titel: 'Title', beschr: 'Description', kopieer: 'Copy', ok: 'Copied', tekens: 'characters',
+             : { voorbeeld: 'Example. Fill in above what you are selling.', titel: 'Title', beschr: 'Description', kopieer: 'Copy', ok: 'Copied', tekens: 'characters',
                  afgekapt: 'Your title was longer than this channel allows and was cut at a whole word.', geengrens: 'We have not measured the title limit for Vinted, keep it short.',
                  gebreken: 'Tip: fill in flaws. Buyers always ask, and an honest description prevents arguments afterwards.' };
   var ids = ['at-kanaal', 'at-taal', 'at-product', 'at-merk', 'at-model', 'at-maat', 'at-kleur', 'at-staat', 'at-afm', 'at-extra', 'at-gebreken', 'at-levering'];
@@ -72,7 +72,11 @@
     var inv = {};
     ['product', 'merk', 'model', 'maat', 'kleur', 'staat', 'afm', 'extra', 'gebreken', 'levering'].forEach(function (k) { inv[k] = G.el('at-' + k).value; });
     var uit = G.el('at-resultaten');
-    if (!schoon(inv.product)) { uit.innerHTML = '<p class="kr-leeg">' + T.leeg + '</p>'; return; }
+    if (!schoon(inv.product)) {
+      var taal = G.el('at-taal').value, v = maak({ product: 'Wollen jas heren', merk: 'Burberry', maat: 'maat 50', kleur: 'zwart', staat: 'goed', levering: 'beide' }, G.el('at-kanaal').value, taal);
+      uit.innerHTML = '<div class="kr-leeg kr-voorbeeld"><p class="kr-voorbeeld-label">' + T.voorbeeld + '</p><h3>' + T.titel + '</h3><p class="kr-uit">' + esc(v.titel) + '</p><h3>' + T.beschr + '</h3><pre class="kr-uit">' + esc(v.beschrijving) + '</pre></div>';
+      return;
+    }
     var kanaal = G.el('at-kanaal').value, r = maak(inv, kanaal, G.el('at-taal').value);
     var html = '<h3>' + T.titel + '</h3><p class="kr-uit" id="at-uit-titel">' + esc(r.titel) + '</p>' +
       '<p class="kr-hint">' + (r.limiet ? r.tekens + ' / ' + r.limiet + ' ' + T.tekens : r.tekens + ' ' + T.tekens) + '</p>' +

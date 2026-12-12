@@ -21309,3 +21309,7 @@ Open: nog drie producten uit de winkel maar elders online (granny deken Vinted 1
 ## 12-12-2026: linkmogelijkheden uitgezocht (Claude, opdracht Daniel)
 
 Lijst met doelsites en teksten in docs/linkbuilding.md. Niets verstuurd of aangemeld; wacht op Daniel.
+
+## 12-12-2026: toolpagina's nieuw vormgegeven (Claude, op verzoek van Daniel)
+
+Daniel vond de gratis tools karig en visueel niet aantrekkelijk. Nu: tool meteen in beeld, voorbeelduitkomst in plaats van een leeg vak (margeregeling, advertentietekst, belastingcheck), kaarten voor tekst, tabellen en het overzicht. Code: backend/api/tools.py (_indeling), frontend/assets/tools.css.

@@ -95,6 +95,25 @@ def _kop_blok(tool: dict, taal: str) -> str:
             f'<p class="kr-chips">{"".join(f"<span>{html.escape(c)}</span>" for c in chips)}</p>')
 
 
+def _indeling(body: str, tool: dict, taal: str) -> str:
+    """Kop (titel, inleiding, kenmerken) boven het blauwe vlak, de tool meteen daaronder en "In het kort"
+    pas na de tool (12-12-2026: de rekentool stond onder de vouw)."""
+    kop, rest = body.split("</h1>", 1)
+    blok = _kop_blok(tool, taal)
+    kort, chips = blok.split('<p class="kr-chips">', 1)
+    chips = '<p class="kr-chips">' + chips
+    m = re.match(r'\s*(<p class="meta">.*?</p>)\s*(<p>.*?</p>)', rest, re.S)
+    noot, inleiding = (m.group(1), m.group(2)) if m else ("", "")
+    if m:
+        rest = rest[m.end():]
+        noot = re.sub(r"(Geen inlog nodig|No login needed|No login required)\.\s*", "", noot)  # staat al als kenmerk
+        if noot == '<p class="meta"></p>':
+            noot = ""
+    i = rest.find("<h2")
+    rest = rest[:i] + kort + "\n" + rest[i:] if i >= 0 else rest + kort
+    return kop + "</h1>\n" + inleiding + chips + noot + "<!--kop-->" + rest
+
+
 def _render(taal: str, *, tool: dict | None) -> HTMLResponse:
     nl = taal == "nl"
     env = templates.env
@@ -104,7 +123,7 @@ def _render(taal: str, *, tool: dict | None) -> HTMLResponse:
         en_pad, nl_pad = HUB["en"]["pad"], HUB["nl"]["pad"]
         kaarten = [_kaart(t, taal) for t in TOOLS]
         groepen = [{"naam": GROEP_NAAM[taal][g], "kaarten": [k for k in kaarten if k["groep"] == g]} for g in GROEPEN]
-        body = env.get_template("tools/_hub.html").render({**ctx_basis, "kaarten": kaarten, "groepen": groepen, "h1": hub["h1"]})
+        body = env.get_template("tools/_hub.html").render({**ctx_basis, "kaarten": kaarten, "groepen": groepen, "h1": hub["h1"]}).replace("</h1>", "</h1><!--kop-->", 1)
         titel, meta, pad = hub["titel"], hub["meta"], hub["pad"]
         naam, scripts, andere, gedeeld_js = hub["h1"], [], [], ""
         grafiek = [
@@ -123,7 +142,7 @@ def _render(taal: str, *, tool: dict | None) -> HTMLResponse:
         pad, naam = tool_pad(tool, taal), tekst["naam"]
         titel, meta = tekst["titel"], tekst["meta"]
         body = env.get_template(f"tools/{tool['key']}.{taal}.html").render(ctx_basis)
-        body = body.replace("</h1>", "</h1>\n" + _kop_blok(tool, taal), 1)
+        body = _indeling(body, tool, taal)
         scripts = tool["scripts"]
         andere = [_kaart(t, taal) for t in TOOLS if t["key"] != tool["key"]]
         grafiek = [

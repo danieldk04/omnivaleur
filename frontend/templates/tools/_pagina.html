@@ -40,12 +40,12 @@
 {%- set wissel = ns.wissel %}
 {% include "_nav.html" %}
 
-{%- set delen = body.split('</h1>', 1) %}
-<main>
+{%- set delen = body.split('<!--kop-->', 1) %}
+<main{% if tool %} class="is-tool"{% endif %}>
 <header class="page-head on-field">
   <div class="tool-head">
     <p class="kr-krumel"><a href="{{ '/nl' if nl else '/' }}">Omnivaleur</a><span>›</span><a href="{{ hub_pad }}">{{ 'Gratis tools' if nl else 'Free tools' }}</a>{% if tool %}<span>›</span>{{ naam }}{% endif %}</p>
-    {{ delen[0]|safe }}</h1>
+    {{ delen[0]|safe }}
   </div>
 </header>
 <div class="tool-main">
@@ -55,12 +55,13 @@
   <h2>{{ 'Meer gratis tools' if nl else 'More free tools' }}</h2>
   <div class="kr-meer">
     {%- for t in andere %}<a href="{{ t.pad }}">{{ t.naam }}</a>{%- endfor %}
-    <a href="{{ hub_pad }}">{{ 'Alle tools' if nl else 'All tools' }}</a>
+    <a class="kr-alle" href="{{ hub_pad }}">{{ 'Alle tools' if nl else 'All tools' }}</a>
   </div>
   {% endif %}
 
   <div class="kr-cta">
     <h2>{{ 'Alles op één plek plaatsen?' if nl else 'List everywhere in one go?' }}</h2>
+    <p class="kr-kanalen"><span>Marktplaats</span><span>2dehands</span><span>Vinted</span><span>eBay</span></p>
     {% if nl %}
     <p>Omnivaleur zet één artikel in één keer op Marktplaats, 2dehands, Vinted en eBay, met per kanaal een eigen prijs en een titel die binnen de grens past. Verkoop je het ergens, dan haalt het de andere advertenties weg. 7 dagen gratis, geen creditcard nodig.</p>
     <a class="kr-knop" href="/register?taal=nl" data-cta="tool_onder">Probeer 7 dagen gratis</a>

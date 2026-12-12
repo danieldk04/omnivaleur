@@ -26,7 +26,7 @@
 
   var G = root.ToolsGedeeld, nl = G.taal === 'nl';
   var T = nl ? {
-    fout: 'Dit is geen getal.', leeg: 'Kies hierboven waar je spullen vandaan komen.',
+    fout: 'Dit is geen getal.', leeg: 'Wat past bij jou? Kies er een.', keuzes: [['eigen', 'Ik verkoop eigen spullen', 'Meestal geen inkomstenbelasting', ''], ['inkoop', 'Ik koop in om door te verkopen', 'Met winst: wel een bron van inkomen', 'let'], ['mix', 'Allebei', 'Alleen het inkoopdeel telt', 'let']],
     geen: ['Waarschijnlijk geen bron van inkomen', 'Volgens de Belastingdienst is verkopen als hobby, in de privésfeer of voor minder dan je betaalde geen bron van inkomen. Je hoeft er dan geen inkomstenbelasting over te betalen.'],
     wel: ['Waarschijnlijk wel een bron van inkomen', 'Spullen inkopen om ze met winst door te verkopen is volgens de Belastingdienst een bron van inkomen. Er geldt geen minimumbedrag aan winst.'],
     twijfel: ['Gemengd: splits het uit elkaar', 'Verkoop je eigen spullen en koop je ook in om door te verkopen, dan telt alleen dat tweede deel. Reken ze apart door met deze check, en neem bij twijfel contact op met je belastingkantoor.'],
@@ -37,7 +37,7 @@
     dac: 'DAC7-check', btw: 'Voor btw gelden aparte regels. ', marge: 'Margeregeling rekenhulp',
     slot: 'Dit is een richting en geen belastingadvies. De Belastingdienst beslist, en je situatie kan afwijken.'
   } : {
-    fout: 'This is not a number.', leeg: 'Choose above where your items come from.',
+    fout: 'This is not a number.', leeg: 'What applies to you? Pick one.', keuzes: [['eigen', 'I sell my own things', 'Usually no income tax', ''], ['inkoop', 'I buy to resell', 'At a profit: a source of income', 'let'], ['mix', 'Both', 'Only the resale part counts', 'let']],
     geen: ['Probably not a source of income', 'According to the Belastingdienst, selling as a hobby, in your private life or for less than you paid is not a source of income. You do not pay income tax on it.'],
     wel: ['Probably a source of income', 'Buying items to resell at a profit is a source of income according to the Belastingdienst. There is no minimum amount of profit.'],
     twijfel: ['Mixed: separate the two', 'If you sell your own things and also buy items to resell, only the second part counts. Check them separately with this tool, and contact your tax office if in doubt.'],
@@ -55,7 +55,11 @@
     if (slecht) return;
     var herkomst = G.el('bc-herkomst').value;
     var uit = G.el('bc-resultaten');
-    if (!herkomst) { uit.innerHTML = '<p class="kr-leeg">' + T.leeg + '</p>'; return; }
+    if (!herkomst) {
+      uit.innerHTML = '<div class="kr-leeg kr-voorbeeld"><p class="kr-voorbeeld-label">' + T.leeg + '</p><div class="kr-keuzes">' + T.keuzes.map(function (k) {
+        return '<button type="button" data-kies="' + k[0] + '"><strong>' + k[1] + '</strong><em class="' + k[3] + '">' + k[2] + '</em></button>'; }).join('') + '</div></div>';
+      return;
+    }
     var r = beoordeel({ herkomst: herkomst, prijs: G.el('bc-prijs').value, inkoop: w['bc-inkoop'], omzet: w['bc-omzet'], kosten: w['bc-kosten'] });
     var k = r.uitslag === 'geen' ? 'goed' : r.uitslag === 'wel' ? 'let' : 'twijfel';
     var tekst = T[r.uitslag], html = '<div class="kr-uitslag ' + k + '"><strong>' + tekst[0] + '</strong><p>' + tekst[1] + '</p></div>';
@@ -64,5 +68,11 @@
     html += '<p class="meta">' + T.los + T.btw + '</p><p class="meta">' + T.slot + '</p>';
     uit.innerHTML = html;
   }
+  document.addEventListener('click', function (ev) {
+    var knop = ev.target.closest && ev.target.closest('[data-kies]');
+    if (!knop) return;
+    var s = G.el('bc-herkomst'); s.value = knop.getAttribute('data-kies');
+    s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   G.bijWijziging(ids, teken);
 })(typeof window !== 'undefined' ? window : globalThis);
