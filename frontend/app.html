@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=7e90a91220"></script>
+<script src="/i18n.js?v=d713aae819"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -6680,6 +6680,13 @@ async function _loadAllNu(opties = {}) {
     if (state.etsyToegang) {
       if (!PLATFORMS.includes('etsy')) PLATFORMS.push('etsy');
       API_PLATFORMS_FE.add('etsy');
+      // Ook filteren op Etsy en "nog niet op Etsy" (Mieneke, 11-12-2026).
+      const kies = document.getElementById('filter-platform');
+      const optie = w => kies && [...kies.options].find(o => o.value === w);
+      if (kies && !optie('etsy')) {
+        kies.add(new Option('Etsy', 'etsy'), optie('shopify'));
+        kies.add(new Option('Not on Etsy yet', 'niet:etsy'), optie('niet:shopify'));
+      }
     }
     // Revaleur (revaleur.com) is Daniels eigen winkel: alleen een kanaal voor het account
     // dat hem gekoppeld heeft (de server zet die koppeling, er is geen Connect-knop).
