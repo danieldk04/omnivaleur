@@ -1,6 +1,7 @@
 # Trendonderzoek per run (nieuwste bovenaan)
 
 ## 13-12-2026, NL
+Afgekeurd door Daniel (13-12, voor plaatsing): "is de jas er nog?" (chatgrap) en "dat verkoop je nooit" (stapel). Niet opnieuw maken in die vorm; reden nog niet bekend.
 Gezien:
 - Instagram zoeken "vinted verkopen": "POV: je gebruikt een listingtool voor Vinted", "You won't sell all of that on Vinted",
   "POV: Vinted resellers doing too much", "My biggest Vinted icks", "Getting views but no sales?".
