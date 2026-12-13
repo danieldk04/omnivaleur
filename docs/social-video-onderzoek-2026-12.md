@@ -61,6 +61,15 @@ Werkwijze: per stijl eerst het openingsbeeld (gratis, lokaal, mflux Z-Image-Turb
 | D Vondst (POV) | hand trekt jas uit het rek | Would you leave this? | Zou jij dit laten hangen? | The hand yanks the jacket free, hangers clatter, the camera tilts to the label. Shop sound, no speech. |
 | E Twee kopers | twee handen trekken aan één jas | One jacket. Two buyers. | Eén jas. Twee kopers. | Both hands pull harder, a seam creaks, one hand slips and the jacket snaps out of frame. Fabric sounds, no speech. |
 
+## Eerste ronde in Flow, 13-12 (gratis, alle vijf stijlen gelukt)
+Project: https://flow.google.com/project/d294d049-2ab9-4059-8bcf-4486b4bf13dc (Daniels Chrome, account Omnivaleur).
+- Openingsbeelden met **Nano Banana 3** in Flow: 0 tegoed en duidelijk beter dan lokale mflux. Vraag ze in het agent-vak; eigen beelden
+  uploaden lukte niet via de extensie (bleef leeg), is ook niet nodig.
+- Beweging: **Veo 3.1 Lite 10 tegoed** per 8 s; Omni 1.2 Flash 24. Standaard staat op Omni, dus Veo Lite in de vraag noemen.
+  50 tegoed per dag, nieuw om 12:39. Zichtbaar watermerk staat uit.
+- Gezien in de speler: lawine, pratende jas, miniploeg, vondst goed; bij de twee kopers verschijnt een derde hand (AI-fout, overdoen).
+  Geluid niet beluisterd. Nog niet gedownload (wacht op Daniels ja), dus nog zonder tekst.
+
 ## Skills
 - Geïnstalleerd op Daniels Mac (`~/.claude/skills`): hook-master met acht deelskills (github.com/Liamrjohnston/hook-master-skill, MIT, alleen tekstinstructies, nagelezen).
 - Niet geïnstalleerd: vertical-video-editing (gemaakt voor iemand die in de camera praat, haalt HyperFrames binnen; niet nodig voor AI-clips).
