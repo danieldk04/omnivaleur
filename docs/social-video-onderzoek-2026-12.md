@@ -1,0 +1,58 @@
+# Onderzoek video's, 13-12-2026
+
+Daniel, 13-12: de cartoonvideo's "gaan nergens over". Hij wil video's die meteen vasthouden, echt ogen en niet als AI-slop voelen. Geldt voor NL en EN.
+
+## Waarom onze video's niet werken (video 13-12, pakketjes, beeld voor beeld)
+- Seconde 0 tot 6: een poppetje staat in een kamer. Er gebeurt niets en er staat niets op het spel.
+- Geen echte mensen, handen, kleding of bedragen. Een ondertitel moet het verhaal dragen.
+- 29 seconden voor de tip "plak meteen een label". Zwart renderfoutje rond seconde 22.
+
+## Wat ik zag bij video's die wel werken
+Steekproef: de meest bekeken Shorts op de YouTube-pagina's #reseller en #thriftflip, alleen het eerste beeld en de titel.
+Beperking: 16 video's, Engelstalig, aller tijden, niet helemaal gezien; TikTok en Instagram niet bekeken.
+
+| Weergaven | Maker | Eerste beeld |
+|---|---|---|
+| 120 mln | Kate done | handen zetten de schaar in de broek aan het eigen been |
+| 18 mln | Fiya Benda | echte grabbelbak vol mensen, tekst "POV: you got cooked" |
+| 17 mln | Isa | persoon in de capribroek die verknipt gaat worden |
+| 11 mln | Fiya Benda | bak vol kleding, "How could anyone ever donate these?" |
+| 8 mln | I_thriftflip | hoodie plat op de vloer, voor de ombouw |
+| 7,9 mln | Kate done | handen aan een broek, "twee uit een" |
+| 6,3 mln | Winter | ruzie bij een meetup (lokaas, past niet bij ons) |
+| 1 tot 2 mln | Fiya Benda, Ares Crow | vondst of POV in de bak |
+
+Patroon: echt beeld dat al beweegt, een hand of lichaam dat iets doet, hooguit een korte tekstregel, en het antwoord komt pas aan het eind.
+
+## Regels vanaf nu
+1. Frame 0: beweging en het voorwerp groot in beeld. Geen intro, logo of iemand die stilstaat.
+2. Tekst in beeld: hooguit 7 woorden, te begrijpen zonder geluid.
+3. Eén open vraag (wat bracht het op, wat zit erin, welke wint), pas in de laatste 2 seconden beantwoord.
+4. 9 tot 20 seconden, elke 1 tot 2 seconden een nieuwe handeling, einde sluit aan op het begin.
+5. Echt geluid (tape, hangers, verkoopmelding). Geen computerstem, geen verzonnen mensen of bedragen.
+6. Per idee drie openingen met dezelfde rest; winnaar op "bekeken of weggeveegd" (YouTube) en overslaan (Instagram).
+
+## Concepten (eigen vondsten, één opname dient NL en EN)
+1. "€4 in de kringloop. Raad de verkoopprijs." Handen trekken het stuk uit de tas; slot: het echte verkoopscherm.
+2. "Laat jij dit hangen?" Handen gaan door een rek en stoppen bij één label.
+3. "Hierom verkoopt hij niet." Zelfde jas: foto op bed, hand veegt weg, goede foto.
+4. "Eén jas. Twee kopers." Twee telefoons melden tegelijk; daarna Omnivaleur dat de andere advertentie weghaalt.
+5. "Zelfde jas, vier apps. Kijk naar de klok." Links overtypen, rechts de extensie, echte timer.
+6. "€12, €25 of €40?" Kijker raadt in de reacties.
+7. Inpakken met echt geluid, teller van de verkopen van die week (echte aantallen).
+
+## Productie: echt filmen (advies) of AI-beeld
+- Advies: Daniel filmt met de telefoon (verticaal, daglicht, alleen handen en spullen mag), ongeveer 20 minuten per week voor
+  7 tot 10 opnames uit eigen voorraad; Claude knipt, zet tekst, geluid en ondertitels en plant in.
+- Fotorealistisch AI-beeld kost geld per seconde (blogs noemen ongeveer $0,02 tot $0,40, niet nagerekend), moet als AI
+  gelabeld worden als het echt lijkt en is juist wat mensen wegvegen. Niet voor mensen of verkoopbewijs gebruiken.
+
+## Skills (nog niet geïnstalleerd, wacht op Daniels ja)
+- github.com/nopefallacy/vertical-video-editing-skills (MIT, ca. 47 kB, 82 sterren): montage van echte beelden met openingsregels.
+- github.com/Liamrjohnston/hook-master-skill (MIT, ca. 29 kB, 43 sterren): beoordeelt en herschrijft de eerste seconden.
+
+## Algemeen (vooral marketingblogs, dus richting en geen bewijs)
+- Geen platform bewijsbaar straft AI alleen om AI; YouTube betaalt niet voor massaproductie met sjablonen
+  ([socialpilot](https://www.socialpilot.co/blog/how-social-media-platforms-handle-ai-slops)).
+- Instagram weegt kijktijd en doorsturen zwaar en geeft eigen origineel werk voorrang
+  ([blckalpaca](https://blckalpaca.at/en/knowledge-base/social-media/social-media-algorithms-distribution/instagram-algorithm-2026)).

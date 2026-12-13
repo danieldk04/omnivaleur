@@ -1,5 +1,7 @@
 # Social video's maken en bijsturen (wekelijks, dinsdag)
 
+> **GEPAUZEERD (Daniel, 13-12-2026).** De cartoonstijl gaat eruit ("gaat nergens over"). Maak en plan GEEN nieuwe video's in deze stijl, NL noch EN, tot Daniel een nieuwe aanpak kiest. Onderzoek en voorstel: `docs/social-video-onderzoek-2026-12.md`. Meten van oude video's mag wel.
+
 Opdracht van Daniel, 10-11-2026, herzien op 02-12-2026: **één uniforme stijl** voor alle Engelse video's, de "platte poppetjes in een 3D-wereld"-stijl
 (skill `cartoon-3d-short`, onze eigen reseller-wereld), elke dinsdag een nieuwe reeks, en een systeem dat over de lange termijn leert welke
 **CTA, hook, verhaalvorm en welk pijnpunt** het best werkt en dat zichzelf teruggetoetst (backtest) op echt resultaat.

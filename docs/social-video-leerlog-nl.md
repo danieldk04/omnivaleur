@@ -3,6 +3,15 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## Week 50, zondag 13-12-2026: ronde gestopt, niets gemaakt of ingepland
+Daniel wees op 13-12 de cartoonstijl af; render gestopt, onderstaande volgorde vervalt. Zie `docs/social-video-onderzoek-2026-12.md`.
+De ronde van donderdag 10-12 brak af (API onbereikbaar) met scripts en twee stemmen klaar; op 13-12 op Daniels verzoek afgemaakt. De donderdagronde van 17-12 plant daarom vanaf 20-12.
+Meting 13-12: YouTube 942 (laatsteprijs), 872 (avond), 732 (foto), 562 (dubbel), 536 (prijs), 505 (overzicht), 149 (uren, 3 dagen oud); Instagram 109 tot 219; TikTok 0 op alles behalve overzicht (159, via Schedchie).
+Backtest: te weinig data, alle verschillen zijn ruis. Vermoeden: koper-humor (laatsteprijs) doet het op YouTube goed, de som (uren) slecht.
+Gemaakt (stem Charlie, 15 tot 22 s, meerdere plekken): nogerbij (13-12, herhaling koper-storytime), kringloop (14-12, promo 2), maat (15-12, tip), ophalen (16-12, koper-storytime), tape (17-12, vraag aan het eind), honderddagen (18-12, promo 1), laarzen (19-12, promo 2). Shotlijsten in `nl_week50.py`, nieuwe plek `kringloop`.
+Week B van het plan (echte Nederlandse stem tegenover huidige) is NIET uitgevoerd: de ElevenLabs-sleutel mag geen stemmenbibliotheek lezen (voices_read).
+Geen voorbeeldaccounts of TikTok Creative Center bekeken. Stem en muziek niet beluisterd.
+
 ## Feedback Daniel op week 49 (03-12-2026)
 Goedgekeurd en ingepland, maar: te promo-achtig en te statisch op één plek. Volgende keer laten zien wat er gezegd wordt (foto maken = naar buiten en echt fotograferen), meerdere scènes, meer bewegingen, verhaal in plaats van telewinkel. Vastgelegd in `docs/routines/social-videos.md` onder De stijl.
 

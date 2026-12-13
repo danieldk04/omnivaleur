@@ -1,5 +1,7 @@
 # Social video's NL maken en inplannen (wekelijks, donderdag)
 
+> **GEPAUZEERD (Daniel, 13-12-2026).** De cartoonstijl gaat eruit ("gaat nergens over"). Maak en plan GEEN nieuwe video's in deze stijl, NL noch EN, tot Daniel een nieuwe aanpak kiest. Onderzoek en voorstel: `docs/social-video-onderzoek-2026-12.md`. Meten van oude video's mag wel.
+
 Opdracht van Daniel, 26-11-2026, herzien op 03-12-2026: **"precies hetzelfde als de Engelse routine, met dezelfde nieuwste regels en skills."**
 De NL-lijn volgt daarom `docs/routines/social-videos.md` VOLLEDIG: dezelfde stijl (platte poppetjes in de 3D-reseller-wereld, skill
 `cartoon-3d-short`, pijplijn `docs/video-3d-pijplijn.md`), hetzelfde tempo, dezelfde ondertitels, echte muziek, promo-niveaus, het leersysteem met

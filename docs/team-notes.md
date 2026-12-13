@@ -21340,3 +21340,6 @@ Daniel vond de gratis tools karig en visueel niet aantrekkelijk. Nu: tool meteen
 - Pickwick-theedoos (3eeceb51): script meldt "verkocht op Shopify en live op MP", maar Shopify heeft weer voorraad 1. Niets gedaan.
 - Nacontrole: 2b schoon (586 plaatsingen), 2c geen storing (86/24 en 93/19 met/zonder eigen rubriek). Goudlief-628 niet apart gedraaid (haar computer uit sinds 08-12). 96e30080: 1 foulardkleed verkocht op Vinted staat nog live (m2456049308); de verwijderopdrachten staan al klaar sinds 12-12 16:03, wachten op zijn computer.
 - Onboarding: geen mail (niets nieuws te melden of al gezegd). Trechter W50: 4 aangemeld > 3 > 2 > 2 > 0. Nieuwe vrienden: 0.
+
+## 13-12-2026: cartoonvideo's afgewezen
+Daniel: de video's gaan nergens over; hij wil video's die meteen vasthouden, echt ogen en niet als AI-slop voelen, na onderzoek. Geldt voor NL en EN. Videoroutines gepauzeerd; voorstel (echt filmen, Claude monteert) in docs/social-video-onderzoek-2026-12.md, nog niet besloten.
