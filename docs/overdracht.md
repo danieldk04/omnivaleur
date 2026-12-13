@@ -823,3 +823,9 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## Aanvulling 12-12 (leadgen)
 - Nieuwe gratis leadbron `scripts/leadgen_osm.py` (OpenStreetMap); zit in `leadgen_aanvullen.py` vóór Serper. Wachtrij 84 op 12-12. Serper-tegoed circa 310 zoekopdrachten, gedeeld met de blogresearch.
+
+## Aanvulling 13-12 (skills en prestaties doorgelicht, alleen gemeten, niets geïnstalleerd)
+- Van `tests/*.js` zijn 22 van 145 rood (14 crashen in de testopzet, 6 falen, 2 lopen vast); 3 andere zijn traag maar groen. GitHub draait bij een push alleen de vertaaltest.
+- Trechter 30 dagen (n=19): 7 blijven na bevestigen hangen (geen extensie), 7 na de eerste plaatsing (niet betalend).
+- Schedchie (60 dagen): het EN-TikTok-account toont 1 weergave over 9 video's; oorzaak niet onderzocht.
+- Skilladvies gegeven aan Daniel; wacht op zijn keuze.
