@@ -21325,3 +21325,7 @@ Daniel vond de gratis tools karig en visueel niet aantrekkelijk. Nu: tool meteen
 ## 12-12-2026 19:15: bewaking Deco & Stones (Claude)
 - Haar extensie draait nu 1.0.451 (heartbeat 18:09 UTC), de upload is dus uitgerold. De gratis-keuzefix is nog niet nagemeten: haar laatste Marktplaats-plaatsing (14:41 UTC, "Free option: knop niet gevonden") was van vóór de uitrol. Volgende ronde: kijk bij de eerste nieuwe plaatsingen.
 - Sinds 14:20 geen nieuwe fouten, niets open in de wachtrij. Scan van 14:40 UTC: de 5 verwijderde dubbelen zijn weg, Malachiet staat nog dubbel. 2dehands Ruwe Sodaliet verwijderd om 14:23 UTC, naar de vorm van de opdracht via de verwijderknop in het dashboard (niet in de serverlog nagekeken). Niets aangeraakt.
+
+## 13-12-2026: waar nieuwe klanten afhaken (Claude, vraag Daniel)
+- Trechter 30 dagen (n=20): aangemeld 20 > bevestigd 19 > extensie 12 > artikel 11 > geplaatst 9 > betalend 2. Grootste gaten: 7 bevestigd zonder extensie (o.a. partner Charlotte, sinds 30-11) en 7 geplaatst maar niet betalend (5 daarvan voorbij de gewone proefweek; mediaan 3,4 uur tot eerste plaatsing).
+- Advies aan Daniel, niet besloten: eerst die vijf persoonlijk een vraag stellen, dan pas meer bereik. n is klein.

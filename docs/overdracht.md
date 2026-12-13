@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Aangevuld 13-12-2026: trechter gemeten (20 aanmeldingen, 2 betalend); advies en open vraag aan Daniel in team-notes 13-12 "waar nieuwe klanten afhaken".
 Aangevuld 13-12-2026 (social-dagbericht): NL-video's week 50 niet gemaakt of ingepland; taak omnivaleur-social-videos-nl van 10-12 brak af (API onbereikbaar) en NL-kanalen staan sinds 10-12 stil. Op Daniels Mac staan de nl-scripts al in scripts/video/reseller3d/scripts.json (niet gecommit, met docs/social-video-metingen-nl.csv en -trends-nl.md): opnieuw draaien bouwt daarop voort.
 Aangevuld 12-12-2026 (Revaleur): zelf 'verkocht op Revaleur' zeggen zet het artikel nu ook in de webshop op verkocht (a8d470e1). Coltrui (1071) is van de site, zie team-notes 12-12.
 Aangevuld 12-12-2026 (Analytics-ronde): uitlogfout gerepareerd (app.html live, extensie 1.0.450 wacht op Web Store-upload door Daniel; een week daarna /login.html?verlopen=1 in GA4 nameten), aanmeldknoppen op blog/gidsen, GA4-dashboards in het menu. Zie team-notes 12-12 'Analytics doorgelicht'.
