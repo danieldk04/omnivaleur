@@ -18,7 +18,7 @@ import csv, math, os, random, statistics, sys, collections, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from format_scores import lees, scores  # zelfde scoring als het weekadvies
 
-FACTOREN = ['format', 'hook_type', 'cta', 'pain', 'promo', 'music', 'voice', 'lengte_bak']
+FACTOREN = ['format', 'hook_type', 'cta', 'pain', 'promo', 'music', 'voice', 'lengte_bak', 'stijl']
 HALF = 6.0  # weken
 MIN_N, MIN_WEKEN = 3, 2
 

@@ -21362,3 +21362,9 @@ Daniel: de video's gaan nergens over; hij wil video's die meteen vasthouden, ech
 
 ## 13-12-2026: platformcontrole, geen afwijking
 - Vinted (7 proefartikelen), Marktplaats en 2dehands (moederborden, monitoren, muismatten): geen afwijking. Vinted gelijk aan 11-12; de rubrieken roteren. Bekende artefacten: beschrijving valt in de proef uit, boek zonder maat/kleur, halswijdte en kleur "NIET gelukt", merk ook bij moederborden (die rubriek heeft geen veld Merk, nagekeken in het formulier). Niets geplaatst.
+
+## 13-12-2026: social video's weer aan, met afwisseling en trendonderzoek (Daniel)
+Daniel: het concept was constant hetzelfde. Besluit: elke run eerst vooronderzoek (TikTok, Google Trends, Instagram), dan 3
+geanimeerde (gratis, beste formats uit eigen cijfers) en 4 realistische video's (Freefield/Modal) om en om, ook voor EN. NL 14 t/m
+20-12 ingepland: maat meten, ergernissenlijst, kringloopwinst, "is hij er nog", tape, "dat verkoop je nooit", wat ik vind vs online.
+Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).

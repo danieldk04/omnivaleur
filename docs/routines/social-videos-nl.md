@@ -1,6 +1,8 @@
 # Social video's NL maken en inplannen (wekelijks, donderdag)
 
-> **GEPAUZEERD (Daniel, 13-12-2026).** De cartoonstijl gaat eruit ("gaat nergens over"). Maak en plan GEEN nieuwe video's in deze stijl, NL noch EN, tot Daniel een nieuwe aanpak kiest. Onderzoek en voorstel: `docs/social-video-onderzoek-2026-12.md`. Meten van oude video's mag wel.
+**Sinds 13-12-2026:** volg eerst "Werkwijze sinds 13-12-2026" bovenaan `social-videos.md` (vooronderzoek op TikTok, Google en
+Instagram voor NL/BE, 3 geanimeerd en 4 realistisch om en om, wisselende vormen). Run donderdag, maar plan alleen dagen die nog
+leeg zijn (kijk met `list_posts`). TikTok NL gaat via Schedchie (uitslag 12-12).
 
 Opdracht van Daniel, 26-11-2026, herzien op 03-12-2026: **"precies hetzelfde als de Engelse routine, met dezelfde nieuwste regels en skills."**
 De NL-lijn volgt daarom `docs/routines/social-videos.md` VOLLEDIG: dezelfde stijl (platte poppetjes in de 3D-reseller-wereld, skill

@@ -3,7 +3,7 @@ Posities zijn per plek lokaal (zoals de kamer); `at='street'` verschuift camera,
 import sys
 from build_specs import B, K, P, FX, SCR, SITES
 
-PLACES = {'room': 0, 'street': 60, 'parcel': 120, 'market': 180, 'bedroom': -60, 'kitchen': -120, 'park': -180, 'wall': 240, 'closed': 300}
+PLACES = {'room': 0, 'street': 60, 'parcel': 120, 'market': 180, 'bedroom': -60, 'kitchen': -120, 'park': -180, 'wall': 240, 'closed': 300, 'kringloop': 360}
 
 
 class W(B):

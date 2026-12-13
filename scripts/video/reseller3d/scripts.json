@@ -510,5 +510,199 @@
   "tags": "#reselling #vinted #resellertips #profit #sidehustle #ebay",
   "yt_title": "40 Sales And Almost No Money",
   "hypothese": "Zelfde vorm, haak en oproep als de winnaar, alleen een ander pijnpunt (marge in plaats van dubbel verkocht)."
+ },
+ "nl-nogerbij": {
+  "title": "Is hij er nog?",
+  "pain": "kopers",
+  "form": "STORYTIME",
+  "hook": "ABSURD",
+  "cta": "delen",
+  "lines": [
+   "Iemand op Marktplaats vraagt of mijn jas er nog is.",
+   "Ik antwoord binnen tien seconden: ja hoor, hij is er nog.",
+   "Daarna niks. Een uur niks. Een week niks.",
+   "[curious] Drie weken later, kwart voor drie 's nachts: ping.",
+   "[sighs] Is hij er nog?",
+   "Stuur dit naar die ene die altijd vraagt en nooit komt."
+  ],
+  "music": "lofi",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-872-funk.mp3",
+   "title": "Gimme that Groove!",
+   "source": "Mixkit #872 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 10
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Is hij er nog? Ja. Kom je ook? Stilte. 🙃 Stuur dit naar die ene die altijd vraagt en nooit komt.",
+  "tags": "#vinted #marktplaats #2dehands #reseller #tweedehands #bijverdienen #herkenbaar",
+  "yt_title": "Is hij er nog? (elke Marktplaats-verkoper kent dit)",
+  "hypothese": "Herhaling van de winnaar (koper-storytime, 942 YouTube-weergaven) met nieuw verhaal. Blijft YouTube boven 700?"
+ },
+ "nl-maat": {
+  "title": "Welke maat is dit echt?",
+  "pain": "kopersvragen",
+  "form": "TIP",
+  "hook": "VRAAG",
+  "cta": "volgen",
+  "lines": [
+   "Welke maat is dit nou echt?",
+   "Maat M van het ene merk is een XL van het andere.",
+   "Leg hem dus plat en meet hem: oksel tot oksel, en de lengte.",
+   "Zet die twee getallen gewoon in je tekst.",
+   "Scheelt je tien berichtjes. Volg voor meer tips."
+  ],
+  "music": "lofi",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-801-acoustic.mp3",
+   "title": "Happy Home",
+   "source": "Mixkit #801 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 10
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Maat M zegt niks. Twee getallen wel: oksel tot oksel en de lengte. Bewaar dit voor je volgende listing 📏",
+  "tags": "#vinted #marktplaats #2dehands #reseller #tweedehands #bijverdienen #vintedtips",
+  "yt_title": "Welke maat is dit echt? (tip voor je Vinted-tekst)",
+  "hypothese": "Korte tip (ca. 15 s). Houdt kort de kijker langer vast dan 20 s en hoger?"
+ },
+ "nl-tape": {
+  "title": "Verzendavond zonder tape",
+  "pain": "verzenden",
+  "form": "DAG_UIT_HET_LEVEN",
+  "hook": "PIJN",
+  "cta": "reageren",
+  "lines": [
+   "[tired] Zondagavond. Negen pakketjes. Nul tape.",
+   "Ik zoek in de rommella: drie opladers, een kerstbal, geen tape.",
+   "Ik loop op mijn sokken naar de buurvrouw.",
+   "Zij heeft alleen cadeaulint met rendieren.",
+   "[shocked] Terug thuis lag de tape gewoon op pakketje één.",
+   "Wat raak jij altijd kwijt op verzenddag?"
+  ],
+  "music": "lofi",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-282-lofi.mp3",
+   "title": "Sweet September",
+   "source": "Mixkit #282 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 10
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Negen pakketjes, nul tape. En hij lag er gewoon. 😑 Wat raak jij altijd kwijt op verzenddag?",
+  "tags": "#vinted #marktplaats #2dehands #reseller #tweedehands #bijverdienen #verzenden",
+  "yt_title": "Verzendavond zonder tape 😑",
+  "hypothese": "Levert een vraag aan het eind reacties op? (nu 0 reacties op alles)"
+ },
+ "nl-kringloop": {
+  "title": "Winst: nul euro",
+  "pain": "prijs",
+  "form": "MINI_DRAMA",
+  "hook": "INZET",
+  "cta": "proef",
+  "lines": [
+   "Jade koopt bij de kringloop een jas voor acht euro.",
+   "Ze verkoopt hem voor vijftien. Zeven euro winst, toch?",
+   "[curious] Tot ze telt: stomerij vijf euro, benzine en een tasje twee.",
+   "[shocked] Winst: nul euro. Precies nul.",
+   "Nu rekent ze het vooraf uit in Omnivaleur.",
+   "Zeven dagen gratis proberen, link in bio."
+  ],
+  "music": "lofi",
+  "promo": 2,
+  "track": {
+   "file": "mixkit-644-jazz.mp3",
+   "title": "Upbeat Jazz",
+   "source": "Mixkit #644 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 10
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Acht erin, vijftien eruit, nul over. Reken vóór je koopt. 7 dagen gratis, link in bio.",
+  "tags": "#vinted #marktplaats #2dehands #reseller #tweedehands #bijverdienen #kringloop",
+  "yt_title": "Gekocht voor €8, verkocht voor €15, winst €0",
+  "hypothese": "Zelfde marge-pijn met een proef-oproep: levert het bio-verkeer op (/ig-nl, /yt-nl)?"
+ },
+ "nl-ophalen": {
+  "title": "Ik kom morgen",
+  "pain": "kopers",
+  "form": "STORYTIME",
+  "hook": "ABSURD",
+  "cta": "delen",
+  "lines": [
+   "Hij zou om zeven uur de jas komen ophalen.",
+   "Ik zit klaar. Jas bij de deur, wisselgeld in mijn zak.",
+   "Om acht uur: ik ben onderweg.",
+   "[sighs] Om tien uur: toch morgen.",
+   "[curious] De volgende ochtend verkoop ik hem aan iemand anders.",
+   "En om zeven uur gaat de bel.",
+   "Stuur dit naar iemand die altijd morgen komt."
+  ],
+  "music": "lofi",
+  "promo": 0,
+  "track": {
+   "file": "mixkit-1140-funk.mp3",
+   "title": "Funkee Monkeee",
+   "source": "Mixkit #1140 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 30
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "'Ik ben onderweg.' Waarheen dan 😅 Stuur dit naar iemand die altijd morgen komt.",
+  "tags": "#vinted #marktplaats #2dehands #reseller #tweedehands #bijverdienen #herkenbaar",
+  "yt_title": "'Ik ben onderweg' (zei de koper)",
+  "hypothese": "Tweede koper-storytime in dezelfde week: is de winst de vorm of het ene verhaal?"
+ },
+ "nl-honderddagen": {
+  "title": "Honderd dagen, nul biedingen",
+  "pain": "voorraad",
+  "form": "TIP",
+  "hook": "GETAL",
+  "cta": "volgen",
+  "lines": [
+   "[sighs] Honderd dagen online. Nul biedingen.",
+   "Wachten helpt niet. Doe een nieuwe foto en een nieuwe eerste zin.",
+   "En haal er een paar euro af.",
+   "Weet je niet wat het langst ligt? Omnivaleur zet het bovenaan.",
+   "Volg voor meer tips."
+  ],
+  "music": "lofi",
+  "promo": 1,
+  "track": {
+   "file": "mixkit-529-acoustic.mp3",
+   "title": "Walking in the Park",
+   "source": "Mixkit #529 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 25
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Staat het al maanden online? Nieuwe foto, nieuwe eerste zin, paar euro eraf. Volg voor meer 👋",
+  "tags": "#vinted #marktplaats #2dehands #reseller #tweedehands #bijverdienen #vintedtips",
+  "yt_title": "100 dagen online en geen bod? Doe dit",
+  "hypothese": "Getal als haak, kort, promo 1."
+ },
+ "nl-laarzen": {
+  "title": "Twee kopers, één paar",
+  "pain": "dubbel verkocht",
+  "form": "MINI_DRAMA",
+  "hook": "INZET",
+  "cta": "proef",
+  "lines": [
+   "[shocked] Twee mensen hebben net dezelfde laarzen gekocht.",
+   "Ik heb er maar één paar. En maar twee voeten.",
+   "[sighs] Dus mag ik nu iemand gaan teleurstellen.",
+   "[excited] Met Omnivaleur gaat een verkocht item overal offline.",
+   "Zeven dagen gratis proberen, link in bio."
+  ],
+  "music": "lofi",
+  "promo": 2,
+  "track": {
+   "file": "mixkit-480-chill.mp3",
+   "title": "Curiosity",
+   "source": "Mixkit #480 (Mixkit gratis licentie, geen vermelding nodig)",
+   "start": 15
+  },
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Eén paar laarzen, twee kopers, nul zin in dat berichtje. 7 dagen gratis, link in bio.",
+  "tags": "#vinted #marktplaats #2dehands #reseller #tweedehands #bijverdienen #crosslisten",
+  "yt_title": "Twee kopers, één paar laarzen 😬",
+  "hypothese": "Herhaling van de sterkste Instagram-video (dubbel verkocht, 219 weergaven) in 15 s."
  }
 }

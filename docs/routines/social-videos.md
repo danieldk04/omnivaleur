@@ -1,8 +1,52 @@
 # Social video's maken en bijsturen (wekelijks, dinsdag)
 
-> **GEPAUZEERD (Daniel, 13-12-2026).** De cartoonstijl gaat eruit ("gaat nergens over"). Maak en plan GEEN nieuwe video's in deze stijl, NL noch EN, tot Daniel een nieuwe aanpak kiest. Onderzoek en voorstel: `docs/social-video-onderzoek-2026-12.md`. Meten van oude video's mag wel.
+## Werkwijze sinds 13-12-2026 (gaat voor alles hieronder; geldt voor EN en NL)
 
-Opdracht van Daniel, 10-11-2026, herzien op 02-12-2026: **één uniforme stijl** voor alle Engelse video's, de "platte poppetjes in een 3D-wereld"-stijl
+Daniel, 13-12: "nu is het concept constant hetzelfde. Meer kijken naar virale hooks, beter vooronderzoek op TikTok-trends,
+Google Trends en Instagram, afwisselen tussen de beste geanimeerde video's en realistische content, en de beste content publiceren."
+
+### A. Vooronderzoek, elke run, vóór je iets maakt (ongeveer 20 minuten, alleen lezen)
+Regio NL/BE voor de Nederlandse lijn, Engels (US/UK) voor de Engelse. Noteer de uitkomst in `docs/social-video-trends-onderzoek.md`
+(nieuwste bovenaan: datum, wat je zag, welke 3 tot 5 hooks je daaruit haalt, welke trend je overslaat en waarom).
+1. **TikTok** (Chrome): zoek op 4 tot 6 termen (bijv. vinted verkopen, kringloop vondsten, marktplaats, thrift flip, reseller).
+   Haal per resultaat weergaven, datum, lengte, tekst en geluid uit de videopagina (JSON in `__UNIVERSAL_DATA_FOR_REHYDRATION__`,
+   haal links en vraagtekens uit de tekst, anders blokkeert de browsertool de uitvoer). Alleen de laatste 90 dagen telt.
+2. **TikTok via Schedchie:** `lookup_platform_options` kind `tiktok_trending` en `tiktok_hashtags`, en `tiktok_music`
+   (country NL of US, 7DAY) voor het geluid. De zoektermenlijst kan leeg zijn; dat is geen fout.
+3. **Google:** `trends.google.com/trending?geo=NL` en de zoeksuggesties van Google en YouTube
+   (`suggestqueries.google.com/complete/search?client=firefox&hl=nl&gl=nl&q=...`, met `&ds=yt` voor YouTube).
+4. **Instagram** (Chrome): `instagram.com/explore/search/keyword/?q=...` en noteer de openingsteksten die je ziet.
+5. Trendblogs (WebSearch) alleen als aanwijzing: ze zijn algemeen en vaak onnauwkeurig.
+Neem de vorm van een hook over, nooit de woorden of het verhaal van een ander. Geen verzonnen bedragen, verdiensten of klanten.
+
+### B. De mix van 7 per week
+- **3 geanimeerd** (gratis, de stijl hieronder) en **4 realistisch** (kost Modal-tegoed). Om en om, nooit twee dagen dezelfde soort
+  en nooit twee keer dezelfde vorm in één week.
+- Geanimeerd: kies formats en hooks die het volgens de eigen cijfers het best doen (`trend_scores.py`), met een nieuw script.
+  Klaar gerenderde, nooit geplaatste video's gaan eerst.
+- Realistisch: POV-handen, geen gezichten, geen dialoog, geen acteerwerk, geen eindkaart; hard winkel- of huislicht, rommel,
+  beweging, snedes van 1,2 tot 2,8 s, 8 tot 15 s totaal, haak in beeld vanaf de eerste frame.
+  Vormen om tussen te wisselen (voeg nieuwe toe uit het onderzoek):
+  VS ("wat ik vind vs hoe ik het online zet", met app-opname), LIJST (ergernissen, met "welke is die van jou?"),
+  CHAT (herkenbaar berichtje als tekstballon, met een lus aan het eind), PAYOFF (bewering van een ander, dan bewijs in beeld).
+- Volgorde van kiezen na meting: aanmeldingen, dan gedeeld en bewaard, kijktijd, weergaven. Haalt realistisch of geanimeerd
+  na 2 weken duidelijk minder, verschuif dan de verhouding (nooit naar 7 van één soort) en zet dat in het rapport.
+
+### C. Realistisch maken
+Clips: `cd ~/freefield && npm run -s app -- video-t2v --set "prompt=..." --set duration=4 --set enhance=false --set "aspect=9:16 (Portrait Widescreen)" --set seed=N --out ~/Downloads/omnivaleur-ugc/clips/<naam>`
+(Freefield op Modal; 30 dollar gratis per maand, hoogstens 20 clips per run). Sluit elke prompt af met: "Vertical amateur iPhone video,
+first person POV, handheld shake, quick clumsy movements, slight motion blur, no faces, nobody talks". Bekijk van elke clip een
+contactsheet en gooi mislukte weg. Montage: `scripts/video/montage_vormen.py` en `montage_ugc.py` (app-opname: `ugc_app_opname.py`).
+Geen leesbare schermen of merken van anderen in beeld; tekst zet je er zelf overheen.
+
+### D. Geluid en plaatsen
+- Realistisch: twee bestanden. Instagram en YouTube met vrije muziek in het bestand (`~/shorts-3d/reseller-short/music/`);
+  TikTok zonder muziek, met `tiktok_music_id` uit `tiktok_music` (music_volume 80, original_volume 40). Daarom 2 posts per dag.
+- Realistisch = AI-label aan: `tiktok_is_aigc`, `instagram_is_ai_generated`, `youtube_containsSyntheticMedia` true. Geanimeerd uit.
+- Kijk eerst met `list_posts` welke dagen al gevuld zijn en plan alleen lege dagen, nooit dubbel.
+- Meetrij per video in het CSV met `stijl` = `ugc-pov` of `3d-reseller`, zodat `trend_scores.py` de twee vergelijkt.
+
+Opdracht van Daniel, 10-11-2026, herzien op 02-12-2026 (sinds 13-12 geldt dit voor het geanimeerde deel): **één uniforme stijl** voor de geanimeerde video's, de "platte poppetjes in een 3D-wereld"-stijl
 (skill `cartoon-3d-short`, onze eigen reseller-wereld), elke dinsdag een nieuwe reeks, en een systeem dat over de lange termijn leert welke
 **CTA, hook, verhaalvorm en welk pijnpunt** het best werkt en dat zichzelf teruggetoetst (backtest) op echt resultaat.
 Het gaat niet om views alleen: het doel is dat mensen aanmelden en betalen. Het mag nooit als AI-slop voelen: een echt verhaal met een echt
@@ -84,7 +128,7 @@ onder de video zetten: noem het dan in het .txt-bestand; de video klopt ook zond
 6. Lange termijn: kijk maand-op-maand en op seizoen (terugkerende pieken, plaatstijd, lengte, een vermoeide reeks, een dood niveau) en meld wat beter kan onder
    "Wat beter kan", ook als niemand erom vroeg.
 
-## Stap 4: 7 nieuwe video's maken (woensdag t/m dinsdag)
+## Stap 4: 7 video's klaarzetten (3 geanimeerd, 4 realistisch, zie Werkwijze)
 Bron van de keuze: het advies onderaan `docs/social-video-trends.md`. Verdeel de zeven ongeveer half winnaars en half tests, plus de replicatie. Volg de testweek uit `docs/social-30-dagenplan.md` (deel 3): per week verandert er één ding, en de verdeling handmatig/Schedchie en kort/lang staat daar. Het eerste draaien (weinig data)
 is alles proberen: een video per pijnpunt (dubbel verkocht, uren kwijt aan plaatsen, overzicht kwijt, te laag of te hoog geprijsd) met wisselende vorm, hook en CTA.
 - **Pijnpunten** en echte productfeiten: `docs/klantenservice-brein.md` en het dashboard (`frontend/app.html`). Verzin geen resultaten, getuigenissen of statistieken; een som

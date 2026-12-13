@@ -17,6 +17,46 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## feedback-geen-cartoonvideos
+
+*13-12-2026 — "Social video's sinds 13-12-2026 - nooit één concept herhalen; geanimeerd en realistisch afwisselen, eerst trendonderzoek"*
+
+13-12-2026: Daniel wees eerst de cartoonvideo's en de gespeelde AI-verhalen af (AI-slop). POV-UGC vond hij "opzich prima". Zijn
+laatste woord dezelfde dag: variatie inbouwen; beste geanimeerde video's (gratis) afwisselen met realistische (Modal-tegoed),
+elke run eerst TikTok-, Google- en Instagram-trends en virale hooks, voor NL én EN.
+
+**Why:** steeds hetzelfde concept, of acteerwerk met perfecte personages, leest als AI-slop en levert niets op.
+
+**How to apply:** volg "Werkwijze sinds 13-12-2026" in docs/routines/social-videos.md. Zie "feedback-videos-levendig-geen-telewinkel".
+
+---
+
+## feedback-maximale-inzet-klanten
+
+*12-12-2026 — Voor nieuwe en bestaande klanten altijd alles doen wat Claude zelf kan; niets aan toeval overlaten*
+
+Voor nieuwe en bestaande klanten altijd het maximale doen wat Claude zelf kan: niets aan toeval overlaten, streven naar maximale prestaties en maximale fix.
+
+**Why:** Daniel, 12-12-2026: veel aanmeldingen, weinig betalende klanten; de eerste fase moet in één keer goed gaan.
+
+**How to apply:** ook nakijken wat de klant niet meldde, oorzaak en gevolgen repareren, nameten op het platform. Vastgelegd als regel 0 in docs/routines/klantronde.md. Zie "eerst-fixen-dan-berichten" en "klantfouten-diep-zelf-oplossen".
+
+---
+
+## feedback-eerst-fixen-dan-berichten
+
+*12-12-2026 — "Klantberichten (WhatsApp/mail) pas sturen nadat het gevraagde gefixt is; nooit 'ik ga het nakijken'"*
+
+Stuurt een klant iets (zoals Joannine van Deco & Stones per WhatsApp), los het dan eerst op en schrijf daarna pas het bericht, met wat er gefixt is. Nooit eerst "ik ga het nu checken" of "ik ben ermee bezig".
+
+Universele regel (Daniel, 12-12-2026, later die dag): geldt voor elke foutmelding of vraag van iedereen, ook "waarom is dit artikel niet geplaatst": eerst onderzoeken tot de oorzaak 100% zeker is, repareren, controleren, en pas dan antwoorden.
+
+**Why:** Daniel, 12-12-2026: de klant heeft niets aan "ik ben bezig", die wil dat het gefixt is. Zo deed Daniel het zelf ook altijd.
+
+**How to apply:** concept pas opstellen na repareren, testen en live zetten. Versturen blijft alleen na Daniels ja. Kan iets niet, zeg dat dan met wat de klant nu kan doen. Zie "klantfouten-diep-zelf-oplossen" en "concept-altijd-in-chat".
+
+---
+
 ## mislukt-tabblad-kan-nog-plaatsen
 
 *11-12-2026 — Dubbele advertentie na herpubliceren - bewaard formulier van mislukte poging wordt later alsnog verzonden; late /complete wist de fout*

@@ -6,7 +6,7 @@ import { ctex } from "./paint";
 import { buildRoom, hoodieMesh, PALS } from "./set";
 import { hoodie } from "./ui";
 
-export const PLACES: Record<string, number> = { room: 0, street: 60, parcel: 120, market: 180, bedroom: -60, kitchen: -120, park: -180, wall: 240, closed: 300 };
+export const PLACES: Record<string, number> = { room: 0, street: 60, parcel: 120, market: 180, bedroom: -60, kitchen: -120, park: -180, wall: 240, closed: 300, kringloop: 360 };
 const col = (c: string) => lam("c" + c, () => ({ color: c }));
 const box = (b: Batch, c: string, cx: number, cy: number, cz: number, w: number, h: number, d: number, rotY = 0) => {
   const g = boxGeo(V(-w / 2, -h / 2, -d / 2), V(w / 2, h / 2, d / 2), 0, true);
@@ -53,13 +53,13 @@ const stall = (b: Batch, x: number, z: number, awning: string, goods: string[]) 
   for (let i = 0; i < 6; i++) box(b, i % 2 ? "#f7f1e6" : awning, x - 0.86 + i * 0.345, 2.72, z - 0.05, 0.345, 0.12, 1.1);
   goods.forEach((c, i) => { box(b, c, x - 0.6 + i * 0.6, 0.9, z, 0.46, 0.1, 0.4); box(b, c, x - 0.6 + i * 0.6, 1.0, z, 0.4, 0.09, 0.36, 0.15); });
 };
-const market = (b: Batch) => {
+const market = (b: Batch, name = "FLEA MARKET") => {
   ground(b, "#c9b79a", -14, 14, -14, 12);
   stall(b, -2.6, -2.4, "#e2453c", ["#2f4a8a", "#e8c45a", "#5d7a3a"]); stall(b, 0, -2.9, "#12a594", ["#e2453c", "#7b5ac9", "#f2e6cf"]); stall(b, 2.7, -2.4, "#4a6fb5", ["#c25a7a", "#3f6fb5", "#e8963a"]);
   box(b, "#3b3f4a", 1.75, 1.75, -1.2, 1.2, 0.05, 0.05); for (const x of [1.15, 2.35]) box(b, "#3b3f4a", x, 0.88, -1.2, 0.05, 1.75, 0.05);
   ["#5a3b2a", "#2f4a8a", "#8c3b4a"].forEach((c, i) => hoodieMesh(b, 1.4 + i * 0.35, 1.4, -1.2, c));
   house(b, -6, 3.4, 4.0, "#e9d8bd", "#3f8f5a", -8); house(b, -2, 3.6, 4.6, "#d89a62", "#2f4a8a", -8); house(b, 2.2, 3.6, 3.8, "#7aa6a1", "#e2453c", -8); house(b, 6.2, 3.4, 4.4, "#c46a6a", "#f2e6cf", -8);
-  sign(b, "FLEA MARKET", "#8c3b4a", 0, 3.35, -3.2, 2.4, 0.5);
+  sign(b, name, "#8c3b4a", 0, 3.35, -3.2, 2.4, 0.5);
 };
 const park = (b: Batch) => {
   ground(b, "#7fbf5a", -16, 16, -20, 12); ground(b, "#d8c69a", -16, 16, -0.4, 1.9, 0.01);
@@ -92,7 +92,7 @@ export const buildPlaces = (root: THREE.Object3D, names: string[]) => {
     if (n === "bedroom" || n === "kitchen") {
       buildRoom(g, n === "bedroom" ? PALS.e : PALS.f, { rail: false, shelves: false, parcels: false, desk: false });
       (n === "bedroom" ? bedroomProps : kitchenProps)(b);
-    } else ({ street, parcel, market, park, wall: street, closed: parcel } as Record<string, (b: Batch) => void>)[n](b);
+    } else ({ street, parcel, market, park, wall: street, closed: parcel, kringloop: (bb: Batch) => market(bb, "KRINGLOOP") } as Record<string, (b: Batch) => void>)[n](b);
     if (n === "wall") wallHoodie(b);
     if (n === "closed") shutter(b);
     b.build(g);
