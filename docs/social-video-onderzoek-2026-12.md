@@ -110,6 +110,13 @@ POV-telefoonbeelden in een winkel met korte tekst, daarna schermopname van de ap
 - Drie video's in `~/Downloads/omnivaleur-ugc/`, wachten op oordeel. Echte eigen beelden van Daniel zouden nog beter zijn.
 - Los punt: de openbare demo noemt Etsy en "Live in seconds".
 
+### Ronde 2, 13-12 ("ja opzich prima", meer en met trending muziek)
+- Grootste vorm in dit gat: "what i thrifted vs how i styled it" (top 981K likes). Video 4 t/m 8 gemaakt, samen 8.
+- Muziek niet in het bestand bakken (rechten, en het TikTok-geluid telt alleen als het in de app is gekozen). Blad met nummer,
+  bijschrift en hashtags: `~/Downloads/omnivaleur-ugc/plaatsen.md`. Nummers verouderen: elke ronde opnieuw meten.
+- Meten: per zoekresultaat de videopagina's ophalen en `__UNIVERSAL_DATA_FOR_REHYDRATION__` lezen (playCount, music).
+- App-opname per artikel: `scripts/video/ugc_app_opname.py en|nl jas|camera|kan|trui|lijst`, daarna `montage_ugc.py`.
+
 ## Skills
 - Geïnstalleerd op Daniels Mac (`~/.claude/skills`): hook-master met acht deelskills (github.com/Liamrjohnston/hook-master-skill, MIT, alleen tekstinstructies, nagelezen).
 - Niet geïnstalleerd: vertical-video-editing (gemaakt voor iemand die in de camera praat, haalt HyperFrames binnen; niet nodig voor AI-clips).
