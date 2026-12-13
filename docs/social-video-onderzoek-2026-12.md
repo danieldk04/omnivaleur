@@ -84,6 +84,14 @@ Nog open: verhaal van 15 tot 25 s uit meerdere samenhangende clips, mond die mee
   Nederlands spreken is niet getest. Nodig van Daniel: Modal-account, Hugging Face-token en licenties accepteren.
 - Daniel 13-12 over de twee testmontages: "slaan nergens op". Eerst een verhaal laten goedkeuren, dan pas genereren.
 
+## Verhaal "twee keer verkocht" (door Daniel goedgekeurd, 13-12)
+1. Vinted: "Verkocht!", blij pakt ze haar bruine suède jas in. 2. Doos dicht: "Verkocht!" op Marktplaats, dezelfde jas.
+3. Deurbel: de tweede koper staat voor de deur. Ze kijkt in de camera: "Ik heb er maar één."
+4. Terug: bij de Vinted-verkoop haalt Omnivaleur de Marktplaats-advertentie zelf weg (andersom niet claimen: MP meldt geen verkoop).
+Vier openingsbeelden staan in het Flow-project (Nano Banana 3, gratis), zelfde vrouw en jas. Animeren met Freefield `speak`.
+Stand Modal: CLI in `~/modal-venv`, Freefield in `~/freefield`. Wacht op Daniel: `modal setup`, LTX-2.5-licentie, Hugging Face-token.
+De Modal-sleutel stond nergens op de Mac of in het project.
+
 ## Skills
 - Geïnstalleerd op Daniels Mac (`~/.claude/skills`): hook-master met acht deelskills (github.com/Liamrjohnston/hook-master-skill, MIT, alleen tekstinstructies, nagelezen).
 - Niet geïnstalleerd: vertical-video-editing (gemaakt voor iemand die in de camera praat, haalt HyperFrames binnen; niet nodig voor AI-clips).
