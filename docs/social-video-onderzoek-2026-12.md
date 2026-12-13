@@ -76,6 +76,14 @@ Montage: `scripts/video/montage_ai.py` (knippen, inzoomen, terugspoelen, tekst, 
 Daniel: de ruwe clips zijn lang niet goed genoeg om te posten; eerst bewerken, testen met 1 of 2 video's.
 Nog open: verhaal van 15 tot 25 s uit meerdere samenhangende clips, mond die meebeweegt met de stem, derde hand bij de twee kopers.
 
+## Freefield (github.com/neuregex/freefield), bekeken 13-12 op Daniels vraag
+- Geen skill maar een studio met 120 apps op open modellen (LTX-2.5, MiniMax H3, FLUX), MIT. Niets uitgevoerd, alleen gelezen.
+- Vraagt een NVIDIA-kaart van 24 GB; Daniels Mac kan dat niet. Draait wel op Modal (Starter: $30 gratis tegoed per maand volgens
+  modal.com/pricing) of gehuurd bij RunPod/Vast.ai. Een clip kostte het lab ongeveer 1,5 tot 3 minuten GPU.
+- Lost op wat Flow niet deed: mond die meebeweegt (`speak`, `talking`), vast personage, geen grens van 5 clips per dag.
+  Nederlands spreken is niet getest. Nodig van Daniel: Modal-account, Hugging Face-token en licenties accepteren.
+- Daniel 13-12 over de twee testmontages: "slaan nergens op". Eerst een verhaal laten goedkeuren, dan pas genereren.
+
 ## Skills
 - Geïnstalleerd op Daniels Mac (`~/.claude/skills`): hook-master met acht deelskills (github.com/Liamrjohnston/hook-master-skill, MIT, alleen tekstinstructies, nagelezen).
 - Niet geïnstalleerd: vertical-video-editing (gemaakt voor iemand die in de camera praat, haalt HyperFrames binnen; niet nodig voor AI-clips).
