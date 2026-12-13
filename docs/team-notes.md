@@ -21343,3 +21343,6 @@ Daniel vond de gratis tools karig en visueel niet aantrekkelijk. Nu: tool meteen
 
 ## 13-12-2026: cartoonvideo's afgewezen
 Daniel: de video's gaan nergens over; hij wil video's die meteen vasthouden, echt ogen en niet als AI-slop voelen, na onderzoek. Geldt voor NL en EN. Videoroutines gepauzeerd; voorstel (echt filmen, Claude monteert) in docs/social-video-onderzoek-2026-12.md, nog niet besloten.
+
+## 13-12-2026: leadgen-aanvullen (Claude, geplande taak, 09:30)
+- Wachtrij voor 85, na 85 (boven de 40, niets opgehaald). Koude mail draait: rondes van 12-12 geslaagd, ronde van 13-12 09:02 liep nog bij de controle; geen tick gegeven.
