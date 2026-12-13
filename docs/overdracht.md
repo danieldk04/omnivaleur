@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Aangevuld 13-12-2026 (±09:40): extensie 1.0.453 in git (vaste Vinted-paden voor antiek), [Daniel] uploaden nadat 1.0.452 door de review is. Daarna de 7 Vinted-plaatsingen van brocantedepot opnieuw meten.
 Aangevuld 13-12-2026 (klantronde, Daniels hoofdaccount, ±09:20): extensie 1.0.452 in git (petmaat 'Universele maat', 40380bf3), [Daniel] uploaden in de Web Store (vervangt 1.0.451). [Tweede ontwikkelaar] niet-gepushte e5e4dc69 eerst vergelijken, niet blind pushen. [Daniel] stop van Kakelbont op de blokkade zetten. Open: 7 Vinted-fouten brocantedepot, mechanisme niet bewezen. Zie team-notes 13-12.
 Aangevuld 13-12-2026: trechter gemeten (20 aanmeldingen, 2 betalend); advies en open vraag aan Daniel in team-notes 13-12 "waar nieuwe klanten afhaken".
 Aangevuld 13-12-2026: Daniel wees de cartoonvideo's (NL en EN) af. NL-week 50 niet gemaakt of ingepland, beide videoroutines gepauzeerd, onderzoek en nieuwe aanpak in docs/social-video-onderzoek-2026-12.md (wacht op Daniels keuze). Drie oude EN-video's staan nog in Schedchie (13 t/m 15-12, 16:00) tot Daniel zegt wat ermee moet.

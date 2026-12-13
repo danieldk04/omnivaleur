@@ -21346,3 +21346,10 @@ Daniel: de video's gaan nergens over; hij wil video's die meteen vasthouden, ech
 
 ## 13-12-2026: leadgen-aanvullen (Claude, geplande taak, 09:30)
 - Wachtrij voor 85, na 85 (boven de 40, niets opgehaald). Koude mail draait: rondes van 12-12 geslaagd, ronde van 13-12 09:02 liep nog bij de controle; geen tick gegeven.
+
+## 13-12-2026: na de klantronde, op verzoek van Daniel ("doe alle acties")
+- Verstuurd: antwoord aan de aanmelder zonder computer, en een kort bedankje aan Japanse Zijde Winkel, Antiekhoeve en Etalage Zeeland.
+- WhatsApp (nu wel toegang): Toon en Joannine zijn al beantwoord. Janneke wachtte sinds 06-12; antwoord staat klaar in het invoerveld. Voor Joannine staat een kort bericht over het einde van de proef (15-12) klaar. Niets verstuurd.
+- brocantedepot Vinted: op het echte formulier gemeten dat "antiques" en "crystal glassware" niets opleveren en "silverware" alleen kinderbestek. Antiekrubrieken hebben nu een vast pad (antiekPad, extensie 1.0.453, tests/vinted-antiek-pad-test.js). NIET opgelost: 3x staat bij speelgoed en 1x leeg merk, oorzaak onbekend. De 7 niet opnieuw klaargezet: eerst 1.0.453 live.
+- 1.0.452 geüpload door Daniel, om 09:30 nog in review. 1.0.453 staat in ~/Documents/omnivaleur/dist.
+- Open: stop van Kakelbont (privacyplugin weigerde het commando, Daniel draait het).

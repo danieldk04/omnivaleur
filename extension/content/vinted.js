@@ -3855,12 +3855,40 @@
     return rubriekVast(inp);
   }
 
+  // ANTIEK HEEFT OOK EEN VAST PAD NODIG (13-12-2026, ecbceba1, brocantedepot).
+  //
+  // Gemeten op vinted.com: de zoekwoorden "antiques" en "crystal glassware" geven
+  // "No items found", "silverware" alleen kinderbestek. Zulke plaatsingen lukten
+  // dus alleen als Vinted uit de foto toevallig iets passends voorstelde. Het soort
+  // stuk komt uit de titel; herkennen we niets, dan het algemene blad Ornaments.
+  // Sieraden, boeken, munten en dergelijke laten we over aan de oude weg.
+  function antiekPad(cat, item) {
+    if (!/^antiek (curiosa en brocante|overige antiek|woonaccessoires|glas en kristal|goud en zilver|porselein|keramiek en aardewerk|vazen|kandelaars|spiegels|klokken|schalen|tin|koper en brons|emaille|servies los|servies compleet)$/.test(cat || "")) return null;
+    const t = `${item?.title || ""} ${item?.title_en || ""}`.toLowerCase();
+    if (/\bboek|\bbook|bijbel|munt|\bcoin|postzegel|\bring\b|armband|ketting\b|oorbel|broche|hanger|puzzel|\bpop\b|poppen|jurk|jas\b|\btas\b/.test(t)) return null;
+    const home = (...rest) => ["Home", "Home accessories", ...rest];
+    if (/kandelaar|kandelaber|candle ?holder|candlestick|waxinelicht|theelicht/.test(t)) return home("Candles & home fragrance", "Candle holders");
+    if (/\bvaas\b|\bvazen\b|\bvaasje|\bvase/.test(t) || cat === "antiek vazen") return home("Vases");
+    if (/spiegel|mirror/.test(t)) return home("Mirrors", "Wall mirrors");
+    if (/wandklok|wall clock/.test(t)) return home("Clocks", "Wall clocks");
+    if (/\bklok\b|\bklokje|pendule|\bclock/.test(t)) return home("Clocks", "Table clocks");
+    if (/asbak|ashtray/.test(t)) return home("Decorative accessories", "Ashtrays");
+    if (/boekensteun|bookend/.test(t)) return home("Decorative accessories", "Bookends");
+    if (/fotolijst|\blijstje|photo frame/.test(t)) return home("Picture & photo frames");
+    if (/beeldje|\bbeeld\b|figuur|figurine|sculpt|hertje|statue/.test(t)) return home("Sculptures & figurines");
+    if (/bestek|\bvork|lepel|\bmes\b|\bmessen\b|cutlery|\bspoon|\bfork/.test(t)) return keukenPad("wonen bestek", item);
+    if (/bord\b|borden|\bkom\b|kommen|schaal|schaaltje|schotel|\bkop\b|kopje|\bmok\b|beker|\bglas\b|glazen|karaf|\bkan\b|theepot|koffiepot|suikerpot|melkkan|servies|dienblad|plate|bowl|\bcup\b|glass/.test(t)
+        || /^antiek (servies|schalen)/.test(cat)) return keukenPad("wonen servies", item);
+    return home("Decorative accessories", "Ornaments");
+  }
+
   // Het vaste Vinted-pad voor dit artikel, of null als alleen zoeken kan.
   function vintedPadVoorItem(item, cat, gender) {
     return (typeof fleecejackPad === "function" && fleecejackPad(cat, item))
       || (typeof kinderPad === "function" && kinderPad(cat, item))
       || (typeof textielPad === "function" && textielPad(cat, item))
       || (typeof keukenPad === "function" && keukenPad(cat, item))
+      || (typeof antiekPad === "function" && antiekPad(cat, item))
       || (typeof accessoirePad === "function" && accessoirePad(cat, item))
       || vintedPathFor(cat, unisexTak(cat, gender, item));
   }
