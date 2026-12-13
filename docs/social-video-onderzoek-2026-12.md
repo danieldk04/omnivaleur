@@ -99,6 +99,17 @@ De Modal-sleutel stond nergens op de Mac of in het project.
   als de beschrijving niet "blijft staan" zegt, onbekende stem-optie geeft geen clip. Altijd 2 seeds en de beste knippen.
 - Eerste video: `~/Downloads/omnivaleur-twee-keer-verkocht/twee-keer-verkocht.mp4` (18 s), montage `scripts/video/montage_verhaal.py`. Wacht op oordeel; niets ingepland.
 
+## UGC-stijl "what I find vs how I list it" (Daniel, 13-12)
+Daniel wees "twee keer verkocht" af als AI-slop: gespeeld, perfecte mensen en situaties, te traag. Voorbeeld dat hij wel wil:
+POV-telefoonbeelden in een winkel met korte tekst, daarna schermopname van de app, geen stem, geen oproep. Regels:
+- Geen gezichten, geen dialoog, geen acteerwerk, geen eindkaart. Harde winkelverlichting, rommel, beweging, snel knippen (1,5 s).
+- Tekst klein en getypt zoals in de app zelf. Geen verzonnen bedragen of ervaringen; bij AI-beeld het AI-label van TikTok aanzetten.
+- TikTok-zoekresultaten: wat loopt is met de telefoon gefilmd vanuit eigen ogen, met vraag of bedrag als tekst.
+- Maken: Freefield `video-t2v` (prompt "amateur iPhone video, first person POV, ... no faces"), ongeveer 30 s per clip;
+  montage `scripts/video/montage_ugc.py`; de app-helft is een opname van `frontend/demo-dashboard.html` (Etsy eruit, niet goedgekeurd).
+- Drie video's in `~/Downloads/omnivaleur-ugc/`, wachten op oordeel. Echte eigen beelden van Daniel zouden nog beter zijn.
+- Los punt: de openbare demo noemt Etsy en "Live in seconds".
+
 ## Skills
 - Geïnstalleerd op Daniels Mac (`~/.claude/skills`): hook-master met acht deelskills (github.com/Liamrjohnston/hook-master-skill, MIT, alleen tekstinstructies, nagelezen).
 - Niet geïnstalleerd: vertical-video-editing (gemaakt voor iemand die in de camera praat, haalt HyperFrames binnen; niet nodig voor AI-clips).
