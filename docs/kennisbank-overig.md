@@ -6,12 +6,48 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ## -Users-danieldekoning-Downloads / project-deco-stones-proefplaatsing
 
-*10-12-2026*
+*13-12-2026*
 
 Joannine van Deco & Stones koppelt haar WooCommerce-webshop (±312 artikelen) aan Omnivaleur. Omnivaleur leest de shop in, maar plaatst pas op Marktplaats als zij zelf op Plaatsen klikt (geen honderden ongewenste of dubbele advertenties). Stand 09-12-2026: 21 actief op Marktplaats; zij zag nog niet meer advertenties, dus Daniel legde uit dat er nog niets geplaatst is en stelde een proef met één product voor (bv. de Tijgerijzer-punt). Ze is enthousiast maar overweldigd en wil nog een uitlegmoment. De 2dehands-scan faalde omdat de browser daar niet was ingelogd. Daniel wil dat artikelen direct (via id/metadata) aan het webshopproduct gekoppeld worden. Stand 10-12-2026: extensie 1.0.444 (met de fix voor haar proefplaatsing) staat in de Chrome Web Store; de proef wacht tot Chrome op haar computer openstaat en is nog niet bevestigd geslaagd.
 
 **Why:** Eerste webshop-klant; rubriek "mineralen" ontbrak eerder bij Marktplaats.
 **How to apply:** Check bij vragen over haar account eerst `docs/routines/bewaking-deco-stones.md` en `scripts/klant_bewaken.py`; leg bij uitleg aan haar kort en in stappen uit. Zie ook [[webshop-bron-verwijderingen]].
+
+Stand 12-12-2026: Joannine gaat door. Proefweek tot 15-12-2026, daarna eerst 1 maand Pro, vanaf januari 2027 een jaarpakket. Ze let op de kosten; Daniel heeft haar verteld dat met haar 377 actieve artikelen dan Plus past. Ze benadert hem via WhatsApp (zie docs/routines/klantronde.md).
+
+---
+
+## -Users-danieldekoning-Downloads / project-revaleur-verkocht-als-sold
+
+*13-12-2026*
+
+Is een Revaleur-artikel verkocht (ook fysiek), dan heeft Daniel liever dat de productpagina blijft bestaan met "Sold" dan dat hij verdwijnt (12-12-2026).
+
+**Why:** bezoekers blijven dan op de pagina in plaats van op een foutpagina te komen.
+**How to apply:** na een verkoopmelding de openbare pagina met een vers verzoek controleren (cache kan een oude kopie tonen). Op 12-12-2026 gaf één zo'n artikel "pagina niet gevonden" in plaats van Sold; de oorzaak was toen niet vastgesteld. Zie ook [[project-revaleur-shopify-verlaten]].
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-routines-lijst-opgeschoond
+
+*13-12-2026*
+
+In het blok "Ingepland" van de app wil Daniel alleen de routines zien die er echt toe doen. Afgeronde of eenmalige taken die al uitstaan mogen blijven bestaan (verborgen is genoeg). Routines mogen elkaar nooit in de weg zitten.
+
+**Why:** 12-12-2026: er waren veel routines ontstaan die deels hetzelfde deden.
+**How to apply:** maak niet zomaar een nieuwe geplande taak; kijk eerst of een bestaande (zoals de klantronde) het erbij kan doen, en zet uit wat overbodig is geworden. Zie ook [[feedback-routines-succesbericht]].
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-klantbericht-geplakt-afhandelen
+
+*12-12-2026*
+
+Daniel (11-12-2026, twee klanten op één dag): klanten melden problemen ook via WhatsApp en hij plakt die berichten in de chat, vaak zonder of met weinig eigen tekst ("check fix en reageer met 100% zekerheid"). Bij een te lang antwoordconcept: "korter bericht, minder het boetekleed aantrekken".
+
+**Why:** hij wil met één keer plakken klaar zijn: probleem opgelost en een bericht dat hij direct kan doorsturen.
+
+**How to apply:** elk genoemd punt zelf op het platform nakijken, repareren wat kan en bewijzen dat het klopt; daarna een kort concept in gewone taal, zonder excuses, met wat de klant nu kan doen. Zie [[feedback-klantronde-kritisch-op-platform]] en [[feedback-maximale-autonomie]].
 
 ---
 
