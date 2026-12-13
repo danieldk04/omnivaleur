@@ -21330,7 +21330,7 @@ Daniel vond de gratis tools karig en visueel niet aantrekkelijk. Nu: tool meteen
 - Trechter 30 dagen (n=20): aangemeld 20 > bevestigd 19 > extensie 12 > artikel 11 > geplaatst 9 > betalend 2. Grootste gaten: 7 bevestigd zonder extensie (o.a. partner Charlotte, sinds 30-11) en 7 geplaatst maar niet betalend (5 daarvan voorbij de gewone proefweek; mediaan 3,4 uur tot eerste plaatsing).
 - Advies aan Daniel, niet besloten: eerst die vijf persoonlijk een vraag stellen, dan pas meer bereik. n is klein.
 
-## 13-12-2026: Klantronde (Claude, geplande taak, ±09:00-10:20)
+## 13-12-2026: Klantronde (Claude, geplande taak, ±09:00-09:20)
 - Mail: geen klantbericht open. Niets verstuurd. Concept voor Daniel: lead zonder computer (bevestigde 12-12). Koude-mailreacties: nee van Japanse Zijde Winkel, Antiekhoeve en Etalage Zeeland (kiest Marktplaats Kompleet). "stop" van Kakelbont (evelien@, gemaild was info@) staat NIET op de blokkade: privacyplugin weigerde `leadgen_mail.py corrigeer`, Daniel draait het zelf.
 - WhatsApp niet gelezen: toegang kan in een geplande run niet worden goedgekeurd.
 - Gerepareerd (40380bf3, extensie 1.0.452, wacht op Web Store): "Universele maat" bleef bij petten leeg op Marktplaats (6x tfezza85); wordt nu "One size fits all". Proef tests/universele-maat-pet-test.js (oude code faalt). Tweede ontwikkelaar: jouw niet-gepushte e5e4dc69 (universele maat, 1.0.451) niet meer pushen, eerst vergelijken met deze.
