@@ -1014,8 +1014,10 @@ window.CL = (() => {
 
   // Maten die geen maat zijn maar "past iedereen". Marktplaats noemt dat per
   // categorie anders, of helemaal niet.
-  const MAAT_UNIVERSEEL = ["Universeel", "One size", "Onesize", "Eén maat", "Een maat", "Verstelbaar",
-                           "Aanpasbaar", "Adjustable", "Overige", "Overig",
+  // "Universele maat" is hoe Vinted het noemt, "One size fits all" hoe
+  // Marktplaats het bij petten noemt (12-12-2026, tfezza85: 6 snapbacks bleven staan).
+  const MAAT_UNIVERSEEL = ["Universeel", "Universele maat", "One size", "One size fits all", "Onesize",
+                           "Eén maat", "Een maat", "Verstelbaar", "Aanpasbaar", "Adjustable", "Overige", "Overig",
                            "Overige maten", "Niet van toepassing", "Anders"];
 
   // EEN VERSTELBARE MAAT IS GEEN MAAT (04-10-2026, Vagif 1ba42900).
@@ -1031,7 +1033,7 @@ window.CL = (() => {
   // een paar sokken met die maat bleven 18 keer staan op Marktplaats en 2dehands,
   // omdat de ringmaten en de kledingmaten geen "Eén maat" kennen. Staat er wél
   // een "One size" of "Universeel" in de lijst, dan kiest kiesMetTerugval die.
-  const MAAT_VERSTELBAAR = /^(aanpasbaar|verstelbaar|instelbaar|adjustable|e[eé]n maat|one ?size)$/i;
+  const MAAT_VERSTELBAAR = /^(aanpasbaar|verstelbaar|instelbaar|adjustable|universele maat|e[eé]n maat|one ?size)$/i;
 
   function _alternatievenVoor(label, waarde) {
     const w = String(waarde || "").trim();
