@@ -18,3 +18,6 @@
 - IG vinted kluisjesreel (83 likes, 39 reacties, 19 u): top was 4 likes, dus haalbaar; onze reactie met keuzevraag stond na plaatsen bovenaan in eigen weergave.
 
 - 11-12 Vinted (1,5K likes, 21 u): bovenste reacties zijn 1 korte zin over de eigen meetlint-ergernis, 1 tot 8 likes, dus de top is haalbaar.
+
+- 12-12 Vinted revenge-dress (1.103 likes, 16 u): top waren korte zinnen met 6 tot 9 likes, dus haalbaar; onze grap met vraag stond na plaatsen bovenaan in eigen weergave.
+- 12-12 middag listingcheatcode (501 likes, 17 u): bovenaan korte uitroepen en eigen ellende met 3 tot 38 likes; onze reactie over 'check in progress' met vraag stond derde in eigen weergave.

@@ -21329,3 +21329,14 @@ Daniel vond de gratis tools karig en visueel niet aantrekkelijk. Nu: tool meteen
 ## 13-12-2026: waar nieuwe klanten afhaken (Claude, vraag Daniel)
 - Trechter 30 dagen (n=20): aangemeld 20 > bevestigd 19 > extensie 12 > artikel 11 > geplaatst 9 > betalend 2. Grootste gaten: 7 bevestigd zonder extensie (o.a. partner Charlotte, sinds 30-11) en 7 geplaatst maar niet betalend (5 daarvan voorbij de gewone proefweek; mediaan 3,4 uur tot eerste plaatsing).
 - Advies aan Daniel, niet besloten: eerst die vijf persoonlijk een vraag stellen, dan pas meer bereik. n is klein.
+
+## 13-12-2026: Klantronde (Claude, geplande taak, ±09:00-10:20)
+- Mail: geen klantbericht open. Niets verstuurd. Concept voor Daniel: lead zonder computer (bevestigde 12-12). Koude-mailreacties: nee van Japanse Zijde Winkel, Antiekhoeve en Etalage Zeeland (kiest Marktplaats Kompleet). "stop" van Kakelbont (evelien@, gemaild was info@) staat NIET op de blokkade: privacyplugin weigerde `leadgen_mail.py corrigeer`, Daniel draait het zelf.
+- WhatsApp niet gelezen: toegang kan in een geplande run niet worden goedgekeurd.
+- Gerepareerd (40380bf3, extensie 1.0.452, wacht op Web Store): "Universele maat" bleef bij petten leeg op Marktplaats (6x tfezza85); wordt nu "One size fits all". Proef tests/universele-maat-pet-test.js (oude code faalt). Tweede ontwikkelaar: jouw niet-gepushte e5e4dc69 (universele maat, 1.0.451) niet meer pushen, eerst vergelijken met deze.
+- tfezza85: de 8x "Kies een pakketgrootte" van 11-12 is bij alle 8 later alsnog gelukt. 90 Marktplaatsprijzen staan lager dan bij ons (5 tot 10 euro, zelf verlaagd op Marktplaats); herplaatsen zet de oude prijs terug.
+- Open: 7 Vinted-plaatsingen bij ecbceba1 van 12-12 11:24 (3x categorie, 3x staat bij speelgoed "poor", 1x leeg merk). Uitgesloten: vertaling van de staat en de rubriek (dezelfde combinaties lukten eerder). Mechanisme niet bewezen, niet opnieuw klaargezet. Ook 2x Vinted-categorie bij 3bfbed2c.
+- Deco & Stones: na 1.0.451 (12-12 18:09 UTC) nog geen Marktplaats-plaatsing, nameting gratis keuze blijft open. Vijf mineralen staan op "zie omschrijving" met haar eigen maatprijzen in de tekst: door haar aangepast, herplaatsen zou dat overschrijven.
+- Pickwick-theedoos (3eeceb51): script meldt "verkocht op Shopify en live op MP", maar Shopify heeft weer voorraad 1. Niets gedaan.
+- Nacontrole: 2b schoon (586 plaatsingen), 2c geen storing (86/24 en 93/19 met/zonder eigen rubriek). Goudlief-628 niet apart gedraaid (haar computer uit sinds 08-12). 96e30080: 1 foulardkleed verkocht op Vinted staat nog live (m2456049308); de verwijderopdrachten staan al klaar sinds 12-12 16:03, wachten op zijn computer.
+- Onboarding: geen mail (niets nieuws te melden of al gezegd). Trechter W50: 4 aangemeld > 3 > 2 > 2 > 0. Nieuwe vrienden: 0.
