@@ -47,9 +47,23 @@ Patroon: echt beeld dat al beweegt, een hand of lichaam dat iets doet, hooguit e
 - Fotorealistisch AI-beeld kost geld per seconde (blogs noemen ongeveer $0,02 tot $0,40, niet nagerekend), moet als AI
   gelabeld worden als het echt lijkt en is juist wat mensen wegvegen. Niet voor mensen of verkoopbewijs gebruiken.
 
-## Skills (nog niet geïnstalleerd, wacht op Daniels ja)
-- github.com/nopefallacy/vertical-video-editing-skills (MIT, ca. 47 kB, 82 sterren): montage van echte beelden met openingsregels.
-- github.com/Liamrjohnston/hook-master-skill (MIT, ca. 29 kB, 43 sterren): beoordeelt en herschrijft de eerste seconden.
+## Besluit Daniel 13-12: eerst AI-video, echt filmen later
+Hij wil meerdere AI-stijlen van echte kwaliteit en die vorm onder de knie krijgen. Daarmee vervalt het advies "echt filmen" voor nu.
+Werkwijze: per stijl eerst het openingsbeeld (gratis, lokaal, mflux Z-Image-Turbo), Daniel kiest, dan beweging in Google Flow
+(Veo, gratis dagtegoed van 50 = 5 clips van 8 s op 02-12; in Daniels Chrome ingelogd), tekst zet Claude er zelf op
+(AI-tekst verhaspelt). Geen verzonnen verkopen, prijzen of klanten. Realistisch beeld krijgt bij het plaatsen het AI-label.
+
+| Stijl | Frame 0 | Tekst EN | Tekst NL | Beweging (prompt voor Flow, 8 s, 9:16) |
+|---|---|---|---|---|
+| A Kledinglawine | kast barst open | Still not listed? | Nog steeds niet online? | The wardrobe door slams open and the clothes avalanche pours toward the camera, burying the legs. Handheld shake. Real fabric and thud sounds, no music, no speech. |
+| B Miniploeg | piepkleine werkers om een sneaker | One shoe. Whole crew. | Eén schoen. Hele ploeg. | Tiny workers hoist the lamp with ropes, one slips and swings, the flash fires. Tiny clanks and squeaks, no speech. |
+| C Pratende jas | jas met ogen aan een hanger | Day 94. Still here. | Dag 94. Nog hier. | The jacket sighs, blows dust off its collar and looks into the camera. Says nothing. Quiet room sound. |
+| D Vondst (POV) | hand trekt jas uit het rek | Would you leave this? | Zou jij dit laten hangen? | The hand yanks the jacket free, hangers clatter, the camera tilts to the label. Shop sound, no speech. |
+| E Twee kopers | twee handen trekken aan één jas | One jacket. Two buyers. | Eén jas. Twee kopers. | Both hands pull harder, a seam creaks, one hand slips and the jacket snaps out of frame. Fabric sounds, no speech. |
+
+## Skills
+- Geïnstalleerd op Daniels Mac (`~/.claude/skills`): hook-master met acht deelskills (github.com/Liamrjohnston/hook-master-skill, MIT, alleen tekstinstructies, nagelezen).
+- Niet geïnstalleerd: vertical-video-editing (gemaakt voor iemand die in de camera praat, haalt HyperFrames binnen; niet nodig voor AI-clips).
 
 ## Algemeen (vooral marketingblogs, dus richting en geen bewijs)
 - Geen platform bewijsbaar straft AI alleen om AI; YouTube betaalt niet voor massaproductie met sjablonen
