@@ -1,4 +1,4 @@
-# Facebook-actueel (bijgewerkt 11-12-2026)
+# Facebook-actueel (bijgewerkt 13-12-2026)
 
 Dit bestand wordt elke ochtend ververst door een routine en gaat voor op alles wat je eerder
 wist. Staat hier iets anders dan in je eigen kennis over een platform: dit bestand wint. Wat hier
@@ -6,7 +6,7 @@ niet staat en je niet zeker weet: zeg het als eigen ervaring of laat het weg. Zo
 (als dat aan staat) voor een vraag over regels of kosten, gebruik dan alleen bronnen van de
 laatste maanden en noem er niets uit als feit zonder dat de bron het zelf zegt.
 
-## Platformnieuws (laatst gecontroleerd 11-12-2026)
+## Platformnieuws (laatst gecontroleerd 13-12-2026)
 
 Vinted
 - Nieuwe voorwaarden sinds 8 oktober 2026: verkopers moeten ze accepteren om te blijven verkopen.
@@ -27,12 +27,15 @@ eBay
 - Sinds 1 november 2026 geldt in de EU een nieuwe heffing van 2 euro voor douanebehandeling bij internationale bestellingen. Dat is een kostenpost voor de koper, niet voor de verkoper (volgens een vakblog, eBay noemt het bij International Shipping). Bij verkoop aan EU-kopers op afstand zijn ook productidentificatiecodes verplicht geworden (onbevestigd voor tweedehands).
 - Frankrijk en Italië: sinds september 2026 geen verkoopkosten meer voor particulieren, de kosten zitten nu bij de koper (kopersbescherming). Spanje is een voorspelling, geen aankondiging.
 - Duitsland: sinds juli 2026 vast 5% voor tweedehands in sommige rubrieken, alleen voor zakelijke accounts. Particulieren betalen daar sinds 2023 niets.
-- Onbevestigd (één secundaire bron, geen eBay-aankondiging gevonden): valutaomrekenkosten voor verkopers gaan met 0,25 procentpunt omhoog per 1-2 december (VK 2,5 naar 2,75%; Duitsland, Frankrijk, Italië, Spanje 3 naar 3,25%).
+- Onbevestigd (één secundaire bron, geen eBay-aankondiging gevonden): valutaomrekenkosten voor verkopers zouden met 0,25 procentpunt omhoog zijn gegaan per 1-2 december (VK 2,5 naar 2,75%; Duitsland, Frankrijk, Italië, Spanje 3 naar 3,25%).
 - Nederland en België: geen wijziging gevonden (controle 17-11). Frankrijk, Italië en Spanje: een bron noemt wijzigingen per 16 oktober, inhoud onbevestigd.
 
-(Controle 11-12: geen nieuwe verkopersregels bij Vinted, Marktplaats/2dehands of eBay. De eerder gemelde Vinted-Catalogusregels per 29 december zijn geschrapt: de bron blijkt een artikel uit november 2022. Facebook-activiteitenlijst gelezen: alle nieuwe reacties sinds 05-12 komen van de reageerbot of zijn eigen groepsberichten, dus niets nieuws om van te leren.)
+(Controle 13-12: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay. Facebook-activiteitenlijst gelezen: alle reacties sinds 07-12 komen van de reageerbot, dus niets nieuws om van te leren.)
 
 ## Wat er bij Omnivaleur de afgelopen weken veranderde (alleen wat verkopers merken)
+- 13-12: Vinted: antiek (zoals glaswerk, zilver, servies) krijgt een vaste rubriek (extensie 1.0.453) en bij petten wordt "Universele maat" op Marktplaats "One size fits all" (1.0.452). Beide wachten nog op de Chrome Web Store, dus niet zeggen dat het al werkt.
+- 12-12: Marktplaats: ook zakelijke accounts krijgen de gratis advertentiekeuze (1.0.451), een merk langer dan 25 tekens wordt ingekort (1.0.449); uitgelogd raken door een oude sleutel is verholpen (1.0.450); WooCommerce: de korte beschrijving (maten) komt in de advertentietekst; Items-filter op Etsy voor wie Etsy gekoppeld heeft.
+- 11-12: opnieuw publiceren sluit het oude formulier, zodat er geen dubbele advertentie ontstaat (1.0.446); 2dehands-prijsveld weer goed (1.0.447); Marktplaats wacht op de gratis-keuze voor het plaatsen (1.0.448); een verkocht artikel dat nog in de Vinted-kast open stond wordt alsnog verwijderd.
 - 10-12: Marktplaats: bij zelf verzenden gaat ook Budbee uit, zodat de advertentie echt alleen op zelf verzenden staat (extensie 1.0.445).
 - 09-12: Marktplaats: mineralen en fossielen krijgen de juiste advertentievorm en het juiste Type (extensie 1.0.444); in Voorkeuren staat onder Marktplaats-verzending een tweede Save-knop.
 - 08-12: Shopify en WooCommerce: een verwijderd, gearchiveerd of weggegooid product gaat van alle kanalen af en wordt niet herplaatst (Shopify: ook uitverkocht wordt niet herplaatst); een tweede advertentie naast een verkocht artikel wordt ook verwijderd.
@@ -51,28 +54,6 @@ eBay
 - 26-11: Vinted-verkoopmelding toont nu de titel uit de mail en het aantal artikelen; Etsy-koppeling uitgebreid (alleen voor de eigenaar, nog niet open voor klanten).
 - 24-11: nieuwe rubrieken wandlampen, kinderkamer decoratie en paraplu's (extensie 1.0.435); een storing waarbij plaatsingen een serverfout gaven is dezelfde dag hersteld.
 - 22-11: Vinted-tabblad in Voorkeuren met alle Vinted-keuzes bij elkaar; CSV-export van Wix en Magento inlezen; webshop zonder koppeling wordt voor je ingelezen (inleesservice).
-- 21-11: AI-scherm herindeeld in tegels per taak; foto-achtergrond verwijderen met eigen upload; kortere AI-titels.
-- 20-11: herplaatsen van een verlopen 2dehands/Marktplaats-advertentie houdt nu de eigen rubriek; nieuwe rubrieken (spaarpotten, retro, borduren, breien/haken, Tupperware, Blikken); kanalen kun je loskoppelen (extensie 1.0.432).
-- 20-11: Marktplaats-maat: een maat met geslacht ervoor (Women S) wordt een gewone maat (extensie 1.0.431).
-- 19-11: Vinted: de rubriekkiezer opent weer met een echte klik (extensie 1.0.429).
-- 16-11: nieuwe klanten starten met inlezen vanzelf en plaatsen hun eerste advertentie met één knop; verlopen 2dehands-advertenties zijn zichtbaar in het dashboard (tabblad Expired, klokje op het kanaalicoon).
-- 16-11: Facebook-verkoopcontrole in de extensie (beta, meldt ter bevestiging).
-- 15-11: per marktplaats staat nu bij Items en in de zijbalk wanneer er voor het laatst op verkopen is nagekeken (Marktplaats, 2dehands via extensie 1.0.422, Vinted via afgeronde scan).
-- 14-11: de rubriekkeuze (categorieën invullen) werkt weer volledig na een korte periode met lege rubrieken.
-- 13-11: de controle op verlopen 2dehands-advertenties schuift nu door en kiest willekeurig, zodat verlopen platen niet blijven hangen als verkoopvraag.
-- 12-11: Marktplaats/2dehands: zit een Marktplaats-rubriek vol (grens 250 advertenties), dan wijkt Omnivaleur uit naar een eigen rubriek.
-- 12-11: ringmaat: staat de maat als vorm (zoals Kroon vorm), dan pakt Omnivaleur de ringmaat uit de omschrijving (extensie 1.0.421).
-- 11-11: Vinted: de merkkeuze bij meisjeskleding vond soms geen merkoptie, dat is gerepareerd (extensie 1.0.420).
-- 10-11: WooCommerce: een stuk zonder voorraadtelling in een voorraadwinkel telt nu als uniek stuk.
-- 09-11: de controle op verlopen 2dehands-advertenties kijkt op de openbare pagina, zodat kansloze verlengpogingen wegblijven.
-- 07-11: eBay-verzending naar de EU kan nu (Nederland 7 en EU 15 als standaard).
-- 07-11: mislukte plaatsingen door ontbrekende bronfoto's gaan vanzelf terug in de rij zodra de foto's binnen zijn.
-- 07-11: telefoonkoorden worden op 2dehands niet meer tegengehouden bij "Bestemd voor".
-- 06-11: nieuwe vormgeving van dashboard en extensie, Nederlands en Engels. Indeling ongewijzigd.
-- Sinds 02-11: prijswijzigingen gaan nu ook automatisch naar Marktplaats en 2dehands.
-- Sinds 02-11: na het plaatsen controleert Omnivaleur of de Marktplaats-rubriek echt klopt en meldt het bovenaan Items als dat niet zo is.
-- Sinds 06-11: bij een grote voorraad gaan verwijderingen en de verkoopcontrole niet meer ten onder achter de plaatsingen.
-- Facebook Marketplace plaatsen werkt weer met foto's (04-11 gerepareerd).
 
 ## Daniels recente echte reacties (leer van toon, kopieer geen zinnen)
 - "Pfff vervelend hoor. Zelf nog geen pakje op de verkeerde plek gehad bij Mondial Relay, maar ik hoor het hier wel vaker. Foto van het pakje bij het punt bewaren iig, voor als de koper gaat zeuren"
