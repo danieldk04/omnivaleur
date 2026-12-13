@@ -89,8 +89,15 @@ Nog open: verhaal van 15 tot 25 s uit meerdere samenhangende clips, mond die mee
 3. Deurbel: de tweede koper staat voor de deur. Ze kijkt in de camera: "Ik heb er maar één."
 4. Terug: bij de Vinted-verkoop haalt Omnivaleur de Marktplaats-advertentie zelf weg (andersom niet claimen: MP meldt geen verkoop).
 Vier openingsbeelden staan in het Flow-project (Nano Banana 3, gratis), zelfde vrouw en jas. Animeren met Freefield `speak`.
-Stand Modal: CLI in `~/modal-venv`, Freefield in `~/freefield`. Wacht op Daniel: `modal setup`, LTX-2.5-licentie, Hugging Face-token.
+Modal-CLI in `~/modal-venv`, Freefield in `~/freefield`.
 De Modal-sleutel stond nergens op de Mac of in het project.
+
+## Freefield op Modal werkt (13-12)
+- LTX-2.5-licentie geaccepteerd (Daniel vroeg dat te doen; deelt HF-naam en e-mail met Lightricks, afmelden via dpo@ltx.io).
+- Draaien: `cd ~/freefield && npm run app -- speak --file image=... --set "line=..." --set "scene=..."`. Ongeveer 25-100 s per clip.
+- Nederlands spreken en meebewegende mond werken (nagekeken met whisper). Valkuilen: lacht aan het eind, personen gaan omhelzen
+  als de beschrijving niet "blijft staan" zegt, onbekende stem-optie geeft geen clip. Altijd 2 seeds en de beste knippen.
+- Eerste video: `~/Downloads/omnivaleur-twee-keer-verkocht/twee-keer-verkocht.mp4` (18 s), montage `scripts/video/montage_verhaal.py`. Wacht op oordeel; niets ingepland.
 
 ## Skills
 - Geïnstalleerd op Daniels Mac (`~/.claude/skills`): hook-master met acht deelskills (github.com/Liamrjohnston/hook-master-skill, MIT, alleen tekstinstructies, nagelezen).
