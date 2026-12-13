@@ -21368,3 +21368,8 @@ Daniel: het concept was constant hetzelfde. Besluit: elke run eerst vooronderzoe
 geanimeerde (gratis, beste formats uit eigen cijfers) en 4 realistische video's (Freefield/Modal) om en om, ook voor EN. NL 14 t/m
 20-12 ingepland: maat meten, ergernissenlijst, kringloopwinst, "is hij er nog", tape, "dat verkoop je nooit", wat ik vind vs online.
 Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).
+
+## 13-12-2026 14:15: bewaking Deco & Stones (Claude)
+- Geen nieuwe fouten; extensie 1.0.453 actief. Nameting gratis keuze afgerond: op 13-12 ruim 100 Marktplaats-plaatsingen gelukt, geen "Free option"- of "advertentievorm"-fout meer.
+- 3 Orgoniet-piramides handmatig ververst vanuit het dashboard (13:34-13:36): oude advertenties waren al weg (410), nieuwe staan ingepland tot 18:32 NL-tijd. 1x 2dehands (turitella hanger) wacht op de rubriekopzoeking, gaat uiterlijk na 6 uur vanzelf. Agaat boekensteunen op 2dehands geannuleerd: betaalde rubriek (bedoeld gedrag).
+- Malachiet staat nog dubbel (m2475877668, m2475876846). Vijf eerder verwijderde hangers staan in Omnivaleur nog als actief terwijl de advertentie 410 geeft. Niets aangeraakt.

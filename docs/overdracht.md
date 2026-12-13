@@ -8,6 +8,8 @@ Aangevuld 13-12-2026: trechter gemeten (20 aanmeldingen, 2 betalend); advies en 
 Aangevuld 13-12-2026: Daniel wees de cartoonvideo's (NL en EN) af. NL-week 50 niet gemaakt of ingepland, beide videoroutines gepauzeerd, onderzoek en nieuwe aanpak in docs/social-video-onderzoek-2026-12.md (wacht op Daniels keuze). De drie oude EN-video's zijn geannuleerd. Nieuwe aanpak: sprekende AI-scènes via Freefield op Modal (~/freefield op Daniels Mac), eerste video 'twee keer verkocht' wacht op Daniels oordeel; niets ingepland.
 Aangevuld 12-12-2026 (Revaleur): zelf 'verkocht op Revaleur' zeggen zet het artikel nu ook in de webshop op verkocht (a8d470e1). Coltrui (1071) is van de site, zie team-notes 12-12.
 Aangevuld 12-12-2026 (Analytics-ronde): uitlogfout gerepareerd (app.html live, extensie 1.0.450 wacht op Web Store-upload door Daniel; een week daarna /login.html?verlopen=1 in GA4 nameten), aanmeldknoppen op blog/gidsen, GA4-dashboards in het menu. Zie team-notes 12-12 'Analytics doorgelicht'.
+Aangevuld 13-12-2026 14:15: Deco & Stones, gratis-keuzefix nagemeten en goed (ruim 100 Marktplaats-plaatsingen op 13-12 gelukt). Alleen Malachiet nog dubbel.
+
 Aangevuld 12-12-2026 19:15: Deco & Stones draait 1.0.451 (upload is uitgerold); nameting "Free option" nog open tot haar eerstvolgende Marktplaats-plaatsingen. Malachiet nog dubbel.
 
 Aangevuld 12-12-2026 (Deco & Stones): extensie 1.0.451 wacht op Web Store-upload (gratis keuze bij zakelijke Marktplaats-accounts; bevat ook 1.0.450). Na uitrol nameten bij a88de325 op 'Free option'. Malachiet m2475877668 nog dubbel. Zie team-notes 12-12 'vijf vragen van Joannine'.
