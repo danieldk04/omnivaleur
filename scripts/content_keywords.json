@@ -1242,7 +1242,7 @@
       "pillar": "A",
       "format": "combo",
       "slug": "how-to-crosslist-from-etsy-to-vinted-sync-inventory-across-platforms",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "van-etsy-naar-vinted-crosslisten-voorraad-synchroniseren",
       "priority": 133
     }
@@ -2523,6 +2523,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-many-active-listings-do-resellers-need-to-make-consistent-sales",
       "published_at": "2026-12-12T23:35:32.735901+00:00"
+    },
+    {
+      "keyword": "how to crosslist from Etsy to Vinted: sync inventory across platforms",
+      "slug": "how-to-crosslist-from-etsy-to-vinted-sync-inventory-across-platforms",
+      "region": "nl",
+      "pillar": "A",
+      "format": "combo",
+      "action": "created",
+      "url_path": "/crosslisting/how-to-crosslist-from-etsy-to-vinted-sync-inventory-across-platforms",
+      "published_at": "2026-12-13T23:26:09.350599+00:00"
     }
   ]
 }
