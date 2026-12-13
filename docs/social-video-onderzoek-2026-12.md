@@ -70,6 +70,12 @@ Project: https://flow.google.com/project/d294d049-2ab9-4059-8bcf-4486b4bf13dc (D
 - Gezien in de speler: lawine, pratende jas, miniploeg, vondst goed; bij de twee kopers verschijnt een derde hand (AI-fout, overdoen).
   Geluid niet beluisterd. Nog niet gedownload (wacht op Daniels ja), dus nog zonder tekst.
 
+## Twee testmontages, 13-12 (wachten op Daniels oordeel)
+`~/Downloads/omnivaleur-stijlproef-13-12/` (ruwe clips in `ruw/`): `test-lawine.mp4` (EN, 12 s) en `test-jas.mp4` (NL, 10 s, ElevenLabs-stem).
+Montage: `scripts/video/montage_ai.py` (knippen, inzoomen, terugspoelen, tekst, geluid, eindkaart met dashboard).
+Daniel: de ruwe clips zijn lang niet goed genoeg om te posten; eerst bewerken, testen met 1 of 2 video's.
+Nog open: verhaal van 15 tot 25 s uit meerdere samenhangende clips, mond die meebeweegt met de stem, derde hand bij de twee kopers.
+
 ## Skills
 - Geïnstalleerd op Daniels Mac (`~/.claude/skills`): hook-master met acht deelskills (github.com/Liamrjohnston/hook-master-skill, MIT, alleen tekstinstructies, nagelezen).
 - Niet geïnstalleerd: vertical-video-editing (gemaakt voor iemand die in de camera praat, haalt HyperFrames binnen; niet nodig voor AI-clips).
