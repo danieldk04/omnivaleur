@@ -21353,3 +21353,9 @@ Daniel: de video's gaan nergens over; hij wil video's die meteen vasthouden, ech
 - brocantedepot Vinted: op het echte formulier gemeten dat "antiques" en "crystal glassware" niets opleveren en "silverware" alleen kinderbestek. Antiekrubrieken hebben nu een vast pad (antiekPad, extensie 1.0.453, tests/vinted-antiek-pad-test.js). NIET opgelost: 3x staat bij speelgoed en 1x leeg merk, oorzaak onbekend. De 7 niet opnieuw klaargezet: eerst 1.0.453 live.
 - 1.0.452 geüpload door Daniel, om 09:30 nog in review. 1.0.453 staat in ~/Documents/omnivaleur/dist.
 - Open: stop van Kakelbont (privacyplugin weigerde het commando, Daniel draait het).
+
+## 13-12-2026: afgerond door Daniel
+
+- Kakelbont staat op de blokkade van de koude mail. In een terminal moet eerst `.env` geladen worden (`set -a && . ./.env && set +a`), anders zoekt `leadgen_mail.py` in het lokale bestand en zegt het "staat niet in de administratie".
+- WhatsApp aan Janneke en Joannine verstuurd, extensie 1.0.453 geüpload.
+- Open: antiekplaatsingen van brocantedepot op Vinted nameten zodra 1.0.453 is goedgekeurd.
