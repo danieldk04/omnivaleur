@@ -21359,3 +21359,6 @@ Daniel: de video's gaan nergens over; hij wil video's die meteen vasthouden, ech
 - Kakelbont staat op de blokkade van de koude mail. In een terminal moet eerst `.env` geladen worden (`set -a && . ./.env && set +a`), anders zoekt `leadgen_mail.py` in het lokale bestand en zegt het "staat niet in de administratie".
 - WhatsApp aan Janneke en Joannine verstuurd, extensie 1.0.453 geüpload.
 - Open: antiekplaatsingen van brocantedepot op Vinted nameten zodra 1.0.453 is goedgekeurd.
+
+## 13-12-2026: platformcontrole, geen afwijking
+- Vinted (7 proefartikelen), Marktplaats en 2dehands (moederborden, monitoren, muismatten): geen afwijking. Vinted gelijk aan 11-12; de rubrieken roteren. Bekende artefacten: beschrijving valt in de proef uit, boek zonder maat/kleur, halswijdte en kleur "NIET gelukt", merk ook bij moederborden (die rubriek heeft geen veld Merk, nagekeken in het formulier). Niets geplaatst.
