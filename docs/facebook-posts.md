@@ -3,6 +3,26 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 13-12-2026, cluster RESELLERS (EN) [KLAAR VOOR 13-12], Ebay Resellers & Thrifters, Reseller Community
+Onderwerp: douaneheffing bij verkoop naar de EU. Geen introductie, geen merknaam, geen link.
+
+> Question for those of you who ship to Europe. Since 1 November there's a 2 euro customs handling fee on international orders going into the EU. From what I read on a seller blog the buyer pays it, not you.
+>
+> Still, on a cheap item 2 euro extra is kind of a lot haha. I could see someone dropping a small order over it, but I honestly dont know if that happens.
+>
+> Have you noticed anything since November, fewer EU buyers or more messages about extra costs? Or nothing at all
+
+Check: lessenbank 9, uit docs/facebook-actueel.md (vakblog; eBay noemt het bij International Shipping). Geen eigen ervaring geclaimd.
+
+## 13-12-2026, cluster EIGEN GROEP (Engels) [KLAAR VOOR 13-12], EU Resellers: Vinted, eBay & Crosslisting Community
+Onderwerp: tempo bij plaatsen op Marktplaats. Geen introductie.
+
+> Small warning for anyone planning a big listing day over the holidays. Marktplaats can temporarily block your connection if you open a lot of ad pages right after each other. So going slower is safer than doing everything in one go, even if that feels silly when you have a pile of stuff waiting haha.
+>
+> Has this ever happened to you? How long did it take before you could get back in?
+
+Check: lessenbank 11. Geen eigen blokkade geclaimd.
+
 ## 12-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 12-12], Startende Ondernemers, Ambitieuze Ondernemers
 Onderwerp: wat een klant ziet als er bij jou iets stuk is. Geen introductie, geen merknaam, geen link.
 
