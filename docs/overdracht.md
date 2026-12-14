@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Aangevuld 14-12-2026 09:00 (bewaking Deco & Stones): 3 Facebook-plaatsingen mislukt op Staat/Categorie (1 van 15 geslaagd sinds november), niet gerepareerd; Malachiet nog dubbel; proef loopt tot 15-12. Zie team-notes 14-12.
 Aangevuld 13-12-2026 (middag, social): videoroutines NL en EN weer aan met nieuwe werkwijze (bovenaan docs/routines/social-videos.md: trendonderzoek, 3 geanimeerd en 4 realistisch om en om). NL staat ingepland 14 t/m 20-12, 18:00, op Danieldevs (Daniel keurde de chatgrap van do 17 en de stapelvideo van za 19 af; die vier posts zijn verwijderd, do en za zijn leeg). EN volgt in de run van dinsdag 15-12. De routines hieronder die "gepauzeerd" zeggen zijn achterhaald.
 Aangevuld 13-12-2026 (±09:40): extensie 1.0.453 in git (vaste Vinted-paden voor antiek), [Daniel] uploaden nadat 1.0.452 door de review is. Daarna de 7 Vinted-plaatsingen van brocantedepot opnieuw meten.
 Aangevuld 13-12-2026 (later op de dag): Kakelbont staat op de blokkade, de WhatsApp-berichten aan Janneke en Joannine zijn verstuurd en 1.0.453 is geüpload (Daniel). Open: na goedkeuring van 1.0.453 de antiekplaatsingen van brocantedepot op Vinted nameten.
