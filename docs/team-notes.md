@@ -21393,3 +21393,6 @@ Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).
 - Klein, niet aangepast: IMP-C2D18358 (blauwe RL half zip XL) nog steeds verborgen in de winkel, wel actief op Vinted (zelfde als 07-12). IMP-D7E71BB5 en IMP-5FAF8D7F (in augustus op Vinted verkocht, winkel zegt verkocht) hebben in Omnivaleur nog een actieve Revaleur- en Shopify-rij (alleen administratie). IMP-15004311 heeft AVIF-foto's, ook in de Merchant-feed.
 - Niet gemeten: R2- en beeldbewerkingsteller (Cloudflare in Chrome uitgelogd, escalatie `login-cloudflare`), Supabase-grootte, Resend-verbruik, Railway-tegoed.
 - `api.revaleur.com` bestaat niet; het echte API-adres is https://api-production-a52c044e.up.railway.app (documentatie aangepast).
+
+## 14-12-2026: leadgen-aanvullen (Claude, geplande taak, 10:30)
+- Wachtrij voor 74, na 74 (boven de 40, niets opgehaald). Koude mail draait: rondes van 13-12 geslaagd, ronde van 14-12 10:00 liep nog bij de controle; geen tick gegeven.
