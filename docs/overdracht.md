@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Aangevuld 14-12-2026 14:15 (bewaking Deco & Stones): één mislukte Marktplaats-plaatsing staat inmiddels online, niets ongevraagd verwijderd; dode advertentierijen blijven soms als actief staan (niet uitgezocht). Zie team-notes 14-12.
 Aangevuld 14-12-2026 (Revaleur-sitecheck): winkel gezond; [Daniel] Cloudflare-login in Chrome verlopen; IMP-C2D18358 nog verborgen; api.revaleur.com bestaat niet (docs aangepast). Zie team-notes 14-12.
 Aangevuld 14-12-2026 (klantronde, Daniels hoofdaccount, ±09:25): opzegflow live (dashboard > Account, team-notes 14-12), extensie 1.0.454 in git en ~/Documents/omnivaleur/dist, [Daniel] uploaden. Open: Esther zegde op (afschrijving 24-12), proef Joannine loopt 15-12 af, Egberts zes plectrums en Goudliefs verwijderingen wachten op hun computer.
 Aangevuld 14-12-2026 09:00 (bewaking Deco & Stones): 3 Facebook-plaatsingen mislukt op Staat/Categorie (1 van 15 geslaagd sinds november), niet gerepareerd; Malachiet nog dubbel; proef loopt tot 15-12. Zie team-notes 14-12.

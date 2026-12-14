@@ -21414,3 +21414,9 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - Hersteld en nagemeten: 23 artikelen, titel, prijs en aantal foto's gelijk aan de winkel, foto's bereikbaar; rubriek gelijkgetrokken (antiek woonaccessoires). Back-up van de oude koppelingen stond alleen in de scratchpad.
 - Ze betaalde 14-12 11:08 zelf (Pro, €24,19, kaart); proef verlengen hoeft niet meer. WhatsApp-antwoord is 14-12 door Daniel verstuurd.
 - Al rood vóór deze wijziging: 1 proef in test_woocommerce_browser_e2e en 2 in test_vinted_titelgenoten_hard_bewijs. De R2-sleutel in de lokale .env geeft Unauthorized (server schrijft wel: health r2_schrijft true).
+
+## 14-12-2026 14:15: bewaking Deco & Stones (Claude)
+- Verwijderingen sinds 13-12 14:00 waren alle handmatige verversingen door haar (3 Orgoniet op 13-12, 1 agaat op MP en 2dehands op 14-12); niets ongevraagd.
+- "Agaat op standaard # 1" mislukte op Marktplaats (13:48, "geen advertentievorm gekozen", gratis-keuzeblok niet gevonden; 1 van 29 plaatsingen). Staat sinds 14:08 online (m2476990377), dezelfde opdracht is alsnog op gelukt gezet. 2dehands staat gepland om 15:49.
+- Klein, niet aangepast: de oude, verdwenen advertentie m2476237785 staat daarna weer als actief in Omnivaleur (naast de nieuwe), zelfde soort als de Orgoniet-rijen. Oorzaak niet uitgezocht. Gezien in de code: annuleren van een verversing (backend/api/jobs.py, rond regel 4389) zet alle rijen van artikel en kanaal op actief, ook dode; bij deze agaat was dat niet de route.
+- Gratis keuze: keert "Free option: knop niet gevonden" terug bij extensie 1.0.453 of nieuwer, dan opnieuw uitzoeken.
