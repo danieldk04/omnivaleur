@@ -21420,3 +21420,8 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - "Agaat op standaard # 1" mislukte op Marktplaats (13:48, "geen advertentievorm gekozen", gratis-keuzeblok niet gevonden; 1 van 29 plaatsingen). Staat sinds 14:08 online (m2476990377), dezelfde opdracht is alsnog op gelukt gezet. 2dehands staat gepland om 15:49.
 - Klein, niet aangepast: de oude, verdwenen advertentie m2476237785 staat daarna weer als actief in Omnivaleur (naast de nieuwe), zelfde soort als de Orgoniet-rijen. Oorzaak niet uitgezocht. Gezien in de code: annuleren van een verversing (backend/api/jobs.py, rond regel 4389) zet alle rijen van artikel en kanaal op actief, ook dode; bij deze agaat was dat niet de route.
 - Gratis keuze: keert "Free option: knop niet gevonden" terug bij extensie 1.0.453 of nieuwer, dan opnieuw uitzoeken.
+
+## 14-12-2026 19:00: bewaking Deco & Stones (Claude)
+- Sinds 14:15 geen nieuwe fouten en niets verwijderd; 1x Marktplaats en 2x 2dehands geplaatst, geen open opdrachten. Extensie 1.0.454 actief.
+- Nieuw artikel "Facet geslepen edelstenen in een doosje" (online, m2477004043 en m2477003986). Het oudere gelijknamige artikel staat als verkocht zonder actieve advertentie, dus niet dubbel online.
+- Ongewijzigd open: Malachiet dubbel op Marktplaats; vervangen advertenties (410) staan in Omnivaleur nog als actief.
