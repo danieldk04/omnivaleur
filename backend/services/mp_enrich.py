@@ -30,6 +30,7 @@ import logging
 import re
 import time
 import unicodedata
+from itertools import zip_longest
 
 import httpx
 from backend.database import naast_de_lus, fetch_all, IN_BROK
@@ -775,21 +776,26 @@ async def _verkopersnummer(db, user_id: str, platform: str,
     # `if not titels`. Hij had er twee via ons geplaatst en 54 geïmporteerd: één
     # van de twee titels vond hem, de ander niet, dus één stem en geen nummer.
     # Dat leest als een storing, en vijftien 2dehands-zoekertjes bleven staan
-    # tot het geduld van zes uur op was. Aanvullen tot er genoeg titels zijn.
-    if len(titels) < MAX_TITELPOGINGEN:
-        try:
-            rijen = (await naast_de_lus(lambda: db.table("listings")
-                     .select("items!inner(title,user_id)")
-                     .eq("items.user_id", user_id).eq("platform", platform)
-                     .eq("status", "active").not_.is_("platform_listing_id", "null")
-                     .limit(60).execute())).data or []
-        except Exception as e:  # noqa: BLE001
-            logger.warning("mp_enrich: geen advertentietitels voor het verkopersnummer: %s", e)
-            rijen = []
-        for r in rijen:
-            t = (r.get("items") or {}).get("title")
-            if t and t not in titels:
-                titels.append(t)
+    # tot het geduld van zes uur op was.
+    #
+    # EN OOK BIJ HEEL VEEL (14-12-2026, Egbert). Daarna werd alleen aangevuld
+    # onder de 25 titels. Hij had er 27 via ons geplaatst, geen daarvan was op
+    # titel terug te vinden, en zijn duizenden geïmporteerde advertenties (die
+    # wel vindbaar zijn) werden nooit geprobeerd. Gevolg: geen rubriek van
+    # Marktplaats, plectrums met de geraden gitaarrubriek naar 2dehands, en die
+    # kost geld. Daarom om en om, zodat geen van beide bronnen de andere verdringt.
+    try:
+        rijen = (await naast_de_lus(lambda: db.table("listings")
+                 .select("items!inner(title,user_id)")
+                 .eq("items.user_id", user_id).eq("platform", platform)
+                 .eq("status", "active").not_.is_("platform_listing_id", "null")
+                 .limit(60).execute())).data or []
+    except Exception as e:  # noqa: BLE001
+        logger.warning("mp_enrich: geen advertentietitels voor het verkopersnummer: %s", e)
+        rijen = []
+    bewaarde = [(r.get("items") or {}).get("title") for r in rijen]
+    titels = list(dict.fromkeys(
+        t for paar in zip_longest(titels, bewaarde) for t in paar if t))
     nummer = await zoek_verkoper_id(client, titels[:MAX_TITELPOGINGEN], zoek_url) if titels else None
     _VERKOPERNUMMERS[sleutel] = (nummer, nu)
     return nummer

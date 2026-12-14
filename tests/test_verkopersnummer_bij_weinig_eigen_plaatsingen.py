@@ -69,3 +69,30 @@ def test_geimporteerde_titels_vullen_een_handvol_eigen_plaatsingen_aan(monkeypat
                                         NepClient(), M.ZOEK)
 
     assert asyncio.run(ronde()) == VERKOPER
+
+
+def test_veel_onvindbare_eigen_plaatsingen_verdringen_de_import_niet(monkeypatch):
+    """14-12-2026, bcdf9aa4: 27 eigen plaatsingen zonder treffer, de import nooit geprobeerd."""
+    async def nep_json(client, url, params=None):
+        vraag = M._sleutel((params or {}).get("query") or "")
+        return {"listings": [a for a in AANBOD if M._sleutel(a["title"]) == vraag]}
+
+    async def geen_pauze(_s):
+        return None
+
+    class VeelEigen(NepDb):
+        def execute(self):
+            r = super().execute()
+            if self._tabel == "jobs":
+                r.data = [{"payload": {"title": f"Onvindbare eigen titel {i}"}} for i in range(27)]
+            return r
+
+    monkeypatch.setattr(M, "_json", nep_json)
+    monkeypatch.setattr(M.asyncio, "sleep", geen_pauze)
+    M._VERKOPERNUMMERS.clear()
+
+    async def ronde():
+        return await M._verkopersnummer(VeelEigen(), "bcdf9aa4", "marktplaats",
+                                        object(), M.ZOEK)
+
+    assert asyncio.run(ronde()) == VERKOPER
