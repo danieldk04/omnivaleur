@@ -21434,3 +21434,8 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - Actieve artikelen bij de 13 doorlopende klanten: 5 Pro, 4 Plus, 4 Ultra. Omzet excl. btw nu 260 per maand; met nieuwe plannen en fasering 340 (1-1), 376 (1-4), 416 (1-7) als niemand opzegt en Plus upgradet.
 - LET OP voor 1-1: NIEUWE_PLANNEN_AAN staat uit (health) en in Stripe bestaat geen enkel abonnementsschema, dus de fasering van de vier grote accounts staat nog niet klaar. Er gebeurt niets vanzelf. Mail B ging 20-11 uit.
 - Advies aan Daniel, niet besloten: eerst de prijsgang van 1-1 klaarzetten, dan de proef van 3d83a7f5 (524 artikelen, tot 18-12) persoonlijk, en daarna gericht verkopers met 100+ artikelen werven.
+
+## 14-12-2026 (avond): Vlaamse winkels gezocht (Claude, op verzoek van Daniel)
+- 16 nieuwe Vlaamse tweedehands-, vintage- en antiekzaken in data/leads-vlaanderen-14-12.csv (alleen Daniels Mac, niet in git). NIET in de mailwachtrij gezet: dat beslist Daniel.
+- 96 Serper-zoekopdrachten gebruikt (saldo was ongeveer 310). Overpass gaf voor België fouten. Er staan al ongeveer 100 .be-leads op de maillijst.
+- Buitenland: advies Duitsland, Frankrijk en Spanje nu niet mailen (kanalen en dashboardtaal ontbreken).
