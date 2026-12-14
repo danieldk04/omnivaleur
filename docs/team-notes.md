@@ -21401,3 +21401,8 @@ Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).
 Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de volgende maand gratis bij werkt niet of mist iets; per klant eenmalig; gestopt met verkopen krijgt niets.
 - Daniel draaide de afmeldingen: Fer stond al op afgemeld, Kavel75 staat nu op afgesloten.
 - WhatsApp (14-12, na akkoord Daniel): Janneke en Toon wachten niet op ons. Joannine vroeg hoe de WooCommerce-koppeling een vervangende hanger ziet; antwoord staat onverstuurd in het invoerveld. In haar winkel stond sinds 12-12 geen hanger op uitverkocht (gevraagd of het opslaan lukte).
+
+## 14-12-2026: Esther zag geen opzegknop
+
+- Haar mail (09:41): alleen "Account verwijderen" zichtbaar. Haar abonnement kon volgens Stripe en de server wel opgezegd worden. Twee oorzaken gerepareerd (bb3f5eda, live): pagina's hadden geen Cache-Control (oude app.html kon uren uit de browsercache komen), en de opzeglink stond klein onder de knop Account verwijderen. Nu: knop naast Account verwijderen, in de abonnementskaart en in het wisvenster; https://omnivaleur.com/app?opzeggen=1 opent het venster meteen. Niet op haar eigen inlog gezien, wel nagespeeld met de echte serverantwoorden voor haar account.
+- Joannines WhatsApp-antwoord is door Daniel verstuurd.
