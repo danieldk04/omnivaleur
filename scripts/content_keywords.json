@@ -1245,6 +1245,17 @@
       "status": "published",
       "nl_slug": "van-etsy-naar-vinted-crosslisten-voorraad-synchroniseren",
       "priority": 133
+    },
+    {
+      "keyword": "Omnivaleur vs Relistly: vergelijking en alternatief voor Marktplaats, 2dehands en Vinted",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-relistly",
+      "nl_slug": "omnivaleur-vs-relistly-vergelijking",
+      "status": "pending",
+      "priority": 0,
+      "opmerking": "14-12-2026 (Daniel: 'Ja, publiceer'). Feiten: backend/content/concurrent_feiten.py."
     }
   ],
   "published": [
