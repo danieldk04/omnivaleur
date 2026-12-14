@@ -21439,3 +21439,4 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - 16 nieuwe Vlaamse tweedehands-, vintage- en antiekzaken in data/leads-vlaanderen-14-12.csv (alleen Daniels Mac, niet in git). NIET in de mailwachtrij gezet: dat beslist Daniel.
 - 96 Serper-zoekopdrachten gebruikt (saldo was ongeveer 310). Overpass gaf voor België fouten. Er staan al ongeveer 100 .be-leads op de maillijst.
 - Buitenland: advies Duitsland, Frankrijk en Spanje nu niet mailen (kanalen en dashboardtaal ontbreken).
+- Later op 14-12: op Daniels akkoord de 16 in de mailwachtrij gezet (extra_leads 697 naar 713, wachtrij 33 naar 49, bron 'Google (Serper) ronde Vlaanderen 14-12'). Meten: reacties en aanmeldingen op deze bron.
