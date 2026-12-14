@@ -231,11 +231,12 @@ def test_zelfde_titel_andere_prijs_binnen_een_lading():
              for i, p in enumerate((139, 45, 117))]
     db, uit = _draai([], [], cands)
     aan = [_item_van(db, "woocommerce", c["platform_listing_id"]) for c in cands]
-    check("zelfde titel, andere prijs, één lading: niet samengevoegd",
-          len(aan[0]) == 1 and aan[1:] == [[], []], f"hangen aan {aan}")
-    check("de twee andere blijven staan als vraag",
-          [_status(db, c["id"]) for c in cands[1:]] == ["pending", "pending"]
-          and uit["parked"] == 2, f"parked {uit['parked']}")
+    # Sinds 14-12-2026 geen vraag meer: drie winkelproducten zijn drie stukken.
+    # De vraag had als eerste knop "Same piece, link" en daarmee voegde ze er
+    # alsnog drieëntwintig samen.
+    check("zelfde titel, andere prijs, één lading: drie eigen artikelen",
+          all(len(x) == 1 for x in aan) and len({x[0] for x in aan}) == 3, f"hangen aan {aan}")
+    check("niets blijft als vraag staan", uit["parked"] == 0, f"parked {uit['parked']}")
     assert not FOUT, FOUT
 
 

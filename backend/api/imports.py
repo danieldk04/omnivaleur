@@ -2600,6 +2600,17 @@ def _match_candidate(cand: dict, items: list[dict], listings_by_id: dict,
         if item_id and any(it["id"] == item_id for it in items):
             return item_id, "same_listing"
 
+    # WooCommerce: een ander productnummer is een ander product, en dus een
+    # ander stuk (14-12-2026, Deco & Stones). Zij nummerde haar webshop door
+    # ("Agaat op standaard # 1" t/m "# 17"); het scherm bleef op de bewaarde
+    # suggestie van vóór die wijziging "Zelfde stuk, koppelen" voorstellen en
+    # zeventien agaten verdwenen zo in één artikel. Een item dat al aan een
+    # ánder WooCommerce-product hangt komt daarom nooit in aanmerking.
+    if cand.get("platform") == "woocommerce":
+        bezet = {iid for (pf, pid), iid in listings_by_id.items()
+                 if pf == "woocommerce" and pid != str(lid)}
+        items = [it for it in items if it["id"] not in bezet]
+
     # Het artikelnummer. Staan er meerdere items met datzelfde nummer, dan is dat
     # zelf al de rommel die we hier proberen te stoppen: dan pakken we het OUDSTE
     # item, want daar hangt de langste geschiedenis aan. Een nieuw item erbij
