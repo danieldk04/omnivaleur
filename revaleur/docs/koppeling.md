@@ -6,7 +6,7 @@ De enige verbinding. Twee berichten, beide met HMAC-SHA256 over de ruwe body in 
 | Richting | Adres | Body | Doel |
 |---|---|---|---|
 | Revaleur naar Omnivaleur | `POST https://omnivaleur.com/api/koppeling/revaleur/verkocht` | `{sku, bestelling, prijs}` | verkocht op revaleur.com: artikel van Marktplaats, Vinted, eBay af (`handle_item_sold`, platform `revaleur`) |
-| Omnivaleur naar Revaleur | `POST https://api.revaleur.com/api/revaleur/koppeling/afmelden` | `{sku}` | elders verkocht: artikel van revaleur.com af (status `verkocht`, site opnieuw bouwen) |
+| Omnivaleur naar Revaleur | `POST https://api-production-a52c044e.up.railway.app/api/revaleur/koppeling/afmelden` | `{sku}` | elders verkocht: artikel van revaleur.com af (status `verkocht`, site opnieuw bouwen) |
 
 Code: `revaleur/shop_api/koppeling.py` en `checkout.py` (Revaleur), `backend/api/revaleur_koppeling.py` (Omnivaleur).
 

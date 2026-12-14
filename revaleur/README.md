@@ -9,7 +9,7 @@ verkoopkanaal via één ondertekende melding ([docs/koppeling.md](docs/koppeling
 | Database | eigen Supabaseproject (`sql/schema.sql`) | eigen project |
 | Stripe | eigen account, `REVALEUR_STRIPE_*` | eigen account |
 | Mail | eigen Resend-domein, `REVALEUR_RESEND_API_KEY` | eigen |
-| Server | eigen dienst (`shop_api`, api.revaleur.com) | Railway `backend` |
+| Server | eigen dienst (`shop_api`, api-production-a52c044e.up.railway.app) | Railway `backend` |
 | Site | statisch, Cloudflare Pages (`site/`) | Railway |
 | Variabelen | alles met `REVALEUR_` ervoor | zonder |
 

@@ -21387,3 +21387,9 @@ Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).
 - tfezza85: 2 petten opnieuw klaar (petmaatfix is live). Goudlief: 3 verkochte stukken met afgebroken verwijdering opnieuw klaar; 628-accessoires 122, allemaal van vóór 02-11 (geen nieuwe).
 - Fer (nehemiaboeken): "geen mail meer". Afmelden kon niet (privacyplugin), Daniel draait het. WhatsApp niet gelezen (geplande run). Geen onboardingmails.
 - Open: Malachiet dubbel (Deco), 2dehands-delete "Bright girl sjaal" niet nagemeten.
+
+## 14-12-2026: Revaleur-sitecheck (Claude, geplande taak)
+- Gezond: pagina's 200 binnen 0,4 s, www 301, API ok, checkout geeft Stripe-link (niet betaald, reservering sku IMP-EF41791D verloopt vanzelf) en 409 bij verkocht; 275 beschikbaar = zoekindex = feed, alles in de sitemap; hoofdfoto's en 93 steekproeffoto's bereikbaar; 40 fotoverkleiningen werken; mobiel 390 px zonder overloop; 0 bestellingen en retouren; Stripe-webhook aan; 0 verkocht elders; 0 zonder Omnivaleur-rij.
+- Klein, niet aangepast: IMP-C2D18358 (blauwe RL half zip XL) nog steeds verborgen in de winkel, wel actief op Vinted (zelfde als 07-12). IMP-D7E71BB5 en IMP-5FAF8D7F (in augustus op Vinted verkocht, winkel zegt verkocht) hebben in Omnivaleur nog een actieve Revaleur- en Shopify-rij (alleen administratie). IMP-15004311 heeft AVIF-foto's, ook in de Merchant-feed.
+- Niet gemeten: R2- en beeldbewerkingsteller (Cloudflare in Chrome uitgelogd, escalatie `login-cloudflare`), Supabase-grootte, Resend-verbruik, Railway-tegoed.
+- `api.revaleur.com` bestaat niet; het echte API-adres is https://api-production-a52c044e.up.railway.app (documentatie aangepast).
