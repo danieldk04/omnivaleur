@@ -94,3 +94,14 @@ Bron: vergelijkingsartikelen, meestal door concurrenten zelf geschreven (dus gek
 * Echte klachten en tevredenheid: geen onafhankelijke bron gevonden (Trustpilot en Reddit zijn niet doorzocht).
 * Prijzen van Zipsale en OneShop, en de lijst met kanalen van OneShop.
 * Aantal bezoekers per concurrent (geen toegang tot Semrush of Ahrefs).
+
+## Aanvulling 14-12-2026: Relistly en veranderingen bij Crosslist en Vendoo (Claude, opdracht Daniel)
+
+NIET geverifieerd op de eigen sites: relistly.io was vanuit de sessie niet bereikbaar (host niet toegestaan). Alles hieronder komt uit zoekresultaten en pagina's van concurrenten, dus lees het als aanwijzing. Eerst op de eigen site nalezen voor er een vergelijkingspagina of claim op komt.
+
+- **Relistly (relistly.io):** volgens eigen gidsen EU-gericht, ondersteunt Vinted en Marktplaats, vanaf ongeveer EUR 14 per maand, proef 14 dagen. Niet bekend: of het via een extensie werkt, auto-verwijderen, bulk, 2dehands, Shopify/WooCommerce, talen, reviews, wat het over Vinted-risico zegt. Staat niet in `backend/content/concurrent_feiten.py` en niet in COMPETITORS.
+- **Crosslist:** nieuwe accounts kunnen sinds 23-09-2026 geen Vinted meer koppelen (eigen FAQ); bestaande klanten houden het zolang ze niet opzeggen; daarna ook opnieuw abonneren helpt niet. Volgens een andere bron geen EU-gebruikers.
+- **Vendoo:** volgens een Relistly-vergelijking geen Vinted meer en geen lokale EU-advertentiesites (Marktplaats). Bron is een concurrent.
+- Klachten van echte gebruikers niet gevonden: Reddit, Facebook en Trustpilot zijn niet bereikbaar voor onze zoektool; Daniel zoekt zelf.
+- Aanpak voor leads (Daniel, 14-12): alleen NL en BE, mensen die al betalen voor een concurrent en tegen een probleem aanlopen. Duitsland en Frankrijk niet: Kleinanzeigen en Leboncoin ontbreken, dashboard is NL en EN, en koude mail aan Duitse bedrijven is zonder toestemming riskant (UWG).
+- Open: vergelijkingspagina Relistly voorbereiden pas nadat de feiten van hun eigen site zijn gelezen.
