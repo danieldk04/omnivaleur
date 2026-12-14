@@ -21427,3 +21427,10 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - Ongewijzigd open: Malachiet dubbel op Marktplaats; vervangen advertenties (410) staan in Omnivaleur nog als actief.
 - 14-12 (later, Daniel weer ingelogd op Cloudflare): fotoverkleiningen 3.062 van 5.000 (1 tot 14 december, 61%, een week eerder 2.991), R2 940 MB van 10 GB, 2,19k schrijf- en 62,22k leesacties (27-11 tot 27-12). Niets boven 70%.
 - 14-12 (later, Daniel: "Ja, zichtbaar maken"): IMP-C2D18358 (744) weer te koop op revaleur.com (44,99) via /koppeling/plaatsen met koppel_alleen; Vinted-advertentie nog open. Live nagekeken: productpagina EN en NL, zoekindex, feed.
+
+## 14-12-2026 (avond): potentie en volgende stap gemeten (Claude, vraag Daniel, niets aan code of klantdata gewijzigd)
+- Stripe: 15 actieve abonnementen van 19,99, 2 zeggen op per einde periode; 18 klanten betaalden ooit.
+- Wie 100+ artikelen inlas betaalt ongeveer in de helft van de gevallen; onder 100 is dat 1 van 81 (verband, geen bewezen oorzaak). 14 van 15 betalers kwamen zonder verwijslink.
+- Actieve artikelen bij de 13 doorlopende klanten: 5 Pro, 4 Plus, 4 Ultra. Omzet excl. btw nu 260 per maand; met nieuwe plannen en fasering 340 (1-1), 376 (1-4), 416 (1-7) als niemand opzegt en Plus upgradet.
+- LET OP voor 1-1: NIEUWE_PLANNEN_AAN staat uit (health) en in Stripe bestaat geen enkel abonnementsschema, dus de fasering van de vier grote accounts staat nog niet klaar. Er gebeurt niets vanzelf. Mail B ging 20-11 uit.
+- Advies aan Daniel, niet besloten: eerst de prijsgang van 1-1 klaarzetten, dan de proef van 3d83a7f5 (524 artikelen, tot 18-12) persoonlijk, en daarna gericht verkopers met 100+ artikelen werven.

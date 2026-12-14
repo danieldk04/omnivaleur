@@ -1,5 +1,6 @@
 # Overdracht: lees dit als eerste
 
+Aangevuld 14-12-2026 (avond): voor 1-1 staat nog niets klaar (vlag NIEUWE_PLANNEN_AAN uit, geen Stripe-schema voor de vier grote accounts), zie team-notes 14-12 avond.
 Aangevuld 14-12-2026 14:15 (bewaking Deco & Stones): één mislukte Marktplaats-plaatsing staat inmiddels online, niets ongevraagd verwijderd; dode advertentierijen blijven soms als actief staan (niet uitgezocht). Zie team-notes 14-12.
 Aangevuld 14-12-2026 (Revaleur-sitecheck): winkel gezond; Cloudflare-tellers gemeten en onder de 70%; IMP-C2D18358 nog verborgen; api.revaleur.com bestaat niet (docs aangepast). Zie team-notes 14-12.
 Aangevuld 14-12-2026 (klantronde, Daniels hoofdaccount, ±09:25): opzegflow live (dashboard > Account, team-notes 14-12), extensie 1.0.454 in git en ~/Documents/omnivaleur/dist, [Daniel] uploaden. Open: Esther zegde op (afschrijving 24-12), proef Joannine loopt 15-12 af, Egberts zes plectrums en Goudliefs verwijderingen wachten op hun computer.
