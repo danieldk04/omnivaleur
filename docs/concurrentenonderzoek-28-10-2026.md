@@ -105,3 +105,21 @@ NIET geverifieerd op de eigen sites: relistly.io was vanuit de sessie niet berei
 - Klachten van echte gebruikers niet gevonden: Reddit, Facebook en Trustpilot zijn niet bereikbaar voor onze zoektool; Daniel zoekt zelf.
 - Aanpak voor leads (Daniel, 14-12): alleen NL en BE, mensen die al betalen voor een concurrent en tegen een probleem aanlopen. Duitsland en Frankrijk niet: Kleinanzeigen en Leboncoin ontbreken, dashboard is NL en EN, en koude mail aan Duitse bedrijven is zonder toestemming riskant (UWG).
 - Open: vergelijkingspagina Relistly voorbereiden pas nadat de feiten van hun eigen site zijn gelezen.
+
+## Relistly nagelezen op de eigen site (14-12-2026, vervangt de ongeverifieerde regel hierboven)
+
+Gelezen: relistly.io (homepage, /pricing, /integrations/marktplaats, /guides/vinted-account-banned, /download, /imprint, /terms). Feiten staan in `backend/content/concurrent_feiten.py` (sleutel relistly).
+
+- **Dit is de dichtstbijzijnde rivaal:** Amsterdams (eenmanszaak, KvK 42160705), Vinted, Marktplaats, 2dehands, eBay, Shopify, Facebook. Starter €14, Growth €29, Pro €49, onbeperkt listings, 14 dagen proef zonder kaart. Daarmee klopt "Omnivaleur is de enige" in deel 1 niet meer.
+- Waar wij sterker zijn: verlengen zit in onze €19,99 (bij hen pas €29), wij staan in de Chrome Web Store (zij: zip met ontwikkelaarsmodus), Nederlandstalig dashboard, WooCommerce.
+- Waar zij sterker zijn: €14 met onbeperkt listings, langere proef, meer kanalen, AI uit foto, biedingen.
+- Zo te zien net begonnen (niet op de pagina zetten): klantcitaten op de homepage zijn gemarkeerd als voorbeeldteksten, voorwaarden hebben nog invulvelden, btw-nummer "nog niet uitgegeven" (stand imprint 10-09).
+- Vergelijkingspagina: voorbereid, NIET in de publicatiewachtrij (`scripts/content_keywords.json`). Publiceren beslist Daniel.
+
+## Facebook en Reddit (14-12-2026, met de hand gelezen in Daniels Chrome, niets geplaatst)
+
+- Gezocht in Facebook-berichten: "crosslist vinted marktplaats", "crosslist vinted koppelen werkt niet", "Crosslist Vinted", "vinted en marktplaats tegelijk programma", "relistly"; "Vendoo Vinted" niet kunnen aflezen. Alleen de eerste schermen.
+- Geen NL of BE bericht gezien van iemand die over een concurrent klaagt. Niets over Relistly.
+- Wel: "Ebay Resellers & Thrifters Group", vraag van ongeveer een week oud "wat gebruik je om te crosslisten" met 51 reacties (Engels; reacties niet gelezen).
+- Reddit: in de browser afgeschermd, niet gelezen.
+- Gevolg: "werven onder klagende betalers van een concurrent" levert via openbaar zoeken in NL en BE voorlopig weinig op.

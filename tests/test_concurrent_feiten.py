@@ -20,11 +20,10 @@ def test_geen_onbewezen_claims_als_feit():
     assert "40%" not in zeker and "21%" not in zeker
 
 
-def test_crosslee_staat_bovenaan_de_wachtrij_en_wordt_herkend():
+def test_crosslee_in_de_wachtrij_wordt_herkend():
     q = json.loads((pathlib.Path(__file__).parent.parent / "scripts/content_keywords.json").read_text())["queue"]
-    pend = sorted((i for i in q if i["status"] == "pending"), key=lambda i: i["priority"])
-    assert pend[0]["slug"] == "omnivaleur-vs-crosslee"
-    assert _concurrent_in(pend[0]["slug"]) == "Crosslee"
+    assert any(i["slug"] == "omnivaleur-vs-crosslee" for i in q)  # status verandert na publiceren
+    assert _concurrent_in("omnivaleur-vs-crosslee") == "Crosslee"
     assert _concurrent_in("omnivaleur-vs-fluf-connect") == "Fluf"
 
 
@@ -38,3 +37,9 @@ def test_crosslee_blok_en_onbekend_lijst():
 def test_crosslist_is_niet_crosslee():
     assert vind_concurrent("omnivaleur-vs-crosslist") is None
     assert vind_concurrent("omnivaleur-vs-crosslee") == "crosslee"
+
+
+def test_relistly_blok_verwijst_naar_eigen_site():
+    blok = feitenblok("Omnivaleur vs Relistly omnivaleur-vs-relistly")
+    assert "VERIFIED FACTS ABOUT RELISTLY" in blok and "relistly.io" in blok
+    assert "fluf.io" not in blok

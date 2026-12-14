@@ -18,6 +18,7 @@ ZOEK_FLUF = """SEARCH TARGETS for this page (people search "fluf alternatief", "
 FEITEN = {
     "fluf": {
         "naam": "FLUF Connect",
+        "site": "fluf.io",
         "regel_valuta": "Prices are in GBP; never convert them to euros as if they were euro prices.",
         "bron": "fluf.io (pricing en homepage), wordpress.org/plugins/fluf-connect, nl-be.trustpilot.com/review/fluf.io",
         "gelezen": FLUF_GELEZEN,
@@ -61,6 +62,7 @@ FEITEN = {
     },
     "crosslee": {
         "naam": "Crosslee",
+        "site": "crosslee.app",
         "regel_valuta": "Prices are in euros.",
         "bron": "crosslee.app (EN en NL homepage met prijzen en FAQ), Chrome Web Store-vermelding van Crosslee",
         "gelezen": "03-12-2026",
@@ -98,6 +100,48 @@ FEITEN = {
 - The FAQ must answer, each in 2-4 sentences from the facts above only: "Is Omnivaleur a good Crosslee alternative?", "Does Crosslee post to Vinted?", "Is Crosslee free?", "What does Crosslee cost per month?", "Does Crosslee publish automatically?", "Can I use Crosslee and Omnivaleur for Marktplaats and 2dehands?".
 - Do not invent numbers, customer counts or speed claims for Omnivaleur.""",
     },
+    "relistly": {
+        "naam": "Relistly",
+        "site": "relistly.io",
+        "regel_valuta": "Prices are in euros; VAT may apply.",
+        "bron": "relistly.io (homepage, /pricing, /integrations/marktplaats, /guides/vinted-account-banned, /download, /imprint, /terms)",
+        "gelezen": "14-12-2026",
+        "zeker": [
+            "Maandprijzen: Starter €14, Growth €29, Pro €49; Business €89 staat als 'coming soon'. Bij jaarbetaling €11, €24 en €41 per maand. 'VAT may apply'.",
+            "14 dagen gratis proef zonder betaalkaart, opzegbaar.",
+            "Elk plan: onbeperkt listings, alle marktplaatsen, automatisch weghalen na verkoop, import en bulkbewerking. AI-credits: Starter 30 per maand, Growth 150, Pro onbeperkt.",
+            "Automatisch herplaatsen, ingepland plaatsen en biedingen sturen zitten pas vanaf Growth (€29). Winst met inkoopprijs en marge ook vanaf Growth.",
+            "Kanalen onder meer Vinted, Marktplaats, 2dehands, eBay, Etsy, Shopify, Facebook Marketplace, Depop, Vestiaire, Grailed, Poshmark, Whatnot, Mercari, StockX, Cardmarket. Leboncoin en Kleinanzeigen 'coming soon'.",
+            "Werkt met een browserextensie in de eigen ingelogde browser. Op /download: als zip laden met ontwikkelaarsmodus; de Chrome Web Store-vermelding staat als 'coming soon'.",
+            "Maakt titel en beschrijving uit foto's met AI en geeft prijssuggesties.",
+            "Gevestigd in Amsterdam, KvK 42160705, eenmanszaak.",
+            "Over Vinted-risico zegt Relistly zelf dat niets een account onblokkeerbaar kan maken en dat het niet met Vinted verbonden is.",
+        ],
+        "onbekend": [
+            "De talen van het dashboard: niet vermeld ('19 talen' gaat over het vertalen van advertenties).",
+            "Of er een inbox is, een mobiele app of een WooCommerce-koppeling: niet vermeld.",
+            "Hoe het herplaatsen op Marktplaats en 2dehands werkt en hoe vaak: niet beschreven.",
+            "Hoe snel verkocht wordt weggehaald: de site noemt zowel 'seconden' als 'ongeveer elke 15 minuten'. Noem geen snelheid.",
+            "Onafhankelijke ervaringen en reviewcijfers: niet gelezen. Citeer geen testimonials van de site.",
+            "De korting bij jaarbetaling: 'Save 20%' tegenover '~2 maanden'. Noem geen percentage.",
+        ],
+        "eigen_sterk": [
+            "Automatisch verlengen van Marktplaats en 2dehands na 27 dagen zit bij Omnivaleur in Pro (€19,99); bij Relistly begint automatisch herplaatsen bij Growth (€29).",
+            "Omnivaleur staat in de Chrome Web Store en installeert met een klik; Relistly is nu nog een zip met ontwikkelaarsmodus.",
+            "Dashboard, hulp en support in het Nederlands (en Engels).",
+            "Ook WooCommerce.",
+        ],
+        "eigen_zwak": [
+            "Relistly Starter is goedkoper (€14 tegen €19,99) en heeft onbeperkt listings; Omnivaleur Light (€9,99) is beperkt tot 20 actieve artikelen.",
+            "Langere proef: 14 dagen zonder kaart tegen 7 dagen bij Omnivaleur.",
+            "Veel meer kanalen (onder meer Depop, Vestiaire, Grailed, Poshmark, Whatnot).",
+            "AI-advertentie uit een foto en biedingen sturen heeft Omnivaleur niet.",
+        ],
+        "zoekdoelen": """SEARCH TARGETS for this page (people search "relistly alternatief", "relistly vs omnivaleur", "relistly prijs", "relistly review"):
+- TITLE (max 60 characters) must contain "Relistly" and "Omnivaleur" and the word "alternative" or "vs"; META_DESCRIPTION (max 155 characters) must say it is an honest comparison for Marktplaats, 2dehands and Vinted sellers.
+- The FAQ must answer, each in 2-4 sentences from the facts above only: "Is Omnivaleur a good Relistly alternative?", "What does Relistly cost?", "Does Relistly work with Marktplaats and 2dehands?", "Does Relistly relist automatically?", "Is Relistly in the Chrome Web Store?".
+- Do not invent numbers, customer counts or speed claims for Omnivaleur.""",
+    },
 }
 
 
@@ -124,7 +168,7 @@ VERIFIED FACTS ABOUT {f['naam'].upper()} (read on the competitor's own pages on 
 Treat these as the ONLY facts you may state about {f['naam']}. {f.get('regel_valuta', '')}
 Established:
 {lijst(f['zeker'])}
-NOT established. Say plainly in the article that this could not be confirmed (and that the reader should check fluf.io), or leave it out. Never guess, never state it as fact:
+NOT established. Say plainly in the article that this could not be confirmed (and that the reader should check {f['site']}), or leave it out. Never guess, never state it as fact:
 {lijst(f['onbekend'])}
 Where Omnivaleur is genuinely stronger (use only these, with a concrete reason each):
 {lijst(f['eigen_sterk'])}
