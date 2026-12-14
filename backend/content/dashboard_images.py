@@ -76,12 +76,9 @@ SHOTS = [
         "topics": ["import", "bulk", "migrate", "move", "switch", "existing", "transfer", "start"],
         "alt_en": "Omnivaleur bulk import screen pulling in existing listings from a marketplace",
         "alt_nl": "Omnivaleur bulk-importscherm dat bestaande advertenties van een marktplaats ophaalt",
-        # Bijschrift zegt er eerlijk bij dat alleen Vinted-import nu werkt: het
-        # scherm zelf toont "Coming soon" bij de andere marktplaatsen, en een
-        # bijschrift dat meer belooft dan de screenshot laat zien is precies het
-        # soort detail waar een lezer een tool op afrekent.
-        "cap_en": "Bulk import scans a marketplace's own \"my listings\" page and turns what it finds into items. Vinted import is live today; the other marketplaces are still in progress.",
-        "cap_nl": "Bulk-import scant de eigen \"mijn advertenties\"-pagina van een marktplaats en maakt er items van. Vinted-import werkt nu; de andere marktplaatsen zijn nog in aanbouw.",
+        # Kanalen volgen SCANNABLE_PLATFORMS in backend/api/imports.py.
+        "cap_en": "Bulk import scans a marketplace's own \"my listings\" page and turns what it finds into items. It works today for Vinted, Marktplaats and 2dehands.",
+        "cap_nl": "Bulk-import scant de eigen \"mijn advertenties\"-pagina van een marktplaats en maakt er items van. Dit werkt nu voor Vinted, Marktplaats en 2dehands.",
     },
     {
         "src": "/assets/dashboard/refresh-tool.webp",

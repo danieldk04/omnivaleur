@@ -21449,3 +21449,4 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 ## 14-12-2026 (laat): Relistly nagelezen, klantonderzoek naar main (Claude, vraag Daniel)
 - Relistly is de dichtstbijzijnde rivaal (Amsterdam, Marktplaats/2dehands/Vinted, €14 onbeperkt, 14 dagen proef). Feiten in `backend/content/concurrent_feiten.py`; vergelijkingspagina NIET in de publicatiewachtrij, dat beslist Daniel.
 - Facebook kort doorzocht: geen NL/BE-klachten over concurrenten gezien. Details in docs/concurrentenonderzoek-28-10-2026.md.
+- Later op 14-12 (Daniel: 'Ja, publiceer'): Relistly-vergelijking live (/vs/omnivaleur-vs-relistly en /nl/vergelijking/omnivaleur-vs-relistly-vergelijking), nagelezen en op rekenfout, bijschrift en taalfouten hersteld in content_pages. Oud bijschrift 'alleen Vinted-import werkt' staat nog op 37 andere blogpagina's (bron is gerepareerd).
