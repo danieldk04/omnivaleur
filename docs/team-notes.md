@@ -21399,3 +21399,4 @@ Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).
 
 ## 14-12-2026: blijfaanbod akkoord (Daniel)
 Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de volgende maand gratis bij werkt niet of mist iets; per klant eenmalig; gestopt met verkopen krijgt niets.
+- Daniel draaide de afmeldingen: Fer stond al op afgemeld, Kavel75 staat nu op afgesloten.
