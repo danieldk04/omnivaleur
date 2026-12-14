@@ -1,7 +1,7 @@
 # Overdracht: lees dit als eerste
 
 Aangevuld 14-12-2026 14:15 (bewaking Deco & Stones): één mislukte Marktplaats-plaatsing staat inmiddels online, niets ongevraagd verwijderd; dode advertentierijen blijven soms als actief staan (niet uitgezocht). Zie team-notes 14-12.
-Aangevuld 14-12-2026 (Revaleur-sitecheck): winkel gezond; [Daniel] Cloudflare-login in Chrome verlopen; IMP-C2D18358 nog verborgen; api.revaleur.com bestaat niet (docs aangepast). Zie team-notes 14-12.
+Aangevuld 14-12-2026 (Revaleur-sitecheck): winkel gezond; Cloudflare-tellers gemeten en onder de 70%; IMP-C2D18358 nog verborgen; api.revaleur.com bestaat niet (docs aangepast). Zie team-notes 14-12.
 Aangevuld 14-12-2026 (klantronde, Daniels hoofdaccount, ±09:25): opzegflow live (dashboard > Account, team-notes 14-12), extensie 1.0.454 in git en ~/Documents/omnivaleur/dist, [Daniel] uploaden. Open: Esther zegde op (afschrijving 24-12), proef Joannine loopt 15-12 af, Egberts zes plectrums en Goudliefs verwijderingen wachten op hun computer.
 Aangevuld 14-12-2026 09:00 (bewaking Deco & Stones): 3 Facebook-plaatsingen mislukt op Staat/Categorie (1 van 15 geslaagd sinds november), niet gerepareerd; Malachiet nog dubbel; proef loopt tot 15-12. Zie team-notes 14-12.
 Aangevuld 13-12-2026 (middag, social): videoroutines NL en EN weer aan met nieuwe werkwijze (bovenaan docs/routines/social-videos.md: trendonderzoek, 3 geanimeerd en 4 realistisch om en om). NL staat ingepland 14 t/m 20-12, 18:00, op Danieldevs (Daniel keurde de chatgrap van do 17 en de stapelvideo van za 19 af; die vier posts zijn verwijderd, do en za zijn leeg). EN volgt in de run van dinsdag 15-12. De routines hieronder die "gepauzeerd" zeggen zijn achterhaald.

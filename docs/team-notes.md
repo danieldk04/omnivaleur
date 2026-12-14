@@ -21425,3 +21425,4 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - Sinds 14:15 geen nieuwe fouten en niets verwijderd; 1x Marktplaats en 2x 2dehands geplaatst, geen open opdrachten. Extensie 1.0.454 actief.
 - Nieuw artikel "Facet geslepen edelstenen in een doosje" (online, m2477004043 en m2477003986). Het oudere gelijknamige artikel staat als verkocht zonder actieve advertentie, dus niet dubbel online.
 - Ongewijzigd open: Malachiet dubbel op Marktplaats; vervangen advertenties (410) staan in Omnivaleur nog als actief.
+- 14-12 (later, Daniel weer ingelogd op Cloudflare): fotoverkleiningen 3.062 van 5.000 (1 tot 14 december, 61%, een week eerder 2.991), R2 940 MB van 10 GB, 2,19k schrijf- en 62,22k leesacties (27-11 tot 27-12). Niets boven 70%.
