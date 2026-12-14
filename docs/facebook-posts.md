@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 14-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 14-12], Startende Ondernemers, Ambitieuze Ondernemers
+Onderwerp: een to-dolijst waarin alles even zwaar lijkt. Geen introductie, geen merknaam, geen link.
+
+> Ik heb twee keer een tijd zitten werken aan iets wat achteraf niks opleverde. Niet omdat het moeilijk was, het stond gewoon op het lijstje, tussen de dingen die wel haast hadden.
+>
+> Nu zet ik er achter elk punt bij of het vandaag moet, deze week, ooit, of gewoon niet. Die laatste is eigenlijk de fijnste haha.
+>
+> Hoe bepalen jullie wat je laat liggen? Of doe je gewoon van boven naar beneden
+
+Check: komt uit je eigen opmerking van 19-09 (CLAUDE.md, urgentielabels, twee keer aan het werk voor niets). "Lijstje" kreeg je van Claude; vertel het alleen zo als dat voor jou goed voelt.
+
+## 14-12-2026, cluster FOUNDERS (EN) [KLAAR VOOR 14-12], #BuildInPublic, VibeCoders BuildInPublic
+Onderwerp: AI uit de klantmail gehaald omdat het tegoed leegliep. Geen merknaam, geen link.
+
+> I had AI sorting my inbox and drafting customer replies. Felt very smart, until I noticed it was quietly draining my API credit.
+>
+> So I ripped it out. Bug emails come straight to me now and the outreach mails are just fixed templates. Kind of a step back on paper haha, but I actually read what people write now.
+>
+> Has anyone else removed an AI feature from their own stack? What made you do it?
+
+Check: klantenservice-laag eruit op 06-09 (team-notes, CLAUDE.md). "I actually read what people write now" is een toevoeging, haal weg als dat niet klopt.
+
 ## 13-12-2026, cluster RESELLERS (EN) [KLAAR VOOR 13-12], Ebay Resellers & Thrifters, Reseller Community
 Onderwerp: douaneheffing bij verkoop naar de EU. Geen introductie, geen merknaam, geen link.
 
