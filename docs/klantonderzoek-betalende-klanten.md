@@ -80,3 +80,18 @@ Niet vragen: "Zou je X willen?" of "Wat zou je betalen?" (hypothetisch, onbruikb
 Plak sectie 1 en 2 plus de uitvoer van het script zonder namen, en vraag nadrukkelijk om: (a) segmenten op *gedrag*, niet op
 branche, (b) per segment de taak die ze Omnivaleur inhuren (jobs-to-be-done), (c) welke aanname uit sectie 2 het meest
 onzeker is en welke vraag die oplost, en (d) niet om nieuwe functies. Het doel is begrip, niet een verlanglijst.
+
+## 7. Eerste meting per klant (14-12-2026 21:40, scripts/klantonderzoek.py, n=15, pseudoniemen op volgorde van voorraad)
+
+Gemeten door Daniel op zijn Mac. Plafond: het script leest maximaal 5.000 rijen per tabel, dus K01 (artikelen en opdrachten), K06 en K02 (opdrachten) zijn ondergrenzen.
+
+- **Importeren is de eerste handeling:** 14 van 15 importeerden 20+ artikelen; mediaan 0 dagen tot het eerste artikel. Ze komen met een bestaande voorraad.
+- **Meerdere kanalen is de norm:** 12 van 15 staan op 3+ kanalen (Marktplaats 14, 2dehands 11, Vinted 10, Shopify 5).
+- **Goedkope unieke stukken:** bij 10 van 15 is de mediane prijs 25 euro of lager. Handmatig plaatsen loont daar niet.
+- **Verwijderen ongeveer gelijk aan plaatsen** bij K03, K05, K06, K07, K10, K11, K13 (bijv. 1.406 plaatsingen, 1.427 verwijderingen): dat is verversen/herplaatsen, geen verkoop. Het herplaatsen is de zwaarste dagelijkse handeling.
+- **Verkoop is geconcentreerd:** K03, K04, K05 en K06 hebben 87% van de gemeten verkoopomzet (€ 86,8k van € 99,4k, alle tijd). Webshop-klanten (K02, K03, K04, K06, K08) verkopen 72 tot 100% op Shopify; Vinted-klanten (K10, K13, K14) 67 tot 100% op Vinted.
+- **Twee grote accounts zonder zichtbare verkoop:** K01 (5.000+ artikelen) 0 verkocht, K02 (4.429) 17 verkocht. Beide worden per 1-1 het duurste plan. Meetfout of echt weinig verkoop is niet uitgezocht.
+- **Foutpercentage zit bij nieuwe klanten:** K08 13%, K09 14%, K12 11%, K15 10%, K11 8% tegen 0 tot 6% bij de rest. Onboarding-wrijving, hypothese.
+- **Slapers (extensie stil, betalend):** K14 (76 dagen, versie 1.0.355, 0 opdrachten), K03 (12 dagen, 24k omzet), K15 (10 dagen, 0 verkocht).
+- **Inkoopprijs ingevuld:** alleen K10 en K14 (beide Vinted-kleding). De rest gebruikt het niet als margetool.
+- Via verwijslink: 1 van 15.
