@@ -21396,3 +21396,6 @@ Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).
 
 ## 14-12-2026: leadgen-aanvullen (Claude, geplande taak, 10:30)
 - Wachtrij voor 74, na 74 (boven de 40, niets opgehaald). Koude mail draait: rondes van 13-12 geslaagd, ronde van 14-12 10:00 liep nog bij de controle; geen tick gegeven.
+
+## 14-12-2026: blijfaanbod akkoord (Daniel)
+Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de volgende maand gratis bij werkt niet of mist iets; per klant eenmalig; gestopt met verkopen krijgt niets.
