@@ -21373,3 +21373,8 @@ Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).
 - Geen nieuwe fouten; extensie 1.0.453 actief. Nameting gratis keuze afgerond: op 13-12 ruim 100 Marktplaats-plaatsingen gelukt, geen "Free option"- of "advertentievorm"-fout meer.
 - 3 Orgoniet-piramides handmatig ververst vanuit het dashboard (13:34-13:36): oude advertenties waren al weg (410), nieuwe staan ingepland tot 18:32 NL-tijd. 1x 2dehands (turitella hanger) wacht op de rubriekopzoeking, gaat uiterlijk na 6 uur vanzelf. Agaat boekensteunen op 2dehands geannuleerd: betaalde rubriek (bedoeld gedrag).
 - Malachiet staat nog dubbel (m2475877668, m2475876846). Vijf eerder verwijderde hangers staan in Omnivaleur nog als actief terwijl de advertentie 410 geeft. Niets aangeraakt.
+
+## 14-12-2026 09:00: bewaking Deco & Stones (Claude, ronde van 13-12 19:00, verlaat gestart)
+- Sinds 13-12 14:15: 3x Marktplaats en 1x 2dehands geplaatst, niets ongevraagd verwijderd, geen nieuwe dubbelen. Extensie 1.0.453, laatst gezien 13-12 19:26. 1x 2dehands verlengen wacht tot haar computer aanstaat.
+- Nieuw: 3 Facebook-plaatsingen mislukt op 13-12 17:35-18:07 NL (2x veld Staat, 1x veld Categorie; sieraden kettinghangers, nieuw). Zelfde Staat-fout als cfe8c210 op 15-11 (zie daar): Facebook slaagde sinds november 1 van 15 keer. Niet gerepareerd: ronde-slot bezet door de klantronde, en zonder ingelogd Facebook-account niet na te meten. Voorstel voor wie het oppakt: de fout in selectCombo (facebook.js) de formulierstand en de zichtbare keuzes laten meesturen.
+- Malachiet staat nog dubbel (m2475877668 en m2475876846, allebei online). Omnivaleur toont de vervangen Orgoniet-advertenties (410) nog als actief. Niets aangeraakt.
