@@ -21400,3 +21400,4 @@ Nog niet gemeten; geluid is niet beluisterd (ik kan niet horen).
 ## 14-12-2026: blijfaanbod akkoord (Daniel)
 Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de volgende maand gratis bij werkt niet of mist iets; per klant eenmalig; gestopt met verkopen krijgt niets.
 - Daniel draaide de afmeldingen: Fer stond al op afgemeld, Kavel75 staat nu op afgesloten.
+- WhatsApp (14-12, na akkoord Daniel): Janneke en Toon wachten niet op ons. Joannine vroeg hoe de WooCommerce-koppeling een vervangende hanger ziet; antwoord staat onverstuurd in het invoerveld. In haar winkel stond sinds 12-12 geen hanger op uitverkocht (gevraagd of het opslaan lukte).
