@@ -15,6 +15,7 @@ from backend.services.billing import (
     is_owner_email as _is_owner_email,
 )
 from backend.api.referrals import stempel_eerste_betaling
+from backend.services import opzeggen
 from backend.services.referral_rewards import (
     VRIENDENKORTING_PROCENT,
     heeft_recht_op_vriendenkorting,
@@ -631,11 +632,98 @@ async def customer_portal(user_id: str = Depends(get_current_user)):
     if not customer_id:
         raise HTTPException(status_code=400, detail="No active subscription found")
 
-    session = stripe.billing_portal.Session.create(
-        customer=customer_id,
-        return_url=f"{settings.app_url}/app.html",
-    )
+    args = {"customer": customer_id, "return_url": f"{settings.app_url}/app.html"}
+    instelling = opzeggen.portaal_zonder_opzeggen()
+    if instelling:
+        args["configuration"] = instelling
+    session = stripe.billing_portal.Session.create(**args)
     return {"url": session.url}
+
+
+def _abonnement_van(user_id: str) -> str:
+    sub_id = _get_or_create_subscription(user_id).get("stripe_subscription_id")
+    if not sub_id or not settings.stripe_secret_key:
+        raise HTTPException(status_code=404, detail="No active subscription found")
+    return sub_id
+
+
+def _meld_daniel(onderwerp: str, tekst: str) -> None:
+    try:
+        from backend.services.email import send_email
+        send_email(onderwerp, tekst, to="daniel@omnivaleur.nl")
+    except Exception:  # noqa: BLE001 — een mail mag opzeggen of blijven niet tegenhouden
+        logger.exception("Melding over opzeggen niet verstuurd")
+
+
+def _stripe_stap(stap, *args):
+    try:
+        return stap(*args)
+    except stripe.StripeError:
+        logger.exception("Opzeggen: Stripe weigerde")
+        raise HTTPException(
+            status_code=502,
+            detail="That did not work just now. Please try again, or email daniel@omnivaleur.nl.")
+
+
+@router.get("/opzeggen")
+def opzeg_stand(user_id: str = Depends(get_current_user)):
+    sub = _get_or_create_subscription(user_id)
+    if not sub.get("stripe_subscription_id") or not settings.stripe_secret_key:
+        return {"kan": False, "opgezegd": False, "einddatum": None}
+    stand = _stripe_stap(opzeggen.stand, sub["stripe_subscription_id"])
+    try:
+        stand["online"] = (get_db().table("listings")
+                           .select("id,items!inner(user_id)", count="exact")
+                           .eq("items.user_id", user_id).eq("status", "active")
+                           .limit(1).execute().count or 0)
+    except Exception:  # noqa: BLE001 — het getal is extra, opzeggen niet
+        logger.warning("Opzeggen: actieve advertenties niet geteld")
+    return stand
+
+
+@router.post("/opzeggen/aanbod")
+def opzeg_aanbod(user_id: str = Depends(get_current_user), body: dict = None):
+    """Welk aanbod hoort bij deze reden (neem=false), of zet het aan (neem=true)."""
+    sub_id = _abonnement_van(user_id)
+    reden = str((body or {}).get("reden") or "")
+    if reden not in opzeggen.REDENEN:
+        raise HTTPException(status_code=400, detail="Choose a reason")
+    if not (body or {}).get("neem"):
+        return {"aanbod": _stripe_stap(
+            lambda: opzeggen.aanbod_voor(opzeggen._abonnement(sub_id), reden))}
+    try:
+        soort = _stripe_stap(opzeggen.neem_aanbod, sub_id, reden)
+    except ValueError:
+        raise HTTPException(status_code=409, detail="This offer is no longer available")
+    _meld_daniel(f"Bleef na opzegpoging: {user_id} ({reden})",
+                 f"Aanbod genomen: {soort}\nReden: {reden}\n"
+                 f"{str((body or {}).get('toelichting') or '')[:1500]}\n")
+    return {"aanbod": soort, "genomen": True}
+
+
+@router.post("/opzeggen/bevestig")
+def opzeg_bevestig(user=Depends(get_current_user_full), body: dict = None):
+    sub_id = _abonnement_van(user.id)
+    body = body or {}
+    reden = str(body.get("reden") or "anders")
+    if reden not in opzeggen.REDENEN:
+        reden = "anders"
+    antwoorden = [(vraag, str(body.get(sleutel) or "").strip()[:1500]) for sleutel, vraag in (
+        ("toelichting", "Wat speelde er"), ("beter", "Wat hadden we beter moeten doen"),
+        ("overstap", "Waarheen"), ("terug", "Komt misschien terug"))]
+    tekst = "\n".join(f"{v}: {a}" for v, a in antwoorden if a)
+    einddatum = _stripe_stap(opzeggen.zeg_op, sub_id, reden, tekst)
+    _meld_daniel(
+        f"Opzegging: {getattr(user, 'email', user.id)} ({reden})",
+        f"{getattr(user, 'email', user.id)} heeft opgezegd in het dashboard.\n"
+        f"Toegang tot: {einddatum}\nReden: {reden}\n{tekst or 'Geen toelichting.'}\n")
+    return {"einddatum": einddatum}
+
+
+@router.post("/opzeggen/terug")
+def opzeg_terug(user_id: str = Depends(get_current_user)):
+    _stripe_stap(opzeggen.draai_terug, _abonnement_van(user_id))
+    return {"ok": True}
 
 
 @router.post("/admin/btw")

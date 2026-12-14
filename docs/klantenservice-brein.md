@@ -1202,3 +1202,9 @@ vijf tot tien aanlevert komen die onder Modelantwoorden.
 Shopify (08-12-2026): een product dat verwijderd, gearchiveerd of uitverkocht is wordt niet meer opnieuw geplaatst. Bestaande advertenties blijven staan tot de verkoper ze weghaalt.
 
 Aanvulling Shopify (08-12-2026): verwijderde of gearchiveerde producten worden nu binnen een uur ook van de andere kanalen gehaald, als de Shopify-winkel de bron is. Uitverkochte blijven staan maar worden niet herplaatst.
+
+## Opzeggen (sinds 14-12-2026)
+
+Opzeggen gaat in het dashboard: menu Account, onderaan het abonnement "Abonnement opzeggen". Eerst vragen we de reden, dan
+krijgt de klant eenmalig een aanbod (twee maanden half geld, of bij iets wat niet werkt of ontbreekt de volgende maand
+gratis), daarna opzeggen per einde van de betaalde periode. Wie gestopt is met verkopen krijgt geen aanbod.

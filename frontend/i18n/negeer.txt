@@ -194,3 +194,5 @@ rgba(133,237,188,.08)
 2px solid transparent
 rgba(255,255,255,.09)
 rgba(255,255,255,.14)
+input[name="opzeg-reden"]:checked
+input[name="opzeg-reden"]
