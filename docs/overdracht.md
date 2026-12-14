@@ -1,4 +1,5 @@
 # Overdracht: lees dit als eerste
+Aangevuld 14-12-2026 (avond, cloudsessie): klantonderzoek voorbereid, `scripts/klantonderzoek.py` nog niet tegen productie gedraaid (geen sleutels in de cloud); zie docs/klantonderzoek-betalende-klanten.md en team-notes 14-12 avond.
 
 Aangevuld 14-12-2026 (avond): voor 1-1 staat nog niets klaar (vlag NIEUWE_PLANNEN_AAN uit, geen Stripe-schema voor de vier grote accounts), zie team-notes 14-12 avond.
 Aangevuld 14-12-2026 14:15 (bewaking Deco & Stones): één mislukte Marktplaats-plaatsing staat inmiddels online, niets ongevraagd verwijderd; dode advertentierijen blijven soms als actief staan (niet uitgezocht). Zie team-notes 14-12.
