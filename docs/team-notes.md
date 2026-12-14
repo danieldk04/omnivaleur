@@ -21439,3 +21439,8 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - 16 nieuwe Vlaamse tweedehands-, vintage- en antiekzaken in data/leads-vlaanderen-14-12.csv (alleen Daniels Mac, niet in git). NIET in de mailwachtrij gezet: dat beslist Daniel.
 - 96 Serper-zoekopdrachten gebruikt (saldo was ongeveer 310). Overpass gaf voor België fouten. Er staan al ongeveer 100 .be-leads op de maillijst.
 - Buitenland: advies Duitsland, Frankrijk en Spanje nu niet mailen (kanalen en dashboardtaal ontbreken).
+
+## 14-12-2026 (avond): klantonderzoek betalende klanten voorbereid (Claude cloudsessie, vraag Daniel)
+- Daniel wil de komende maanden minder bouwen en meer begrijpen waarom de ±15 betalers Omnivaleur nodig hebben (klantonderzoek met ChatGPT).
+- Geen databasetoegang in deze sessie (geen Supabase- of Stripe-sleutel), dus geen verse klantdata gelezen. Wel: `scripts/klantonderzoek.py` (alleen lezen, pseudoniemen K01.., `--csv`, `--met-namen`, `--ook-opgezegd`) en `tests/test_klantonderzoek.py` (3 groen, nepdata). NIET gedraaid tegen productie: draaien op de Mac of het tweede account.
+- `docs/klantonderzoek-betalende-klanten.md`: bestaande cijfers samengevat zonder namen, hypothese (betalers zijn verkopers met grote voorraad op meerdere kanalen; waarde zit in handwerk dat met volume groeit: overal weg bij verkoop, verlengen, import, verplichte velden per kanaal), wat het niet bewijst, gespreksvragen, ChatGPT-instructie.
