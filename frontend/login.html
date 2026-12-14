@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=2ab1c2eef8"></script>
+<script src="/i18n.js?v=91930e9f62"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Log in — Omnivaleur</title>
 <meta name="robots" content="noindex, follow">
@@ -142,6 +142,8 @@ async function doLogin(e) {
     SESSIE.zet('cl_email', data.user.email);
     // Terug naar het scherm waar de link heen wees (bijv. #import), alleen een kale naam.
     const naar = new URLSearchParams(location.search).get('naar') || '';
+    // Opzeggen met een eigen adres: /app zelf kan nog oud uit de cache komen.
+    if (naar === 'opzeggen') { window.location.href = '/app?opzeggen=1'; return; }
     window.location.href = '/app' + (/^[a-z]+$/.test(naar) ? '#' + naar : '');
   } catch (err) {
     errEl.textContent = err.message;

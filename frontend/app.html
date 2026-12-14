@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=2ab1c2eef8"></script>
+<script src="/i18n.js?v=91930e9f62"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -2600,6 +2600,14 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
     <!-- ── ACCOUNT / SUBSCRIPTION VIEW ─────────────────────────────── -->
     <div id="view-prijs" class="view">
       <div style="max-width:600px;margin:0 auto">
+        <!-- Opzeggen bovenaan, zodat het zonder scrollen te vinden is (Esther, 14-12-2026). -->
+        <div id="opzeg-account" class="card" style="display:none;margin-bottom:16px;padding:14px 22px;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text)">Cancel subscription</div>
+            <div style="font-size:12px;color:var(--muted)">You can cancel here yourself, in one minute.</div>
+          </div>
+          <button type="button" onclick="openOpzeggen()" class="btn btn-outline" style="flex-shrink:0;font-weight:700">Cancel subscription</button>
+        </div>
 
         <!-- Uitkomst van het afrekenen (Stripe stuurt terug met ?billing=success of cancel).
              Stond er eerder niets: de klant landde op het prijsscherm zonder te horen of het gelukt was. -->
@@ -6575,6 +6583,7 @@ let _opzegStandTot = 0;
 // zocht Esther op 14-12) en in het venster dat het account wist.
 function _opzegZichtbaar(kan, opgezegd) {
   document.getElementById('opzeg-regel').style.display = kan ? '' : 'none';
+  document.getElementById('opzeg-account').style.display = kan && !opgezegd ? 'flex' : 'none';
   document.getElementById('opzeg-rij').style.display = kan && !opgezegd ? 'flex' : 'none';
   document.getElementById('wis-opzeg-tip').style.display = kan && !opgezegd ? '' : 'none';
 }
@@ -6584,15 +6593,22 @@ async function openOpzeggenViaLink() {
   showView('prijs');
   try {
     const res = await apiFetch(`${API}/api/billing/opzeggen`);
-    if (!res.ok) return;
-    _opzegStand = await res.json();
-    _opzegStandTot = Date.now() + 300000;
-    if (_opzegStand.kan && !_opzegStand.opgezegd) openOpzeggen();
-  } catch (e) { /* de knop op dit scherm blijft de weg */ }
+    if (res.ok) {
+      _opzegStand = await res.json();
+      _opzegStandTot = Date.now() + 300000;
+    }
+  } catch (e) { /* venster toch openen: bevestigen werkt los hiervan */ }
+  if (!_opzegStand || (_opzegStand.kan && !_opzegStand.opgezegd)) openOpzeggen();
 }
 
 async function toonOpzegRegel(data) {
   if (!data || !data.stripe_subscription_id) { _opzegZichtbaar(false, false); return; }
+  // Meteen tonen, niet pas na het tweede antwoord: komt dat niet (Stripe traag),
+  // dan moet de knop er toch staan.
+  if (!_opzegStand && ['active', 'trialing', 'past_due', 'payment_processing'].includes(data.status)) {
+    _opzegZichtbaar(true, false);
+    document.getElementById('opzeg-actief').style.display = '';
+  }
   if (!_opzegStand || Date.now() > _opzegStandTot) {
     try {
       const res = await apiFetch(`${API}/api/billing/opzeggen`);
