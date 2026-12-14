@@ -181,7 +181,9 @@
   // selected on an English-language account. Normalizing both sides makes the
   // match immune to whichever variant Facebook (or this file) happens to use.
 
+  let comboDiag = "no matching field found";
   async function selectCombo(labelRe, candidates) {
+    comboDiag = "no matching field found";
     const wants = (Array.isArray(candidates) ? candidates : [candidates])
       .filter(Boolean).map((c) => normApos(String(c).toLowerCase().trim()));
     if (!wants.length) return false;
@@ -217,7 +219,14 @@
       }
       if (!opt) await sleep(250);
     }
-    if (!opt) return false;
+    if (!opt) {
+      // Bij een mislukking meesturen wat er wél stond (14-12-2026): zonder
+      // eigen Facebook-account met Marketplace is dit het enige bewijs.
+      const gezien = [...document.querySelectorAll('[role="option"], [role="menuitem"], [role="menuitemradio"], [role="radio"]')]
+        .filter(isVisible).map((el) => (el.textContent || "").trim().slice(0, 30)).filter(Boolean);
+      comboDiag = `trigger "${(trigger.textContent || "").trim().slice(0, 30)}", options: ${[...new Set(gezien)].slice(0, 15).join(" | ") || "none"}`;
+      return false;
+    }
     // The matched text node is not the click target, and matching text alone is
     // not proof we found an OPTION. Facebook's Categorie dropdown interleaves
     // section HEADERS ("Kleding en accessoires", "Elektronica", "Amusement") with
@@ -409,9 +418,9 @@
     // so we map the item to a verified selectable leaf rather than typing.
     if (!(await selectCombo(/categorie|category/i, fbCategoryCandidates(item)))) throw new Error(
       "Could not set the Category field on Facebook's form (layout may have changed, or none of the " +
-      "expected category options were found). Nothing was published.");
+      `expected category options were found). Nothing was published. [${comboDiag}]`);
     if (!(await selectCombo(/staat|conditie|condition/i, CONDITION_MAP[item.condition] || CONDITION_MAP.good))) throw new Error(
-      "Could not set the Condition field on Facebook's form (layout may have changed). Nothing was published.");
+      `Could not set the Condition field on Facebook's form (layout may have changed). Nothing was published. [${comboDiag}]`);
 
     // Description ("Beschrijving") is a <textarea> that only mounts AFTER a category
     // is picked (it's a clothing-specific field), so it can render a beat late.
