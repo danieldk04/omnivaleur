@@ -114,6 +114,21 @@ async def canonical_host(request: Request, call_next):
     return await call_next(request)
 
 
+@app.middleware("http")
+async def html_altijd_vers(request: Request, call_next):
+    """Een pagina mag de browser bewaren, maar niet gebruiken zonder na te vragen.
+
+    Zonder Cache-Control raadt de browser zelf hoe lang een pagina vers blijft, uit
+    de ouderdom van het bestand: na een deploy kon een klant uren het oude
+    dashboard zien. 14-12-2026: Esther kreeg "opzeggen kan nu in je dashboard" en
+    zag de opzegknop niet.
+    """
+    response = await call_next(request)
+    if response.headers.get("content-type", "").startswith("text/html"):
+        response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
 app.include_router(items.router, prefix="/api")
 app.include_router(listings.router, prefix="/api")
 app.include_router(platforms.router, prefix="/api")

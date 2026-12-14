@@ -4655,5 +4655,10 @@
  "Your subscription is cancelled. Everything keeps working until {0} and you will not be charged again. Thank you for trying Omnivaleur.": "Je abonnement is opgezegd. Alles blijft werken tot {0} en er wordt niets meer afgeschreven. Bedankt dat je Omnivaleur hebt geprobeerd.",
  "Great that you are staying. The discount is set and shows on your next invoice.": "Fijn dat je blijft. De korting staat klaar en zie je op je volgende factuur.",
  "Choose a reason": "Kies een reden",
- "This offer is no longer available": "Dit aanbod is niet meer beschikbaar"
+ "This offer is no longer available": "Dit aanbod is niet meer beschikbaar",
+ "Stops at the end of the period you paid for. Your account and items are kept.": "Stopt aan het eind van de periode die je al betaalde. Je account en artikelen blijven bewaard.",
+ "Only want to stop paying?": "Wil je alleen stoppen met betalen?",
+ "Cancel your subscription instead": "Zeg dan je abonnement op",
+ "expected category options were found). Nothing was published. [{0}]": "verwachte categorieën is gevonden). Er is niets geplaatst. [{0}]",
+ "Could not set the Condition field on Facebook's form (layout may have changed). Nothing was published. [{0}]": "Kon het veld Staat niet invullen op het formulier van Facebook (de opbouw is misschien veranderd). Er is niets geplaatst. [{0}]"
 }

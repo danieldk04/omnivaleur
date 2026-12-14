@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=12794d09e5"></script>
+<script src="/i18n.js?v=2ab1c2eef8"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -2666,6 +2666,13 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
               </div>
               <button id="download-data-btn" onclick="downloadMijnGegevens(this)" class="btn btn-outline btn-sm" style="flex-shrink:0">Download</button>
             </div>
+            <div id="opzeg-rij" style="display:none;padding:14px 0;border-bottom:1px solid var(--border);align-items:center;justify-content:space-between;gap:16px">
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text)">Cancel subscription</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.5">Stops at the end of the period you paid for. Your account and items are kept.</div>
+              </div>
+              <button type="button" onclick="openOpzeggen()" class="btn btn-outline btn-sm" style="flex-shrink:0">Cancel subscription</button>
+            </div>
             <div style="padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:16px">
               <div>
                 <div style="font-size:13px;font-weight:600;color:var(--text)">Delete account</div>
@@ -2823,7 +2830,7 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
           </div>
 
           <div id="opzeg-regel" style="display:none;padding:0 22px 18px;font-size:12px;color:var(--muted)">
-            <div id="opzeg-actief"><button type="button" onclick="openOpzeggen()" style="background:none;border:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px">Cancel subscription</button></div>
+            <div id="opzeg-actief"><button type="button" onclick="openOpzeggen()" class="btn btn-outline btn-sm">Cancel subscription</button></div>
             <div id="opzeg-gedaan" style="display:none;align-items:center;gap:10px;flex-wrap:wrap">
               <span id="opzeg-gedaan-tekst"></span>
               <button type="button" class="btn btn-sm btn-primary" onclick="opzeggingTerugdraaien()">Keep my subscription</button>
@@ -3580,6 +3587,7 @@ input:focus, textarea:focus, select:focus { box-shadow: none; outline: 2px solid
         <li>delete your login, so you can no longer sign in</li>
       </ul>
       <p style="font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.5">Your ads on Vinted, Marktplaats and other sites stay online. Remove them there yourself if you want them gone. Invoices are kept for 7 years because tax law requires it. <a href="#" onclick="closeModal('modal-account-wissen');downloadMijnGegevens(document.getElementById('download-data-btn'));return false">Download your data first</a>.</p>
+      <p id="wis-opzeg-tip" style="display:none;font-size:13px;font-weight:600;margin-bottom:16px">Only want to stop paying? <a href="#" onclick="closeModal('modal-account-wissen');openOpzeggen();return false">Cancel your subscription instead</a>.</p>
       <label for="wis-wachtwoord" style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Enter your password to confirm</label>
       <input id="wis-wachtwoord" type="password" autocomplete="current-password" oninput="document.getElementById('wis-bevestig').disabled = !this.value" onkeydown="if(event.key==='Enter'&&this.value)doAccountWissen()" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;background:var(--surface);color:var(--text)">
       <div id="wis-fout" style="display:none;margin-top:10px;font-size:12px;font-weight:600;color:var(--red)"></div>
@@ -4127,7 +4135,8 @@ try {
 // Een link naar een scherm (/app#import uit de importherinnering) moet ook na het
 // inloggen op dat scherm uitkomen; anders landt de klant op het dashboard.
 if (!SESSIE.lees('cl_auth')) {
-  const naarScherm = /^#[a-z]+$/.test(location.hash) ? location.hash.slice(1) : '';
+  let naarScherm = /^#[a-z]+$/.test(location.hash) ? location.hash.slice(1) : '';
+  if (new URLSearchParams(location.search).has('opzeggen')) naarScherm = 'opzeggen';
   window.location.href = naarScherm ? '/login.html?naar=' + naarScherm : '/login.html';
 }
 
@@ -6562,9 +6571,28 @@ let _opzegStap = 'reden';
 let _opzegStand = null;
 let _opzegStandTot = 0;
 
+// Op drie plekken: in de abonnementskaart, naast "Account verwijderen" (daar
+// zocht Esther op 14-12) en in het venster dat het account wist.
+function _opzegZichtbaar(kan, opgezegd) {
+  document.getElementById('opzeg-regel').style.display = kan ? '' : 'none';
+  document.getElementById('opzeg-rij').style.display = kan && !opgezegd ? 'flex' : 'none';
+  document.getElementById('wis-opzeg-tip').style.display = kan && !opgezegd ? '' : 'none';
+}
+
+// /app?opzeggen=1 opent het opzegvenster meteen: die link kan in een antwoordmail.
+async function openOpzeggenViaLink() {
+  showView('prijs');
+  try {
+    const res = await apiFetch(`${API}/api/billing/opzeggen`);
+    if (!res.ok) return;
+    _opzegStand = await res.json();
+    _opzegStandTot = Date.now() + 300000;
+    if (_opzegStand.kan && !_opzegStand.opgezegd) openOpzeggen();
+  } catch (e) { /* de knop op dit scherm blijft de weg */ }
+}
+
 async function toonOpzegRegel(data) {
-  const regel = document.getElementById('opzeg-regel');
-  if (!data || !data.stripe_subscription_id) { regel.style.display = 'none'; return; }
+  if (!data || !data.stripe_subscription_id) { _opzegZichtbaar(false, false); return; }
   if (!_opzegStand || Date.now() > _opzegStandTot) {
     try {
       const res = await apiFetch(`${API}/api/billing/opzeggen`);
@@ -6573,8 +6601,11 @@ async function toonOpzegRegel(data) {
       _opzegStandTot = Date.now() + 300000;
     } catch (e) { return; }
   }
+  // Pas na renderBilling tekenen, anders overschrijft die "Cancelled · active until".
+  await null;
   const s = _opzegStand;
-  regel.style.display = s.kan ? '' : 'none';
+  if (!s) return;
+  _opzegZichtbaar(s.kan, s.opgezegd);
   document.getElementById('opzeg-actief').style.display = s.opgezegd ? 'none' : '';
   document.getElementById('opzeg-gedaan').style.display = s.opgezegd ? 'flex' : 'none';
   if (s.opgezegd) {
@@ -15268,6 +15299,9 @@ if (_urlParams.get('billing') === 'success' || _urlParams.get('billing') === 'ca
   _afrekenUitkomst = _urlParams.get('billing');
   history.replaceState({}, '', window.location.pathname);
   showView('prijs');
+} else if (_urlParams.has('opzeggen') || window.location.hash === '#opzeggen') {
+  history.replaceState({}, '', window.location.pathname);
+  openOpzeggenViaLink();
 } else if (window.location.hash === '#platforms') {
   showView('platforms');
 } else if (window.location.hash === '#import') {
