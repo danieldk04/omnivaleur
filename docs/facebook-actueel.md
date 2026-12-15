@@ -1,4 +1,4 @@
-# Facebook-actueel (bijgewerkt 13-12-2026)
+# Facebook-actueel (bijgewerkt 15-12-2026)
 
 Dit bestand wordt elke ochtend ververst door een routine en gaat voor op alles wat je eerder
 wist. Staat hier iets anders dan in je eigen kennis over een platform: dit bestand wint. Wat hier
@@ -6,7 +6,7 @@ niet staat en je niet zeker weet: zeg het als eigen ervaring of laat het weg. Zo
 (als dat aan staat) voor een vraag over regels of kosten, gebruik dan alleen bronnen van de
 laatste maanden en noem er niets uit als feit zonder dat de bron het zelf zegt.
 
-## Platformnieuws (laatst gecontroleerd 13-12-2026)
+## Platformnieuws (laatst gecontroleerd 15-12-2026)
 
 Vinted
 - Nieuwe voorwaarden sinds 8 oktober 2026: verkopers moeten ze accepteren om te blijven verkopen.
@@ -30,9 +30,12 @@ eBay
 - Onbevestigd (één secundaire bron, geen eBay-aankondiging gevonden): valutaomrekenkosten voor verkopers zouden met 0,25 procentpunt omhoog zijn gegaan per 1-2 december (VK 2,5 naar 2,75%; Duitsland, Frankrijk, Italië, Spanje 3 naar 3,25%).
 - Nederland en België: geen wijziging gevonden (controle 17-11). Frankrijk, Italië en Spanje: een bron noemt wijzigingen per 16 oktober, inhoud onbevestigd.
 
+(Controle 15-12: opnieuw niets nieuws bij Vinted, Marktplaats/2dehands of eBay (alleen herhaling van de voorwaarden van oktober); een Nederlandse blog noemt Vinted Pro-accounts per 25-11 zonder commissie voor verkopers, onbevestigd, niet als feit noemen. Facebook-activiteitenlijst gelezen: alle reacties sinds 07-12 komen van de reageerbot, niets nieuws om van te leren.)
+
 (Controle 13-12: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay. Facebook-activiteitenlijst gelezen: alle reacties sinds 07-12 komen van de reageerbot, dus niets nieuws om van te leren.)
 
 ## Wat er bij Omnivaleur de afgelopen weken veranderde (alleen wat verkopers merken)
+- 14-12: opzeggen in het dashboard is makkelijker te vinden: een knop bij Account, eerst een reden en een eenmalig aanbod, dan opzeggen; Facebook: bij een niet-ingevuld keuzeveld stuurt de extensie mee wat er stond (1.0.454, wacht mogelijk nog op de Chrome Web Store); WooCommerce: een ander productnummer geldt als een ander stuk en wordt niet meer voorgesteld om te koppelen.
 - 13-12: Vinted: antiek (zoals glaswerk, zilver, servies) krijgt een vaste rubriek (extensie 1.0.453) en bij petten wordt "Universele maat" op Marktplaats "One size fits all" (1.0.452). Beide wachten nog op de Chrome Web Store, dus niet zeggen dat het al werkt.
 - 12-12: Marktplaats: ook zakelijke accounts krijgen de gratis advertentiekeuze (1.0.451), een merk langer dan 25 tekens wordt ingekort (1.0.449); uitgelogd raken door een oude sleutel is verholpen (1.0.450); WooCommerce: de korte beschrijving (maten) komt in de advertentietekst; Items-filter op Etsy voor wie Etsy gekoppeld heeft.
 - 11-12: opnieuw publiceren sluit het oude formulier, zodat er geen dubbele advertentie ontstaat (1.0.446); 2dehands-prijsveld weer goed (1.0.447); Marktplaats wacht op de gratis-keuze voor het plaatsen (1.0.448); een verkocht artikel dat nog in de Vinted-kast open stond wordt alsnog verwijderd.
