@@ -139,3 +139,31 @@ APP_SCREENSHOTS: dict[str, list[str]] = {
     "dac7-vinted-reporting-rules-netherlands": ["/assets/dashboard/analytics-revenue.webp"],
     "second-hand-sales-tax-belgium": ["/assets/dashboard/analytics-revenue.webp"],
 }
+
+# Echte schermafbeeldingen van openbare hulppagina's van een platform, als bewijs bij de uitleg
+# (15-12-2026, Daniel: "foto's van daadwerkelijk formulieren van Vinted of Marktplaats, indien gepast").
+# Alleen openbare pagina's zonder inlog of persoonsgegevens, bijgesneden tot het stuk dat het
+# artikel uitlegt, altijd met bronvermelding en link. Per sleutel (Engelse slug) een of meer.
+BRON_SCREENSHOTS: dict[str, dict] = {
+    "how-to-cancel-an-order-on-vinted": dict(
+        naam="vinted-help-annuleren", url="https://www.vinted.com/help/58-canceling-an-order",
+        clip=(420, 270, 840, 262), bron="Vinted Help Center, “Cancelling an order”",
+        alt_en="Vinted Help Center page “Cancelling an order” with the three steps: open the conversation, press the info symbol, choose Cancel order",
+        alt_nl="Hulppagina van Vinted “Cancelling an order” met de drie stappen: open het gesprek, tik op het infosymbool, kies Cancel order",
+        cap_en="The steps as Vinted itself shows them (screenshot of the Vinted Help Center, 15 December 2026).",
+        cap_nl="De stappen zoals Vinted ze zelf toont (schermafbeelding van het Vinted Help Center, 15 december 2026)."),
+    "how-to-set-holiday-mode-on-vinted": dict(
+        naam="vinted-help-vakantiemodus", url="https://www.vinted.co.uk/help/33-using-holiday-mode",
+        clip=(420, 270, 840, 410), bron="Vinted Help Centre, “Using holiday mode”",
+        alt_en="Vinted Help Centre page “Using holiday mode”: go to Account settings, toggle Holiday mode, press Save",
+        alt_nl="Hulppagina van Vinted “Using holiday mode”: ga naar Account settings, zet Holiday mode aan en druk op Save",
+        cap_en="Holiday mode as described by Vinted (screenshot of the Vinted Help Centre, 15 December 2026).",
+        cap_nl="Vakantiemodus zoals Vinted hem beschrijft (schermafbeelding van het Vinted Help Centre, 15 december 2026)."),
+    "how-does-marktplaats-buyer-protection-work": dict(
+        naam="marktplaats-kopersbescherming", url="https://www.marktplaats.nl/m/kopersbescherming",
+        clip=(100, 370, 1080, 210), bron="Marktplaats, “Kopersbescherming”",
+        alt_en="Marktplaats page “Kopersbescherming van Marktplaats” explaining buyer protection for buying and selling",
+        alt_nl="Pagina “Kopersbescherming van Marktplaats” waarop Marktplaats uitlegt hoe de bescherming bij kopen en verkopen werkt",
+        cap_en="How Marktplaats presents Buyer Protection (screenshot of marktplaats.nl, 15 December 2026).",
+        cap_nl="Zo presenteert Marktplaats de Kopersbescherming (schermafbeelding van marktplaats.nl, 15 december 2026)."),
+}

@@ -19,3 +19,18 @@ def test_screenshots_bestaan():
         assert slug in PLAN
         for s in srcs:
             assert (root / s.lstrip("/")).is_file(), s
+
+
+def test_automatische_keuze_geeft_beeld_en_alt():
+    from backend.content.beeld_auto import kies
+    from backend.content.scene_hero import svg_voor
+    rijen = [
+        ({"language": "en", "pillar": "A", "title": "eBay to Shopify Crosslisting 2026", "quick_answer": "Push listings. Second."}, "ebay-to-shopify-crosslisting", "koppeling"),
+        ({"language": "nl", "pillar": "C", "title": "Omnivaleur vs Vendoo", "quick_answer": "Omnivaleur is gebouwd voor Europa."}, "omnivaleur-vs-vendoo", "vs"),
+        ({"language": "en", "pillar": "B", "title": "Vintage Camera Reselling Automation 2026", "quick_answer": "Cross-list cameras."}, "vintage-camera-reselling-automation", "artikel"),
+        ({"language": "en", "pillar": "B", "title": "Vintage Camera Pricing: how to price and list on eBay and Etsy", "quick_answer": "x."}, "vintage-camera-reselling-how-to-price-and-list-on-ebay-and-etsy", "artikel"),
+    ]
+    for rij, slug, verwacht in rijen:
+        scene, params, alt = kies(rij, slug)
+        assert scene == verwacht, slug
+        assert alt and svg_voor(scene, params).startswith("<svg")

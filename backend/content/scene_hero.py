@@ -203,7 +203,8 @@ def scene_koppeling(p: dict) -> str:
     uit += _t(860, 332, "∞", 76, MINT, 700, "middle", "clash")
     for x1, x2 in ((712, 788), (932, 988)):
         uit += f'<path d="M{x1} 315 H{x2}" stroke="{WHITE}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>'
-    uit += _rect(520, 490, 660, 96, "#0B3A9C", 22) + _lijnen(552, 531, p["zin"], 22, WHITE, 600, breed=52, hoogte=30)
+    if p.get("zin"):
+        uit += _rect(520, 470, 660, 130, "#0B3A9C", 22) + _lijnen(552, 514, p["zin"], 22, WHITE, 600, breed=56, hoogte=31)
     return uit
 
 
@@ -277,6 +278,25 @@ SCENES = {
     "vergelijk": scene_vergelijk, "prijs": scene_prijs, "foto": scene_foto,
     "bereik": scene_bereik, "vertaling": scene_vertaling,
 }
+
+
+def schrijf_alt(naam: str, alt: str) -> None:
+    import json
+    (SCENE_DIR / f"{naam}.json").write_text(json.dumps({"alt": alt}, ensure_ascii=False), encoding="utf-8")
+
+
+_ALT_CACHE: dict[str, str] = {}
+
+
+def hero_alt(naam: str) -> str:
+    """Beschrijvende alt-tekst bij het onderwerpbeeld, of "" als er geen is."""
+    import json
+    if naam not in _ALT_CACHE:
+        try:
+            _ALT_CACHE[naam] = json.loads((SCENE_DIR / f"{naam}.json").read_text(encoding="utf-8")).get("alt", "")
+        except Exception:
+            _ALT_CACHE[naam] = ""
+    return _ALT_CACHE[naam]
 
 
 def svg_voor(scene: str, params: dict) -> str:

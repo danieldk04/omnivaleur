@@ -14,6 +14,7 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.meta_description }}">
 <meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:alt" content="{{ page.hero_alt or page.h1 }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="article">
@@ -75,7 +76,7 @@
   <article class="doc">
 
     {% if page.featured_image_url %}
-    <img class="featured-hero-img" src="{{ page.featured_image_url }}" alt="{{ page.h1 }}" width="1200" height="630" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
+    <img class="featured-hero-img" src="{{ page.featured_image_url }}" alt="{{ page.hero_alt or page.h1 }}" width="1200" height="630" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
     {% endif %}
 
     <blockquote>{{ page.quick_answer }}</blockquote>

@@ -309,6 +309,9 @@ def _render_page(request: Request, language: str, pillar: str, slug: str) -> HTM
 
     canonical = f"{SITE_URL}{_url_path(language, pillar, slug)}"
 
+    from backend.content.scene_hero import hero_alt
+    page["hero_alt"] = hero_alt(page["slug"]) if "/assets/blog/scene/" in (page.get("featured_image_url") or "") else ""
+
     toc = _table_of_contents(page.get("body_html"))
     page["body_html"] = _body_with_anchors(page.get("body_html") or "", toc)
 
