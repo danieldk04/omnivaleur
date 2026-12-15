@@ -3472,6 +3472,76 @@ window.CL = (() => {
     return aan;
   }
 
+
+  // 2DEHANDS: "ZOEKERTJE OOK IN HET FRANS" STANDAARD AAN (15-12-2026, Mieneke van
+  // Voordeelsieraden). NAGEMETEN op het echte formulier (2dehands.be/plaats/728/748):
+  //   • de schakelaar input#syi-multilingual-switch-input (label#syi-multilingual-switch,
+  //     zichtbare knop .hz-Switch-Button role=switch) bestaat pas nadat er een titel is
+  //     getypt, en staat standaard UIT;
+  //   • aanzetten maakt title_fr-BE en description_fr-BE, door 2dehands zelf vertaald
+  //     ("Translated by Amazon Web Services"); beide zijn verplicht.
+  // Alleen als de verkoper het koos (item.tweedehands_frans === "aan"). Nooit fataal:
+  // komt de vertaling niet binnen, dan gaat de schakelaar terug uit zodat het plaatsen
+  // niet blijft hangen op een leeg verplicht Frans veld.
+  function fransSchakelaar() {
+    return qs("input#syi-multilingual-switch-input")
+        || qs('#syi-multilingual-switch input[type="checkbox"]');
+  }
+  async function zetFransAan(item) {
+    if (!item || item.tweedehands_frans !== "aan") return null;
+    try {
+      let sw = null;
+      for (let i = 0; i < 30 && !sw; i++) { sw = fransSchakelaar(); if (!sw) await sleep(200); }
+      if (!sw) { clog("frans: geen schakelaar op dit formulier"); return null; }
+      if (!sw.checked) {
+        sw.click();
+        await sleep(500);
+        if (!fransSchakelaar()?.checked) {
+          const lab = qs("#syi-multilingual-switch");
+          if (lab) { lab.click(); await sleep(500); }
+        }
+        if (!fransSchakelaar()?.checked) {
+          await new Promise((res) => {
+            try {
+              chrome.runtime.sendMessage(
+                { type: "KLIK_ECHT", selector: "#syi-multilingual-switch .hz-Switch-Button" }, () => res());
+            } catch (_) { res(); }
+          });
+          await sleep(600);
+        }
+      }
+      if (!fransSchakelaar()?.checked) { clog("frans: schakelaar ging niet aan"); return false; }
+      const klaar = () => {
+        const t = qs('input[name="title_fr-BE"]'), d = qs('[name="description_fr-BE"]');
+        return !!(t && (t.value || "").trim()) && !!(d && ((d.value || d.textContent || "")).trim());
+      };
+      for (let i = 0; i < 12 && !klaar(); i++) await sleep(300);
+      if (!klaar()) {
+        // NAGEMETEN: 2dehands vertaalt de tekst die er staat op het moment dat de
+        // schakelaar aangaat; tekst die erna getypt wordt, vertaalt het niet. Stond de
+        // schakelaar al aan (het formulier onthoudt dat), dan eerst uit en weer aan.
+        const s1 = fransSchakelaar();
+        if (s1 && s1.checked) {
+          s1.click(); await sleep(600);
+          const s2 = fransSchakelaar();
+          if (s2 && !s2.checked) { s2.click(); await sleep(600); }
+        }
+      }
+      for (let i = 0; i < 50 && !klaar(); i++) await sleep(300);
+      if (!klaar()) {
+        clog("frans: vertaling kwam niet binnen, schakelaar weer uit");
+        const sw2 = fransSchakelaar();
+        if (sw2 && sw2.checked) { sw2.click(); await sleep(400); }
+        return false;
+      }
+      clog("frans: aan, titel en beschrijving vertaald");
+      return true;
+    } catch (e) {
+      clog(`frans: FOUT (genegeerd) — ${e && e.message ? e.message : e}`);
+      return null;
+    }
+  }
+
   async function zetBieden(item) {
     const prijs = Number(item && item.price);
     if (!(isFinite(prijs) && prijs > 0)) return null;   // bied-advertentie: met rust laten
@@ -3564,7 +3634,7 @@ window.CL = (() => {
     sleep, waitUntil, qs, waitForEl, fillInput, fillInputHuman, fillNativeSelect, clickRadioByValue, fillDescription,
     findFieldByLabel, selectDropdown, fillBrand, fillManufacturer, vulLocatie, selectBundleFree,
     selectDelivery, gekozenLevering, selectPakketWaarde, zetVerzendkosten, centenUitTekst, vulHalswijdte, vulMateriaal, materiaalKeuze, vulSieraadType, sieraadTypeKeuze, zetMpVerzending, zetMpKopersbescherming, keuzeveldenKort, typBeschrijvingEcht,
-    selectPackageSize, uploadPhotos, submitListing, bewaakRubriek, step, closePopup, smartTrunc, fillBidding, zetBieden,
+    selectPackageSize, uploadPhotos, submitListing, bewaakRubriek, step, closePopup, smartTrunc, fillBidding, zetBieden, zetFransAan,
     clog, plaatsBlokkade, dutchColor, kleurKandidaten, kiesMetTerugval, lijstOpties, valueVariants, platteTekst, verifyMpGroupFields, repairMpGroupFields, ensureDescriptionStillFilled, selectCondition, selectIntendedFor, fillBrandField, logMpFields, mpPrijs,
     mpPrijsvorm, kiesPrijsvorm, MP_ZONDER_BEDRAG, zetPrijs, betaalrubriekBezwaar,
     borgFotosOpFormulier, _zetAangebodenFotos: (f) => { _aangebodenFotos = f; },

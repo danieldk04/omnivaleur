@@ -311,6 +311,13 @@ MP_KOPERSBESCHERMING_KEUZES = ("volg", "uit")
 BIEDEN_STANDAARD = "bieden_standaard"
 BIEDEN_STANDAARD_KEUZES = ("volg", "aan")
 
+# 2DEHANDS ZOEKERTJE OOK IN HET FRANS (15-12-2026, Mieneke van Voordeelsieraden:
+# "standaard het vinkje Zoekertje ook in het Frans aan bij nieuwe advertenties").
+# "uit" (standaard) laat het formulier zoals 2dehands het klaarzet; "aan" zet de
+# schakelaar bij elke nieuwe 2dehands-plaatsing aan (2dehands vertaalt zelf).
+TWEEDEHANDS_FRANS = "tweedehands_frans"
+TWEEDEHANDS_FRANS_KEUZES = ("uit", "aan")
+
 # KANALEN LOSKOPPELEN (20-11-2026, Esther van hetisvintastisch: "Kan ik mijn Vinted
 # ook weer ontkoppelen? Ik ben bang voor een blokkade, ik heb dat account echt nodig";
 # Daniel: "loskoppelen moet kunnen, voor alle marketplaces"). De vier kanalen die via
@@ -361,7 +368,8 @@ STANDAARD = {"relist_dagen": RELIST_DAGEN_STANDAARD, KANALEN_UIT: [], "vinted_gr
              NIEUWS_GEZIEN: None, TRUSTPILOT_VRAAG: None, KLASSEMENT_NAAM: None, VINTED_STAAT: None, VINTED_PAKKET: None,
              VINTED_SLOT: "zelfde", SLOTTEKST_VINTED: "",
              MP_ZELF_VERZENDEN: None, MP_KOPERSBESCHERMING: "volg",
-             VERZENDING_2DH_VAST: None, BIEDEN_STANDAARD: "volg"}
+             VERZENDING_2DH_VAST: None, BIEDEN_STANDAARD: "volg",
+             TWEEDEHANDS_FRANS: "uit"}
 
 
 def _schoon(rauw: dict | None) -> dict:
@@ -510,6 +518,8 @@ def _schoon(rauw: dict | None) -> dict:
         uit[VERZENDING_2DH_MODUS] = afgeleide_modus(uit)
     if rauw.get(BIEDEN_STANDAARD) in BIEDEN_STANDAARD_KEUZES:
         uit[BIEDEN_STANDAARD] = rauw[BIEDEN_STANDAARD]
+    if rauw.get(TWEEDEHANDS_FRANS) in TWEEDEHANDS_FRANS_KEUZES:
+        uit[TWEEDEHANDS_FRANS] = rauw[TWEEDEHANDS_FRANS]
     # Verbruik en laatste ongedaan-maken van het AI-pakket. Alleen de server
     # schrijft dit (write_settings filtert het uit elk verzoek van de klant).
     if isinstance(rauw.get("ai_pakket"), dict):
@@ -916,4 +926,6 @@ def verzendkeuzes(user_id: str, prijs) -> dict:
     # gaat mee; zonder sleutel doet de extensie wat hij altijd deed.
     if s.get(BIEDEN_STANDAARD) == "aan":
         uit[BIEDEN_STANDAARD] = "aan"
+    if s.get(TWEEDEHANDS_FRANS) == "aan":
+        uit[TWEEDEHANDS_FRANS] = "aan"
     return uit

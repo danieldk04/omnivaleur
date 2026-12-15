@@ -3,7 +3,7 @@
   const PLATFORM = "2dehands";
   const { step, clog, qs, sleep, waitForEl, fillInput, fillInputHuman, fillDescription, selectDropdown,
           fillBrand, fillBrandField, fillManufacturer, vulLocatie, selectBundleFree, selectDelivery, selectPackageSize, zetVerzendkosten, centenUitTekst, waitUntil, typBeschrijvingEcht,
-          uploadPhotos, submitListing, clickRadioByValue, smartTrunc, fillBidding, zetBieden,
+          uploadPhotos, submitListing, clickRadioByValue, smartTrunc, fillBidding, zetBieden, zetFransAan,
           dutchColor, vulMateriaal, ensureDescriptionStillFilled, verifyMpGroupFields, repairMpGroupFields, selectCondition, selectIntendedFor, mpPrijs,
           mpPrijsvorm, kiesPrijsvorm, MP_ZONDER_BEDRAG, zetPrijs } = window.CL;
 
@@ -284,6 +284,9 @@
     // Altijd zetten, ook als de verkoper GEEN bieden wil: de schakelaar
     // "Bieden toestaan" staat op het formulier standaard aan. Zie zetBieden.
     await step("bidding",      () => zetBieden(item));
+    // Pas nu: de Nederlandse titel en tekst zijn klaar, dus 2dehands vertaalt de
+    // definitieve versie. Zie zetFransAan in shared.js.
+    await step("frans",        () => zetFransAan(item));
 
     await sleep(600);
     await repairMpGroupFields(item);

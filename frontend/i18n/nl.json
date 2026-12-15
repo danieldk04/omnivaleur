@@ -4661,5 +4661,10 @@
  "Cancel your subscription instead": "Zeg dan je abonnement op",
  "expected category options were found). Nothing was published. [{0}]": "verwachte categorieën is gevonden). Er is niets geplaatst. [{0}]",
  "Could not set the Condition field on Facebook's form (layout may have changed). Nothing was published. [{0}]": "Kon het veld Staat niet invullen op het formulier van Facebook (de opbouw is misschien veranderd). Er is niets geplaatst. [{0}]",
- "You can cancel here yourself, in one minute.": "Je zegt hier zelf op, in een minuut."
+ "You can cancel here yourself, in one minute.": "Je zegt hier zelf op, in een minuut.",
+ "2dehands can show your listing in French as well, which helps Belgian buyers who speak French. 2dehands translates the title and description for you.": "2dehands kan je advertentie ook in het Frans tonen, handig voor Belgische kopers die Frans spreken. 2dehands vertaalt de titel en beschrijving voor je.",
+ "Leave as 2dehands suggests": "Laten zoals 2dehands voorstelt",
+ "Show every new 2dehands listing in French too": "Elke nieuwe 2dehands-advertentie ook in het Frans tonen",
+ "Saved. New 2dehands listings are also shown in French.": "Opgeslagen. Nieuwe 2dehands-advertenties staan ook in het Frans.",
+ "Saved. 2dehands listings are placed as 2dehands suggests.": "Opgeslagen. 2dehands-advertenties worden geplaatst zoals 2dehands voorstelt."
 }
