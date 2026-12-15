@@ -28,6 +28,7 @@ const makeProp = (p: PropSpec) => {
   else if (k === "sock") { const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: p.color ?? "#e2453c", roughness: 0.9 }); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 10), m); l.position.y = 0.2; const f = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, 0.22), m); f.position.set(0, 0.04, 0.08); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.06, 10), new THREE.MeshStandardMaterial({ color: "#fff" })); c.position.y = 0.36; g.add(l, f, c); o = g; }
   else if (k === "umbrella") { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.22, 16), new THREE.MeshStandardMaterial({ color: p.color ?? "#2c5f9e", roughness: 0.7 })); c.position.y = 0.55; const s = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 6), new THREE.MeshStandardMaterial({ color: "#222" })); s.position.y = 0.2; g.add(c, s); o = g; }
   else if (k === "envelope") { const g = new THREE.Group(); const e = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.02), new THREE.MeshStandardMaterial({ color: "#f6f1e4" })); const f = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.02, 0.025), new THREE.MeshStandardMaterial({ color: "#e2453c" })); f.position.y = 0.04; g.add(e, f); o = g; }
+  else if (k === "banana") { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.2, 4, 8), new THREE.MeshStandardMaterial({ color: "#ffd23f", roughness: 0.6 })); m.rotation.z = 1.2; const g = new THREE.Group(); g.add(m); o = g; }
   else if (k === "ring") { o = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.015, 8, 18), new THREE.MeshStandardMaterial({ color: "#ffd23f", metalness: 0.8, roughness: 0.25 })); }
   else if (k === "ball") { o = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), new THREE.MeshStandardMaterial({ color: p.color ?? "#e2453c", roughness: 0.5 })); }
   else o = new THREE.Group();
@@ -128,7 +129,7 @@ class Poly {
     cam.position.set(o + lerp(a.pos[0], b.pos[0], u), lerp(a.pos[1], b.pos[1], u), lerp(a.pos[2], b.pos[2], u));
     cam.fov = lerp(a.fov, b.fov, u); cam.updateProjectionMatrix();
     let sh = 0; for (const [ts, d, amp] of shot.shake ?? []) if (t >= ts && t < ts + d) sh = amp * (1 - (t - ts) / d);
-    cam.position.x += Math.sin(t * 70) * sh; cam.position.y += Math.cos(t * 83) * sh;
+    cam.position.x += Math.sin(t * 70) * sh + Math.sin(t * 2.1) * 0.02 + Math.sin(t * 5.3) * 0.006; cam.position.y += Math.cos(t * 83) * sh + Math.cos(t * 1.7) * 0.016;
     cam.lookAt(o + lerp(a.look[0], b.look[0], u), lerp(a.look[1], b.look[1], u), lerp(a.look[2], b.look[2], u));
     return this.s.bg[set] ?? "#cfe3f2";
   }

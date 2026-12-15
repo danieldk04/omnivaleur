@@ -10,7 +10,8 @@ for d in (VO, OUT, f'{POLY}/specs'): os.makedirs(d, exist_ok=True)
 KEY = open(os.path.expanduser('~/.omnivaleur/elevenlabs-sleutel.txt')).read().strip()
 FPS, SR = 30, 48000
 VOICES = {'jay': 'TxGEqnHWrfWFTfGW9XjX', 'dex': 'nPczCjzI2devNBz1zQrb', 'buyer1': 'cgSgspJ2msm6clMCkdW9', 'buyer2': 'TX3LPaxmHKxFdv7VOQHJ',
-          'narr': 'JBFqnCBsd6RMkjVDRZzb', 'mail': 'iP95p4xoKVk53GoZ742B', 'mina': 'XrExE9yKIg1WjnnlVkGX', 'robot': 'iP95p4xoKVk53GoZ742B', 'goose': 'IKne3meq5aSn9XLyUdCD'}
+          'narr': 'JBFqnCBsd6RMkjVDRZzb', 'mail': 'iP95p4xoKVk53GoZ742B', 'mina': 'XrExE9yKIg1WjnnlVkGX', 'robot': 'iP95p4xoKVk53GoZ742B', 'goose': 'IKne3meq5aSn9XLyUdCD',
+          'sarah': 'EXAVITQu4vr4xnSDxMaL', 'laura': 'FGY2WhTYpPnrIDTdsKH5', 'alice': 'Xb7hH8MSUJpSbSDYk0k2', 'lily': 'pFZP5JQG7iQjIQuC4Bku', 'daniel': 'onwK4e9ZLuTAKqWW03F9', 'bill': 'pqHfZKP75CvOlQylNhV4', 'callum': 'N2lVS1w4EtoT3dr4eOWO', 'river': 'SAz9YHcvj6GT2YYXdXww', 'will': 'bIHbv24MWmeRgasZH58o', 'eric': 'cjVigY5qzO86Huf0OWal', 'charlie': 'IKne3meq5aSn9XLyUdCD', 'adam': 'pNInz6obpgDQGcFmaJgB'}
 
 def tts(who, text):
     h = hashlib.sha1((VOICES[who] + text).encode()).hexdigest()[:16]; p = f'{VO}/{h}.json'

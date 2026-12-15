@@ -29,6 +29,7 @@ Drie rollen voor het product; verdeel per week van 3 video's zo:
 - **A. Geen product** (bereik): alleen herkenbare reseller-pijn als ketting. Geen CTA behalve volgen.
 - **B. Product als troef** (statusomkeer): de sceptische ander is zwijgend verslagen door "een klik, alle apps". Naam valt een keer, in de omslag, nooit in de eerste 5 s.
 - **C. Pijnketting met product in de terugslag**: de ketting escaleert, en de laatste beat is "of je plaatst het een keer en verkocht is overal verkocht." Product na de waarde.
+- **D. Breed publiek, geen product** (Daniel, 15-12-2026: "dat hoeft niet per se over Omnivaleur"): zelfde humorgids, herkenbare dagelijkse situaties (maanlanding met gasstel aan, kantoorkoelkast, oma bij de zelfscankassa). Bereik en volgers; meet het apart.
 Regel: nooit meer dan 1 op 3 video's laat het product zien. De grap moet ook zonder productnaam werken.
 
 ## Humorpoort (voor het renderen; alles hier schriftelijk in het rapport)
@@ -46,3 +47,6 @@ Per video in `docs/social-video-metingen.csv` twee nieuwe kolommen: `humor` (wel
 
 ## Stijlen die we hiermee kunnen maken
 Zelfde humorgids, andere vorm: (1) 3D-poppetjes ketting met verteller (semigenius), (2) dialoog met statusomkeer, twee tot vier stemmen (agentcinder), (3) AI- of tool-letterlijkheid in dialoog (canwebuildthis), (4) verhaal met ironische slotwending (buzzirat). Stijlen verschillen per week, de humorpoort niet.
+
+## Diversiteit en menselijkheid (Daniel, 15-12-2026)
+Wissel per video: stemmen (12 ElevenLabs-stemmen beschikbaar in `build.py`: will, callum, bill, alice, laura, eric, sarah, lily, daniel, river, charlie, adam plus de eerdere), poppetjes (bril, bun, kaal, pet, schaal), plekken (maan, kantoor, winkel, kerk, postkantoor, park, kamer) en vorm (ketting met verteller, dialoog, robotstem). Onvolmaakt op purpose: licht handheld camerawiebelen, stotteren en aarzelen in de tekst, overlappende regels (negatieve `gap`). Daniel keurde button en double goed; still-available niet (te veel eigen-pijn zonder omslag).
