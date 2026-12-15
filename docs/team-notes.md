@@ -21455,3 +21455,11 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 ## 15-12-2026: SEO-ronde (Claude, routine omnivaleur-seo-tweewekelijks)
 - Chrome niet verbonden, dus geen Ahrefs-crawl en geen Analytics. Search Console wel via /api/content/zoekdata?days=28. Twee titels en omschrijvingen gewijzigd in content_pages (how-to-get-more-views-on-vinted, vinted-to-ebay), details en oude teksten in docs/seo-leerlog.md. Geen codewijziging.
 - (vervolg 15-12) Chrome later wel verbonden: Ahrefs-crawl klaar, Health Score 99, 4xx op 3 pagina's en 4 kapotte afbeeldingen nog niet uitgezocht. De twee nieuwe titels waren pas na ruim 20 minuten live (niet 5).
+
+## 15-12-2026: Klantronde (Claude, geplande taak, Daniels hoofdaccount)
+- Mail: 3 afwijzingen op koude mail gelezen (Kavel75: winkel sinds 1-12 gesloten; Vintamersfoort: geen interesse; Fer: "geen mail meer"). Fer (6fc24bd1, proef, geen computer) staat nu in mail_unsubscribed. `leadgen_mail.py` werd door de privacycontrole geweigerd, dus of de twee winkels op de blokkade van de koude mail staan is NIET gecontroleerd. Hackceleration vraagt 380 tot 580 euro voor een sponsorplek: besluit voor Daniel. Niets verstuurd.
+- Klantfouten: 6 open soorten beoordeeld (5 klant, 1 onbekend: twee 2dehands-verlengingen van 19deaa3a op 12-12 zonder nieuwe einddatum, staan opnieuw in de wachtrij). Kleur/maat-controle schoon. Wachtrijen groeien alleen bij klanten met uitstaande computer (5aae4954, 0b28c1ce, 31d28378, bcdf9aa4).
+- Nieuw: 37e37562 (14-12), 16 Marktplaats-advertenties, allemaal Bieden; 6 ervan zijn op Marktplaats verlopen maar staan bij ons actief (bewust gedrag, verlopen is geen verkoop). "Geen prijsveld" is dus klant-eigen. Geen onboardingmail verstuurd (eerste dag, computer uit).
+- 3d83a7f5: 91 Marktplaatsprijzen 5 tot 30 euro lager dan bij ons, door de klant zelf verlaagd (al bekend 13-12).
+- Deco & Stones: geen nieuwe fouten; Facebook-plaatsingen falen nog op Staat/Categorie (bekend).
+- WhatsApp: toegang in geplande run niet goedgekeurd (zoals gemeten 12-12); niets klaargezet.

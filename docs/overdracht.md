@@ -1,4 +1,5 @@
 # Overdracht: lees dit als eerste
+Aangevuld 15-12-2026 (klantronde, ±09:00): niets gerepareerd, niets verstuurd; zie team-notes 15-12. Niet gecontroleerd: blokkadelijst koude mail (script geweigerd door privacycontrole).
 Aangevuld 14-12-2026 (laat): klantonderzoek en concurrentenonderzoek staan op main; Relistly nagelezen (dichtstbijzijnde rivaal). Vergelijkingspagina staat live (akkoord Daniel); Het oude import-bijschrift is op 43 andere pagina's vervangen. Zie team-notes 14-12 laat.
 Aangevuld 14-12-2026 (avond, cloudsessie): klantonderzoek voorbereid, `scripts/klantonderzoek.py` nog niet tegen productie gedraaid (geen sleutels in de cloud); zie docs/klantonderzoek-betalende-klanten.md en team-notes 14-12 avond.
 
