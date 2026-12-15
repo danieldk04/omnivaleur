@@ -1,0 +1,168 @@
+// Poly: low-poly 3D dialogue shorts. A spec (from build.py) holds characters, props, tracks, shots, voice envelopes and words.
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { makeChar, Rig, Look, POSES, EXPR } from "./chars";
+import { buildRoom, buildStreet, jacket, parcel, phone, button, bell, note, van, JACKET_COLORS } from "./sets";
+import { Captions } from "../reseller/captions";
+
+type Tr = { t0: number; t1: number; k: string; [k: string]: any };
+type CharSpec = { id: string; voice?: string; look: Look; x: number; z: number; ry: number; set: string; tracks: Tr[] };
+type PropSpec = { id: string; kind: string; color?: string; pos: number[]; scale?: number; set: string; tracks: Tr[] };
+type Cam = { pos: number[]; look: number[]; fov: number };
+type Shot = { a: number; b: number; set: string; from: Cam; to?: Cam; shake?: number[][] };
+export type PolySpec = { total: number; fps: number; chars: CharSpec[]; props: PropSpec[]; shots: Shot[]; lines: { who: string; s: number; e: number; env: number[] }[];
+  hook?: { text: string; s: number; e: number }; texts?: { text: string; s: number; e: number; y?: number; bg?: string; fg?: string; size?: number }[]; end?: { text: string; sub?: string; s: number }; bg: Record<string, string>; sets: Record<string, number> };
+
+const ease = (x: number) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
+const PLACE: Record<string, number> = { room: 0, street: 60 };
+
+const makeProp = (p: PropSpec) => {
+  const k = p.kind; let o: THREE.Object3D;
+  if (k === "jacket") o = jacket(p.color ?? "#2e7d5b"); else if (k === "parcel") o = parcel(p.color); else if (k === "phone") o = phone(); else if (k === "button") o = button();
+  else if (k === "bell") o = bell(); else if (k === "note") o = note(); else if (k === "van") o = van();
+  else if (k === "ball") { o = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), new THREE.MeshStandardMaterial({ color: p.color ?? "#e2453c", roughness: 0.5 })); }
+  else o = new THREE.Group();
+  o.traverse((c) => { (c as any).castShadow = true; }); o.scale.setScalar(p.scale ?? 1); return o;
+};
+
+class Poly {
+  root = new THREE.Group(); rigs: Record<string, Rig> = {}; props: Record<string, THREE.Object3D> = {}; setG: Record<string, THREE.Group> = {};
+  constructor(public s: PolySpec) {
+    const room = buildRoom("warm"), street = buildStreet(); this.setG.room = room; this.setG.street = street;
+    room.position.x = PLACE.room; street.position.x = PLACE.street; this.root.add(room, street);
+    for (const [name, g] of Object.entries(this.setG)) {
+      const key = new THREE.DirectionalLight("#fff1d6", name === "street" ? 2.4 : 1.9); key.position.set(PLACE[name] + 4, 7, 6); key.castShadow = true; key.target.position.set(PLACE[name], 0, 0);
+      key.shadow.mapSize.set(2048, 2048); const sc = key.shadow.camera as THREE.OrthographicCamera; sc.left = -7; sc.right = 7; sc.top = 7; sc.bottom = -4; sc.near = 1; sc.far = 25; key.shadow.bias = -0.0004;
+      const hemi = new THREE.HemisphereLight("#dfeaff", "#a88a66", name === "street" ? 1.0 : 0.85);
+      const fill = new THREE.PointLight("#ffd9a0", 14, 12); fill.position.set(PLACE[name] - 2.5, 2.6, 3.5);
+      g.add(key, key.target, hemi, fill);
+    }
+    for (const c of s.chars) { const r = makeChar(c.look); this.rigs[c.id] = r; this.root.add(r.root); }
+    for (const p of s.props) { const o = makeProp(p); this.props[p.id] = o; this.root.add(o); }
+  }
+  update(f: number, cam: THREE.PerspectiveCamera) {
+    const s = this.s, t = f / s.fps;
+    let si = 0; while (si + 1 < s.shots.length && t >= s.shots[si + 1].a) si++;
+    const shot = s.shots[si]; const set = shot.set;
+    for (const [n, g] of Object.entries(this.setG)) g.visible = n === set;
+    // characters
+    for (const c of s.chars) {
+      const r = this.rigs[c.id], off = PLACE[c.set] ?? 0;
+      r.root.visible = c.set === set;
+      let x = c.x, z = c.z, ry = c.ry, sc = 1, lift = 0, hop = 0, shake = 0, walk = 0, spin = 0, pose = "idle", expr = "neutral", headYaw = 0, hold = "";
+      const trs = [...c.tracks].sort((a, b) => a.t0 - b.t0);
+      for (const k of trs) {
+        const u = k.t1 > k.t0 ? (t - k.t0) / (k.t1 - k.t0) : (t >= k.t0 ? 1 : 0);
+        const inside = t >= k.t0 && t < k.t1;
+        if (k.k === "move" && t >= k.t0) { const e = ease(u); x = lerp(k.x0, k.x1, e); z = lerp(k.z0, k.z1, e); if (inside) { walk = 1; const dx = k.x1 - k.x0, dz = k.z1 - k.z0; if (k.face !== false) ry = Math.atan2(dx, dz); } else if (k.face !== false && k.ryEnd !== undefined) ry = k.ryEnd; }
+        if (k.k === "turn" && t >= k.t0) ry = lerp(k.a, k.b, ease(u));
+        if (k.k === "scale" && t >= k.t0) sc = lerp(k.a, k.b, ease(u)) * (inside && k.wobble ? 1 + 0.03 * Math.sin(t * 40) : 1);
+        if (k.k === "lift" && t >= k.t0) lift = lerp(k.a, k.b, ease(u));
+        if (k.k === "hop" && inside) hop += Math.abs(Math.sin(u * Math.PI * (k.n ?? 1))) * (k.h ?? 0.3);
+        if (k.k === "shake" && inside) shake = k.amp ?? 0.03;
+        if (k.k === "spin" && t >= k.t0) spin = lerp(0, k.turns * Math.PI * 2, ease(u));
+        if (k.k === "pose" && inside) pose = k.name;
+        if (k.k === "expr" && inside) expr = k.name;
+        if (k.k === "head" && inside) headYaw = k.yaw;
+        if (k.k === "hold" && inside) hold = k.item;
+      }
+      r.root.position.set(off + x, lift + hop, z); r.root.rotation.y = ry + spin;
+      const base = c.look.scale ?? 1; r.root.scale.set(base * sc, base * (sc < 1 ? sc : 1 + (sc - 1) * 0.45), base * sc);
+      if (shake) r.root.position.x += Math.sin(t * 90) * shake;
+      // voice envelope
+      let env = 0;
+      for (const l of s.lines) if (l.who === (c.voice ?? c.id) && t >= l.s && t < l.e) { const i = Math.floor((t - l.s) * s.fps); env = l.env[Math.min(l.env.length - 1, i)] ?? 0; }
+      const talking = env > 0.02 || s.lines.some((l) => l.who === (c.voice ?? c.id) && t >= l.s - 0.05 && t < l.e);
+      r.mouth.scale.set(1 - 0.25 * env, 0.3 + 1.7 * env, 1);
+      // walk cycle
+      const ph = t * 9, sw = walk ? Math.sin(ph) * 0.7 : 0;
+      r.hipL.rotation.x = sw; r.hipR.rotation.x = -sw;
+      r.body.position.y = walk ? Math.abs(Math.sin(ph)) * 0.05 : Math.sin(t * 2 + c.x) * 0.008;
+      // arms: pose plus talking gesture
+      const P = POSES[pose] ?? POSES.idle; const g = talking && pose === "idle" ? 1 : 0; const gs = Math.sin(t * 5 + c.x * 3) * 0.25 * env * 3 * g;
+      const wsw = walk ? Math.sin(ph) * 0.6 : 0;
+      r.shL.rotation.set(P[0] + wsw + gs * 0.6, 0, P[1] + (g ? 0.1 : 0)); r.shR.rotation.set(P[3] - wsw + (g ? -gs : 0), 0, P[4]);
+      r.elL.rotation.x = P[2] - (g ? gs * 0.4 : 0); r.elR.rotation.x = P[5] - (g ? gs * 0.5 : 0);
+      // head
+      r.head.rotation.set(talking ? Math.sin(t * 3.1 + c.x) * 0.04 + env * 0.06 : 0, headYaw + (talking ? Math.sin(t * 2.3 + c.x) * 0.05 : 0), 0);
+      // expression + blink
+      const E = EXPR[expr] ?? EXPR.neutral; const blink = (t * 0.33 + c.x * 0.37) % 1 < 0.035 ? 0.1 : 1;
+      r.eyeL.scale.set(1, E.eye * blink, 1); r.eyeR.scale.set(1, E.eye * blink, 1);
+      r.browL.rotation.z = -E.brow; r.browR.rotation.z = E.brow;
+      r.browL.position.y = 0.135 + E.browY; r.browR.position.y = 0.135 + E.browY;
+      r.held.visible = !!hold;
+      (r.root as any).__hold = hold;
+    }
+    this.root.updateMatrixWorld(true);
+    // props
+    for (const p of s.props) {
+      const o = this.props[p.id], off = PLACE[p.set] ?? 0; let vis = false; let pos = [p.pos[0], p.pos[1], p.pos[2]]; let sc = p.scale ?? 1; let rot = [0, 0, 0]; let hold: string | null = null;
+      const trs = [...p.tracks].sort((a, b) => a.t0 - b.t0);
+      for (const k of trs) {
+        const u = k.t1 > k.t0 ? (t - k.t0) / (k.t1 - k.t0) : (t >= k.t0 ? 1 : 0); const inside = t >= k.t0 && t < k.t1;
+        if (k.k === "show" && inside) vis = true;
+        if (k.k === "move" && t >= k.t0) { const e = ease(u); pos = [lerp(k.a[0], k.b[0], e), lerp(k.a[1], k.b[1], e) + (k.arc ?? 0) * Math.sin(Math.min(1, Math.max(0, u)) * Math.PI), lerp(k.a[2], k.b[2], e)]; if (k.spin) rot[2] = u * k.spin; }
+        if (k.k === "scale" && t >= k.t0) sc = lerp(k.a, k.b, ease(u));
+        if (k.k === "rot" && t >= k.t0) rot = [lerp(k.a[0], k.b[0], ease(u)), lerp(k.a[1], k.b[1], ease(u)), lerp(k.a[2], k.b[2], ease(u))];
+        if (k.k === "hold" && inside) hold = k.who;
+        if (k.k === "bob" && inside) pos[1] += Math.sin(t * (k.f ?? 12)) * (k.amp ?? 0.02);
+      }
+      o.visible = vis && p.set === set;
+      if (hold) { const r = this.rigs[hold]; const v = new THREE.Vector3(); r.held.getWorldPosition(v); o.position.copy(v); const q = new THREE.Quaternion(); r.held.getWorldQuaternion(q); o.quaternion.copy(q); }
+      else { o.position.set(off + pos[0], pos[1], pos[2]); o.rotation.set(rot[0], rot[1], rot[2]); }
+      o.scale.setScalar(sc);
+    }
+    // camera
+    const a = shot.from, b = shot.to ?? shot.from, u = ease((t - shot.a) / Math.max(0.01, shot.b - shot.a)); const o = PLACE[set] ?? 0;
+    cam.position.set(o + lerp(a.pos[0], b.pos[0], u), lerp(a.pos[1], b.pos[1], u), lerp(a.pos[2], b.pos[2], u));
+    cam.fov = lerp(a.fov, b.fov, u); cam.updateProjectionMatrix();
+    let sh = 0; for (const [ts, d, amp] of shot.shake ?? []) if (t >= ts && t < ts + d) sh = amp * (1 - (t - ts) / d);
+    cam.position.x += Math.sin(t * 70) * sh; cam.position.y += Math.cos(t * 83) * sh;
+    cam.lookAt(o + lerp(a.look[0], b.look[0], u), lerp(a.look[1], b.look[1], u), lerp(a.look[2], b.look[2], u));
+    return this.s.bg[set] ?? "#cfe3f2";
+  }
+}
+
+const Inner: React.FC<{ spec: PolySpec }> = ({ spec }) => {
+  const f = useCurrentFrame(); const { camera, scene } = useThree();
+  const w = useMemo(() => new Poly(spec), [spec]);
+  const bg = w.update(f, camera as THREE.PerspectiveCamera); scene.background = new THREE.Color(bg);
+  return <primitive object={w.root} dispose={null} />;
+};
+
+export const PolyShort: React.FC<{ spec: PolySpec; words: { w: string; s: number; e: number }[] }> = ({ spec, words }) => {
+  const f = useCurrentFrame(), t = f / spec.fps;
+  const hook = spec.hook && t >= spec.hook.s && t < spec.hook.e ? spec.hook : null;
+  const end = spec.end && t >= spec.end.s ? spec.end : null;
+  const pop = (s0: number) => { const x = Math.min(1, (t - s0) * 6); return 0.85 + 0.15 * (1 - Math.pow(1 - x, 3)); };
+  return (
+    <AbsoluteFill style={{ background: "#cfe3f2" }}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }} camera={{ fov: 40, near: 0.1, far: 300 }}>
+        <Inner spec={spec} />
+      </ThreeCanvas>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(20,10,0,0.28) 100%)", pointerEvents: "none" }} />
+      {hook ? (
+        <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 300, pointerEvents: "none" }}>
+          <div style={{ transform: `scale(${pop(hook.s)})`, maxWidth: 900, padding: "22px 34px", borderRadius: 26, background: "rgba(16,16,20,0.82)", color: "#fff", fontFamily: "'Helvetica Neue', Arial, sans-serif", fontWeight: 800, fontSize: 60, lineHeight: 1.12, textAlign: "center" }}>{hook.text}</div>
+        </AbsoluteFill>
+      ) : null}
+      {(spec.texts ?? []).filter((x) => t >= x.s && t < x.e).map((x, i) => (
+        <AbsoluteFill key={i} style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: x.y ?? 330, pointerEvents: "none" }}>
+          <div style={{ transform: `scale(${pop(x.s)})`, padding: "14px 34px", borderRadius: 22, background: x.bg ?? "#e2453c", color: x.fg ?? "#fff", fontFamily: "'Helvetica Neue', Arial, sans-serif", fontWeight: 900, fontSize: x.size ?? 84, lineHeight: 1.1, textAlign: "center" }}>{x.text}</div>
+        </AbsoluteFill>
+      ))}
+      <Captions words={words} />
+      {end ? (
+        <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 300, pointerEvents: "none" }}>
+          <div style={{ transform: `scale(${pop(end.s)})`, maxWidth: 900, padding: "24px 38px", borderRadius: 28, background: "#ffd23f", color: "#17141c", fontFamily: "'Helvetica Neue', Arial, sans-serif", fontWeight: 900, fontSize: 64, lineHeight: 1.1, textAlign: "center" }}>
+            {end.text}{end.sub ? <div style={{ fontSize: 40, fontWeight: 700, marginTop: 10 }}>{end.sub}</div> : null}
+          </div>
+        </AbsoluteFill>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
