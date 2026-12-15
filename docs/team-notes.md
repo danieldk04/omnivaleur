@@ -21463,3 +21463,12 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - 3d83a7f5: 91 Marktplaatsprijzen 5 tot 30 euro lager dan bij ons, door de klant zelf verlaagd (al bekend 13-12).
 - Deco & Stones: geen nieuwe fouten; Facebook-plaatsingen falen nog op Staat/Categorie (bekend).
 - WhatsApp: toegang in geplande run niet goedgekeurd (zoals gemeten 12-12); niets klaargezet.
+
+## 15-12-2026: onderwerpbeelden in plaats van standaardbeelden (Claude, vraag Daniel)
+- Daniel: bij elk artikel dezelfde afbeeldingen (titelkaart bovenaan plus dezelfde dashboard-screenshots); wil hyperrelevante beelden, gratis waar het kan, begin met de top 20 en loop daarna door.
+- Gemeten: de gratis Gemini-sleutel (`~/.omnivaleur/gemini-gratis.txt`) geeft 429 quota 0 voor alle beeldmodellen (gemini-2.5-flash-image, 3.1-flash-image). Pollinations (gratis Flux) levert onleesbare tekst en een watermerk. Dus gekozen: SVG-scenes in huisstijl, door Chrome getekend (Playwright, `channel="chrome"`), tekst letterlijk uit het artikel. Geen betaalde beeldgeneratie gebruikt.
+- Gebouwd: `backend/content/scene_hero.py` (11 scenes: heatmap, telefoon, drempel, kosten, bewaarrekening, koppeling, vergelijk, prijs, foto, bereik, vertaling), `backend/content/beeld_plan.py` (PLAN per artikel, EN en NL tekst, plus APP_SCREENSHOTS), `scripts/beeld_toepassen.py` (eerst `--apply --nur-beelden`, commit en deploy, dan `--apply` voor de database), `tests/test_beeld_plan.py`.
+- Live (commit c7b0e8da plus database): 20 artikelen en 20 NL-tweelingen kregen een eigen beeld in `frontend/assets/blog/scene/<slug>.jpg`; `featured_image_url` en het Article-schema wijzen erheen. In die verkopersgidsen (pillar B) zijn de niet-passende app-screenshots uit body_html gehaald; alleen margin-calculator (prijs, kosten) en analytics-revenue (belasting en DAC7) bleven.
+- Valkuil: Cloudflare cachet een 404 op een kaal bestands-URL een paar minuten; vraag een nieuw bestand pas op na de deploy of voeg `?x=1` toe.
+- NIET gedaan: de ±230 andere artikelen (houden hun oude titelkaart en screenshots), nieuwe artikelen uit de blogmachine (pipeline.py maakt nog `hero.py`-kaarten; Railway en GitHub-taak hebben geen Chrome), echte screenshots van andere sites (cookiemuren, privacy van verkopers, auteursrecht).
+- Let op: de alinea in best-time-to-post noemt zondagavond de drukste periode, het beeld volgt de korte samenvatting (weekdagen 18 tot 21, weekend 9 tot 11). Niet gelijkgetrokken.

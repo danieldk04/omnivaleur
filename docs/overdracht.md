@@ -840,3 +840,7 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Trechter 30 dagen (n=19): 7 blijven na bevestigen hangen (geen extensie), 7 na de eerste plaatsing (niet betalend).
 - Schedchie (60 dagen): het EN-TikTok-account toont 1 weergave over 9 video's; oorzaak niet onderzocht.
 - Skilladvies gegeven aan Daniel; wacht op zijn keuze.
+
+## Aanvulling 15-12 (onderwerpbeelden)
+- Top 20 artikelen en NL-tweelingen hebben een eigen onderwerpbeeld (`frontend/assets/blog/scene/`, live c7b0e8da); niet-passende app-screenshots zijn uit die verkopersgidsen. Details en valkuilen: team-notes 15-12.
+- Open (iedereen): resterende ±230 artikelen in `beeld_plan.PLAN` zetten (20 per keer) en `scripts/beeld_toepassen.py` draaien; daarna de blogmachine laten kiezen voor nieuwe artikelen. Gemini-gratis heeft geen beeldquota.
