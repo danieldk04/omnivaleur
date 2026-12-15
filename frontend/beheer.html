@@ -143,6 +143,57 @@ button.stil { background: transparent; border: 1px solid var(--rand); color: var
 .attentie { background: rgba(251,191,36,.09); border: 1px solid rgba(251,191,36,.35);
   border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; }
 .attentie b { color: var(--geel); }
+/* ───────── WEEK: het stuurscherm. Eén accentkleur (blauw), de rest is grijs.
+   Groen/rood alleen bij een verschil dat ertoe doet, altijd met pijl en tekst. */
+.wk-live { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; background: var(--kaart);
+  border: 1px solid var(--rand); border-radius: 14px; overflow: hidden; margin-bottom: 18px; }
+.wk-live .kop { padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  border-right: 1px solid var(--rand); min-width: 150px; }
+.wk-live .kop b { font-size: 12px; letter-spacing: .8px; text-transform: uppercase; }
+.wk-live .kop span { font-size: 11px; color: var(--zacht); font-variant-numeric: tabular-nums; }
+.wk-live .cel { padding: 14px 18px; border-right: 1px solid var(--rand); min-width: 128px; flex: 1; }
+.wk-live .cel:last-child { border-right: 0; }
+.wk-live .cel .l { font-size: 11px; color: var(--zacht); font-weight: 600; }
+.wk-live .cel .v { font-size: 22px; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.wk-live .cel .o { font-size: 11px; color: var(--zacht); }
+.wk-live .recent { flex: 2 1 280px; font-size: 12px; color: var(--zacht); padding: 10px 18px; }
+.wk-live .recent div { display: flex; gap: 8px; padding: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-live .recent b { color: var(--tekst); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.flits { animation: flits 1.4s ease-out; }
+@keyframes flits { 0% { background: rgba(37,99,235,.22); } 100% { background: transparent; } }
+.wk-opval { font-size: 17px; font-weight: 700; letter-spacing: -.3px; line-height: 1.4; margin: 4px 0 4px; max-width: 980px; }
+.wk-meta { color: var(--zacht); font-size: 12px; margin-bottom: 16px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.wk-meta .merk { cursor: help; }
+.wk-kaarten { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+@media (min-width: 1100px) { .wk-kaarten { grid-template-columns: repeat(4, 1fr); } }
+.wk-kaart { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 15px 17px 12px;
+  box-shadow: 0 1px 2px var(--randzacht); display: flex; flex-direction: column; gap: 2px; }
+.wk-kaart .label { color: var(--zacht); font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; }
+.wk-kaart .cijfer { font-size: 32px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.wk-kaart .cijfer.onb { font-size: 18px; color: var(--zacht); letter-spacing: 0; font-weight: 700; padding: 6px 0; }
+.wk-kaart .delta { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--zacht); }
+.wk-kaart .delta.goed { color: var(--groen); } .wk-kaart .delta.slecht { color: var(--rood); }
+.wk-kaart .voet { font-size: 11px; color: var(--zacht); margin-top: 4px; }
+.wk-kaart svg { display: block; margin-top: 8px; width: 100%; height: 38px; overflow: visible; }
+.wk-tabel td, .wk-tabel th { padding: 7px 9px; white-space: nowrap; }
+.wk-tabel th.lopend, .wk-tabel td.lopend { background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(16,24,40,.035) 5px 10px); font-style: italic; }
+.wk-tabel td.groep { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--zacht); font-weight: 700; padding-top: 14px; border-bottom: 1px solid var(--rand); }
+.wk-tabel td.onb { color: var(--zacht); opacity: .7; }
+.wk-tabel td.rijnaam { font-weight: 600; position: sticky; left: 0; background: var(--kaart); }
+.wk-bar { display: inline-block; height: 8px; border-radius: 2px 4px 4px 2px; background: var(--blauw); opacity: .85; vertical-align: middle; min-width: 2px; }
+.wk-bar.grijs { background: #98a2b3; }
+.wk-pct { font-variant-numeric: tabular-nums; color: var(--zacht); font-size: 12px; }
+.wk-uitleg { color: var(--zacht); font-size: 12px; margin: 6px 0 12px; max-width: 900px; }
+.wk-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(154,166,194,.18); color: var(--zacht); margin-left: 6px; text-transform: uppercase; letter-spacing: .4px; }
+.wk-icp li { margin: 4px 0; font-size: 13.5px; }
+.wk-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+.wk-filter button { background: var(--kaart); border: 1px solid var(--rand); color: var(--zacht); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.wk-filter button.aan { color: #fff; background: var(--blauw); border-color: var(--blauw); }
+.wk-filter input { border: 1px solid var(--rand); border-radius: 9px; padding: 5px 10px; font-size: 12.5px; min-width: 200px; margin-left: auto; }
+.wk-bronnen { font-size: 12px; color: var(--zacht); columns: 2 320px; }
+.wk-bronnen div { padding: 2px 0; break-inside: avoid; }
+.wk-wacht { padding: 60px 0; text-align: center; color: var(--zacht); }
+@media (prefers-reduced-motion: reduce) { .flits { animation: none; } }
 </style>
 </head>
 <body>
@@ -163,7 +214,8 @@ button.stil { background: transparent; border: 1px solid var(--rand); color: var
   <button class="knop stil" onclick="uitloggen()">Uitloggen</button>
   <span class="vers" id="vers">laden…</span>
   <nav id="tabs">
-    <button data-tab="overzicht" class="aan">Overzicht</button>
+    <button data-tab="week" class="aan">Week</button>
+    <button data-tab="overzicht">Overzicht</button>
     <button data-tab="klanten">Klanten</button>
     <button data-tab="website">Website</button>
     <button data-tab="marketing">Marketing</button>
@@ -174,7 +226,13 @@ button.stil { background: transparent; border: 1px solid var(--rand); color: var
 
 <main>
   <!-- ─────────────────────────────── OVERZICHT -->
-  <section id="tab-overzicht">
+  <!-- ─────────────────────────────── WEEK -->
+  <section id="tab-week">
+    <div class="wk-live" id="wk-live"><div class="kop"><b><span class="puls"></span>Nu</b><span>laden…</span></div></div>
+    <div id="wk-inhoud"><div class="wk-wacht">De weekcijfers worden berekend (de eerste keer ±1 minuut)…</div></div>
+  </section>
+
+  <section id="tab-overzicht" hidden>
     <div id="attenties"></div>
 
     <h2>Waar het bedrijf staat</h2>
@@ -1277,20 +1335,25 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('aan', b === knop);
   for (const s of document.querySelectorAll('main section')) s.hidden = s.id !== 'tab-' + knop.dataset.tab;
   localStorage.setItem('ov_beheer_tab', knop.dataset.tab);
+  history.replaceState(null, '', '#' + knop.dataset.tab);
 });
 
 function start() {
   el('inlog').style.display = 'none';
   el('scherm').style.display = 'block';
-  const bewaard = localStorage.getItem('ov_beheer_tab');
+  const bewaard = location.hash.slice(1) || localStorage.getItem('ov_beheer_tab') || 'week';
   if (bewaard) {
     const knop = document.querySelector(`#tabs button[data-tab="${bewaard}"]`);
     if (knop) knop.click();
   }
-  haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators();
+  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators();
   // Elke minuut de snelle cijfers, elk kwartier de Google-cijfers. Die laatste
   // hebben server-side toch tien minuten cache en dagquota.
   setInterval(haalKern, 60000);
+  // Het stuurscherm: de levende strook elke halve minuut, de weekcijfers elke minuut
+  // (de server ververst ze zelf op de achtergrond, dus dit is licht).
+  setInterval(() => { if (!document.hidden) haalNu(); }, 30000);
+  setInterval(() => { if (!document.hidden) haalWeek(); }, 60000);
   // Dit is een operationeel scherm: het hoort te tonen wat er nu gebeurt.
   // Twintig seconden is vaak genoeg om een sessie te zien starten en stoppen,
   // en licht genoeg om de hele dag open te kunnen staan.
@@ -1299,6 +1362,236 @@ function start() {
   setInterval(haalHistorie, 300000);
   setInterval(haalWebsite, 900000);
 }
+
+// ═════════════════════════════ WEEK (stuurscherm) ═════════════════════════════
+let WEEK = null, WEEK_OP = 0, NU = null, NU_OP = 0, WEEK_FILTER = 'Betalend', WEEK_ZOEK = '';
+const onb = '<span style="color:var(--zacht)">onbekend</span>';
+const wkGetal = (v, eenheid, dec) => {
+  if (v == null) return null;
+  const t = Number(v).toLocaleString('nl-NL', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+  return eenheid === '€' ? '€ ' + t : eenheid === '%' ? t + '%' : t;
+};
+function spark(reeks, lopend) {
+  const w = 200, h = 38, v = reeks.map(x => x == null ? null : Number(x));
+  const echt = v.filter(x => x != null);
+  if (echt.length < 2) return '';
+  const lo = Math.min(...echt, 0), hi = Math.max(...echt, 1), n = v.length;
+  const X = (i) => 4 + (w - 8) * i / (n - 1), Y = (x) => h - 4 - (h - 10) * (x - lo) / ((hi - lo) || 1);
+  let d = '', pen = false;
+  v.forEach((x, i) => { if (x == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1); pen = true; });
+  const l = v.length - 1, ly = v[l];
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="4" x2="${w - 4}" y1="${Y(0)}" y2="${Y(0)}" stroke="#e4e7ec" stroke-width="1"/>
+    <path d="${d}" fill="none" stroke="var(--blauw)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    ${ly != null ? `<circle cx="${X(l)}" cy="${Y(ly)}" r="3.5" fill="var(--blauw)" stroke="#fff" stroke-width="2"/>` : ''}</svg>`;
+}
+function weekKaart(k) {
+  if (k.waarde == null) {
+    return `<div class="wk-kaart"><div class="label"><span>${veilig(k.label)}</span></div>
+      <div class="cijfer onb">onbekend</div><div class="voet">${veilig(k.reden || 'bron ligt eruit')}</div></div>`;
+  }
+  const d = k.verschil || {};
+  let delta = '<span class="delta">geen vergelijking</span>';
+  if (d.abs != null) {
+    const pijl = d.abs > 0 ? '▲' : d.abs < 0 ? '▼' : '■';
+    const groot = Math.abs(d.pct == null ? 100 : d.pct) >= 10 && Math.abs(d.abs) >= (k.drempel || 1);
+    const beter = (d.abs > 0) === (k.goed === 'op');
+    const kl = !groot || !k.goed || d.abs === 0 ? '' : beter ? 'goed' : 'slecht';
+    const abs = wkGetal(Math.abs(d.abs), k.eenheid === '%' ? '%' : k.eenheid, k.eenheid === '%' ? 1 : 0);
+    delta = `<span class="delta ${kl}">${pijl} ${abs}${d.pct != null && k.eenheid !== '%' ? ` (${d.pct > 0 ? '+' : ''}${d.pct}%)` : ''} <span style="font-weight:500;color:var(--zacht)">t.o.v. week ervoor</span></span>`;
+  }
+  const lopend = k.lopend != null ? `deze week tot nu: ${wkGetal(k.lopend, k.eenheid, k.eenheid === '%' ? 1 : 0)}` : '';
+  return `<div class="wk-kaart"><div class="label"><span>${veilig(k.label)}</span>${k.schatting ? '<span class="wk-tag" title="Huidige prijzen, kortingen genegeerd">schatting</span>' : ''}</div>
+    <div class="cijfer">${k.tekst}</div>${delta}${spark(k.reeks, k.lopend)}
+    <div class="voet">vorige volle week · ${lopend}</div></div>`;
+}
+function wkRij(naam, reeks, o) {
+  o = o || {};
+  const echt = reeks.filter(x => x != null).map(Number), top = Math.max(...echt, 1);
+  // nieuwste week links: het eerste dat je ziet is hoe het nu gaat
+  const cellen = reeks.map((x, i) => ({ x, i })).reverse().map(({ x, i }) => {
+    const lopend = i === reeks.length - 1, t = x == null ? '—' : wkGetal(x, o.eenheid, o.dec);
+    const sh = x == null ? '' : ` style="background:rgba(37,99,235,${(0.05 + 0.16 * Number(x) / top).toFixed(2)})"`;
+    return `<td class="num ${x == null ? 'onb' : ''} ${lopend ? 'lopend' : ''}"${o.zonderKleur ? '' : sh}>${t}</td>`;
+  }).join('');
+  return `<tr><td class="rijnaam">${veilig(naam)}${o.tag ? `<span class="wk-tag">${veilig(o.tag)}</span>` : ''}</td>${cellen}</tr>`;
+}
+function wkGroep(t, n) { return `<tr><td class="groep" colspan="${n + 1}">${veilig(t)}</td></tr>`; }
+const wkZondag = (m) => { const d = new Date(m + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 6); return String(d.getUTCDate()).padStart(2, '0') + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
+function pctVan(a, b) { return b ? Math.round(100 * a / b) : null; }
+
+function toonWeek() {
+  const d = WEEK; if (!d) return;
+  const doel = el('wk-inhoud');
+  if (d.bezig && !d.kaarten) { doel.innerHTML = '<div class="wk-wacht">De weekcijfers worden berekend (de eerste keer ±1 minuut)…<br>Dit scherm laadt vanzelf door.</div>'; return; }
+  const T = d.tabel, weken = d.weken, n = weken.length;
+  const kop = weken.map((w, i) => ({ w, i })).reverse().map(({ w }) => `<th class="num ${w.lopend ? 'lopend' : ''}" title="week vanaf maandag ${w.maandag}">${w.lopend ? 'nu' : w.label}</th>`).join('');
+  const nietOk = Object.entries(d.bronnen || {}).filter(([, v]) => !v.ok);
+  let h = '';
+  h += `<div class="wk-opval">${d.opvallend && d.opvallend.length ? veilig(d.opvallend.join('. ') + '.') : 'Geen grote uitschieters in de afgelopen week.'}</div>`;
+  h += `<div class="wk-meta"><span>Laatste volle week: ${weken[n - 2].label} t/m ${wkZondag(weken[n - 2].maandag)} (ma t/m zo, UTC)</span>
+    <span id="wk-leeftijd"></span>
+    ${nietOk.length ? `<span class="merk m-past_due" title="${veilig(nietOk.map(([k, v]) => k + ': ' + v.reden).join('\n'))}">${nietOk.length} bron(nen) onbekend</span>` : '<span class="merk m-active">alle bronnen bereikbaar</span>'}
+    ${d.fout ? `<span class="merk m-canceled" title="${veilig(d.fout)}">laatste verversing mislukt</span>` : ''}</div>`;
+  h += `<div class="wk-kaarten">${d.kaarten.map(weekKaart).join('')}</div>`;
+
+  // ── tabel
+  const nm = (...r) => r;
+  h += `<h2>Per week, ${n - 1} weken terug</h2><div class="breed"><table class="wk-tabel"><thead><tr><th></th>${kop}</tr></thead><tbody>
+    ${wkGroep('Groei', n)}
+    ${wkRij('Aanmeldingen (incl. proef)', T.signups)}
+    ${wkRij('  waarvan bevestigd', T.bevestigd)}
+    ${wkRij('Nieuwe betalers', T.nieuwe_betalers)}
+    ${wkRij('MRR einde week', T.mrr, { eenheid: '€', tag: 'schatting', zonderKleur: true })}
+    ${wkGroep('Behoud', n)}
+    ${wkRij('Churn (% van betalers)', T.churn_pct, { eenheid: '%', dec: 1, zonderKleur: true })}
+    ${wkRij('Echt weggegaan', T.churn_weg)}
+    ${wkRij('Opzegging gevraagd', T.opzeggingen)}
+    ${wkRij('Actieve klanten', T.actief)}
+    ${wkRij('  waarvan betalend', T.actief_betalend)}
+    ${wkGroep('Acquisitie (koude mail)', n)}
+    ${wkRij('Nieuwe leads benaderd', T.leads_benaderd)}
+    ${wkRij('Leads toegevoegd aan pool', T.leads_toegevoegd)}
+    ${wkRij('Mails verstuurd', T.mails)}
+    ${wkRij('Antwoorden', T.antwoorden)}
+    ${wkRij('  waarvan warm', T.warm)}
+    ${wkGroep('Kwaliteit', n)}
+    ${wkRij('Supportmeldingen', T.support, { tag: d.support_sinds ? 'sinds ' + d.support_sinds.slice(5).split('-').reverse().join('-') : '' })}
+    </tbody></table></div>`;
+
+  // ── functiegebruik
+  const f = d.functies;
+  h += `<h2>Functiegebruik: wat gebruiken klanten echt</h2>`;
+  if (!f) h += `<div class="kaart leeg">Onbekend: ${veilig((d.bronnen['Werk van klanten (jobs)'] || {}).reden || 'bron ligt eruit')}</div>`;
+  else {
+    const fw = f.weken, l = fw[n - 2];
+    const regel = (naam, sl, uitleg) => `<tr><td><b>${naam}</b><div class="uitleg" style="margin:2px 0 0">${uitleg}</div></td>
+      <td class="num"><b>${getal(l[sl])}</b></td><td class="num wk-pct">${l[sl + '_pct'] != null ? l[sl + '_pct'] + '%' : '—'}</td>
+      <td><span class="wk-bar" style="width:${Math.round(1.6 * (l[sl + '_pct'] || 0))}px"></span></td>
+      <td style="width:210px">${spark(fw.slice(0, n - 1).map(x => x[sl]), 0)}</td></tr>`;
+    h += `<div class="wk-uitleg">Laatste volle week, van ${getal(l.actief)} actieve klanten (met een afgerond werk). Alles wat telt komt uit afgeronde opdrachten.</div>
+      <div class="breed"><table><thead><tr><th>Functie</th><th class="num">Klanten</th><th class="num">% actief</th><th></th><th>12 weken</th></tr></thead><tbody>
+      ${regel('Crosslisten', 'crosslisten', 'plaatste een item dat daarmee op 2+ platforms staat')}
+      ${regel('Automatisch delisten', 'auto_delisten', 'delete omdat het item elders verkocht werd ' + (f.gemeten_sinds ? '(gemeten sinds ' + f.gemeten_sinds + ', daarvoor geschat)' : '(nog geschat; meting gaat nu lopen)'))}
+      ${regel('Advertenties verversen', 'refreshen', 'extend of content-refresh afgerond')}
+      ${regel('Herplaatsen', 'relisten', 'plaatsing die een bestaande vervangt')}
+      <tr><td><b>Geen van de drie</b> <span class="wk-tag">risico</span><div class="uitleg" style="margin:2px 0 0">actief, maar zonder crosslisten, auto-delisten of verversen</div></td>
+        <td class="num"><b>${getal(l.geen_van_drie)}</b></td><td class="num wk-pct">${pctVan(l.geen_van_drie, l.actief) ?? '—'}%</td><td></td><td></td></tr>
+      </tbody></table></div>
+      ${f.risico_klanten && f.risico_klanten.length ? `<div class="uitleg" style="margin-top:8px"><b>Actief zonder die functies:</b> ${f.risico_klanten.map(veilig).join(', ')}</div>` : ''}`;
+  }
+
+  // ── kanalen
+  const k = d.kanalen, v = d.verkeer;
+  h += `<h2>Waar klanten vandaan komen</h2>`;
+  if (!k) h += `<div class="kaart leeg">Onbekend: aanmeldingen niet te lezen.</div>`;
+  else {
+    const topA = Math.max(...k.rijen.map(r => r.aanmeldingen), 1);
+    h += `<div class="wk-uitleg"><b>${getal(k.totaal)}</b> aanmeldingen in dit venster, waarvan <b>${getal(k.zonder_opgave)}</b> (${k.zonder_opgave_pct ?? '—'}%) zonder opgave: die verdelen we niet. Herkomst is wat klanten zelf opgaven of een creatorcode.
+      ${k.betaling_bekend ? '' : '<b>Betalend onbekend: Stripe niet bereikbaar.</b>'} Kanalen met minder dan 10 aanmeldingen zijn richting, geen bewijs.</div>
+      <div class="breed"><table><thead><tr><th>Kanaal</th><th colspan="2">Aanmeldingen</th><th class="num">Laatste 4 wkn</th><th class="num">Betalend</th><th class="num">Conversie</th></tr></thead><tbody>
+      ${k.rijen.map(r => `<tr><td>${veilig(r.kanaal)}${r.weinig_data ? '<span class="wk-tag">weinig data</span>' : ''}</td>
+        <td class="num"><b>${getal(r.aanmeldingen)}</b></td><td style="width:140px"><span class="wk-bar ${r.kanaal === 'Geen opgave' ? 'grijs' : ''}" style="width:${Math.round(130 * r.aanmeldingen / topA)}px"></span></td>
+        <td class="num">${getal(r.laatste4)}</td><td class="num">${r.betalend == null ? onb : getal(r.betalend)}</td>
+        <td class="num">${r.conversie_pct == null ? onb : r.conversie_pct + '%'}</td></tr>`).join('')}
+      </tbody></table></div>`;
+    if (k.creators.length) h += `<h2>Creators</h2><div class="breed"><table><thead><tr><th>Creator</th><th>Platform</th><th class="num">Aanmeldingen</th><th class="num">Betalend</th></tr></thead><tbody>
+      ${k.creators.map(c => `<tr><td>${veilig(c.naam)}</td><td>${veilig(c.platform || '—')}</td><td class="num">${getal(c.aanmeldingen)}</td><td class="num">${c.betalend == null ? onb : getal(c.betalend)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  h += `<h2>Verkeer en effectiefste pagina's</h2>`;
+  if (!v) h += `<div class="kaart leeg">Onbekend: ${veilig((d.bronnen['Verkeer (Google Analytics)'] || {}).reden || 'Analytics niet gekoppeld')}. Dit blok vult zichzelf zodra Analytics bereikbaar is (op de server).</div>`;
+  else {
+    const topS = Math.max(...v.kanalen.map(r => r.sessies), 1);
+    h += `<div class="twee"><div class="breed"><table><thead><tr><th>Kanaal (GA4)</th><th colspan="2" class="num">Sessies</th><th class="num">Conversies</th></tr></thead><tbody>
+      ${v.kanalen.map(r => `<tr><td>${veilig(r.kanaal)}</td><td class="num">${getal(r.sessies)}</td><td style="width:110px"><span class="wk-bar" style="width:${Math.round(100 * r.sessies / topS)}px"></span></td><td class="num">${getal(r.conversies)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="breed"><table><thead><tr><th>Beste instappagina</th><th class="num">Sessies</th><th class="num">Conversies</th><th class="num">Betrokken</th></tr></thead><tbody>
+      ${v.paginas.map(r => `<tr><td style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${veilig(r.pagina)}</td><td class="num">${getal(r.sessies)}</td><td class="num">${getal(r.conversies)}</td><td class="num">${r.betrokken_pct}%</td></tr>`).join('')}</tbody></table></div></div>`;
+  }
+
+  // ── opzeggingen
+  if (d.opzegredenen) {
+    const topR = Math.max(...d.opzegredenen.map(r => r.aantal), 1);
+    const naam = { too_expensive: 'Te duur', low_quality: 'Werkt niet goed genoeg', missing_features: 'Mist iets', unused: 'Weinig gebruikt', switched_service: 'Ander programma', other: 'Anders', onbekend: 'Reden onbekend (voor 14-12 niet bewaard)' };
+    h += `<h2>Waarom klanten opzeggen</h2><div class="breed"><table><tbody>${d.opzegredenen.length ? d.opzegredenen.map(r =>
+      `<tr><td>${veilig(naam[r.reden] || r.reden)}</td><td class="num"><b>${r.aantal}</b></td><td style="width:200px"><span class="wk-bar ${r.reden === 'onbekend' ? 'grijs' : ''}" style="width:${Math.round(180 * r.aantal / topR)}px"></span></td></tr>`).join('')
+      : '<tr><td class="leeg">Geen opzeggingen in dit venster.</td></tr>'}</tbody></table></div>`;
+  }
+
+  // ── ideaal klantprofiel
+  const p = d.klantprofielen;
+  h += `<h2>Ideaal klantprofiel: wie betaalt, wie niet</h2>`;
+  if (!p) h += `<div class="kaart leeg">Onbekend: ${veilig((d.bronnen['Klantprofielen'] || {}).reden || 'bron ligt eruit')}</div>`;
+  else {
+    h += `<div class="wk-uitleg">${Object.entries(p.groepen).map(([g, a]) => `<b>${a}</b> ${veilig(g.toLowerCase())}`).join(' · ')}. Per segment: hoeveel van de klanten betalen nu. Segmenten onder de 5 klanten zijn te klein om iets uit af te leiden. <b>Waarom iemand betaalt</b> staat nergens in de data: de kolom 'Waarom (afgeleid)' is een inschatting uit gebruik (en de opzegreden bij vertrekkers), niet iets wat de klant zei. Alleen vragen aan de klant geeft het echte antwoord.</div>
+      ${p.icp.samenvatting.length ? `<ul class="wk-icp">${p.icp.samenvatting.map(s => `<li>${veilig(s)}</li>`).join('')}</ul>` : ''}
+      <div class="twee">${Object.entries(p.icp.dimensies).map(([naam, lijst]) => `<div class="breed"><table><thead><tr><th>${veilig(naam)}</th><th class="num">Klanten</th><th class="num">Betalend</th><th colspan="2">%</th></tr></thead><tbody>
+        ${lijst.slice(0, 9).map(r => `<tr><td>${veilig(r.segment)}${r.weinig_data ? '<span class="wk-tag">klein</span>' : ''}</td><td class="num">${r.klanten}</td><td class="num">${r.betalend}</td>
+          <td class="num wk-pct">${r.pct ?? '—'}%</td><td style="width:90px"><span class="wk-bar ${r.weinig_data ? 'grijs' : ''}" style="width:${Math.round(80 * (r.pct || 0) / 100)}px"></span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
+    const groepen = ['Alle', ...Object.keys(p.groepen)];
+    h += `<h2>Per klant</h2><div class="wk-filter" id="wk-filter">${groepen.map(g => `<button data-g="${veilig(g)}" class="${g === WEEK_FILTER ? 'aan' : ''}">${veilig(g)}</button>`).join('')}
+      <input id="wk-zoek" placeholder="Zoek op adres, product, land…" value="${veilig(WEEK_ZOEK)}"></div><div class="breed" id="wk-klanten"></div>`;
+  }
+
+  // ── bronnen en noten
+  h += `<h2>Bronnen en kanttekeningen</h2><div class="wk-bronnen">${Object.entries(d.bronnen).map(([k, v]) =>
+    `<div>${v.ok ? '●' : '○'} ${veilig(k)}${v.ok ? '' : ': <span class="af">' + veilig(v.reden || 'onbekend') + '</span>'}</div>`).join('')}</div>
+    <ul class="uitleg" style="margin-top:12px">${d.notities.map(x => `<li>${veilig(x)}</li>`).join('')}</ul>`;
+  doel.innerHTML = h;
+  toonWeekKlanten(); wkTik();
+}
+function toonWeekKlanten() {
+  const doel = el('wk-klanten'); if (!doel || !WEEK || !WEEK.klantprofielen) return;
+  const z = WEEK_ZOEK.toLowerCase();
+  const rijen = WEEK.klantprofielen.klanten.filter(r => (WEEK_FILTER === 'Alle' || r.groep === WEEK_FILTER)
+    && (!z || [r.email, r.producten, r.land, r.ontdekt, r.kanalen.join(' '), r.gebruikt.join(' ')].join(' ').toLowerCase().includes(z)));
+  doel.innerHTML = `<table><thead><tr><th>Klant</th><th>Status</th><th>Verkoopt</th><th>Land</th><th class="num">Artikelen</th><th class="num">Live</th><th>Kanalen</th><th>Ontdekt via</th><th>Gebruikt</th><th>Waarom (afgeleid)</th></tr></thead><tbody>
+    ${rijen.map(r => `<tr><td>${veilig(r.email)}${r.actief ? '' : '<span class="wk-tag" title="Geen afgerond werk in 12 weken">stil</span>'}</td><td>${veilig(r.groep)}${r.plan ? ' · ' + veilig(r.plan) : ''}</td>
+      <td>${veilig(r.producten)}</td><td title="${veilig(r.land_bron)}">${veilig(r.land)}</td><td class="num">${getal(r.items)}</td><td class="num">${getal(r.live)}</td>
+      <td>${r.kanalen.map(veilig).join(', ') || '—'}</td><td title="${veilig(r.ontdekt_bron)}">${veilig(r.ontdekt)}</td><td>${r.gebruikt.map(veilig).join(', ') || '—'}</td><td style="white-space:normal;min-width:200px">${veilig(r.waarom || '—')}</td></tr>`).join('')
+      || '<tr><td class="leeg" colspan="10">Niemand in deze selectie.</td></tr>'}</tbody></table>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#wk-filter button[data-g]'); if (!b) return;
+  WEEK_FILTER = b.dataset.g;
+  for (const x of document.querySelectorAll('#wk-filter button')) x.classList.toggle('aan', x === b);
+  toonWeekKlanten();
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'wk-zoek') { WEEK_ZOEK = e.target.value; toonWeekKlanten(); } });
+
+function toonNu() {
+  const d = NU; if (!d) return;
+  const g = d.geld || {};
+  const cel = (id, l, v, o) => `<div class="cel" id="${id}"><div class="l">${l}</div><div class="v">${v}</div><div class="o">${o || ''}</div></div>`;
+  const vorige = {}; for (const c of document.querySelectorAll('#wk-live .cel .v')) vorige[c.parentNode.id] = c.textContent;
+  el('wk-live').innerHTML = `<div class="kop"><b><span class="puls"></span>Nu</b><span id="nu-leeftijd">zojuist</span></div>
+    ${cel('nu-aanm', 'Aanmeldingen vandaag', getalOfStreep(d.aanmeldingen_vandaag))}
+    ${cel('nu-actief', 'Actieve klanten vandaag', getalOfStreep(d.actief_vandaag))}
+    ${cel('nu-werk', 'Werk afgerond vandaag', getalOfStreep(d.werk_vandaag), d.werk_24u != null ? getal(d.werk_24u) + ' in 24 uur' : '')}
+    ${cel('nu-laatst', 'Laatste afgeronde klus', d.laatste_werk ? geleden(d.laatste_werk) : '—', d.laatste_werk ? 'geleden, om ' + klok(d.laatste_werk) : '')}
+    ${cel('nu-mrr', 'MRR nu (exact)', g.gekoppeld ? euro(g.mrr).replace(',00', '') : 'onbekend', g.gekoppeld ? `${g.betalend} betalend · ${g.proef} in proef` : veilig(g.reden || ''))}
+    <div class="recent">${(d.recent || []).slice(0, 5).map(r => `<div><b>${veilig(r.email)}</b> <span>${veilig(r.bron || 'geen opgave')}</span> <span>${geleden(r.aangemeld)} geleden</span></div>`).join('') || '<div>Nog geen aanmeldingen.</div>'}</div>`;
+  for (const c of document.querySelectorAll('#wk-live .cel')) {
+    const nieuw = c.querySelector('.v').textContent;
+    if (vorige[c.id] != null && vorige[c.id] !== nieuw && c.id !== 'nu-laatst') { c.classList.add('flits'); }
+  }
+  wkTik();
+}
+// Eén tik per seconde houdt de "bijgewerkt"-teksten levend, zonder te laden.
+function wkTik() {
+  const s = (t) => { const x = Math.max(0, Math.round((Date.now() - t) / 1000)); return x < 90 ? x + ' s' : Math.round(x / 60) + ' min'; };
+  const a = el('nu-leeftijd'); if (a && NU_OP) a.textContent = 'bijgewerkt ' + s(NU_OP) + ' geleden';
+  const b = el('wk-leeftijd'); if (b && WEEK_OP) b.textContent = 'cijfers ' + s(WEEK_OP - (WEEK.leeftijd_sec || 0) * 1000) + ' oud' + (WEEK.bezig ? ' · ververst op de achtergrond…' : '');
+}
+setInterval(wkTik, 1000);
+async function haalNu() { try { NU = await vraag('/api/beheer/week/nu'); NU_OP = Date.now(); toonNu(); } catch (e) {} }
+async function haalWeek() {
+  try {
+    const d = await vraag('/api/beheer/week');
+    WEEK = d; WEEK_OP = Date.now(); toonWeek();
+    if (d.bezig && !d.kaarten) setTimeout(haalWeek, 4000);   // eerste keer: snel terugkomen
+  } catch (e) { if (!WEEK) el('wk-inhoud').innerHTML = '<div class="wk-wacht">Kon de weekcijfers niet laden: ' + veilig(e.message) + '</div>'; }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN) { haalNu(); haalWeek(); } });
 
 el('in-wachtwoord').addEventListener('keydown', (e) => { if (e.key === 'Enter') inloggen(); });
 

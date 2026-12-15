@@ -1,6 +1,19 @@
 # Opdracht: weekdashboard (Daniel, 15-12-2026)
 
-Status: NIET gebouwd. Uitgezocht door Claude op 15-12-2026, daarna overgedragen omdat de sessielimiet bijna op was.
+Status: GEBOUWD op 15-12-2026 (Claude, cloudsessie), tab "Week" in `frontend/beheer.html`, `GET /api/beheer/week` en `/api/beheer/week/nu` in `backend/api/beheer.py`, berekening in `backend/services/week_dashboard.py`, tests in `tests/test_week_dashboard.py`.
+
+OPEN (niet opgelost of niet kunnen controleren):
+- Stripe-delen (nieuwe betalers, MRR per week, churn, opzegredenen, betalend per kanaal, land uit Stripe-adres) zijn alleen getest met nagemaakte data; de cloudsessie had geen Stripe-sleutel. Eerste controle op de server: MRR van de laatste week naast `_geld()["mrr"]`, en het Land-veld in de klantlijst.
+- GA4-deel (verkeer per kanaal, beste instappagina's) is niet getest: ga4_property_id ontbrak in de cloud.
+- Leads: de vraag "heeft een lead een datum" is beantwoord: ja. `mail_state` heeft per adres de verzenddata (eerste mail = lead benaderd) en `extra_leads` heeft `toegevoegd`. Beide staan per week op het scherm, met terugwerkende kracht. De Google Sheet is niet gebruikt.
+- Supportmeldingen: bron is `leadgen_opslag/klantfouten_oordelen` (datum per oordeel, sinds 15-11). Weken daarvoor zijn "onbekend". Sinds 7-12 legt de routine veel meer vast, dus een stijging is niet per se meer problemen. De oude mailanalyse (tot 06-09) is niet meegeteld.
+- Proef-naar-betaald conversie is NIET gebouwd zoals bedoeld (nieuwe betalers / proefstarts drie weken eerder, Stripe heeft de proefstarts niet allemaal). In plaats daarvan: conversie per kanaal = aanmeldingen met die herkomst die nu betalen. Cohortconversie per aanmeldweek ontbreekt nog.
+- Herkomst: 77% van de aanmeldingen heeft geen opgave (signup_bron is optioneel). Er wordt niets geraden. Echte herkomst (eerste bezoek/UTM bij aanmelden bewaren) bestaat niet en is een aparte bouwklus.
+- Automatisch delisten: vanaf deze deploy krijgt de delete-job `payload.reden = "elders_verkocht"` (crosslist._enqueue_extension_delete). Daarvoor is het geschat; het scherm zegt vanaf welke datum het gemeten is.
+- "Waarom betaalt hij" staat nergens in de data. De kolom is afgeleid uit gebruik en zo gelabeld. Alleen vragen aan klanten geeft het echte antwoord.
+- Vragen aan Daniel beantwoord: klant in proef telt als aanmelding, apart getoond als betalend (gedaan).
+
+Oorspronkelijke status: NIET gebouwd. Uitgezocht door Claude op 15-12-2026, daarna overgedragen omdat de sessielimiet bijna op was.
 Wie dit oppakt: lees dit bestand, bouw, test tegen echte data, merge naar main (zie CLAUDE.md "Wijzigingen gaan altijd live").
 
 ## Wat Daniel wil

@@ -1,4 +1,5 @@
 # Overdracht: lees dit als eerste
+Aangevuld 15-12-2026 (weekdashboard, cloudsessie): tab "Week" in beheer.html gebouwd (KPI's per week, functiegebruik, kanalen, klantprofielen/ideale klant), `/api/beheer/week` en `/week/nu`. Stripe- en GA4-delen nog niet tegen echte bronnen gezien: controleer op de server (MRR vs `_geld()`). Zie team-notes 15-12 en docs/opdrachten/weekdashboard.md.
 Aangevuld 15-12-2026 (klantronde, ±09:00): niets gerepareerd, niets verstuurd; zie team-notes 15-12. Niet gecontroleerd: blokkadelijst koude mail (script geweigerd door privacycontrole).
 Aangevuld 15-12-2026 (Mieneke): Etsy-punten van 09-12 stonden al live, eerstvolgende plaatsing nakijken; 2dehands 'Zoekertje ook in het Frans' gebouwd als instelling per verkoper (`tweedehands_frans`), extensie 1.0.455 in git en ~/Documents/omnivaleur/dist, [Daniel] uploaden. Zie team-notes 15-12 (later).
 Aangevuld 14-12-2026 (laat): klantonderzoek en concurrentenonderzoek staan op main; Relistly nagelezen (dichtstbijzijnde rivaal). Vergelijkingspagina staat live (akkoord Daniel); Het oude import-bijschrift is op 43 andere pagina's vervangen. Zie team-notes 14-12 laat.
@@ -846,5 +847,5 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Top 20 artikelen en NL-tweelingen hebben een eigen onderwerpbeeld (`frontend/assets/blog/scene/`, live c7b0e8da); niet-passende app-screenshots zijn uit die verkopersgidsen. Details en valkuilen: team-notes 15-12.
 - Later op 15-12: ALLE 254 pagina's hebben nu een onderwerpbeeld met beschrijvende alt (beeld_auto.py voor de rest), plus drie echte hulppagina-schermafbeeldingen. Open (iedereen): nieuwe artikelen krijgen nog de oude titelkaart tot `scripts/beeld_toepassen.py` (lokaal, Chrome) draait; zie team-notes 15-12 (later). Gemini-gratis heeft geen beeldquota.
 
-## Aanvulling 15-12 (weekdashboard, OPEN voor de andere developer)
-- Daniel wil een weekdashboard (sign-ups, nieuwe betalers, MRR, churn, actieve klanten, leads, kanaalconversie, support, opzegredenen, functiegebruik crosslisten/auto-delisten/refreshen), per week en met terugwerkende kracht, als nieuw tabblad "Week" in `frontend/beheer.html`. Niets gebouwd; alle bronnen, definities en valkuilen staan in `docs/opdrachten/weekdashboard.md`. Wie het oppakt: zet je naam in dat bestand en meld het hier.
+## Aanvulling 15-12 (weekdashboard, GEBOUWD)
+- Tab "Week" staat in het beheerscherm (`https://omnivaleur.com/beheer#week`, eerste tab, opent daar standaard). Open punten en wat niet gecontroleerd is: bovenaan `docs/opdrachten/weekdashboard.md`.

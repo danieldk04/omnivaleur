@@ -878,6 +878,98 @@ def groei(user=Depends(get_current_user_full)):
     return _in_cache("groei", uit)
 
 
+# ---------------------------------------------------------------------------
+# Week: het stuurscherm. De berekening duurt tientallen seconden (jobs, Stripe,
+# Analytics), dus nooit in het verzoek zelf. Het eerste verzoek start hem op een
+# achtergronddraad en krijgt {"bezig": true}; daarna blijft het laatste
+# resultaat staan terwijl hij elke tien minuten op de achtergrond ververst (zwaar voor de database, dus niet vaker). Het
+# scherm ziet dus nooit een wachttijd en toont wel hoe oud de cijfers zijn.
+# ---------------------------------------------------------------------------
+import threading
+
+_week = {"data": None, "tijd": 0.0, "bezig": False, "fout": None, "weken": None}
+_week_slot = threading.Lock()
+WEEK_VERVERS_NA = 600
+
+
+def _week_bouwen(weken: int) -> None:
+    from backend.services.week_dashboard import bouw_week
+    try:
+        data = bouw_week(weken)
+        with _week_slot:
+            _week.update(data=data, tijd=time.time(), fout=None, weken=weken)
+    except Exception as e:  # noqa: BLE001
+        logger.exception("Weekdashboard bouwen mislukt")
+        with _week_slot:
+            _week["fout"] = f"{type(e).__name__}: {str(e)[:160]}"
+    finally:
+        with _week_slot:
+            _week["bezig"] = False
+
+
+def _week_starten(weken: int) -> bool:
+    with _week_slot:
+        if _week["bezig"]:
+            return False
+        _week["bezig"] = True
+    threading.Thread(target=_week_bouwen, args=(weken,), daemon=True).start()
+    return True
+
+
+@router.get("/week")
+def week(weken: int = 12, ververs: bool = False, user=Depends(get_current_user_full)):
+    """Alle sturingscijfers per week (zie services/week_dashboard.py)."""
+    _eigenaar(user)
+    weken = max(4, min(weken, 26))
+    leeftijd = time.time() - _week["tijd"] if _week["data"] else None
+    if (_week["data"] is None or weken != _week["weken"] or ververs
+            or (leeftijd is not None and leeftijd > WEEK_VERVERS_NA)):
+        _week_starten(weken)
+    if _week["data"] is None:
+        return {"bezig": True, "fout": _week["fout"]}
+    return {**_week["data"], "bezig": _week["bezig"], "leeftijd_sec": round(time.time() - _week["tijd"]),
+            "fout": _week["fout"]}
+
+
+@router.get("/week/nu")
+def week_nu(user=Depends(get_current_user_full)):
+    """De levende strook bovenaan: wat er vandaag gebeurt. Licht genoeg om elke
+    halve minuut te verversen (30 seconden cache)."""
+    _eigenaar(user)
+    klaar = _uit_cache("week_nu", 30)
+    if klaar:
+        return klaar
+    from backend.services.week_dashboard import _gebruikers, ts_van
+    nu = _nu()
+    vandaag = nu.replace(hour=0, minute=0, second=0, microsecond=0)
+    uit: dict = {"tijd": nu.isoformat()}
+    try:
+        gebruikers = sorted(_gebruikers(), key=lambda u: -(u["aangemeld"] or 0))
+        uit["aanmeldingen_vandaag"] = sum(1 for u in gebruikers if (u["aangemeld"] or 0) >= vandaag.timestamp())
+        uit["recent"] = [{"email": u["email"], "bron": u["bron"], "aangemeld": datetime.fromtimestamp(
+            u["aangemeld"], timezone.utc).isoformat()} for u in gebruikers[:8] if u["aangemeld"]]
+    except Exception as e:  # noqa: BLE001
+        logger.warning("week/nu aanmeldingen: %s", e)
+        uit["aanmeldingen_vandaag"], uit["recent"] = None, []
+    try:
+        db = get_admin_db()
+        def tel(sinds):
+            return execute_with_retry(db.table("jobs").select("id", count="exact").eq("status", "done")
+                                      .gte("done_at", sinds.isoformat()).limit(1)).count
+        uit["werk_vandaag"] = tel(vandaag)
+        uit["werk_24u"] = tel(nu - timedelta(hours=24))
+        rijen = execute_with_retry(db.table("jobs").select("user_id,done_at").eq("status", "done")
+                                   .gte("done_at", vandaag.isoformat()).order("done_at", desc=True).limit(5000)).data or []
+        uit["actief_vandaag"] = len({r["user_id"] for r in rijen if r.get("user_id")})
+        uit["laatste_werk"] = rijen[0]["done_at"] if rijen else None
+    except Exception as e:  # noqa: BLE001
+        logger.warning("week/nu jobs: %s", e)
+        uit["werk_vandaag"] = uit["werk_24u"] = uit["actief_vandaag"] = uit["laatste_werk"] = None
+    geld = _geld()
+    uit["geld"] = geld if geld.get("gekoppeld") else {"gekoppeld": False, "reden": geld.get("reden")}
+    return _in_cache("week_nu", uit)
+
+
 @router.get("/website")
 def website(user=Depends(get_current_user_full)):
     """Bezoekers en zoekverkeer. Tien minuten cache: Google heeft dagquota, en

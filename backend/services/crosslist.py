@@ -3180,6 +3180,9 @@ def _enqueue_extension_delete(db, user_id: str, item_id: str, listing: dict, ite
         "title": _last_listed_title(db, item_id, platform, (item_row or {}).get("title", "")),
         "platform_listing_id": listing.get("platform_listing_id"),
         "platform_listing_url": listing.get("platform_listing_url"),
+        # Markering voor het weekdashboard (15-12-2026): dit is automatisch
+        # delisten omdat het item elders verkocht is, niet een handmatige delete.
+        "reden": "elders_verkocht",
     }
     db.table("jobs").insert({
         "user_id": user_id,
