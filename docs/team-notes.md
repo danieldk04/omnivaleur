@@ -21472,3 +21472,6 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - Valkuil: Cloudflare cachet een 404 op een kaal bestands-URL een paar minuten; vraag een nieuw bestand pas op na de deploy of voeg `?x=1` toe.
 - NIET gedaan: de ±230 andere artikelen (houden hun oude titelkaart en screenshots), nieuwe artikelen uit de blogmachine (pipeline.py maakt nog `hero.py`-kaarten; Railway en GitHub-taak hebben geen Chrome), echte screenshots van andere sites (cookiemuren, privacy van verkopers, auteursrecht).
 - Let op: de alinea in best-time-to-post noemt zondagavond de drukste periode, het beeld volgt de korte samenvatting (weekdagen 18 tot 21, weekend 9 tot 11). Niet gelijkgetrokken.
+
+## 15-12-2026: leadgen aanvullen (Claude, routine)
+- Wachtrij voor 51, na 51: script deed niets (drempel 40). Mailronde van de laatste 24 uur draaide (laatste ronde loopt, 5 van 6 geslaagd), geen gat, geen seintje nodig.
