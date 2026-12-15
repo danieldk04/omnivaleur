@@ -1,5 +1,20 @@
 # Trendonderzoek per run (nieuwste bovenaan)
 
+## 15-12-2026 (later), EN: tempo en stijl gemeten aan 11 reels van vier makers
+Daniels feedback op onze eerste drie 3D-video's (memory, chain, hold): "te langzaam, eendimensionaal, te serieus, steeds dezelfde stem, voelt AI-achtig". Gemeten (yt-dlp zonder inlog, sneden met ffmpeg scene>0.28, woorden met faster-whisper):
+| maker | lengte | sneden | woorden per s | stemmen |
+|---|---|---|---|---|
+| semigenius (3 reels) | 35 tot 47 s | 1 per 1,1 tot 1,4 s | 4,4 tot 5,0 | 1 verteller, wel veel geluidseffecten |
+| buzzirat (2 reels) | 54 tot 64 s | bijna geen echte sneden, de camera beweegt continu | 3,8 tot 4,0 | 1 verteller |
+| agentcinder (3 reels) | 38 tot 42 s | 1 per 2,1 tot 2,7 s | 1,8 tot 2,3 | 3 tot 4 stemmen met gezichten (dialoog) |
+| canwebuildthis (3 reels) | 44 tot 66 s | 1 per 2,7 tot 3,1 s | 2,2 tot 2,3 | 2 stemmen (dialoog) |
+| onze memory, chain, hold | 30 tot 36 s | 1 per ongeveer 2,3 s | ongeveer 2,8 tot 3,0 | 3 tot 4 stemmen |
+Weergaven en likes van Instagram zijn niet uit te lezen zonder inlog (yt-dlp geeft niets); YouTube-zoeken op "shorts" gaf weinig bruikbare treffers. Er is dus geen bewezen link tussen deze cijfers en bereik, alleen een vergelijking van stijlen waarvan Daniel zegt dat ze goed presteren. Webzoeken leverde alleen algemene blogs op; die zijn niet gebruikt.
+**Wat semigenius anders doet (uitgeschreven script van "bag's one pound over", 37 s, 30 beats):** de hele video is één verhaalketting van "dus je ...": elke zin is een nieuwe beat met een nieuw beeld en bijna steeds een nieuwe plek (incheckbalie, bagageband, landingsbaan, carrousel, jurt in Mongolie, boot, verloren-bagagewinkel, grootmoeder die je koopt). Eerste zin is de situatie, eerste halve seconde is al de klacht, beats van 1 tot 1,5 s, elke 4 tot 6 beats een nieuwe wending, het slot herhaalt de eerste zin ("you're one pound over"). Karakters zijn simpel en gelijk, de wereld verandert constant, ondertitels vormen elk beeld. Wij gebruikten een kamer, een camera en lange zinnen.
+**Wat agentcinder anders doet:** echte gezichten, verschillende stemmen en kleding, karakters met een rol (sollicitant, hr, investeerder), snijdt op de wisselende reactie van de ander.
+**Wat buzzirat anders doet:** kleine poppetjes in grote werelden, continue cameraverplaatsing, nieuwe plek per zin, 4 woorden per seconde.
+Conclusie voor de volgende reeks: 4 tot 5 woorden per seconde, een nieuw beeld per 1,2 s, een nieuwe plek per 2 tot 3 s, escalerende "dus je"-keten of dialoog met snelle terugslag, minstens twee verschillende stemmen met eigen toon, elke beat een geluidseffect, de grap hoeft niets met Omnivaleur te maken (promo 0), slot = terugverwijzing. Taal: schoon.
+
 ## 15-12-2026, EN (Daniels voorbeelden, volledig bekeken en uitgeschreven)
 Methode: vier reels en 11 reels van robertmckeaveney gedownload (yt-dlp, zonder inlog), stem met faster-whisper uitgeschreven, beeld bekeken. Alleen de vorm wordt overgenomen.
 
