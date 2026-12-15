@@ -7,6 +7,7 @@ import { useThree } from "@react-three/fiber";
 import { makeChar, Rig, Look, POSES, EXPR } from "./chars";
 import { buildRoom, buildStreet, jacket, parcel, phone, button, bell, note, van, JACKET_COLORS } from "./sets";
 import { Captions } from "../reseller/captions";
+import { buildShop, buildPost, buildWarehouse, buildCall, buildMoon, buildPark, buildChurch } from "./sets2";
 
 type Tr = { t0: number; t1: number; k: string; [k: string]: any };
 type CharSpec = { id: string; voice?: string; look: Look; x: number; z: number; ry: number; set: string; tracks: Tr[] };
@@ -18,12 +19,16 @@ export type PolySpec = { total: number; fps: number; chars: CharSpec[]; props: P
 
 const ease = (x: number) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
-const PLACE: Record<string, number> = { room: 0, street: 60 };
+let PLACE: Record<string, number> = { room: 0, street: 60 };
 
 const makeProp = (p: PropSpec) => {
   const k = p.kind; let o: THREE.Object3D;
   if (k === "jacket") o = jacket(p.color ?? "#2e7d5b"); else if (k === "parcel") o = parcel(p.color); else if (k === "phone") o = phone(); else if (k === "button") o = button();
   else if (k === "bell") o = bell(); else if (k === "note") o = note(); else if (k === "van") o = van();
+  else if (k === "sock") { const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: p.color ?? "#e2453c", roughness: 0.9 }); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 10), m); l.position.y = 0.2; const f = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, 0.22), m); f.position.set(0, 0.04, 0.08); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.06, 10), new THREE.MeshStandardMaterial({ color: "#fff" })); c.position.y = 0.36; g.add(l, f, c); o = g; }
+  else if (k === "umbrella") { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.22, 16), new THREE.MeshStandardMaterial({ color: p.color ?? "#2c5f9e", roughness: 0.7 })); c.position.y = 0.55; const s = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 6), new THREE.MeshStandardMaterial({ color: "#222" })); s.position.y = 0.2; g.add(c, s); o = g; }
+  else if (k === "envelope") { const g = new THREE.Group(); const e = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.02), new THREE.MeshStandardMaterial({ color: "#f6f1e4" })); const f = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.02, 0.025), new THREE.MeshStandardMaterial({ color: "#e2453c" })); f.position.y = 0.04; g.add(e, f); o = g; }
+  else if (k === "ring") { o = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.015, 8, 18), new THREE.MeshStandardMaterial({ color: "#ffd23f", metalness: 0.8, roughness: 0.25 })); }
   else if (k === "ball") { o = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), new THREE.MeshStandardMaterial({ color: p.color ?? "#e2453c", roughness: 0.5 })); }
   else o = new THREE.Group();
   o.traverse((c) => { (c as any).castShadow = true; }); o.scale.setScalar(p.scale ?? 1); return o;
@@ -32,12 +37,13 @@ const makeProp = (p: PropSpec) => {
 class Poly {
   root = new THREE.Group(); rigs: Record<string, Rig> = {}; props: Record<string, THREE.Object3D> = {}; setG: Record<string, THREE.Group> = {};
   constructor(public s: PolySpec) {
-    const room = buildRoom("warm"), street = buildStreet(); this.setG.room = room; this.setG.street = street;
-    room.position.x = PLACE.room; street.position.x = PLACE.street; this.root.add(room, street);
+    PLACE = { ...s.sets };
+    const B: Record<string, () => THREE.Group> = { room: () => buildRoom("warm"), street: buildStreet, shop: buildShop, post: buildPost, warehouse: buildWarehouse, call: buildCall, moon: buildMoon, park: buildPark, church: buildChurch };
+    for (const name of Object.keys(s.sets)) { const g = B[name](); g.position.x = PLACE[name]; this.setG[name] = g; this.root.add(g); }
     for (const [name, g] of Object.entries(this.setG)) {
-      const key = new THREE.DirectionalLight("#fff1d6", name === "street" ? 2.4 : 1.9); key.position.set(PLACE[name] + 4, 7, 6); key.castShadow = true; key.target.position.set(PLACE[name], 0, 0);
+      const out = name === "street" || name === "park" || name === "moon"; const key = new THREE.DirectionalLight(name === "moon" ? "#ffffff" : "#fff1d6", out ? 2.4 : 1.9); key.position.set(PLACE[name] + 4, 7, 6); key.castShadow = true; key.target.position.set(PLACE[name], 0, 0);
       key.shadow.mapSize.set(2048, 2048); const sc = key.shadow.camera as THREE.OrthographicCamera; sc.left = -7; sc.right = 7; sc.top = 7; sc.bottom = -4; sc.near = 1; sc.far = 25; key.shadow.bias = -0.0004;
-      const hemi = new THREE.HemisphereLight("#dfeaff", "#a88a66", name === "street" ? 1.0 : 0.85);
+      const hemi = new THREE.HemisphereLight("#dfeaff", "#a88a66", out ? 1.0 : 0.85);
       const fill = new THREE.PointLight("#ffd9a0", 14, 12); fill.position.set(PLACE[name] - 2.5, 2.6, 3.5);
       g.add(key, key.target, hemi, fill);
     }
@@ -51,14 +57,15 @@ class Poly {
     for (const [n, g] of Object.entries(this.setG)) g.visible = n === set;
     // characters
     for (const c of s.chars) {
-      const r = this.rigs[c.id], off = PLACE[c.set] ?? 0;
-      r.root.visible = c.set === set;
-      let x = c.x, z = c.z, ry = c.ry, sc = 1, lift = 0, hop = 0, shake = 0, walk = 0, spin = 0, pose = "idle", expr = "neutral", headYaw = 0, hold = "";
+      const r = this.rigs[c.id]; let cs = c.set, cx = c.x, cz = c.z, cry = c.ry, atT = -1;
+      for (const k of c.tracks) if (k.k === "at" && t >= k.t0) { cs = k.set; cx = k.x; cz = k.z; cry = k.ry; atT = k.t0; }
+      const off = PLACE[cs] ?? 0; r.root.visible = cs === set;
+      let x = cx, z = cz, ry = cry, sc = 1, lift = 0, hop = 0, shake = 0, walk = 0, spin = 0, pose = "idle", expr = "neutral", headYaw = 0, hold = "";
       const trs = [...c.tracks].sort((a, b) => a.t0 - b.t0);
       for (const k of trs) {
         const u = k.t1 > k.t0 ? (t - k.t0) / (k.t1 - k.t0) : (t >= k.t0 ? 1 : 0);
         const inside = t >= k.t0 && t < k.t1;
-        if (k.k === "move" && t >= k.t0) { const e = ease(u); x = lerp(k.x0, k.x1, e); z = lerp(k.z0, k.z1, e); if (inside) { walk = 1; const dx = k.x1 - k.x0, dz = k.z1 - k.z0; if (k.face !== false) ry = Math.atan2(dx, dz); } else if (k.face !== false && k.ryEnd !== undefined) ry = k.ryEnd; }
+        if (k.k === "move" && t >= k.t0 && k.t0 >= atT) { const e = ease(u); x = lerp(k.x0, k.x1, e); z = lerp(k.z0, k.z1, e); if (inside) { walk = 1; const dx = k.x1 - k.x0, dz = k.z1 - k.z0; if (k.face !== false) ry = Math.atan2(dx, dz); } else if (k.face !== false && k.ryEnd !== undefined) ry = k.ryEnd; }
         if (k.k === "turn" && t >= k.t0) ry = lerp(k.a, k.b, ease(u));
         if (k.k === "scale" && t >= k.t0) sc = lerp(k.a, k.b, ease(u)) * (inside && k.wobble ? 1 + 0.03 * Math.sin(t * 40) : 1);
         if (k.k === "lift" && t >= k.t0) lift = lerp(k.a, k.b, ease(u));
@@ -105,7 +112,7 @@ class Poly {
       for (const k of trs) {
         const u = k.t1 > k.t0 ? (t - k.t0) / (k.t1 - k.t0) : (t >= k.t0 ? 1 : 0); const inside = t >= k.t0 && t < k.t1;
         if (k.k === "show" && inside) vis = true;
-        if (k.k === "move" && t >= k.t0) { const e = ease(u); pos = [lerp(k.a[0], k.b[0], e), lerp(k.a[1], k.b[1], e) + (k.arc ?? 0) * Math.sin(Math.min(1, Math.max(0, u)) * Math.PI), lerp(k.a[2], k.b[2], e)]; if (k.spin) rot[2] = u * k.spin; }
+        if (k.k === "move" && t >= k.t0 && k.t0 >= atT) { const e = ease(u); pos = [lerp(k.a[0], k.b[0], e), lerp(k.a[1], k.b[1], e) + (k.arc ?? 0) * Math.sin(Math.min(1, Math.max(0, u)) * Math.PI), lerp(k.a[2], k.b[2], e)]; if (k.spin) rot[2] = u * k.spin; }
         if (k.k === "scale" && t >= k.t0) sc = lerp(k.a, k.b, ease(u));
         if (k.k === "rot" && t >= k.t0) rot = [lerp(k.a[0], k.b[0], ease(u)), lerp(k.a[1], k.b[1], ease(u)), lerp(k.a[2], k.b[2], ease(u))];
         if (k.k === "hold" && inside) hold = k.who;

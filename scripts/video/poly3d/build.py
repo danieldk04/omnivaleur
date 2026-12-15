@@ -10,7 +10,7 @@ for d in (VO, OUT, f'{POLY}/specs'): os.makedirs(d, exist_ok=True)
 KEY = open(os.path.expanduser('~/.omnivaleur/elevenlabs-sleutel.txt')).read().strip()
 FPS, SR = 30, 48000
 VOICES = {'jay': 'TxGEqnHWrfWFTfGW9XjX', 'dex': 'nPczCjzI2devNBz1zQrb', 'buyer1': 'cgSgspJ2msm6clMCkdW9', 'buyer2': 'TX3LPaxmHKxFdv7VOQHJ',
-          'narr': 'JBFqnCBsd6RMkjVDRZzb', 'mail': 'iP95p4xoKVk53GoZ742B', 'mina': 'XrExE9yKIg1WjnnlVkGX'}
+          'narr': 'JBFqnCBsd6RMkjVDRZzb', 'mail': 'iP95p4xoKVk53GoZ742B', 'mina': 'XrExE9yKIg1WjnnlVkGX', 'robot': 'iP95p4xoKVk53GoZ742B', 'goose': 'IKne3meq5aSn9XLyUdCD'}
 
 def tts(who, text):
     h = hashlib.sha1((VOICES[who] + text).encode()).hexdigest()[:16]; p = f'{VO}/{h}.json'
@@ -19,11 +19,12 @@ def tts(who, text):
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICES[who]}/with-timestamps?output_format=mp3_44100_128', data=body, headers={'xi-api-key': KEY, 'content-type': 'application/json'})
     r = json.loads(urllib.request.urlopen(req, timeout=180).read()); json.dump(r, open(p, 'w')); return r
 
-def decode(r, tempo):
+def decode(r, tempo, robot=False):
     tmp = f'{VO}/_t.mp3'; open(tmp, 'wb').write(base64.b64decode(r['audio_base64']))
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', tmp, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, dtype=np.float32)
     nz = np.where(np.abs(x) > .01)[0]; lo = max(0, nz[0] - int(.03 * SR)); hi = min(len(x), nz[-1] + int(.1 * SR)); x = x[lo:hi]; trim = lo / SR
     if tempo != 1.0: x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={tempo}', '-f', 'f32le', '-'], input=x.tobytes(), capture_output=True, check=True).stdout, dtype=np.float32)
+    if robot: x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'aecho=0.8:0.7:8:0.6,tremolo=f=40:d=0.5,highpass=f=300', '-f', 'f32le', '-'], input=x.tobytes(), capture_output=True, check=True).stdout, dtype=np.float32)
     al = r['alignment']; words = []; cur = ''; s0 = 0; pe = 0; intag = False
     for c, s, e in zip(al['characters'], al['character_start_times_seconds'], al['character_end_times_seconds']):
         if c == '[': intag = True; continue
@@ -43,7 +44,7 @@ def envelope(x):
     return [round(float(v), 2) for v in e]
 
 class S:  # spec builder voor de regisseur
-    def __init__(s): s.chars = []; s.props = []; s.shots = []; s.sfx = []; s.hook = None; s.end = None; s.texts = []; s.bg = {'room': '#cdbfa6', 'street': '#bfe0f5'}
+    def __init__(s): s.chars = []; s.props = []; s.shots = []; s.sfx = []; s.hook = None; s.end = None; s.texts = []; s.bg = {'room': '#cdbfa6', 'street': '#bfe0f5', 'shop': '#cdbfa6', 'post': '#cdbfa6', 'warehouse': '#9a9ea4', 'call': '#cdbfa6', 'moon': '#05060f', 'park': '#bfe0f5', 'church': '#cdbfa6'}
     def char(s, id, look, x, z, ry, set='room', voice=None): s.chars.append(dict(id=id, look=look, x=x, z=z, ry=ry, set=set, tracks=[], **({'voice': voice} if voice else {}))); return id
     def text(s, t, a, b, **kw): s.texts.append(dict(text=t, s=round(a, 3), e=round(b, 3), **kw))
     def prop(s, id, kind, pos, set='room', color=None, scale=1): s.props.append(dict(id=id, kind=kind, color=color, pos=list(pos), scale=scale, set=set, tracks=[])); return id
@@ -54,6 +55,7 @@ class S:  # spec builder voor de regisseur
     def shot(s, a, b, set, frm, to=None, shake=None): s.shots.append(dict(a=round(a, 3), b=round(b, 3), set=set, **{'from': frm}, **({'to': to} if to else {}), **({'shake': shake} if shake else {})))
     def fx(s, t, kind, g=1.0): s.sfx.append((round(t, 3), kind, g))
 
+OFFS = {'room': 0, 'street': 60, 'shop': 120, 'post': 180, 'warehouse': 240, 'call': 300, 'moon': 360, 'park': 420, 'church': 480}
 def cam(pos, look, fov): return dict(pos=list(pos), look=list(look), fov=fov)
 
 # ---- geluid ----
@@ -93,7 +95,21 @@ def s_tada():
     for i, f in enumerate([523.25, 659.25, 783.99, 1046.5]):
         t = np.arange(int(0.6 * SR)) / SR; y = np.sin(2 * np.pi * f * t) * np.exp(-t * 4) * 0.3; o = int(i * 0.09 * SR); out[o:o + len(y)] += y[:len(out) - o]
     return out
-SFX = {'whoosh': (s_whoosh, 0.5), 'pop': (s_pop, 0.5), 'bigpop': (s_bigpop, 0.8), 'thud': (s_thud, 0.7), 'ding': (s_ding, 0.5), 'doorbell': (s_doorbell, 0.7), 'boing': (s_boing, 0.6),
+def s_honk():
+    t = np.arange(int(0.5 * SR)) / SR; return (np.sign(np.sin(2 * np.pi * 330 * t)) + np.sign(np.sin(2 * np.pi * 415 * t))) * 0.18 * np.minimum(1, (0.5 - t) / 0.05)
+def s_crash():
+    t = np.arange(int(0.9 * SR)) / SR; return _bp(rng.normal(0, 1, len(t)), 300, 6000) * np.exp(-t * 6) * 0.9 + np.sin(2 * np.pi * 70 * t) * np.exp(-t * 10) * 0.6
+def s_cash():
+    t = np.arange(int(0.8 * SR)) / SR; return (np.sin(2 * np.pi * 2093 * t) + 0.7 * np.sin(2 * np.pi * 3136 * t)) * np.exp(-t * 6) * 0.3 * (1 + (t > 0.12))
+def s_splash():
+    t = np.arange(int(0.7 * SR)) / SR; return _bp(rng.normal(0, 1, len(t)), 500, 4500) * np.exp(-t * 6) * 0.7
+def s_scream():
+    t = np.arange(int(1.0 * SR)) / SR; f = 600 + 500 * np.sin(2 * np.pi * 6 * t) * (t < 0.8) + 400 * t; return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.5) * 0.3
+def s_beep():
+    t = np.arange(int(0.18 * SR)) / SR; return np.sin(2 * np.pi * 1000 * t) * 0.3 * np.minimum(1, (0.18 - t) / 0.02)
+def s_rimshot():
+    return np.concatenate([s_tick() * 2, np.zeros(int(0.12 * SR)), s_thud()[:int(0.25 * SR)] * 0.6, np.zeros(int(0.1 * SR)), s_ding()[:int(0.4 * SR)]])
+SFX = {'honk': (s_honk, 0.6), 'crash': (s_crash, 0.7), 'cash': (s_cash, 0.6), 'splash': (s_splash, 0.6), 'scream': (s_scream, 0.5), 'beep': (s_beep, 0.6), 'rimshot': (s_rimshot, 0.6), 'whoosh': (s_whoosh, 0.5), 'pop': (s_pop, 0.5), 'bigpop': (s_bigpop, 0.8), 'thud': (s_thud, 0.7), 'ding': (s_ding, 0.5), 'doorbell': (s_doorbell, 0.7), 'boing': (s_boing, 0.6),
        'inflate': (s_inflate, 0.7), 'deflate': (s_deflate, 0.6), 'buzz': (s_buzz, 0.6), 'sting': (s_sting, 0.6), 'tick': (s_tick, 0.5), 'step': (s_step, 0.5), 'tada': (s_tada, 0.6)}
 
 def run(name, tempo=1.06, music='mixkit-801-acoustic.mp3', mstart=0, mgain=0.5, tts_on=True):
@@ -102,14 +118,14 @@ def run(name, tempo=1.06, music='mixkit-801-acoustic.mp3', mstart=0, mgain=0.5, 
     for b in beats:
         if 'pause' in b: t += b['pause']; L.append(None); continue
         t += b.get('pre', 0)
-        r = tts(b['who'], b['text']); x, w = decode(r, b.get('tempo', tempo)); dur = len(x) / SR
-        env = envelope(x); L.append(NS(who=b['who'], s=round(t, 3), e=round(t + dur, 3), env=env, text=b['text']))
+        r = tts(b['who'], b['text']); x, w = decode(r, b.get('tempo', V.get('tempo', tempo)), b['who'] == 'robot'); dur = len(x) / SR
+        env = envelope(x); L.append(NS(who=b['who'], s=round(t, 3), e=round(t + dur, 3), env=env, text=b['text'], b=b))
         chunks.append((t, x)); words += [{'w': a, 's': round(t + s0, 3), 'e': round(t + e0, 3), 'who': b['who']} for a, s0, e0 in w]
-        t += dur + b.get('gap', 0.16)
+        t += dur + b.get('gap', V.get('gap', 0.16))
     total = t + V.get('tail', 1.4)
-    sp = S(); V['director'](L, sp, total)
+    sp = S(); V['director'](L, sp, total) if 'director' in V else __import__('dsl').auto(V, L, sp, total)
     lines = [dict(who=l.who, s=l.s, e=l.e, env=l.env) for l in L if l]
-    spec = dict(total=int(round(total * FPS)), fps=FPS, chars=sp.chars, props=sp.props, shots=sp.shots, lines=lines, bg=sp.bg, sets={'room': 0, 'street': 60})
+    spec = dict(total=int(round(total * FPS)), fps=FPS, chars=sp.chars, props=sp.props, shots=sp.shots, lines=lines, bg=sp.bg, sets={n: OFFS[n] for n in sorted(({x['set'] for x in sp.shots} | {c['set'] for c in sp.chars} | {p['set'] for p in sp.props} | {k['set'] for c in sp.chars for k in c['tracks'] if k['k'] == 'at'}) - {'void'})})
     if sp.hook: spec['hook'] = sp.hook
     if sp.end: spec['end'] = sp.end
     if sp.texts: spec['texts'] = sp.texts

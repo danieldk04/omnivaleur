@@ -195,3 +195,6 @@ VIDEOS['hold'] = dict(director=v3, beats=[
     dict(who='jay', text="[screaming] I SAID THIRTY!", gap=1.3),
     dict(who='mail', text="[relieved, exhaling] Oh, thank goodness.", gap=0.1),
 ], tail=1.4)
+
+import videos2
+VIDEOS.update(videos2.VIDEOS)
