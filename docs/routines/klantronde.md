@@ -36,6 +36,8 @@ Houd per klant één regel bij (wat speelde, gerepareerd, bericht ja/nee) en ga 
 7. **Deco & Stones (t/m 17-12-2026):** [bewaking-deco-stones.md](bewaking-deco-stones.md), stap 2 t/m 4.
 8. **Antwoorden** (pas nu, na alle reparaties en metingen).
 9. **Overdracht:** [kennisoverdracht.md](kennisoverdracht.md), alle stappen.
+9b. **Onderwerpbeelden (sinds 15-12-2026):** `python3.13 scripts/beeld_dagelijks.py`. Doet niets als alle pagina's al een
+    beeld hebben; anders rendert, pusht, wacht op de deploy en zet de database om. Meld in het rapport hoeveel pagina's.
 10. **Rapport** en slot vrijgeven: `klantfouten.py ronde klaar klantronde "..."`.
 
 ## Antwoorden
