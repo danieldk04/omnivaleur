@@ -845,3 +845,6 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 ## Aanvulling 15-12 (onderwerpbeelden)
 - Top 20 artikelen en NL-tweelingen hebben een eigen onderwerpbeeld (`frontend/assets/blog/scene/`, live c7b0e8da); niet-passende app-screenshots zijn uit die verkopersgidsen. Details en valkuilen: team-notes 15-12.
 - Later op 15-12: ALLE 254 pagina's hebben nu een onderwerpbeeld met beschrijvende alt (beeld_auto.py voor de rest), plus drie echte hulppagina-schermafbeeldingen. Open (iedereen): nieuwe artikelen krijgen nog de oude titelkaart tot `scripts/beeld_toepassen.py` (lokaal, Chrome) draait; zie team-notes 15-12 (later). Gemini-gratis heeft geen beeldquota.
+
+## Aanvulling 15-12 (weekdashboard, OPEN voor de andere developer)
+- Daniel wil een weekdashboard (sign-ups, nieuwe betalers, MRR, churn, actieve klanten, leads, kanaalconversie, support, opzegredenen, functiegebruik crosslisten/auto-delisten/refreshen), per week en met terugwerkende kracht, als nieuw tabblad "Week" in `frontend/beheer.html`. Niets gebouwd; alle bronnen, definities en valkuilen staan in `docs/opdrachten/weekdashboard.md`. Wie het oppakt: zet je naam in dat bestand en meld het hier.
