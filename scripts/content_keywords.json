@@ -1256,6 +1256,56 @@
       "status": "published",
       "priority": 0,
       "opmerking": "14-12-2026 (Daniel: 'Ja, publiceer'). Feiten: backend/content/concurrent_feiten.py."
+    },
+    {
+      "keyword": "how to sell on 2dehands for beginners",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "slug": "how-to-sell-on-2dehands-for-beginners",
+      "status": "published",
+      "nl_slug": "hoe-verkopen-op-2dehands-voor-beginners",
+      "priority": 134
+    },
+    {
+      "keyword": "do you need a business license to sell on Marktplaats and eBay in Belgium",
+      "region": "nl",
+      "pillar": "B",
+      "format": "money_rules",
+      "slug": "do-you-need-a-business-license-to-sell-on-marktplaats-and-ebay-in-belgium",
+      "status": "pending",
+      "nl_slug": "heb-ik-een-bedrijfsvergunning-nodig-om-op-marktplaats-en-ebay-te-verkopen-in-belgi",
+      "priority": 135
+    },
+    {
+      "keyword": "eBay shipping settings for resellers in Europe",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "slug": "ebay-shipping-settings-for-resellers-in-europe",
+      "status": "pending",
+      "nl_slug": "ebay-verzendopties-instellen-voor-verkopers",
+      "priority": 136
+    },
+    {
+      "keyword": "how to create a reselling inventory system that works across platforms",
+      "region": "nl",
+      "pillar": "B",
+      "format": "strategy",
+      "slug": "how-to-create-a-reselling-inventory-system-that-works-across-platforms",
+      "status": "pending",
+      "nl_slug": "hoe-maak-je-een-inventarisatiesysteem-voor-verkopen-op-meerdere-platforms",
+      "priority": 137
+    },
+    {
+      "keyword": "how to crosslist from Etsy to eBay automatically for resellers",
+      "region": "nl",
+      "pillar": "A",
+      "format": "combo",
+      "slug": "how-to-crosslist-from-etsy-to-ebay-automatically-for-resellers",
+      "status": "pending",
+      "nl_slug": "hoe-synchroniseer-je-etsy-naar-ebay-voor-tweedehandsverkopers",
+      "priority": 138
     }
   ],
   "published": [
@@ -2554,6 +2604,16 @@
       "action": "created",
       "url_path": "/vs/omnivaleur-vs-relistly",
       "published_at": "2026-12-14T21:06:04.897520+00:00"
+    },
+    {
+      "keyword": "how to sell on 2dehands for beginners",
+      "slug": "how-to-sell-on-2dehands-for-beginners",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "action": "created",
+      "url_path": "/reseller-tools/how-to-sell-on-2dehands-for-beginners",
+      "published_at": "2026-12-15T04:23:52.833877+00:00"
     }
   ]
 }
