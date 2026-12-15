@@ -112,7 +112,7 @@ class Poly {
       for (const k of trs) {
         const u = k.t1 > k.t0 ? (t - k.t0) / (k.t1 - k.t0) : (t >= k.t0 ? 1 : 0); const inside = t >= k.t0 && t < k.t1;
         if (k.k === "show" && inside) vis = true;
-        if (k.k === "move" && t >= k.t0 && k.t0 >= atT) { const e = ease(u); pos = [lerp(k.a[0], k.b[0], e), lerp(k.a[1], k.b[1], e) + (k.arc ?? 0) * Math.sin(Math.min(1, Math.max(0, u)) * Math.PI), lerp(k.a[2], k.b[2], e)]; if (k.spin) rot[2] = u * k.spin; }
+        if (k.k === "move" && t >= k.t0) { const e = ease(u); pos = [lerp(k.a[0], k.b[0], e), lerp(k.a[1], k.b[1], e) + (k.arc ?? 0) * Math.sin(Math.min(1, Math.max(0, u)) * Math.PI), lerp(k.a[2], k.b[2], e)]; if (k.spin) rot[2] = u * k.spin; }
         if (k.k === "scale" && t >= k.t0) sc = lerp(k.a, k.b, ease(u));
         if (k.k === "rot" && t >= k.t0) rot = [lerp(k.a[0], k.b[0], ease(u)), lerp(k.a[1], k.b[1], ease(u)), lerp(k.a[2], k.b[2], ease(u))];
         if (k.k === "hold" && inside) hold = k.who;

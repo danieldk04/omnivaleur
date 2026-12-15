@@ -21500,3 +21500,6 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - Extensie 1.0.455 in git en ~/Documents/omnivaleur/dist; [Daniel] uploaden in de Web Store. Pas daarna werkt het bij Mieneke, en zij moet de instelling zelf aanzetten (Voorkeuren) OF Daniel zet `tweedehands_frans` = "aan" in haar instellingen. NIET gezien: een echte plaatsing met de schakelaar aan (niets geplaatst bij het meten); eerste Franse advertentie van haar nakijken.
 
 - 15-12-2026 (later): `tweedehands_frans` = "aan" gezet bij Mieneke (09e089ec) via instellingen.schrijf, teruggelezen. Werkt pas na extensie 1.0.455 in de Web Store; haar andere instellingen bleven staan (bieden_standaard aan).
+
+## 15-12-2026: humorgids voor social video's
+Daniel vond reeks 2 (sock, monday, goose) zwak en AI-achtig: geen logische verhaallijn, vreemd einde. Humor ontleed aan 11 reels van semigenius, agentcinder, canwebuildthis en buzzirat. Resultaat: `docs/social-video-humor-gids.md` (8 mechanismen, humorpoort, productrollen A/B/C, leerlus) en nieuwe kolommen `humor` en `product_rol` in `docs/social-video-metingen.csv`. Reeks 3 (available, button, double) is naar die gids geschreven en staat ter goedkeuring bij Daniel; niets ingepland. Voor elke volgende video geldt de humorpoort voor het renderen.

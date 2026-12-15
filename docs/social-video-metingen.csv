@@ -1,42 +1,42 @@
-video_id,week,format,hook_type,voice,lengte_s,platform,geplaatst_op,weergaven,gem_kijktijd_s,pct_bekeken,drie_sec_behoud_pct,likes,reacties,bewaard,gedeeld,volgers_erbij,sessies_bio,aanmeldingen,betalend,opmerking,cta,pain,stijl,promo,music
-w46-1,46,SKIT,INZET,chatterbox-man,17.6,,,,,,,,,,,,,,,,,,,,
-w46-2,46,SKIT,PIJN,chatterbox-man,20.2,,,,,,,,,,,,,,,,,,,,
-w46-3,46,SKIT,ABSURD,chatterbox-man,15.6,,,,,,,,,,,,,,,,,,,,
-w46-A,46,STORY,INZET,chatterbox-man-ref,23.9,,,,,,,,,,,,,,,,,,,,
-w46-B,46,DEMO,RESULTAAT,chatterbox-vrouw-ref,20.4,,,,,,,,,,,,,,,,,,,,
-w46-C,46,SKIT,ABSURD,chatterbox-puck-ref,18.9,,,,,,,,,,,,,,,,,,,,
-w47-1,47,MYTHE,BEWERING,chatterbox-man-ref,20.9,,,,,,,,,,,,,,,,,,,,
-w47-2,47,LIJST,GETAL,chatterbox-vrouw-ref,20.4,,,,,,,,,,,,,,,,,,,,
-w47-3,47,ANALOGIE,ABSURD,chatterbox-adam-ref,21.3,,,,,,,,,,,,,,,,,,,,
-w47-4,47,UITLEG,VRAAG,chatterbox-puck-ref,20.3,,,,,,,,,,,,,,,,,,,,
-w47-5,47,VOORNA,INZET,chatterbox-george-ref,21.1,,,,,,,,,,,,,,,,,,,,
-w49-3d-time,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-josh-v3,42.9,tiktok,2026-12-03,0,2.41,5.6,,0,,0,0,,,,,Sam's zondag; via Schedchie; gemeten 05-12; bijgewerkt 08-12,delen,uren kwijt,3d-reseller,1,mixkit-135-lofi
-w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,tiktok,2026-12-02,0,3.88,11.4,,0,,0,0,,,,,bijgewerkt 08-12,merk,overzicht,3d-reseller,1,mixkit-480-chill
-w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,youtube,2026-12-02,1,,,,1,,,,,,,,bijgewerkt 08-12,merk,overzicht,3d-reseller,1,mixkit-480-chill
-w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,instagram,2026-12-02,133,9.7,28.5,,1,,0,0,,,,,"overslaan 39,8% (52 van 130); gemeten 04-12; bijgewerkt 08-12",merk,overzicht,3d-reseller,1,mixkit-480-chill
-w49-3d-time,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-josh-v3,42.9,youtube,2026-12-03,0,,,,0,,,,,,,,Sam's zondag; gemeten 05-12; bijgewerkt 08-12,delen,uren kwijt,3d-reseller,1,mixkit-135-lofi
-w49-3d-time,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-josh-v3,42.9,instagram,2026-12-03,142,9.5,22.1,,1,,0,0,,,,,"Sam's zondag; overslaan 36,4% (51 van 141); gemeten 05-12; bijgewerkt 08-12",delen,uren kwijt,3d-reseller,1,mixkit-135-lofi
-w49-3d-double,49,MINI_DRAMA,INZET,elevenlabs-josh-v3,40.6,tiktok,2026-12-04,0,8.43,20.8,,0,,0,0,,,,,met de hand; gemeten 07-12; bijgewerkt 08-12,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
-w49-3d-double,49,MINI_DRAMA,INZET,elevenlabs-josh-v3,40.6,youtube,2026-12-04,1237,,,,9,,,,,,,,met de hand; gemeten 07-12; bijgewerkt 08-12,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
-w49-3d-double,49,MINI_DRAMA,INZET,elevenlabs-josh-v3,40.6,instagram,2026-12-04,294,14.0,34.5,,4,,1,0,,,,,"via Schedchie; overslaan 36,3%; gemeten 07-12; bijgewerkt 08-12",proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
-w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,46.3,tiktok,2026-12-05,0,0,0.0,,0,,0,0,,,,,via Schedchie; gemeten 07-12; bijgewerkt 08-12,volgen,prijs,3d-reseller,1,mixkit-529-acoustic
-w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,46.3,youtube,2026-12-05,855,,,,12,,,,,,,,via Schedchie; gemeten 07-12; bijgewerkt 08-12,volgen,prijs,3d-reseller,1,mixkit-529-acoustic
-w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,46.3,instagram,2026-12-05,147,13.9,30.0,,0,,0,0,,,,,via Schedchie; overslaan 39%; gemeten 07-12; bijgewerkt 08-12,volgen,prijs,3d-reseller,1,mixkit-529-acoustic
-w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,threads,2026-12-02,0,,,,0,,,0,,,,,bijgewerkt 08-12,merk,overzicht,3d-reseller,1,mixkit-480-chill
-w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,pinterest,2026-12-02,0,,,,,,0,,,,,,bijgewerkt 08-12,merk,overzicht,3d-reseller,1,mixkit-480-chill
-w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,46.3,threads,2026-12-05,7,,,,0,,,0,,,,,bijgewerkt 08-12,volgen,prijs,3d-reseller,1,mixkit-529-acoustic
-w50-3d-jacket,50,MINI_DRAMA,INZET,elevenlabs-josh-v3,32.6,tiktok,2026-12-09,0,,,,0,,,,,,,,met de hand; gemeten 11-12; gemeten 12-12,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
-w50-3d-jacket,50,MINI_DRAMA,INZET,elevenlabs-josh-v3,32.6,youtube,2026-12-09,1147,17,53.2,,4,,,,1,,,,met de hand; gemeten 11-12; gemeten 12-12,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
-w50-3d-jacket,50,MINI_DRAMA,INZET,elevenlabs-josh-v3,32.6,instagram,2026-12-09,315,14.1,,,4,,0,1,,,,,"via Schedchie; overslaan 27,2%; gemeten 11-12; gemeten 12-12",proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk
-w50-3d-lowball,50,STORYTIME,ABSURD,elevenlabs-josh-v3,31.7,tiktok,2026-12-10,0,,,,0,,,,,,,,via Schedchie; gemeten 11-12 (TikTok loopt achter); gemeten 12-12,delen,prijs,3d-reseller,0,mixkit-135-lofi
-w50-3d-lowball,50,STORYTIME,ABSURD,elevenlabs-josh-v3,31.7,youtube,2026-12-10,884,,,,7,,,,,,,,via Schedchie; gemeten 11-12; gemeten 12-12,delen,prijs,3d-reseller,0,mixkit-135-lofi
-w50-3d-lowball,50,STORYTIME,ABSURD,elevenlabs-josh-v3,31.7,instagram,2026-12-10,1174,15.2,,,22,1,1,0,,,,,"via Schedchie; overslaan 31,5%; gemeten 11-12; gemeten 12-12",delen,prijs,3d-reseller,0,mixkit-135-lofi
-w50-3d-photo,50,TIP,VRAAG,elevenlabs-josh-v3,16.5,instagram,2026-12-11,189,9.7,,,1,,0,0,,,,,"via Schedchie; overslaan 27,6%; gemeten 13-12",volgen,fotos,3d-reseller,0,mixkit-529-acoustic
-w50-3d-photo,50,TIP,VRAAG,elevenlabs-josh-v3,16.5,tiktok,2026-12-12,1,4.6,,,0,,,,,,,,met de hand 12-12 ochtend; gemeten 13-12,volgen,fotos,3d-reseller,0,mixkit-529-acoustic
-w50-3d-photo,50,TIP,VRAAG,elevenlabs-josh-v3,16.5,youtube,2026-12-12,1248,,,,12,,,,,,,,met de hand 12-12 ochtend; gemeten 13-12,volgen,fotos,3d-reseller,0,mixkit-529-acoustic
-w50-3d-typing,50,SOM,GETAL,elevenlabs-josh-v3,16.9,instagram,2026-12-12,164,7.9,,,1,,,,,,,,"via Schedchie; overslaan 43,8%; gemeten 14-12; gemeten 15-12",merk,uren kwijt,3d-reseller,1,mixkit-480-chill
-w50-3d-typing,50,SOM,GETAL,elevenlabs-josh-v3,16.9,tiktok,2026-12-12,0,1.8,,,0,,,,,,,,via Schedchie; gemeten 14-12; gemeten 15-12,merk,uren kwijt,3d-reseller,1,mixkit-480-chill
-w50-3d-typing,50,SOM,GETAL,elevenlabs-josh-v3,16.9,youtube,2026-12-12,123,,,,1,,,,,,,,via Schedchie; gemeten 14-12; gemeten 15-12,merk,uren kwijt,3d-reseller,1,mixkit-480-chill
-w50-3d-parcels,50,DAG_UIT_HET_LEVEN,INZET,elevenlabs-josh-v3,29.4,,,,,,,,,,,,,,,niet geplaatst: op 13-12 geannuleerd (cartoonstijl afgewezen),reageren,verzenden,3d-reseller,0,mixkit-1140-funk
-w50-3d-ninety,50,REEKS_HOOFDPERSOON,FEIT,elevenlabs-josh-v3,29.6,,,,,,,,,,,,,,,niet geplaatst: op 13-12 geannuleerd (cartoonstijl afgewezen),delen,overzicht,3d-reseller,1,mixkit-529-acoustic
-w50-3d-profit,50,MINI_DRAMA,INZET,elevenlabs-josh-v3,31.5,,,,,,,,,,,,,,,niet geplaatst: op 13-12 geannuleerd (cartoonstijl afgewezen),proef,prijs,3d-reseller,2,mixkit-135-lofi
+video_id,week,format,hook_type,voice,lengte_s,platform,geplaatst_op,weergaven,gem_kijktijd_s,pct_bekeken,drie_sec_behoud_pct,likes,reacties,bewaard,gedeeld,volgers_erbij,sessies_bio,aanmeldingen,betalend,opmerking,cta,pain,stijl,promo,music,humor,product_rol
+w46-1,46,SKIT,INZET,chatterbox-man,17.6,,,,,,,,,,,,,,,,,,,,,,
+w46-2,46,SKIT,PIJN,chatterbox-man,20.2,,,,,,,,,,,,,,,,,,,,,,
+w46-3,46,SKIT,ABSURD,chatterbox-man,15.6,,,,,,,,,,,,,,,,,,,,,,
+w46-A,46,STORY,INZET,chatterbox-man-ref,23.9,,,,,,,,,,,,,,,,,,,,,,
+w46-B,46,DEMO,RESULTAAT,chatterbox-vrouw-ref,20.4,,,,,,,,,,,,,,,,,,,,,,
+w46-C,46,SKIT,ABSURD,chatterbox-puck-ref,18.9,,,,,,,,,,,,,,,,,,,,,,
+w47-1,47,MYTHE,BEWERING,chatterbox-man-ref,20.9,,,,,,,,,,,,,,,,,,,,,,
+w47-2,47,LIJST,GETAL,chatterbox-vrouw-ref,20.4,,,,,,,,,,,,,,,,,,,,,,
+w47-3,47,ANALOGIE,ABSURD,chatterbox-adam-ref,21.3,,,,,,,,,,,,,,,,,,,,,,
+w47-4,47,UITLEG,VRAAG,chatterbox-puck-ref,20.3,,,,,,,,,,,,,,,,,,,,,,
+w47-5,47,VOORNA,INZET,chatterbox-george-ref,21.1,,,,,,,,,,,,,,,,,,,,,,
+w49-3d-time,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-josh-v3,42.9,tiktok,2026-12-03,0,2.41,5.6,,0,,0,0,,,,,Sam's zondag; via Schedchie; gemeten 05-12; bijgewerkt 08-12,delen,uren kwijt,3d-reseller,1,mixkit-135-lofi,,
+w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,tiktok,2026-12-02,0,3.88,11.4,,0,,0,0,,,,,bijgewerkt 08-12,merk,overzicht,3d-reseller,1,mixkit-480-chill,,
+w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,youtube,2026-12-02,1,,,,1,,,,,,,,bijgewerkt 08-12,merk,overzicht,3d-reseller,1,mixkit-480-chill,,
+w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,instagram,2026-12-02,133,9.7,28.5,,1,,0,0,,,,,"overslaan 39,8% (52 van 130); gemeten 04-12; bijgewerkt 08-12",merk,overzicht,3d-reseller,1,mixkit-480-chill,,
+w49-3d-time,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-josh-v3,42.9,youtube,2026-12-03,0,,,,0,,,,,,,,Sam's zondag; gemeten 05-12; bijgewerkt 08-12,delen,uren kwijt,3d-reseller,1,mixkit-135-lofi,,
+w49-3d-time,49,DAG_UIT_HET_LEVEN,PIJN,elevenlabs-josh-v3,42.9,instagram,2026-12-03,142,9.5,22.1,,1,,0,0,,,,,"Sam's zondag; overslaan 36,4% (51 van 141); gemeten 05-12; bijgewerkt 08-12",delen,uren kwijt,3d-reseller,1,mixkit-135-lofi,,
+w49-3d-double,49,MINI_DRAMA,INZET,elevenlabs-josh-v3,40.6,tiktok,2026-12-04,0,8.43,20.8,,0,,0,0,,,,,met de hand; gemeten 07-12; bijgewerkt 08-12,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk,,
+w49-3d-double,49,MINI_DRAMA,INZET,elevenlabs-josh-v3,40.6,youtube,2026-12-04,1237,,,,9,,,,,,,,met de hand; gemeten 07-12; bijgewerkt 08-12,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk,,
+w49-3d-double,49,MINI_DRAMA,INZET,elevenlabs-josh-v3,40.6,instagram,2026-12-04,294,14.0,34.5,,4,,1,0,,,,,"via Schedchie; overslaan 36,3%; gemeten 07-12; bijgewerkt 08-12",proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk,,
+w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,46.3,tiktok,2026-12-05,0,0,0.0,,0,,0,0,,,,,via Schedchie; gemeten 07-12; bijgewerkt 08-12,volgen,prijs,3d-reseller,1,mixkit-529-acoustic,,
+w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,46.3,youtube,2026-12-05,855,,,,12,,,,,,,,via Schedchie; gemeten 07-12; bijgewerkt 08-12,volgen,prijs,3d-reseller,1,mixkit-529-acoustic,,
+w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,46.3,instagram,2026-12-05,147,13.9,30.0,,0,,0,0,,,,,via Schedchie; overslaan 39%; gemeten 07-12; bijgewerkt 08-12,volgen,prijs,3d-reseller,1,mixkit-529-acoustic,,
+w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,threads,2026-12-02,0,,,,0,,,0,,,,,bijgewerkt 08-12,merk,overzicht,3d-reseller,1,mixkit-480-chill,,
+w49-3d-shelf,49,REEKS_HOOFDPERSOON,VRAAG,elevenlabs-josh-v3,34.0,pinterest,2026-12-02,0,,,,,,0,,,,,,bijgewerkt 08-12,merk,overzicht,3d-reseller,1,mixkit-480-chill,,
+w49-3d-price,49,FEIT_MYTHE,FEIT,elevenlabs-josh-v3,46.3,threads,2026-12-05,7,,,,0,,,0,,,,,bijgewerkt 08-12,volgen,prijs,3d-reseller,1,mixkit-529-acoustic,,
+w50-3d-jacket,50,MINI_DRAMA,INZET,elevenlabs-josh-v3,32.6,tiktok,2026-12-09,0,,,,0,,,,,,,,met de hand; gemeten 11-12; gemeten 12-12,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk,,
+w50-3d-jacket,50,MINI_DRAMA,INZET,elevenlabs-josh-v3,32.6,youtube,2026-12-09,1147,17,53.2,,4,,,,1,,,,met de hand; gemeten 11-12; gemeten 12-12,proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk,,
+w50-3d-jacket,50,MINI_DRAMA,INZET,elevenlabs-josh-v3,32.6,instagram,2026-12-09,315,14.1,,,4,,0,1,,,,,"via Schedchie; overslaan 27,2%; gemeten 11-12; gemeten 12-12",proef,dubbel verkocht,3d-reseller,2,mixkit-1140-funk,,
+w50-3d-lowball,50,STORYTIME,ABSURD,elevenlabs-josh-v3,31.7,tiktok,2026-12-10,0,,,,0,,,,,,,,via Schedchie; gemeten 11-12 (TikTok loopt achter); gemeten 12-12,delen,prijs,3d-reseller,0,mixkit-135-lofi,,
+w50-3d-lowball,50,STORYTIME,ABSURD,elevenlabs-josh-v3,31.7,youtube,2026-12-10,884,,,,7,,,,,,,,via Schedchie; gemeten 11-12; gemeten 12-12,delen,prijs,3d-reseller,0,mixkit-135-lofi,,
+w50-3d-lowball,50,STORYTIME,ABSURD,elevenlabs-josh-v3,31.7,instagram,2026-12-10,1174,15.2,,,22,1,1,0,,,,,"via Schedchie; overslaan 31,5%; gemeten 11-12; gemeten 12-12",delen,prijs,3d-reseller,0,mixkit-135-lofi,,
+w50-3d-photo,50,TIP,VRAAG,elevenlabs-josh-v3,16.5,instagram,2026-12-11,189,9.7,,,1,,0,0,,,,,"via Schedchie; overslaan 27,6%; gemeten 13-12",volgen,fotos,3d-reseller,0,mixkit-529-acoustic,,
+w50-3d-photo,50,TIP,VRAAG,elevenlabs-josh-v3,16.5,tiktok,2026-12-12,1,4.6,,,0,,,,,,,,met de hand 12-12 ochtend; gemeten 13-12,volgen,fotos,3d-reseller,0,mixkit-529-acoustic,,
+w50-3d-photo,50,TIP,VRAAG,elevenlabs-josh-v3,16.5,youtube,2026-12-12,1248,,,,12,,,,,,,,met de hand 12-12 ochtend; gemeten 13-12,volgen,fotos,3d-reseller,0,mixkit-529-acoustic,,
+w50-3d-typing,50,SOM,GETAL,elevenlabs-josh-v3,16.9,instagram,2026-12-12,164,7.9,,,1,,,,,,,,"via Schedchie; overslaan 43,8%; gemeten 14-12; gemeten 15-12",merk,uren kwijt,3d-reseller,1,mixkit-480-chill,,
+w50-3d-typing,50,SOM,GETAL,elevenlabs-josh-v3,16.9,tiktok,2026-12-12,0,1.8,,,0,,,,,,,,via Schedchie; gemeten 14-12; gemeten 15-12,merk,uren kwijt,3d-reseller,1,mixkit-480-chill,,
+w50-3d-typing,50,SOM,GETAL,elevenlabs-josh-v3,16.9,youtube,2026-12-12,123,,,,1,,,,,,,,via Schedchie; gemeten 14-12; gemeten 15-12,merk,uren kwijt,3d-reseller,1,mixkit-480-chill,,
+w50-3d-parcels,50,DAG_UIT_HET_LEVEN,INZET,elevenlabs-josh-v3,29.4,,,,,,,,,,,,,,,niet geplaatst: op 13-12 geannuleerd (cartoonstijl afgewezen),reageren,verzenden,3d-reseller,0,mixkit-1140-funk,,
+w50-3d-ninety,50,REEKS_HOOFDPERSOON,FEIT,elevenlabs-josh-v3,29.6,,,,,,,,,,,,,,,niet geplaatst: op 13-12 geannuleerd (cartoonstijl afgewezen),delen,overzicht,3d-reseller,1,mixkit-529-acoustic,,
+w50-3d-profit,50,MINI_DRAMA,INZET,elevenlabs-josh-v3,31.5,,,,,,,,,,,,,,,niet geplaatst: op 13-12 geannuleerd (cartoonstijl afgewezen),proef,prijs,3d-reseller,2,mixkit-135-lofi,,

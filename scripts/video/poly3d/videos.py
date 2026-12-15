@@ -198,3 +198,5 @@ VIDEOS['hold'] = dict(director=v3, beats=[
 
 import videos2
 VIDEOS.update(videos2.VIDEOS)
+import videos3
+VIDEOS.update(videos3.VIDEOS)
