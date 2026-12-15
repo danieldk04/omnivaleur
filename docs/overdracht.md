@@ -849,3 +849,9 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## Aanvulling 15-12 (weekdashboard, GEBOUWD)
 - Tab "Week" staat in het beheerscherm (`https://omnivaleur.com/beheer#week`, eerste tab, opent daar standaard). Open punten en wat niet gecontroleerd is: bovenaan `docs/opdrachten/weekdashboard.md`.
+
+
+## Weekdashboard, herontwerp en koude-mailsectie (15-12-2026)
+- `/beheer#week`: vragen-gestuurde pagina (linkerkolom met vragen en live-blok, inzichtenlog als zijpaneel). Nieuw: sectie "Wat werkt in de koude mail?" (trechter, wat de data leert, 62 warme leads die op Daniel wachten, wat mensen terugschrijven, aanhef/variant/dag/uur/type lead met zekerheidstoets, leadgrootte en bron). Alleen balken die statistisch standhouden zijn donker.
+- Inzichtenlog: tabel `leadgen_opslag` naam `weekdashboard_inzichten`; `POST /api/beheer/week/inzicht` zet gedaan/negeren. Alleen de serverroute bewaart (`bewaar=True`).
+- Open: Stripe- en GA4-blokken nooit tegen echte data gezien in de cloud (Daniel leverde 15-12 handmatig cijfers: MRR 299,85, 15 betalend; die moeten overeenkomen met het scherm). Activatietrechter (aangemeld>extensie>artikel>plaatsing>betalend) en kosten staan nog niet op het scherm. "Waarom betaalt hij" is alleen af te leiden uit gebruik. Aanhef Je/Jullie hangt samen met leadtype: eerst echte A/B-test.

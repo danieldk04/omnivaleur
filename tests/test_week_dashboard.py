@@ -7,6 +7,7 @@ de weekgrens, de MRR-reconstructie uit Stripe-abonnementen, de churn-formule en
 dat een onbekende bron nooit een nul wordt.
 """
 import sys
+from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -138,3 +139,85 @@ def test_kanalen_noemt_zonder_opgave_en_laat_betalend_onbekend_zonder_stripe():
     k = W.kanalen(gebruikers, {"c1": ts(2026, 12, 9)}, {"a": "c1"}, {}, {}, MAANDAGEN)
     insta = [r for r in k["rijen"] if r["kanaal"] == "Instagram"][0]
     assert insta["betalend"] == 1 and insta["conversie_pct"] == 100.0 and insta["weinig_data"]
+
+
+# ---------------------------------------------------------------------------
+# Inzichtenlog: groeit mee, vervalt, respecteert keuzes van de eigenaar
+# ---------------------------------------------------------------------------
+def _ins(id_="lead-grootte", waarde=4.8, n=100, sterkte="sterk"):
+    return {"id": id_, "kop": "k", "tekst": "t", "stap": "s", "sterkte": sterkte, "bewijs": "b",
+            "horizon": "lang", "thema": "80/20", "metric": {"waarde": waarde, "n": n}}
+
+
+def test_log_nieuw_en_bevestigd_per_dag_niet_per_berekening():
+    d1 = datetime(2026, 12, 15, 9, tzinfo=timezone.utc)
+    log = W.log_bijwerken({}, [_ins()], d1)
+    log = W.log_bijwerken(log, [_ins()], d1.replace(hour=15))               # zelfde dag: niet dubbel
+    log = W.log_bijwerken(log, [_ins(n=140)], datetime(2026, 12, 16, tzinfo=timezone.utc))
+    r = W.log_lijst(log)[0]
+    assert r["keer_bevestigd"] == 2 and r["eerst_gezien"] == "2026-12-15" and r["laatst_gezien"] == "2026-12-16"
+    assert r["n_groei"] == [100, 140]                                     # de steekproef groeide
+    assert [v["n"] for v in r["verloop"]] == [100, 140]
+
+
+def test_log_verloopt_na_veertien_dagen_en_komt_terug():
+    log = W.log_bijwerken({}, [_ins()], datetime(2026, 12, 1, tzinfo=timezone.utc))
+    log = W.log_bijwerken(log, [], datetime(2026, 12, 10, tzinfo=timezone.utc))
+    assert log["lead-grootte"]["status"] == "actief"                      # nog geen 14 dagen
+    log = W.log_bijwerken(log, [], datetime(2026, 12, 16, tzinfo=timezone.utc))
+    assert log["lead-grootte"]["status"] == "vervallen"
+    log = W.log_bijwerken(log, [_ins()], datetime(2026, 12, 20, tzinfo=timezone.utc))
+    assert log["lead-grootte"]["status"] == "actief"                      # weer van toepassing
+
+
+def test_log_laat_keuzes_van_de_eigenaar_staan():
+    log = W.log_bijwerken({}, [_ins()], datetime(2026, 12, 1, tzinfo=timezone.utc))
+    log["lead-grootte"]["status"] = "gedaan"
+    log = W.log_bijwerken(log, [], datetime(2027, 1, 30, tzinfo=timezone.utc))
+    assert log["lead-grootte"]["status"] == "gedaan"                      # niet vervallen
+    log = W.log_bijwerken(log, [_ins()], datetime(2027, 1, 31, tzinfo=timezone.utc))
+    assert log["lead-grootte"]["status"] == "gedaan"                      # en niet teruggezet
+
+
+def test_pareto_top_twintig_procent_en_te_kleine_groep():
+    klanten = [{"_uid": f"u{i}", "email": f"u{i}@x.nl", "groep": "Betalend", "ontdekt": "Koude mail",
+                "producten": "Antiek", "items": 10, "verkocht": 0} for i in range(10)]
+    werk = Counter({f"u{i}": w for i, w in enumerate([800, 100, 20, 20, 10, 10, 10, 10, 10, 10])})
+    p = W.pareto(klanten, werk, None)
+    assert p["werk"]["top_n"] == 2 and p["werk"]["aandeel_pct"] == 90 and p["werk"]["n"] == 10
+    assert W.pareto(klanten[:4], Counter({"u0": 5, "u1": 1, "u2": 1, "u3": 1}), None)["werk"] is None   # n < 5
+
+
+def test_koude_mail_onderzoek_telt_alleen_aanmeldingen_na_de_eerste_mail():
+    state = {"a@x.nl": {"verstuurd": [{"op": "2026-12-01T10:00:00", "beurt": "mail1"}]},
+             "b@x.nl": {"verstuurd": [{"op": "2026-12-01T10:00:00", "beurt": "mail1"}]},
+             "c@x.nl": {"verstuurd": [{"op": "2026-12-01T10:00:00", "beurt": "mail1"}]}}
+    pools = {"mp_leads": [{"email": "a@x.nl", "ads": 900, "platform": "MP", "bron": "Google"},
+                          {"email": "b@x.nl", "ads": 20, "platform": "webshop"}]}
+    aang = {"a@x.nl": ts(2026, 12, 5), "b@x.nl": ts(2026, 11, 20)}       # b meldde zich VOOR de mail aan
+    r = W.koude_mail_onderzoek(state, [{"adres": "a@x.nl", "beurt": "mail1", "soort": "warm"}], pools, aang, {"a@x.nl"})
+    assert r["trechter"] == {"benaderd": 3, "reactie": 1, "warm": 1, "aangemeld": 1, "betalend": 1}
+    groot = [x for x in r["per_grootte"] if x["segment"] == "500-1999"][0]
+    assert groot["aangemeld"] == 1 and groot["betalend"] == 1
+    assert r["dagen_tot_aanmelding"] == 3.6          # 1-12 10:00 tot 5-12 00:00
+
+
+def test_verschil_toets_vraagt_genoeg_mails():
+    from backend.services.week_dashboard import verschil_toets, nodig_per_groep
+    assert not verschil_toets(5, 20, 1, 20)["betrouwbaar"]        # te klein
+    assert verschil_toets(220, 1000, 125, 1000)["betrouwbaar"]    # 22% tegen 12,5%
+    assert not verschil_toets(110, 1000, 100, 1000)["betrouwbaar"]  # 11% tegen 10% is ruis
+    assert nodig_per_groep(0.22, 0.125) < nodig_per_groep(0.11, 0.10)
+
+
+def test_wachtrij_en_patronen():
+    from backend.services.week_dashboard import wachtrij_uit_warme_leads, patronen_uit_advies
+    w = wachtrij_uit_warme_leads({"tijd": "2026-12-15", "leads": [
+        {"bal": "jij", "naam": "A", "status": "Video gestuurd, nog nooit opgevolgd", "dagen_stil": 10},
+        {"bal": "jij", "naam": "B", "status": "Doodgelopen", "dagen_stil": 120},
+        {"bal": "klaar", "naam": "C", "status": "Account genomen", "account": True}]})
+    assert w["aan_zet"] == 2 and w["video_nooit_opgevolgd"] == 1 and w["account"] == 1
+    assert w["lijst"][0]["naam"] == "A"
+    assert wachtrij_uit_warme_leads(None) is None
+    p = patronen_uit_advies({"op": "2026-12-14T10:00", "tekst": "PATRONEN\n19 | Heeft al een koppeling | uitleg\nruis"})
+    assert p["patronen"][0]["aantal"] == 19

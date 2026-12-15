@@ -143,57 +143,188 @@ button.stil { background: transparent; border: 1px solid var(--rand); color: var
 .attentie { background: rgba(251,191,36,.09); border: 1px solid rgba(251,191,36,.35);
   border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; }
 .attentie b { color: var(--geel); }
-/* ───────── WEEK: het stuurscherm. Eén accentkleur (blauw), de rest is grijs.
-   Groen/rood alleen bij een verschil dat ertoe doet, altijd met pijl en tekst. */
-.wk-live { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; background: var(--kaart);
-  border: 1px solid var(--rand); border-radius: 14px; overflow: hidden; margin-bottom: 18px; }
-.wk-live .kop { padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
-  border-right: 1px solid var(--rand); min-width: 150px; }
-.wk-live .kop b { font-size: 12px; letter-spacing: .8px; text-transform: uppercase; }
-.wk-live .kop span { font-size: 11px; color: var(--zacht); font-variant-numeric: tabular-nums; }
-.wk-live .cel { padding: 14px 18px; border-right: 1px solid var(--rand); min-width: 128px; flex: 1; }
-.wk-live .cel:last-child { border-right: 0; }
-.wk-live .cel .l { font-size: 11px; color: var(--zacht); font-weight: 600; }
-.wk-live .cel .v { font-size: 22px; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
-.wk-live .cel .o { font-size: 11px; color: var(--zacht); }
-.wk-live .recent { flex: 2 1 280px; font-size: 12px; color: var(--zacht); padding: 10px 18px; }
-.wk-live .recent div { display: flex; gap: 8px; padding: 1px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wk-live .recent b { color: var(--tekst); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
-.flits { animation: flits 1.4s ease-out; }
-@keyframes flits { 0% { background: rgba(37,99,235,.22); } 100% { background: transparent; } }
-.wk-opval { font-size: 17px; font-weight: 700; letter-spacing: -.3px; line-height: 1.4; margin: 4px 0 4px; max-width: 980px; }
-.wk-meta { color: var(--zacht); font-size: 12px; margin-bottom: 16px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-.wk-meta .merk { cursor: help; }
-.wk-kaarten { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-@media (min-width: 1100px) { .wk-kaarten { grid-template-columns: repeat(4, 1fr); } }
-.wk-kaart { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 15px 17px 12px;
-  box-shadow: 0 1px 2px var(--randzacht); display: flex; flex-direction: column; gap: 2px; }
-.wk-kaart .label { color: var(--zacht); font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; }
-.wk-kaart .cijfer { font-size: 32px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.wk-kaart .cijfer.onb { font-size: 18px; color: var(--zacht); letter-spacing: 0; font-weight: 700; padding: 6px 0; }
-.wk-kaart .delta { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--zacht); }
-.wk-kaart .delta.goed { color: var(--groen); } .wk-kaart .delta.slecht { color: var(--rood); }
-.wk-kaart .voet { font-size: 11px; color: var(--zacht); margin-top: 4px; }
-.wk-kaart svg { display: block; margin-top: 8px; width: 100%; height: 38px; overflow: visible; }
-.wk-tabel td, .wk-tabel th { padding: 7px 9px; white-space: nowrap; }
-.wk-tabel th.lopend, .wk-tabel td.lopend { background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(16,24,40,.035) 5px 10px); font-style: italic; }
-.wk-tabel td.groep { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--zacht); font-weight: 700; padding-top: 14px; border-bottom: 1px solid var(--rand); }
-.wk-tabel td.onb { color: var(--zacht); opacity: .7; }
-.wk-tabel td.rijnaam { font-weight: 600; position: sticky; left: 0; background: var(--kaart); }
-.wk-bar { display: inline-block; height: 8px; border-radius: 2px 4px 4px 2px; background: var(--blauw); opacity: .85; vertical-align: middle; min-width: 2px; }
-.wk-bar.grijs { background: #98a2b3; }
-.wk-pct { font-variant-numeric: tabular-nums; color: var(--zacht); font-size: 12px; }
-.wk-uitleg { color: var(--zacht); font-size: 12px; margin: 6px 0 12px; max-width: 900px; }
-.wk-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(154,166,194,.18); color: var(--zacht); margin-left: 6px; text-transform: uppercase; letter-spacing: .4px; }
-.wk-icp li { margin: 4px 0; font-size: 13.5px; }
-.wk-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
-.wk-filter button { background: var(--kaart); border: 1px solid var(--rand); color: var(--zacht); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.wk-filter button.aan { color: #fff; background: var(--blauw); border-color: var(--blauw); }
-.wk-filter input { border: 1px solid var(--rand); border-radius: 9px; padding: 5px 10px; font-size: 12.5px; min-width: 200px; margin-left: auto; }
-.wk-bronnen { font-size: 12px; color: var(--zacht); columns: 2 320px; }
-.wk-bronnen div { padding: 2px 0; break-inside: avoid; }
-.wk-wacht { padding: 60px 0; text-align: center; color: var(--zacht); }
-@media (prefers-reduced-motion: reduce) { .flits { animation: none; } }
+/* ═════════ WEEK: stuurhut. Eén accent (ultramarijn) voor data, koraal alleen voor aandacht. ═════════ */
+@font-face { font-family: 'Bricolage Grotesque'; src: url('/assets/fonts/bricolage.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('/assets/fonts/hanken.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+body.wk-aan { --bg: #edf0ee; --kaart: #fff; --rand: #d3dad6; --tekst: #13201c; --zacht: #5b6964; --blauw: #3340f2;
+  font-family: 'Hanken Grotesk', -apple-system, 'Segoe UI', sans-serif; }
+body.wk-aan header h1, body.wk-aan nav button { font-family: 'Bricolage Grotesque', sans-serif; }
+body.wk-aan main { max-width: none; padding: 0; }
+#tab-week { --papier: #edf0ee; --inkt: #13201c; --zacht: #5b6964; --lijn: #d3dad6; --blauw: #3340f2; --blauw-licht: #c8cdfb;
+  --koraal: #d9472a; --groen: #17805f; font-size: 15px; line-height: 1.55; color: var(--inkt); }
+.wk { display: grid; grid-template-columns: 236px minmax(0, 1000px); gap: 64px; padding: 36px 48px 120px; align-items: start; }
+.wk h1, .wk h2, .wk h3, .wk .groot { font-family: 'Bricolage Grotesque', sans-serif; font-optical-sizing: auto; letter-spacing: -.02em; }
+.wk-rail { position: sticky; top: 108px; display: flex; flex-direction: column; gap: 28px; }
+.wk-rail nav { display: flex; flex-direction: column; gap: 2px; width: auto; }
+.wk-rail nav a { color: var(--zacht); text-decoration: none; font-size: 14.5px; padding: 5px 0 5px 12px; border-left: 2px solid var(--lijn); line-height: 1.35; }
+.wk-rail nav a:hover { color: var(--inkt); }
+.wk-rail nav a.aan { color: var(--inkt); border-left-color: var(--blauw); font-weight: 600; }
+.wk-nu { font-size: 13px; color: var(--zacht); }
+.wk-nu .kop { display: flex; align-items: center; gap: 8px; color: var(--inkt); font-weight: 600; margin-bottom: 8px; }
+.wk-nu dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; }
+.wk-nu dt { margin: 0; } .wk-nu dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--inkt); font-weight: 600; }
+.wk-nu .klein { margin-top: 8px; font-size: 12px; }
+.wk .puls { width: 8px; height: 8px; margin: 0; background: var(--groen); }
+.flits { animation: flits 1.6s ease-out; }
+@keyframes flits { 0% { background: rgba(51,64,242,.22); } 100% { background: transparent; } }
+.wk-knop { font: inherit; font-size: 14px; font-weight: 600; background: var(--inkt); color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; }
+.wk-knop:hover { background: #26362f; }
+.wk-knop b { background: #fff; color: var(--inkt); border-radius: 999px; font-size: 12px; padding: 0 8px; min-width: 22px; text-align: center; }
+.wk :focus-visible { outline: 2px solid var(--blauw); outline-offset: 2px; border-radius: 3px; }
+
+.wk-verhaal { font-size: clamp(26px, 3.1vw, 38px); line-height: 1.22; font-weight: 600; max-width: 26em; margin: 0 0 6px; }
+.wk-verhaal .getal { font-weight: 800; font-variant-numeric: tabular-nums; }
+.wk-verhaal svg { display: inline-block; width: 74px; height: 26px; vertical-align: -3px; margin: 0 2px; overflow: visible; }
+.wk-meta { font-size: 13px; color: var(--zacht); display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 30px; }
+.wk-meta .let { color: var(--koraal); font-weight: 600; }
+.wk-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--inkt); }
+.wk-kpi { padding: 14px 18px 12px 0; margin-right: 18px; border-right: 1px solid var(--lijn); }
+.wk-kpi:last-child { border-right: 0; }
+.wk-kpi .l { font-size: 13px; color: var(--zacht); }
+.wk-kpi .g { font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.wk-kpi .g.onb { font-size: 17px; color: var(--zacht); font-weight: 500; letter-spacing: 0; padding: 12px 0 11px; }
+.wk-kpi .d { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--zacht); }
+.wk-kpi .d.goed { color: var(--groen); font-weight: 600; } .wk-kpi .d.slecht { color: var(--koraal); font-weight: 600; }
+.wk-kpi svg { width: 100%; height: 30px; margin-top: 6px; overflow: visible; display: block; }
+.wk-kpi .v { font-size: 11.5px; color: var(--zacht); margin-top: 2px; }
+
+.wk-sec { padding-top: 88px; scroll-margin-top: 100px; }
+.wk-sec:first-of-type { padding-top: 64px; }
+.wk-sec h2 { text-transform: none; letter-spacing: 0; color: var(--tekst, #13201c); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; font-weight: 600; margin: 0 0 8px; max-width: 24em; }
+.wk-sec .vraag { color: var(--zacht); margin: 0 0 28px; max-width: 60ch; }
+.wk-sec h3 { font-size: 17px; font-weight: 600; margin: 0 0 10px; letter-spacing: -.01em; }
+.wk-twee { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px 48px; }
+.wk-drie { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px 36px; }
+
+/* stappen */
+.wk-stap { display: grid; grid-template-columns: 22px 1fr; gap: 0 12px; padding: 18px 0; border-top: 1px solid var(--lijn); }
+.wk-stap:first-child { border-top: 1px solid var(--inkt); }
+.wk-stap .st { width: 14px; height: 14px; border-radius: 50%; margin-top: 6px; background: var(--blauw); }
+.wk-stap .st.richting { background: transparent; border: 2px solid var(--blauw); }
+.wk-stap .do { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+.wk-stap .waarom { color: var(--inkt); margin-top: 4px; max-width: 62ch; }
+.wk-stap .bew { color: var(--zacht); font-size: 13px; margin-top: 4px; }
+.wk-stap .sterkte { font-size: 12px; color: var(--zacht); margin-left: 8px; font-family: 'Hanken Grotesk', sans-serif; font-weight: 500; letter-spacing: 0; }
+.wk-link { background: none; border: 0; padding: 0; font: inherit; color: var(--blauw); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* staafrijen */
+.wk-rijen { display: grid; gap: 9px; }
+.wk-rij { display: grid; grid-template-columns: minmax(96px, 190px) 1fr auto; gap: 12px; align-items: center; font-size: 14px; }
+.wk-rij .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wk-rij .nm.grijs { color: var(--zacht); }
+.wk-spoor { position: relative; height: 14px; }
+.wk-spoor i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px 5px 5px 2px; background: var(--blauw-licht); min-width: 2px; }
+.wk-spoor i.vol { background: var(--blauw); top: 3px; bottom: 3px; }
+.wk-spoor i.grijs { background: #c3cbc7; }
+.wk-spoor i.klein { background: repeating-linear-gradient(135deg, #c3cbc7 0 3px, #dfe4e1 3px 6px); }
+.wk-rij .w { font-variant-numeric: tabular-nums; font-size: 13.5px; text-align: right; min-width: 64px; }
+.wk-rij .w small { color: var(--zacht); font-size: 12px; }
+.wk-legenda { display: flex; gap: 18px; font-size: 12.5px; color: var(--zacht); margin-bottom: 10px; }
+.wk-legenda i { display: inline-block; width: 12px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--blauw-licht); }
+.wk-legenda i.vol { background: var(--blauw); }
+.wk-noot { font-size: 13px; color: var(--zacht); max-width: 62ch; margin-top: 12px; }
+
+/* profielzin */
+.wk-profiel { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; font-weight: 500; max-width: 34em; margin: 0 0 34px; letter-spacing: -.015em; }
+.wk-profiel b { font-weight: 700; border-bottom: 2px solid var(--blauw-licht); }
+
+/* grafieken */
+.wk-graf { display: block; width: 100%; height: auto; overflow: visible; }
+.wk-graf text { font-family: 'Hanken Grotesk', sans-serif; font-size: 11px; fill: var(--zacht); }
+.wk-graf .as { stroke: var(--lijn); stroke-width: 1; }
+.wk-graf .st { fill: var(--blauw); } .wk-graf .st.lopend { fill: url(#wk-streep); }
+.wk-graf .lijn { fill: none; stroke: var(--blauw); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.wk-graf .pt { fill: var(--blauw); stroke: var(--papier); stroke-width: 2.5; }
+.wk-graf .waarde { fill: var(--inkt); font-weight: 700; font-size: 12px; }
+.wk-graf [data-tip]:hover { opacity: .75; }
+#wk-tip { position: fixed; z-index: 60; pointer-events: none; background: var(--inkt); color: #fff; font-size: 12.5px; padding: 5px 9px; border-radius: 6px; opacity: 0; transition: opacity .08s; white-space: nowrap; }
+
+/* functies */
+.wk-matrix { width: 100%; border-collapse: collapse; font-size: 14px; }
+.wk-matrix th { font-weight: 500; color: var(--zacht); font-size: 12.5px; text-align: center; padding: 6px 6px; vertical-align: bottom; }
+.wk-matrix th:first-child { text-align: left; }
+.wk-matrix td { padding: 8px 6px; border-top: 1px solid var(--lijn); text-align: center; }
+.wk-matrix td:first-child { text-align: left; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wk-matrix .pt { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--blauw); }
+.wk-matrix .pt.uit { background: transparent; border: 1.5px solid var(--lijn); }
+.wk-matrix .sub { color: var(--zacht); font-size: 12px; display: block; }
+.wk-matrix tr.stil td:first-child { color: var(--koraal); }
+.wk-warm td { font-variant-numeric: tabular-nums; }
+.wk-heat { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* trechter */
+.wk-trechter { display: grid; gap: 7px; margin: 6px 0 4px; }
+.wk-tr { display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: center; font-size: 14px; }
+.wk-tr .bar { height: 22px; background: var(--blauw); border-radius: 2px 6px 6px 2px; min-width: 3px; position: relative; }
+.wk-tr .bar span { position: absolute; left: calc(100% + 8px); top: 1px; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.wk-tr .bar span small { font-weight: 400; color: var(--zacht); }
+.wk-tab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.wk-tab th { text-align: right; font-weight: 500; color: var(--zacht); font-size: 12.5px; padding: 4px 6px 6px; }
+.wk-tab th:first-child, .wk-tab td:first-child { text-align: left; }
+.wk-tab td { text-align: right; padding: 7px 6px; border-top: 1px solid var(--lijn); font-variant-numeric: tabular-nums; }
+.wk-tab tr.top td { font-weight: 700; }
+.wk-tab .n { color: var(--zacht); }
+
+/* 80/20 */
+.wk-par { display: grid; gap: 22px; }
+.wk-par .rij .t { font-size: 15px; margin-bottom: 6px; }
+.wk-par .balk2 { display: flex; height: 22px; border-radius: 3px; overflow: hidden; gap: 2px; }
+.wk-par .balk2 i { display: block; background: var(--blauw); } .wk-par .balk2 i.rest { background: #c3cbc7; }
+.wk-par .balk2 + div { font-size: 12.5px; color: var(--zacht); margin-top: 4px; }
+
+/* uitklappers */
+.wk-details { border-top: 1px solid var(--lijn); margin-top: 0; }
+.wk-details:first-of-type { border-top: 1px solid var(--inkt); margin-top: 28px; }
+.wk-details summary { cursor: pointer; padding: 15px 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; }
+.wk-details summary::-webkit-details-marker { display: none; }
+.wk-details summary::after { content: '+'; color: var(--zacht); font-weight: 400; }
+.wk-details[open] summary::after { content: '–'; }
+.wk-details .in { padding: 0 0 22px; overflow-x: auto; }
+.wk-tabel2 { border-collapse: collapse; font-size: 13.5px; white-space: nowrap; }
+.wk-tabel2 th, .wk-tabel2 td { padding: 6px 12px; text-align: right; border-top: 1px solid var(--lijn); font-variant-numeric: tabular-nums; }
+.wk-tabel2 th:first-child, .wk-tabel2 td:first-child { text-align: left; position: sticky; left: 0; background: var(--papier); }
+.wk-tabel2 th { font-weight: 500; color: var(--zacht); border-top: 0; }
+.wk-tabel2 td.onb { color: var(--zacht); }
+.wk-klanten { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+.wk-klanten th { text-align: left; font-weight: 500; color: var(--zacht); padding: 6px 10px; }
+.wk-klanten td { padding: 8px 10px; border-top: 1px solid var(--lijn); vertical-align: top; }
+.wk-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.wk-filter button { font: inherit; font-size: 13px; background: transparent; border: 1px solid var(--lijn); border-radius: 999px; padding: 3px 12px; cursor: pointer; color: var(--zacht); }
+.wk-filter button.aan { background: var(--inkt); color: #fff; border-color: var(--inkt); }
+.wk-filter input { font: inherit; font-size: 13px; border: 1px solid var(--lijn); background: #fff; border-radius: 8px; padding: 4px 10px; margin-left: auto; min-width: 220px; }
+
+/* inzichtenpaneel */
+#wk-paneel { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+#wk-paneel .scherm { position: absolute; inset: 0; background: rgba(19,32,28,.35); opacity: 0; transition: opacity .2s; }
+#wk-paneel .blad { position: absolute; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: #f8faf8; border-left: 1px solid var(--lijn);
+  transform: translateX(100%); transition: transform .26s cubic-bezier(.2,.8,.2,1); overflow-y: auto; padding: 26px 28px 60px; }
+#wk-paneel.open { pointer-events: auto; } #wk-paneel.open .scherm { opacity: 1; } #wk-paneel.open .blad { transform: none; }
+#wk-paneel h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; margin: 0 0 4px; letter-spacing: -.02em; }
+#wk-paneel .sub { color: var(--zacht); font-size: 13.5px; margin: 0 0 18px; max-width: 44ch; }
+#wk-paneel .sluit { position: absolute; top: 18px; right: 20px; background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; color: var(--zacht); }
+.wk-tabs { display: flex; gap: 4px; margin-bottom: 8px; border-bottom: 1px solid var(--lijn); }
+.wk-tabs button { font: inherit; font-size: 14px; font-weight: 600; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 10px; color: var(--zacht); cursor: pointer; margin-bottom: -1px; }
+.wk-tabs button.aan { color: var(--inkt); border-bottom-color: var(--blauw); }
+.wk-ins { padding: 16px 0; border-bottom: 1px solid var(--lijn); }
+.wk-ins .k { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
+.wk-ins p { margin: 4px 0 0; font-size: 14px; }
+.wk-ins .stap { font-weight: 600; }
+.wk-ins .hist { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--zacht); margin-top: 8px; align-items: center; }
+.wk-ins .hist svg { width: 70px; height: 20px; overflow: visible; }
+.wk-ins .acties { display: flex; gap: 14px; margin-top: 10px; font-size: 13px; }
+.wk-ins.af { opacity: .62; }
+.wk-wacht { padding: 80px 0; color: var(--zacht); font-size: 17px; }
+
+@media (max-width: 700px) { #tab-week { overflow-x: hidden; } .wk-tab, .wk-matrix { display: block; overflow-x: auto; } }
+@media (max-width: 1100px) {
+  .wk { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 20px 18px 90px; }
+  .wk-rail { position: static; }
+  .wk-rail nav { flex-direction: row; overflow-x: auto; gap: 14px; }
+  .wk-rail nav a { border-left: 0; border-bottom: 2px solid var(--lijn); white-space: nowrap; padding: 4px 0; }
+  .wk-rail nav a.aan { border-bottom-color: var(--blauw); }
+  .wk-sec { padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .flits, .puls { animation: none; } #wk-paneel .blad, #wk-paneel .scherm { transition: none; } }
 </style>
 </head>
 <body>
@@ -228,8 +359,28 @@ button.stil { background: transparent; border: 1px solid var(--rand); color: var
   <!-- ─────────────────────────────── OVERZICHT -->
   <!-- ─────────────────────────────── WEEK -->
   <section id="tab-week">
-    <div class="wk-live" id="wk-live"><div class="kop"><b><span class="puls"></span>Nu</b><span>laden…</span></div></div>
-    <div id="wk-inhoud"><div class="wk-wacht">De weekcijfers worden berekend (de eerste keer ±1 minuut)…</div></div>
+    <div class="wk">
+      <aside class="wk-rail">
+        <nav id="wk-nav" aria-label="Vragen die dit scherm beantwoordt"></nav>
+        <div class="wk-nu" id="wk-nu"><div class="kop"><span class="puls"></span>Nu live</div><div>laden…</div></div>
+        <button class="wk-knop" id="wk-open-paneel" type="button" aria-haspopup="dialog">Inzichtenlog <b id="wk-teller">0</b></button>
+      </aside>
+      <div id="wk-inhoud"><div class="wk-wacht">De cijfers worden berekend. De eerste keer duurt dat ongeveer een minuut, daarna staat alles meteen klaar.</div></div>
+    </div>
+    <div id="wk-paneel" aria-hidden="true">
+      <div class="scherm" data-sluit></div>
+      <div class="blad" role="dialog" aria-modal="true" aria-labelledby="wk-paneel-titel" tabindex="-1">
+        <button class="sluit" type="button" data-sluit aria-label="Sluiten">×</button>
+        <h2 id="wk-paneel-titel">Inzichtenlog</h2>
+        <p class="sub">Wat de data aanwijst, bewaard over de tijd. Een inzicht dat vaker bevestigd wordt en op een grotere steekproef rust, is betrouwbaarder.</p>
+        <div class="wk-tabs" id="wk-tabs" role="tablist"></div>
+        <div id="wk-paneel-lijst"></div>
+      </div>
+    </div>
+    <div id="wk-tip" role="tooltip"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <pattern id="wk-streep" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#c8cdfb"/><rect width="3" height="6" fill="#3340f2"/></pattern>
+    </defs></svg>
   </section>
 
   <section id="tab-overzicht" hidden>
@@ -1336,6 +1487,7 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   for (const s of document.querySelectorAll('main section')) s.hidden = s.id !== 'tab-' + knop.dataset.tab;
   localStorage.setItem('ov_beheer_tab', knop.dataset.tab);
   history.replaceState(null, '', '#' + knop.dataset.tab);
+  document.body.classList.toggle('wk-aan', knop.dataset.tab === 'week');
 });
 
 function start() {
@@ -1363,234 +1515,390 @@ function start() {
   setInterval(haalWebsite, 900000);
 }
 
-// ═════════════════════════════ WEEK (stuurscherm) ═════════════════════════════
-let WEEK = null, WEEK_OP = 0, NU = null, NU_OP = 0, WEEK_FILTER = 'Betalend', WEEK_ZOEK = '';
-const onb = '<span style="color:var(--zacht)">onbekend</span>';
-const wkGetal = (v, eenheid, dec) => {
-  if (v == null) return null;
-  const t = Number(v).toLocaleString('nl-NL', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
-  return eenheid === '€' ? '€ ' + t : eenheid === '%' ? t + '%' : t;
-};
-function spark(reeks, lopend) {
-  const w = 200, h = 38, v = reeks.map(x => x == null ? null : Number(x));
-  const echt = v.filter(x => x != null);
+// ═════════════════════════════ WEEK: stuurhut ═════════════════════════════
+let WEEK = null, WEEK_OP = 0, NU = null, NU_OP = 0, WEEK_FILTER = 'Betalend', WEEK_ZOEK = '', PANEEL_TAB = 'kort', PANEEL_VORIG = null;
+const WK_NAV = [['wk-doen', 'Wat moet ik nu doen?'], ['wk-mail', 'Wat werkt in de koude mail?'], ['wk-herkomst', 'Waar komen klanten vandaan?'], ['wk-klant', 'Wie is de ideale klant?'],
+  ['wk-groei', 'Waar zit de groei?'], ['wk-functies', 'Wie gebruikt wat?'], ['wk-8020', 'Waar zit het 80/20?'], ['wk-methoden', 'Verkeer en creators']];
+const nl = (v, dec) => v == null ? '—' : Number(v).toLocaleString('nl-NL', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+const wkTekst = (k) => k.eenheid === '€' ? '€ ' + nl(k.waarde) : k.eenheid === '%' ? nl(k.waarde, 1) + '%' : nl(k.waarde);
+const lijstZin = (a) => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' en ' + a[a.length - 1];
+
+function spark(reeks, o) {
+  o = o || {};
+  const w = 100, h = 30, v = reeks.map(x => x == null ? null : Number(x)), echt = v.filter(x => x != null);
   if (echt.length < 2) return '';
   const lo = Math.min(...echt, 0), hi = Math.max(...echt, 1), n = v.length;
-  const X = (i) => 4 + (w - 8) * i / (n - 1), Y = (x) => h - 4 - (h - 10) * (x - lo) / ((hi - lo) || 1);
+  const X = (i) => 3 + (w - 6) * i / (n - 1), Y = (x) => h - 4 - (h - 9) * (x - lo) / ((hi - lo) || 1);
   let d = '', pen = false;
   v.forEach((x, i) => { if (x == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1); pen = true; });
-  const l = v.length - 1, ly = v[l];
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="4" x2="${w - 4}" y1="${Y(0)}" y2="${Y(0)}" stroke="#e4e7ec" stroke-width="1"/>
-    <path d="${d}" fill="none" stroke="var(--blauw)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-    ${ly != null ? `<circle cx="${X(l)}" cy="${Y(ly)}" r="3.5" fill="var(--blauw)" stroke="#fff" stroke-width="2"/>` : ''}</svg>`;
+  const l = n - 1, ly = v[l];
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#3340f2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${ly != null ? `<circle cx="${X(l)}" cy="${Y(ly)}" r="3" fill="#3340f2"/>` : ''}</svg>`;
 }
-function weekKaart(k) {
-  if (k.waarde == null) {
-    return `<div class="wk-kaart"><div class="label"><span>${veilig(k.label)}</span></div>
-      <div class="cijfer onb">onbekend</div><div class="voet">${veilig(k.reden || 'bron ligt eruit')}</div></div>`;
-  }
-  const d = k.verschil || {};
-  let delta = '<span class="delta">geen vergelijking</span>';
-  if (d.abs != null) {
-    const pijl = d.abs > 0 ? '▲' : d.abs < 0 ? '▼' : '■';
-    const groot = Math.abs(d.pct == null ? 100 : d.pct) >= 10 && Math.abs(d.abs) >= (k.drempel || 1);
-    const beter = (d.abs > 0) === (k.goed === 'op');
-    const kl = !groot || !k.goed || d.abs === 0 ? '' : beter ? 'goed' : 'slecht';
-    const abs = wkGetal(Math.abs(d.abs), k.eenheid === '%' ? '%' : k.eenheid, k.eenheid === '%' ? 1 : 0);
-    delta = `<span class="delta ${kl}">${pijl} ${abs}${d.pct != null && k.eenheid !== '%' ? ` (${d.pct > 0 ? '+' : ''}${d.pct}%)` : ''} <span style="font-weight:500;color:var(--zacht)">t.o.v. week ervoor</span></span>`;
-  }
-  const lopend = k.lopend != null ? `deze week tot nu: ${wkGetal(k.lopend, k.eenheid, k.eenheid === '%' ? 1 : 0)}` : '';
-  return `<div class="wk-kaart"><div class="label"><span>${veilig(k.label)}</span>${k.schatting ? '<span class="wk-tag" title="Huidige prijzen, kortingen genegeerd">schatting</span>' : ''}</div>
-    <div class="cijfer">${k.tekst}</div>${delta}${spark(k.reeks, k.lopend)}
-    <div class="voet">vorige volle week · ${lopend}</div></div>`;
-}
-function wkRij(naam, reeks, o) {
+// Staafgrafiek met eigen assen. De laatste staaf is de lopende week en is gestreept: nog niet af.
+function staven(reeks, weken, o) {
   o = o || {};
-  const echt = reeks.filter(x => x != null).map(Number), top = Math.max(...echt, 1);
-  // nieuwste week links: het eerste dat je ziet is hoe het nu gaat
-  const cellen = reeks.map((x, i) => ({ x, i })).reverse().map(({ x, i }) => {
-    const lopend = i === reeks.length - 1, t = x == null ? '—' : wkGetal(x, o.eenheid, o.dec);
-    const sh = x == null ? '' : ` style="background:rgba(37,99,235,${(0.05 + 0.16 * Number(x) / top).toFixed(2)})"`;
-    return `<td class="num ${x == null ? 'onb' : ''} ${lopend ? 'lopend' : ''}"${o.zonderKleur ? '' : sh}>${t}</td>`;
-  }).join('');
-  return `<tr><td class="rijnaam">${veilig(naam)}${o.tag ? `<span class="wk-tag">${veilig(o.tag)}</span>` : ''}</td>${cellen}</tr>`;
+  const W = 320, H = 128, L = 4, R = 4, T = 18, B = 22, n = reeks.length, pw = (W - L - R) / n;
+  const top = Math.max(...reeks.map(x => Number(x) || 0), 1), Y = (x) => H - B - (H - B - T) * x / top;
+  let s = `<svg class="wk-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${veilig(o.naam || '')}"><line class="as" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>`;
+  reeks.forEach((x, i) => {
+    const lopend = i === n - 1, wv = x == null ? 0 : Number(x), x0 = L + i * pw + 2, bw = pw - 4;
+    const tip = `${lopend ? 'deze week tot nu' : 'week van ' + weken[i].label}: ${x == null ? 'onbekend' : nl(wv)}`;
+    s += `<rect class="st ${lopend ? 'lopend' : ''}" x="${x0.toFixed(1)}" y="${Y(wv).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(wv ? 2 : 0, H - B - Y(wv)).toFixed(1)}" rx="2" data-tip="${veilig(tip)}" tabindex="0" aria-label="${veilig(tip)}"/>`;
+  });
+  const l = n - 2, lv = Number(reeks[l]) || 0;
+  s += `<text class="waarde" x="${(L + l * pw + pw / 2).toFixed(1)}" y="${(Y(lv) - 5).toFixed(1)}" text-anchor="middle">${nl(lv)}</text>`;
+  s += `<text x="${L}" y="${H - 6}">${veilig(weken[0].label)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">nu</text>`;
+  return s + '</svg>';
 }
-function wkGroep(t, n) { return `<tr><td class="groep" colspan="${n + 1}">${veilig(t)}</td></tr>`; }
-const wkZondag = (m) => { const d = new Date(m + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 6); return String(d.getUTCDate()).padStart(2, '0') + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
-function pctVan(a, b) { return b ? Math.round(100 * a / b) : null; }
+const rijBalk = (naam, w, o) => {
+  o = o || {}; const hoog = Math.max(o.max || 100, 1);
+  return `<div class="wk-rij"><span class="nm ${o.grijs ? 'grijs' : ''}" title="${veilig(naam)}">${veilig(naam)}</span>
+    <span class="wk-spoor">${o.achter != null ? `<i style="width:${Math.min(100, 100 * o.achter / hoog)}%"></i>` : ''}<i class="${o.klein ? 'klein' : o.grijs ? 'grijs' : 'vol'}" style="width:${Math.min(100, 100 * (w || 0) / hoog)}%"></i></span>
+    <span class="w">${o.tekst != null ? o.tekst : nl(w)}</span></div>`;
+};
+
+// ── koppen: elke kop is de bevinding zelf, berekend uit de data
+function wkDelta(k) {
+  const d = k.verschil || {};
+  if (d.abs == null) return '<div class="d">geen vergelijking</div>';
+  const pijl = d.abs > 0 ? '▲' : d.abs < 0 ? '▼' : '■';
+  const groot = Math.abs(d.pct == null ? 100 : d.pct) >= 10 && Math.abs(d.abs) >= (k.drempel || 1);
+  const beter = (d.abs > 0) === (k.goed === 'op');
+  const kl = !groot || !k.goed || d.abs === 0 ? '' : beter ? 'goed' : 'slecht';
+  const abs = k.eenheid === '%' ? nl(Math.abs(d.abs), 1) + ' punt' : k.eenheid === '€' ? '€ ' + nl(Math.abs(d.abs)) : nl(Math.abs(d.abs));
+  return `<div class="d ${kl}">${pijl} ${abs}${d.pct != null && k.eenheid !== '%' ? ' (' + (d.pct > 0 ? '+' : '') + d.pct + '%)' : ''} t.o.v. week ervoor</div>`;
+}
+function kpi(k) {
+  if (!k) return '';
+  if (k.waarde == null) return `<div class="wk-kpi"><div class="l">${veilig(k.label)}</div><div class="g onb">onbekend</div><div class="v">${veilig(k.reden || 'bron ligt eruit')}</div></div>`;
+  return `<div class="wk-kpi"><div class="l">${veilig(k.label)}${k.schatting ? ' (schatting)' : ''}</div><div class="g">${wkTekst(k)}</div>${wkDelta(k)}${spark(k.reeks)}</div>`;
+}
+function verhaal(d) {
+  const K = Object.fromEntries(d.kaarten.map(k => [k.key, k]));
+  const stuk = (k, tekst) => k && k.waarde != null ? tekst(`<span class="getal">${wkTekst(k)}</span>${spark(k.reeks)}`) : null;
+  const delen = [
+    stuk(K.signups, g => `meldden zich ${g} nieuwe klanten aan`),
+    stuk(K.actief, g => `werkten ${g} klanten actief`),
+    stuk(K.nieuwe_betalers, g => `kwamen er ${g} betalers bij`),
+    stuk(K.leads, g => `benaderde de koude mail ${g} nieuwe leads`)].filter(Boolean);
+  return `Vorige week ${lijstZin(delen)}.`;
+}
+
+function sectieDoen(d) {
+  const log = ((d.onderzoek || {}).log || []).filter(r => r.status === 'actief');
+  const lijst = log.length ? log : ((d.onderzoek || {}).inzichten || []);
+  const top = lijst.slice(0, 4);
+  if (!top.length) return `<section class="wk-sec" id="wk-doen"><h2>Nog geen stappen die de data draagt</h2><p class="vraag">Zodra er genoeg metingen zijn om iets met zekerheid te zeggen, staan ze hier.</p></section>`;
+  return `<section class="wk-sec" id="wk-doen"><h2>${top.length} stappen die de data nu aanwijst</h2>
+    <p class="vraag">Gesorteerd op hoe zeker we zijn. Een gevulde stip is sterk bewijs, een holle stip een richting met nog weinig data.</p>
+    <div>${top.map(r => `<div class="wk-stap"><span class="st ${r.sterkte === 'sterk' ? '' : 'richting'}" title="${r.sterkte}"></span><div>
+      <div class="do">${veilig(r.stap)}<span class="sterkte">${r.sterkte === 'sterk' ? 'sterk bewijs' : 'richting'}</span></div>
+      <div class="waarom"><b>${veilig(r.kop)}.</b> ${veilig(r.tekst)}</div><div class="bew">${veilig(r.bewijs || '')}</div></div></div>`).join('')}</div>
+    <p style="margin-top:16px"><button class="wk-link" type="button" data-paneel="open">Alle ${lijst.length} inzichten en het logboek bekijken</button></p></section>`;
+}
+
+function sectieHerkomst(d) {
+  const o = d.onderzoek || {}, id = o.ideaal, k = d.kanalen;
+  let kop = 'Van de meeste klanten weten we niet hoe ze ons vonden';
+  if (id && id.ontdekt.length) {
+    const [naam, n] = id.ontdekt[0];
+    if (naam !== 'Onbekend') kop = `${naam} bracht ${n} van de ${id.n} betalende klanten`;
+  }
+  const betalers = id ? id.ontdekt.map(([naam, n]) => rijBalk(naam, n, { max: id.n, grijs: naam === 'Onbekend', tekst: `${n} <small>van ${id.n}</small>` })).join('') : '<div class="leeg">Onbekend.</div>';
+  let rechts = '<div class="leeg">Onbekend: aanmeldingen niet te lezen.</div>';
+  if (k) {
+    const max = Math.max(...k.rijen.map(r => r.aanmeldingen), 1);
+    rechts = `<div class="wk-legenda"><span><i></i>aanmelding</span>${k.betaling_bekend ? '<span><i class="vol"></i>nu betalend</span>' : ''}</div><div class="wk-rijen">` +
+      k.rijen.slice(0, 8).map(r => rijBalk(r.kanaal, r.betalend || 0, { max, achter: r.aanmeldingen, grijs: r.kanaal === 'Geen opgave',
+        tekst: `${r.aanmeldingen}${r.betalend ? ` <small>waarvan ${r.betalend} betalend</small>` : ''}` })).join('') + '</div>';
+  }
+  return `<section class="wk-sec" id="wk-herkomst"><h2>${veilig(kop)}</h2>
+    <p class="vraag">Links alle betalende klanten, hoe ze ons vonden (alle tijd). Rechts de aanmeldingen van de laatste ${d.weken.length - 1} weken.</p>
+    <div class="wk-twee"><div><h3>Betalende klanten kwamen via</h3><div class="wk-rijen">${betalers}</div>
+      <p class="wk-noot">Koude mail is herkend aan het mailadres: het adres stond in de campagne en de aanmelding kwam na de eerste mail.</p></div>
+    <div><h3>Aanmeldingen per herkomst</h3>${rechts}${k ? `<p class="wk-noot"><b>${k.zonder_opgave_pct ?? '—'}%</b> van de aanmeldingen heeft geen herkomst (${k.zonder_opgave} van ${k.totaal}). Daar verzinnen we niets voor.</p>` : ''}</div></div></section>`;
+}
+
+function sectieKlant(d) {
+  const o = d.onderzoek || {}, id = o.ideaal, p = d.klantprofielen;
+  if (!id || !p) return `<section class="wk-sec" id="wk-klant"><h2>Nog te weinig betalende klanten voor een profiel</h2><p class="vraag">Vanaf 5 betalers verschijnt hier de doorsnee klant.</p></section>`;
+  const prod = id.producten.map(([n]) => n.toLowerCase()), dim = p.icp.dimensies;
+  const vr = (dim['Voorraad (artikelen)'] || []).reduce((a, r) => (a[r.segment] = r, a), {});
+  let kop = `De betalende klant heeft ongeveer ${nl(id.mediaan_items)} artikelen`;
+  if (vr['500+'] && vr['0-24'] && !vr['500+'].weinig_data) {
+    const onder = (dim['Voorraad (artikelen)'] || []).filter(r => ['0-24', '25-99'].includes(r.segment));
+    const on = onder.reduce((s, r) => s + r.klanten, 0), ob = onder.reduce((s, r) => s + r.betalend, 0);
+    kop = `Wie 500+ artikelen heeft betaalt in ${vr['500+'].pct}% van de gevallen, onder 100 artikelen in ${on ? Math.round(100 * ob / on) : 0}%`;
+  }
+  const volgorde = ['0-24', '25-99', '100-499', '500+'];
+  const blok = (naam, titel, sorteer) => {
+    let l = (dim[naam] || []).filter(r => r.segment !== 'onbekend' && r.segment !== 'Onbekend');
+    if (sorteer) l = [...l].sort((a, b) => volgorde.indexOf(a.segment) - volgorde.indexOf(b.segment)); else l = l.slice(0, 6);
+    return `<div><h3>${titel}</h3><div class="wk-rijen">${l.map(r => rijBalk(r.segment, r.pct || 0, { max: 100, klein: r.weinig_data,
+      tekst: `${r.pct ?? 0}% <small>(${r.betalend}/${r.klanten})</small>` })).join('')}</div></div>`;
+  };
+  return `<section class="wk-sec" id="wk-klant"><h2>${veilig(kop)}</h2><p class="vraag">Per groep klanten: hoeveel procent betaalt nu. Gearceerde balken hebben minder dan 5 klanten en zijn richting, geen bewijs.</p>
+    <p class="wk-profiel">De doorsnee betalende klant verkoopt <b>${veilig(lijstZin(prod))}</b>, heeft ongeveer <b>${nl(id.mediaan_items)} artikelen</b> en staat op <b>${nl(id.mediaan_kanalen)} kanalen</b>.
+      ${id.land.length ? `Hij zit in <b>${veilig(id.land[0][0])}</b>.` : ''} ${id.ontdekt.length && id.ontdekt[0][0] !== 'Onbekend' ? `Hij kwam het vaakst via <b>${veilig(id.ontdekt[0][0].toLowerCase())}</b>.` : ''}
+      ${id.vijfhonderd_pct}% heeft 500+ artikelen en ${id.drie_kanalen_pct}% staat op 3 of meer kanalen.</p>
+    <div class="wk-twee">${blok('Voorraad (artikelen)', 'Voorraad', true)}${blok('Aantal kanalen', 'Aantal kanalen')}${blok('Wat ze verkopen', 'Wat ze verkopen')}${blok('Land', 'Land')}</div></section>`;
+}
+
+function sectieGroei(d) {
+  const T = d.tabel, w = d.weken, vol = (r) => r.slice(0, -1).filter(x => x != null);
+  const act = vol(T.actief), sg = vol(T.signups), pl = vol(T.plaatsingen);
+  const gem = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+  let kop = 'De groei is nog niet te lezen';
+  if (act.length > 3) {
+    const delen = [`Actieve klanten groeiden van ${act[0]} naar ${act[act.length - 1]} in ${act.length} weken`];
+    if (sg.length >= 8) {
+      const a = gem(sg.slice(0, 4)), b = gem(sg.slice(-4)), ch = a ? (b - a) / a : 0;
+      delen.push(`aanmeldingen ${ch > .25 ? 'stijgen' : ch < -.25 ? 'dalen' : 'blijven rond'} ${nl(b, 1)} per week`);
+    }
+    kop = delen.join(', ');
+  }
+  const mrr = T.mrr.some(x => x != null) ? `<div><h3>Maandelijks terugkerende omzet</h3>${staven(T.mrr.map(x => x || 0), w, { naam: 'MRR' })}<p class="wk-noot">Schatting voor oude weken: huidige prijzen, kortingen genegeerd.</p></div>` : '';
+  const betalers = T.nieuwe_betalers.some(x => x != null) ? `<div><h3>Nieuwe betalers per week</h3>${staven(T.nieuwe_betalers.map(x => x || 0), w, { naam: 'Nieuwe betalers' })}</div>` : '';
+  return `<section class="wk-sec" id="wk-groei"><h2>${veilig(kop)}</h2>
+    <p class="vraag">Twaalf volle weken en de lopende week (gestreept). Hover voor de waarde.</p>
+    <div class="wk-twee"><div><h3>Aanmeldingen per week</h3>${staven(T.signups, w, { naam: 'Aanmeldingen' })}</div>
+      <div><h3>Actieve klanten per week</h3>${staven(T.actief, w, { naam: 'Actieve klanten' })}</div>
+      <div><h3>Advertenties geplaatst per week</h3>${staven(T.plaatsingen, w, { naam: 'Advertenties geplaatst' })}</div>
+      <div><h3>Artikelen verkocht per week</h3>${staven(T.verkopen, w, { naam: 'Verkocht' })}</div>${betalers}${mrr}</div></section>`;
+}
+
+const FUNCS = ['Crosslisten', 'Auto-delisten', 'Verversen', 'Herplaatsen'];
+function sectieFuncties(d) {
+  const g = (d.onderzoek || {}).functies_per_groep, p = d.klantprofielen;
+  if (!g || !p) return `<section class="wk-sec" id="wk-functies"><h2>Functiegebruik is onbekend</h2><p class="vraag">${veilig(((d.bronnen || {})['Werk van klanten (jobs)'] || {}).reden || 'Bron ligt eruit.')}</p></section>`;
+  const b = g.find(x => x.groep === 'Betalend'), nb = g.find(x => x.groep === 'Nooit betaald');
+  const kop = b && nb && b.gemiddeld != null && nb.gemiddeld != null
+    ? `Betalers gebruiken gemiddeld ${nl(b.gemiddeld, 1)} van de 4 functies, actieve niet-betalers ${nl(nb.gemiddeld, 1)}` : 'Welke functies klanten gebruiken';
+  const tabel = `<table class="wk-matrix"><thead><tr><th>Actieve klanten</th>${FUNCS.map(f => `<th>${f}</th>`).join('')}<th>Gemiddeld</th></tr></thead><tbody>
+    ${g.map(r => `<tr class="wk-warm"><td>${veilig(r.groep)} <span class="sub">${r.actief} actief</span></td>${FUNCS.map(f => {
+      const v = r.functies[f]; return `<td class="wk-heat" style="background:rgba(51,64,242,${v == null ? 0 : (.06 + .34 * v / 100).toFixed(2)})">${v == null ? '—' : v + '%'}</td>`; }).join('')}
+      <td class="wk-heat">${r.gemiddeld == null ? '—' : nl(r.gemiddeld, 1)}</td></tr>`).join('')}</tbody></table>`;
+  const rijen = p.klanten.filter(k => k.groep === 'Betalend' || (k.groep === 'In proef' && k.actief));
+  const matrix = `<table class="wk-matrix"><thead><tr><th>Klant</th>${FUNCS.map(f => `<th>${f}</th>`).join('')}</tr></thead><tbody>
+    ${rijen.map(k => `<tr class="${k.actief ? '' : 'stil'}"><td title="${veilig(k.email)}">${veilig(k.email)}<span class="sub">${veilig(k.groep)}${k.actief ? '' : ', stil de laatste 12 weken'}, ${nl(k.items)} artikelen op ${k.kanalen.length} kanalen</span></td>
+      ${FUNCS.map(f => `<td><span class="pt ${k.gebruikt.includes(f) ? '' : 'uit'}" title="${k.gebruikt.includes(f) ? 'gebruikt' : 'niet gebruikt'}"></span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return `<section class="wk-sec" id="wk-functies"><h2>${veilig(kop)}</h2>
+    <p class="vraag">Een functie telt als gebruikt na een afgeronde opdracht in de laatste 12 weken. Crosslisten: hetzelfde item op 2 of meer platforms. Auto-delisten: verwijderd omdat het elders verkocht werd${((d.functies || {}).gemeten_sinds) ? ` (gemeten sinds ${d.functies.gemeten_sinds}, daarvoor geschat)` : ' (nog geschat)'}.</p>
+    ${tabel}<h3 style="margin-top:34px">Per betalende klant</h3>${matrix}</section>`;
+}
+
+function sectie8020(d) {
+  const p = (d.onderzoek || {}).pareto || {};
+  const rij = (titel, a, kleinTekst) => `<div class="rij"><div class="t">${titel}</div><div class="balk2"><i style="width:${a}%"></i><i class="rest" style="width:${100 - a}%"></i></div><div>${kleinTekst}</div></div>`;
+  const delen = [];
+  if (p.werk) delen.push(rij(`<b>${p.werk.top_n} van ${p.werk.n}</b> actieve klanten doen <b>${p.werk.aandeel_pct}%</b> van het werk`, p.werk.aandeel_pct, 'Werk = afgeronde klussen in 12 weken. De top 20% is blauw.'));
+  if (p.verkocht) delen.push(rij(`<b>${p.verkocht.top_n} van ${p.verkocht.n}</b> verkopers zorgen voor <b>${p.verkocht.aandeel_pct}%</b> van de verkochte artikelen`, p.verkocht.aandeel_pct, 'Alle verkochte advertenties tot nu toe.'));
+  if (p.leads) delen.push(rij(`<b>${p.leads.mails_pct}%</b> van de koude mails levert <b>${p.leads.aanmeldingen_pct}%</b> van de aanmeldingen`, p.leads.aanmeldingen_pct, `Alleen leads met ${veilig(p.leads.segmenten.join(' en '))} advertenties, waar minstens 3% zich aanmeldt.`));
+  if (!delen.length) return `<section class="wk-sec" id="wk-8020"><h2>Nog te weinig data voor een 80/20-beeld</h2><p class="vraag">Vanaf 5 actieve klanten verschijnt hier waar het resultaat zit.</p></section>`;
+  const top = p.werk ? p.werk.klanten : [];
+  return `<section class="wk-sec" id="wk-8020"><h2>${p.werk ? `${p.werk.top_n} van ${p.werk.n} klanten dragen ${p.werk.aandeel_pct}% van het gebruik` : 'Een klein deel levert het meeste'}</h2>
+    <p class="vraag">Waar het resultaat zit, zodat je daar je tijd en je zoektocht op richt.</p>
+    <div class="wk-par">${delen.join('')}</div>
+    ${top.length ? `<h3 style="margin-top:36px">De klanten waar het gebruik zit</h3><table class="wk-tab"><thead><tr><th>Klant</th><th>Status</th><th>Verkoopt</th><th>Kwam via</th><th>Artikelen</th></tr></thead><tbody>
+      ${top.map(k => `<tr><td>${veilig(k.email)}</td><td>${veilig(k.groep)}</td><td style="text-align:left">${veilig(k.producten)}</td><td style="text-align:left">${veilig(k.ontdekt)}</td><td>${nl(k.items)}</td></tr>`).join('')}</tbody></table>` : ''}</section>`;
+}
+
+
+const MAIL_IDS = ['toon', 'verzenddag', 'verzenduur', 'leadplatform', 'lead-grootte', 'mail-3', 'bronnen-zonder-aanmelding', 'warme-leads-wachten', 'koude-mail-opbrengst'];
+function vergelijk(titel, rijen, uitleg) {
+  rijen = (rijen || []).filter(x => x.benaderd >= 20 && x.segment !== 'onbekend');
+  if (rijen.length < 2) return '';
+  const max = Math.max(...rijen.map(x => x.reactie_pct || 0), 1);
+  return `<div><h3>${titel}</h3>${rijen.map(x => rijBalk(`${x.segment} (${nl(x.benaderd)})`, x.reactie_pct, { max, tekst: nl(x.reactie_pct, 1) + '%', klein: !x.betrouwbaar })).join('')}
+    ${uitleg ? `<p class="wk-noot">${uitleg}</p>` : ''}</div>`;
+}
+function sectieKoudeMail(d) {
+  const o = d.onderzoek || {}, m = o.mail;
+  if (!m) return `<section class="wk-sec" id="wk-mail"><h2>De koude mail is nog niet te meten</h2><p class="vraag">${veilig(((d.bronnen || {})['Koude-mailonderzoek'] || {}).reden || 'De leadlijsten waren niet bereikbaar.')}</p></section>`;
+  const t = m.trechter, per = t.betalend ? Math.round(t.benaderd / t.betalend) : null, w = m.wachtrij, T = d.tabel;
+  const rij = (r, n) => (r || []).slice(-n).reduce((a, b) => a + (b || 0), 0);
+  const stappen = [['Benaderd', t.benaderd], ['Reageerde', t.reactie], ['Warm antwoord', t.warm], ['Meldde zich aan', t.aangemeld], ['Betaalt nu', t.betalend]];
+  const trecht = `<div class="wk-trechter" role="img" aria-label="Trechter op schaal">${stappen.map(([n, a], i) => `<div class="wk-tr"><span>${n}</span>
+    <div class="bar" style="width:${Math.max(0.5, 100 * a / t.benaderd) * 0.82}%"><span>${nl(a)}${i ? ` <small>${nl(100 * a / t.benaderd, a / t.benaderd < .05 ? 1 : 0)}%</small>` : ''}</span></div></div>`).join('')}</div>
+    <p class="wk-noot">Op schaal getekend. Een aanmelding telt alleen als de mail eerst kwam${m.dagen_tot_aanmelding != null ? `; mediaan ${nl(m.dagen_tot_aanmelding, 1)} dagen tussen eerste mail en aanmelding` : ''}.</p>`;
+
+  const log = (o.log && o.log.length ? o.log.filter(r => r.status === 'actief') : o.inzichten || []).filter(r => MAIL_IDS.includes(r.id));
+  const geleerd = log.length ? `<h3 style="margin-top:36px">Wat de data ons leert</h3><div>${log.map(r => `<div class="wk-stap"><span class="st ${r.sterkte === 'sterk' ? '' : 'richting'}"></span><div>
+      <div class="do">${veilig(r.stap)}<span class="sterkte">${r.sterkte === 'sterk' ? 'sterk bewijs' : 'richting'}</span></div>
+      <div class="waarom"><b>${veilig(r.kop)}.</b> ${veilig(r.tekst)}</div><div class="bew">${veilig(r.bewijs || '')}${r.keer_bevestigd > 1 ? ` · ${r.keer_bevestigd} dagen op rij bevestigd` : ''}</div></div></div>`).join('')}</div>` : '';
+
+  const wacht = w ? `<h3 style="margin-top:36px">${w.aan_zet} warme leads wachten op jou</h3>
+    <p class="vraag" style="margin-bottom:12px">Zij reageerden of kregen een video en hebben nog geen account. Stand van ${veilig(String(w.tijd || '').slice(0, 10))}.</p>
+    <div class="wk-twee"><div>${w.per_status.map(x => rijBalk(x.status || 'onbekend', x.aantal, { max: Math.max(...w.per_status.map(y => y.aantal)) })).join('')}</div>
+    <div><table class="wk-tab"><thead><tr><th>Eerst opvolgen</th><th>Status</th><th>Stil</th></tr></thead><tbody>${w.lijst.slice(0, 8).map(x => `<tr><td>${veilig(x.naam)}</td><td style="text-align:left">${veilig(x.status)}</td><td>${x.dagen_stil == null ? '—' : x.dagen_stil + ' d'}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+
+  const soorten = (m.reactiesoorten || []).length ? `<h3 style="margin-top:36px">Wat mensen terugschrijven</h3><div class="wk-twee"><div>${m.reactiesoorten.map(x => rijBalk(x.soort, x.aantal, { max: m.reactiesoorten[0].aantal })).join('')}
+    <p class="wk-noot">${m.bounces} adressen bestaan niet (bounce).</p></div>
+    <div>${m.patronen ? `<table class="wk-tab"><thead><tr><th>Terugkerend bezwaar</th><th>Keer</th></tr></thead><tbody>${m.patronen.patronen.map(x => `<tr><td style="text-align:left" title="${veilig(x.uitleg)}">${veilig(x.titel)}</td><td>${x.aantal}</td></tr>`).join('')}</tbody></table><p class="wk-noot">Patronen uit de antwoorden, gevonden op ${veilig(m.patronen.op)}.</p>` : ''}</div></div>` : '';
+
+  const toetsen = `<h3 style="margin-top:36px">Wat reageert beter? Percentage dat antwoord gaf op de eerste mail</h3>
+    <p class="vraag" style="margin-bottom:12px">Tussen haakjes het aantal mails. Lichte balken: nog te weinig mails om te weten of het verschil echt is. Pas bij de donkere balken kun je erop sturen.</p>
+    <div class="wk-twee">${vergelijk('Aanhef', m.per_toon)}${vergelijk('Variant van de mail', m.per_variant)}${vergelijk('Dag van verzenden', m.per_dag)}${vergelijk('Tijdstip van verzenden', m.per_uur)}${vergelijk('Type lead', m.per_kanaal)}
+    <div><h3>Per mail in de reeks</h3>${m.per_beurt.map(x => rijBalk(`${x.beurt} (${nl(x.verstuurd)})`, x.reactie_pct, { max: Math.max(...m.per_beurt.map(y => y.reactie_pct || 0), 1), tekst: nl(x.reactie_pct, 1) + '%' })).join('')}</div></div>`;
+
+  const beste = Math.max(...m.per_grootte.map(x => x.aangemeld_pct || 0));
+  const lead = `<h3 style="margin-top:36px">Welke leads melden zich aan en betalen?</h3><div class="wk-twee">
+    <div><table class="wk-tab"><thead><tr><th>Advertenties</th><th>Benaderd</th><th>Aangemeld</th><th>Betalend</th></tr></thead><tbody>
+      ${m.per_grootte.filter(x => x.segment !== 'onbekend').map(x => `<tr class="${x.aangemeld_pct === beste && beste > 0 ? 'top' : ''}"><td>${veilig(x.segment)}</td><td>${nl(x.benaderd)}</td><td>${x.aangemeld} <span class="n">(${nl(x.aangemeld_pct, 1)}%)</span></td><td>${x.betalend}</td></tr>`).join('')}</tbody></table></div>
+    <div><table class="wk-tab"><thead><tr><th>Bron van de lead</th><th>Benaderd</th><th>Aangemeld</th><th>Betalend</th></tr></thead><tbody>
+      ${m.per_bron.map(x => `<tr><td>${veilig(x.segment)}</td><td>${nl(x.benaderd)}</td><td>${x.aangemeld} <span class="n">(${nl(x.aangemeld_pct, 1)}%)</span></td><td>${x.betalend}</td></tr>`).join('')}</tbody></table></div></div>`;
+
+  const recent = T && T.mails ? `${nl(rij(T.mails, 4))} mails de laatste 4 weken, ${nl(rij(T.antwoorden, 4))} antwoorden` : '';
+  return `<section class="wk-sec wk-mail" id="wk-mail"><h2>Van ${nl(t.benaderd)} benaderde leads werden er ${t.aangemeld} klant en ${t.betalend} betalend${per ? `, ongeveer 1 per ${per} mails` : ''}</h2>
+    <p class="vraag">De koude mail is het belangrijkste kanaal en het enige dat we van begin tot eind kunnen volgen. ${recent ? veilig(recent) + '.' : ''} Alles hieronder wordt elke tien minuten opnieuw uit de echte mailgegevens berekend.</p>
+    ${trecht}${geleerd}${wacht}${soorten}${toetsen}${lead}</section>`;
+}
+
+function sectieMethoden(d) {
+  const k = d.kanalen, v = d.verkeer;
+  const cr = k && k.creators.length ? `<h3 style="margin-top:36px">Creators met een eigen code</h3><table class="wk-tab"><thead><tr><th>Creator</th><th>Platform</th><th>Aanmeldingen</th><th>Betalend</th></tr></thead><tbody>
+    ${k.creators.map(c => `<tr><td>${veilig(c.naam)}</td><td style="text-align:left">${veilig(c.platform || '—')}</td><td>${c.aanmeldingen}</td><td>${c.betalend == null ? 'onbekend' : c.betalend}</td></tr>`).join('')}</tbody></table>` : '';
+  const ga = v ? `<h3 style="margin-top:36px">Verkeer naar de site (Google Analytics)</h3><table class="wk-tab"><thead><tr><th>Kanaal</th><th>Sessies</th><th>Conversies</th></tr></thead><tbody>${v.kanalen.map(r => `<tr><td>${veilig(r.kanaal)}</td><td>${nl(r.sessies)}</td><td>${nl(r.conversies)}</td></tr>`).join('')}</tbody></table>
+    <h3 style="margin-top:28px">Pagina's waar bezoekers binnenkomen</h3><table class="wk-tab"><thead><tr><th>Pagina</th><th>Sessies</th><th>Conversies</th><th>Betrokken</th></tr></thead><tbody>${v.paginas.map(r => `<tr><td>${veilig(r.pagina)}</td><td>${nl(r.sessies)}</td><td>${nl(r.conversies)}</td><td>${r.betrokken_pct}%</td></tr>`).join('')}</tbody></table>`
+    : `<p class="wk-noot">Verkeer per kanaal en de beste instappagina's komen uit Google Analytics en staan hier zodra die koppeling bereikbaar is${((d.bronnen || {})['Verkeer (Google Analytics)'] || {}).reden ? ' (nu: ' + veilig(d.bronnen['Verkeer (Google Analytics)'].reden) + ')' : ''}. Creator-, social- en blogresultaten staan in de leerlogs in docs/.</p>`;
+  return `<section class="wk-sec" id="wk-methoden"><h2>Wat brengt verkeer en creators op?</h2><p class="vraag">De kanalen naast de koude mail: creators met een eigen code en bezoekers van de site.</p>${cr}${ga}</section>`;
+}
+
+
+function details(d) {
+  const T = d.tabel, w = d.weken, n = w.length, kol = [...w.keys()].reverse();
+  const r = (naam, reeks, eenh) => `<tr><td>${naam}</td>${kol.map(i => `<td class="${reeks[i] == null ? 'onb' : ''}">${reeks[i] == null ? '—' : eenh === '€' ? '€ ' + nl(reeks[i]) : eenh === '%' ? nl(reeks[i], 1) + '%' : nl(reeks[i])}</td>`).join('')}</tr>`;
+  const weektabel = `<table class="wk-tabel2"><thead><tr><th></th>${kol.map(i => `<th>${i === n - 1 ? 'nu' : w[i].label}</th>`).join('')}</tr></thead><tbody>
+    ${r('Aanmeldingen', T.signups)}${r('Nieuwe betalers', T.nieuwe_betalers)}${r('MRR einde week (schatting)', T.mrr, '€')}${r('Churn', T.churn_pct, '%')}${r('Opzegging gevraagd', T.opzeggingen)}
+    ${r('Actieve klanten', T.actief)}${r('Advertenties geplaatst', T.plaatsingen)}${r('Verkocht', T.verkopen)}${r('Leads benaderd', T.leads_benaderd)}${r('Mails verstuurd', T.mails)}
+    ${r('Antwoorden op mail', T.antwoorden)}${r('Supportmeldingen (zie noot)', T.support)}</tbody></table>`;
+  const p = d.klantprofielen;
+  const groepen = p ? ['Alle', ...Object.keys(p.groepen)] : [];
+  const klanten = p ? `<div class="wk-filter" id="wk-filter">${groepen.map(g => `<button type="button" data-g="${veilig(g)}" class="${g === WEEK_FILTER ? 'aan' : ''}">${veilig(g)}</button>`).join('')}
+    <input id="wk-zoek" placeholder="Zoek op adres, product, land…" value="${veilig(WEEK_ZOEK)}" aria-label="Zoek klant"></div><div id="wk-klanten"></div>` : '<p>Onbekend.</p>';
+  const nietOk = Object.entries(d.bronnen || {});
+  return `<section class="wk-sec" id="wk-details"><h2>Alles eronder</h2><p class="vraag">De volledige tabellen, voor als je het precies wilt weten.</p>
+    <details class="wk-details"><summary>Alle weken naast elkaar</summary><div class="in">${weektabel}</div></details>
+    <details class="wk-details"><summary>Alle klanten, met wat ze verkopen en gebruiken</summary><div class="in">${klanten}</div></details>
+    <details class="wk-details"><summary>Bronnen en kanttekeningen</summary><div class="in"><p class="wk-noot" style="margin-top:0">${nietOk.map(([k, v]) => `${v.ok ? '●' : '○'} ${veilig(k)}${v.ok ? '' : ' (' + veilig(v.reden || 'onbekend') + ')'}`).join('<br>')}</p>
+      <ul class="wk-noot">${d.notities.map(x => `<li>${veilig(x)}</li>`).join('')}</ul></div></details></section>`;
+}
 
 function toonWeek() {
   const d = WEEK; if (!d) return;
   const doel = el('wk-inhoud');
-  if (d.bezig && !d.kaarten) { doel.innerHTML = '<div class="wk-wacht">De weekcijfers worden berekend (de eerste keer ±1 minuut)…<br>Dit scherm laadt vanzelf door.</div>'; return; }
-  const T = d.tabel, weken = d.weken, n = weken.length;
-  const kop = weken.map((w, i) => ({ w, i })).reverse().map(({ w }) => `<th class="num ${w.lopend ? 'lopend' : ''}" title="week vanaf maandag ${w.maandag}">${w.lopend ? 'nu' : w.label}</th>`).join('');
-  const nietOk = Object.entries(d.bronnen || {}).filter(([, v]) => !v.ok);
-  let h = '';
-  h += `<div class="wk-opval">${d.opvallend && d.opvallend.length ? veilig(d.opvallend.join('. ') + '.') : 'Geen grote uitschieters in de afgelopen week.'}</div>`;
-  h += `<div class="wk-meta"><span>Laatste volle week: ${weken[n - 2].label} t/m ${wkZondag(weken[n - 2].maandag)} (ma t/m zo, UTC)</span>
-    <span id="wk-leeftijd"></span>
-    ${nietOk.length ? `<span class="merk m-past_due" title="${veilig(nietOk.map(([k, v]) => k + ': ' + v.reden).join('\n'))}">${nietOk.length} bron(nen) onbekend</span>` : '<span class="merk m-active">alle bronnen bereikbaar</span>'}
-    ${d.fout ? `<span class="merk m-canceled" title="${veilig(d.fout)}">laatste verversing mislukt</span>` : ''}</div>`;
-  h += `<div class="wk-kaarten">${d.kaarten.map(weekKaart).join('')}</div>`;
-
-  // ── tabel
-  const nm = (...r) => r;
-  h += `<h2>Per week, ${n - 1} weken terug</h2><div class="breed"><table class="wk-tabel"><thead><tr><th></th>${kop}</tr></thead><tbody>
-    ${wkGroep('Groei', n)}
-    ${wkRij('Aanmeldingen (incl. proef)', T.signups)}
-    ${wkRij('  waarvan bevestigd', T.bevestigd)}
-    ${wkRij('Nieuwe betalers', T.nieuwe_betalers)}
-    ${wkRij('MRR einde week', T.mrr, { eenheid: '€', tag: 'schatting', zonderKleur: true })}
-    ${wkGroep('Behoud', n)}
-    ${wkRij('Churn (% van betalers)', T.churn_pct, { eenheid: '%', dec: 1, zonderKleur: true })}
-    ${wkRij('Echt weggegaan', T.churn_weg)}
-    ${wkRij('Opzegging gevraagd', T.opzeggingen)}
-    ${wkRij('Actieve klanten', T.actief)}
-    ${wkRij('  waarvan betalend', T.actief_betalend)}
-    ${wkGroep('Acquisitie (koude mail)', n)}
-    ${wkRij('Nieuwe leads benaderd', T.leads_benaderd)}
-    ${wkRij('Leads toegevoegd aan pool', T.leads_toegevoegd)}
-    ${wkRij('Mails verstuurd', T.mails)}
-    ${wkRij('Antwoorden', T.antwoorden)}
-    ${wkRij('  waarvan warm', T.warm)}
-    ${wkGroep('Kwaliteit', n)}
-    ${wkRij('Supportmeldingen', T.support, { tag: d.support_sinds ? 'sinds ' + d.support_sinds.slice(5).split('-').reverse().join('-') : '' })}
-    </tbody></table></div>`;
-
-  // ── functiegebruik
-  const f = d.functies;
-  h += `<h2>Functiegebruik: wat gebruiken klanten echt</h2>`;
-  if (!f) h += `<div class="kaart leeg">Onbekend: ${veilig((d.bronnen['Werk van klanten (jobs)'] || {}).reden || 'bron ligt eruit')}</div>`;
-  else {
-    const fw = f.weken, l = fw[n - 2];
-    const regel = (naam, sl, uitleg) => `<tr><td><b>${naam}</b><div class="uitleg" style="margin:2px 0 0">${uitleg}</div></td>
-      <td class="num"><b>${getal(l[sl])}</b></td><td class="num wk-pct">${l[sl + '_pct'] != null ? l[sl + '_pct'] + '%' : '—'}</td>
-      <td><span class="wk-bar" style="width:${Math.round(1.6 * (l[sl + '_pct'] || 0))}px"></span></td>
-      <td style="width:210px">${spark(fw.slice(0, n - 1).map(x => x[sl]), 0)}</td></tr>`;
-    h += `<div class="wk-uitleg">Laatste volle week, van ${getal(l.actief)} actieve klanten (met een afgerond werk). Alles wat telt komt uit afgeronde opdrachten.</div>
-      <div class="breed"><table><thead><tr><th>Functie</th><th class="num">Klanten</th><th class="num">% actief</th><th></th><th>12 weken</th></tr></thead><tbody>
-      ${regel('Crosslisten', 'crosslisten', 'plaatste een item dat daarmee op 2+ platforms staat')}
-      ${regel('Automatisch delisten', 'auto_delisten', 'delete omdat het item elders verkocht werd ' + (f.gemeten_sinds ? '(gemeten sinds ' + f.gemeten_sinds + ', daarvoor geschat)' : '(nog geschat; meting gaat nu lopen)'))}
-      ${regel('Advertenties verversen', 'refreshen', 'extend of content-refresh afgerond')}
-      ${regel('Herplaatsen', 'relisten', 'plaatsing die een bestaande vervangt')}
-      <tr><td><b>Geen van de drie</b> <span class="wk-tag">risico</span><div class="uitleg" style="margin:2px 0 0">actief, maar zonder crosslisten, auto-delisten of verversen</div></td>
-        <td class="num"><b>${getal(l.geen_van_drie)}</b></td><td class="num wk-pct">${pctVan(l.geen_van_drie, l.actief) ?? '—'}%</td><td></td><td></td></tr>
-      </tbody></table></div>
-      ${f.risico_klanten && f.risico_klanten.length ? `<div class="uitleg" style="margin-top:8px"><b>Actief zonder die functies:</b> ${f.risico_klanten.map(veilig).join(', ')}</div>` : ''}`;
-  }
-
-  // ── kanalen
-  const k = d.kanalen, v = d.verkeer;
-  h += `<h2>Waar klanten vandaan komen</h2>`;
-  if (!k) h += `<div class="kaart leeg">Onbekend: aanmeldingen niet te lezen.</div>`;
-  else {
-    const topA = Math.max(...k.rijen.map(r => r.aanmeldingen), 1);
-    h += `<div class="wk-uitleg"><b>${getal(k.totaal)}</b> aanmeldingen in dit venster, waarvan <b>${getal(k.zonder_opgave)}</b> (${k.zonder_opgave_pct ?? '—'}%) zonder opgave: die verdelen we niet. Herkomst is wat klanten zelf opgaven of een creatorcode.
-      ${k.betaling_bekend ? '' : '<b>Betalend onbekend: Stripe niet bereikbaar.</b>'} Kanalen met minder dan 10 aanmeldingen zijn richting, geen bewijs.</div>
-      <div class="breed"><table><thead><tr><th>Kanaal</th><th colspan="2">Aanmeldingen</th><th class="num">Laatste 4 wkn</th><th class="num">Betalend</th><th class="num">Conversie</th></tr></thead><tbody>
-      ${k.rijen.map(r => `<tr><td>${veilig(r.kanaal)}${r.weinig_data ? '<span class="wk-tag">weinig data</span>' : ''}</td>
-        <td class="num"><b>${getal(r.aanmeldingen)}</b></td><td style="width:140px"><span class="wk-bar ${r.kanaal === 'Geen opgave' ? 'grijs' : ''}" style="width:${Math.round(130 * r.aanmeldingen / topA)}px"></span></td>
-        <td class="num">${getal(r.laatste4)}</td><td class="num">${r.betalend == null ? onb : getal(r.betalend)}</td>
-        <td class="num">${r.conversie_pct == null ? onb : r.conversie_pct + '%'}</td></tr>`).join('')}
-      </tbody></table></div>`;
-    if (k.creators.length) h += `<h2>Creators</h2><div class="breed"><table><thead><tr><th>Creator</th><th>Platform</th><th class="num">Aanmeldingen</th><th class="num">Betalend</th></tr></thead><tbody>
-      ${k.creators.map(c => `<tr><td>${veilig(c.naam)}</td><td>${veilig(c.platform || '—')}</td><td class="num">${getal(c.aanmeldingen)}</td><td class="num">${c.betalend == null ? onb : getal(c.betalend)}</td></tr>`).join('')}</tbody></table></div>`;
-  }
-  h += `<h2>Verkeer en effectiefste pagina's</h2>`;
-  if (!v) h += `<div class="kaart leeg">Onbekend: ${veilig((d.bronnen['Verkeer (Google Analytics)'] || {}).reden || 'Analytics niet gekoppeld')}. Dit blok vult zichzelf zodra Analytics bereikbaar is (op de server).</div>`;
-  else {
-    const topS = Math.max(...v.kanalen.map(r => r.sessies), 1);
-    h += `<div class="twee"><div class="breed"><table><thead><tr><th>Kanaal (GA4)</th><th colspan="2" class="num">Sessies</th><th class="num">Conversies</th></tr></thead><tbody>
-      ${v.kanalen.map(r => `<tr><td>${veilig(r.kanaal)}</td><td class="num">${getal(r.sessies)}</td><td style="width:110px"><span class="wk-bar" style="width:${Math.round(100 * r.sessies / topS)}px"></span></td><td class="num">${getal(r.conversies)}</td></tr>`).join('')}</tbody></table></div>
-      <div class="breed"><table><thead><tr><th>Beste instappagina</th><th class="num">Sessies</th><th class="num">Conversies</th><th class="num">Betrokken</th></tr></thead><tbody>
-      ${v.paginas.map(r => `<tr><td style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${veilig(r.pagina)}</td><td class="num">${getal(r.sessies)}</td><td class="num">${getal(r.conversies)}</td><td class="num">${r.betrokken_pct}%</td></tr>`).join('')}</tbody></table></div></div>`;
-  }
-
-  // ── opzeggingen
-  if (d.opzegredenen) {
-    const topR = Math.max(...d.opzegredenen.map(r => r.aantal), 1);
-    const naam = { too_expensive: 'Te duur', low_quality: 'Werkt niet goed genoeg', missing_features: 'Mist iets', unused: 'Weinig gebruikt', switched_service: 'Ander programma', other: 'Anders', onbekend: 'Reden onbekend (voor 14-12 niet bewaard)' };
-    h += `<h2>Waarom klanten opzeggen</h2><div class="breed"><table><tbody>${d.opzegredenen.length ? d.opzegredenen.map(r =>
-      `<tr><td>${veilig(naam[r.reden] || r.reden)}</td><td class="num"><b>${r.aantal}</b></td><td style="width:200px"><span class="wk-bar ${r.reden === 'onbekend' ? 'grijs' : ''}" style="width:${Math.round(180 * r.aantal / topR)}px"></span></td></tr>`).join('')
-      : '<tr><td class="leeg">Geen opzeggingen in dit venster.</td></tr>'}</tbody></table></div>`;
-  }
-
-  // ── ideaal klantprofiel
-  const p = d.klantprofielen;
-  h += `<h2>Ideaal klantprofiel: wie betaalt, wie niet</h2>`;
-  if (!p) h += `<div class="kaart leeg">Onbekend: ${veilig((d.bronnen['Klantprofielen'] || {}).reden || 'bron ligt eruit')}</div>`;
-  else {
-    h += `<div class="wk-uitleg">${Object.entries(p.groepen).map(([g, a]) => `<b>${a}</b> ${veilig(g.toLowerCase())}`).join(' · ')}. Per segment: hoeveel van de klanten betalen nu. Segmenten onder de 5 klanten zijn te klein om iets uit af te leiden. <b>Waarom iemand betaalt</b> staat nergens in de data: de kolom 'Waarom (afgeleid)' is een inschatting uit gebruik (en de opzegreden bij vertrekkers), niet iets wat de klant zei. Alleen vragen aan de klant geeft het echte antwoord.</div>
-      ${p.icp.samenvatting.length ? `<ul class="wk-icp">${p.icp.samenvatting.map(s => `<li>${veilig(s)}</li>`).join('')}</ul>` : ''}
-      <div class="twee">${Object.entries(p.icp.dimensies).map(([naam, lijst]) => `<div class="breed"><table><thead><tr><th>${veilig(naam)}</th><th class="num">Klanten</th><th class="num">Betalend</th><th colspan="2">%</th></tr></thead><tbody>
-        ${lijst.slice(0, 9).map(r => `<tr><td>${veilig(r.segment)}${r.weinig_data ? '<span class="wk-tag">klein</span>' : ''}</td><td class="num">${r.klanten}</td><td class="num">${r.betalend}</td>
-          <td class="num wk-pct">${r.pct ?? '—'}%</td><td style="width:90px"><span class="wk-bar ${r.weinig_data ? 'grijs' : ''}" style="width:${Math.round(80 * (r.pct || 0) / 100)}px"></span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
-    const groepen = ['Alle', ...Object.keys(p.groepen)];
-    h += `<h2>Per klant</h2><div class="wk-filter" id="wk-filter">${groepen.map(g => `<button data-g="${veilig(g)}" class="${g === WEEK_FILTER ? 'aan' : ''}">${veilig(g)}</button>`).join('')}
-      <input id="wk-zoek" placeholder="Zoek op adres, product, land…" value="${veilig(WEEK_ZOEK)}"></div><div class="breed" id="wk-klanten"></div>`;
-  }
-
-  // ── bronnen en noten
-  h += `<h2>Bronnen en kanttekeningen</h2><div class="wk-bronnen">${Object.entries(d.bronnen).map(([k, v]) =>
-    `<div>${v.ok ? '●' : '○'} ${veilig(k)}${v.ok ? '' : ': <span class="af">' + veilig(v.reden || 'onbekend') + '</span>'}</div>`).join('')}</div>
-    <ul class="uitleg" style="margin-top:12px">${d.notities.map(x => `<li>${veilig(x)}</li>`).join('')}</ul>`;
-  doel.innerHTML = h;
-  toonWeekKlanten(); wkTik();
+  if (!d.kaarten) { doel.innerHTML = '<div class="wk-wacht">De cijfers worden berekend. De eerste keer duurt dat ongeveer een minuut, daarna staat alles meteen klaar. Dit scherm laadt vanzelf door.</div>'; return; }
+  const open = [...document.querySelectorAll('#wk-inhoud details[open]')].map(x => x.querySelector('summary').textContent);
+  const K = Object.fromEntries(d.kaarten.map(k => [k.key, k])), nietOk = Object.values(d.bronnen || {}).filter(v => !v.ok).length;
+  doel.innerHTML = `<h1 class="wk-verhaal">${verhaal(d)}</h1>
+    <div class="wk-meta"><span>Week van ${d.weken[d.weken.length - 2].label} tot en met ${wkZondag(d.weken[d.weken.length - 2].maandag)}</span><span id="wk-leeftijd"></span>
+      ${nietOk ? `<span class="let" title="${veilig(Object.entries(d.bronnen).filter(([, v]) => !v.ok).map(([k, v]) => k + ': ' + v.reden).join('\n'))}">${nietOk} bron${nietOk > 1 ? 'nen' : ''} onbekend, zie onderaan</span>` : ''}
+      ${d.fout ? '<span class="let">laatste verversing mislukt</span>' : ''}</div>
+    <div class="wk-kpis">${['signups', 'nieuwe_betalers', 'mrr', 'actief', 'leads', 'churn'].map(k => kpi(K[k])).join('')}</div>
+    ${sectieDoen(d)}${sectieKoudeMail(d)}${sectieHerkomst(d)}${sectieKlant(d)}${sectieGroei(d)}${sectieFuncties(d)}${sectie8020(d)}${sectieMethoden(d)}${details(d)}`;
+  for (const s of open) { const x = [...document.querySelectorAll('#wk-inhoud summary')].find(y => y.textContent === s); if (x) x.parentNode.open = true; }
+  toonWeekKlanten(); wkTik(); paneelTeller();
+  if (el('wk-paneel').classList.contains('open')) toonPaneel();
 }
+const wkZondag = (m) => { const d = new Date(m + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 6); return String(d.getUTCDate()).padStart(2, '0') + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
+
 function toonWeekKlanten() {
   const doel = el('wk-klanten'); if (!doel || !WEEK || !WEEK.klantprofielen) return;
   const z = WEEK_ZOEK.toLowerCase();
   const rijen = WEEK.klantprofielen.klanten.filter(r => (WEEK_FILTER === 'Alle' || r.groep === WEEK_FILTER)
     && (!z || [r.email, r.producten, r.land, r.ontdekt, r.kanalen.join(' '), r.gebruikt.join(' ')].join(' ').toLowerCase().includes(z)));
-  doel.innerHTML = `<table><thead><tr><th>Klant</th><th>Status</th><th>Verkoopt</th><th>Land</th><th class="num">Artikelen</th><th class="num">Live</th><th>Kanalen</th><th>Ontdekt via</th><th>Gebruikt</th><th>Waarom (afgeleid)</th></tr></thead><tbody>
-    ${rijen.map(r => `<tr><td>${veilig(r.email)}${r.actief ? '' : '<span class="wk-tag" title="Geen afgerond werk in 12 weken">stil</span>'}</td><td>${veilig(r.groep)}${r.plan ? ' · ' + veilig(r.plan) : ''}</td>
-      <td>${veilig(r.producten)}</td><td title="${veilig(r.land_bron)}">${veilig(r.land)}</td><td class="num">${getal(r.items)}</td><td class="num">${getal(r.live)}</td>
-      <td>${r.kanalen.map(veilig).join(', ') || '—'}</td><td title="${veilig(r.ontdekt_bron)}">${veilig(r.ontdekt)}</td><td>${r.gebruikt.map(veilig).join(', ') || '—'}</td><td style="white-space:normal;min-width:200px">${veilig(r.waarom || '—')}</td></tr>`).join('')
-      || '<tr><td class="leeg" colspan="10">Niemand in deze selectie.</td></tr>'}</tbody></table>`;
+  doel.innerHTML = `<table class="wk-klanten"><thead><tr><th>Klant</th><th>Verkoopt</th><th>Land</th><th>Artikelen</th><th>Kanalen</th><th>Kwam via</th><th>Gebruikt</th><th>Waarom betaalt hij (afgeleid)</th></tr></thead><tbody>
+    ${rijen.map(r => `<tr><td>${veilig(r.email)}<br><span style="color:var(--zacht)">${veilig(r.groep)}${r.plan ? ', ' + veilig(r.plan) : ''}${r.actief ? '' : ', stil'}</span></td><td>${veilig(r.producten)}</td><td title="${veilig(r.land_bron)}">${veilig(r.land)}</td>
+      <td>${nl(r.items)} <span style="color:var(--zacht)">(${nl(r.live)} live)</span></td><td>${r.kanalen.map(veilig).join(', ') || '—'}</td><td title="${veilig(r.ontdekt_bron)}">${veilig(r.ontdekt)}</td><td>${r.gebruikt.map(veilig).join(', ') || '—'}</td>
+      <td style="max-width:260px">${veilig(r.waarom || '—')}</td></tr>`).join('') || '<tr><td colspan="8" style="color:var(--zacht)">Niemand in deze selectie.</td></tr>'}</tbody></table>
+    <p class="wk-noot">'Waarom betaalt hij' is afgeleid uit gebruik (en de opzegreden bij vertrekkers), niet gevraagd. Alleen een gesprek geeft het echte antwoord.</p>`;
 }
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('#wk-filter button[data-g]'); if (!b) return;
-  WEEK_FILTER = b.dataset.g;
-  for (const x of document.querySelectorAll('#wk-filter button')) x.classList.toggle('aan', x === b);
-  toonWeekKlanten();
-});
-document.addEventListener('input', (e) => { if (e.target.id === 'wk-zoek') { WEEK_ZOEK = e.target.value; toonWeekKlanten(); } });
 
+// ── inzichtenlog (paneel)
+function paneelItems() { return ((WEEK && WEEK.onderzoek && WEEK.onderzoek.log) || []); }
+function paneelTeller() { el('wk-teller').textContent = paneelItems().filter(r => r.status === 'actief').length; }
+function toonPaneel() {
+  const items = paneelItems();
+  const tabs = [['kort', 'Korte termijn', r => r.status === 'actief' && r.horizon === 'kort'], ['lang', 'Lange termijn', r => r.status === 'actief' && r.horizon === 'lang' && r.thema !== '80/20'],
+    ['8020', '80/20', r => r.status === 'actief' && r.thema === '80/20'], ['af', 'Afgerond', r => r.status !== 'actief']];
+  el('wk-tabs').innerHTML = tabs.map(([k, t, f]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === PANEEL_TAB}" class="${k === PANEEL_TAB ? 'aan' : ''}">${t} (${items.filter(f).length})</button>`).join('');
+  const f = tabs.find(t => t[0] === PANEEL_TAB)[2], lijst = items.filter(f);
+  const datum = (x) => x ? x.slice(8, 10) + '-' + x.slice(5, 7) : '';
+  el('wk-paneel-lijst').innerHTML = lijst.length ? lijst.map(r => `<div class="wk-ins ${r.status !== 'actief' ? 'af' : ''}"><div class="k">${veilig(r.kop)}</div>
+    <p>${veilig(r.tekst)}</p><p class="stap">${veilig(r.stap)}</p><p style="color:var(--zacht);font-size:13px">${veilig(r.bewijs || '')}</p>
+    <div class="hist"><span>${r.sterkte === 'sterk' ? 'sterk bewijs' : 'richting'}</span><span>voor het eerst gezien ${datum(r.eerst_gezien)}</span><span>${r.keer_bevestigd}× bevestigd</span>
+      ${r.n_groei ? `<span>steekproef gegroeid van ${nl(r.n_groei[0])} naar ${nl(r.n_groei[1])}</span>` : ''}${r.status === 'vervallen' ? '<span>niet meer van toepassing</span>' : ''}${r.verloop && r.verloop.length > 1 ? spark(r.verloop.map(v => v.waarde)) : ''}</div>
+    <div class="acties">${r.status === 'actief' ? `<button class="wk-link" type="button" data-actie="gedaan" data-id="${veilig(r.id)}">Afvinken, ik heb dit gedaan</button><button class="wk-link" type="button" data-actie="negeren" data-id="${veilig(r.id)}">Negeren</button>`
+      : `<button class="wk-link" type="button" data-actie="actief" data-id="${veilig(r.id)}">Weer actief maken</button>`}</div></div>`).join('')
+    : '<p class="sub" style="margin-top:18px">Niets in deze lijst. Inzichten verschijnen hier zodra de data ze draagt.</p>';
+}
+function paneel(open) {
+  const p = el('wk-paneel');
+  if (open) { PANEEL_VORIG = document.activeElement; toonPaneel(); p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); p.querySelector('.blad').focus(); }
+  else { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); if (PANEEL_VORIG && PANEEL_VORIG.focus) PANEEL_VORIG.focus(); }
+}
+async function zetInzicht(id, status) {
+  const r = (paneelItems().find(x => x.id === id)); if (!r) return;
+  const oud = r.status; r.status = status; toonPaneel(); paneelTeller();
+  try {
+    const res = await fetch(API + '/api/beheer/week/inzicht', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOKEN }, body: JSON.stringify({ id, status }) });
+    if (!res.ok) throw new Error('server ' + res.status);
+  } catch (e) { r.status = oud; toonPaneel(); paneelTeller(); alert('Opslaan mislukt: ' + e.message); }
+}
+
+// ── live strook en tikkende tijden
 function toonNu() {
-  const d = NU; if (!d) return;
-  const g = d.geld || {};
-  const cel = (id, l, v, o) => `<div class="cel" id="${id}"><div class="l">${l}</div><div class="v">${v}</div><div class="o">${o || ''}</div></div>`;
-  const vorige = {}; for (const c of document.querySelectorAll('#wk-live .cel .v')) vorige[c.parentNode.id] = c.textContent;
-  el('wk-live').innerHTML = `<div class="kop"><b><span class="puls"></span>Nu</b><span id="nu-leeftijd">zojuist</span></div>
-    ${cel('nu-aanm', 'Aanmeldingen vandaag', getalOfStreep(d.aanmeldingen_vandaag))}
-    ${cel('nu-actief', 'Actieve klanten vandaag', getalOfStreep(d.actief_vandaag))}
-    ${cel('nu-werk', 'Werk afgerond vandaag', getalOfStreep(d.werk_vandaag), d.werk_24u != null ? getal(d.werk_24u) + ' in 24 uur' : '')}
-    ${cel('nu-laatst', 'Laatste afgeronde klus', d.laatste_werk ? geleden(d.laatste_werk) : '—', d.laatste_werk ? 'geleden, om ' + klok(d.laatste_werk) : '')}
-    ${cel('nu-mrr', 'MRR nu (exact)', g.gekoppeld ? euro(g.mrr).replace(',00', '') : 'onbekend', g.gekoppeld ? `${g.betalend} betalend · ${g.proef} in proef` : veilig(g.reden || ''))}
-    <div class="recent">${(d.recent || []).slice(0, 5).map(r => `<div><b>${veilig(r.email)}</b> <span>${veilig(r.bron || 'geen opgave')}</span> <span>${geleden(r.aangemeld)} geleden</span></div>`).join('') || '<div>Nog geen aanmeldingen.</div>'}</div>`;
-  for (const c of document.querySelectorAll('#wk-live .cel')) {
-    const nieuw = c.querySelector('.v').textContent;
-    if (vorige[c.id] != null && vorige[c.id] !== nieuw && c.id !== 'nu-laatst') { c.classList.add('flits'); }
-  }
+  const d = NU; if (!d) return; const g = d.geld || {};
+  const oud = {}; for (const x of document.querySelectorAll('#wk-nu dd')) oud[x.id] = x.textContent;
+  const rij = (id, l, v) => `<dt>${l}</dt><dd id="${id}">${v}</dd>`;
+  el('wk-nu').innerHTML = `<div class="kop"><span class="puls"></span>Nu live</div><dl>
+    ${rij('nu-aanm', 'Aanmeldingen vandaag', getalOfStreep(d.aanmeldingen_vandaag))}${rij('nu-actief', 'Actieve klanten vandaag', getalOfStreep(d.actief_vandaag))}
+    ${rij('nu-werk', 'Klussen afgerond vandaag', getalOfStreep(d.werk_vandaag))}${rij('nu-laatst', 'Laatste klus', d.laatste_werk ? geleden(d.laatste_werk) + ' geleden' : '—')}
+    ${rij('nu-mrr', 'MRR nu', g.gekoppeld ? '€ ' + nl(g.mrr) : 'onbekend')}</dl>
+    <div class="klein" id="nu-leeftijd">zojuist</div>`;
+  for (const x of document.querySelectorAll('#wk-nu dd')) if (oud[x.id] != null && oud[x.id] !== x.textContent && x.id !== 'nu-laatst') x.classList.add('flits');
   wkTik();
 }
-// Eén tik per seconde houdt de "bijgewerkt"-teksten levend, zonder te laden.
 function wkTik() {
   const s = (t) => { const x = Math.max(0, Math.round((Date.now() - t) / 1000)); return x < 90 ? x + ' s' : Math.round(x / 60) + ' min'; };
   const a = el('nu-leeftijd'); if (a && NU_OP) a.textContent = 'bijgewerkt ' + s(NU_OP) + ' geleden';
-  const b = el('wk-leeftijd'); if (b && WEEK_OP) b.textContent = 'cijfers ' + s(WEEK_OP - (WEEK.leeftijd_sec || 0) * 1000) + ' oud' + (WEEK.bezig ? ' · ververst op de achtergrond…' : '');
+  const b = el('wk-leeftijd'); if (b && WEEK_OP) b.textContent = 'cijfers ' + s(WEEK_OP - ((WEEK && WEEK.leeftijd_sec) || 0) * 1000) + ' oud' + (WEEK && WEEK.bezig ? ', ververst op de achtergrond' : '');
 }
 setInterval(wkTik, 1000);
 async function haalNu() { try { NU = await vraag('/api/beheer/week/nu'); NU_OP = Date.now(); toonNu(); } catch (e) {} }
 async function haalWeek() {
   try {
-    const d = await vraag('/api/beheer/week');
-    WEEK = d; WEEK_OP = Date.now(); toonWeek();
-    if (d.bezig && !d.kaarten) setTimeout(haalWeek, 4000);   // eerste keer: snel terugkomen
-  } catch (e) { if (!WEEK) el('wk-inhoud').innerHTML = '<div class="wk-wacht">Kon de weekcijfers niet laden: ' + veilig(e.message) + '</div>'; }
+    const d = await vraag('/api/beheer/week'); WEEK = d; WEEK_OP = Date.now(); toonWeek();
+    if (d.bezig && !d.kaarten) setTimeout(haalWeek, 4000);
+  } catch (e) { if (!WEEK) el('wk-inhoud').innerHTML = '<div class="wk-wacht">Kon de cijfers niet laden: ' + veilig(e.message) + '. Vernieuw de pagina om het opnieuw te proberen.</div>'; }
 }
+
+// ── bediening: navigatie, paneel, tooltip, filters
+el('wk-nav').innerHTML = WK_NAV.map(([id, t]) => `<a href="#${id}" data-nav="${id}">${t}</a>`).join('');
+el('wk-nav').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-nav]'); if (!a) return; e.preventDefault();
+  const x = el(a.dataset.nav); if (x) x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((ents) => { for (const e of ents) if (e.isIntersecting) for (const a of document.querySelectorAll('#wk-nav a')) a.classList.toggle('aan', a.dataset.nav === e.target.id); }, { rootMargin: '-20% 0px -70% 0px' });
+  new MutationObserver(() => { for (const [id] of WK_NAV) { const x = el(id); if (x && !x._gezien) { x._gezien = 1; io.observe(x); } } }).observe(el('wk-inhoud'), { childList: true });
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#wk-open-paneel') || e.target.closest('[data-paneel="open"]')) return paneel(true);
+  if (e.target.closest('[data-sluit]')) return paneel(false);
+  const t = e.target.closest('#wk-tabs button[data-tab]'); if (t) { PANEEL_TAB = t.dataset.tab; return toonPaneel(); }
+  const a = e.target.closest('button[data-actie]'); if (a) return zetInzicht(a.dataset.id, a.dataset.actie);
+  const f = e.target.closest('#wk-filter button[data-g]');
+  if (f) { WEEK_FILTER = f.dataset.g; for (const x of document.querySelectorAll('#wk-filter button')) x.classList.toggle('aan', x === f); toonWeekKlanten(); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el('wk-paneel').classList.contains('open')) paneel(false); });
+document.addEventListener('input', (e) => { if (e.target.id === 'wk-zoek') { WEEK_ZOEK = e.target.value; toonWeekKlanten(); } });
+const tip = () => el('wk-tip');
+document.addEventListener('mouseover', (e) => { const x = e.target.closest('[data-tip]'); if (x) { tip().textContent = x.dataset.tip; tip().style.opacity = 1; } });
+document.addEventListener('mousemove', (e) => { if (tip().style.opacity === '1') { tip().style.left = (e.clientX + 12) + 'px'; tip().style.top = (e.clientY - 34) + 'px'; } });
+document.addEventListener('mouseout', (e) => { if (e.target.closest('[data-tip]')) tip().style.opacity = 0; });
+document.addEventListener('focusin', (e) => { const x = e.target.closest && e.target.closest('[data-tip]'); if (x) { const r = x.getBoundingClientRect(); tip().textContent = x.dataset.tip; tip().style.opacity = 1; tip().style.left = r.left + 'px'; tip().style.top = (r.top - 34) + 'px'; } });
+document.addEventListener('focusout', () => { tip().style.opacity = 0; });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN) { haalNu(); haalWeek(); } });
 
 el('in-wachtwoord').addEventListener('keydown', (e) => { if (e.key === 'Enter') inloggen(); });

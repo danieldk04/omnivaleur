@@ -21511,3 +21511,7 @@ Daniel vond reeks 2 (sock, monday, goose) zwak en AI-achtig: geen logische verha
 - Geleerd: een diepe `range()`-offset op `jobs` (190.000 rijen) loopt op de statement timeout; pagineer op `done_at` (keyset, zie `_op_tijd`) en probeer een pagina opnieuw. Parallel laden verlaagt de duur van 100 naar ±40 s maar vergroot de kans op timeouts.
 - Wijziging buiten het scherm: een delete-job omdat het item elders verkocht is krijgt `payload.reden = "elders_verkocht"` (`crosslist._enqueue_extension_delete`), zodat auto-delisten vanaf nu gemeten wordt.
 - Niet getest tegen echte bron: Stripe en GA4 (geen sleutels in de cloud). Eerste controle op de server: MRR laatste week naast `_geld()["mrr"]`.
+
+
+### 15-12-2026: weekdashboard herontworpen, koude mail als hoofdthema
+Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar transparant over zijn en de mailoptimalisatie voeden. Gebouwd: sectie koude mail met zekerheidstoets (z-toets, 95%), inzichtenlog dat blijft groeien en een 80/20-thema. Bevindingen: ~1 betaler per 200 mails; leads met 500+ advertenties melden zich 10x vaker aan; mail 3 levert 1,6% reactie; 62 warme leads wachten op Daniel.

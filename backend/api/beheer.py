@@ -27,6 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
 
 from backend.api.deps import get_current_user_full
 from backend.config import settings
@@ -895,7 +896,7 @@ WEEK_VERVERS_NA = 600
 def _week_bouwen(weken: int) -> None:
     from backend.services.week_dashboard import bouw_week
     try:
-        data = bouw_week(weken)
+        data = bouw_week(weken, bewaar=True)   # alleen de server bewaart het inzichtenlog
         with _week_slot:
             _week.update(data=data, tijd=time.time(), fout=None, weken=weken)
     except Exception as e:  # noqa: BLE001
@@ -929,6 +930,30 @@ def week(weken: int = 12, ververs: bool = False, user=Depends(get_current_user_f
         return {"bezig": True, "fout": _week["fout"]}
     return {**_week["data"], "bezig": _week["bezig"], "leeftijd_sec": round(time.time() - _week["tijd"]),
             "fout": _week["fout"]}
+
+
+class InzichtStatus(BaseModel):
+    id: str
+    status: str
+
+
+@router.post("/week/inzicht")
+def week_inzicht(body: InzichtStatus, user=Depends(get_current_user_full)):
+    """Een inzicht afvinken (gedaan), negeren of weer actief maken. Het log blijft bewaard."""
+    _eigenaar(user)
+    from backend.services.week_dashboard import log_status_zetten
+    try:
+        gevonden = log_status_zetten(body.id, body.status)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Unknown status")
+    if not gevonden:
+        raise HTTPException(status_code=404, detail="Unknown insight")
+    # de cache meteen bijwerken, zodat het scherm niet op de volgende berekening wacht
+    with _week_slot:
+        for r in ((_week["data"] or {}).get("onderzoek") or {}).get("log") or []:
+            if r["id"] == body.id:
+                r["status"] = body.status
+    return {"ok": True}
 
 
 @router.get("/week/nu")
