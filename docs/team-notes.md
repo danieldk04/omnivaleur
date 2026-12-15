@@ -21454,3 +21454,4 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 
 ## 15-12-2026: SEO-ronde (Claude, routine omnivaleur-seo-tweewekelijks)
 - Chrome niet verbonden, dus geen Ahrefs-crawl en geen Analytics. Search Console wel via /api/content/zoekdata?days=28. Twee titels en omschrijvingen gewijzigd in content_pages (how-to-get-more-views-on-vinted, vinted-to-ebay), details en oude teksten in docs/seo-leerlog.md. Geen codewijziging.
+- (vervolg 15-12) Chrome later wel verbonden: Ahrefs-crawl klaar, Health Score 99, 4xx op 3 pagina's en 4 kapotte afbeeldingen nog niet uitgezocht. De twee nieuwe titels waren pas na ruim 20 minuten live (niet 5).
