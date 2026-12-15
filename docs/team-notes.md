@@ -21451,3 +21451,6 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 - Facebook kort doorzocht: geen NL/BE-klachten over concurrenten gezien. Details in docs/concurrentenonderzoek-28-10-2026.md.
 - Later op 14-12 (Daniel: 'Ja, publiceer'): Relistly-vergelijking live (/vs/omnivaleur-vs-relistly en /nl/vergelijking/omnivaleur-vs-relistly-vergelijking), nagelezen en op rekenfout, bijschrift en taalfouten hersteld in content_pages. Oud bijschrift 'alleen Vinted-import werkt' staat nog op 37 andere blogpagina's (bron is gerepareerd).
 - Later op 14-12 (Daniel: 'Ja, vervang ze'): het oude import-bijschrift vervangen op 43 blogpagina's in content_pages (22 EN, 21 NL, ook vertaalde varianten); hercontrole op de database: 0 over.
+
+## 15-12-2026: SEO-ronde (Claude, routine omnivaleur-seo-tweewekelijks)
+- Chrome niet verbonden, dus geen Ahrefs-crawl en geen Analytics. Search Console wel via /api/content/zoekdata?days=28. Twee titels en omschrijvingen gewijzigd in content_pages (how-to-get-more-views-on-vinted, vinted-to-ebay), details en oude teksten in docs/seo-leerlog.md. Geen codewijziging.

@@ -39,3 +39,17 @@ Crawl gestart 01-12 (project 10426457), uitkomst staat in team-notes.
 
 ## 12-12-2026: ronde buiten de routine om (opdracht Daniel)
 Titels gewijzigd van alle gratis tools (13) en van: best-time-to-post-on-vinted, how-to-create-bundles-on-vinted, bundel-maken-op-vinted, bestelling-annuleren-op-vinted, verzendlabel-marktplaats-printen, marktplaats-kosten-overzicht. Voor de 8-wekenregel telt 12-12: niet opnieuw wijzigen voor 06-02-2027. Oude titels staan in team-notes. Linkbuilding: docs/linkbuilding.md.
+
+## Ronde 15-12-2026
+Chrome niet verbonden (extensie onbereikbaar): geen Ahrefs-crawl, geen Google-SERP in Chrome, geen Analytics. Cijfers via `/api/content/zoekdata?days=28` (Search Console, 28 dagen). Totaal: 251 klikken, 47,8K vertoningen.
+Kandidaten die aan alle regels voldoen waren er maar twee (de rest is gewijzigd op 29-30-10 (vrij vanaf 24-12), 01-12 of 12-12). Pagina's niet aangeraakt wegens 8 weken: how-to-create-bundles (9.550 vert.), best-time-to-post (11.716), shipping-options, cancel-order, bestelling-annuleren, marktplaats-in-english, buyer-protection, avoid-selling-twice, how-to-price.
+
+| pagina | datum | oude titel | nieuwe titel | ervoor (28d) |
+|---|---|---|---|---|
+| how-to-get-more-views-on-vinted | 15-12 | How to Get More Views on Vinted: The 2026 Reseller Guide | Get More Views on Vinted: Fix Zero Views Fast (2026) | 3 klikken, 855 vert., CTR 0,35%, pos 8,5 |
+| vinted-to-ebay | 15-12 | Vinted to eBay Crosslisting Guide 2026: Sync Inventory | Vinted to eBay Crosslisting: Steps, Fees and Ban Risk | 10 klikken, 1.145 vert., CTR 0,87%, pos 9,3 |
+
+Oude omschrijvingen: views: "Stuck with zero views on Vinted? Learn how the 2026 search algorithm works, fix your titles, optimize photos, and cross-list to sell faster." ebay: "Learn how to cross-list from Vinted to eBay in 2026 without getting banned. Step-by-step workflow, fee breakdown, and inventory sync."
+Concurrentie (alleen WebSearch, bij benadering, concurrentpagina's niet geopend): views: bronnen noemen foto's (tot 20), sleutelwoorden in titel, prijs, herplaatsen (nieuwste eerst), betaalde bump. eBay: crosslist.com, ExportYourStore (beta) en Crosslist Magic zijn vendorpagina's. Hiaat in inhoud niet vastgesteld.
+Beoordeling: vanaf 12-01-2027 vergelijken met bovenstaande cijfers bij gelijke positie. Eerstvolgende wijziging aan deze twee mag vanaf 09-02-2027.
+Niet gedaan: stap 6 (Ahrefs), 6b (tools: GA4 en 90-dagen zoekvragen), 4b volledig. Volgende ronde inhalen.
