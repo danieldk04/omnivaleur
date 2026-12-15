@@ -50,6 +50,28 @@ dat ze maar een keer benaderd worden wel.
   per dag, minstens 5 minuten tussen twee DM's, geen link in de eerste DM, geen volgen of liken, 4 zinnen of korter,
   persoonlijk. Meldt Instagram een blokkade of waarschuwing: stoppen en melden.
 
+## Richting van Daniel, 15-12-2026: zoveel mogelijk, maar hyperrelevant, en een ja meteen oppakken
+Na de meting van 15-12 (87 benaderd, 7 ja, 0 betalende klanten) zei Daniel: zoveel mogelijk mensen benaderen, breed
+mag, maar alleen hyperrelevant. Dat geldt boven de 8 per dag; 8 is een vloer, geen doel.
+- **Hyperrelevant is de poortwachter.** Een verkoper "over het algemeen" is niet genoeg. Wel: (a) verkoopt zelf op
+  Vinted, Marktplaats of 2dehands, of reselt/crosslist, en praat daar zichtbaar over (voorraad, prijzen, sourcing,
+  inkoop, verzendtips); of (b) creator wiens content hierover gaat: Vinted-tips, reselling, thrift/kringloop-hauls,
+  bijverdienen met tweedehands, kleine webshops die tweedehands verkopen. Geen algemene lifestyle-, interieur- of
+  mode-accounts, geen winkel die alleen fysiek verkoopt, geen account zonder post in de laatste 30 dagen. Twijfel: niet
+  benaderen, volgende kandidaat. Noteer in het leerlog per ja waarom hij hyperrelevant was.
+- **Meer volume zonder de veiligheidsgrenzen te raken:** de DM-limiet (15 per dag) en de mailopbouw blijven staan.
+  Haal extra volume uit andere kanalen: TikTok- en YouTube-creators in de niche (comment of zakelijk mail), blogs en
+  nieuwsbrieven, contactformulieren, communities en Facebookgroepen voor Vinted- en Marktplaatsverkopers. Is een
+  grens de beperking, meld het aan Daniel in plaats van hem op te rekken.
+- **Een ja is het kostbaarste wat er is: spring er dezelfde run op.** Niet wachten op de volgende ronde. Direct: reactie
+  loggen, link maken en sturen, uitleggen hoe aanmelden werkt (zelf registreren, daarna zet Daniel Ultra erop), en
+  in je rapport staat "Daniel: Ultra geven aan X" bovenaan als NU-punt. Twee dagen later opnieuw kijken of ze zijn
+  aangemeld (`creator_commissie.py stand`, team-notes-trechter) en zo niet een korte, persoonlijke herinnering sturen
+  met de eerstvolgende stap (extensie installeren, een artikel plaatsen). Houd per ja bij hoe ver hij is: link, aangemeld,
+  extensie, eerste artikel, eerste betalende klant.
+- **Meet verder dan het ja.** Zet in het leerlog elke dag de stand per ja-creator in die vijf stappen, zodat zichtbaar
+  wordt waar ze afhaken.
+
 ## Verspreid over de dag (menselijk gedrag)
 De taak draait drie keer per dag: 10:30, 13:30 en 16:30 (werkdagen en weekend). Elke run verstuurt hooguit een derde
 van het mailmaximum (`--limit`, afgerond naar boven), met minstens 10 minuten tussen twee mails (`sleep` tussen de
