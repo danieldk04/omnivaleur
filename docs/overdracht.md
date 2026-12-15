@@ -843,4 +843,4 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## Aanvulling 15-12 (onderwerpbeelden)
 - Top 20 artikelen en NL-tweelingen hebben een eigen onderwerpbeeld (`frontend/assets/blog/scene/`, live c7b0e8da); niet-passende app-screenshots zijn uit die verkopersgidsen. Details en valkuilen: team-notes 15-12.
-- Open (iedereen): resterende ±230 artikelen in `beeld_plan.PLAN` zetten (20 per keer) en `scripts/beeld_toepassen.py` draaien; daarna de blogmachine laten kiezen voor nieuwe artikelen. Gemini-gratis heeft geen beeldquota.
+- Later op 15-12: ALLE 254 pagina's hebben nu een onderwerpbeeld met beschrijvende alt (beeld_auto.py voor de rest), plus drie echte hulppagina-schermafbeeldingen. Open (iedereen): nieuwe artikelen krijgen nog de oude titelkaart tot `scripts/beeld_toepassen.py` (lokaal, Chrome) draait; zie team-notes 15-12 (later). Gemini-gratis heeft geen beeldquota.

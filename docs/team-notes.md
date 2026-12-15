@@ -21475,3 +21475,12 @@ Daniel houdt het aanbod bij opzeggen zoals gebouwd: 2 maanden half geld, of de v
 
 ## 15-12-2026: leadgen aanvullen (Claude, routine)
 - Wachtrij voor 51, na 51: script deed niets (drempel 40). Mailronde van de laatste 24 uur draaide (laatste ronde loopt, 5 van 6 geslaagd), geen gat, geen seintje nodig.
+
+## 15-12-2026 (later): onderwerpbeelden voor ALLE artikelen, alt-tekst, bronschermafbeeldingen (Claude, vraag Daniel)
+- Daniel: ook echte dashboard- en Vinted/Marktplaats-beelden waar gepast, goede alt-tekst op alle afbeeldingen, en alle resterende artikelen nu.
+- Gedaan: alle 254 gepubliceerde pagina's (EN en NL) hebben een eigen beeld in `frontend/assets/blog/scene/`. Top 20 met de hand (`beeld_plan.PLAN`), de rest automatisch uit eigen gegevens (`backend/content/beeld_auto.py`): crosslisting X naar Y uit de slug (schema), vergelijkingen met de concurrent uit de slug (VS-kaart, 17 stuks), alle andere verkopersgidsen met een pictogram per onderwerp (±35 pictogrammen) plus de eerste zin van de korte samenvatting. Geen getal of bewering in een beeld dat niet in het artikel staat.
+- Alt-tekst: elk beeld heeft een beschrijvende alt in de taal van de pagina in `scene/<slug>.json` (beschrijving plus de kernzin). `_render_page` zet hem als `page.hero_alt`; de template gebruikt hem voor het hero-plaatje en voor `og:image:alt`, anders de H1. Alle 819 inline plaatjes in artikelen hadden al een alt.
+- App-screenshots in verkopersgidsen (pillar B): alleen nog waar het onderwerp erom vraagt (`scripts/beeld_toepassen._toegestaan`: marge, belasting, relisten, voorraad, dubbel verkopen; bij automatiseringsgidsen een van vier, per slug wisselend). Pillar A en C ongewijzigd.
+- Echte schermafbeeldingen: drie openbare hulppagina's (Vinted annuleren, Vinted vakantiemodus, Marktplaats Kopersbescherming) bijgesneden, met bronvermelding en link, in EN en NL (`beeld_plan.BRON_SCREENSHOTS`, `scripts/beeld_bronnen.py`). Bewust niet: Vinted-bundelpagina (gaat over sets, niet over bundels), catalogus- en zoekpagina's (privéverkopers en cookiemuur), pagina's achter inlog. Auteursrecht: kleine uitsnede als illustratie met bron; als een platform bezwaar maakt, verwijderen.
+- Nieuwe artikelen: de blogmachine (Railway) kan geen Chrome starten, die maakt nog de oude titelkaart. `python3.13 scripts/beeld_toepassen.py --apply --nur-beelden`, commit en deploy, dan `--apply` zet ze om; het script verwerkt altijd alle pagina's en is herhaalbaar.
+- Cache: een gewijzigde pagina was pas na ±5 tot 20 minuten live.
