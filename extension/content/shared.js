@@ -3534,6 +3534,13 @@ window.CL = (() => {
         if (sw2 && sw2.checked) { sw2.click(); await sleep(400); }
         return false;
       }
+      // De vertaalde titel is vaak langer dan de 60 tekens die 2dehands toelaat, en
+      // dan publiceert het formulier niet (Mieneke, 16-12-2026: tot 83 tekens).
+      const tf = qs('input[name="title_fr-BE"]');
+      if (tf && (tf.value || "").length > 60) {
+        fillInput(tf, smartTrunc(tf.value, 60));
+        await sleep(300);
+      }
       clog("frans: aan, titel en beschrijving vertaald");
       return true;
     } catch (e) {

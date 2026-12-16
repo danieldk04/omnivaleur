@@ -108,6 +108,8 @@ MINIMALE_VINTED_PLAATS_VERSIE = (1, 0, 386)
 # bijgewerkte kopie polt. Verwijderen, verlengen en de verzendkosten bijwerken op
 # 2dehands vullen geen beschrijving in en gaan gewoon door.
 MINIMALE_MP_BESCHRIJVING_VERSIE = (1, 0, 400)
+# Vanaf hier kort de extensie de Franse 2dehands-titel zelf in tot 60 tekens.
+MINIMALE_FRANS_VERSIE = (1, 0, 456)
 # "kinderen tassen" (kinderrugzakjes en -tassen) bestaat in de extensie pas vanaf
 # 1.0.395 (17-10-2026, Janneke 31d28378: teddyrugzakjes stonden als volwassen
 # rugtas en haar eigen instelling "Vinted alleen kinderen" hield ze tegen). Een
@@ -3196,6 +3198,11 @@ def get_pending_jobs(request: Request, platform: str = None, user_id: str = Depe
 
     ready = []
     for j in due:
+        # Kopieën vóór 1.0.456 laten de Franse titel te lang staan, waarna 2dehands
+        # het hele zoekertje weigert. Die krijgen de Franse optie niet mee.
+        if (platform is not None and (j.get("payload") or {}).get("tweedehands_frans")
+                and (versie_van_de_kopie is None or versie_van_de_kopie < MINIMALE_FRANS_VERSIE)):
+            j["payload"] = {k: v for k, v in j["payload"].items() if k != "tweedehands_frans"}
         # Verzendkosten van een bestaand 2dehands-zoekertje: alleen naar een kopie
         # die het kan, en niet meer zodra de vorige keer mislukte. Zie
         # _bijwerken_2dh_staat_stil.

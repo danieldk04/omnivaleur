@@ -31,7 +31,8 @@ function draai(f) {
     MutationObserver: class { observe() {} disconnect() {} }, Event: class {}, KeyboardEvent: class {}, InputEvent: class {},
     chrome: { runtime: { sendMessage(m, cb) { if (cb) cb(); } } } };
   sandbox.window = sandbox;
-  sandbox.window.HTMLSelectElement = class {}; sandbox.window.HTMLInputElement = function () {}; sandbox.window.HTMLTextAreaElement = function () {};
+  sandbox.window.HTMLSelectElement = class {}; sandbox.window.HTMLInputElement = function () {};
+  Object.defineProperty(sandbox.window.HTMLInputElement.prototype, "value", { set(v) { this._v = v; }, configurable: true }); sandbox.window.HTMLTextAreaElement = function () {};
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "extension", "content", "shared.js"), "utf8"), sandbox);
   return sandbox.window.CL;
@@ -50,5 +51,9 @@ function draai(f) {
   { const f = formulier(); f.sw.checked = true; f.titel._v = "x"; f.besch.value = "y";
     const u = await draai(f).zetFransAan({ tweedehands_frans: "aan" });
     check("stond al aan: blijft aan", u === true && f.sw.checked); }
+  { const f = formulier(); f.sw.checked = true; f.besch.value = "y";
+    f.titel._v = "Grande bague pour dames en or 14 carats avec un diamant taille poire très luxueuse"; f.titel.dispatchEvent = () => {};
+    const u = await draai(f).zetFransAan({ tweedehands_frans: "aan" });
+    check("te lange Franse titel: ingekort tot 60", u === true && f.titel.value.length <= 60 && f.titel.value.startsWith("Grande bague"), `${f.titel.value.length}`); }
   console.log(mislukt ? `\n${mislukt} FOUT` : "\nalles goed"); process.exit(mislukt ? 1 : 0);
 })();

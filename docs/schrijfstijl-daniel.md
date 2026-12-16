@@ -94,3 +94,4 @@ Bron voor elk conceptantwoord: lees het VOORDAT je een mail voor Daniel schrijft
 - 12-12-2026: Gekeken: 175 mails in Verzonden (laatste 3 dagen), 1 van Daniel, 1 al verwerkt; 0 nieuw, 0 met concept. Niets te leren.
 - 13-12-2026: Gekeken: 201 mails in Verzonden (laatste 3 dagen), 14 van Daniel, 1 al verwerkt; 13 nieuw (vooral linkbuilding-mails uit vaste teksten), 0 met concept. Niets te leren.
 - 14-12-2026 (gedraaid 15-12): Gekeken: 200 mails in Verzonden (laatste 3 dagen), 15 van Daniel, 13 al verwerkt; 2 nieuw, 2 met concept (opzegmails aan één klant). Nieuw: slotzin "stuur me een screenshot" geschrapt en eigen zin "Stond er even niet duidelijk genoeg in bij je!" toegevoegd (1x, geen regel).
+- 16-12-2026: Gekeken: 219 mails in Verzonden (laatste 3 dagen), 6 van Daniel, 2 al verwerkt; 4 nieuw, 1 met concept (woordelijk plus één uitlegzin). Niets nieuws in de regels.
