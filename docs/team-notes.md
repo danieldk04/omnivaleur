@@ -21526,3 +21526,8 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 - MRR: de lopende week telt nu alle Stripe-abonnementen met status active, dezelfde definitie als de live strook (€ 300 tegen € 280 liep uiteen). Oude weken blijven een schatting.
 - Label "3+ kanaal/kanalen" is nu "Geen kanaal / 1 kanaal / 2 kanalen / 3+ kanalen". Patronen ouder dan een maand krijgen een waarschuwing.
 - `Unknown status` en `Unknown insight` staan in `negeer.txt`: vertaaltest weer groen.
+
+## 16-12-2026: leadgen aanvullen (Claude, routine, 19:50)
+- Wachtrij voor ongeveer 0 (afgeleid: na Marktplaats 7 nieuw stond hij op 7), na 25. Marktplaats +7, 2dehands +0, OSM +1, Serper auto +11, stedenronde 0, extra Serper-ronde "extra-be 16-12" (30 opdrachten, Vlaanderen/België per niche) +7.
+- Serper-tegoed nog 101 (gedeeld met de blogresearch). Onder 40 gebleven; gemeld via escaleren.py (leadgen-wachtrij-serper).
+- Mail: ronde liep in de laatste 24 uur, maar overdag van ±05:30 tot 17:50 niets (Mac uit, GitHubs eigen planning sloeg over). De ronde van 17:50 is na 2 uur afgebroken door de tijdslimiet van de workflow. Seintje gegeven om 19:50, die ronde draait.
