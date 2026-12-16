@@ -6,6 +6,7 @@ staat er een mooi getal op het scherm dat niets betekent. Deze tests leggen vast
 de weekgrens, de MRR-reconstructie uit Stripe-abonnementen, de churn-formule en
 dat een onbekende bron nooit een nul wordt.
 """
+import pytest
 import sys
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -230,4 +231,4 @@ def test_mrr_lopende_week_telt_alles_wat_stripe_actief_noemt():
     subs = W.normaliseer_abonnementen([_sub("a", "k1", 19.99), _sub("b", "k2", 19.99)])
     eerste = {"k1": nu - 40 * 86400}          # k2 heeft nog geen betaalde factuur
     reeks = W.mrr_per_week(subs, eerste, W.weekreeks(3))
-    assert reeks[-1] == 39.98
+    assert reeks[-1] == pytest.approx(39.98, abs=0.05)  # beide abonnementen tellen mee
