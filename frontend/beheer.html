@@ -1657,9 +1657,12 @@ function verhaal(d) {
   return `Vorige week ${lijstZin(delen)}.`;
 }
 
-function sectieDoen(d) {
+function doenLijst(d) {
   const log = ((d.onderzoek || {}).log || []).filter(r => r.status === 'actief');
-  const lijst = log.length ? log : ((d.onderzoek || {}).inzichten || []);
+  return log.length ? log : ((d.onderzoek || {}).inzichten || []);
+}
+function sectieDoen(d) {
+  const lijst = doenLijst(d);
   const top = lijst.slice(0, 4);
   if (!top.length) return `<section class="wk-sec" id="wk-doen"><h2>Nog geen stappen die de data draagt</h2><p class="vraag">Zodra er genoeg metingen zijn om iets met zekerheid te zeggen, staan ze hier.</p></section>`;
   return `<section class="wk-sec" id="wk-doen"><h2>${top.length} stappen die de data nu aanwijst</h2>
@@ -1795,8 +1798,8 @@ function sectieKoudeMail(d) {
     <div class="bar" style="width:${Math.max(0.5, 100 * a / t.benaderd) * 0.82}%"><span>${nl(a)}${i ? ` <small>${nl(100 * a / t.benaderd, a / t.benaderd < .05 ? 1 : 0)}%</small>` : ''}</span></div></div>`).join('')}</div>
     <p class="wk-noot">Op schaal getekend. Een aanmelding telt alleen als de mail eerst kwam${m.dagen_tot_aanmelding != null ? `; mediaan ${nl(m.dagen_tot_aanmelding, 1)} dagen tussen eerste mail en aanmelding` : ''}.</p>`;
 
-  const log = (o.log && o.log.length ? o.log.filter(r => r.status === 'actief') : o.inzichten || []).filter(r => MAIL_IDS.includes(r.id));
-  const geleerd = log.length ? `<h3 style="margin-top:36px">Wat de data ons leert</h3><div>${log.map(r => `<div class="wk-stap"><span class="st ${r.sterkte === 'sterk' ? '' : 'richting'}"></span><div>
+  const log = (o.log && o.log.length ? o.log.filter(r => r.status === 'actief') : o.inzichten || []).filter(r => MAIL_IDS.includes(r.id) && !doenLijst(d).slice(0, 4).some(x => x.id === r.id)); // wat al bovenaan staat, niet nog eens
+  const geleerd = log.length ? `<h3 style="margin-top:36px">${doenLijst(d).slice(0, 4).some(x => MAIL_IDS.includes(x.id)) ? 'Meer wat de data ons leert' : 'Wat de data ons leert'}</h3><div>${log.map(r => `<div class="wk-stap"><span class="st ${r.sterkte === 'sterk' ? '' : 'richting'}"></span><div>
       <div class="do">${veilig(r.stap)}<span class="sterkte">${r.sterkte === 'sterk' ? 'sterk bewijs' : 'richting'}</span></div>
       <div class="waarom"><b>${veilig(r.kop)}.</b> ${veilig(r.tekst)}</div><div class="bew">${veilig(r.bewijs || '')}${r.keer_bevestigd > 1 ? ` · ${r.keer_bevestigd} dagen op rij bevestigd` : ''}</div></div></div>`).join('')}</div>` : '';
 
