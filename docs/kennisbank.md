@@ -17,6 +17,32 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## mislukt-tabblad-kan-nog-plaatsen
+
+*16-12-2026 — Dubbele advertentie na herpubliceren - bewaard formulier van mislukte poging wordt later alsnog verzonden; late /complete wist de fout*
+
+11-12-2026 (klant a88de325, 6 dubbel op Marktplaats): create mislukte na ~80 s, de extensie hield het tabblad open ("maak hem zelf af"), de verkoper klikte opnieuw op Plaatsen en verzond 40 minuten later alle tabbladen met de hand. Niet `_recover_stale_claims`, al leek het daarop (hoge doorlooptijd, status done, fout gewist door /complete).
+
+**Why:** de databasestand na een late afronding verbergt de mislukking; alleen de serverlog laat claim, /error en later /complete zien.
+
+**How to apply:** bij "dubbel" eerst `npx -y @railway/cli logs <deploy> --filter <job-id> --json` (vanuit de hoofdcheckout), en kijk of claims elkaar opvolgen terwijl de vorige nog "open" leek. Sinds extensie 1.0.446 sluit een nieuwe poging het oude formulier, en de eerdere fout staat in `result._eerdere_fout`.
+
+16-12-2026 (09e089ec): een 'error'-create met te lange titel werd uren later alsnog 'done', nadat ik zelf had herkanst: dubbel. Voor herkansen van een mislukte create: eerst zeker weten dat het oude formulier niet meer verzonden kan worden (tabblad-fouten 'Not published' blijven open staan).
+
+---
+
+## feedback-blogbeelden-onderwerp
+
+*15-12-2026 — Blogbeelden moeten per artikel hyperrelevant zijn, gratis waar mogelijk; geen standaardbeelden of titelkaarten overal*
+
+Daniel (15-12-2026): bij elk blogartikel stonden dezelfde titelkaart en dezelfde dashboard-screenshots. Hij wil per artikel een beeld dat over het onderwerp zelf gaat (dashboardfoto's, andere sites binnen de kaders, Gemini mag) en zoekt de gratis route. Eerst de top 20, daarna de rest.
+
+**Why:** gratis Gemini heeft quota 0 voor beeldmodellen en Pollinations tekent onleesbare tekst; SVG-scenes met echte tekst werken wel. Zie team-notes 15-12.
+
+**How to apply:** nieuw of herschreven artikel krijgt een regel in `backend/content/beeld_plan.py` en `scripts/beeld_toepassen.py`; zet nooit een app-screenshot in een verkopersgids zonder dat het onderwerp erom vraagt. Sinds 15-12 ook alle ±250 pagina's (beeld_auto.py), met beschrijvende alt en drie echte hulppagina-schermafbeeldingen (beeld_bronnen.py). Nieuwe artikelen krijgen pas hun beeld als `scripts/beeld_toepassen.py` lokaal draait (Railway heeft geen Chrome).
+
+---
+
 ## feedback-geen-cartoonvideos
 
 *13-12-2026 — "Social video's sinds 13-12-2026 - nooit één concept herhalen; geanimeerd en realistisch afwisselen, eerst trendonderzoek"*
@@ -54,18 +80,6 @@ Universele regel (Daniel, 12-12-2026, later die dag): geldt voor elke foutmeldin
 **Why:** Daniel, 12-12-2026: de klant heeft niets aan "ik ben bezig", die wil dat het gefixt is. Zo deed Daniel het zelf ook altijd.
 
 **How to apply:** concept pas opstellen na repareren, testen en live zetten. Versturen blijft alleen na Daniels ja. Kan iets niet, zeg dat dan met wat de klant nu kan doen. Zie "klantfouten-diep-zelf-oplossen" en "concept-altijd-in-chat".
-
----
-
-## mislukt-tabblad-kan-nog-plaatsen
-
-*11-12-2026 — Dubbele advertentie na herpubliceren - bewaard formulier van mislukte poging wordt later alsnog verzonden; late /complete wist de fout*
-
-11-12-2026 (klant a88de325, 6 dubbel op Marktplaats): create mislukte na ~80 s, de extensie hield het tabblad open ("maak hem zelf af"), de verkoper klikte opnieuw op Plaatsen en verzond 40 minuten later alle tabbladen met de hand. Niet `_recover_stale_claims`, al leek het daarop (hoge doorlooptijd, status done, fout gewist door /complete).
-
-**Why:** de databasestand na een late afronding verbergt de mislukking; alleen de serverlog laat claim, /error en later /complete zien.
-
-**How to apply:** bij "dubbel" eerst `npx -y @railway/cli logs <deploy> --filter <job-id> --json` (vanuit de hoofdcheckout), en kijk of claims elkaar opvolgen terwijl de vorige nog "open" leek. Sinds extensie 1.0.446 sluit een nieuwe poging het oude formulier, en de eerdere fout staat in `result._eerdere_fout`.
 
 ---
 

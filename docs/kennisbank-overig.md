@@ -4,6 +4,106 @@ Automatisch gemaakt door `scripts/export_kennisbank.py`. Per kopje staat de map 
 
 ---
 
+## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
+
+*16-12-2026*
+
+Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
+
+**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
+**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
+
+Aanvulling 29-11-2026: de aanbieding is 70% commissie de eerste 3 maanden, daarna 30% (hoger bij meer aangedragen accounts of een grotere creator). De routine moet automatisch en autonoom lopen: zoeken via mail, alle socialmediakanalen en andere plekken met creators met bereik, mikken op de hoogste kans op een ja, en leren van hoe mensen op mails reageren. Technisch verfijnen kan later; eerst mensen benaderen.
+
+Aanvulling 01-12-2026: de routine moet elke ronde zeker mensen benaderen, minimaal 8 per dag (DM's, mails of aanvragen, mix mag), zonder bovengrens zolang de kans op een ja groot is. Kanaal maakt niet uit (mail, Instagram, forums), de niche mag breed zijn, iedereen maar één keer ([[feedback-geen-dubbel-benaderen]]). Optimaliseer voor de plekken met de grootste kans op ja. Aanleiding: Charlotte Bonder zei in één keer ja (gratis toegang gegeven, account aangemaakt 30-11-2026).
+
+Aanvulling 03-12-2026 (toon van de affiliatemail): het voorstel moet vriendelijker en minder direct. Geen "Mijn voorstel:", geen "Geen verplichte posts" en geen harde slotvraag als "Zal ik je account klaarzetten?". Liever iets als "ik zou het leuk vinden om samen...". De tekst in de routine is aangepast.
+
+Aanvulling 15-12-2026: benader zoveel mogelijk mensen, het mag vrij breed, maar ze moeten wel hyperrelevant zijn voor Omnivaleur (niet zomaar verkopers; creators alleen met sterk passende content). Een ja is zeer waardevol: spring er meteen op (gratis toegang aanzetten en zelf berichten sturen), niet als actiepunt bij Daniel laten liggen.
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-data-in-chat-voor-andere-ai
+
+*16-12-2026*
+
+Daniel (15-12-2026) spart met een andere AI (ChatGPT) over groei en wil weekcijfers over Omnivaleur (aanmeldingen, betalende klanten, omzet per maand, opzeggingen, gebruik van functies, kanalen). Vraagt hij om die data, geef dan alles wat je hebt direct in de chat, niet alleen als bestand of opdracht voor een developer.
+
+**Why:** hij plakt het zelf door naar de andere AI, die er een dashboard en advies van maakt.
+
+**How to apply:** haal de echte cijfers zelf op, zet ze compleet in de chat, markeer schattingen en ontbrekende cijfers, geen klantgegevens. Zie [[project-groeikeuzes-december-2026]].
+
+---
+
+## -Users-danieldekoning-Downloads / project-groeikeuzes-december-2026
+
+*15-12-2026*
+
+Op 14-12-2026 vroeg Daniel wat hij nog kan doen nu het meeste geautomatiseerd is. Uitkomst:
+- Affiliatesite bouwen of een site met autoriteit kopen (Flippa): advies OVERSLAAN, nog geen bewijs en winst onzeker.
+- Wat werkt: koude mail (1 betalende klant uit 161 ontvangers), overstappagina's (4 aanmeldingen uit 43 bezoeken), klanten met veel voorraad (vanaf 100 artikelen betaalt ongeveer de helft). Social video's en blogs leverden tot nu toe 0 aanmeldingen.
+- Prijsverhoging per 1 januari (€260 naar €340, daarna 1-4 en 1-7) is nog niet in Stripe ingesteld; Daniel keurt per klant goed voor er iets verandert.
+- Outreach naar buitenlandse verkopers gestart met 16 Vlaamse zaken in de mailwachtrij (data/leads-vlaanderen-14-12.csv).
+
+**Why:** Daniel zoekt naar "de allerbeste optie" op basis van data, niet op gevoel, en wil weten wat hij kan laten liggen.
+**How to apply:** Bij groeivragen eerst deze cijfers gebruiken en nameten; stel geen affiliate- of site-koopplannen voor. Zie [[project-prijsafspraken-grote-verkopers]].
+
+---
+
+## -Users-danieldekoning-Downloads / reference-sleutel-in-chat-roteren
+
+*14-12-2026*
+
+Daniel plakte op 27-11-2026 in een Omnivaleur-sessie een Gemini-API-sleutel in de chat (waarde hier bewust niet bewaard). Omdat hij in een transcript staat, hoort hij geroteerd te worden zodra dat kan.
+
+Op 09-12-2026 gaf Daniel ook de Etsy-sleutel in een gesprek (alleen gebruikt om te lezen, nergens opgeslagen). Ook die hoort geroteerd te worden.
+
+Op 13-12-2026 plakte Daniel terminaluitvoer waarin door het inladen van het .env-bestand van Omnivaleur een stuk van SECRET_KEY als foutmelding verscheen (waarde niet bewaard). Vervangen kan klanten uitloggen en eerder verstuurde links breken, dus eerst nagaan waarvoor de sleutel dient. Zet de waarde in .env tussen aanhalingstekens om herhaling te voorkomen.
+
+**How to apply:** vraag bij gelegenheid of de sleutel al vervangen is; sla sleutels nooit in geheugen op, alleen in het daarvoor bedoelde sleutelbestand buiten git.
+
+---
+
+## -Users-danieldekoning-Downloads / social-video-feedback-storytime
+
+*14-12-2026*
+
+Daniel (24-11-2026): de "buyer door video" is goed. Wil meer storytime, meer spanning en meer invalshoeken (hooks op alle bekende klantpijnpunten), kijken naar voorbeelden van andere accounts op Instagram (ingelogd) en optimaliseren voor conversie, plus een realistischere flow tussen stem en beeld.
+
+**Why:** de eerdere video's haalden nauwelijks weergaven.
+
+**How to apply:** bij nieuwe video's: haak in de eerste seconde per pijnpunt, verhaalopbouw, stemtiming strak op beeld. Aanvulling op [[social-videos-animatie]].
+
+Aanvulling 26-11-2026: let op beeldfouten (kleding die door een persoon heen gaat, laptop in widescreen-vervorming, uitgerekt Omnivaleur-logo) en verwerk echt dashboardbeeld in de video's. Ranking van de week: video met Kevin eerst, daarna 3d-B-toon-midnight-v2. Resultaten van de ingeplande posts ophalen op dinsdag 01-12-2026 en die lijn voortzetten. Build-in-public posts: kort voor X, langer voor Indie Hackers, in de stijl van zijn eerdere posts op beide platforms.
+
+Aanvulling 03-12-2026: "opzich prima", maar voortaan sneller tempo en afwisselende, passende muziek die niet als AI herkend wordt (geen zelf gegenereerde of code-achtige muziek; echte tracks, zoals van Mixkit, gebruikt met zijn toestemming). Minder promo-achtig: ook gewoon resellertips of storytime zonder directe promotie. Zie ook de omnivaleur-notitie feedback-videos-levendig-geen-telewinkel.
+
+Aanvulling 13-12-2026: de sterk door AI gemaakte en gespeelde video's keurde hij af ("de definitie van AI-slop": perfecte personages, perfecte situaties, te traag). Wel goed: UGC-stijl, menselijk en snel, bijvoorbeeld "hoe ik het vind tegenover hoe ik het online zet", met passende trending muziek. Een oproep tot actie aan het eind hoeft niet. Wil vooraf onderzoek naar trends en hooks (TikTok, Google, Instagram), variatie tussen geanimeerd en realistisch, in zowel de NL- als de EN-routine, met gratis of heel goedkope middelen. Eerst 1 of 2 testvideo's laten beoordelen.
+
+---
+
+## -Users-danieldekoning-Downloads / feedback-maximale-autonomie
+
+*14-12-2026*
+
+Daniel (24-11-2026, meerdere sessies): "doe alles maximaal wat je voor mij kan doen, alleen de essentiële dingen voor mij", "je mag alles testen, ook op mijn PC", doel is zekerheid richting 100% en geen actiepunten meer voor hem. Bij een voorgesteld actiepunt dat Claude zelf kon uitvoeren zei hij gewoon "doe dit voor me".
+
+**Why:** zijn tijd is de schaarse resource; een actiepunt dat Claude zelf kan doen is verspilde tijd.
+
+**How to apply:** voer zelf uit, test en meet na (ook lokaal, ook via Chrome), en zet alleen in actiepunten wat echt alleen Daniel kan. Zie ook [[nieuwe-mac-routines-herstellen]].
+
+Aanvulling 26-11-2026 (BTW/OSS-routines): bij routines altijd 100% zeker zijn; weet je iets niet, zoek het zelf uit en escaleer alleen in de uiterste situatie. Daniel stelt steeds de vraag "weet je 100% zeker dat het klopt?"; geef dan bewijs uit de data, geen aannames. Items zonder verkoopdatum uit het verleden negeren, niet meetellen in kwartalen.
+
+Aanvulling 27-11-2026 (klantmailconcepten): bij een concept dat hij nog niet verstuurd heeft vraagt hij expliciet "check met 1000% zekerheid", bijvoorbeeld of een koppeling of export van een extern pakket (zoals ShopFactory) echt bestaat. Zoek dat zelf uit in documentatie en bron, voer pas daarna het concept aan, en bewaar geen aannames als feit.
+
+Aanvulling 28-11-2026: bij openstaande punten (mislukte Vinted-plaatsingen, klantfouten, Stripe-instelling) zegt hij "fix alles met 1000% zekerheid, je mag mn pc besturen"; alle openstaande punten oplossen tot er geen meer zijn.
+
+Aanvulling 29-11-2026 (leadgeneratie): "doe wat je aanraadt, escaleer niet meer naar mij tenzij je echt niet meer weet wat je moet doen". Geldt voor het zoeken naar betrouwbare, relevante leads (digitale aanwezigheid of marktplaatsen). Daniel gaf ook toestemming om zijn pc te besturen (Instagram, mail, forums verkennen) om meer mensen te benaderen.
+
+Aanvulling 13-12-2026: kreeg hij een terminalopdracht om zelf te draaien, dan vroeg hij "doe voor mij op mijn pc", en een opdracht zonder het laden van de instellingen mislukte eerst. Doe het zelf; moet hij echt zelf typen (bijvoorbeeld een geheime sleutel), geef dan een complete, vooraf nagekeken opdracht met uitleg wat hij ziet.
+
+---
+
 ## -Users-danieldekoning-Downloads / project-deco-stones-proefplaatsing
 
 *13-12-2026*
@@ -48,18 +148,6 @@ Daniel (11-12-2026, twee klanten op één dag): klanten melden problemen ook via
 **Why:** hij wil met één keer plakken klaar zijn: probleem opgelost en een bericht dat hij direct kan doorsturen.
 
 **How to apply:** elk genoemd punt zelf op het platform nakijken, repareren wat kan en bewijzen dat het klopt; daarna een kort concept in gewone taal, zonder excuses, met wat de klant nu kan doen. Zie [[feedback-klantronde-kritisch-op-platform]] en [[feedback-maximale-autonomie]].
-
----
-
-## -Users-danieldekoning-Downloads / reference-sleutel-in-chat-roteren
-
-*10-12-2026*
-
-Daniel plakte op 27-11-2026 in een Omnivaleur-sessie een Gemini-API-sleutel in de chat (waarde hier bewust niet bewaard). Omdat hij in een transcript staat, hoort hij geroteerd te worden zodra dat kan.
-
-Op 09-12-2026 gaf Daniel ook de Etsy-sleutel in een gesprek (alleen gebruikt om te lezen, nergens opgeslagen). Ook die hoort geroteerd te worden.
-
-**How to apply:** vraag bij gelegenheid of de sleutel al vervangen is; sla sleutels nooit in geheugen op, alleen in het daarvoor bedoelde sleutelbestand buiten git.
 
 ---
 
@@ -123,39 +211,6 @@ Stand 03-12-2026: de aanvraag is opnieuw gemaild naar admarkt@marktplaats.nl; Ma
 
 ---
 
-## -Users-danieldekoning-Downloads / project-creator-outreach-70-procent
-
-*04-12-2026*
-
-Daniel (27-11-2026): Claude in zijn browser moet op Instagram zoeken naar passende creators voor Omnivaleur aan wie hij 70% commissie wil bieden, en ze een cold-outreachbericht sturen. Het tempo moet menselijk zijn en het mag niet als AI of bot herkenbaar zijn; het bericht moet pakkend zijn, hoge open rate hebben en reacties uitlokken. De opdracht aan de browser-Claude moet alle context bevatten, want die weet niets.
-
-**Why:** creators zijn een goedkoop distributiekanaal; detectie als bot kost accounts.
-**How to apply:** geef de browser-Claude een volledige, zelfstandige opdracht (wat Omnivaleur is, de 70%-aanbieding, toon, tempo met willekeurige pauzes, dagmaximum, wanneer stoppen). Zie ook de skill creator-outreach en [[feedback-maximale-autonomie]].
-
-Aanvulling 29-11-2026: de aanbieding is 70% commissie de eerste 3 maanden, daarna 30% (hoger bij meer aangedragen accounts of een grotere creator). De routine moet automatisch en autonoom lopen: zoeken via mail, alle socialmediakanalen en andere plekken met creators met bereik, mikken op de hoogste kans op een ja, en leren van hoe mensen op mails reageren. Technisch verfijnen kan later; eerst mensen benaderen.
-
-Aanvulling 01-12-2026: de routine moet elke ronde zeker mensen benaderen, minimaal 8 per dag (DM's, mails of aanvragen, mix mag), zonder bovengrens zolang de kans op een ja groot is. Kanaal maakt niet uit (mail, Instagram, forums), de niche mag breed zijn, iedereen maar één keer ([[feedback-geen-dubbel-benaderen]]). Optimaliseer voor de plekken met de grootste kans op ja. Aanleiding: Charlotte Bonder zei in één keer ja (gratis toegang gegeven, account aangemaakt 30-11-2026).
-
-Aanvulling 03-12-2026 (toon van de affiliatemail): het voorstel moet vriendelijker en minder direct. Geen "Mijn voorstel:", geen "Geen verplichte posts" en geen harde slotvraag als "Zal ik je account klaarzetten?". Liever iets als "ik zou het leuk vinden om samen...". De tekst in de routine is aangepast.
-
----
-
-## -Users-danieldekoning-Downloads / social-video-feedback-storytime
-
-*04-12-2026*
-
-Daniel (24-11-2026): de "buyer door video" is goed. Wil meer storytime, meer spanning en meer invalshoeken (hooks op alle bekende klantpijnpunten), kijken naar voorbeelden van andere accounts op Instagram (ingelogd) en optimaliseren voor conversie, plus een realistischere flow tussen stem en beeld.
-
-**Why:** de eerdere video's haalden nauwelijks weergaven.
-
-**How to apply:** bij nieuwe video's: haak in de eerste seconde per pijnpunt, verhaalopbouw, stemtiming strak op beeld. Aanvulling op [[social-videos-animatie]].
-
-Aanvulling 26-11-2026: let op beeldfouten (kleding die door een persoon heen gaat, laptop in widescreen-vervorming, uitgerekt Omnivaleur-logo) en verwerk echt dashboardbeeld in de video's. Ranking van de week: video met Kevin eerst, daarna 3d-B-toon-midnight-v2. Resultaten van de ingeplande posts ophalen op dinsdag 01-12-2026 en die lijn voortzetten. Build-in-public posts: kort voor X, langer voor Indie Hackers, in de stijl van zijn eerdere posts op beide platforms.
-
-Aanvulling 03-12-2026: "opzich prima", maar voortaan sneller tempo en afwisselende, passende muziek die niet als AI herkend wordt (geen zelf gegenereerde of code-achtige muziek; echte tracks, zoals van Mixkit, gebruikt met zijn toestemming). Minder promo-achtig: ook gewoon resellertips of storytime zonder directe promotie. Zie ook de omnivaleur-notitie feedback-videos-levendig-geen-telewinkel.
-
----
-
 ## -Users-danieldekoning-Downloads / project-prijsafspraken-grote-verkopers
 
 *03-12-2026*
@@ -210,26 +265,6 @@ Daniel (29-11-2026): een routine mag niemand opnieuw benaderen die hij al via ee
 
 **Why:** dubbel contact oogt amateuristisch en kan een lead of creator kosten.
 **How to apply:** vergelijk elke nieuwe lead of creator eerst over alle kanalen heen (Instagram-gesprekken, Zoho Mail verzonden, de outreach-sheet) voordat je iets klaarzet. Zie [[project-creator-outreach-70-procent]] en [[feedback-klantmail-niet-afraden]].
-
----
-
-## -Users-danieldekoning-Downloads / feedback-maximale-autonomie
-
-*30-11-2026*
-
-Daniel (24-11-2026, meerdere sessies): "doe alles maximaal wat je voor mij kan doen, alleen de essentiële dingen voor mij", "je mag alles testen, ook op mijn PC", doel is zekerheid richting 100% en geen actiepunten meer voor hem. Bij een voorgesteld actiepunt dat Claude zelf kon uitvoeren zei hij gewoon "doe dit voor me".
-
-**Why:** zijn tijd is de schaarse resource; een actiepunt dat Claude zelf kan doen is verspilde tijd.
-
-**How to apply:** voer zelf uit, test en meet na (ook lokaal, ook via Chrome), en zet alleen in actiepunten wat echt alleen Daniel kan. Zie ook [[nieuwe-mac-routines-herstellen]].
-
-Aanvulling 26-11-2026 (BTW/OSS-routines): bij routines altijd 100% zeker zijn; weet je iets niet, zoek het zelf uit en escaleer alleen in de uiterste situatie. Daniel stelt steeds de vraag "weet je 100% zeker dat het klopt?"; geef dan bewijs uit de data, geen aannames. Items zonder verkoopdatum uit het verleden negeren, niet meetellen in kwartalen.
-
-Aanvulling 27-11-2026 (klantmailconcepten): bij een concept dat hij nog niet verstuurd heeft vraagt hij expliciet "check met 1000% zekerheid", bijvoorbeeld of een koppeling of export van een extern pakket (zoals ShopFactory) echt bestaat. Zoek dat zelf uit in documentatie en bron, voer pas daarna het concept aan, en bewaar geen aannames als feit.
-
-Aanvulling 28-11-2026: bij openstaande punten (mislukte Vinted-plaatsingen, klantfouten, Stripe-instelling) zegt hij "fix alles met 1000% zekerheid, je mag mn pc besturen"; alle openstaande punten oplossen tot er geen meer zijn.
-
-Aanvulling 29-11-2026 (leadgeneratie): "doe wat je aanraadt, escaleer niet meer naar mij tenzij je echt niet meer weet wat je moet doen". Geldt voor het zoeken naar betrouwbare, relevante leads (digitale aanwezigheid of marktplaatsen). Daniel gaf ook toestemming om zijn pc te besturen (Instagram, mail, forums verkennen) om meer mensen te benaderen.
 
 ---
 

@@ -21531,3 +21531,15 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 - Wachtrij voor ongeveer 0 (afgeleid: na Marktplaats 7 nieuw stond hij op 7), na 25. Marktplaats +7, 2dehands +0, OSM +1, Serper auto +11, stedenronde 0, extra Serper-ronde "extra-be 16-12" (30 opdrachten, Vlaanderen/België per niche) +7.
 - Serper-tegoed nog 101 (gedeeld met de blogresearch). Onder 40 gebleven; gemeld via escaleren.py (leadgen-wachtrij-serper).
 - Mail: ronde liep in de laatste 24 uur, maar overdag van ±04:30 tot 17:50 niets (Mac uit, GitHubs eigen planning sloeg over). De ronde van 17:50 is na 2 uur afgebroken door de tijdslimiet van de workflow. Seintje gegeven om 19:50, die ronde draait.
+
+
+## 16-12-2026: Klantronde (Claude, geplande taak, gedraaid ±19:50 tot 22:00)
+- Mail: Egbert (import) beantwoord en verstuurd: alle 36 openbare Gravity-advertenties staan al in Omnivaleur (ingelezen 15-12 avond). Onboardingmails verstuurd aan 37e37562 (3 plaatsingen wachten op zijn computer, 2 advertenties staan tot dan offline) en 8395ab84 (eerste artikelen, proef eindigt 17-12). Mieneke: concept voor Daniel (niet verstuurd).
+- Koude mail: afwijzingen van vintamersfoort, kavel75, soulstores en een opt-out van totindepuntjes ("haal me van de lijst", creator/affiliate-draad). Niet in mail_unsubscribed (die kent alleen accounts); controle van de koude-mail-blokkade door de privacyplugin geweigerd, dus NIET gecontroleerd.
+- Klantfout Mieneke: Franse 2dehands-titel tot 83 tekens (grens 60). Gerepareerd: extensie 1.0.456 kort in; server geeft oudere kopieën de Franse optie niet mee (ac399f7b, live). Commit 8fa9789b van de middagronde (zelfde onderwerp, ook 1.0.456) is nooit gepusht: niet alsnog pushen.
+- Vijf mislukte zoekertjes opnieuw klaargezet, alle vijf staan online. FOUT van mij: bij 92d8dd6a (24 diamanten brede band ring) werd ook de oude mislukte opdracht alsnog afgerond: nu DUBBEL op 2dehands (m2477775250 en m2477781108). Niet verwijderd, wacht op Daniel.
+- 5aa1bd1a (solitair ring) is op Marktplaats verkocht en staat nog op 2dehands (m2476770004): de automatische verwijdering faalde op 15/16-12 (niet ingelogd, HTTP 401). Wacht op Daniel.
+- Vier oude 2dehands-rijen (advertentie was al verwijderd voor herplaatsing) van actief op delisted gezet.
+- Nacontrole: Marktplaats brak na 3 klanten af op HTTP 403 (1 verschil: 26cf5471 een jachtmes niet op openbare lijst); 2dehands alleen 09e089ec gemeten. Overige klanten en Goudlief/628 NIET gemeten. Geen losse advertentiepagina's op het oog nagekeken. Kleur/maat schoon (278 plaatsingen). Shopify-tweelingen: niets.
+- Deco & Stones: plaatsingen lukken, geen nieuwe fouten. WhatsApp: toegang niet goed te keuren in geplande run.
+- Onboardingmails tot nu: 5, 1 geopend, 0 klik, 0 antwoord, 1 daarna actief. Vrienden: 0.
