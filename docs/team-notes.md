@@ -21530,4 +21530,4 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 ## 16-12-2026: leadgen aanvullen (Claude, routine, 19:50)
 - Wachtrij voor ongeveer 0 (afgeleid: na Marktplaats 7 nieuw stond hij op 7), na 25. Marktplaats +7, 2dehands +0, OSM +1, Serper auto +11, stedenronde 0, extra Serper-ronde "extra-be 16-12" (30 opdrachten, Vlaanderen/België per niche) +7.
 - Serper-tegoed nog 101 (gedeeld met de blogresearch). Onder 40 gebleven; gemeld via escaleren.py (leadgen-wachtrij-serper).
-- Mail: ronde liep in de laatste 24 uur, maar overdag van ±05:30 tot 17:50 niets (Mac uit, GitHubs eigen planning sloeg over). De ronde van 17:50 is na 2 uur afgebroken door de tijdslimiet van de workflow. Seintje gegeven om 19:50, die ronde draait.
+- Mail: ronde liep in de laatste 24 uur, maar overdag van ±04:30 tot 17:50 niets (Mac uit, GitHubs eigen planning sloeg over). De ronde van 17:50 is na 2 uur afgebroken door de tijdslimiet van de workflow. Seintje gegeven om 19:50, die ronde draait.
