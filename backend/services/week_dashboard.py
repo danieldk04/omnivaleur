@@ -148,7 +148,12 @@ def mrr_per_week(subs: list[dict], eerste: dict[str, float], maandagen: list[dat
     uit = []
     for m in maandagen:
         eind = min(grens_ts(m) + 7 * 86400 - 1, nu)
-        cent = sum(s["maand_cent"] for s in subs if telt_mee_op(s, eerste, eind))
+        if eind >= nu:
+            # Lopende week: dezelfde definitie als de live strook (beheer._geld):
+            # alles wat in Stripe nu "active" is. Anders liepen de twee uiteen.
+            cent = sum(s["maand_cent"] for s in subs if s.get("status") == "active")
+        else:
+            cent = sum(s["maand_cent"] for s in subs if telt_mee_op(s, eerste, eind))
         uit.append(round(cent / 100, 2))
     return uit
 
@@ -691,7 +696,7 @@ def klantprofielen(*, abo_rijen: list[dict], gebruikers: list[dict], items: list
     dimensies = {
         "Wat ze verkopen": segment(lambda r: [r["_top"]]),
         "Voorraad (artikelen)": segment(lambda r: [voorraad_klasse(r["items"])]),
-        "Aantal kanalen": segment(lambda r: [f"{min(len(r['kanalen']), 3)}{'+' if len(r['kanalen']) >= 3 else ''} kanaal/kanalen"]),
+        "Aantal kanalen": segment(lambda r: [{0: "Geen kanaal", 1: "1 kanaal", 2: "2 kanalen"}.get(len(r['kanalen']), "3+ kanalen")]),
         "Land": segment(lambda r: [r["land"]]),
         "Hoe ze ons vonden": segment(lambda r: [r["ontdekt"].split(":")[0]]),
         "Wat ze gebruiken": segment(lambda r: r["gebruikt"] or ["Niets van de vier"]),

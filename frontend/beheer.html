@@ -1591,7 +1591,7 @@ function start() {
 // ═════════════════════════════ WEEK: stuurhut ═════════════════════════════
 let WEEK = null, WEEK_OP = 0, NU = null, NU_OP = 0, WEEK_FILTER = 'Betalend', WEEK_ZOEK = '', PANEEL_TAB = 'kort', PANEEL_VORIG = null;
 const WK_NAV = [['wk-doen', 'Wat moet ik nu doen?'], ['wk-mail', 'Wat werkt in de koude mail?'], ['wk-herkomst', 'Waar komen klanten vandaan?'], ['wk-klant', 'Wie is de ideale klant?'],
-  ['wk-groei', 'Waar zit de groei?'], ['wk-functies', 'Wie gebruikt wat?'], ['wk-8020', 'Waar zit het 80/20?'], ['wk-methoden', 'Verkeer en creators']];
+  ['wk-groei', 'Waar zit de groei?'], ['wk-functies', 'Wie gebruikt wat?'], ['wk-8020', 'Waar zit het 80/20?']];
 const nl = (v, dec) => v == null ? '—' : Number(v).toLocaleString('nl-NL', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
 const wkTekst = (k) => k.eenheid === '€' ? '€ ' + nl(k.waarde) : k.eenheid === '%' ? nl(k.waarde, 1) + '%' : nl(k.waarde);
 const lijstZin = (a) => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' en ' + a[a.length - 1];
@@ -1644,19 +1644,8 @@ function wkDelta(k) {
 function kpi(k) {
   if (!k) return '';
   if (k.waarde == null) return `<div class="wk-kpi"><div class="l">${veilig(k.label)}</div><div class="g onb">onbekend</div><div class="v">${veilig(k.reden || 'bron ligt eruit')}</div></div>`;
-  return `<div class="wk-kpi"><div class="l">${veilig(k.label)}${k.schatting ? ' (schatting)' : ''}</div><div class="g">${wkTekst(k)}</div>${wkDelta(k)}${spark(k.reeks)}</div>`;
+  return `<div class="wk-kpi"><div class="l">${veilig(k.label)}${k.schatting ? ' (schatting)' : ''}</div><div class="g">${wkTekst(k)}</div>${wkDelta(k)}</div>`;
 }
-function verhaal(d) {
-  const K = Object.fromEntries(d.kaarten.map(k => [k.key, k]));
-  const stuk = (k, tekst) => k && k.waarde != null ? tekst(`<span class="getal">${wkTekst(k)}</span>${spark(k.reeks)}`) : null;
-  const delen = [
-    stuk(K.signups, g => `meldden zich ${g} nieuwe klanten aan`),
-    stuk(K.actief, g => `werkten ${g} klanten actief`),
-    stuk(K.nieuwe_betalers, g => `kwamen er ${g} betalers bij`),
-    stuk(K.leads, g => `benaderde de koude mail ${g} nieuwe leads`)].filter(Boolean);
-  return `Vorige week ${lijstZin(delen)}.`;
-}
-
 function doenLijst(d) {
   const log = ((d.onderzoek || {}).log || []).filter(r => r.status === 'actief');
   return log.length ? log : ((d.onderzoek || {}).inzichten || []);
@@ -1771,12 +1760,10 @@ function sectie8020(d) {
   if (p.verkocht) delen.push(rij(`<b>${p.verkocht.top_n} van ${p.verkocht.n}</b> verkopers zorgen voor <b>${p.verkocht.aandeel_pct}%</b> van de verkochte artikelen`, p.verkocht.aandeel_pct, 'Alle verkochte advertenties tot nu toe.'));
   if (p.leads) delen.push(rij(`<b>${p.leads.mails_pct}%</b> van de koude mails levert <b>${p.leads.aanmeldingen_pct}%</b> van de aanmeldingen`, p.leads.aanmeldingen_pct, `Alleen leads met ${veilig(p.leads.segmenten.join(' en '))} advertenties, waar minstens 3% zich aanmeldt.`));
   if (!delen.length) return `<section class="wk-sec" id="wk-8020"><h2>Nog te weinig data voor een 80/20-beeld</h2><p class="vraag">Vanaf 5 actieve klanten verschijnt hier waar het resultaat zit.</p></section>`;
-  const top = p.werk ? p.werk.klanten : [];
   return `<section class="wk-sec" id="wk-8020"><h2>${p.werk ? `${p.werk.top_n} van ${p.werk.n} klanten dragen ${p.werk.aandeel_pct}% van het gebruik` : 'Een klein deel levert het meeste'}</h2>
     <p class="vraag">Waar het resultaat zit, zodat je daar je tijd en je zoektocht op richt.</p>
     <div class="wk-par">${delen.join('')}</div>
-    ${top.length ? `<h3 style="margin-top:36px">De klanten waar het gebruik zit</h3><table class="wk-tab"><thead><tr><th>Klant</th><th>Status</th><th>Verkoopt</th><th>Kwam via</th><th>Artikelen</th></tr></thead><tbody>
-      ${top.map(k => `<tr><td>${veilig(k.email)}</td><td>${veilig(k.groep)}</td><td style="text-align:left">${veilig(k.producten)}</td><td style="text-align:left">${veilig(k.ontdekt)}</td><td>${nl(k.items)}</td></tr>`).join('')}</tbody></table>` : ''}</section>`;
+  </section>`;
 }
 
 
@@ -1810,7 +1797,7 @@ function sectieKoudeMail(d) {
 
   const soorten = (m.reactiesoorten || []).length ? `<h3 style="margin-top:36px">Wat mensen terugschrijven</h3><div class="wk-twee"><div>${m.reactiesoorten.map(x => rijBalk(x.soort, x.aantal, { max: m.reactiesoorten[0].aantal })).join('')}
     <p class="wk-noot">${m.bounces} adressen bestaan niet (bounce).</p></div>
-    <div>${m.patronen ? `<table class="wk-tab"><thead><tr><th>Terugkerend bezwaar</th><th>Keer</th></tr></thead><tbody>${m.patronen.patronen.map(x => `<tr><td style="text-align:left" title="${veilig(x.uitleg)}">${veilig(x.titel)}</td><td>${x.aantal}</td></tr>`).join('')}</tbody></table><p class="wk-noot">Patronen uit de antwoorden, gevonden op ${veilig(m.patronen.op)}.</p>` : ''}</div></div>` : '';
+    <div>${m.patronen ? `<table class="wk-tab"><thead><tr><th>Terugkerend bezwaar</th><th>Keer</th></tr></thead><tbody>${m.patronen.patronen.map(x => `<tr><td style="text-align:left" title="${veilig(x.uitleg)}">${veilig(x.titel)}</td><td>${x.aantal}</td></tr>`).join('')}</tbody></table><p class="wk-noot">Patronen uit de antwoorden, gevonden op ${veilig(m.patronen.op)}${(Date.now() - Date.parse(m.patronen.op)) > 30 * 864e5 ? ' (ouder dan een maand, dus mogelijk verouderd)' : ''}.</p>` : ''}</div></div>` : '';
 
   const toetsen = `<h3 style="margin-top:36px">Wat reageert beter? Percentage dat antwoord gaf op de eerste mail</h3>
     <p class="vraag" style="margin-bottom:12px">Tussen haakjes het aantal mails. Lichte balken: nog te weinig mails om te weten of het verschil echt is. Pas bij de donkere balken kun je erop sturen.</p>
@@ -1829,17 +1816,6 @@ function sectieKoudeMail(d) {
     <p class="vraag">De koude mail is het belangrijkste kanaal en het enige dat we van begin tot eind kunnen volgen. ${recent ? veilig(recent) + '.' : ''} Alles hieronder wordt elke tien minuten opnieuw uit de echte mailgegevens berekend.</p>
     ${trecht}${geleerd}${wacht}${soorten}${toetsen}${lead}</section>`;
 }
-
-function sectieMethoden(d) {
-  const k = d.kanalen, v = d.verkeer;
-  const cr = k && k.creators.length ? `<h3 style="margin-top:36px">Creators met een eigen code</h3><table class="wk-tab"><thead><tr><th>Creator</th><th>Platform</th><th>Aanmeldingen</th><th>Betalend</th></tr></thead><tbody>
-    ${k.creators.map(c => `<tr><td>${veilig(c.naam)}</td><td style="text-align:left">${veilig(c.platform || '—')}</td><td>${c.aanmeldingen}</td><td>${c.betalend == null ? 'onbekend' : c.betalend}</td></tr>`).join('')}</tbody></table>` : '';
-  const ga = v ? `<h3 style="margin-top:36px">Verkeer naar de site (Google Analytics)</h3><table class="wk-tab"><thead><tr><th>Kanaal</th><th>Sessies</th><th>Conversies</th></tr></thead><tbody>${v.kanalen.map(r => `<tr><td>${veilig(r.kanaal)}</td><td>${nl(r.sessies)}</td><td>${nl(r.conversies)}</td></tr>`).join('')}</tbody></table>
-    <h3 style="margin-top:28px">Pagina's waar bezoekers binnenkomen</h3><table class="wk-tab"><thead><tr><th>Pagina</th><th>Sessies</th><th>Conversies</th><th>Betrokken</th></tr></thead><tbody>${v.paginas.map(r => `<tr><td>${veilig(r.pagina)}</td><td>${nl(r.sessies)}</td><td>${nl(r.conversies)}</td><td>${r.betrokken_pct}%</td></tr>`).join('')}</tbody></table>`
-    : `<p class="wk-noot">Verkeer per kanaal en de beste instappagina's komen uit Google Analytics en staan hier zodra die koppeling bereikbaar is${((d.bronnen || {})['Verkeer (Google Analytics)'] || {}).reden ? ' (nu: ' + veilig(d.bronnen['Verkeer (Google Analytics)'].reden) + ')' : ''}. Creator-, social- en blogresultaten staan in de leerlogs in docs/.</p>`;
-  return `<section class="wk-sec" id="wk-methoden"><h2>Wat brengt verkeer en creators op?</h2><p class="vraag">De kanalen naast de koude mail: creators met een eigen code en bezoekers van de site.</p>${cr}${ga}</section>`;
-}
-
 
 function details(d) {
   const T = d.tabel, w = d.weken, n = w.length, kol = [...w.keys()].reverse();
@@ -1866,12 +1842,12 @@ function toonWeek() {
   if (!d.kaarten) { doel.innerHTML = '<div class="wk-wacht">De cijfers worden berekend. De eerste keer duurt dat ongeveer een minuut, daarna staat alles meteen klaar. Dit scherm laadt vanzelf door.</div>'; return; }
   const open = [...document.querySelectorAll('#wk-inhoud details[open]')].map(x => x.querySelector('summary').textContent);
   const K = Object.fromEntries(d.kaarten.map(k => [k.key, k])), nietOk = Object.values(d.bronnen || {}).filter(v => !v.ok).length;
-  doel.innerHTML = `<h1 class="wk-verhaal">${verhaal(d)}</h1>
+  doel.innerHTML = `<h1 class="wk-verhaal">Vorige week</h1>
     <div class="wk-meta"><span>Week van ${d.weken[d.weken.length - 2].label} tot en met ${wkZondag(d.weken[d.weken.length - 2].maandag)}</span><span id="wk-leeftijd"></span>
       ${nietOk ? `<span class="let" title="${veilig(Object.entries(d.bronnen).filter(([, v]) => !v.ok).map(([k, v]) => k + ': ' + v.reden).join('\n'))}">${nietOk} bron${nietOk > 1 ? 'nen' : ''} onbekend, zie onderaan</span>` : ''}
       ${d.fout ? '<span class="let">laatste verversing mislukt</span>' : ''}</div>
     <div class="wk-kpis">${['signups', 'nieuwe_betalers', 'mrr', 'actief', 'leads', 'churn'].map(k => kpi(K[k])).join('')}</div>
-    ${sectieDoen(d)}${sectieKoudeMail(d)}${sectieHerkomst(d)}${sectieKlant(d)}${sectieGroei(d)}${sectieFuncties(d)}${sectie8020(d)}${sectieMethoden(d)}${details(d)}`;
+    ${sectieDoen(d)}${sectieKoudeMail(d)}${sectieHerkomst(d)}${sectieKlant(d)}${sectieGroei(d)}${sectieFuncties(d)}${sectie8020(d)}${details(d)}`;
   for (const s of open) { const x = [...document.querySelectorAll('#wk-inhoud summary')].find(y => y.textContent === s); if (x) x.parentNode.open = true; }
   toonWeekKlanten(); wkTik(); paneelTeller();
   if (el('wk-paneel').classList.contains('open')) toonPaneel();

@@ -221,3 +221,13 @@ def test_wachtrij_en_patronen():
     assert wachtrij_uit_warme_leads(None) is None
     p = patronen_uit_advies({"op": "2026-12-14T10:00", "tekst": "PATRONEN\n19 | Heeft al een koppeling | uitleg\nruis"})
     assert p["patronen"][0]["aantal"] == 19
+
+
+def test_mrr_lopende_week_telt_alles_wat_stripe_actief_noemt():
+    """De live strook (beheer._geld) en de weekkaart mogen niet uiteenlopen:
+    een actief abonnement zonder betaalde factuur boven nul telt nu wel mee."""
+    nu = datetime.now(timezone.utc).timestamp()
+    subs = W.normaliseer_abonnementen([_sub("a", "k1", 19.99), _sub("b", "k2", 19.99)])
+    eerste = {"k1": nu - 40 * 86400}          # k2 heeft nog geen betaalde factuur
+    reeks = W.mrr_per_week(subs, eerste, W.weekreeks(3))
+    assert reeks[-1] == 39.98

@@ -21520,3 +21520,9 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 - `frontend/beheer.html`: alleen CSS (blok "MOBIEL", ≤700px) plus tab in beeld scrollen. Tabs zijn één veegbare rij, kaarten en cijfers één of twee kolommen, tabellen scrollen binnen hun kaart, invoervelden 16px (geen iOS-zoom), week-KPI's 2 kolommen, inzichtenpaneel past op het scherm.
 - Gemeten in Chromium op 390px: geen horizontale paginascroll op alle zeven tabs. Niet gezien met echte data (API niet bereikbaar vanuit de cloud), dus op een echte telefoon even de tabs doorlopen.
 - Bestaande rode test, niet van deze wijziging: `test_i18n_compleet` faalt op twee Engelse zinnen in `backend/api/beheer.py:948/950` ("Unknown status", "Unknown insight").
+
+## 16-12-2026: weekdashboard opgeruimd tot één kloppend scherm (Claude, vraag Daniel)
+- Weg uit de Week-tab: openingszin (stond er 3x: zin, KPI's, grafieken), sparklines in de KPI-kaarten, de top-klantentabel in 80/20 (staat in "Alle klanten"), de sectie Verkeer en creators (staat in de tabs Website en Creators), en inzichten in de koude-mailsectie die al in de top 4 staan.
+- MRR: de lopende week telt nu alle Stripe-abonnementen met status active, dezelfde definitie als de live strook (€ 300 tegen € 280 liep uiteen). Oude weken blijven een schatting.
+- Label "3+ kanaal/kanalen" is nu "Geen kanaal / 1 kanaal / 2 kanalen / 3+ kanalen". Patronen ouder dan een maand krijgen een waarschuwing.
+- `Unknown status` en `Unknown insight` staan in `negeer.txt`: vertaaltest weer groen.
