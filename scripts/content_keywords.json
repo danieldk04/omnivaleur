@@ -1283,7 +1283,7 @@
       "pillar": "B",
       "format": "howto",
       "slug": "ebay-shipping-settings-for-resellers-in-europe",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "ebay-verzendopties-instellen-voor-verkopers",
       "priority": 136
     },
@@ -2624,6 +2624,16 @@
       "action": "created",
       "url_path": "/reseller-tools/do-you-need-a-business-license-to-sell-on-marktplaats-and-ebay-in-belgium",
       "published_at": "2026-12-16T03:25:18.456280+00:00"
+    },
+    {
+      "keyword": "eBay shipping settings for resellers in Europe",
+      "slug": "ebay-shipping-settings-for-resellers-in-europe",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "action": "created",
+      "url_path": "/reseller-tools/ebay-shipping-settings-for-resellers-in-europe",
+      "published_at": "2026-12-16T18:35:20.323901+00:00"
     }
   ]
 }
