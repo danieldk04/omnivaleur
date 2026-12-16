@@ -40,7 +40,7 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: va
      margin: 28px 0 12px; font-weight: 700; }
 h2:first-child { margin-top: 0; }
 .raster { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-.twee { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+.twee { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); }
 .kaart { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 16px 18px;
          box-shadow: 0 1px 2px var(--randzacht); }
 .kaart .label { color: var(--zacht); font-size: 12px; font-weight: 600; }
@@ -193,7 +193,7 @@ body.wk-aan main { max-width: none; padding: 0; }
 .wk-sec h2 { text-transform: none; letter-spacing: 0; color: var(--tekst, #13201c); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; font-weight: 600; margin: 0 0 8px; max-width: 24em; }
 .wk-sec .vraag { color: var(--zacht); margin: 0 0 28px; max-width: 60ch; }
 .wk-sec h3 { font-size: 17px; font-weight: 600; margin: 0 0 10px; letter-spacing: -.01em; }
-.wk-twee { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px 48px; }
+.wk-twee { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 36px 48px; }
 .wk-drie { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 32px 36px; }
 
 /* stappen */
@@ -325,6 +325,77 @@ body.wk-aan main { max-width: none; padding: 0; }
   .wk-sec { padding-top: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .flits, .puls { animation: none; } #wk-paneel .blad, #wk-paneel .scherm { transition: none; } }
+
+/* ═════════ MOBIEL (telefoon, tot 700px). Alles hieronder is alleen voor smalle schermen. ═════════ */
+@media (max-width: 700px) {
+  body { font-size: 14px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  header { padding: 10px 12px 0; gap: 8px; flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 0 8px; }
+  .stip { margin-bottom: 8px; }
+  header button.knop.stil { margin: 0 0 8px; padding: 6px 11px; }
+  .vers { margin: 0 0 8px; font-size: 11.5px; }
+  /* Tabbladen: één rij die je opzij veegt, de actieve tab blijft zichtbaar (zie scrollIntoView in de code). */
+  nav#tabs { overflow-x: auto; gap: 0; margin: 0 -12px; padding: 0 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  nav#tabs::-webkit-scrollbar { display: none; }
+  nav#tabs button { white-space: nowrap; padding: 11px 13px; flex: 0 0 auto; font-size: 14px; }
+  main { padding: 14px 12px 40px; }
+  h2 { margin: 22px 0 10px; }
+  .raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .twee { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .kaart { padding: 13px 14px; overflow-x: auto; }
+  .kaart .cijfer { font-size: 24px; }
+  table { font-size: 12.5px; }
+  th { padding: 7px 8px; } td { padding: 8px; }
+  .breed { padding: 4px 4px; -webkit-overflow-scrolling: touch; }
+  .breed table { min-width: 560px; }
+  .kaart table { min-width: 0; }
+  .staafjes { height: 80px; gap: 2px; }
+  .legenda { flex-wrap: wrap; gap: 6px 12px; }
+  .taart-rij { gap: 14px; }
+  .kolomlijst { max-height: 360px; }
+  button.knop { padding: 10px 14px; font-size: 13.5px; }
+  input, select, textarea { font-size: 16px; max-width: 100%; }
+  #vb-testadres, #th-dagen { max-width: 100%; }
+  #vb-testadres { width: 100% !important; margin-top: 6px; }
+  #inlog { margin: 40px 16px; max-width: none; }
+  .patroon-kop { flex-wrap: wrap; gap: 4px 10px; }
+
+  /* Week */
+  .wk { padding: 14px 12px 70px; gap: 18px; }
+  .wk-rail { gap: 16px; }
+  .wk-rail nav { margin: 0 -12px; padding: 0 12px 2px; scrollbar-width: none; }
+  .wk-rail nav::-webkit-scrollbar { display: none; }
+  .wk-rail nav a { font-size: 14px; padding: 8px 0; }
+  .wk-nu dl { grid-template-columns: 1fr auto; }
+  .wk-sec { padding-top: 40px; scroll-margin-top: 130px; }
+  .wk-sec:first-of-type { padding-top: 28px; }
+  .wk-sec h2 { font-size: 22px; }
+  .wk-sec .vraag { margin-bottom: 18px; }
+  .wk-verhaal { font-size: 24px; }
+  .wk-meta { gap: 6px 14px; margin-bottom: 18px; }
+  .wk-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--inkt); }
+  .wk-kpi { margin-right: 0; padding: 12px 10px 10px 0; border-right: 0; border-bottom: 1px solid var(--lijn); }
+  .wk-kpi:nth-child(odd) { border-right: 1px solid var(--lijn); margin-right: 10px; }
+  .wk-kpi:nth-child(even) { padding-left: 2px; }
+  .wk-kpi .g { font-size: 30px; }
+  .wk-twee, .wk-drie { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .wk-stap .do { font-size: 17px; }
+  .wk-rij { grid-template-columns: minmax(70px, 110px) 1fr auto; gap: 8px; font-size: 13px; }
+  .wk-rij .w { min-width: 0; font-size: 12.5px; }
+  .wk-tr { grid-template-columns: 84px minmax(0, 1fr); gap: 8px; font-size: 13px; }
+  .wk-tr .bar { max-width: 66%; }
+  .wk-profiel { margin-bottom: 22px; }
+  .wk-matrix td:first-child { max-width: 130px; }
+  .wk-klanten { display: block; overflow-x: auto; white-space: nowrap; }
+  .wk-klanten td:last-child { white-space: normal; min-width: 220px; }
+  .wk-details summary { font-size: 16px; padding: 14px 0; }
+  .wk-filter input { margin-left: 0; min-width: 0; width: 100%; font-size: 16px; }
+  .wk-filter button { padding: 6px 12px; }
+  #wk-paneel .blad { padding: 22px 16px 60px; }
+  #wk-paneel h2 { font-size: 22px; padding-right: 36px; }
+  #wk-paneel .sluit { top: 12px; right: 12px; font-size: 30px; padding: 4px 10px; }
+  #wk-tip { white-space: normal; max-width: 70vw; }
+}
 </style>
 </head>
 <body>
@@ -1488,6 +1559,8 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   localStorage.setItem('ov_beheer_tab', knop.dataset.tab);
   history.replaceState(null, '', '#' + knop.dataset.tab);
   document.body.classList.toggle('wk-aan', knop.dataset.tab === 'week');
+  try { knop.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) {}
+  window.scrollTo(0, 0);
 });
 
 function start() {

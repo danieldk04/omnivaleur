@@ -21515,3 +21515,8 @@ Daniel vond reeks 2 (sock, monday, goose) zwak en AI-achtig: geen logische verha
 
 ### 15-12-2026: weekdashboard herontworpen, koude mail als hoofdthema
 Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar transparant over zijn en de mailoptimalisatie voeden. Gebouwd: sectie koude mail met zekerheidstoets (z-toets, 95%), inzichtenlog dat blijft groeien en een 80/20-thema. Bevindingen: ~1 betaler per 200 mails; leads met 500+ advertenties melden zich 10x vaker aan; mail 3 levert 1,6% reactie; 62 warme leads wachten op Daniel.
+
+## 16-12-2026: beheerscherm geschikt voor mobiel (Claude, vraag Daniel)
+- `frontend/beheer.html`: alleen CSS (blok "MOBIEL", ≤700px) plus tab in beeld scrollen. Tabs zijn één veegbare rij, kaarten en cijfers één of twee kolommen, tabellen scrollen binnen hun kaart, invoervelden 16px (geen iOS-zoom), week-KPI's 2 kolommen, inzichtenpaneel past op het scherm.
+- Gemeten in Chromium op 390px: geen horizontale paginascroll op alle zeven tabs. Niet gezien met echte data (API niet bereikbaar vanuit de cloud), dus op een echte telefoon even de tabs doorlopen.
+- Bestaande rode test, niet van deze wijziging: `test_i18n_compleet` faalt op twee Engelse zinnen in `backend/api/beheer.py:948/950` ("Unknown status", "Unknown insight").
