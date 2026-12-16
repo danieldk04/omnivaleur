@@ -1273,7 +1273,7 @@
       "pillar": "B",
       "format": "money_rules",
       "slug": "do-you-need-a-business-license-to-sell-on-marktplaats-and-ebay-in-belgium",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "heb-ik-een-bedrijfsvergunning-nodig-om-op-marktplaats-en-ebay-te-verkopen-in-belgi",
       "priority": 135
     },
@@ -2614,6 +2614,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-to-sell-on-2dehands-for-beginners",
       "published_at": "2026-12-15T04:23:52.833877+00:00"
+    },
+    {
+      "keyword": "do you need a business license to sell on Marktplaats and eBay in Belgium",
+      "slug": "do-you-need-a-business-license-to-sell-on-marktplaats-and-ebay-in-belgium",
+      "region": "nl",
+      "pillar": "B",
+      "format": "money_rules",
+      "action": "created",
+      "url_path": "/reseller-tools/do-you-need-a-business-license-to-sell-on-marktplaats-and-ebay-in-belgium",
+      "published_at": "2026-12-16T03:25:18.456280+00:00"
     }
   ]
 }
