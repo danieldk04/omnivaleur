@@ -783,6 +783,27 @@ async def _fotos_veiligstellen(db, item: dict, platform: str,
     return {**item, "photo_urls": gekopieerd}
 
 
+WEBSHOPFOTOS_NIET_BINNEN = ("Relist skipped: some photos of this item are still only in your "
+                            "webshop and couldn't be copied to Omnivaleur yet, so nothing was "
+                            "removed. Your listing stays online. Try again later.")
+
+
+async def _webshopfotos_binnenhalen(db, item: dict, item_id: str, user_id: str) -> dict:
+    """Haal niets weg zolang de nieuwe plaatsing haar foto's niet kan ophalen.
+
+    WAAROM (17-12-2026, De Juiste Toon, SV1). Het artikel had 14 foto-adressen op
+    zijn eigen webshop. De extensie kan daar niet bij (geen CORS-kop), maar de
+    herplaatsing haalde de advertentie van Marktplaats en 2dehands wel eerst weg:
+    "None of the 14 photo(s) could be downloaded", en zijn belangrijkste
+    advertentie stond uren offline. _fotos_wachten_stempel hield alleen de
+    plaatsing tegen, niet het weghalen."""
+    from backend.services.crosslist import _kopieer_bronfotos, _fotos_wachten_stempel
+    item = await _kopieer_bronfotos(db, item, item_id, user_id)
+    if await _fotos_wachten_stempel(db, item, user_id):
+        raise RefreshError(WEBSHOPFOTOS_NIET_BINNEN)
+    return item
+
+
 def _check_and_increment_quota(db, user_id: str, platform: str | None = None) -> None:
     today = datetime.now(timezone.utc).date().isoformat()
     row = db.table("refresh_quota").select("count").eq("user_id", user_id).eq("day", today).execute()
@@ -1097,6 +1118,10 @@ async def refresh_listing(item_id: str, platform: str, user_id: str, strategy: s
     # Foto's eerst naar ons, want straks zijn ze weg. Zie _fotos_veiligstellen.
     if strategy == "relist" and platform in _KANAAL_FOTOSERVERS:
         item = await _fotos_veiligstellen(db, item, platform, listing)
+    # En foto's die nog op de webshop staan moeten eerst binnen zijn. Zie
+    # _webshopfotos_binnenhalen.
+    if strategy == "relist":
+        item = await _webshopfotos_binnenhalen(db, item, item_id, user_id)
     # `eigen_quotum` betekent: de aanroeper bewaakt zelf hoeveel er per dag mag.
     # Dat is het automatisch herplaatsen, dat zijn eigen, veel ruimere grens per
     # verkoper hanteert (~voorraad gedeeld door de cyclus). Het dagquotum

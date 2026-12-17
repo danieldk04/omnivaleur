@@ -21612,3 +21612,10 @@ Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danielde
 ## 17-12-2026: Engelse video's ook op Facebook
 
 Daniel heeft Facebook van Omnivaleur opnieuw verbonden en wil alles daar ook op. De zeven ingeplande Engelse video's (18 t/m 24-12) staan er nu ook op als reel, en de dinsdagroutine neemt Facebook voortaan standaard mee. NL (Danieldevs) heeft geen Facebook.
+
+## 17-12-2026 (avond): SV1 van De Juiste Toon viel weg bij herplaatsen, rem gebouwd (Claude, opdracht Daniel)
+- Oorzaak: de ochtendreparatie zette 14 adressen van de webshop in het artikel; de extensie kan daar niet bij. De herplaatsing haalde Marktplaats en 2dehands wel eerst weg, de nieuwe plaatsing mislukte ("None of the 14 photo(s) could be downloaded"). Offline van ongeveer 12:05 tot 17:25.
+- Stand nagemeten om 19:22 op de openbare pagina's: m2478041478 (Marktplaats) en m2478040300 (2dehands) staan online, 14 foto's, 40 euro. Foto's staan nu in onze opslag.
+- Rem: `_webshopfotos_binnenhalen` in backend/services/relist.py kopieert de foto's eerst; lukt dat bij een WooCommerce-klant niet, dan wordt er niets weggehaald. Test: tests/test_herplaatsen_wacht_op_webshopfotos.py.
+- Les: zet nooit webshop-adressen in een artikel en zet daarna geen herplaatsing klaar; eerst kopiëren (mirror_photos) en nameten dat de plaatsing gelukt is.
+
