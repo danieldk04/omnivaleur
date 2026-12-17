@@ -241,7 +241,9 @@
       if (!duur) return;
       var pct = Math.floor(speler.getCurrentTime() / duur * 100);
       [25, 50, 75].forEach(function (m) {
-        if (pct >= m && !gemeld[m]) { gemeld[m] = true; stuur('video_progress', { video_percent: m }); }
+        // video_25/50/75 als eigen gebeurtenis: het percentage als parameter is in
+        // Analytics niet uit te lezen, een gebeurtenisnaam wel (tab Videopagina in beheer).
+        if (pct >= m && !gemeld[m]) { gemeld[m] = true; stuur('video_progress', { video_percent: m }); stuur('video_' + m); }
       });
     }
     function klaar() {

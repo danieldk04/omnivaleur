@@ -65,6 +65,13 @@ tr:last-child td { border-bottom: 0; }
 .staaf { width: 100%; background: var(--blauw); border-radius: 3px 3px 0 0; min-height: 2px; opacity: .9; }
 .kolom span { font-size: 10px; color: var(--zacht); }
 .leeg { color: var(--zacht); padding: 14px 4px; font-size: 13px; }
+.vp-kop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.vp-kop .uitleg { margin: 0; }
+#vp-dagen button { border: 1px solid var(--rand); background: var(--kaart); color: var(--zacht); padding: 6px 12px; font-weight: 700; cursor: pointer; }
+#vp-dagen button.aan { background: var(--blauw); border-color: var(--blauw); color: #fff; }
+.vp-stap { display: grid; grid-template-columns: minmax(120px, 210px) 1fr 52px 48px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13px; }
+.vp-stap .voortgang { margin: 0; height: 14px; }
+.vp-stap .voortgang > div { background: var(--blauw); }
 .voortgang { background: var(--rand); border-radius: 5px; height: 8px; margin-top: 10px; overflow: hidden; }
 .voortgang > div { background: var(--groen); height: 100%; }
 .leerrij { border-top: 1px solid var(--rand); padding: 10px 0; font-size: 13px; }
@@ -465,6 +472,7 @@ body.wk-aan main { max-width: none; padding: 0; }
     <button data-tab="week" class="aan">Week</button>
     <button data-tab="overzicht">Overzicht</button>
     <button data-tab="klanten">Klanten</button>
+    <button data-tab="video">Videopagina</button>
     <button data-tab="website">Website</button>
     <button data-tab="marketing">Marketing</button>
     <button data-tab="creators">Creators</button>
@@ -570,6 +578,27 @@ body.wk-aan main { max-width: none; padding: 0; }
   </section>
 
   <!-- ─────────────────────────────── WEBSITE -->
+  <section id="tab-video" hidden>
+    <div class="vp-kop">
+      <div class="uitleg">omnivaleur.com/mp, uit Google Analytics. Bezoekers, geen klikken. Zonder intern en botverkeer.</div>
+      <div id="vp-dagen"><button data-dagen="7">7 dagen</button><button data-dagen="28" class="aan">28 dagen</button><button data-dagen="90">90 dagen</button></div>
+    </div>
+    <div id="vp-melding" class="leeg">Cijfers ophalen…</div>
+    <div id="vp-inhoud" hidden>
+      <div class="raster" id="vp-cijfers"></div>
+      <h2>Van bezoek tot account</h2>
+      <div class="kaart"><div id="vp-trechter"></div><div class="bij" id="vp-voetnoot"></div></div>
+      <h2>Waar zit het verschil</h2>
+      <div class="breed"><table id="vp-herkomst"></table></div>
+      <div class="breed" style="margin-top:14px"><table id="vp-apparaten"></table></div>
+      <h2>Verloop en knoppen</h2>
+      <div class="twee">
+        <div class="kaart"><div class="label">Bezoekers per dag</div><div class="staafjes" id="vp-grafiek"></div></div>
+        <div class="kaart"><div class="label">Welke knop wordt geklikt</div><table id="vp-knoppen"></table></div>
+      </div>
+    </div>
+  </section>
+
   <section id="tab-website" hidden>
     <div class="raster" id="web-cijfers"></div>
 
@@ -1630,6 +1659,72 @@ function terughaalEcht() {
   terughaalPost(false);
 }
 
+// ---------------------------------------------------------------- videopagina
+let VP_DAGEN = 28;
+
+async function haalVideo() {
+  const dagen = VP_DAGEN;
+  try {
+    const d = await vraag('/api/beheer/videopagina?dagen=' + dagen);
+    if (dagen === VP_DAGEN) toonVideo(d);
+  } catch (e) {
+    el('vp-melding').hidden = false;
+    el('vp-melding').textContent = 'Cijfers ophalen lukte niet: ' + e.message;
+  }
+}
+
+function toonVideo(d) {
+  el('vp-inhoud').hidden = !d.gekoppeld;
+  el('vp-melding').hidden = !!d.gekoppeld;
+  if (!d.gekoppeld) { el('vp-melding').textContent = d.reden || 'Analytics niet gekoppeld'; return; }
+  const nu = d.nu, was = d.eerder;
+  const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
+  const kant = (a, b) => (a || 0) >= (b || 0) ? 'op' : 'af';
+  const aandeel = (k, stap) => [pct(k.stappen[stap], k.bezoekers), k.bezoekers ? k.stappen[stap] / k.bezoekers : 0];
+  const deelkaart = (titel, stap) => {
+    const [tekst, a] = aandeel(nu, stap), [voor, b] = aandeel(was, stap);
+    return kaart(titel, tekst, `${getal(nu.stappen[stap])} bezoekers · was ${voor}`, kant(a, b));
+  };
+  el('vp-cijfers').innerHTML =
+    kaart('Bezoekers', getal(nu.bezoekers), `vorige ${d.dagen} dagen: ${getal(was.bezoekers)}`, kant(nu.bezoekers, was.bezoekers))
+    + kaart('Bleef echt kijken', nu.betrokken_pct == null ? '—' : nu.betrokken_pct + '%',
+            `was ${was.betrokken_pct == null ? '—' : was.betrokken_pct + '%'} · langer dan 10 s of doorgeklikt`, kant(nu.betrokken_pct, was.betrokken_pct))
+    + kaart('Tijd op de pagina', nu.seconden == null ? '—' : nu.seconden + ' s',
+            `was ${was.seconden == null ? '—' : was.seconden + ' s'} · gemiddeld actief`, kant(nu.seconden, was.seconden))
+    + deelkaart('Start de video', 'video_start')
+    + deelkaart('Klikt op een knop', 'cta_click')
+    + deelkaart('Maakt een account', 'sign_up');
+
+  el('vp-trechter').innerHTML = d.trechter.map((s) => {
+    const n = nu.stappen[s.sleutel] || 0;
+    const breed = nu.bezoekers ? Math.min(100, 100 * n / nu.bezoekers) : 0;
+    return `<div class="vp-stap"><span>${veilig(s.naam)}</span><div class="voortgang"><div style="width:${breed}%"></div></div>
+      <b class="num">${getal(n)}</b><span class="num">${pct(n, nu.bezoekers)}</span></div>`;
+  }).join('');
+  el('vp-voetnoot').textContent = d.periode.start < d.kijkdiepte_sinds
+    ? `25, 50 en 75% worden pas sinds ${d.kijkdiepte_sinds.split('-').reverse().join('-')} geteld, dus die drie staan in deze periode te laag.` : '';
+
+  const uitsplitsing = (id, titel, rijen) => tabel(id, [titel, 'Bezoekers', 'Video gestart', 'Uitgekeken', 'Knop geklikt', 'Account'], rijen,
+    (r) => `<tr><td>${veilig(r.naam)}</td><td class="num">${getal(r.bezoekers)}</td>
+      ${['video', 'uitgekeken', 'knop', 'aangemeld'].map((k) => `<td class="num">${getal(r[k])} <span style="color:var(--zacht)">${pct(r[k], r.bezoekers)}</span></td>`).join('')}</tr>`);
+  uitsplitsing('vp-herkomst', 'Herkomst', d.herkomst);
+  uitsplitsing('vp-apparaten', 'Apparaat', d.apparaten);
+  staafjes('vp-grafiek', d.per_dag, 'dag', 'bezoekers');
+  tabel('vp-knoppen', ['Knop', 'Bezoekers'], d.knoppen,
+    (r) => `<tr><td>${veilig(r.naam)}</td><td class="num">${getal(r.bezoekers)}</td></tr>`);
+}
+
+el('vp-dagen').addEventListener('click', (e) => {
+  const knop = e.target.closest('button[data-dagen]');
+  if (!knop) return;
+  VP_DAGEN = +knop.dataset.dagen;
+  for (const b of el('vp-dagen').children) b.classList.toggle('aan', b === knop);
+  el('vp-inhoud').hidden = true;
+  el('vp-melding').hidden = false;
+  el('vp-melding').textContent = 'Cijfers ophalen…';
+  haalVideo();
+});
+
 document.getElementById('tabs').addEventListener('click', (e) => {
   const knop = e.target.closest('button[data-tab]');
   if (!knop) return;
@@ -1650,7 +1745,7 @@ function start() {
     const knop = document.querySelector(`#tabs button[data-tab="${bewaard}"]`);
     if (knop) knop.click();
   }
-  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators();
+  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators(); haalVideo();
   // Elke minuut de snelle cijfers, elk kwartier de Google-cijfers. Die laatste
   // hebben server-side toch tien minuten cache en dagquota.
   setInterval(haalKern, 60000);
@@ -1665,6 +1760,7 @@ function start() {
   setInterval(haalGroei, 300000);
   setInterval(haalHistorie, 300000);
   setInterval(haalWebsite, 900000);
+  setInterval(() => { if (!document.hidden) haalVideo(); }, 900000);
 }
 
 // ═════════════════════════════ LIVE ═════════════════════════════

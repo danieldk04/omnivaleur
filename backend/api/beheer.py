@@ -1012,6 +1012,30 @@ def live(user=Depends(get_current_user_full)):
     return _in_cache("live", {**bouw(), "functies": (functies or {}).get("rijen")})
 
 
+@router.get("/videopagina")
+def videopagina_cijfers(dagen: int = 28, user=Depends(get_current_user_full)):
+    """De videopagina (/mp) uit Analytics, tot en met vandaag. Tien minuten cache."""
+    _eigenaar(user)
+    if dagen not in (7, 28, 90):
+        dagen = 28
+    sleutel = f"videopagina_{dagen}"
+    klaar = _uit_cache(sleutel, 600)
+    if klaar:
+        return klaar
+
+    from backend.services import ga4, videopagina
+
+    proef = ga4.probe(_dag(7), _dag(0))
+    if not proef.get("ok"):
+        return {"gekoppeld": False, "reden": proef.get("reden")}
+    try:
+        uit = videopagina.cijfers((_dag(dagen - 1), _dag(0)), (_dag(2 * dagen - 1), _dag(dagen)))
+    except Exception as e:  # noqa: BLE001
+        logger.warning("videopagina: %s", e)
+        return {"gekoppeld": False, "reden": f"Analytics gaf een fout: {type(e).__name__}: {str(e)[:200]}"}
+    return _in_cache(sleutel, {"gekoppeld": True, "dagen": dagen, "tijd": _nu().isoformat(), **uit})
+
+
 @router.get("/website")
 def website(user=Depends(get_current_user_full)):
     """Bezoekers en zoekverkeer. Tien minuten cache: Google heeft dagquota, en

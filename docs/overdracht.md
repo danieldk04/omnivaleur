@@ -1,4 +1,5 @@
 # Overdracht: lees dit als eerste
+Aangevuld 17-12-2026 (videopagina): tab Videopagina in beheer (GA4 over /mp), live. video_25/50/75 tellen pas sinds 17-12. Niets open.
 Aangevuld 17-12-2026 (middag): klantronde beantwoordt zelf iedereen die Daniel mailt (team-notes 17-12); Egbert, Ruud en tfezza zijn verstuurd. Open: [Daniel] WhatsApp-concept aan Toon versturen; [Mac] plaatsingen SV1 nameten (rond 12:35 en 14:38); [iedereen] eBay-foto's SV1 nog oud.
 Aangevuld 17-12-2026 (klantronde, Daniels hoofdaccount, ±10:30): 74 verlopen Marktplaats-advertenties bij Deco & Stones op Verlopen gezet; Mieneke 1 ring herplaatst; onboardingmail aan 1 nieuwe klant. Server en geplande taken niet opnieuw gemeten. Open: [Daniel] concepten tfezza85 (proef eindigt 18-12), Ruud van Nes en WhatsApp Joannine; [Daniel] Mienekes dubbele en verkochte ring op 2dehands; [Daniel] extensie 1.0.456 uploaden (Web Store levert 1.0.455); [iedereen] Egberts lege filter van 15-12 niet verklaard; Goudliefs computer uit sinds 13-12. Zie team-notes 17-12.
 Aangevuld 17-12-2026 (social EN, middag): 18 t/m 24-12 staan ingepland op de Engelse accounts. Blokstijl zit in beide wekelijkse routines.

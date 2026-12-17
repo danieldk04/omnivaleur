@@ -21595,3 +21595,7 @@ Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danielde
 - Webshopleads geteld (415 met Shopify/Woo): 143 hebben 500+ producten; daarvan 2 van 132 een account, onder 500: 0 van 191. Alleen voorraad is dus niet genoeg.
 - 121 verkopers met 500+ op MP zijn gemaild zonder account, 16 antwoordden.
 - Trustpilot-klachten over Crosslist en Vendoo (betaling, support, niet afgemeld na verkoop): geen Nederlanders gezien, geen leadbron voor ons. Niet gebouwd of benaderd; keuze ligt bij Daniel.
+
+## 17-12-2026: tab Videopagina in beheer (Daniel)
+- omnivaleur.com/beheer, tab Videopagina: /mp uit GA4 (bezoekers, kijken, knoppen, aanmeldingen, herkomst, apparaat; 7/28/90 dagen; zonder China en Singapore). Code: `backend/services/videopagina.py`, `GET /api/beheer/videopagina`.
+- 25/50/75% gaat sinds 17-12 als eigen gebeurtenis video_25/50/75 mee; `video_percent` is geen geregistreerde dimensie in GA4.
