@@ -26,6 +26,7 @@ een strenge tegenspeler, elke zin erger, absurde concrete dingen, alles wat geze
 rommel, app op een telefoon groot in beeld), het product midden in het verhaal, slot dat terugslaat. Grof mag licht
 ("teringhandel", "fucking"). Geen verhaal of poppetjes van het voorbeeld overnemen. Toon Daniel een nieuw verhaal vóór je inplant
 zolang hij niet zegt dat het zonder kan.
+Geen achtergrondmuziek (Daniel, 17-12). Verteller in één take (`eentake`) met ingekorte stiltes, dat klinkt menselijker dan zin voor zin.
 **Sinds 17-12-2026 (gaat voor de regels hieronder en voor onderdeel C).** Daniel keurde twee realistische video's met
 AI-beelden en AI-stem af ("heel erg AI-achtig", "beetje random"). "Het moet altijd zoveel mogelijk menselijk lijken; de
 animatievideo's zijn goed; optimaliseer voor optimale comedie." Dus:

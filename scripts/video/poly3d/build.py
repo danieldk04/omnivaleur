@@ -13,10 +13,10 @@ VOICES = {'jay': 'TxGEqnHWrfWFTfGW9XjX', 'dex': 'nPczCjzI2devNBz1zQrb', 'buyer1'
           'narr': 'JBFqnCBsd6RMkjVDRZzb', 'mail': 'iP95p4xoKVk53GoZ742B', 'mina': 'XrExE9yKIg1WjnnlVkGX', 'robot': 'iP95p4xoKVk53GoZ742B', 'goose': 'IKne3meq5aSn9XLyUdCD',
           'sarah': 'EXAVITQu4vr4xnSDxMaL', 'laura': 'FGY2WhTYpPnrIDTdsKH5', 'alice': 'Xb7hH8MSUJpSbSDYk0k2', 'lily': 'pFZP5JQG7iQjIQuC4Bku', 'daniel': 'onwK4e9ZLuTAKqWW03F9', 'bill': 'pqHfZKP75CvOlQylNhV4', 'callum': 'N2lVS1w4EtoT3dr4eOWO', 'river': 'SAz9YHcvj6GT2YYXdXww', 'will': 'bIHbv24MWmeRgasZH58o', 'eric': 'cjVigY5qzO86Huf0OWal', 'charlie': 'IKne3meq5aSn9XLyUdCD', 'adam': 'pNInz6obpgDQGcFmaJgB'}
 
-def tts(who, text, lang=None):
-    h = hashlib.sha1((VOICES[who] + text + (lang or '')).encode()).hexdigest()[:16]; p = f'{VO}/{h}.json'
+def tts(who, text, lang=None, stab=None):
+    h = hashlib.sha1((VOICES[who] + text + (lang or '') + ('' if stab is None else str(stab))).encode()).hexdigest()[:16]; p = f'{VO}/{h}.json'
     if os.path.exists(p): return json.load(open(p))
-    body = json.dumps({'text': text, 'model_id': 'eleven_v3', 'voice_settings': {'stability': .4, 'similarity_boost': .75, 'style': .45, 'use_speaker_boost': True}, **({'language_code': lang} if lang else {})}).encode()
+    body = json.dumps({'text': text, 'model_id': 'eleven_v3', 'voice_settings': {'stability': .4 if stab is None else stab, 'similarity_boost': .75, 'style': .45, 'use_speaker_boost': True}, **({'language_code': lang} if lang else {})}).encode()
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICES[who]}/with-timestamps?output_format=mp3_44100_128', data=body, headers={'xi-api-key': KEY, 'content-type': 'application/json'})
     r = json.loads(urllib.request.urlopen(req, timeout=180).read()); json.dump(r, open(p, 'w')); return r
 
@@ -116,6 +116,28 @@ SFX = {'honk': (s_honk, 0.6), 'crash': (s_crash, 0.7), 'cash': (s_cash, 0.6), 's
 def run(name, tempo=1.06, music='mixkit-801-acoustic.mp3', mstart=0, mgain=0.5, tts_on=True):
     import importlib; V = importlib.import_module('videos').VIDEOS[name]
     beats = V['beats']; t = 0.3; L = []; chunks = []; words = []
+    if V.get('eentake'):
+        import re
+        r = tts(V['eentake'], ' '.join(b['text'] for b in beats), V.get('lang'), V.get('stability', .5))
+        x, w = decode(r, V.get('tempo', tempo))
+        if V.get('maxpauze'):  # lange stiltes tussen woorden inkorten, tijden schuiven mee
+            mp = V['maxpauze']; delen = []; vorige = 0; weg = 0.0; nw = []
+            for k, (q, s0, e0) in enumerate(w):
+                gat = s0 - (w[k - 1][2] if k else s0)
+                if gat > mp + .05:
+                    knip0 = int((w[k - 1][2] + mp * .6) * SR); knip1 = int((s0 - mp * .4) * SR)
+                    delen.append(x[vorige:knip0]); vorige = knip1; weg += (knip1 - knip0) / SR
+                nw.append((q, s0 - weg, e0 - weg))
+            delen.append(x[vorige:]); x = np.concatenate(delen); w = nw
+        chunks.append((t, x)); i = 0; env = envelope(x)
+        for b in beats:
+            n = len(re.sub(r'\[[^\]]*\]', ' ', b['text']).split()); ws = w[i:i + n]; i += n
+            a, e = ws[0][1], ws[-1][2]
+            L.append(NS(who=b['who'], s=round(t + a, 3), e=round(t + e, 3), env=env[int(a * FPS):int(e * FPS) + 1], text=b['text'], b=b))
+            words += [{'w': V.get('caps', {}).get(q, q), 's': round(t + s0, 3), 'e': round(t + e0, 3), 'who': b['who']} for q, s0, e0 in ws]
+        assert i == len(w), (i, len(w))
+        t += len(x) / SR
+        beats = []
     for b in beats:
         if 'pause' in b: t += b['pause']; L.append(None); continue
         t += b.get('pre', 0)
@@ -145,6 +167,7 @@ def run(name, tempo=1.06, music='mixkit-801-acoustic.mp3', mstart=0, mgain=0.5, 
     m = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(mstart), '-i', f'{MUZ}/{music}', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-t', str(total + 1), '-'], capture_output=True, check=True).stdout, dtype=np.float32)
     m = np.pad(m, (0, max(0, N - len(m))))[:N]
     ve = np.convolve(np.abs(voice), np.ones(int(.08 * SR)) / int(.08 * SR), 'same'); duck = 1 - 0.7 * np.clip(np.convolve(ve > 0.01, np.ones(int(.3 * SR)) / int(.3 * SR), 'same') * 1.5, 0, 1)
+    if not V.get('muziek', True): mgain = 0
     m = m * duck * mgain * 0.35 * np.minimum(1, (total - np.arange(N) / SR) / 1.0)
     mix = voice * 1.0 + sfx * 0.7 + m
     mix2 = np.stack([mix, mix], 1)
