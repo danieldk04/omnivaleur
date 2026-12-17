@@ -66,6 +66,7 @@ def auto(V, L, S, total):
             fr, to = CAMS[nm](cx, cz, mx); S.shot(a0, a1, st, fr, to, shake=([[a0 + 0.05, 0.35, 0.04]] if b.get('shake') else None))
         for f in b.get('fx', []):
             k, dt = (f, 0.05) if isinstance(f, str) else f; S.fx(s0 + dt, k, 0.8)
+        if b.get('phone'): S.phones.append(dict(screen=b['phone'], s=round(s0, 3), e=round(s1, 3)))
         if b.get('txt'):
             tt = b['txt']; S.text(tt[0], s0 + 0.1, s1 + 0.1, bg=tt[1] if len(tt) > 1 else '#e2453c', fg=tt[2] if len(tt) > 2 else '#fff', size=tt[3] if len(tt) > 3 else 84, y=tt[4] if len(tt) > 4 else 420)
         prev = dict(set=st, cast=[dict(c, **({'a': None, 'mv': None, 'hold': None})) for c in cast])

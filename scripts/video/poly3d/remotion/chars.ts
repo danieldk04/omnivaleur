@@ -1,9 +1,10 @@
 // Procedural low-poly 3D characters (own build, no downloads): sphere head with eyes, eyebrows and a mouth driven by the voice
 // envelope, capsule torso, jointed arms and legs. Everything is posed per frame from tracks (see Poly.tsx).
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 export type Look = { skin: string; hair: string; hairStyle: "short" | "long" | "bald" | "cap" | "bun"; shirt: string; pants: string; shoes?: string;
-  glasses?: boolean; tie?: string; vest?: string; scale?: number; hat?: string; stubble?: boolean };
+  blok?: boolean; glasses?: boolean; tie?: string; vest?: string; scale?: number; hat?: string; stubble?: boolean };
 
 const mat = (c: string, r = 0.75, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 const mesh = (g: THREE.BufferGeometry, m: THREE.Material, cast = true) => { const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; return o; };
@@ -11,9 +12,42 @@ const mesh = (g: THREE.BufferGeometry, m: THREE.Material, cast = true) => { cons
 export type Rig = {
   root: THREE.Group; body: THREE.Group; head: THREE.Group; mouth: THREE.Mesh; browL: THREE.Mesh; browR: THREE.Mesh; eyeL: THREE.Mesh; eyeR: THREE.Mesh;
   shL: THREE.Group; shR: THREE.Group; elL: THREE.Group; elR: THREE.Group; hipL: THREE.Group; hipR: THREE.Group; held: THREE.Group;
+  skin?: THREE.MeshStandardMaterial; blos?: THREE.Object3D; zweet?: THREE.Object3D;
+};
+
+// Blokstijl (Daniel, 17-12, voorbeeld BUSTED-filmpje): grote hoekige kop, blokken lijf, gezicht dat kleurt.
+const blokChar = (look: Look): Rig => {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body); root.scale.setScalar(look.scale ?? 1);
+  const flat = (c: string, r = 0.75) => new THREE.MeshStandardMaterial({ color: c, roughness: r, flatShading: true });
+  const skin = flat(look.skin, 0.6), shirt = flat(look.shirt), pants = flat(look.pants, 0.85), shoes = flat(look.shoes ?? "#f2f2f2", 0.5), hair = flat(look.hair);
+  const blk = (w: number, h: number, d: number, m: THREE.Material, x = 0, y = 0, z = 0, r = 0.04) => { const o = mesh(new RoundedBoxGeometry(w, h, d, 1, Math.min(r, w / 2.2, h / 2.2, d / 2.2)), m); o.position.set(x, y, z); return o; };
+  const leg = (x: number) => { const h = new THREE.Group(); h.position.set(x, 0.82, 0); h.add(blk(0.21, 0.74, 0.24, pants, 0, -0.37), blk(0.23, 0.13, 0.34, shoes, 0, -0.76, 0.05)); body.add(h); return h; };
+  const hipL = leg(-0.13), hipR = leg(0.13);
+  body.add(blk(0.56, 0.66, 0.36, shirt, 0, 1.15));
+  if (look.tie) body.add(blk(0.08, 0.36, 0.03, mat(look.tie), 0, 1.2, 0.19));
+  const arm = (side: number) => { const sh = new THREE.Group(); sh.position.set(side * 0.38, 1.42, 0); sh.add(blk(0.17, 0.32, 0.2, shirt, 0, -0.14)); const el = new THREE.Group(); el.position.y = -0.3; sh.add(el); el.add(blk(0.14, 0.28, 0.17, skin, 0, -0.13), blk(0.17, 0.15, 0.19, skin, 0, -0.32)); body.add(sh); return { sh, el }; };
+  const L = arm(-1), R = arm(1);
+  const held = new THREE.Group(); held.position.set(0, -0.36, 0.08); R.el.add(held);
+  const head = new THREE.Group(); head.position.y = 1.9; body.add(head);
+  head.add(blk(0.18, 0.12, 0.18, skin, 0, -0.38), blk(0.76, 0.68, 0.6, skin, 0, 0, 0, 0.09), blk(0.1, 0.16, 0.12, skin, -0.41, -0.02), blk(0.1, 0.16, 0.12, skin, 0.41, -0.02), blk(0.11, 0.12, 0.1, skin, 0, -0.05, 0.33, 0.03));
+  const eyeM = mat("#15121a", 0.25);
+  const eye = (x: number) => { const p = mesh(new THREE.SphereGeometry(0.05, 10, 8), eyeM, false); p.position.set(x * 0.17, 0.05, 0.3); head.add(p); return p; };
+  const eyeL = eye(-1), eyeR = eye(1);
+  const brow = (x: number) => { const b = blk(0.19, 0.045, 0.04, hair, x * 0.17, 0.135, 0.31, 0.012); head.add(b); return b; };
+  const browL = brow(-1), browR = brow(1);
+  const mouth = blk(0.19, 0.07, 0.04, mat("#2b0f12", 0.9), 0, -0.2, 0.295, 0.02); head.add(mouth);
+  const blos = new THREE.Group(); for (const x of [-1, 1]) blos.add(blk(0.13, 0.08, 0.02, mat("#ff6b7a", 0.9), x * 0.25, -0.1, 0.3, 0.02)); blos.visible = false; head.add(blos);
+  const zweet = new THREE.Group(); for (const [x, y] of [[-0.3, 0.2], [0.31, 0.12]]) { const d = mesh(new THREE.SphereGeometry(0.045, 8, 8), mat("#aee3ff", 0.1), false); d.scale.set(1, 1.5, 0.7); d.position.set(x, y, 0.33); zweet.add(d); } zweet.visible = false; head.add(zweet);
+  if (look.glasses) { const gm = mat("#1b1b1f", 0.3); for (const x of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.095, 0.014, 4, 4), gm, false); r.rotation.z = Math.PI / 4; r.position.set(x * 0.17, 0.05, 0.34); head.add(r); } head.add(blk(0.12, 0.015, 0.015, gm, 0, 0.07, 0.34, 0.004)); }
+  if (look.hairStyle !== "bald") head.add(blk(0.82, 0.18, 0.68, hair, 0, 0.36, -0.02, 0.07));
+  if (look.hairStyle === "short") head.add(blk(0.56, 0.13, 0.3, hair, 0.06, 0.45, 0.14, 0.05), blk(0.8, 0.45, 0.1, hair, 0, 0.12, -0.3));
+  if (look.hairStyle === "long") head.add(blk(0.84, 0.86, 0.16, hair, 0, -0.08, -0.29), blk(0.12, 0.66, 0.46, hair, -0.42, 0.02, -0.06), blk(0.12, 0.66, 0.46, hair, 0.42, 0.02, -0.06));
+  if (look.hairStyle === "bun") head.add(blk(0.3, 0.26, 0.3, hair, 0, 0.55, -0.08, 0.1), blk(0.8, 0.45, 0.12, hair, 0, 0.12, -0.29));
+  return { root, body, head, mouth, browL, browR, eyeL, eyeR, shL: L.sh, shR: R.sh, elL: L.el, elR: R.el, hipL, hipR, held, skin, blos, zweet };
 };
 
 export const makeChar = (look: Look): Rig => {
+  if (look.blok) return blokChar(look);
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const skin = mat(look.skin, 0.6), shirt = mat(look.shirt, 0.8), pants = mat(look.pants, 0.85), shoes = mat(look.shoes ?? "#2a2a2e", 0.5), hair = mat(look.hair, 0.7);
   const s = look.scale ?? 1; root.scale.setScalar(s);
@@ -100,5 +134,5 @@ export const POSES: Record<string, number[]> = {
 export const EXPR: Record<string, { brow: number; browY: number; eye: number }> = {
   neutral: { brow: 0, browY: 0, eye: 1 }, happy: { brow: 0.1, browY: 0.01, eye: 0.9 }, shock: { brow: 0.2, browY: 0.03, eye: 1.4 },
   angry: { brow: -0.45, browY: -0.01, eye: 0.9 }, sad: { brow: 0.35, browY: 0, eye: 0.85 }, smug: { brow: -0.15, browY: 0.0, eye: 0.7 },
-  worry: { brow: 0.4, browY: 0.02, eye: 1.1 }, deadpan: { brow: 0, browY: -0.01, eye: 0.6 },
+  worry: { brow: 0.4, browY: 0.02, eye: 1.1 }, ziek: { brow: 0.45, browY: 0.02, eye: 0.7 }, woest: { brow: -0.55, browY: -0.02, eye: 1.1 }, huil: { brow: 0.5, browY: 0.02, eye: 0.25 }, deadpan: { brow: 0, browY: -0.01, eye: 0.6 },
 };

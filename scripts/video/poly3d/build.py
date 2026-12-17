@@ -45,7 +45,7 @@ def envelope(x):
     return [round(float(v), 2) for v in e]
 
 class S:  # spec builder voor de regisseur
-    def __init__(s): s.chars = []; s.props = []; s.shots = []; s.sfx = []; s.hook = None; s.end = None; s.texts = []; s.bg = {'room': '#cdbfa6', 'street': '#bfe0f5', 'shop': '#cdbfa6', 'post': '#cdbfa6', 'warehouse': '#9a9ea4', 'call': '#cdbfa6', 'moon': '#05060f', 'park': '#bfe0f5', 'church': '#cdbfa6'}
+    def __init__(s): s.chars = []; s.props = []; s.shots = []; s.sfx = []; s.hook = None; s.end = None; s.texts = []; s.phones = []; s.bg = {'room': '#cdbfa6', 'street': '#bfe0f5', 'shop': '#cdbfa6', 'post': '#cdbfa6', 'warehouse': '#9a9ea4', 'call': '#cdbfa6', 'moon': '#05060f', 'park': '#bfe0f5', 'church': '#cdbfa6'}
     def char(s, id, look, x, z, ry, set='room', voice=None): s.chars.append(dict(id=id, look=look, x=x, z=z, ry=ry, set=set, tracks=[], **({'voice': voice} if voice else {}))); return id
     def text(s, t, a, b, **kw): s.texts.append(dict(text=t, s=round(a, 3), e=round(b, 3), **kw))
     def prop(s, id, kind, pos, set='room', color=None, scale=1): s.props.append(dict(id=id, kind=kind, color=color, pos=list(pos), scale=scale, set=set, tracks=[])); return id
@@ -122,6 +122,7 @@ def run(name, tempo=1.06, music='mixkit-801-acoustic.mp3', mstart=0, mgain=0.5, 
         r = tts(b['who'], b['text'], V.get('lang')); x, w = decode(r, b.get('tempo', V.get('tempo', tempo)), b['who'] == 'robot'); dur = len(x) / SR
         env = envelope(x); L.append(NS(who=b['who'], s=round(t, 3), e=round(t + dur, 3), env=env, text=b['text'], b=b))
         chunks.append((t, x)); words += [{'w': a, 's': round(t + s0, 3), 'e': round(t + e0, 3), 'who': b['who']} for a, s0, e0 in w]
+        for wd in words: wd['w'] = V.get('caps', {}).get(wd['w'], wd['w'])
         t += dur + b.get('gap', V.get('gap', 0.16))
     total = t + V.get('tail', 1.4)
     sp = S(); V['director'](L, sp, total) if 'director' in V else __import__('dsl').auto(V, L, sp, total)
@@ -130,6 +131,8 @@ def run(name, tempo=1.06, music='mixkit-801-acoustic.mp3', mstart=0, mgain=0.5, 
     if sp.hook: spec['hook'] = sp.hook
     if sp.end: spec['end'] = sp.end
     if sp.texts: spec['texts'] = sp.texts
+    if sp.phones: spec['phones'] = sp.phones
+    if V.get('blok'): spec['blok'] = True
     json.dump(dict(spec=spec, words=words), open(f'{POLY}/specs/{name}.json', 'w'))
     idx = sorted(f[:-5] for f in os.listdir(f'{POLY}/specs') if f.endswith('.json'))
     open(f'{POLY}/specs/index.ts', 'w').write(''.join(f'import {n.replace("-", "_")} from "./{n}.json";\n' for n in idx) + 'export default {\n' + ''.join(f'  "{n}": {{ spec: {n.replace("-", "_")}.spec, words: {n.replace("-", "_")}.words }},\n' for n in idx) + '} as Record<string, { spec: any; words: any }>;\n')
