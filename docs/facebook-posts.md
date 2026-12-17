@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 17-12-2026, cluster RESELLERS (EN) [KLAAR VOOR 17-12], Ebay Resellers & Thrifters, Reseller Community
+Onderwerp: dubbel verkopen op drukke dagen. Geen introductie, geen merknaam, geen link.
+
+> The double sale always seems to happen on the busiest day. Something sells on one app, you pack the other orders first, and that same item is still sitting live somewhere else for someone to buy.
+>
+> A quick check right after every sale beats "I'll do it tonight". Sounds boring haha, but cancelling on a buyer a week before Christmas is worse.
+>
+> Do you delist right away, or all in one go at the end of the day?
+
+Check: lessenbank 3. Geen eigen ervaring geclaimd.
+
+## 17-12-2026, cluster EIGEN GROEP (Engels) [KLAAR VOOR 17-12], EU Resellers: Vinted, eBay & Crosslisting Community
+Onderwerp: de nieuwe Vinted-voorwaarden. Geen introductie.
+
+> If you haven't opened Vinted in a while, there are new terms since 8 October and you have to accept them to keep selling. Easy to miss if you mostly sell somewhere else and only check it now and then.
+>
+> There's also new stuff in there about counterfeits and account measures, so maybe worth a skim before you find out the hard way haha.
+>
+> Did anyone here notice something odd after accepting? Or did you just click yes and move on
+
+Check: lessenbank 7, uit docs/facebook-actueel.md (platformnieuws). Geen eigen ervaring geclaimd.
+
 ## 14-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 14-12], Startende Ondernemers, Ambitieuze Ondernemers
 Onderwerp: een to-dolijst waarin alles even zwaar lijkt. Geen introductie, geen merknaam, geen link.
 
