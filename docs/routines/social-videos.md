@@ -68,7 +68,7 @@ Opdracht van Daniel, 10-11-2026, herzien op 02-12-2026 (sinds 13-12 geldt dit vo
 Het gaat niet om views alleen: het doel is dat mensen aanmelden en betalen. Het mag nooit als AI-slop voelen: een echt verhaal met een echt
 pijnpunt, een kijker die denkt "dit is gewoon een leuke video", en pas laat het product.
 Sinds 03-12-2026 (30-dagenplan, `docs/social-30-dagenplan.md`, Daniel: "ja, bouw het"): **7 video's per week, één per dag**, en Claude plant zelf in via Schedchie
-(Instagram, Pinterest, Threads, Bluesky, en TikTok/YouTube waar de lopende test zegt "via Schedchie"). Wat met de hand moet, gaat via de dagplanning naar Daniel
+(Instagram, Facebook (als reel, account 1191739840690886, sinds 17-12), Pinterest, Threads, Bluesky, en TikTok/YouTube waar de lopende test zegt "via Schedchie"). Wat met de hand moet, gaat via de dagplanning naar Daniel
 (`scripts/social_dagbericht.py plan`), die het elke ochtend om 09:00 in Telegram krijgt (routine `social-dagbericht.md`). Video naar Schedchie: `scripts/social_upload.py link`
 -> `upload_media` met `url` -> `schedule_post`, daarna `social_upload.py opruimen`. Instellingen zoals de vorige posts: YouTube public, Made for kids NEE, categorie 27;
 TikTok privacy null en contentvermelding eigen merk aan; geen AI-labels (cartoon, geen realistische AI-beelden), Pinterest bord 1113092932843699289. Plaatstijd 16:00.

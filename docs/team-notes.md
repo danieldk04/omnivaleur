@@ -21608,3 +21608,7 @@ Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danielde
 ## 17-12-2026: opvolging grote verkopers, eerst de hele mailbox (Claude, vraag Daniel)
 - Hele Zoho-mailbox (alle mappen, 6.178 berichten) doorzocht voor de openstaande grote verkopers. 3 opvolgmails verstuurd (complete geschiedenis, geen nee). Niet gemaild: nee of niet meer mailen beloofd (2), vroeg om te wachten (1), al twee keer herinnerd na gemiste demo (1), oude belofte over een functie die niet in het dashboard zit (1), verzendgeschiedenis via Resend niet te reconstrueren (1).
 - Les: beantwoord-vlag en de eerste mails zeggen te weinig; reacties komen ook van een ander adres (gmail, planet.nl). Altijd op domein, naam en bedrijfsnaam in alle mappen zoeken voor een opvolging.
+
+## 17-12-2026: Engelse video's ook op Facebook
+
+Daniel heeft Facebook van Omnivaleur opnieuw verbonden en wil alles daar ook op. De zeven ingeplande Engelse video's (18 t/m 24-12) staan er nu ook op als reel, en de dinsdagroutine neemt Facebook voortaan standaard mee. NL (Danieldevs) heeft geen Facebook.
