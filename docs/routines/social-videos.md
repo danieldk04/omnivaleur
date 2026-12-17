@@ -24,8 +24,7 @@ Neem de vorm van een hook over, nooit de woorden of het verhaal van een ander. G
 `scripts/video/poly3d/videos7.py` (`blok: True`). Eén verteller die "je" zegt, geen dialoogjes. Eén avond met een inzet en
 een strenge tegenspeler, elke zin erger, absurde concrete dingen, alles wat gezegd wordt ook in beeld (gezicht wordt groen,
 rommel, app op een telefoon groot in beeld), het product midden in het verhaal, slot dat terugslaat. Grof mag licht
-("teringhandel", "fucking"). Geen verhaal of poppetjes van het voorbeeld overnemen. Toon Daniel een nieuw verhaal vóór je inplant
-zolang hij niet zegt dat het zonder kan.
+("teringhandel", "fucking"). Geen verhaal of poppetjes van het voorbeeld overnemen. Stem om en om Callum en Brian (`dex` in build.py); Brian zegt "absoluut genie" verkeerd. Goedgekeurd door Daniel, inplannen mag zonder vooraf tonen.
 Geen achtergrondmuziek (Daniel, 17-12). Verteller in één take (`eentake`) met ingekorte stiltes, dat klinkt menselijker dan zin voor zin.
 **Sinds 17-12-2026 (gaat voor de regels hieronder en voor onderdeel C).** Daniel keurde twee realistische video's met
 AI-beelden en AI-stem af ("heel erg AI-achtig", "beetje random"). "Het moet altijd zoveel mogelijk menselijk lijken; de

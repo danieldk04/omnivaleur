@@ -21573,3 +21573,6 @@ Daniel keurde de realistische NL-video's van 22 en 24-12 af (AI-achtig, random).
 
 ## 17-12-2026: humorstijl voor social video's (Daniel)
 Lamp en trui "slaan nergens op". Voorbeeld aangewezen (verteller in de je-vorm, blokpoppetjes, escalatie, app in het verhaal). Proefvideo `nl-schoonouders` gemaakt (`~/Downloads/omnivaleur-nl-proef/`), nog niet ingepland. Lamp (22-12) en trui (24-12) staan nog ingepland tot Daniel kiest.
+
+## 17-12-2026: blokstijl goedgekeurd en ingepland (Daniel)
+Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danieldevs: 22-12 schoonouders, 24-12 kerstavond (cadeau), 25-12 ome Henk, 26-12 gebreide trui. Lamp en trui (dialoogversies) verwijderd. Scripts: `scripts/video/poly3d/videos7.py` en `videos8.py`. Nog open: de AI-video van 20-12 staat ingepland.
