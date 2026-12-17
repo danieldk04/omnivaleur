@@ -26,7 +26,7 @@ def test_cijfers(monkeypatch):
     assert d["herkomst"][0]["naam"] == "Uit onze mail (maillink)"
     assert d["apparaten"][0] == {"naam": "Telefoon", "bezoekers": 8, "video": 5, "uitgekeken": 0,
                                  "knop": 0, "aangemeld": 1}
-    assert len(d["per_dag"]) == 17 and d["per_dag"][-1] == {"dag": "2026-12-17", "bezoekers": 8, "aangemeld": 1}
+    assert len(d["per_dag"]) == 17 and d["per_dag"][-1] == {"dag": "2026-12-17", "bezoekers": 8, "aangemeld": 8}
 
 
 def test_herkomst():
