@@ -856,3 +856,7 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - `/beheer#week`: vragen-gestuurde pagina (linkerkolom met vragen en live-blok, inzichtenlog als zijpaneel). Nieuw: sectie "Wat werkt in de koude mail?" (trechter, wat de data leert, 62 warme leads die op Daniel wachten, wat mensen terugschrijven, aanhef/variant/dag/uur/type lead met zekerheidstoets, leadgrootte en bron). Alleen balken die statistisch standhouden zijn donker.
 - Inzichtenlog: tabel `leadgen_opslag` naam `weekdashboard_inzichten`; `POST /api/beheer/week/inzicht` zet gedaan/negeren. Alleen de serverroute bewaart (`bewaar=True`).
 - Open: Stripe- en GA4-blokken nooit tegen echte data gezien in de cloud (Daniel leverde 15-12 handmatig cijfers: MRR 299,85, 15 betalend; die moeten overeenkomen met het scherm). Activatietrechter (aangemeld>extensie>artikel>plaatsing>betalend) en kosten staan nog niet op het scherm. "Waarom betaalt hij" is alleen af te leiden uit gebruik. Aanhef Je/Jullie hangt samen met leadtype: eerst echte A/B-test.
+
+## Aanvulling 17-12-2026 (social-dagbericht, geplande taak)
+- Dagbericht verstuurd. Engels: sinds 12-12 niets geplaatst en niets ingepland in Schedchie, dus de openingstest van week 3 (`docs/social-30-dagenplan.md`) is niet begonnen. In `~/Downloads/omnivaleur-week-51` [Mac] staan video's (o.a. reeks3 en reeks4) die niet ingepland zijn; of Daniel ze heeft goedgekeurd is niet vastgesteld.
+- Nederlands: ingepland 18-12 en 20-12, niets voor 17 en 19-12.
