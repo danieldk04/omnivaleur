@@ -21589,3 +21589,9 @@ Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danielde
 17-12-2026 (later): de blokstijl zit nu vast in de wekelijkse EN- en NL-routine, minstens 3 van de 7 per week, alle 7 geanimeerd. Taakprompts bijgewerkt; Engelse opzet getest (videos_en.py).
 
 17-12-2026 (EN): zeven Engelse video's ingepland voor 18 t/m 24-12 (vijf blokstijl, button en sold-twice). De routine van dinsdag 22-12 vult alleen lege dagen, dus vanaf 25-12.
+
+## 17-12-2026: waarom er minder klanten uit de koude mail komen (Claude, vraag Daniel)
+- Gemaild tot 10-12, account per soort: MP/2dehands 500+ advertenties 7 van 125 (5,6%); onder 500: 4 van 374 (1,1%); webshops/winkels uit Serper en OSM 3 van 606 (0,5%). Nog niet gemaild met 500+ op MP: 11.
+- Webshopleads geteld (415 met Shopify/Woo): 143 hebben 500+ producten; daarvan 2 van 132 een account, onder 500: 0 van 191. Alleen voorraad is dus niet genoeg.
+- 121 verkopers met 500+ op MP zijn gemaild zonder account, 16 antwoordden.
+- Trustpilot-klachten over Crosslist en Vendoo (betaling, support, niet afgemeld na verkoop): geen Nederlanders gezien, geen leadbron voor ons. Niet gebouwd of benaderd; keuze ligt bij Daniel.
