@@ -1,7 +1,7 @@
 # Social video's NL maken en inplannen (wekelijks, donderdag)
 
 **Sinds 13-12-2026:** volg eerst "Werkwijze sinds 13-12-2026" bovenaan `social-videos.md` (vooronderzoek op TikTok, Google en
-Instagram voor NL/BE, 3 geanimeerd en 4 realistisch om en om, wisselende vormen). Run donderdag, maar plan alleen dagen die nog
+Instagram voor NL/BE, alle 7 geanimeerd, minstens 3 in de blokstijl uit Werkwijze B). Run donderdag, maar plan alleen dagen die nog
 leeg zijn (kijk met `list_posts`). TikTok NL gaat via Schedchie (uitslag 12-12).
 
 Opdracht van Daniel, 26-11-2026, herzien op 03-12-2026: **"precies hetzelfde als de Engelse routine, met dezelfde nieuwste regels en skills."**

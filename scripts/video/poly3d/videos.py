@@ -210,3 +210,6 @@ import videos7
 VIDEOS.update(videos7.VIDEOS)
 import videos8
 VIDEOS.update(videos8.VIDEOS)
+
+import videos_en
+VIDEOS.update(videos_en.VIDEOS)

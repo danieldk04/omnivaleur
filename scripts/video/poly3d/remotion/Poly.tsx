@@ -15,7 +15,7 @@ type PropSpec = { id: string; kind: string; color?: string; pos: number[]; scale
 type Cam = { pos: number[]; look: number[]; fov: number };
 type Shot = { a: number; b: number; set: string; from: Cam; to?: Cam; shake?: number[][] };
 export type PolySpec = { total: number; fps: number; chars: CharSpec[]; props: PropSpec[]; shots: Shot[]; lines: { who: string; s: number; e: number; env: number[] }[];
-  hook?: { text: string; s: number; e: number }; phones?: { screen: string; s: number; e: number }[]; blok?: boolean; texts?: { text: string; s: number; e: number; y?: number; bg?: string; fg?: string; size?: number }[]; end?: { text: string; sub?: string; s: number }; bg: Record<string, string>; sets: Record<string, number> };
+  hook?: { text: string; s: number; e: number }; phones?: { screen: string; s: number; e: number }[]; blok?: boolean; lang?: string; texts?: { text: string; s: number; e: number; y?: number; bg?: string; fg?: string; size?: number }[]; end?: { text: string; sub?: string; s: number }; bg: Record<string, string>; sets: Record<string, number> };
 
 const ease = (x: number) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, x: number) => a + (b - a) * x;
@@ -168,7 +168,10 @@ const BlokTekst: React.FC<{ words: { w: string; s: number; e: number }[] }> = ({
 };
 
 // Telefoon met het app-scherm groot in beeld, achtergrond vaag (zoals in het voorbeeld).
-const Telefoon: React.FC<{ screen: string; u: number }> = ({ screen, u }) => {
+const Telefoon: React.FC<{ screen: string; u: number; lang?: string }> = ({ screen, u, lang }) => {
+  // Alleen 'nieuw', 'meld' en 'adv' zijn taalvrij; form, omni, plat, verkocht en gratis zijn Nederlands.
+  const L = lang === "en" ? { nieuw: "New listing", ai: "AI is writing…", titel: "Title", tekst: "Description", klaar: "Posted ✓", plaats: "Post listing", meld: "Notifications" }
+    : { nieuw: "Nieuw artikel", ai: "AI schrijft…", titel: "Titel", tekst: "Beschrijving", klaar: "Geplaatst ✓", plaats: "Artikel plaatsen", meld: "Meldingen" };
   const [naam, arg] = screen.split(":");
   const veld = (label: string, val: string, van: number) => <div style={{ marginTop: 22 }}><div style={{ fontSize: 26, color: "#8a8794" }}>{label}</div><div style={{ border: "3px solid #e3e1e8", borderRadius: 16, padding: "14px 20px", fontSize: 32, minHeight: 44 }}>{val.slice(0, Math.max(0, Math.floor((u - van) * 30)))}</div></div>;
   const knop = (tekst: string, kleur: string) => <div style={{ marginTop: 30, background: kleur, color: "#fff", borderRadius: 20, padding: "26px 0", textAlign: "center", fontWeight: 800, fontSize: 36 }}>{tekst}</div>;
@@ -182,8 +185,8 @@ const Telefoon: React.FC<{ screen: string; u: number }> = ({ screen, u }) => {
   // vrije schermen voor nieuwe verhalen: onderdelen gescheiden door |
   const d = screen.slice(naam.length + 1).split("|");
   const plaatje = (e: string) => <div style={{ height: 300, borderRadius: 20, background: "#e9e4da", display: "flex", justifyContent: "center", alignItems: "center", marginTop: 20, fontSize: 190 }}>{e}</div>;
-  if (naam === "nieuw") body = <><div style={{ fontWeight: 900, fontSize: 44 }}>Nieuw artikel</div>{plaatje(d[0])}<div style={{ marginTop: 22, fontSize: 28, color: "#6c4cf1", fontWeight: 800 }}>AI schrijft…</div>{veld("Titel", d[1], 0.3)}{veld("Beschrijving", d[2], 0.8)}{knop(u > 2.4 ? "Geplaatst ✓" : "Artikel plaatsen", u > 2.4 ? "#2e9d5b" : "#6c4cf1")}</>;
-  if (naam === "meld") body = <><div style={{ fontWeight: 900, fontSize: 44, marginBottom: 6 }}>Meldingen</div>{d.map((r, i) => { const [kop, sub] = r.split("~"); return u > i * 0.4 ? <div key={i} style={{ background: "#eafaf0", border: "3px solid #2e9d5b", borderRadius: 20, padding: "22px 24px", marginTop: 18, fontSize: 31 }}><b style={{ color: "#2e9d5b" }}>{kop}</b><br />{sub}</div> : null; })}</>;
+  if (naam === "nieuw") body = <><div style={{ fontWeight: 900, fontSize: 44 }}>{L.nieuw}</div>{plaatje(d[0])}<div style={{ marginTop: 22, fontSize: 28, color: "#6c4cf1", fontWeight: 800 }}>{L.ai}</div>{veld(L.titel, d[1], 0.3)}{veld(L.tekst, d[2], 0.8)}{knop(u > 2.4 ? L.klaar : L.plaats, u > 2.4 ? "#2e9d5b" : "#6c4cf1")}</>;
+  if (naam === "meld") body = <><div style={{ fontWeight: 900, fontSize: 44, marginBottom: 6 }}>{L.meld}</div>{d.map((r, i) => { const [kop, sub] = r.split("~"); return u > i * 0.4 ? <div key={i} style={{ background: "#eafaf0", border: "3px solid #2e9d5b", borderRadius: 20, padding: "22px 24px", marginTop: 18, fontSize: 31 }}><b style={{ color: "#2e9d5b" }}>{kop}</b><br />{sub}</div> : null; })}</>;
   if (naam === "adv") body = <><div style={{ fontWeight: 900, fontSize: 44, color: d[0] === "Vinted" ? "#09808a" : "#e6812f" }}>{d[0]}</div>{plaatje(d[1])}<div style={{ fontSize: 44, fontWeight: 900, marginTop: 24 }}>{d[2]}</div><div style={{ fontSize: 40, fontWeight: 800, color: "#2e9d5b" }}>{d[3]}</div><div style={{ fontSize: 32, color: "#55525e", marginTop: 10 }}>{d[4]}</div></>;
   const in_ = Math.min(1, u * 7);
   return (<AbsoluteFill style={{ backdropFilter: "blur(14px)", background: "rgba(10,14,18,0.45)", alignItems: "center", paddingTop: 290 }}>
@@ -212,7 +215,7 @@ export const PolyShort: React.FC<{ spec: PolySpec; words: { w: string; s: number
           <div style={{ transform: `scale(${pop(x.s)})`, padding: "14px 34px", borderRadius: 22, background: x.bg ?? "#e2453c", color: x.fg ?? "#fff", fontFamily: "'Helvetica Neue', Arial, sans-serif", fontWeight: 900, fontSize: x.size ?? 84, lineHeight: 1.1, textAlign: "center" }}>{x.text}</div>
         </AbsoluteFill>
       ))}
-      {(spec.phones ?? []).filter((x) => t >= x.s && t < x.e).map((x, i) => <Telefoon key={i} screen={x.screen} u={t - x.s} />)}
+      {(spec.phones ?? []).filter((x) => t >= x.s && t < x.e).map((x, i) => <Telefoon key={i} screen={x.screen} u={t - x.s} lang={spec.lang} />)}
       {spec.blok ? <div style={{ position: "absolute", top: 200, width: "100%", textAlign: "center", fontFamily: "'Arial Black', Arial", fontWeight: 900, fontSize: 40, color: "#fff", letterSpacing: 1, textShadow: "0 3px 8px rgba(0,0,0,0.5)" }}>omni<span style={{ color: "#ffb52e" }}>valeur</span></div> : null}
       {spec.blok ? <BlokTekst words={words} /> : <Captions words={words} />}
       {end ? (

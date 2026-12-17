@@ -155,6 +155,7 @@ def run(name, tempo=1.06, music='mixkit-801-acoustic.mp3', mstart=0, mgain=0.5, 
     if sp.texts: spec['texts'] = sp.texts
     if sp.phones: spec['phones'] = sp.phones
     if V.get('blok'): spec['blok'] = True
+    if V.get('lang'): spec['lang'] = V['lang']
     json.dump(dict(spec=spec, words=words), open(f'{POLY}/specs/{name}.json', 'w'))
     idx = sorted(f[:-5] for f in os.listdir(f'{POLY}/specs') if f.endswith('.json'))
     open(f'{POLY}/specs/index.ts', 'w').write(''.join(f'import {n.replace("-", "_")} from "./{n}.json";\n' for n in idx) + 'export default {\n' + ''.join(f'  "{n}": {{ spec: {n.replace("-", "_")}.spec, words: {n.replace("-", "_")}.words }},\n' for n in idx) + '} as Record<string, { spec: any; words: any }>;\n')

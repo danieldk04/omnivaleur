@@ -19,34 +19,36 @@ Regio NL/BE voor de Nederlandse lijn, Engels (US/UK) voor de Engelse. Noteer de 
 5. Trendblogs (WebSearch) alleen als aanwijzing: ze zijn algemeen en vaak onnauwkeurig.
 Neem de vorm van een hook over, nooit de woorden of het verhaal van een ander. Geen verzonnen bedragen, verdiensten of klanten.
 
-### B. De mix van 7 per week
-**Vaste humor en vorm sinds 17-12 (Daniel, met een voorbeeldfilmpje van een drankspel-app).** Voorbeeld van de opzet:
-`scripts/video/poly3d/videos7.py` (`blok: True`). Eén verteller die "je" zegt, geen dialoogjes. Eén avond met een inzet en
-een strenge tegenspeler, elke zin erger, absurde concrete dingen, alles wat gezegd wordt ook in beeld (gezicht wordt groen,
-rommel, app op een telefoon groot in beeld), het product midden in het verhaal, slot dat terugslaat. Grof mag licht
-("teringhandel", "fucking"). Geen verhaal of poppetjes van het voorbeeld overnemen. Stem om en om Callum en Brian (`dex` in build.py); Brian zegt "absoluut genie" verkeerd. Goedgekeurd door Daniel, inplannen mag zonder vooraf tonen.
-Geen achtergrondmuziek (Daniel, 17-12). Verteller in één take (`eentake`) met ingekorte stiltes, dat klinkt menselijker dan zin voor zin.
-**Sinds 17-12-2026 (gaat voor de regels hieronder en voor onderdeel C).** Daniel keurde twee realistische video's met
-AI-beelden en AI-stem af ("heel erg AI-achtig", "beetje random"). "Het moet altijd zoveel mogelijk menselijk lijken; de
-animatievideo's zijn goed; optimaliseer voor optimale comedie." Dus:
-- Geen nieuwe video's met gegenereerde beelden of gegenereerde "mens"-voice-over. Alle 7 geanimeerd, in wisselende vormen.
-- Realistisch komt pas terug met echt door een mens gefilmde beelden en liefst een echte stem.
-- Elke geanimeerde video is een grap met een verhaal: kleine herkenbare aanleiding, elke beat erger, stilte voor de clou,
-  slot roept het begin terug. Geen tipjes of lijstjes zonder grap. De grap moet in beeld te zien zijn (lamp aan/uit,
-  de trui met drie ogen), niet alleen gezegd.
-- **3 geanimeerd** (gratis, de stijl hieronder) en **4 realistisch** (kost Modal-tegoed). Om en om, nooit twee dagen dezelfde soort
-  en nooit twee keer dezelfde vorm in één week.
-- Geanimeerd: kies formats en hooks die het volgens de eigen cijfers het best doen (`trend_scores.py`), met een nieuw script.
-  Klaar gerenderde, nooit geplaatste video's gaan eerst.
-- Realistisch: POV-handen, geen gezichten, geen dialoog, geen acteerwerk, geen eindkaart; hard winkel- of huislicht, rommel,
-  beweging, snedes van 1,2 tot 2,8 s, 8 tot 15 s totaal, haak in beeld vanaf de eerste frame.
-  Vormen om tussen te wisselen (voeg nieuwe toe uit het onderzoek):
-  VS ("wat ik vind vs hoe ik het online zet", met app-opname), LIJST (ergernissen, met "welke is die van jou?"),
-  CHAT (herkenbaar berichtje als tekstballon, met een lus aan het eind), PAYOFF (bewering van een ander, dan bewijs in beeld).
-- Volgorde van kiezen na meting: aanmeldingen, dan gedeeld en bewaard, kijktijd, weergaven. Haalt realistisch of geanimeerd
-  na 2 weken duidelijk minder, verschuif dan de verhouding (nooit naar 7 van één soort) en zet dat in het rapport.
+### B. De mix van 7 per week (EN en NL)
+Alle 7 zijn geanimeerd (Daniel, 17-12: twee video's met AI-beelden en AI-stem afgekeurd, "heel erg AI-achtig"). Geen
+gegenereerde beelden of gegenereerde "mens"-voice-over. Realistisch komt pas terug met echt door een mens gefilmde beelden.
+- **Minstens 3 van de 7 in de blokstijl** (hieronder), in beide talen, elke week. Daniel, 17-12: "deze zijn top" en "zorg er
+  ook voor dat zowel deze als de Engelse routine deze soort video's meenemen". De andere 4 in de reseller-stijl of een andere
+  geanimeerde vorm; om en om, nooit twee keer dezelfde vorm in een week.
+- Volgorde van kiezen na meting: aanmeldingen, dan gedeeld en bewaard, kijktijd, weergaven. Wint de blokstijl, dan meer ervan.
+- Elke video is een grap met een verhaal: kleine herkenbare aanleiding, elke beat erger, slot roept het begin terug. De grap
+  is in beeld te zien, niet alleen gezegd. Klaar gerenderde, nooit geplaatste video's gaan eerst (niet de afgekeurde).
 
-### C. Realistisch maken
+#### De blokstijl (goedgekeurd 17-12; inplannen mag zonder vooraf tonen)
+- **Opzet:** één verteller die "je" / "you" zegt, geen dialoogjes. Eén avond met een inzet en een strenge tegenspeler met
+  "één regel", elke zin erger, absurde concrete dingen, tijdstippen, een slechte leugen, het product midden in het verhaal,
+  een slot dat terugslaat. Licht grof mag ("teringhandel", "fucking"). Elke video een nieuw verhaal; niets overnemen van
+  het voorbeeldfilmpje of van onze eerdere video's. EN is een eigen verhaal, geen vertaling van NL.
+- **Lengte:** 40 tot 75 s (dit gaat voor de kortere norm van de andere stijl).
+- **Stem:** om en om `callum` en `dex` (Brian), in één take (`eentake`), tempo 1,2, stiltes ingekort (`maxpauze` 0,22).
+  Geen achtergrondmuziek, wel geluidseffecten. Brian zegt "absoluut genie" verkeerd.
+- **Maken** (`scripts/video/poly3d/`): nieuw bestand `videos<N>.py`, namen `nl-...` of `en-...`, en onderaan `videos.py`
+  importeren. Voorbeelden: `videos8.py` (NL, helper `maak`), `videos_en.py` (EN, helper `blok_en`, alleen een opzet, nooit
+  plaatsen). Bouwen: `/usr/local/bin/python3 build.py <naam>`, nakijken: `./stills.sh <naam>` (alle beelden bekijken),
+  renderen: `./render.sh <naam>` -> `~/shorts-3d/out/p/<naam>-final.mp4`. Transcribeer de mix met faster-whisper en
+  herschrijf zinnen die verkeerd uit de stem komen.
+- **Telefoonschermen:** `nieuw:<emoji>|titel|tekst`, `meld:kop~regel|...`, `adv:...`. Bij `lang='en'` zijn de knoppen
+  Engels. `form`, `omni`, `plat`, `verkocht` en `gratis` zijn Nederlands: niet in Engelse video's gebruiken.
+- **Feiten:** NL noemt Vinted, Marktplaats, 2dehands en euro's, eindkaart "Omnivaleur. 7 dagen gratis."; EN noemt Vinted en
+  eBay en ponden of dollars, eindkaart "Omnivaleur. 7 days free." Geen verzonnen klanten of verdiensten als belofte.
+- **Plaatsen:** YouTube categorie 23, geen AI-label, verder de vaste instellingen. Metingen met `stijl` = `3d-blok`.
+
+### C. Realistisch maken (nu niet in gebruik, zie B)
 Clips: `cd ~/freefield && npm run -s app -- video-t2v --set "prompt=..." --set duration=4 --set enhance=false --set "aspect=9:16 (Portrait Widescreen)" --set seed=N --out ~/Downloads/omnivaleur-ugc/clips/<naam>`
 (Freefield op Modal; 30 dollar gratis per maand, hoogstens 20 clips per run). Sluit elke prompt af met: "Vertical amateur iPhone video,
 first person POV, handheld shake, quick clumsy movements, slight motion blur, no faces, nobody talks". Bekijk van elke clip een
@@ -54,7 +56,7 @@ contactsheet en gooi mislukte weg. Montage: `scripts/video/montage_vormen.py` en
 Geen leesbare schermen of merken van anderen in beeld; tekst zet je er zelf overheen.
 
 ### D. Geluid en plaatsen
-- Realistisch: twee bestanden. Instagram en YouTube met vrije muziek in het bestand (`~/shorts-3d/reseller-short/music/`);
+- Alleen voor echt gefilmd materiaal (nu niet in gebruik). Realistisch: twee bestanden. Instagram en YouTube met vrije muziek in het bestand (`~/shorts-3d/reseller-short/music/`);
   TikTok zonder muziek, met `tiktok_music_id` uit `tiktok_music` (music_volume 80, original_volume 40). Daarom 2 posts per dag.
 - Realistisch = AI-label aan: `tiktok_is_aigc`, `instagram_is_ai_generated`, `youtube_containsSyntheticMedia` true. Geanimeerd uit.
 - Kijk eerst met `list_posts` welke dagen al gevuld zijn en plan alleen lege dagen, nooit dubbel.
@@ -79,7 +81,7 @@ Verander je hier iets aan stijl, pijplijn of regels, dan geldt het ook voor NL; 
 - Zijn eigen dashboardaccount mag in beeld, ook met echte cijfers (10-11-2026). Niemand typt de link over: mensen gaan via de bio.
 - Ondertitels altijd, in het Engels, in één vaste stijl (02-12-2026). Taal: Engels, tenzij Daniel anders zegt.
 
-## De stijl (vast, niet per video wisselen)
+## De reseller-stijl (de tweede stijl; de blokstijl staat in Werkwijze B en heeft eigen stem, lengte en geen muziek)
 **Levendig, geen telewinkel (Daniel, 03-12-2026, na NL week 49):** "heel promo-achtig en heel statisch op één plek"; hij wil dat het
 entertaining is om naar te kijken en niet voelt als een Tommy Teleshopping-reclame. Regels vanaf nu, voor EN en NL:
 - **Laat zien wat je zegt.** Gaat het over een foto maken, dan pakt het poppetje een telefoon, hangt de trui op, loopt naar buiten en maakt de foto.
@@ -142,7 +144,7 @@ onder de video zetten: noem het dan in het .txt-bestand; de video klopt ook zond
 6. Lange termijn: kijk maand-op-maand en op seizoen (terugkerende pieken, plaatstijd, lengte, een vermoeide reeks, een dood niveau) en meld wat beter kan onder
    "Wat beter kan", ook als niemand erom vroeg.
 
-## Stap 4: 7 video's klaarzetten (3 geanimeerd, 4 realistisch, zie Werkwijze)
+## Stap 4: 7 video's klaarzetten (alle geanimeerd, minstens 3 in de blokstijl, zie Werkwijze)
 Bron van de keuze: het advies onderaan `docs/social-video-trends.md`. Verdeel de zeven ongeveer half winnaars en half tests, plus de replicatie. Volg de testweek uit `docs/social-30-dagenplan.md` (deel 3): per week verandert er één ding, en de verdeling handmatig/Schedchie en kort/lang staat daar. Het eerste draaien (weinig data)
 is alles proberen: een video per pijnpunt (dubbel verkocht, uren kwijt aan plaatsen, overzicht kwijt, te laag of te hoog geprijsd) met wisselende vorm, hook en CTA.
 - **Pijnpunten** en echte productfeiten: `docs/klantenservice-brein.md` en het dashboard (`frontend/app.html`). Verzin geen resultaten, getuigenissen of statistieken; een som
