@@ -39,6 +39,30 @@ def _gebruikers() -> list[dict]:
     return _gebruikers_cache[1]
 
 
+# Uit de Drive-sheet "Kosten en doelen" (bunq leidend). Bijwerken als de sheet wijzigt.
+KOSTEN_PEILDATUM = "december 2026"
+KOSTEN = [("Supabase", 21.50), ("Claude Pro", 18.00), ("Anthropic API", 15.32), ("Railway", 9.55),
+          ("Google Gemini", 8.00), ("Google One", 6.99), ("ElevenLabs", 4.40), ("CapCut", 2.60),
+          ("Hostinger", 1.59), ("Zoho Mail", 0.90)]
+
+
+_geplaatst: set = set()
+_geplaatst_op = 0.0
+
+
+def ooit_geplaatst(db, ids) -> set:
+    """Wie heeft ooit zelf via Omnivaleur geplaatst? Ingelezen advertenties tellen niet mee.
+    Ja blijft ja; wie nog niet, wordt hooguit elke tien minuten opnieuw nagekeken."""
+    global _geplaatst_op
+    if time.time() - _geplaatst_op > 600:
+        for k in set(ids) - _geplaatst:
+            if execute_with_retry(db.table("jobs").select("id").eq("user_id", k)
+                                  .eq("action", "create").eq("status", "done").limit(1)).data:
+                _geplaatst.add(k)
+        _geplaatst_op = time.time()
+    return _geplaatst
+
+
 def naam(email: str | None) -> str:
     """Kort en herkenbaar: bij info@ en consorten zegt het domein meer dan het deel ervoor."""
     voor, _, domein = (email or "?").partition("@")
@@ -134,6 +158,7 @@ def bouw() -> dict:
                 if klant in nieuw:
                     t["nieuw"].add(klant)
 
+    geplaatst = ooit_geplaatst(db, gebruikers)
     return {
         "tijd": nu.isoformat(),
         "nu": {"online": len(online), "actief_24u": len(per_klant),
@@ -141,6 +166,13 @@ def bouw() -> dict:
                "klussen_24u": len(banen), "verkocht_vandaag": verkocht,
                "nieuw": len(nieuw)},
         "klanten": klanten,
+        "accounts": [{"id": k, "email": u["email"], "naam": naam(u["email"]), "bron": u.get("bron"),
+                      "aangemeld": u.get("aangemeld"), "bevestigd": u.get("bevestigd", False),
+                      "nieuw": k in nieuw, "online": k in online, "extensie": k in hartslag,
+                      "gezien": hartslag.get(k), "klussen": len(per_klant.get(k, [])), "scherm": scherm_nu(k),
+                      "geplaatst": k in geplaatst}
+                     for k, u in gebruikers.items()],
+        "kosten": {"peildatum": KOSTEN_PEILDATUM, "regels": [{"naam": n, "bedrag": b} for n, b in KOSTEN]},
         "platforms": dict(Counter(b.get("platform") for b in banen)),
         "klussen": [regel(b) for b in banen[:400]],
         "nieuwe": _nieuwe_klanten(db, gebruikers, nieuw, hartslag, online, scherm_nu),

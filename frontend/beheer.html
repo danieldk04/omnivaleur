@@ -421,6 +421,26 @@ body.wk-aan main { max-width: none; padding: 0; }
 .lv-balk { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: center; font-size: 14px; padding: 5px 0; }
 .lv-balk .baan { height: 10px; border-radius: 5px; background: var(--rand); overflow: hidden; display: flex; }
 .lv-balk .baan i { background: #d9472a; } .lv-balk .baan u { background: #3340f2; text-decoration: none; }
+.lv-geld > div { border-top: 3px solid var(--groen); }
+.lv-balkje { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 10px; }
+#lv-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+#lv-filters button { border: 1px solid var(--rand); background: var(--kaart); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; cursor: pointer; color: var(--tekst); }
+#lv-filters button.aan { background: var(--tekst); color: var(--kaart); border-color: var(--tekst); }
+#lv-zoek { min-width: 240px; padding: 6px 10px; border: 1px solid var(--rand); border-radius: 8px; font: inherit; }
+.lv-tabel { max-height: 560px; overflow: auto; }
+.lv-tabel table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.lv-tabel th { position: sticky; top: 0; background: var(--kaart); text-align: left; font-size: 12.5px; color: var(--zacht); padding: 6px 8px; white-space: nowrap; }
+.lv-tabel th button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; }
+.lv-tabel td { padding: 7px 8px; border-top: 1px solid var(--rand); white-space: nowrap; }
+.lv-tabel tr[data-klant] { cursor: pointer; } .lv-tabel tr[data-klant]:hover { background: var(--randzacht); }
+.lv-tabel em { font-style: normal; font-size: 11.5px; color: #d9472a; }
+.lv-detail td { white-space: normal; background: var(--randzacht); }
+.lv-detail div { display: inline-block; margin: 2px 18px 2px 0; } .lv-detail span { color: var(--zacht); }
+.lv-stappen.smal { width: 90px; margin: 0; }
+.lv-hitte { background: color-mix(in srgb, #3340f2 var(--h), transparent); }
+.lv-groei { display: block; height: 100%; animation: lv-groei .7s ease-out; }
+@keyframes lv-groei { from { width: 0; } }
+@media (prefers-reduced-motion: reduce) { .lv-groei { animation: none; } }
 </style>
 </head>
 <body>
@@ -456,11 +476,28 @@ body.wk-aan main { max-width: none; padding: 0; }
   <!-- ─────────────────────────────── OVERZICHT -->
   <!-- ─────────────────────────────── LIVE -->
   <section id="tab-live" hidden>
+    <div class="lv-cijfers lv-geld" id="lv-geld"><div>cijfers worden berekend…</div></div>
     <div class="lv-cijfers" id="lv-cijfers"><div>laden…</div></div>
     <div class="lv-podium">
       <div class="lv-legenda" id="lv-legenda"></div>
       <canvas id="lv-kaart" aria-label="Bewegende kaart van klussen: van klant via Omnivaleur naar platform"></canvas>
       <div class="lv-legenda" id="lv-stand"></div>
+    </div>
+    <div class="lv-blok">
+      <h2>Alle klanten <span class="lv-klein" id="lv-aantal"></span></h2>
+      <div class="lv-balkje"><div id="lv-filters"></div><input id="lv-zoek" type="search" placeholder="Zoek op adres, land of product" aria-label="Zoek klant"></div>
+      <div class="lv-tabel"><table id="lv-klanten"></table></div>
+    </div>
+    <div class="lv-twee">
+      <div class="lv-blok"><h2>Trechter van alle accounts</h2><div id="lv-trechter"></div></div>
+      <div class="lv-blok"><h2>Trechter van de koude mail</h2><div id="lv-mail"></div></div>
+    </div>
+    <div class="lv-blok"><h2>Per week</h2><div class="lv-tabel"><table id="lv-weken"></table></div></div>
+    <div class="lv-twee">
+      <div class="lv-blok"><h2>Waar komen ze vandaan</h2><div id="lv-kanalen"></div></div>
+      <div class="lv-blok"><h2>Website, 7 dagen</h2><div id="lv-website"></div></div>
+      <div class="lv-blok"><h2>Opzegredenen</h2><div id="lv-opzeg"></div></div>
+      <div class="lv-blok"><h2>Kosten per maand</h2><div id="lv-kosten"></div></div>
     </div>
     <div class="lv-twee">
       <div class="lv-blok"><h2>Net gebeurd</h2><div class="lv-lijst" id="lv-feed"></div></div>
@@ -1196,7 +1233,7 @@ async function haalKlantenservice() {
   try { toonKlantenservice(await vraag('/api/beheer/klantenservice')); } catch (e) {}
 }
 async function haalGroei() { try { toonGroei(await vraag('/api/beheer/groei')); } catch (e) {} }
-async function haalWebsite() { try { toonWebsite(await vraag('/api/beheer/website')); } catch (e) {} }
+async function haalWebsite() { try { WEBSITE = await vraag('/api/beheer/website'); toonWebsite(WEBSITE); lvAlles(); } catch (e) {} }
 
 function toonCreators(d) {
   const t = d.totaal;
@@ -1634,6 +1671,7 @@ function start() {
 const LV_ACTIE = { create: ['#34d399', 'geplaatst', 'op'], delete: ['#fb7185', 'gedelist', 'van'], extend: ['#fbbf24', 'verlengd', 'op'], content_refresh: ['#a78bfa', 'ververst', 'op'], scan: ['#38bdf8', 'ingelezen', 'van'] };
 const LV_SCHERM = { dashboard: 'Dashboard', items: 'Artikelen', analytics: 'Analytics', berichten: 'Berichten', import: 'Importeren', refresh: 'Verversen', platforms: 'Platforms', preferences: 'Voorkeuren', protections: 'Beschermingen', vinted: 'Vinted', prijs: 'Account', referral: 'Vrienden uitnodigen', nieuw: 'Wat is er nieuw', help: 'Help', ai: 'AI-assistent', calculator: 'Margecalculator', stale: 'Oude voorraad' };
 const LV_STAP = ['aangemeld', 'e-mail bevestigd', 'extensie', 'eerste artikel', 'eerste plaatsing', 'betaalt'];
+let WEBSITE = null, LV_FILTER = 'Alle', LV_ZOEK = '', LV_SORT = ['klussen', -1], LV_OPEN = null;
 let LV = null, LV_GEZIEN = null, LV_WACHT = [], LV_DEEL = [], LV_HERHAAL = 0, LV_VOLGENDE = 0, LV_LOOPT = false;
 const lvActie = (a) => LV_ACTIE[a] || ['#94a3b8', a, 'op'];
 const lvPlat = (p) => ({ marktplaats: 'Marktplaats', '2dehands': '2dehands', vinted: 'Vinted', ebay: 'eBay', shopify: 'Shopify', woocommerce: 'WooCommerce', facebook: 'Facebook' }[p] || p || '?');
@@ -1667,8 +1705,79 @@ function toonLive(nieuwe) {
   el('lv-functies').innerHTML = f.length ? f.map(x => balk(x.label, x.klanten, x.nieuw, fm, `${x.klanten} (week ervoor ${x.vorige_week})`)).join('') + uitleg : '<div class="lv-klein">Niet te lezen.</div>';
   const sm = Math.max(1, ...d.schermen.map(x => x.klanten));
   el('lv-schermen').innerHTML = d.schermen.length ? d.schermen.map(x => balk(LV_SCHERM[x.scherm] || x.scherm, x.klanten, x.nieuw, sm, `${x.klanten} · ${x.keer}×`)).join('') + uitleg + `<div class="lv-klein">Gemeten sinds ${new Date(d.schermen_sinds).toLocaleDateString('nl-NL')}.</div>` : '<div class="lv-klein">Nog niets gemeten. Dit vult zich zodra klanten het dashboard openen.</div>';
+  lvAlles();
   if (!LV_LOOPT) { LV_LOOPT = true; requestAnimationFrame(lvTeken); }
 }
+
+// ── alles op één scherm: geld, klanten, trechters, weken, herkomst, kosten
+const LV_FILTERS = { 'Alle': () => true, 'Nieuw': k => k.nieuw, 'Betalend': k => k.groep === 'Betalend', 'In proef': k => k.groep === 'In proef', 'Online': k => k.online,
+  'Actief 24 uur': k => k.klussen > 0, 'Niets geplaatst': k => !k.geplaatst, 'Gestopt': k => k.groep === 'Eerder betaald, weg' };
+const LV_KOLOM = [['naam', 'Klant'], ['groep', 'Status'], ['aangemeld', 'Aangemeld'], ['stap', 'Voortgang'], ['items', 'Artikelen'], ['live', 'Online incl. ingelezen'], ['verkocht', 'Verkocht'], ['klussen', 'Klussen 24u'], ['gezien', 'Laatst gezien']];
+const lvEuro = (v, dec) => v == null ? '—' : '€ ' + nl(v, dec);
+const lvBalk = (label, waarde, max, tekst) => `<div class="lv-balk"><span>${veilig(label)}</span><div class="baan"><u class="lv-groei" style="width:${max ? Math.min(100, 100 * waarde / max) : 0}%"></u></div><span class="lv-klein">${tekst}</span></div>`;
+
+function lvKlantRijen() {
+  const prof = Object.fromEntries((((WEEK || {}).klantprofielen || {}).klanten || []).map(p => [p.email, p]));
+  return LV.accounts.map(a => {
+    const p = prof[a.email] || {};
+    const stappen = [true, a.bevestigd, a.extensie, (p.items || 0) > 0, a.geplaatst, p.groep === 'Betalend'];
+    return { ...p, ...a, stappen, stap: stappen.filter(Boolean).length };
+  });
+}
+
+function lvKlanten() {
+  if (!LV) return;
+  const alle = lvKlantRijen(), q = LV_ZOEK.toLowerCase(), [sleutel, richting] = LV_SORT;
+  el('lv-filters').innerHTML = Object.entries(LV_FILTERS).map(([n, f]) => `<button type="button" data-lvf="${n}" class="${n === LV_FILTER ? 'aan' : ''}">${n} <b>${alle.filter(f).length}</b></button>`).join('');
+  const rijen = alle.filter(LV_FILTERS[LV_FILTER]).filter(k => !q || [k.email, k.land, k.producten, k.groep].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => { const x = a[sleutel] ?? '', y = b[sleutel] ?? ''; return (typeof x === 'string' || typeof y === 'string' ? String(x).localeCompare(String(y)) : x - y) * richting; });
+  el('lv-aantal').textContent = rijen.length + ' van ' + alle.length;
+  const rij = k => { const open = k.id === LV_OPEN;
+    return `<tr data-klant="${k.id}" tabindex="0"><td><span class="lv-bol ${k.online ? 'aan' : ''}"></span>${veilig(k.naam)}${k.nieuw ? ' <em>nieuw</em>' : ''}</td><td>${veilig(k.groep || '—')}</td>
+      <td>${k.aangemeld ? new Date(k.aangemeld * 1000).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) : '—'}</td>
+      <td><div class="lv-stappen smal">${k.stappen.map((x, i) => `<i class="${x ? 'ok' : ''}" title="${LV_STAP[i]}: ${x ? 'ja' : 'nee'}"></i>`).join('')}</div></td>
+      <td>${getalOfStreep(k.items)}</td><td>${getalOfStreep(k.live)}</td><td>${getalOfStreep(k.verkocht)}</td><td>${k.klussen || ''}</td><td>${k.gezien ? geleden(k.gezien) : '—'}</td></tr>` +
+      (open ? `<tr class="lv-detail"><td colspan="9">${[['E-mail', k.email], ['Plan', k.plan], ['Weken klant', k.weken_klant], ['Verkoopt', k.producten], ['Kanalen', (k.kanalen || []).join(', ')], ['Land', k.land], ['Ontdekt via', k.ontdekt], ['Gebruikt', (k.gebruikt || []).join(', ')], ['Kijkt nu naar', k.scherm && (LV_SCHERM[k.scherm] || k.scherm)], ['Volgende stap', k.stappen.includes(false) ? LV_STAP[k.stappen.indexOf(false)] : 'alles gezet'], ['Toelichting', k.waarom]].filter(x => x[1] != null && x[1] !== '').map(([l, v]) => `<div><span>${l}</span> ${veilig(v)}</div>`).join('')}</td></tr>` : ''); };
+  el('lv-klanten').innerHTML = `<thead><tr>${LV_KOLOM.map(([k, t]) => `<th><button type="button" data-lvs="${k}">${t}${k === sleutel ? (richting > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead><tbody>${rijen.map(rij).join('') || '<tr><td colspan="9" class="lv-klein">Niemand in deze selectie.</td></tr>'}</tbody>`;
+}
+
+function lvAlles() {
+  if (!LV) return;
+  const w = WEEK && WEEK.kaarten ? WEEK : null, g = (NU && NU.geld && NU.geld.gekoppeld) ? NU.geld : null;
+  const kosten = LV.kosten.regels.reduce((s, r) => s + r.bedrag, 0);
+  const laatste = (k) => w && w.tabel[k] ? w.tabel[k][w.tabel[k].length - 1] : null;
+  const c = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  el('lv-geld').innerHTML = c(g ? lvEuro(g.mrr) : '—', 'MRR (omzet per maand)') + c(g ? nl(g.betalend) : '—', 'betalende klanten') + c(getalOfStreep(laatste('nieuwe_betalers')), 'nieuwe betalers deze week')
+    + c(g ? nl(g.opgezegd_deze_maand) : '—', 'opgezegd deze maand') + c(g ? `${nl(g.open_facturen)} · ${lvEuro(g.open_bedrag)}` : '—', 'open facturen') + c(lvEuro(kosten), 'kosten per maand') + c(g ? lvEuro(g.mrr - kosten) : '—', 'MRR min kosten');
+  if (!el('lv-klanten').contains(document.activeElement)) lvKlanten();
+  const rijen = lvKlantRijen(), n = rijen.length;
+  let over = rijen;
+  el('lv-trechter').innerHTML = LV_STAP.map((s, i) => { over = over.filter(k => k.stappen[i]); return lvBalk(s, over.length, n, `${over.length} · ${n ? Math.round(100 * over.length / n) : 0}%`); }).join('')
+    + '<div class="lv-klein">Elke stap telt alleen wie ook de stappen ervoor zette.</div>';
+  const weg = '<div class="lv-klein">Wordt berekend, de eerste keer duurt dat ongeveer anderhalve minuut.</div>';
+  const m = w && w.onderzoek && w.onderzoek.mail && w.onderzoek.mail.trechter;
+  el('lv-mail').innerHTML = m ? ['benaderd', 'reactie', 'warm', 'aangemeld', 'betalend'].map(k => lvBalk(k, Math.sqrt(m[k]), Math.sqrt(m.benaderd), `${nl(m[k])} · ${nl(100 * m[k] / m.benaderd, 1)}%`)).join('') + '<div class="lv-klein">Balklengte is verkleind weergegeven, anders zie je de onderste stappen niet.</div>' : weg;
+  if (w) {
+    const kol = [['signups', 'Aanmeldingen'], ['nieuwe_betalers', 'Nieuwe betalers'], ['mrr', 'MRR'], ['churn_pct', 'Churn %'], ['actief', 'Actief'], ['leads_toegevoegd', 'Leads erbij'], ['mails', 'Mails'], ['antwoorden', 'Reacties'], ['warm', 'Warm'], ['plaatsingen', 'Plaatsingen'], ['verkopen', 'Verkocht'], ['support', 'Support']];
+    const max = Object.fromEntries(kol.map(([k]) => [k, Math.max(1, ...(w.tabel[k] || []).map(x => x || 0))]));
+    el('lv-weken').innerHTML = `<thead><tr><th>Week</th>${kol.map(k => `<th>${k[1]}</th>`).join('')}</tr></thead><tbody>${w.weken.map((wk, i) => i).reverse().map(i => `<tr><td>${w.weken[i].label}${w.weken[i].lopend ? ' <em>loopt</em>' : ''}</td>${kol.map(([k]) => { const v = (w.tabel[k] || [])[i]; return `<td class="lv-hitte" style="--h:${Math.round(28 * (v || 0) / max[k])}%">${v == null ? '—' : nl(v, k === 'churn_pct' ? 1 : 0)}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+    const kan = w.kanalen.rijen, km = Math.max(1, ...kan.map(x => x.aanmeldingen));
+    el('lv-kanalen').innerHTML = kan.map(x => lvBalk(x.kanaal, x.aanmeldingen, km, `${x.aanmeldingen} · ${x.betalend} betalend`)).join('');
+    el('lv-opzeg').innerHTML = w.opzegredenen.map(x => `<div class="lv-regel">${veilig(x.reden)}<time>${x.aantal}</time></div>`).join('') || '<div class="lv-klein">Geen.</div>';
+  } else for (const id of ['lv-weken', 'lv-kanalen', 'lv-opzeg']) el(id).innerHTML = id === 'lv-weken' ? '<tbody><tr><td class="lv-klein">Wordt berekend…</td></tr></tbody>' : weg;
+  const a = WEBSITE && WEBSITE.analytics, z = WEBSITE && WEBSITE.zoekverkeer;
+  el('lv-website').innerHTML = (a && a.gekoppeld ? `<div class="lv-regel">Bezoeken<time>${nl(a.bezoeken_7d)} (ervoor ${nl(a.bezoeken_vorige_7d)})</time></div><div class="lv-regel">Bezoekers<time>${nl(a.gebruikers_7d)}</time></div>` + (a.kanalen || []).map(x => { const [l, v] = Object.values(x); return `<div class="lv-regel">${veilig(l)}<time>${nl(v)}</time></div>`; }).join('') : `<div class="lv-klein">${veilig((a && a.reden) || 'Wordt geladen…')}</div>`)
+    + (z && z.gekoppeld ? `<div class="lv-regel">Google-klikken<time>${nl(z.klikken)} (ervoor ${nl(z.klikken_vorige)})</time></div><div class="lv-regel">Google-vertoningen<time>${nl(z.vertoningen)}</time></div>` : '');
+  el('lv-kosten').innerHTML = LV.kosten.regels.map(r => `<div class="lv-regel">${veilig(r.naam)}<time>${lvEuro(r.bedrag, 2)}</time></div>`).join('') + `<div class="lv-klein">Peildatum ${veilig(LV.kosten.peildatum)}. Stripe houdt daarnaast ongeveer 3% van de omzet in.</div>`;
+}
+document.addEventListener('click', (e) => {
+  const f = e.target.closest('button[data-lvf]'), s = e.target.closest('button[data-lvs]'), r = e.target.closest('tr[data-klant]');
+  if (f) { LV_FILTER = f.dataset.lvf; lvKlanten(); }
+  else if (s) { LV_SORT = [s.dataset.lvs, LV_SORT[0] === s.dataset.lvs ? -LV_SORT[1] : (['naam', 'groep'].includes(s.dataset.lvs) ? 1 : -1)]; lvKlanten(); }
+  else if (r) { LV_OPEN = LV_OPEN === r.dataset.klant ? null : r.dataset.klant; lvKlanten(); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('tr[data-klant]')) e.target.click(); });
+document.addEventListener('input', (e) => { if (e.target.id === 'lv-zoek') { LV_ZOEK = e.target.value; lvKlanten(); } });
 
 // De kaart: klanten links, Omnivaleur in het midden, platforms rechts. Elke stip is één echte klus.
 function lvTeken(t) {
@@ -2052,10 +2161,10 @@ function wkTik() {
   const b = el('wk-leeftijd'); if (b && WEEK_OP) b.textContent = 'cijfers ' + s(WEEK_OP - ((WEEK && WEEK.leeftijd_sec) || 0) * 1000) + ' oud' + (WEEK && WEEK.bezig ? ', ververst op de achtergrond' : '');
 }
 setInterval(wkTik, 1000);
-async function haalNu() { try { NU = await vraag('/api/beheer/week/nu'); NU_OP = Date.now(); toonNu(); } catch (e) {} }
+async function haalNu() { try { NU = await vraag('/api/beheer/week/nu'); NU_OP = Date.now(); toonNu(); lvAlles(); } catch (e) {} }
 async function haalWeek() {
   try {
-    const d = await vraag('/api/beheer/week'); WEEK = d; WEEK_OP = Date.now(); toonWeek();
+    const d = await vraag('/api/beheer/week'); WEEK = d; WEEK_OP = Date.now(); toonWeek(); lvAlles();
     if (d.bezig && !d.kaarten) setTimeout(haalWeek, 4000);
   } catch (e) { if (!WEEK) el('wk-inhoud').innerHTML = '<div class="wk-wacht">Kon de cijfers niet laden: ' + veilig(e.message) + '. Vernieuw de pagina om het opnieuw te proberen.</div>'; }
 }

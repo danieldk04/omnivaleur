@@ -870,3 +870,10 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - `/beheer` heeft een tab **Live**: bewegende kaart (klant → Omnivaleur → platform, elke stip een echte klus), wie online is, wat net gebeurde, nieuwe klanten met hun zes stappen, functiegebruik en schermgebruik. Server: `backend/services/live_beeld.py`, `GET /api/beheer/live`.
 - Nieuw: het dashboard meldt welk scherm open staat (`POST /api/gebruik/scherm`, alleen schermnaam en tijd, 45 dagen, in `leadgen_opslag` onder `schermgebruik`). Schermcijfers bestaan dus pas vanaf 17-12.
 - "Online" = hartslag van de extensie jonger dan 5 minuten. Geen geografische kaart: we weten niet waar klanten zitten.
+
+## 17-12, middag: tab Live is nu het hele overzicht
+
+- Live toont geld (MRR, betalers, opzeggingen, open facturen, kosten), alle accounts met filters en zoeken (klik op een rij voor details), beide trechters, per week, herkomst, website, opzegredenen en kosten. Het combineert `/api/beheer/live`, `/week`, `/week/nu` en `/website`.
+- Kosten staan als vaste lijst in `backend/services/live_beeld.py` (`KOSTEN`, `KOSTEN_PEILDATUM`); wie de kostensheet bijwerkt, werkt die ook bij.
+- "Eerste plaatsing" = ooit een geslaagde create-baan; ingelezen advertenties tellen niet.
+- Bernice (aangemeld 17-12, 404 artikelen, niets geplaatst) kreeg via `onboarding_mail.py` het bericht voor de eerste plaatsing. Niet nog eens mailen voor 19-12.
