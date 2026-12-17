@@ -21549,3 +21549,12 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 - Niet gedaan: TikTok- en Instagramonderzoek (CAPTCHA, Claude in Chrome niet verbonden) en de Drive-upload (geen lokale Drive-map, connector te klein voor video).
 - Poly3d kan nu Nederlands (`lang='nl'`, props bank, fiets, bad, kalkoen, eend); realistische video's met voice-over via `scripts/video/montage_vo.py`.
 - TikTok NL via Schedchie: 0 weergaven op de laatste drie video's.
+
+## 17-12-2026: Klantronde (Claude, geplande taak, Daniels hoofdaccount, ±09:40)
+- Deco & Stones: 74 geïmporteerde Marktplaats-advertenties stonden bij ons als live maar waren op Marktplaats verlopen (410 met verlopen-tekst). Alle 74 nagekeken met `verlopen_controle._pagina_zegt_verlopen` en op delisted met de verlopen-reden gezet (tabblad Verlopen). Niets geplaatst of verwijderd. Automatisch herplaatsen staat bij haar effectief uit. Oorzaak in het product open: actieve Marktplaats-rijen die verlopen worden nergens vanzelf nagekeken (alleen verkoopvragen en mislukte 2dehands-verlengingen). 410 kan ook "door verkoper verwijderd" zijn; dat onderscheid is niet gemaakt.
+- Mieneke: bloedkoraalring (Marktplaats-plaatsing gisteren na 3 minuten afgebroken, oude advertentie al weg) opnieuw klaargezet en gelukt (m2477912779). Dode 2dehands-rij m2458600057 op delisted. De drie Franse-titelfouten van 16-12 waren van voor de reparatie en zijn herplaatst.
+- tfezza85: ongeveer 120 van 393 Marktplaats-advertenties staan lager geprijsd dan bij ons (door de verkoper zelf aangepast; wij verstuurden de oude prijs). Herplaatsen zou de oude prijs terugzetten. Niet overgenomen; concept-vraag voor Daniel.
+- Egbert: meldde dat "Nog niet op 2eHands" op 15-12 leeg bleef. Volgens de gegevens waren er toen ongeveer 750 artikelen niet op 2dehands, dus de lijst had niet leeg mogen zijn. Oorzaak niet bewezen (geen serverfoutlog van toen), geen antwoord gestuurd.
+- Mail: onboardingmail aan kianroche13. Concepten voor Daniel: Ruud van Nes (vraagt filmpje en verschil met Compleet Pakket), tfezza85, WhatsApp Joannine. WhatsApp-toegang niet goed te keuren in een geplande run.
+- Kleur/maat: 152 plaatsingen, alleen 2x maat leeg bij Mieneke (niet verder uitgezocht). Shopify-tweelingen: niets nieuws (Pickwick bekend).
+- Goudlief (5aae4954): accessoires in 628 nu 121 (was 137), hoogste nog m2460825436, dus geen nieuwe. Haar computer staat uit sinds 13-12: 308 afmeldingen en 300 plaatsingen wachten, waaronder 6 op Shopify verkochte artikelen die daardoor nog op Marktplaats/2dehands staan.

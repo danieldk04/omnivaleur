@@ -17,6 +17,17 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## mp-verlopen-blijft-actief
+
+*17-12-2026 — Verlopen Marktplaats-advertenties blijven bij ons op active staan; nacontrole 'weg' dan per pagina nakijken*
+
+Geimporteerde Marktplaats-advertenties die verlopen blijven in onze database `active` (gemeten 17-12-2026: 74 bij een klant). De server kijkt alleen verkoopvragen en mislukte 2dehands-verlengingen na.
+
+**Why:** de klant ziet ze als live en plaatst niet opnieuw.
+**How to apply:** meldt nacontrole_advertenties.py veel 'weg', controleer elke pagina met `verlopen_controle._pagina_zegt_verlopen` en zet alleen bewezen verlopen rijen op delisted met `VERDENKING_REDENEN["verlopen"]`. Niet herplaatsen. Zie ook "feedback-klantfouten-diep-zelf-oplossen".
+
+---
+
 ## mislukt-tabblad-kan-nog-plaatsen
 
 *16-12-2026 — Dubbele advertentie na herpubliceren - bewaard formulier van mislukte poging wordt later alsnog verzonden; late /complete wist de fout*
