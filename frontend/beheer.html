@@ -396,6 +396,31 @@ body.wk-aan main { max-width: none; padding: 0; }
   #wk-paneel .sluit { top: 12px; right: 12px; font-size: 30px; padding: 4px 10px; }
   #wk-tip { white-space: normal; max-width: 70vw; }
 }
+
+/* ── tab Live */
+#tab-live:not([hidden]) { display: grid; gap: 16px; }
+.lv-cijfers { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.lv-cijfers > div, .lv-blok { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 14px 16px; }
+.lv-cijfers b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.lv-cijfers span, .lv-klein { color: var(--zacht); font-size: 13px; }
+.lv-podium { background: #101826; border-radius: 16px; padding: 12px; color: #cbd5e1; }
+.lv-podium canvas { width: 100%; height: 460px; display: block; }
+.lv-legenda { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; padding: 4px 6px; }
+.lv-legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.lv-twee { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.lv-blok h2 { font-size: 16px; margin: 0 0 10px; }
+.lv-lijst { max-height: 420px; overflow: auto; }
+.lv-regel { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--rand); font-size: 14px; }
+.lv-regel time { margin-left: auto; color: var(--zacht); white-space: nowrap; font-size: 12.5px; }
+.lv-stappen { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 5px 0 3px; }
+.lv-stappen i { height: 7px; border-radius: 4px; background: var(--rand); }
+.lv-stappen i.ok { background: var(--groen); }
+.lv-nieuw { padding: 10px 0; border-top: 1px solid var(--rand); }
+.lv-bol { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--rand); margin-right: 6px; }
+.lv-bol.aan { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
+.lv-balk { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: center; font-size: 14px; padding: 5px 0; }
+.lv-balk .baan { height: 10px; border-radius: 5px; background: var(--rand); overflow: hidden; display: flex; }
+.lv-balk .baan i { background: #d9472a; } .lv-balk .baan u { background: #3340f2; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -416,6 +441,7 @@ body.wk-aan main { max-width: none; padding: 0; }
   <button class="knop stil" onclick="uitloggen()">Uitloggen</button>
   <span class="vers" id="vers">laden…</span>
   <nav id="tabs">
+    <button data-tab="live">Live</button>
     <button data-tab="week" class="aan">Week</button>
     <button data-tab="overzicht">Overzicht</button>
     <button data-tab="klanten">Klanten</button>
@@ -428,6 +454,22 @@ body.wk-aan main { max-width: none; padding: 0; }
 
 <main>
   <!-- ─────────────────────────────── OVERZICHT -->
+  <!-- ─────────────────────────────── LIVE -->
+  <section id="tab-live" hidden>
+    <div class="lv-cijfers" id="lv-cijfers"><div>laden…</div></div>
+    <div class="lv-podium">
+      <div class="lv-legenda" id="lv-legenda"></div>
+      <canvas id="lv-kaart" aria-label="Bewegende kaart van klussen: van klant via Omnivaleur naar platform"></canvas>
+      <div class="lv-legenda" id="lv-stand"></div>
+    </div>
+    <div class="lv-twee">
+      <div class="lv-blok"><h2>Net gebeurd</h2><div class="lv-lijst" id="lv-feed"></div></div>
+      <div class="lv-blok"><h2>Nieuwe klanten (14 dagen)</h2><div class="lv-lijst" id="lv-nieuwe"></div></div>
+      <div class="lv-blok"><h2>Functies, laatste 7 dagen</h2><div id="lv-functies"></div></div>
+      <div class="lv-blok"><h2>Schermen in het dashboard, 7 dagen</h2><div id="lv-schermen"></div></div>
+    </div>
+  </section>
+
   <!-- ─────────────────────────────── WEEK -->
   <section id="tab-week">
     <div class="wk">
@@ -1587,6 +1629,99 @@ function start() {
   setInterval(haalHistorie, 300000);
   setInterval(haalWebsite, 900000);
 }
+
+// ═════════════════════════════ LIVE ═════════════════════════════
+const LV_ACTIE = { create: ['#34d399', 'geplaatst', 'op'], delete: ['#fb7185', 'gedelist', 'van'], extend: ['#fbbf24', 'verlengd', 'op'], content_refresh: ['#a78bfa', 'ververst', 'op'], scan: ['#38bdf8', 'ingelezen', 'van'] };
+const LV_SCHERM = { dashboard: 'Dashboard', items: 'Artikelen', analytics: 'Analytics', berichten: 'Berichten', import: 'Importeren', refresh: 'Verversen', platforms: 'Platforms', preferences: 'Voorkeuren', protections: 'Beschermingen', vinted: 'Vinted', prijs: 'Account', referral: 'Vrienden uitnodigen', nieuw: 'Wat is er nieuw', help: 'Help', ai: 'AI-assistent', calculator: 'Margecalculator', stale: 'Oude voorraad' };
+const LV_STAP = ['aangemeld', 'e-mail bevestigd', 'extensie', 'eerste artikel', 'eerste plaatsing', 'betaalt'];
+let LV = null, LV_GEZIEN = null, LV_WACHT = [], LV_DEEL = [], LV_HERHAAL = 0, LV_VOLGENDE = 0, LV_LOOPT = false;
+const lvActie = (a) => LV_ACTIE[a] || ['#94a3b8', a, 'op'];
+const lvPlat = (p) => ({ marktplaats: 'Marktplaats', '2dehands': '2dehands', vinted: 'Vinted', ebay: 'eBay', shopify: 'Shopify', woocommerce: 'WooCommerce', facebook: 'Facebook' }[p] || p || '?');
+const lvAan = () => !document.hidden && !el('tab-live').hidden;
+
+async function haalLive() {
+  try {
+    const d = await vraag('/api/beheer/live'); LV = d;
+    const nieuw = LV_GEZIEN ? d.klussen.filter(k => !LV_GEZIEN.has(k.id)) : [];
+    LV_GEZIEN = new Set(d.klussen.map(k => k.id));
+    LV_WACHT = nieuw.reverse();
+    toonLive(nieuw.length);
+  } catch (e) { el('lv-stand').textContent = 'Kon niet verversen: ' + e.message; }
+}
+
+function toonLive(nieuwe) {
+  const d = LV, n = d.nu, naamVan = Object.fromEntries(d.klanten.map(k => [k.id, k.naam]));
+  const c = (v, l) => `<div><b>${getalOfStreep(v)}</b><span>${l}</span></div>`;
+  el('lv-cijfers').innerHTML = c(n.online, 'computers nu online') + c(n.actief_24u, 'klanten met werk, 24 uur') + c(n.klussen_uur, 'klussen laatste uur') + c(n.klussen_24u, 'klussen laatste 24 uur') + c(n.verkocht_vandaag, 'verkocht vandaag') + c(n.nieuw, 'nieuwe klanten, 14 dagen');
+  el('lv-legenda').innerHTML = Object.values(LV_ACTIE).map(([k, l]) => `<span><i style="background:${k}"></i>${l}</span>`).join('') + '<span><i style="background:#ff8a65"></i>naam in oranje = nieuwe klant</span><span><i style="background:#22c55e"></i>groene ring = online</span>';
+  el('lv-stand').textContent = (nieuwe ? nieuwe + ' nieuwe klussen sinds de vorige verversing.' : 'Geen nieuwe klus sinds de vorige verversing: de stippen herhalen de laatste 24 uur.') + ' Bijgewerkt ' + new Date(d.tijd).toLocaleTimeString('nl-NL') + '.';
+  el('lv-feed').innerHTML = d.klussen.slice(0, 40).map(k => { const [kleur, wat, vz] = lvActie(k.actie);
+    return `<div class="lv-regel"><span class="lv-bol" style="background:${kleur}"></span><div><b>${veilig(naamVan[k.klant] || '?')}</b> ${wat} ${vz} ${veilig(lvPlat(k.platform))}${k.titel ? `<div class="lv-klein">${veilig(k.titel)}</div>` : ''}</div><time>${geleden(k.t)}</time></div>`; }).join('') || '<div class="lv-klein">Geen klussen in de laatste 24 uur.</div>';
+  el('lv-nieuwe').innerHTML = d.nieuwe.map(k => { const tot = k.stappen.lastIndexOf(true), mist = k.stappen.findIndex(x => !x), l = k.laatste;
+    return `<div class="lv-nieuw"><span class="lv-bol ${k.online ? 'aan' : ''}"></span><b>${veilig(k.naam)}</b> <span class="lv-klein">${geleden(k.aangemeld)} geleden${k.scherm ? ' · kijkt nu naar ' + veilig(LV_SCHERM[k.scherm] || k.scherm) : ''}</span>
+      <div class="lv-stappen">${k.stappen.map((x, i) => `<i class="${x ? 'ok' : ''}" title="${LV_STAP[i]}: ${x ? 'ja' : 'nee'}"></i>`).join('')}</div>
+      <div class="lv-klein">${mist < 0 ? 'alle stappen gezet' : 'volgende stap: ' + LV_STAP[mist]} · ${k.artikelen} artikelen · ${k.geplaatst} geplaatst${l ? ` · laatst: ${veilig(lvActie(l.action)[1])} ${veilig(lvPlat(l.platform))} (${l.status === 'done' ? 'gelukt' : l.status === 'error' ? 'mislukt' : veilig(l.status)})` : ''}</div></div>`; }).join('') || '<div class="lv-klein">Geen aanmeldingen in de laatste 14 dagen.</div>';
+  const balk = (label, totaal, nieuwAantal, max, tekst) => `<div class="lv-balk"><span>${veilig(label)}</span><div class="baan"><i style="width:${100 * nieuwAantal / max}%"></i><u style="width:${100 * (totaal - nieuwAantal) / max}%"></u></div><span class="lv-klein">${tekst}</span></div>`;
+  const uitleg = '<div class="lv-klein">Aantal klanten per regel; oranje = nieuwe klant, blauw = bestaande.</div>';
+  const f = d.functies || [], fm = Math.max(1, ...f.map(x => x.klanten));
+  el('lv-functies').innerHTML = f.length ? f.map(x => balk(x.label, x.klanten, x.nieuw, fm, `${x.klanten} (week ervoor ${x.vorige_week})`)).join('') + uitleg : '<div class="lv-klein">Niet te lezen.</div>';
+  const sm = Math.max(1, ...d.schermen.map(x => x.klanten));
+  el('lv-schermen').innerHTML = d.schermen.length ? d.schermen.map(x => balk(LV_SCHERM[x.scherm] || x.scherm, x.klanten, x.nieuw, sm, `${x.klanten} · ${x.keer}×`)).join('') + uitleg + `<div class="lv-klein">Gemeten sinds ${new Date(d.schermen_sinds).toLocaleDateString('nl-NL')}.</div>` : '<div class="lv-klein">Nog niets gemeten. Dit vult zich zodra klanten het dashboard openen.</div>';
+  if (!LV_LOOPT) { LV_LOOPT = true; requestAnimationFrame(lvTeken); }
+}
+
+// De kaart: klanten links, Omnivaleur in het midden, platforms rechts. Elke stip is één echte klus.
+function lvTeken(t) {
+  if (!lvAan() || !LV) { LV_LOOPT = false; return; }
+  const cv = el('lv-kaart'), W = cv.clientWidth, H = cv.clientHeight, r = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(W * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  const x = cv.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
+  const smal = W < 560, kl = LV.klanten.slice(0, 16), pl = Object.keys(LV.platforms).sort();
+  const links = smal ? 92 : 170, rechts = W - (smal ? 92 : 170), mx = W / 2, my = H / 2;
+  const ky = Object.fromEntries(kl.map((k, i) => [k.id, H * (i + 1) / (kl.length + 1)]));
+  const py = Object.fromEntries(pl.map((p, i) => [p, H * (i + 1) / (pl.length + 1)]));
+  const baan = (ax, ay, bx, by, u) => { const v = 1 - u, c1 = ax + (bx - ax) * .5, c2 = bx - (bx - ax) * .5;
+    return [v * v * v * ax + 3 * v * v * u * c1 + 3 * v * u * u * c2 + u * u * u * bx, v * v * v * ay + 3 * v * v * u * ay + 3 * v * u * u * by + u * u * u * by]; };
+  const lijn = (ax, ay, bx, by, dik) => { x.beginPath(); x.moveTo(ax, ay); x.bezierCurveTo(ax + (bx - ax) * .5, ay, bx - (bx - ax) * .5, by, bx, by); x.lineWidth = dik; x.strokeStyle = 'rgba(148,163,184,.18)'; x.stroke(); };
+  const perPlat = LV.platforms;
+  for (const k of kl) lijn(links, ky[k.id], mx, my, 1 + Math.min(6, Math.sqrt(k.klussen) / 3));
+  for (const p of pl) lijn(mx, my, rechts, py[p], 1 + Math.min(8, Math.sqrt(perPlat[p]) / 3));
+  // nieuwe stip: eerst de echte nieuwe klussen (verspreid over de verversing), anders herhalen
+  const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!stil && t >= LV_VOLGENDE) {
+    const echt = LV_WACHT.shift(), bron = LV.klussen.filter(k => k.klant in ky);
+    const k = echt && echt.klant in ky ? echt : bron.length ? bron[LV_HERHAAL++ % bron.length] : null;
+    if (k) LV_DEEL.push({ k, start: t, echt: k === echt });
+    LV_VOLGENDE = t + (LV_WACHT.length ? Math.max(60, 14000 / LV_WACHT.length) : 420);
+  }
+  LV_DEEL = LV_DEEL.filter(d => t - d.start < 2600);
+  for (const d of LV_DEEL) {
+    const u = (t - d.start) / 2600, k = d.k; if (!(k.klant in ky) || !(k.platform in py)) continue;
+    const [px, pyy] = u < .5 ? baan(links, ky[k.klant], mx, my, u * 2) : baan(mx, my, rechts, py[k.platform], u * 2 - 1);
+    x.fillStyle = lvActie(k.actie)[0]; x.shadowColor = x.fillStyle; x.shadowBlur = d.echt ? 18 : 8;
+    x.beginPath(); x.arc(px, pyy, d.echt ? 5.5 : 3.5, 0, 7); x.fill(); x.shadowBlur = 0;
+  }
+  x.font = '13px -apple-system, "Segoe UI", sans-serif'; x.textBaseline = 'middle';
+  const kap = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+  for (const k of kl) {
+    const y = ky[k.id];
+    x.beginPath(); x.arc(links, y, 5, 0, 7); x.fillStyle = k.nieuw ? '#ff8a65' : '#e2e8f0'; x.fill();
+    if (k.online) { x.beginPath(); x.arc(links, y, 9 + (stil ? 0 : Math.sin(t / 400)), 0, 7); x.strokeStyle = '#22c55e'; x.lineWidth = 2; x.stroke(); }
+    x.textAlign = 'right'; x.fillStyle = k.nieuw ? '#ff8a65' : '#e2e8f0';
+    x.fillText(kap(k.naam, smal ? 10 : 18), links - 15, y);
+  }
+  for (const p of pl) {
+    x.beginPath(); x.arc(rechts, py[p], 8, 0, 7); x.fillStyle = '#60a5fa'; x.fill();
+    x.textAlign = 'left'; x.fillStyle = '#e2e8f0'; x.fillText(lvPlat(p) + (smal ? '' : ' · ' + perPlat[p]), rechts + 16, py[p]);
+  }
+  x.beginPath(); x.arc(mx, my, 30, 0, 7); x.fillStyle = '#3340f2'; x.fill();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = 'bold 22px sans-serif'; x.fillText('O', mx, my + 1);
+  if (!kl.length) { x.fillStyle = '#94a3b8'; x.font = '14px sans-serif'; x.fillText('Niemand actief in de laatste 24 uur', mx, my + 56); }
+  requestAnimationFrame(lvTeken);
+}
+setInterval(() => { if (lvAan() && TOKEN) haalLive(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (lvAan() && TOKEN) haalLive(); });
+document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.closest('button[data-tab="live"]')) haalLive(); });
 
 // ═════════════════════════════ WEEK: stuurhut ═════════════════════════════
 let WEEK = null, WEEK_OP = 0, NU = null, NU_OP = 0, WEEK_FILTER = 'Betalend', WEEK_ZOEK = '', PANEEL_TAB = 'kort', PANEEL_VORIG = null;

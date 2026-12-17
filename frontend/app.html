@@ -5303,6 +5303,11 @@ async function aiOngedaan() {
   } catch (e) { showToast('Could not undo.'); }
 }
 
+// Alleen de schermnaam, voor het beheerscherm (welke schermen worden gebruikt). Mislukt stil.
+function meldScherm(name) {
+  try { apiFetch(API + '/api/gebruik/scherm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scherm: name }) }).catch(() => {}); } catch (_) {}
+}
+
 function showView(name) {
   // De startpoort: wie de voorbereiding nog niet af heeft, komt niet overal. Zie poort.js.
   if (window.OBPoort) name = OBPoort.guard(name) || name;
@@ -5321,6 +5326,7 @@ function showView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   target.classList.add('active');
+  meldScherm(name);
   // Nav-highlight via data-view (robuust: onafhankelijk van DOM-volgorde/aantal).
   const navName = NAV_PARENT[name] || name;
   document.querySelector('.nav-item[data-view="' + navName + '"]')?.classList.add('active');

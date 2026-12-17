@@ -864,3 +864,9 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 ## Aanvulling 17-12-2026 (social-dagbericht, geplande taak)
 - Dagbericht verstuurd. Engels: sinds 12-12 niets geplaatst en niets ingepland in Schedchie, dus de openingstest van week 3 (`docs/social-30-dagenplan.md`) is niet begonnen. In `~/Downloads/omnivaleur-week-51` [Mac] staan video's (o.a. reeks3 en reeks4) die niet ingepland zijn; of Daniel ze heeft goedgekeurd is niet vastgesteld.
 - Nederlands: ingepland 18-12 en 20-12, niets voor 17 en 19-12.
+
+## 17-12: tab Live in het beheerscherm (Daniel)
+
+- `/beheer` heeft een tab **Live**: bewegende kaart (klant → Omnivaleur → platform, elke stip een echte klus), wie online is, wat net gebeurde, nieuwe klanten met hun zes stappen, functiegebruik en schermgebruik. Server: `backend/services/live_beeld.py`, `GET /api/beheer/live`.
+- Nieuw: het dashboard meldt welk scherm open staat (`POST /api/gebruik/scherm`, alleen schermnaam en tijd, 45 dagen, in `leadgen_opslag` onder `schermgebruik`). Schermcijfers bestaan dus pas vanaf 17-12.
+- "Online" = hartslag van de extensie jonger dan 5 minuten. Geen geografische kaart: we weten niet waar klanten zitten.

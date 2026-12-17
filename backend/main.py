@@ -26,7 +26,7 @@ from pathlib import Path
 import asyncio
 import traceback
 import uuid
-from backend.api import items, listings, platforms, webhooks, jobs, uploads, shopify, auth, billing, imports, content, tools, notifications, beheer, tracking, referrals, mail_verbinding, i18n, verzending, account, bronfotos, ai_pakket, revaleur_koppeling
+from backend.api import items, listings, platforms, webhooks, jobs, uploads, shopify, auth, billing, imports, content, tools, notifications, beheer, gebruik, tracking, referrals, mail_verbinding, i18n, verzending, account, bronfotos, ai_pakket, revaleur_koppeling
 from backend.scheduler import start_scheduler, stop_scheduler
 
 FRONTEND = Path(__file__).parent.parent / "frontend"
@@ -145,6 +145,7 @@ app.include_router(billing.router)
 app.include_router(tools.router)
 app.include_router(content.router)
 app.include_router(beheer.router)
+app.include_router(gebruik.router)
 app.include_router(tracking.router)
 app.include_router(referrals.router)
 app.include_router(mail_verbinding.router)

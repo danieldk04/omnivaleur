@@ -995,6 +995,23 @@ def week_nu(user=Depends(get_current_user_full)):
     return _in_cache("week_nu", uit)
 
 
+@router.get("/live")
+def live(user=Depends(get_current_user_full)):
+    """Wat er nu in het dashboard gebeurt (tab Live). 10 seconden cache."""
+    _eigenaar(user)
+    from backend.services.live_beeld import bouw, functies_week
+    klaar = _uit_cache("live", 10)
+    if klaar:
+        return klaar
+    functies = _uit_cache("live_functies", 600)
+    if functies is None:
+        try:
+            functies = _in_cache("live_functies", {"rijen": functies_week()})
+        except Exception as e:  # noqa: BLE001
+            logger.warning("live: functies: %s", e)
+    return _in_cache("live", {**bouw(), "functies": (functies or {}).get("rijen")})
+
+
 @router.get("/website")
 def website(user=Depends(get_current_user_full)):
     """Bezoekers en zoekverkeer. Tien minuten cache: Google heeft dagquota, en
