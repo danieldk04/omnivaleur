@@ -21575,7 +21575,7 @@ Daniel keurde de realistische NL-video's van 22 en 24-12 af (AI-achtig, random).
 Lamp en trui "slaan nergens op". Voorbeeld aangewezen (verteller in de je-vorm, blokpoppetjes, escalatie, app in het verhaal). Proefvideo `nl-schoonouders` gemaakt (`~/Downloads/omnivaleur-nl-proef/`), nog niet ingepland. Lamp (22-12) en trui (24-12) staan nog ingepland tot Daniel kiest.
 
 ## 17-12-2026: blokstijl goedgekeurd en ingepland (Daniel)
-Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danieldevs: 22-12 schoonouders, 24-12 kerstavond (cadeau), 25-12 ome Henk, 26-12 gebreide trui. Lamp en trui (dialoogversies) verwijderd. Scripts: `scripts/video/poly3d/videos7.py` en `videos8.py`. Nog open: de AI-video van 20-12 staat ingepland.
+Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danieldevs: 22-12 schoonouders, 24-12 kerstavond (cadeau), 25-12 ome Henk, 26-12 gebreide trui. Lamp en trui (dialoogversies) verwijderd. Scripts: `scripts/video/poly3d/videos7.py` en `videos8.py`. Daniel 17-12: de drie nieuwe zijn top, de rest (ook de AI-video van 20-12) blijft zo staan.
 
 ## 17-12-2026: platformcontrole, geen afwijking (Claude, routine)
 - Vinted (7 proefartikelen plus boek), Marktplaats en 2dehands (overige computers en software, pc speakers, netwerkkabels): geen afwijking, alleen de bekende artefacten. 2dehands is weer ingelogd (15-12 niet); daar ook de stap "frans" ok. Niets geplaatst, tabblad gesloten.
