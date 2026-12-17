@@ -323,6 +323,9 @@ async def scan_winkel(user_id: str, job_id: str) -> None:
                                             "total": len(regels),
                                             "message": f"Saving {len(regels)} products to your dashboard…"}}})
         job = {"id": job_id, "user_id": user_id, "platform": PLATFORM}
+        # Vóór het opslaan: dat overschrijft wat we van de vorige keer wisten.
+        from backend.services.webshop_fotos import uit_scanregels
+        await uit_scanregels(db, user_id, PLATFORM, regels)
         await naast_de_lus(lambda: _store_scan_results(db, job, regels))
         try:
             await naast_de_lus(lambda: winkelnummers_overnemen(db, user_id, regels))

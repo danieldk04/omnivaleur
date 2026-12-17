@@ -236,6 +236,9 @@ async def importeer_nieuwe_producten(user_id: str) -> dict:
         logger.warning("shopify-auto-import: winkel niet gelezen voor %s: %s", user_id, e)
         return {"overgeslagen": f"winkel niet gelezen: {type(e).__name__}"}
 
+    from backend.services.webshop_fotos import uit_scanregels
+    await uit_scanregels(db, user_id, "shopify", [naar_scanregel(p, shop) for p in producten])
+
     bekend = await naast_de_lus(lambda: _bekende_productnummers(db, user_id))
     nieuw = nieuwe_producten(producten, bekend, nu)
     achterstand_ids = []

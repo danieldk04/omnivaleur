@@ -1101,6 +1101,17 @@ async def woocommerce_webhook(token: str, request: Request, background_tasks: Ba
                 except Exception:  # noqa: BLE001
                     logger.exception("woocommerce-webhook: product %s niet verwerkt", product_id)
             background_tasks.add_task(_weg)
+        elif order.get("images"):
+            # Andere foto's in de winkel: meteen op het artikel (services/webshop_fotos).
+            fotos = [i.get("src") for i in order["images"] if isinstance(i, dict) and i.get("src")]
+
+            async def _fotos():
+                from backend.services.webshop_fotos import neem_fotos_over
+                try:
+                    await neem_fotos_over(get_db(), rij["user_id"], PLATFORM, {product_id: fotos})
+                except Exception:  # noqa: BLE001
+                    logger.exception("woocommerce-webhook: foto's van %s niet verwerkt", product_id)
+            background_tasks.add_task(_fotos)
         return {"ok": True}
     if isinstance(order, dict) and order.get("line_items") is not None:
         async def _verwerk():

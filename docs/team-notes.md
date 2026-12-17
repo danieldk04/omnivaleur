@@ -21619,3 +21619,9 @@ Daniel heeft Facebook van Omnivaleur opnieuw verbonden en wil alles daar ook op.
 - Rem: `_webshopfotos_binnenhalen` in backend/services/relist.py kopieert de foto's eerst; lukt dat bij een WooCommerce-klant niet, dan wordt er niets weggehaald. Test: tests/test_herplaatsen_wacht_op_webshopfotos.py.
 - Les: zet nooit webshop-adressen in een artikel en zet daarna geen herplaatsing klaar; eerst kopiëren (mirror_photos) en nameten dat de plaatsing gelukt is.
 
+
+## 17-12-2026 (avond): gewijzigde webshopfoto's komen vanzelf over (Claude, vraag Daniel)
+- `backend/services/webshop_fotos.py`: toont de winkel (WooCommerce of Shopify) andere foto's dan de vorige keer, dan krijgt het artikel die. Via de productmelding van WooCommerce (meteen), de uurlijkse import en de scan. Alleen als de winkel de bron is; meer dan 60 en 15% tegelijk = niets doen. Live advertenties krijgen ze bij de volgende herplaatsing.
+- Winkel wint: wijzigt de winkel later, dan gaan eigen foto-aanpassingen in Omnivaleur voor dat artikel verloren.
+- Proef zonder schrijven: Shopify 26cf5471 11, 31d28378 39, 3eeceb51 10 gewijzigde artikelen (komen bij de eerstvolgende ronde over); overige winkels 0.
+- Niet ingehaald: bij Toon hebben 90 artikelen minder foto's dan zijn webshop (ook 40 met meer). Die vergelijking op bestandsnaam ziet ze niet, omdat een scan het oude ijkpunt al overschreef. Wacht op Daniels ja.
