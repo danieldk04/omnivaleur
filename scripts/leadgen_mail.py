@@ -948,9 +948,12 @@ def _wachtrij(state: dict, budget: int,
             continue
         (nieuw if beurt[0] == 0 else opvolg).append((lead, beurt[0], beurt[1]))
 
-    # Grootste handelaren eerst: die hebben het meeste aan crosslisten.
+    # Grootste handelaren eerst: die hebben het meeste aan crosslisten. Daarbinnen
+    # (Daniel, 17-12-2026) eerst wie een eigen website heeft naast de marketplace.
     for lijst in (opvolg, nieuw):
-        lijst.sort(key=lambda r: -(r[0].get("ads") or 0))
+        lijst.sort(key=lambda r: ((r[0].get("ads") or 0) < 500,
+                                  not (r[0].get("site") or r[0].get("website")),
+                                  -(r[0].get("ads") or 0)))
 
     if not nieuw_mag:
         nieuw = []

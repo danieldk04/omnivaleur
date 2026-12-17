@@ -21599,3 +21599,8 @@ Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danielde
 ## 17-12-2026: tab Videopagina in beheer (Daniel)
 - omnivaleur.com/beheer, tab Videopagina: /mp uit GA4 (bezoekers, kijken, knoppen, aanmeldingen, herkomst, apparaat; 7/28/90 dagen; zonder China en Singapore). Code: `backend/services/videopagina.py`, `GET /api/beheer/videopagina`.
 - 25/50/75% gaat sinds 17-12 als eigen gebeurtenis video_25/50/75 mee; `video_percent` is geen geregistreerde dimensie in GA4.
+
+## 17-12-2026: de 7 grote verkopers en de doelgroep webshop plus marketplace (Claude, vraag Daniel)
+- 7 van 128 gemailde MP/2dh-verkopers met 500+ hebben een account. 6 van 7 antwoordden (anderen 16 van 121), allen na mail 1, en Daniel had met meeste persoonlijk contact. Rubriek "Alles": 1 van 7 tegen 50 van 121. Eigen website: 3 van 7 tegen 68 van 121, dus geen voorspeller. Kleine aantallen.
+- Doelgroep volgens Daniel: Nederlandse verkopers met eigen website EN marketplaces. 80 ontbrekende e-mailadressen teruggevonden, +20 leads; 90 van die doelgroep nog niet gemaild (25 met 500+). Wachtrij 123. Wachtrij zet nu binnen 500+ en daaronder wie een website heeft eerst.
+- Webshopleads: maar 21 van 745 linken op hun site naar een marketplaceprofiel, dus die toets levert weinig op.
