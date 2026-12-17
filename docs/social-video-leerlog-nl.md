@@ -3,6 +3,13 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## Week 51, donderdag 17-12-2026: vijf video's (19, 21, 22, 23, 24 dec, 18:00)
+Vijf en niet zeven: 18 en 20 dec waren al gevuld.
+Meting (Schedchie, 8 t/m 16 dec): kringloop (3D, 16-12) Instagram 800 weergaven, 14,6 s, overslaan 34,5%, 2 bewaard, 5 likes; YouTube 491 na een dag. ergernissen (realistisch zonder stem) YouTube 1.157, Instagram 114 met 2,8 s en 69% overslaan. maat YouTube 953, Instagram 113. TikTok via Schedchie 0 op de laatste drie. n=1 per vorm: vermoeden, geen bewijs.
+Gemaakt: nl-bank, nl-oma, nl-kalkoen (poly3d, meerdere stemmen, humorpoort: ketting met terugslag, oma is de enige met product) en nl-checken, nl-kerstavond (bestaande POV-clips, nu MET voice-over, na Daniels afkeuring van stille realistische video's; `scripts/video/montage_vo.py`, geen nieuw Modal-tegoed, AI-label aan).
+Test: realistisch met stem tegenover eerder zonder stem (kijktijd Instagram). Gecontroleerd met faster-whisper: alle vijf herkend als Nederlands (0,93 tot 0,98); 'föhn' en 'typt' klonken vreemd en zijn vervangen. Uitspraak en accent niet beluisterd.
+Open: TikTok NL via Schedchie haalt vrijwel niets; opnieuw beslissen of met de hand.
+
 ## Week 50, zondag 13-12-2026: ronde gestopt, niets gemaakt of ingepland
 Daniel wees op 13-12 de cartoonstijl af; render gestopt, onderstaande volgorde vervalt. Zie `docs/social-video-onderzoek-2026-12.md`.
 De ronde van donderdag 10-12 brak af (API onbereikbaar) met scripts en twee stemmen klaar; op 13-12 op Daniels verzoek afgemaakt. De donderdagronde van 17-12 plant daarom vanaf 20-12.

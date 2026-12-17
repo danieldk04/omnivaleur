@@ -21543,3 +21543,9 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 - Nacontrole: Marktplaats brak na 3 klanten af op HTTP 403 (1 verschil: 26cf5471 een jachtmes niet op openbare lijst); 2dehands alleen 09e089ec gemeten. Overige klanten en Goudlief/628 NIET gemeten. Geen losse advertentiepagina's op het oog nagekeken. Kleur/maat schoon (278 plaatsingen). Shopify-tweelingen: niets.
 - Deco & Stones: plaatsingen lukken, geen nieuwe fouten. WhatsApp: toegang niet goed te keuren in geplande run.
 - Onboardingmails tot nu: 5, 1 geopend, 0 klik, 0 antwoord, 1 daarna actief. Vrienden: 0.
+
+## 17-12-2026: social NL week 51, vijf video's ingepland (Claude, geplande taak)
+- Ingepland via Schedchie op Danieldevs (IG, YT, TikTok), 18:00: 19-12 bank, 21-12 oma, 22-12 checken, 23-12 kalkoen, 24-12 kerstavond. 18 en 20 dec waren al gevuld. Bestanden in `~/Downloads/omnivaleur-nl-week-51/`. Niet door Daniel vooraf gezien of beluisterd: afkeuren = post verwijderen in Schedchie.
+- Niet gedaan: TikTok- en Instagramonderzoek (CAPTCHA, Claude in Chrome niet verbonden) en de Drive-upload (geen lokale Drive-map, connector te klein voor video).
+- Poly3d kan nu Nederlands (`lang='nl'`, props bank, fiets, bad, kalkoen, eend); realistische video's met voice-over via `scripts/video/montage_vo.py`.
+- TikTok NL via Schedchie: 0 weergaven op de laatste drie video's.

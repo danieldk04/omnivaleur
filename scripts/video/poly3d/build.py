@@ -13,10 +13,10 @@ VOICES = {'jay': 'TxGEqnHWrfWFTfGW9XjX', 'dex': 'nPczCjzI2devNBz1zQrb', 'buyer1'
           'narr': 'JBFqnCBsd6RMkjVDRZzb', 'mail': 'iP95p4xoKVk53GoZ742B', 'mina': 'XrExE9yKIg1WjnnlVkGX', 'robot': 'iP95p4xoKVk53GoZ742B', 'goose': 'IKne3meq5aSn9XLyUdCD',
           'sarah': 'EXAVITQu4vr4xnSDxMaL', 'laura': 'FGY2WhTYpPnrIDTdsKH5', 'alice': 'Xb7hH8MSUJpSbSDYk0k2', 'lily': 'pFZP5JQG7iQjIQuC4Bku', 'daniel': 'onwK4e9ZLuTAKqWW03F9', 'bill': 'pqHfZKP75CvOlQylNhV4', 'callum': 'N2lVS1w4EtoT3dr4eOWO', 'river': 'SAz9YHcvj6GT2YYXdXww', 'will': 'bIHbv24MWmeRgasZH58o', 'eric': 'cjVigY5qzO86Huf0OWal', 'charlie': 'IKne3meq5aSn9XLyUdCD', 'adam': 'pNInz6obpgDQGcFmaJgB'}
 
-def tts(who, text):
-    h = hashlib.sha1((VOICES[who] + text).encode()).hexdigest()[:16]; p = f'{VO}/{h}.json'
+def tts(who, text, lang=None):
+    h = hashlib.sha1((VOICES[who] + text + (lang or '')).encode()).hexdigest()[:16]; p = f'{VO}/{h}.json'
     if os.path.exists(p): return json.load(open(p))
-    body = json.dumps({'text': text, 'model_id': 'eleven_v3', 'voice_settings': {'stability': .4, 'similarity_boost': .75, 'style': .45, 'use_speaker_boost': True}}).encode()
+    body = json.dumps({'text': text, 'model_id': 'eleven_v3', 'voice_settings': {'stability': .4, 'similarity_boost': .75, 'style': .45, 'use_speaker_boost': True}, **({'language_code': lang} if lang else {})}).encode()
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICES[who]}/with-timestamps?output_format=mp3_44100_128', data=body, headers={'xi-api-key': KEY, 'content-type': 'application/json'})
     r = json.loads(urllib.request.urlopen(req, timeout=180).read()); json.dump(r, open(p, 'w')); return r
 
@@ -119,7 +119,7 @@ def run(name, tempo=1.06, music='mixkit-801-acoustic.mp3', mstart=0, mgain=0.5, 
     for b in beats:
         if 'pause' in b: t += b['pause']; L.append(None); continue
         t += b.get('pre', 0)
-        r = tts(b['who'], b['text']); x, w = decode(r, b.get('tempo', V.get('tempo', tempo)), b['who'] == 'robot'); dur = len(x) / SR
+        r = tts(b['who'], b['text'], V.get('lang')); x, w = decode(r, b.get('tempo', V.get('tempo', tempo)), b['who'] == 'robot'); dur = len(x) / SR
         env = envelope(x); L.append(NS(who=b['who'], s=round(t, 3), e=round(t + dur, 3), env=env, text=b['text'], b=b))
         chunks.append((t, x)); words += [{'w': a, 's': round(t + s0, 3), 'e': round(t + e0, 3), 'who': b['who']} for a, s0, e0 in w]
         t += dur + b.get('gap', V.get('gap', 0.16))

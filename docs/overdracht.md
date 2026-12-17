@@ -1,4 +1,5 @@
 # Overdracht: lees dit als eerste
+Aangevuld 17-12-2026 (social NL): vijf video's ingepland voor 19, 21, 22, 23, 24 dec 18:00 op Danieldevs (team-notes 17-12); TikTok/Instagram-onderzoek en Drive-upload niet gedaan.
 Aangevuld 15-12-2026 (weekdashboard, cloudsessie): tab "Week" in beheer.html gebouwd (KPI's per week, functiegebruik, kanalen, klantprofielen/ideale klant), `/api/beheer/week` en `/week/nu`. Stripe- en GA4-delen nog niet tegen echte bronnen gezien: controleer op de server (MRR vs `_geld()`). Zie team-notes 15-12 en docs/opdrachten/weekdashboard.md.
 Aangevuld 16-12-2026 (klantronde, Daniels hoofdaccount, avond): extensie 1.0.456 in git en ~/Documents/omnivaleur/dist (Franse 2dehands-titel max 60), [Daniel] uploaden; tot dan krijgt niemand met een oudere kopie het Frans mee. Open bij Mieneke: 1 dubbele ring en 1 verkochte ring nog op 2dehands (wacht op Daniels ja). Commit 8fa9789b (cloudsessie) niet alsnog pushen. Zie team-notes 16-12.
 Aangevuld 15-12-2026 (klantronde, ±09:00): niets gerepareerd, niets verstuurd; zie team-notes 15-12. Niet gecontroleerd: blokkadelijst koude mail (script geweigerd door privacycontrole).

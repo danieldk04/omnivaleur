@@ -1,5 +1,11 @@
 # Trendonderzoek per run (nieuwste bovenaan)
 
+## 17-12-2026, NL (geplande run)
+Niet kunnen bekijken: TikTok gaf een CAPTCHA in de ingebouwde browser (niet opgelost) en Claude in Chrome was niet verbonden, dus geen TikTok- en Instagram-zoekresultaten van vandaag. TikTok-zoektrends via Schedchie: leeg.
+Wel gezien: Google/YouTube-suggesties NL (vinted haul, shoplog, tips, "vinted verkopen zonder printer"; marktplaats gekkies, gesprekken, opgelicht; kringloop shoplog en vlog). Google Trends NL: geen verband met reselling. WebSearch: niets Nederlands van december.
+Eigen cijfers wogen het zwaarst: 3D-verhaal met kringloopsom 800 weergaven en 14,6 s kijktijd op Instagram (beste tot nu toe), realistisch zonder stem 2,8 s kijktijd en 69% overslaan.
+Hooks hieruit: de ophaler die niet komt (marktplaats gesprekken), per ongeluk oma te koop, kalkoen nog bevroren (decembermoment), 3 checks bij de kringloop, kerstavond pakketjes. Overgeslagen: oplichting op Marktplaats (maakt kopers bang, past niet bij ons).
+
 ## 15-12-2026 (later), EN: tempo en stijl gemeten aan 11 reels van vier makers
 Daniels feedback op onze eerste drie 3D-video's (memory, chain, hold): "te langzaam, eendimensionaal, te serieus, steeds dezelfde stem, voelt AI-achtig". Gemeten (yt-dlp zonder inlog, sneden met ffmpeg scene>0.28, woorden met faster-whisper):
 | maker | lengte | sneden | woorden per s | stemmen |
