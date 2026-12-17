@@ -28,7 +28,7 @@ Houd per klant één regel bij (wat speelde, gerepareerd, bericht ja/nee) en ga 
    `schrijfstijl_leren.py klaar`. Faalt ophalen: storing, niet "niets nieuws".
 3. **Mail:** `python3.13 scripts/klant_mail.py overzicht`. Lees elk OPEN bericht dat van een mens komt met
    `lees <uid> --map <map>`, met de hele draad (ook Verzonden, via Zoho-zoeken in `scripts/zoho_mail_mcp.py`).
-   Een klant die vanaf een ander adres schrijft staat als "overig": herken hem, dan concept voor Daniel.
+   Een klant die vanaf een ander adres schrijft staat als "overig": herken hem en antwoord volgens "Antwoorden".
 4. **WhatsApp:** zie hieronder.
 5. **Klantfouten:** [klantfouten.md](klantfouten.md) stap 1 t/m 5, inclusief 2b en 2c. Begin met wie mailde of appte.
 6. **Nieuwe klanten:** [onboarding-nieuwe-klanten.md](onboarding-nieuwe-klanten.md) stap 1 t/m 7 (de mails zoals daar,
@@ -41,18 +41,24 @@ Houd per klant één regel bij (wat speelde, gerepareerd, bericht ja/nee) en ga 
 10. **Rapport** en slot vrijgeven: `klantfouten.py ronde klaar klantronde "..."`.
 
 ## Antwoorden
-Stijl: `docs/schrijfstijl-daniel.md` en `docs/mailsjablonen.md`.
-- **Vanzelf versturen:** alleen antwoorden aan geregistreerde klanten waarvan de oplossing is nagemeten, of een
-  vraag die je met een gemeten feit kunt beantwoorden. Altijd eerst proef, dan `--echt`:
-  `python3.13 scripts/klant_mail.py antwoord <uid> --map <map> [--echt]` met de tekst via stdin.
-  Weigert het script, dan niet omzeilen: concept voor Daniel.
-- **Concept voor Daniel:** geld, prijs, voorwaarden, opzeggen, boze klant, partners en creators, reacties op koude
-  mail, niet-klanten, en alles waarbij je twijfelt. Volledig in het rapport tonen en bewaren met
-  `schrijfstijl_leren.py concept --aan <adres> --onderwerp "..."`.
+Daniel, 17-12-2026: beantwoord iedereen die hem mailde zelf, met de meest overtuigende en 100% kloppende mail.
+Hij kijkt ze niet meer na. Stijl: `docs/schrijfstijl-daniel.md` en `docs/mailsjablonen.md`.
+- **100% kloppend:** elk feit is deze ronde gemeten of staat in `docs/klantenservice-brein.md` (prijs, proef,
+  kanalen). Niets over andermans product dat je niet weet. Meld je klant iets werkends, meet het eerst na.
+- **Overtuigend:** beantwoord eerst hun vraag, dan het voordeel voor hún situatie (aantal advertenties, wat ze
+  verkopen), dan precies één volgende stap. Geen druk, geen verzonnen cijfers.
+- **Versturen:** eerst proef, dan `--echt`:
+  `python3.13 scripts/klant_mail.py antwoord <uid> --map <map> [--echt]` met de tekst via stdin. Geldt ook voor
+  niet-klanten en reacties op koude mail. Weigert het script of het programma, dan niet omzeilen: meld het.
+- **Niet vanzelf (alleen Daniel):** terugbetalen, korting of een andere prijs, opzeggen, juridisch, en alles
+  waarvoor eerst zijn besluit nodig is. Niet antwoorden aan wie geen mail of geen interesse meldt, spam en
+  automaten.
 - Draden van affiliate- en creator-outreach zijn van `omnivaleur-affiliate-outreach`: niet aanraken.
 - Uitschrijfverzoek ("stop"): controleer dat het adres op de blokkadelijst van de koude mail staat en noem het.
 
 ## WhatsApp: alleen klaarzetten, nooit versturen
+Daniel, 17-12-2026: je mag WhatsApp in deze routine altijd openen. Lees eerst wat er nieuw is (Toon vraagt vooral
+via WhatsApp om hulp) en behandel dat als supportmail: eerst fixen, dan het antwoord klaarzetten.
 Drie klanten, in Daniels contacten als "Janneke Omnivaleur", "Joannine Omnivaleur" en "Toon Omnivaleur".
 Met computer use in de WhatsApp-app (`net.whatsapp.WhatsApp`), via de app_*-tools.
 - Open alleen deze drie gesprekken (zoek op "Omnivaleur"); lees of noteer niets uit andere gesprekken.

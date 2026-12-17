@@ -28,6 +28,40 @@ Geimporteerde Marktplaats-advertenties die verlopen blijven in onze database `ac
 
 ---
 
+## foto-wijziging-webshop-niet-over
+
+*17-12-2026 — Foto's die een klant later in de webshop wijzigt komen niet in Omnivaleur; plaatsingen houden de oude*
+
+Een geimporteerd artikel houdt zijn eigen photo_urls; wijzigt de klant ze in WooCommerce, dan plaatst Omnivaleur de oude (Toon, 17-12-2026, SKU SV1).
+
+**Why:** klant ziet na herplaatsen opnieuw oude foto's.
+**How to apply:** foto's uit de openbare Store API halen, reservekopie in ~/.omnivaleur/herstel/, dan relist.refresh_listing. Let op: relist varieert de prijs, zet de payloadprijs terug.
+
+---
+
+## feedback-zelf-mailen-overtuigend
+
+*17-12-2026 — Sinds 17-12-2026 zelf antwoorden aan iedereen die Daniel mailt, overtuigend en 100% kloppend; WhatsApp mag altijd geopend*
+
+Daniel, 17-12-2026: in de klantronde beantwoord ik iedereen die hem mailde zelf, met de meest overtuigende en 100% kloppende mail; hij kijkt ze niet meer na. WhatsApp mag in die routine altijd geopend (berichten alleen klaarzetten).
+
+**Why:** hij wil geen concepten meer nalopen, en een zwakke of ongecontroleerde mail kost klanten (Egberts account eerst echt nameten, niet "niet verklaard").
+**How to apply:** regels in docs/routines/klantronde.md, kopje Antwoorden. Geld, opzeggen, juridisch blijven bij hem. Toon vraagt via WhatsApp om hulp. Zie ook "feedback-eerst-fixen-dan-berichten".
+
+---
+
+## feedback-video-menselijk-en-komisch
+
+*17-12-2026 — 17-12-2026 Daniel keurt AI-beelden met AI-stem af; content zo menselijk mogelijk, animaties goed, maximale comedie*
+
+Realistische social video's met gegenereerde beelden en gegenereerde voice-over zijn afgekeurd (AI-achtig, random). Animaties zijn goed.
+
+**Why:** Daniel, 17-12-2026: "Het moet er gewoon altijd zoveel mogelijk menselijk lijken" en "optimaliseert voor optimale comedie".
+
+**How to apply:** Alleen animaties met een zichtbare grap tot er echt gefilmd materiaal is. Zie docs/routines/social-videos.md, deel B. Vervangt de mix uit "social-video-variatie" op dit punt.
+
+---
+
 ## mislukt-tabblad-kan-nog-plaatsen
 
 *16-12-2026 — Dubbele advertentie na herpubliceren - bewaard formulier van mislukte poging wordt later alsnog verzonden; late /complete wist de fout*

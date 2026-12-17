@@ -25,9 +25,15 @@ def test_al_beantwoord_wordt_niet_nog_eens_beantwoord():
     assert _redenen(verzonden=[(KLANT, later)])
 
 
-def test_niet_klant_geld_en_opzeggen_gaan_naar_daniel():
-    assert _redenen(adres="lead@elders.nl")
+def test_geld_en_opzeggen_gaan_naar_daniel():
     assert _redenen(vraag="Ik wil opzeggen en mijn geld terug")
+
+
+def test_niet_klant_mag_maar_niet_wie_geen_mail_wil_of_een_automaat():
+    assert _redenen(adres="lead@elders.nl", vraag="Stuur maar een filmpje") == []
+    assert _redenen(adres="lead@elders.nl", vraag="Haal me maar van de lijst")
+    assert _redenen(adres="lead@elders.nl", vraag="Er is geen interesse")
+    assert _redenen(adres="no-reply@elders.nl")
 
 
 def test_schuld_en_streepjes_geweigerd():

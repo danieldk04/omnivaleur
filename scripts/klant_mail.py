@@ -5,9 +5,9 @@
     python3.13 scripts/klant_mail.py lees <uid> [--map INBOX]
     python3.13 scripts/klant_mail.py antwoord <uid> [--map INBOX] [--echt] < tekst
 
-Versturen kan alleen als antwoord aan een geregistreerde klant die nog niets terug kreeg.
-Al het andere (koude leads, partners, geld, opzeggen) gaat als concept naar Daniel.
-Zonder --echt wordt er niets verstuurd. Toestemming: Daniel, 12-12-2026.
+Versturen kan alleen als antwoord aan een mens die mailde en nog niets terug kreeg: klant of niet
+(Daniel, 17-12-2026). Niet vanzelf: geld, opzeggen en juridisch (dat beslist Daniel), wie geen mail
+meer wil, en automatische afzenders. Zonder --echt wordt er niets verstuurd.
 """
 from __future__ import annotations
 
@@ -28,6 +28,11 @@ from schrijfstijl_leren import _eigen_tekst  # noqa: E402
 
 INKOMEND = ("INBOX", "Spam", "Klanten", "Beantwoord")
 EIGEN = ("@omnivaleur.nl", "@omnivaleur.com", "@revaleur.com")
+# Wie dit schrijft krijgt geen antwoordmail meer, en automatische afzenders nooit.
+GEEN_MAIL_MEER = re.compile(
+    r"\bstop\b|uitschrijv|unsubscribe|van (de|je|jullie) (mailing)?lijst|geen (mail|mails|bericht|berichten) meer|"
+    r"geen (interesse|behoefte)|niet ge[iï]nteresseerd|not interested|remove me", re.I)
+AUTOMAAT = re.compile(r"(no-?reply|do-?not-?reply|dmarc|postmaster|mailer-daemon|notification)", re.I)
 # Onderwerpen die Daniel zelf beslist: dan nooit vanzelf versturen.
 VOOR_DANIEL = re.compile(
     r"opzeg|terugbetal|geld terug|refund|korting|factuur|incasso|klacht|cancel|chargeback|jurid", re.I)
@@ -52,8 +57,11 @@ def redenen_tegen(adres: str, klanten: set[str], binnen_op: datetime, verzonden:
     fouten = []
     if adres.endswith(EIGEN):
         fouten.append("eigen adres")
-    if adres not in klanten:
-        fouten.append("afzender is geen geregistreerde klant: concept voor Daniel")
+    if AUTOMAAT.search(adres):
+        fouten.append("automatische afzender")
+    weg = GEEN_MAIL_MEER.search(klanttekst)
+    if weg:
+        fouten.append(f"wil geen mail ('{weg.group(0)}'): niet antwoorden")
     if any(a == adres and t > binnen_op for a, t in verzonden):
         fouten.append("dit bericht is al beantwoord (in Verzonden staat iets van daarna)")
     treffer = VOOR_DANIEL.search(klanttekst)
