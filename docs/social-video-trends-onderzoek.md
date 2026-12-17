@@ -1,5 +1,10 @@
 # Trendonderzoek per run (nieuwste bovenaan)
 
+## 17-12-2026, EN (op verzoek van Daniel, ingekort)
+Niet gedaan: TikTok- en Instagram-zoekresultaten (CAPTCHA, Chrome niet verbonden); webzoeken gaf niets over shortvideotrends van nu. Gekozen op eigen resultaat en Daniels oordeel over de blokstijl.
+Eigen cijfers 14 dagen: YouTube 6.162 weergaven, gemiddeld 19 s en 57% bekeken (maand-dag en weergaven: 12-12 123; 12-12 1248; 12-10 1134; 12-09 1150; 12-05 858; 12-04 1238); Instagram bereik 1.882, 1 keer gedeeld.
+Hooks: moeder komt logeren, laatste postdag, fiets niet verkopen, Secret Santa, bad op kerstavond.
+
 ## 17-12-2026, NL (geplande run)
 Niet kunnen bekijken: TikTok gaf een CAPTCHA in de ingebouwde browser (niet opgelost) en Claude in Chrome was niet verbonden, dus geen TikTok- en Instagram-zoekresultaten van vandaag. TikTok-zoektrends via Schedchie: leeg.
 Wel gezien: Google/YouTube-suggesties NL (vinted haul, shoplog, tips, "vinted verkopen zonder printer"; marktplaats gekkies, gesprekken, opgelicht; kringloop shoplog en vlog). Google Trends NL: geen verband met reselling. WebSearch: niets Nederlands van december.

@@ -21587,3 +21587,5 @@ Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danielde
 - Koude mail: eerste mail 10:00-13:00, niet op zondag, je/jullie als A/B-test, mail 3 herschreven (tab Mailteksten A3/B3, oud in ~/.omnivaleur/herstel/mailteksten-voor-17-12.json). Voorrang voor woensdag niet gebouwd. Meting: `leadgen_mail.py abtest`.
 
 17-12-2026 (later): de blokstijl zit nu vast in de wekelijkse EN- en NL-routine, minstens 3 van de 7 per week, alle 7 geanimeerd. Taakprompts bijgewerkt; Engelse opzet getest (videos_en.py).
+
+17-12-2026 (EN): zeven Engelse video's ingepland voor 18 t/m 24-12 (vijf blokstijl, button en sold-twice). De routine van dinsdag 22-12 vult alleen lege dagen, dus vanaf 25-12.
