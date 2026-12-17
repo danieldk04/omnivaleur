@@ -21562,3 +21562,9 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 
 ## 17-12-2026: realistische AI-video's gestopt (Daniel)
 Daniel keurde de realistische NL-video's van 22 en 24-12 af (AI-achtig, random). Content moet zo menselijk mogelijk lijken, animaties zijn goed, maximale comedie. Vervangen door animaties lamp (22-12) en trui (24-12). Routine aangepast (EN en NL): geen gegenereerde beelden meer tot er echt gefilmd materiaal is. De oude realistische post van 20-12 ("Welke had jij meegenomen?") staat nog ingepland.
+
+## 17-12-2026: leadgen aanvullen (Claude, routine, 09:45)
+- Wachtrij voor: onder 40 (script draaide); na het script 15 tot 17 (de lopende mailronde verbruikt mee), na de extra bron 26. Marktplaats +1, 2dehands +0, Serper auto +1 (casalumio.com), stedenronde 0. OpenStreetMap: Overpass NL gaf fouten, ook bij de herhaling; BE leverde 0 geschikt.
+- Extra bron: eenmalige Serper-ronde "extra-niche 17-12" (30 zoekopdrachten, tien niches x Friesland/Zeeland/Limburg): +12 webshops (extra_leads 733 naar 745). Niet op de site nagekeken; op naam te oordelen verkopen o.a. potma-edelmetaal.nl en scorpione.nl mogelijk niet in tweedehands.
+- Serper-tegoed nog 71 (gedeeld met de blogresearch). Nog onder 40; al gemeld op 16-12 (leadgen-wachtrij-serper, gebeld, nog geen antwoord), niet opnieuw gemeld.
+- Mail: ronde van 09:40 draait; laatste 24 uur ook rondes om 19:50 en 00:20, geen seintje nodig.
