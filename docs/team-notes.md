@@ -21558,3 +21558,4 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 - Mail: onboardingmail aan kianroche13. Concepten voor Daniel: Ruud van Nes (vraagt filmpje en verschil met Compleet Pakket), tfezza85, WhatsApp Joannine. WhatsApp-toegang niet goed te keuren in een geplande run.
 - Kleur/maat: 152 plaatsingen, alleen 2x maat leeg bij Mieneke (niet verder uitgezocht). Shopify-tweelingen: niets nieuws (Pickwick bekend).
 - Goudlief (5aae4954): accessoires in 628 nu 121 (was 137), hoogste nog m2460825436, dus geen nieuwe. Haar computer staat uit sinds 13-12: 308 afmeldingen en 300 plaatsingen wachten, waaronder 6 op Shopify verkochte artikelen die daardoor nog op Marktplaats/2dehands staan.
+- Later op de dag (Daniel: "stuur ze"): prijsvraag aan tfezza85 verstuurd via onboarding_mail.py. Antwoord aan de warme lead over het filmpje niet verstuurd (privacyplugin weigerde de opdracht), Daniel verstuurt zelf. Concept Joannine vervalt.
