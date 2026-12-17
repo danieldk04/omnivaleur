@@ -21604,3 +21604,7 @@ Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danielde
 - 7 van 128 gemailde MP/2dh-verkopers met 500+ hebben een account. 6 van 7 antwoordden (anderen 16 van 121), allen na mail 1, en Daniel had met meeste persoonlijk contact. Rubriek "Alles": 1 van 7 tegen 50 van 121. Eigen website: 3 van 7 tegen 68 van 121, dus geen voorspeller. Kleine aantallen.
 - Doelgroep volgens Daniel: Nederlandse verkopers met eigen website EN marketplaces. 80 ontbrekende e-mailadressen teruggevonden, +20 leads; 90 van die doelgroep nog niet gemaild (25 met 500+). Wachtrij 123. Wachtrij zet nu binnen 500+ en daaronder wie een website heeft eerst.
 - Webshopleads: maar 21 van 745 linken op hun site naar een marketplaceprofiel, dus die toets levert weinig op.
+
+## 17-12-2026: opvolging grote verkopers, eerst de hele mailbox (Claude, vraag Daniel)
+- Hele Zoho-mailbox (alle mappen, 6.178 berichten) doorzocht voor de openstaande grote verkopers. 3 opvolgmails verstuurd (complete geschiedenis, geen nee). Niet gemaild: nee of niet meer mailen beloofd (2), vroeg om te wachten (1), al twee keer herinnerd na gemiste demo (1), oude belofte over een functie die niet in het dashboard zit (1), verzendgeschiedenis via Resend niet te reconstrueren (1).
+- Les: beantwoord-vlag en de eerste mails zeggen te weinig; reacties komen ook van een ander adres (gmail, planet.nl). Altijd op domein, naam en bedrijfsnaam in alle mappen zoeken voor een opvolging.
