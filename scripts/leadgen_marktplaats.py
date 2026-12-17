@@ -171,7 +171,23 @@ SUBRUBRIEK_ALLEEN = {
     },
 }
 
-PAGE = 100
+# De API geeft niet meer dan ±30 gewone advertenties per vraag, ook bij limit=100
+# (dan ±55 met aanbevolen erbij). Met stappen van 100 sloeg de sweep tot
+# 17-12-2026 een flink deel over.
+PAGE = 30
+# Zoeken op woorden over alle rubrieken heen vindt zakelijke verkopers die de
+# rubriekensweep mist (17-12-2026: 438 nieuwe uit 600 verzoeken).
+ZOEKWOORDEN = (
+    "vintage", "retro", "antiek", "brocante", "curiosa", "tweedehands kleding",
+    "vintage kleding", "merkkleding", "partij kleding", "occasion kleding",
+    "designer tas", "sneakers", "leren jas", "sieraden", "horloge", "zilver",
+    "lego", "pokemon", "playmobil", "modeltrein", "modelauto", "verzameling",
+    "lp vinyl", "strips", "boeken partij", "gameboy", "nintendo", "playstation",
+    "camera analoog", "hifi", "servies", "glaswerk", "lampen", "emaille",
+    "militaria", "postzegels", "munten", "gitaar", "gereedschap", "webshop",
+    "winkel", "opruiming", "restpartij", "nieuw met kaartje", "verzenden mogelijk",
+)
+ZOEK_DIEPTE = 900
 API_CAP = 5000          # 50 pagina's; daarboven geeft de API lege lijsten terug
 MAX_FAILS = 3
 
@@ -193,8 +209,13 @@ def _save(path: Path, rows: list) -> None:
 # ---------------------------------------------------------------- discover
 
 
-def _search(client: httpx.Client, l1: int, l2: int | None, offset: int) -> list[dict]:
-    params = {"l1CategoryId": l1, "limit": PAGE, "offset": offset}
+def _search(client: httpx.Client, l1: int | None, l2: int | None, offset: int,
+            zoek: str = "") -> list[dict]:
+    params = {"limit": PAGE, "offset": offset}
+    if l1:
+        params["l1CategoryId"] = l1
+    if zoek:
+        params["query"] = zoek
     if l2:
         # MEERVOUD. Met "l2CategoryId" negeert de API het filter stil en krijg je de
         # hele hoofdrubriek terug (26-09-2026, zie test_leadgen_subrubriek_filter).
@@ -235,12 +256,16 @@ def discover(args) -> None:
                     continue
                 jobs += [(l1, l2, off, f"{slug}/{name}")
                          for off in range(0, min(args.depth, API_CAP), PAGE)]
+        if not args.categories:
+            jobs += [(None, None, off, f"zoek/{q}")
+                     for q in ZOEKWOORDEN for off in range(0, ZOEK_DIEPTE, PAGE)]
         print(f"{len(jobs)} verzoeken over "
               f"{len(args.categories or CATEGORIES)} rubrieken…")
 
         seen_ads = added = 0
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(_search, client, l1, l2, off): src
+            futures = {pool.submit(_search, client, l1, l2, off,
+                                   "" if l1 else src.split("/", 1)[1]): src
                        for l1, l2, off, src in jobs}
             for i, future in enumerate(as_completed(futures), 1):
                 src = futures[future]
@@ -344,10 +369,28 @@ def _profile(client: httpx.Client, sid: int) -> tuple[dict | None, bool]:
 JUNK_MAIL = re.compile(r"\.(png|jpe?g|webp|gif|svg)$|^[a-f0-9]{16,}@|sentry|example\.",
                        re.I)
 CONTACT_PATHS = ("", "/contact", "/contact/", "/pages/contact", "/contact-us",
-                 "/over-ons", "/algemene-voorwaarden")
+                 "/over-ons", "/algemene-voorwaarden", "/klantenservice",
+                 "/pages/contact-us", "/policies/contact-information",
+                 "/policies/legal-notice", "/privacy-policy")
 FREE_MAIL = {"gmail.com", "hotmail.com", "hotmail.nl", "outlook.com", "outlook.nl",
              "live.nl", "ziggo.nl", "kpnmail.nl", "home.nl", "telfort.nl",
              "yahoo.com", "icloud.com", "planet.nl", "xs4all.nl", "upcmail.nl"}
+
+
+def _cf_adres(code: str) -> str:
+    """Cloudflare verbergt adressen als hex; het eerste byte is de sleutel."""
+    b = bytes.fromhex(code)
+    return "".join(chr(c ^ b[0]) for c in b[1:])
+
+
+def _adressen(html: str) -> list[str]:
+    """E-mailadressen uit een pagina, ook verstopt (Cloudflare, "info [at] x.nl",
+    HTML-codes). 17-12-2026: leverde bij 80 van 298 sites alsnog een adres op."""
+    tekst = re.sub(r"\s*[\[(]\s*(?:at|apenstaartje)\s*[\])]\s*", "@", unescape(html))
+    verstopt = [_cf_adres(c) for c in
+                re.findall(r'data-cfemail="((?:[0-9a-f]{2}){2,})"', tekst)]
+    return [e.lower() for e in
+            verstopt + re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", tekst)]
 
 
 def _site_email(client: httpx.Client, link: str) -> tuple[str, str]:
@@ -374,9 +417,7 @@ def _site_email(client: httpx.Client, link: str) -> tuple[str, str]:
                 continue
         except Exception:  # noqa: BLE001
             continue
-        found = [e.lower() for e in
-                 re.findall(r"[\w.+-]+@[\w.-]+\.\w{2,}", page.text)
-                 if not JUNK_MAIL.search(e)]
+        found = [e for e in _adressen(page.text) if not JUNK_MAIL.search(e)]
         if found:
             # Een adres op het eigen domein is van de verkoper. Een vreemd adres
             # in de broncode is dat meestal niet: de eerste versie stuurde

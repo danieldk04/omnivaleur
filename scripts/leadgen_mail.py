@@ -166,6 +166,10 @@ PAUZE = (40, 110)             # seconden tussen twee mails, willekeurig
 # elkaar komen te staan — en het ritme verraadt een machine, niet het aantal.
 VENSTER = (7, 45), (21, 30)   # vroegste en laatste verzendtijd op een dag
 MIN_GAT = 6                   # minuten die minimaal tussen twee tijdstippen zitten
+# Lessen uit het inzichtenlog (17-12-2026): een eerste mail tussen 10:00 en 13:00
+# kreeg 13,2% antwoord tegen 5,2% vóór 10:00, en zondag deed het het slechtst.
+NIEUW_VENSTER = ("10:00", "13:00")
+ZONDAG = 6                    # date.weekday(); dan gaat er niets uit de reeks
 
 # Alleen een écht verzoek om van de lijst af te gaan. "Geen interesse" stond hier
 # ook in, en dat brak de indeling: iemand die schreef "wij gebruiken al Channable,
@@ -600,11 +604,13 @@ def _jij(lead: dict) -> dict[str, str]:
         return dict(jij="je", jij_nadruk="jij", jou="je", jouw="je",
                     ziet_jij="je ziet", zie_jij="zie je", ben_je="ben je",
                     zet_werkwoord="zet", jij_stopt="stop je", jij_wil="je wil",
+                    werk_jij="werk je", wil_jij="wil je",
                     weet_jij="weet je", mocht_jij="Mocht je", zou_jij="zou je")
     return dict(jij="jullie", jij_nadruk="jullie", jou="jullie", jouw="jullie",
                 ziet_jij="jullie zien", zie_jij="zien jullie", ben_je="zijn jullie",
                 zet_werkwoord="zetten", jij_stopt="stoppen jullie",
-                jij_wil="jullie willen", weet_jij="weten jullie",
+                jij_wil="jullie willen", werk_jij="werken jullie",
+                wil_jij="willen jullie", weet_jij="weten jullie",
                 mocht_jij="Mochten jullie", zou_jij="zouden jullie")
 
 
@@ -712,14 +718,16 @@ scheelt. Geen verplichtingen, gewoon even kijken.
 
 {ondertekening}"""
 
+# Herschreven 17-12-2026: de oude afscheidsmail kreeg 1,6% antwoord (mail 1: 10,7%).
+# De tekst die echt verstuurd wordt staat in de tab Mailteksten (rij A3 en B3).
 MAIL3 = """{aanhef},
 
-Ik ga {jou} niet langer lastigvallen, dit is mijn laatste mailtje.
+Dit is mijn laatste mailtje, met een vraag: wat houdt het tegen?
 
-{mocht_jij} ooit denken "ik ben te veel tijd kwijt aan het overzetten van mijn
-advertenties", dan {weet_jij} me te vinden: {site}. Stuur gerust een berichtje,
-ook als het alleen is om even te sparren over waar {jouw} spullen nog meer
-zouden kunnen staan.
+Komt het nu niet uit, {werk_jij} al met iets anders, of {zie_jij} het nut niet
+voor {jouw} handel? Een zin terug is genoeg, daar leer ik van.
+
+En {wil_jij} het toch eerst even zien, dan stuur ik graag dat korte filmpje.
 
 Succes met de zaak, en veel verkoop!
 
@@ -733,7 +741,7 @@ Daniel"""
 BEURTEN = [
     ("mail1", "Vraagje over {jouw} Marktplaats-aanbod", MAIL1),
     ("mail2", "Re: vraagje over {jouw} Marktplaats-aanbod", MAIL2),
-    ("mail3", "Laatste bericht", MAIL3),
+    ("mail3", "Een vraag voor ik stop", MAIL3),
 ]
 
 # ── A/B-test op de koude mailcopy ────────────────────────────────────────────
@@ -781,22 +789,12 @@ oplevert. Geen verplichtingen, gewoon even kijken.
 
 {ondertekening}"""
 
-MAIL3_B = """{aanhef},
-
-Ik ga {jou} niet langer lastigvallen, dit is mijn laatste mailtje.
-
-{mocht_jij} ooit meer kopers willen bereiken dan alleen die op Marktplaats, dan
-{weet_jij} me te vinden: {site}. Stuur gerust een berichtje, ook als het alleen
-is om te sparren over waar {jouw} spullen nog meer zouden kunnen staan.
-
-Succes met de zaak, en veel verkoop!
-
-{ondertekening}"""
+MAIL3_B = MAIL3
 
 BEURTEN_B = [
     ("mail1", "{jouw} advertenties ook op Vinted en eBay?", MAIL1_B),
     ("mail2", "Re: {jouw} advertenties ook op Vinted en eBay?", MAIL2_B),
-    ("mail3", "Laatste bericht", MAIL3_B),
+    ("mail3", "Een vraag voor ik stop", MAIL3_B),
 ]
 
 
@@ -917,8 +915,26 @@ def _beurt(lead: dict, st: dict | None) -> tuple[int, str] | None:
     return verstuurd, f"opvolgmail {verstuurd} (na {wacht} dagen)"
 
 
+def _nieuw_mag(state: dict, nu: datetime) -> bool:
+    """Mag er op dit moment een EERSTE mail uit? Vóór 10:00 niet, tussen 10:00 en
+    13:00 wel. Daarna alleen als dat venster vandaag helemaal gemist is (Mac uit,
+    GitHub sloeg de ronde over): liever 's middags mailen dan een dag niets."""
+    van, tot = NIEUW_VENSTER
+    klok = nu.strftime("%H:%M")
+    if klok < van:
+        return False
+    if klok < tot:
+        return True
+    vandaag = nu.date().isoformat()
+    return not any(v.get("beurt") == BEURTEN[0][0]
+                   and str(v.get("op", ""))[:10] == vandaag
+                   and van <= str(v.get("op", ""))[11:16] < tot
+                   for st in state.values() for v in st.get("verstuurd", []))
+
+
 def _wachtrij(state: dict, budget: int,
-              gestopt: set[str] | frozenset = frozenset()) -> list[tuple[dict, int, str]]:
+              gestopt: set[str] | frozenset = frozenset(),
+              nieuw_mag: bool = True) -> list[tuple[dict, int, str]]:
     # Opvolgmails gaan vóór nieuwe eerste mails: een gesprek dat loopt is meer
     # waard dan een gesprek dat nog moet beginnen. Maar niet ten koste van álles
     # — zie NIEUW_AANDEEL: er blijft altijd ruimte voor nieuwe leads, anders
@@ -935,6 +951,9 @@ def _wachtrij(state: dict, budget: int,
     # Grootste handelaren eerst: die hebben het meeste aan crosslisten.
     for lijst in (opvolg, nieuw):
         lijst.sort(key=lambda r: -(r[0].get("ads") or 0))
+
+    if not nieuw_mag:
+        nieuw = []
 
     gereserveerd = min(len(nieuw), int(budget * NIEUW_AANDEEL + 0.5))
     rij = opvolg[:budget - gereserveerd] + nieuw[:budget - len(opvolg[:budget - gereserveerd])]
@@ -1176,6 +1195,24 @@ def _vorm(lead: dict) -> str:
     return "jullie" if (lead.get("je_jullie") or "Je") == "Jullie" else "je"
 
 
+def _vormkeuze(lead: dict, st: dict | None = None) -> str:
+    """"je" of "jullie" voor de koude reeks, als A/B-test (17-12-2026).
+
+    'Je' kreeg 22,6% antwoord tegen 12,3% bij 'Jullie', maar dat hangt samen met
+    het type lead. Daarom krijgt de helft van de Jullie-leads, op een vaste hash,
+    'je'. Wie al gemaild is houdt zijn vorm; 'Je'-leads veranderen niet."""
+    if st:
+        if st.get("vorm"):
+            return st["vorm"]
+        if st.get("verstuurd"):
+            return _vorm(lead)
+    if _vorm(lead) == "je":
+        return "je"
+    adres = (lead.get("email") or "").strip().lower()
+    h = hashlib.sha1(("koudemail-vorm:" + adres).encode()).hexdigest()
+    return "je" if int(h[:8], 16) % 2 else "jullie"
+
+
 def _invulling(lead: dict) -> dict[str, str]:
     return {"[aanhef]": _aanhef(lead), "[openingszin]": _haakje(lead),
             "[platform]": _platformnaam(lead)}
@@ -1185,6 +1222,7 @@ def _mailtekst(lead: dict, n: int, st: dict | None = None) -> tuple[str, str]:
     """Onderwerp en tekst van mail n+1 voor deze lead, uit de tab Mailteksten.
     De tekst is al door _netjes gehaald en klaar om te versturen."""
     m, t = _sheets_module(), _teksten()
+    lead = {**lead, "je_jullie": _vormkeuze(lead, st).title()}   # ook de openingszin
     rij = t[f"{_variant(lead.get('email', ''), st, lead)}{n + 1}"]
     vorm, waarden = _vorm(lead), _invulling(lead)
     onderwerp = m.vul_in(rij[f"onderwerp_{vorm}"], waarden)
@@ -1413,6 +1451,9 @@ def _verstuur(rij: list, gebruiker: str, host: str, state: dict,
             st = state.setdefault(sleutel, {"verstuurd": [],
                                             "bedrijf": _bedrijfsnaam(lead)})
             st.setdefault("variant", _variant(sleutel, st, lead))   # bevriest op mail 1
+            st.setdefault("vorm", _vormkeuze(lead, st))
+            if _vorm(lead) == "jullie":
+                st.setdefault("vorm_test", not st["verstuurd"])      # telt mee in abtest
             st["verstuurd"].append({"beurt": BEURTEN[n][0],
                                     "op": datetime.now().isoformat(timespec="seconds")})
             st["laatste"] = datetime.now().isoformat(timespec="seconds")
@@ -4923,6 +4964,8 @@ def _dagplan(state: dict, override: int) -> dict:
         al_gedaan = sum(1 for st in state.values()
                         for v in st.get("verstuurd", []) if v["op"][:10] == vandaag)
         budget = max(0, _dagbudget(state, override) - al_gedaan)
+        if date.today().weekday() == ZONDAG and not override:
+            budget = 0
         # Stond de machine een hele dag stil, dan is dat hier te zien: het vorige
         # rooster is dan ouder dan gisteren. Dat gat gaat mee in het dagbericht,
         # want een stille storing merk je anders pas als je het je afvraagt.
@@ -5061,14 +5104,15 @@ def tick(args) -> None:
             te_doen = 0
 
     if te_doen > 0:
-        rij = _wachtrij(state, te_doen, gestopt)
+        nieuw_mag = _nieuw_mag(state, datetime.now())
+        rij = _wachtrij(state, te_doen, gestopt, nieuw_mag)
         if rij:
             print(f"{datetime.now():%d-%m %H:%M} — {len(rij)} mail(s) aan de beurt "
                   f"(rooster vandaag: {len(plan['tijden'])} stuks)")
             gedaan = _verstuur(rij, gebruiker, host, state, boek)
             plan["gedaan"] += gedaan
             _save_plan(plan)
-        else:
+        elif nieuw_mag:      # anders blijven de tijdstippen staan tot 10:00
             if klantenlijst_kapot:
                 # Dit is precies het lek dat op 9 en 10 september twee dagen op rij
                 # nul mails opleverde zonder dat het avondbericht ooit zei waarom:
@@ -5360,6 +5404,12 @@ def abtest(args) -> None:
               f"{g['beantwoord']:>6} {pct(g['beantwoord'], b):>4}"
               f"{g['aangemeld']:>6} {pct(g['aangemeld'], b):>4}"
               f"{g['betaald']:>5} {pct(g['betaald'], b):>4}")
+    print("\nAanhef-test (alleen leads die als 'jullie' zijn ingedeeld, sinds 17-12):")
+    for vorm in ("je", "jullie"):
+        rij = [s for s in state.values() if s.get("vorm_test") and s.get("vorm") == vorm]
+        antw = sum(1 for s in rij if s.get("beantwoord"))
+        print(f"  {vorm:<8}{len(rij):>6} benaderd{antw:>5} antwoord {pct(antw, len(rij)):>5}")
+
     tot = groepen["A"]["benaderd"] + groepen["B"]["benaderd"]
     print(f"\n{tot} benaderd in totaal. Geopend telt alleen mail 2 en 3 (mail 1 "
           f"draagt geen meetpixel). Antwoordpercentage is de snelste maat; "

@@ -31,6 +31,7 @@ area["ISO3166-1"="{land}"][admin_level=2]->.a;
   nwr["shop"="antiques"](area.a);
   nwr["shop"="vintage"](area.a);
   nwr["shop"="collector"](area.a);
+  nwr["second_hand"="only"]["shop"](area.a);
 );
 out tags;
 """

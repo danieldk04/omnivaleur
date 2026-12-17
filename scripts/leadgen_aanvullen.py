@@ -57,7 +57,7 @@ def main() -> None:
         _stap("scripts/leadgen_marktplaats.py", "enrich", "--site", site)
         _stap("scripts/leadgen_marktplaats.py", "crosslist", "--site", site)
         _stap("scripts/leadgen_classify_cli.py", "classify", "--only-email",
-              "--min-ads", "10", "--site", site)
+              "--min-ads", "3", "--site", site)
         _stap("scripts/leadgen_marktplaats.py", "push", "--site", site)
 
     mp = lm._db_lees("mp_leads", []) or []
