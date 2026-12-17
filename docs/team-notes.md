@@ -21576,3 +21576,6 @@ Lamp en trui "slaan nergens op". Voorbeeld aangewezen (verteller in de je-vorm, 
 
 ## 17-12-2026: blokstijl goedgekeurd en ingepland (Daniel)
 Stem A (Callum) en B (Brian) allebei goed, om en om. Ingepland 18:00 op Danieldevs: 22-12 schoonouders, 24-12 kerstavond (cadeau), 25-12 ome Henk, 26-12 gebreide trui. Lamp en trui (dialoogversies) verwijderd. Scripts: `scripts/video/poly3d/videos7.py` en `videos8.py`. Nog open: de AI-video van 20-12 staat ingepland.
+
+## 17-12-2026: platformcontrole, geen afwijking (Claude, routine)
+- Vinted (7 proefartikelen plus boek), Marktplaats en 2dehands (overige computers en software, pc speakers, netwerkkabels): geen afwijking, alleen de bekende artefacten. 2dehands is weer ingelogd (15-12 niet); daar ook de stap "frans" ok. Niets geplaatst, tabblad gesloten.
