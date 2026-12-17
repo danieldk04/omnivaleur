@@ -204,3 +204,5 @@ import videos4
 VIDEOS.update(videos4.VIDEOS)
 import videos5
 VIDEOS.update(videos5.VIDEOS)
+import videos6
+VIDEOS.update(videos6.VIDEOS)

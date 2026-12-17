@@ -20,6 +20,14 @@ Regio NL/BE voor de Nederlandse lijn, Engels (US/UK) voor de Engelse. Noteer de 
 Neem de vorm van een hook over, nooit de woorden of het verhaal van een ander. Geen verzonnen bedragen, verdiensten of klanten.
 
 ### B. De mix van 7 per week
+**Sinds 17-12-2026 (gaat voor de regels hieronder en voor onderdeel C).** Daniel keurde twee realistische video's met
+AI-beelden en AI-stem af ("heel erg AI-achtig", "beetje random"). "Het moet altijd zoveel mogelijk menselijk lijken; de
+animatievideo's zijn goed; optimaliseer voor optimale comedie." Dus:
+- Geen nieuwe video's met gegenereerde beelden of gegenereerde "mens"-voice-over. Alle 7 geanimeerd, in wisselende vormen.
+- Realistisch komt pas terug met echt door een mens gefilmde beelden en liefst een echte stem.
+- Elke geanimeerde video is een grap met een verhaal: kleine herkenbare aanleiding, elke beat erger, stilte voor de clou,
+  slot roept het begin terug. Geen tipjes of lijstjes zonder grap. De grap moet in beeld te zien zijn (lamp aan/uit,
+  de trui met drie ogen), niet alleen gezegd.
 - **3 geanimeerd** (gratis, de stijl hieronder) en **4 realistisch** (kost Modal-tegoed). Om en om, nooit twee dagen dezelfde soort
   en nooit twee keer dezelfde vorm in één week.
 - Geanimeerd: kies formats en hooks die het volgens de eigen cijfers het best doen (`trend_scores.py`), met een nieuw script.

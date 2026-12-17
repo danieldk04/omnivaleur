@@ -21559,3 +21559,6 @@ Daniel: koude mail is by far het belangrijkste kanaal; het dashboard moet daar t
 - Kleur/maat: 152 plaatsingen, alleen 2x maat leeg bij Mieneke (niet verder uitgezocht). Shopify-tweelingen: niets nieuws (Pickwick bekend).
 - Goudlief (5aae4954): accessoires in 628 nu 121 (was 137), hoogste nog m2460825436, dus geen nieuwe. Haar computer staat uit sinds 13-12: 308 afmeldingen en 300 plaatsingen wachten, waaronder 6 op Shopify verkochte artikelen die daardoor nog op Marktplaats/2dehands staan.
 - Later op de dag (Daniel: "stuur ze"): prijsvraag aan tfezza85 verstuurd via onboarding_mail.py. Antwoord aan de warme lead over het filmpje niet verstuurd (privacyplugin weigerde de opdracht), Daniel verstuurt zelf. Concept Joannine vervalt.
+
+## 17-12-2026: realistische AI-video's gestopt (Daniel)
+Daniel keurde de realistische NL-video's van 22 en 24-12 af (AI-achtig, random). Content moet zo menselijk mogelijk lijken, animaties zijn goed, maximale comedie. Vervangen door animaties lamp (22-12) en trui (24-12). Routine aangepast (EN en NL): geen gegenereerde beelden meer tot er echt gefilmd materiaal is. De oude realistische post van 20-12 ("Welke had jij meegenomen?") staat nog ingepland.

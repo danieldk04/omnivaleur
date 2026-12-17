@@ -3,6 +3,11 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## 17-12-2026: feedback Daniel op week 51
+Drie 3D-animaties goed bevonden. Twee realistische POV-video's (checken, kerstavond) afgekeurd: beeld en stem klinken AI, verhaal random.
+Vervangen door twee animaties zonder product: lamp (vijf euro, "Kun je dat bewijzen?") en trui (tante Ria koopt haar eigen trui terug).
+Les: menselijk gevoel en comedie gaan boven afwisseling in soort; de grap moet zichtbaar zijn.
+
 ## Week 51, donderdag 17-12-2026: vijf video's (19, 21, 22, 23, 24 dec, 18:00)
 Vijf en niet zeven: 18 en 20 dec waren al gevuld.
 Meting (Schedchie, 8 t/m 16 dec): kringloop (3D, 16-12) Instagram 800 weergaven, 14,6 s, overslaan 34,5%, 2 bewaard, 5 likes; YouTube 491 na een dag. ergernissen (realistisch zonder stem) YouTube 1.157, Instagram 114 met 2,8 s en 69% overslaan. maat YouTube 953, Instagram 113. TikTok via Schedchie 0 op de laatste drie. n=1 per vorm: vermoeden, geen bewijs.
