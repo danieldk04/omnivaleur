@@ -1293,7 +1293,7 @@
       "pillar": "B",
       "format": "strategy",
       "slug": "how-to-create-a-reselling-inventory-system-that-works-across-platforms",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "hoe-maak-je-een-inventarisatiesysteem-voor-verkopen-op-meerdere-platforms",
       "priority": 137
     },
@@ -2634,6 +2634,16 @@
       "action": "created",
       "url_path": "/reseller-tools/ebay-shipping-settings-for-resellers-in-europe",
       "published_at": "2026-12-16T18:35:20.323901+00:00"
+    },
+    {
+      "keyword": "how to create a reselling inventory system that works across platforms",
+      "slug": "how-to-create-a-reselling-inventory-system-that-works-across-platforms",
+      "region": "nl",
+      "pillar": "B",
+      "format": "strategy",
+      "action": "created",
+      "url_path": "/reseller-tools/how-to-create-a-reselling-inventory-system-that-works-across-platforms",
+      "published_at": "2026-12-17T14:51:00.606981+00:00"
     }
   ]
 }
