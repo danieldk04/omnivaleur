@@ -8,6 +8,8 @@ Intern verkeer filtert GA4 zelf al weg.
 """
 from __future__ import annotations
 
+from datetime import date, timedelta
+
 from backend.services import ga4
 
 PAGINA = "/mp-video"
@@ -126,6 +128,14 @@ def _rijen(groepen: dict[str, dict]) -> list[dict]:
     return sorted(uit, key=lambda r: -r["bezoekers"])
 
 
+def _elke_dag(start: str, end: str, gevonden: dict):
+    """Ook dagen zonder bezoek, anders lijkt een stille week er niet te zijn."""
+    dag, laatste = date.fromisoformat(start), date.fromisoformat(end)
+    while dag <= laatste:
+        yield dag.strftime("%Y%m%d"), gevonden.get(dag.strftime("%Y%m%d"), {})
+        dag += timedelta(days=1)
+
+
 def cijfers(nu: tuple[str, str], eerder: tuple[str, str]) -> dict:
     start, end = nu
     knoppen = _vraag(["customEvent:cta_location"], ["totalUsers"], start, end,
@@ -150,5 +160,5 @@ def cijfers(nu: tuple[str, str], eerder: tuple[str, str]) -> dict:
                             "bezoekers": int(r["totalUsers"])} for r in knoppen),
                           key=lambda r: -r["bezoekers"]),
         "per_dag": [{"dag": f"{d[:4]}-{d[4:6]}-{d[6:]}", "bezoekers": v.get("bezoekers", 0),
-                     "aangemeld": v.get("aangemeld", 0)} for d, v in sorted(dagen.items())],
+                     "aangemeld": v.get("aangemeld", 0)} for d, v in _elke_dag(start, end, dagen)],
     }

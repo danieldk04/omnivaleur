@@ -1698,11 +1698,13 @@ function toonVideo(d) {
   el('vp-trechter').innerHTML = d.trechter.map((s) => {
     const n = nu.stappen[s.sleutel] || 0;
     const breed = nu.bezoekers ? Math.min(100, 100 * n / nu.bezoekers) : 0;
+    if (!n && /^video_\d/.test(s.sleutel) && d.periode.start < d.kijkdiepte_sinds)
+      return `<div class="vp-stap"><span>${veilig(s.naam)}</span><span style="color:var(--zacht)">nog niet gemeten</span></div>`;
     return `<div class="vp-stap"><span>${veilig(s.naam)}</span><div class="voortgang"><div style="width:${breed}%"></div></div>
       <b class="num">${getal(n)}</b><span class="num">${pct(n, nu.bezoekers)}</span></div>`;
   }).join('');
   el('vp-voetnoot').textContent = d.periode.start < d.kijkdiepte_sinds
-    ? `25, 50 en 75% worden pas sinds ${d.kijkdiepte_sinds.split('-').reverse().join('-')} geteld, dus die drie staan in deze periode te laag.` : '';
+    ? `25, 50 en 75% worden pas sinds ${d.kijkdiepte_sinds.split('-').reverse().join('-')} geteld.` : '';
 
   const uitsplitsing = (id, titel, rijen) => tabel(id, [titel, 'Bezoekers', 'Video gestart', 'Uitgekeken', 'Knop geklikt', 'Account'], rijen,
     (r) => `<tr><td>${veilig(r.naam)}</td><td class="num">${getal(r.bezoekers)}</td>
