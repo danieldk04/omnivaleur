@@ -21625,3 +21625,6 @@ Daniel heeft Facebook van Omnivaleur opnieuw verbonden en wil alles daar ook op.
 - Winkel wint: wijzigt de winkel later, dan gaan eigen foto-aanpassingen in Omnivaleur voor dat artikel verloren.
 - Proef zonder schrijven: Shopify 26cf5471 11, 31d28378 39, 3eeceb51 10 gewijzigde artikelen (komen bij de eerstvolgende ronde over); overige winkels 0.
 - Niet ingehaald: bij Toon hebben 90 artikelen minder foto's dan zijn webshop (ook 40 met meer). Die vergelijking op bestandsnaam ziet ze niet, omdat een scan het oude ijkpunt al overschreef. Wacht op Daniels ja.
+- Later, na Daniels ja: bij Toon 75 artikelen (90 minus dubbeltellingen) op de webshopfoto's gezet, alle foto's via GitHub binnen (0 buiten onze opslag). Oude lijsten: ~/.omnivaleur/herstel/2026-12-17-toon-fotos-90.json.
+- Toon, lammy coat 1D: op 02-12 als verkocht geboekt nadat de Vinted-advertentie uit zijn kast was; winkel staat nog op voorraad. Niet teruggezet, eerst zijn antwoord.
+- Toon, Tabriz-tapijt: was geïmporteerd maar kreeg IMP- in plaats van zijn nummer (scan liep vóór de import); txl35 alsnog gezet.
