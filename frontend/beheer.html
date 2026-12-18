@@ -406,7 +406,6 @@ body.wk-aan main { max-width: none; padding: 0; }
 
 
 /* ── tab Proef */
-#tab-proef:not([hidden]) { display: grid; gap: 16px; }
 .pf-samen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .pf-samen > div { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 12px 16px; }
 .pf-samen b { display: block; font-size: 28px; line-height: 1.1; }
@@ -444,7 +443,6 @@ body.wk-aan main { max-width: none; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .pf-kaart, .pf-lijn, .pf-stap .bol { animation: none !important; } .pf-lijn { width: var(--breed); } }
 
 /* ── tab Live */
-#tab-live:not([hidden]) { display: grid; gap: 16px; }
 .lv-cijfers { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 .lv-cijfers > div, .lv-blok { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 14px 16px; }
 .lv-cijfers b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -487,6 +485,82 @@ body.wk-aan main { max-width: none; padding: 0; }
 .lv-groei { display: block; height: 100%; animation: lv-groei .7s ease-out; }
 @keyframes lv-groei { from { width: 0; } }
 @media (prefers-reduced-motion: reduce) { .lv-groei { animation: none; } }
+
+/* ══ Nieuwe opmaak (18-12-2026): minder tabs, meer beeld, minder tekst ══ */
+body:not(.wk-aan) {
+  --bg: #f3f5fa; --rand: #e6e9f2; --zacht: #6b7490; --blauw: #4f46e5; --tekst: #141a33;
+  background: radial-gradient(1200px 500px at 10% -10%, #e9ecff 0%, transparent 60%), var(--bg);
+}
+body:not(.wk-aan) header { background: rgba(255,255,255,.78); border-bottom: 1px solid var(--rand); padding: 10px 28px 10px; gap: 12px; }
+body:not(.wk-aan) header h1 { margin: 0; font-size: 15px; letter-spacing: -.1px; }
+body:not(.wk-aan) .stip { margin: 0; box-shadow: 0 0 0 4px rgba(4,120,87,.15); animation: stip 2.4s infinite; }
+@keyframes stip { 50% { box-shadow: 0 0 0 7px rgba(4,120,87,0); } }
+body:not(.wk-aan) .vers { margin: 0 0 0 auto; font-size: 11.5px; }
+header .knop.stil { margin: 0; padding: 5px 11px; }
+header nav { order: 5; width: auto; flex: 1 1 100%; gap: 4px; background: #eceffa; border-radius: 14px; padding: 4px; max-width: 640px; }
+header nav button { flex: 1; border: 0 !important; border-radius: 10px; padding: 8px 14px; font-size: 13.5px; transition: background .2s, color .2s, box-shadow .2s; }
+header nav button:hover { color: var(--tekst); }
+header nav button.aan { background: #fff; color: var(--blauw); box-shadow: 0 1px 3px rgba(20,26,51,.12), 0 4px 12px rgba(79,70,229,.10); }
+body.wk-aan header nav { background: transparent; padding: 0; border-radius: 0; max-width: none; }
+body.wk-aan header nav button { flex: none; border-radius: 0; border-bottom: 2px solid transparent !important; }
+body.wk-aan header nav button.aan { background: none; box-shadow: none; border-bottom-color: var(--blauw) !important; }
+main > section:not([hidden]) { animation: tab-in .35s ease both; }
+#tab-nu:not([hidden]), #tab-klanten:not([hidden]), #tab-groei:not([hidden]) { display: grid; gap: 18px; align-content: start; }
+@keyframes tab-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+main { padding: 22px 28px 60px; }
+
+/* kaarten en cijfers */
+body:not(.wk-aan) .kaart, body:not(.wk-aan) .lv-blok, body:not(.wk-aan) .breed, body:not(.wk-aan) .lv-cijfers > div, body:not(.wk-aan) .pf-samen > div {
+  border: 1px solid var(--rand); border-radius: 18px; box-shadow: 0 1px 2px rgba(20,26,51,.04), 0 8px 24px rgba(20,26,51,.04);
+}
+body:not(.wk-aan) .kaart, body:not(.wk-aan) .lv-blok { transition: transform .2s, box-shadow .2s; }
+body:not(.wk-aan) .kaart:hover, body:not(.wk-aan) .lv-blok:hover { box-shadow: 0 1px 2px rgba(20,26,51,.04), 0 14px 32px rgba(20,26,51,.08); }
+.lv-cijfers { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.lv-cijfers b, .kaart .cijfer, .pf-samen b { font-size: 34px; letter-spacing: -1.2px; font-weight: 800; }
+.lv-cijfers > div, .pf-samen > div { padding: 16px 18px; position: relative; overflow: hidden; }
+.lv-cijfers span, .pf-samen span { font-size: 12.5px; }
+.lv-geld > div { border-top: 1px solid var(--rand); color: #fff; background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%); border: 0; }
+.lv-geld > div:nth-child(2n) { background: linear-gradient(135deg, #064e3b 0%, #059669 100%); }
+.lv-geld > div:nth-child(3n) { background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%); }
+.lv-geld span { color: rgba(255,255,255,.78); }
+.lv-geld b { color: #fff; }
+.lv-geld .op, .lv-geld .af, .lv-geld .let { color: #fff; }
+.lv-podium { border-radius: 22px; box-shadow: 0 18px 40px rgba(20,26,51,.22); background: radial-gradient(800px 400px at 50% 0%, #1b2447 0%, #0b1020 70%); }
+.lv-podium canvas { height: 400px; }
+h2 { font-size: 13px; color: var(--tekst); text-transform: none; letter-spacing: -.1px; font-weight: 800; margin: 6px 0 10px; }
+.blok-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.blok-kop h2 { font-size: 17px; margin: 0; letter-spacing: -.3px; }
+.lv-blok h2 { font-size: 15px; letter-spacing: -.2px; }
+#tab-groei h2 { font-size: 17px; letter-spacing: -.3px; margin: 14px 0 12px; }
+#tab-groei .kaart .uitleg, #tab-groei .vp-kop .uitleg { display: none; }
+.staaf { background: linear-gradient(180deg, #818cf8, #4f46e5); border-radius: 6px 6px 0 0; opacity: 1; transform-origin: bottom; animation: staaf-op .7s ease-out both; }
+@keyframes staaf-op { from { transform: scaleY(0); } }
+.kolom span { font-size: 10.5px; }
+.voortgang > div, .vp-stap .voortgang > div { background: linear-gradient(90deg, #6366f1, #4f46e5); border-radius: 6px; }
+button.knop { background: var(--blauw); border-radius: 10px; transition: transform .15s, box-shadow .15s; box-shadow: 0 4px 12px rgba(79,70,229,.25); }
+button.knop:hover { transform: translateY(-1px); }
+button.stil { box-shadow: none; }
+tr:hover td { background: rgba(79,70,229,.035); }
+.merk { padding: 3px 10px; }
+.m-active { background: #d1fae5; color: #047857; } .m-trialing { background: #e0e7ff; color: #4338ca; } .m-past_due { background: #fef3c7; color: #b45309; }
+
+/* proefkaarten */
+.pf-kaart { border-radius: 18px; border-left-width: 6px; padding: 18px 20px; box-shadow: 0 8px 24px rgba(20,26,51,.05); }
+#pf-lijst { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); }
+
+/* uitklapblokken: de rest zit hierachter */
+details.uitklap { background: var(--kaart); border: 1px solid var(--rand); border-radius: 18px; box-shadow: 0 1px 2px rgba(20,26,51,.04); overflow: hidden; }
+details.uitklap > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 12px; padding: 16px 20px; font-weight: 800; font-size: 15px; letter-spacing: -.2px; transition: background .15s; user-select: none; }
+details.uitklap > summary::-webkit-details-marker { display: none; }
+details.uitklap > summary:hover { background: #f7f8fe; }
+details.uitklap > summary small { color: var(--zacht); font-weight: 500; font-size: 12.5px; }
+details.uitklap > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--zacht); border-bottom: 2px solid var(--zacht); transform: rotate(45deg) translateY(-3px); transition: transform .25s; align-self: center; }
+details.uitklap[open] > summary { border-bottom: 1px solid var(--rand); }
+details.uitklap[open] > summary::after { transform: rotate(-135deg) translateY(-3px); }
+.uitklap-in { padding: 6px 20px 22px; display: grid; gap: 14px; background: #fafbff; }
+.uitklap-in .kaart, .uitklap-in .lv-blok { box-shadow: none; }
+@media (max-width: 700px) { main { padding: 16px 14px 50px; } header { padding: 10px 14px !important; } .lv-cijfers b { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { main > section, .staaf, .stip { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -507,35 +581,32 @@ body.wk-aan main { max-width: none; padding: 0; }
   <button class="knop stil" onclick="uitloggen()">Uitloggen</button>
   <span class="vers" id="vers">laden…</span>
   <nav id="tabs">
-    <button data-tab="live">Live</button>
-    <button data-tab="week" class="aan">Week</button>
-    <button data-tab="overzicht">Overzicht</button>
-    <button data-tab="proef">Proef</button>
+    <button data-tab="nu" class="aan">Nu</button>
     <button data-tab="klanten">Klanten</button>
-    <button data-tab="video">Videopagina</button>
-    <button data-tab="website">Website</button>
-    <button data-tab="marketing">Marketing</button>
-    <button data-tab="creators">Creators</button>
+    <button data-tab="groei">Groei</button>
+    <button data-tab="week">Inzichten</button>
     <button data-tab="systeem">Werkplaats</button>
   </nav>
 </header>
 
 <main>
-  <!-- ─────────────────────────────── OVERZICHT -->
-  <!-- ─────────────────────────────── LIVE -->
-  <section id="tab-live" hidden>
+  <!-- ─────────────────────────────── NU -->
+  <section id="tab-nu" hidden>
+    <div id="attenties"></div>
     <div class="lv-cijfers lv-geld" id="lv-geld"><div>cijfers worden berekend…</div></div>
     <div class="lv-cijfers" id="lv-cijfers"><div>laden…</div></div>
+    <div class="blok-kop"><h2>Nieuwe klanten in hun proef</h2><span class="lv-klein" id="pf-voet"></span></div>
+    <div class="pf-samen" id="pf-samen"><div>laden…</div></div>
+    <div id="pf-lijst"></div>
     <div class="lv-podium">
       <div class="lv-legenda" id="lv-legenda"></div>
       <canvas id="lv-kaart" aria-label="Bewegende kaart van klussen: van klant via Omnivaleur naar platform"></canvas>
       <div class="lv-legenda" id="lv-stand"></div>
     </div>
-    <div class="lv-blok">
-      <h2>Alle klanten <span class="lv-klein" id="lv-aantal"></span></h2>
-      <div class="lv-balkje"><div id="lv-filters"></div><input id="lv-zoek" type="search" placeholder="Zoek op adres, land of product" aria-label="Zoek klant"></div>
-      <div class="lv-tabel"><table id="lv-klanten"></table></div>
-    </div>
+    <div class="lv-blok"><h2>Net gebeurd</h2><div class="lv-lijst" id="lv-feed"></div></div>
+    <details class="uitklap">
+      <summary><span>Meer cijfers</span><small>trechters, kosten, functies, herkomst</small></summary>
+      <div class="uitklap-in">
     <div class="lv-twee">
       <div class="lv-blok"><h2>Trechter van alle accounts</h2><div id="lv-trechter"></div></div>
       <div class="lv-blok"><h2>Trechter van de koude mail</h2><div id="lv-mail"></div></div>
@@ -547,22 +618,34 @@ body.wk-aan main { max-width: none; padding: 0; }
       <div class="lv-blok"><h2>Opzegredenen</h2><div id="lv-opzeg"></div></div>
       <div class="lv-blok"><h2>Kosten per maand</h2><div id="lv-kosten"></div></div>
     </div>
-    <div class="lv-twee">
-      <div class="lv-blok"><h2>Net gebeurd</h2><div class="lv-lijst" id="lv-feed"></div></div>
-      <div class="lv-blok"><h2>Nieuwe klanten (14 dagen)</h2><div class="lv-lijst" id="lv-nieuwe"></div></div>
-      <div class="lv-blok"><h2>Functies, laatste 7 dagen</h2><div id="lv-functies"></div></div>
-      <div class="lv-blok"><h2>Schermen in het dashboard, 7 dagen</h2><div id="lv-schermen"></div></div>
-    </div>
+        <div class="lv-twee">
+          <div class="lv-blok"><h2>Nieuwe klanten (14 dagen)</h2><div class="lv-lijst" id="lv-nieuwe"></div></div>
+          <div class="lv-blok"><h2>Functies, laatste 7 dagen</h2><div id="lv-functies"></div></div>
+          <div class="lv-blok"><h2>Schermen in het dashboard, 7 dagen</h2><div id="lv-schermen"></div></div>
+        </div>
+      </div>
+    </details>
   </section>
 
-  <section id="tab-proef" hidden>
-    <div class="pf-samen" id="pf-samen"><div>laden…</div></div>
-    <div id="pf-lijst"></div>
-    <p class="lv-klein" id="pf-voet"></p>
+  <!-- ─────────────────────────────── KLANTEN -->
+  <section id="tab-klanten" hidden>
+    <div class="raster" id="klanten-cijfers"></div>
+    <div class="lv-blok">
+      <h2>Alle klanten <span class="lv-klein" id="lv-aantal"></span></h2>
+      <div class="lv-balkje"><div id="lv-filters"></div><input id="lv-zoek" type="search" placeholder="Zoek op adres, land of product" aria-label="Zoek klant"></div>
+      <div class="lv-tabel"><table id="lv-klanten"></table></div>
+    </div>
+    <details class="uitklap">
+      <summary><span>Per abonnement</span><small>de oude lijst</small></summary>
+      <div class="uitklap-in">
+        <div id="klanten-categorieen"></div>
+        <div class="breed"><table id="klanten-tabel"></table></div>
+      </div>
+    </details>
   </section>
 
   <!-- ─────────────────────────────── WEEK -->
-  <section id="tab-week">
+  <section id="tab-week" hidden>
     <div class="wk">
       <aside class="wk-rail">
         <nav id="wk-nav" aria-label="Vragen die dit scherm beantwoordt"></nav>
@@ -587,9 +670,8 @@ body.wk-aan main { max-width: none; padding: 0; }
     </defs></svg>
   </section>
 
-  <section id="tab-overzicht" hidden>
-    <div id="attenties"></div>
-
+  <!-- ─────────────────────────────── GROEI -->
+  <section id="tab-groei" hidden>
     <h2>Waar het bedrijf staat</h2>
     <div class="raster" id="ov-cijfers"></div>
 
@@ -613,39 +695,9 @@ body.wk-aan main { max-width: none; padding: 0; }
 
     <h2>Van bezoeker tot klant</h2>
     <div class="raster" id="ov-trechter"></div>
-  </section>
-
-  <!-- ─────────────────────────────── KLANTEN -->
-  <section id="tab-klanten" hidden>
-    <div class="raster" id="klanten-cijfers"></div>
-    <h2>Iedereen</h2>
-    <div id="klanten-categorieen"></div>
-    <div class="breed"><table id="klanten-tabel"></table></div>
-  </section>
-
-  <!-- ─────────────────────────────── WEBSITE -->
-  <section id="tab-video" hidden>
-    <div class="vp-kop">
-      <div class="uitleg">omnivaleur.com/mp, uit Google Analytics. Bezoekers, geen klikken. Zonder intern en botverkeer.</div>
-      <div id="vp-dagen"><button data-dagen="7">7 dagen</button><button data-dagen="28" class="aan">28 dagen</button><button data-dagen="90">90 dagen</button></div>
-    </div>
-    <div id="vp-melding" class="leeg">Cijfers ophalen…</div>
-    <div id="vp-inhoud" hidden>
-      <div class="raster" id="vp-cijfers"></div>
-      <h2>Van bezoek tot account</h2>
-      <div class="kaart"><div id="vp-trechter"></div><div class="bij" id="vp-voetnoot"></div></div>
-      <h2>Waar zit het verschil</h2>
-      <div class="breed"><table id="vp-herkomst"></table></div>
-      <div class="breed" style="margin-top:14px"><table id="vp-apparaten"></table></div>
-      <h2>Verloop en knoppen</h2>
-      <div class="twee">
-        <div class="kaart"><div class="label">Bezoekers per dag</div><div class="staafjes" id="vp-grafiek"></div></div>
-        <div class="kaart"><div class="label">Welke knop wordt geklikt</div><table id="vp-knoppen"></table></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tab-website" hidden>
+    <details class="uitklap">
+      <summary><span>Website en Google</span><small>bezoekers, zoektermen, kansen</small></summary>
+      <div class="uitklap-in">
     <div class="raster" id="web-cijfers"></div>
 
     <h2>Verkeer</h2>
@@ -689,10 +741,36 @@ body.wk-aan main { max-width: none; padding: 0; }
         <div class="uitleg">De pagina waarop ze je site betreden.</div>
         <table id="web-landing"></table></div>
     </div>
-  </section>
+      </div>
+    </details>
 
-  <!-- ─────────────────────────────── MARKETING -->
-  <section id="tab-marketing" hidden>
+    <details class="uitklap">
+      <summary><span>Videopagina</span><small>omnivaleur.com/mp</small></summary>
+      <div class="uitklap-in">
+    <div class="vp-kop">
+      <div class="uitleg">omnivaleur.com/mp, uit Google Analytics. Bezoekers, geen klikken. Zonder intern en botverkeer.</div>
+      <div id="vp-dagen"><button data-dagen="7">7 dagen</button><button data-dagen="28" class="aan">28 dagen</button><button data-dagen="90">90 dagen</button></div>
+    </div>
+    <div id="vp-melding" class="leeg">Cijfers ophalen…</div>
+    <div id="vp-inhoud" hidden>
+      <div class="raster" id="vp-cijfers"></div>
+      <h2>Van bezoek tot account</h2>
+      <div class="kaart"><div id="vp-trechter"></div><div class="bij" id="vp-voetnoot"></div></div>
+      <h2>Waar zit het verschil</h2>
+      <div class="breed"><table id="vp-herkomst"></table></div>
+      <div class="breed" style="margin-top:14px"><table id="vp-apparaten"></table></div>
+      <h2>Verloop en knoppen</h2>
+      <div class="twee">
+        <div class="kaart"><div class="label">Bezoekers per dag</div><div class="staafjes" id="vp-grafiek"></div></div>
+        <div class="kaart"><div class="label">Welke knop wordt geklikt</div><table id="vp-knoppen"></table></div>
+      </div>
+    </div>
+      </div>
+    </details>
+
+    <details class="uitklap">
+      <summary><span>Mail en social</span><small>koude mail, reacties, campagnes</small></summary>
+      <div class="uitklap-in">
     <h2>Koude mail — nu</h2>
     <div class="raster" id="mail-cijfers"></div>
     <div id="mail-fouten"></div>
@@ -799,16 +877,12 @@ body.wk-aan main { max-width: none; padding: 0; }
         </div>
       </div>
     </details>
-  </section>
+      </div>
+    </details>
 
-  <!-- ─────────────────────────────── SYSTEEM -->
-  <!-- ─────────────────────────────── WERKPLAATS
-       Wat de developer doet, voor wie en waarom. Dit verving het oude tabblad
-       Systeem, dat alleen losse tellers liet zien. De mailagent en Claude Code
-       praten onderling; dit is het venster waardoor Daniel dat kan volgen
-       zonder het te hoeven vragen. De machinetellers staan onderaan. -->
-  <!-- ─────────────────────────────── CREATORS -->
-  <section id="tab-creators" hidden>
+    <details class="uitklap">
+      <summary><span>Creators en vrienden</span><small>links en doorverwijzingen</small></summary>
+      <div class="uitklap-in">
     <div class="raster" id="cr-cijfers"></div>
 
     <h2>Per creator</h2>
@@ -820,6 +894,9 @@ body.wk-aan main { max-width: none; padding: 0; }
     <h2>Klanten die klanten aanbrengen</h2>
     <p style="color:#64748b;font-size:13px;margin:-6px 0 10px">Iedere klant heeft een eigen link. Brengt hij iemand binnen die gaat betalen, dan krijgt hij 2 gratis maanden (tot 1 januari 2027) en 10 euro korting per maand zolang die vriend betaalt, en die ander betaalt zijn eerste maand voor de helft. Het tegoed zie je terug op de factuur van de klant.</p>
     <div class="raster" id="cr-gebruikers"></div>
+      </div>
+    </details>
+
   </section>
 
   <section id="tab-systeem" hidden>
@@ -1777,7 +1854,7 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   const knop = e.target.closest('button[data-tab]');
   if (!knop) return;
   for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('aan', b === knop);
-  for (const s of document.querySelectorAll('main section')) s.hidden = s.id !== 'tab-' + knop.dataset.tab;
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 'tab-' + knop.dataset.tab;
   localStorage.setItem('ov_beheer_tab', knop.dataset.tab);
   history.replaceState(null, '', '#' + knop.dataset.tab);
   document.body.classList.toggle('wk-aan', knop.dataset.tab === 'week');
@@ -1788,7 +1865,9 @@ document.getElementById('tabs').addEventListener('click', (e) => {
 function start() {
   el('inlog').style.display = 'none';
   el('scherm').style.display = 'block';
-  const bewaard = location.hash.slice(1) || localStorage.getItem('ov_beheer_tab') || 'week';
+  const OUD = { live: 'nu', proef: 'nu', overzicht: 'groei', website: 'groei', video: 'groei', marketing: 'groei', creators: 'groei' };
+  let bewaard = location.hash.slice(1) || localStorage.getItem('ov_beheer_tab') || 'nu';
+  bewaard = OUD[bewaard] || bewaard;
   if (bewaard) {
     const knop = document.querySelector(`#tabs button[data-tab="${bewaard}"]`);
     if (knop) knop.click();
@@ -1820,7 +1899,7 @@ let WEBSITE = null, LV_FILTER = 'Alle', LV_ZOEK = '', LV_SORT = ['klussen', -1],
 let LV = null, LV_GEZIEN = null, LV_WACHT = [], LV_DEEL = [], LV_HERHAAL = 0, LV_VOLGENDE = 0, LV_LOOPT = false;
 const lvActie = (a) => LV_ACTIE[a] || ['#94a3b8', a, 'op'];
 const lvPlat = (p) => ({ marktplaats: 'Marktplaats', '2dehands': '2dehands', vinted: 'Vinted', ebay: 'eBay', shopify: 'Shopify', woocommerce: 'WooCommerce', facebook: 'Facebook' }[p] || p || '?');
-const lvAan = () => !document.hidden && !el('tab-live').hidden;
+const lvAan = () => !document.hidden && !el('tab-nu').hidden;
 
 async function haalLive() {
   try {
@@ -1975,7 +2054,7 @@ function lvTeken(t) {
 }
 setInterval(() => { if (lvAan() && TOKEN) haalLive(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (lvAan() && TOKEN) haalLive(); });
-document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.closest('button[data-tab="live"]')) haalLive(); });
+document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.closest('button[data-tab="nu"]')) haalLive(); });
 
 // ═════════════════════════════ WEEK: stuurhut ═════════════════════════════
 let WEEK = null, WEEK_OP = 0, NU = null, NU_OP = 0, WEEK_FILTER = 'Betalend', WEEK_ZOEK = '', PANEEL_TAB = 'kort', PANEEL_VORIG = null;
@@ -2369,7 +2448,7 @@ function toonProef(d) {
   el('pf-voet').textContent = 'Bijgewerkt ' + pfDatum(d.bijgewerkt) + (d.hulp_gelezen ? '' : ' · de lijst met geboden hulp was niet leesbaar');
 }
 async function haalProef() { try { toonProef(await vraag('/api/beheer/proef')); } catch (e) { el('pf-samen').innerHTML = '<div>Niet geladen: ' + veilig(e.message) + '</div>'; } }
-document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.closest('button[data-tab="proef"]')) haalProef(); });
+document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.closest('button[data-tab="nu"]')) haalProef(); });
 
 el('in-wachtwoord').addEventListener('keydown', (e) => { if (e.key === 'Enter') inloggen(); });
 
