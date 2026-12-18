@@ -25,7 +25,7 @@ def _rijen(listed_at):
     listings = [
         {"id": "l1", "item_id": "i1", "platform": "vinted", "status": "active",
          "platform_listing_id": "111", "listed_at": listed_at},
-        {"id": "l2", "item_id": "i1", "platform": "shopify", "status": "active",
+        {"id": "l2", "item_id": "i1", "platform": "marktplaats", "status": "active",
          "platform_listing_id": "s1"},
     ]
     return items, listings

@@ -189,3 +189,21 @@ def test_gesloten_op_vinted_blijft_gewoon_een_verkoop():
     assert afgemeld == [("i1", "vinted")], (
         "Vinted's eigen 'gesloten'-vlag is het harde signaal en moet gewoon "
         f"blijven afmelden, maar kreeg: {afgemeld}")
+
+
+def test_weg_van_vinted_terwijl_de_webshop_op_voorraad_staat_is_geen_verkoop():
+    """Toon, 18-12-2026: Vinted haalt bontjassen zelf weg; de jas stond nog in zijn webshop."""
+    items = [{"id": "i1", "user_id": "u1", "sku": None, "title": "Lammy coat"}]
+    listings = [
+        {"id": "l1", "item_id": "i1", "platform": "vinted", "status": "active",
+         "platform_listing_id": "111"},
+        {"id": "l2", "item_id": "i1", "platform": "marktplaats", "status": "active",
+         "platform_listing_id": "m1"},
+        {"id": "l3", "item_id": "i1", "platform": "woocommerce", "status": "active",
+         "platform_listing_id": "w1"},
+    ]
+    afgemeld = _draai(_DB(items, listings), [{"platform_listing_id": "999",
+                                              "title": "Iets anders", "is_closed": False}])
+    assert afgemeld == []
+    assert listings[0]["status"] == "delisted", "geen vraag: alleen de Vinted-rij naar het archief"
+    assert listings[1]["status"] == "active" and listings[2]["status"] == "active"

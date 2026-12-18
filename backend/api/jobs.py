@@ -5413,6 +5413,24 @@ async def _reconcile_vinted_sales(db, job, scraped: list[dict], scan_meta: dict 
         # deden en archiveren.
         logger.warning("Vinted reconcile: kon 'staat elders nog te koop' niet bepalen: %s", e)
 
+    # VINTED HAALT ADVERTENTIES ZELF WEG, EN DAT IS GEEN VERKOOP (18-12-2026, Toon).
+    # Vinted verwijdert bontartikelen vaker zonder melding. Toons lammy coat (1D)
+    # verdween zo uit zijn kast, werd als verkocht geboekt en ging van Marktplaats,
+    # 2dehands en eBay af, terwijl hij gewoon in zijn webshop op voorraad stond.
+    # Staat het artikel nog in de eigen webshop op voorraad, dan is het niet
+    # verkocht: de webshop trekt een verkoop meteen af. Dan geen vraag en geen
+    # verkoop, alleen de Vinted-rij naar het archief; de andere kanalen blijven.
+    webshop_op_voorraad: set[str] = set()
+    try:
+        for r in (await naast_de_lus(lambda: fetch_all_in(
+                lambda: db.table("listings").select("item_id")
+                .in_("platform", ["woocommerce", "shopify"])
+                .eq("status", "active"),
+                "item_id", item_ids))):
+            webshop_op_voorraad.add(r["item_id"])
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Vinted reconcile: kon 'webshop op voorraad' niet bepalen: %s", e)
+
     active = await naast_de_lus(lambda: fetch_all_in(
         lambda: db.table("listings")
         .select("id,item_id,platform_listing_id,listed_at,created_at")
@@ -5529,7 +5547,8 @@ async def _reconcile_vinted_sales(db, job, scraped: list[dict], scan_meta: dict 
     mag_vragen = (not job.get("user_id")) or await naast_de_lus(
         lambda: verkoopvraag_aan(job["user_id"]))
     for l in verdwenen:
-        vraag = mag_vragen and l["item_id"] in elders_levend
+        vraag = (mag_vragen and l["item_id"] in elders_levend
+                 and l["item_id"] not in webshop_op_voorraad)
         velden = ({"status": "sold_unconfirmed",
                    "error_message": VERDENKING_REDENEN["vinted_weg"],
                    "last_checked": datetime.now(timezone.utc).isoformat()}
