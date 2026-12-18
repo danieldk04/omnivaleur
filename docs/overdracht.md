@@ -881,3 +881,6 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Kosten staan als vaste lijst in `backend/services/live_beeld.py` (`KOSTEN`, `KOSTEN_PEILDATUM`); wie de kostensheet bijwerkt, werkt die ook bij.
 - "Eerste plaatsing" = ooit een geslaagde create-baan; ingelezen advertenties tellen niet.
 - Bernice (aangemeld 17-12, 404 artikelen, niets geplaatst) kreeg via `onboarding_mail.py` het bericht voor de eerste plaatsing. Niet nog eens mailen voor 19-12.
+
+## 18-12: klantronde
+- Geen klantmail verstuurd; niets in de mailbox vroeg erom. Open uit de ronde: advertentievorm-fout Marktplaats (21x, 1 klant), `/api/imports/summary` statement timeout, boekensteunen in rubriek 1387 (klant a88de325). Zie team-notes 18-12.

@@ -21628,3 +21628,8 @@ Daniel heeft Facebook van Omnivaleur opnieuw verbonden en wil alles daar ook op.
 - Later, na Daniels ja: bij Toon 75 artikelen (90 minus dubbeltellingen) op de webshopfoto's gezet, alle foto's via GitHub binnen (0 buiten onze opslag). Oude lijsten: ~/.omnivaleur/herstel/2026-12-17-toon-fotos-90.json.
 - Toon, lammy coat 1D: op 02-12 als verkocht geboekt nadat de Vinted-advertentie uit zijn kast was; winkel staat nog op voorraad. Niet teruggezet, eerst zijn antwoord.
 - Toon, Tabriz-tapijt: was geïmporteerd maar kreeg IMP- in plaats van zijn nummer (scan liep vóór de import); txl35 alsnog gezet.
+
+## 18-12-2026: Dagelijkse klantfouten (klantronde, Claude)
+- Mail: geen klantvraag die een antwoord nodig had. Papa's Plectrums (Egbert) legde zelf uit en past de prijs in Admarkt aan; leeg blijven van "Nog niet op 2dehands" op 16-12 na meerdere keren proberen is niet verklaard (mechanisme onbekend), dus geen mail. Nee's: vintamersfoort, Soul Stores (geen webshop). Sasja (totindepuntjes) vroeg van de lijst af te gaan: affiliate-draad, niet aangeraakt. Rest spam.
+- 2b: geen verdachte kleur of maat (139 plaatsingen, 6 klanten). 2c: marktplaats nagekeken, a88de325 toont prijs 'SEE_DESCRIPTION' (prijs in tekst) en 7 boekensteunen in 1387 in plaats van 1500: nog niet bewezen of dat onze fout is. Niet gerepareerd.
+- Open foutsoorten: Marktplaats create "geen advertentievorm gekozen" (21x, 1 klant), Vinted scan niet ingelogd (klant-eigen), Vinted delete-knop (2x), 2dehands overzicht leeg (2x), 500 op /api/imports/summary (statement timeout, 2x). Niets gerepareerd.
