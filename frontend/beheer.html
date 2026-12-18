@@ -404,6 +404,45 @@ body.wk-aan main { max-width: none; padding: 0; }
   #wk-tip { white-space: normal; max-width: 70vw; }
 }
 
+
+/* ── tab Proef */
+#tab-proef:not([hidden]) { display: grid; gap: 16px; }
+.pf-samen { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.pf-samen > div { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 12px 16px; }
+.pf-samen b { display: block; font-size: 28px; line-height: 1.1; }
+.pf-samen span { color: var(--zacht); font-size: 13px; }
+.pf-kaart { background: var(--kaart); border: 1px solid var(--rand); border-radius: 16px; padding: 16px 18px;
+            border-left: 5px solid var(--groen); animation: pf-in .5s ease both; }
+.pf-kaart.letop { border-left-color: #f59e0b; } .pf-kaart.vast { border-left-color: var(--rood); }
+@keyframes pf-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pf-kop { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pf-kop b { font-size: 15px; } .pf-kop .lv-klein { margin-left: auto; }
+.pf-stand { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .4px; }
+.pf-stand.loopt { background: rgba(52,211,153,.18); color: var(--groen); }
+.pf-stand.letop { background: rgba(251,191,36,.2); color: var(--geel); }
+.pf-stand.vast { background: rgba(220,38,38,.14); color: var(--rood); }
+.pf-pad { display: grid; grid-template-columns: repeat(4, 1fr); margin: 18px 0 8px; position: relative; }
+.pf-pad::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 11px; height: 4px; background: var(--rand); border-radius: 2px; }
+.pf-lijn { position: absolute; left: 12.5%; top: 11px; height: 4px; background: var(--groen); border-radius: 2px;
+           width: 0; animation: pf-lijn 1.4s .2s ease-out forwards; }
+@keyframes pf-lijn { to { width: var(--breed); } }
+.pf-stap { text-align: center; position: relative; font-size: 12px; color: var(--zacht); }
+.pf-stap .bol { width: 26px; height: 26px; border-radius: 50%; margin: 0 auto 5px; background: var(--rand); color: #fff;
+                display: grid; place-items: center; font-weight: 800; font-size: 13px; position: relative; z-index: 1; }
+.pf-stap.ok .bol { background: var(--groen); animation: pf-pop .5s calc(.3s + var(--i) * .3s) both; }
+.pf-stap.hier .bol { background: #fff; border: 3px solid var(--rood); color: var(--rood); animation: pf-puls 1.6s infinite; }
+.pf-stap.hier.letop .bol { border-color: #f59e0b; color: var(--geel); }
+@keyframes pf-pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes pf-puls { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.45); } 70% { box-shadow: 0 0 0 11px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
+.pf-stap small { display: block; color: var(--zacht); font-size: 11px; }
+.pf-kolommen { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+.pf-kolommen h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--zacht); margin: 0 0 6px; }
+.pf-bl, .pf-hulp { font-size: 13px; padding: 6px 0 6px 12px; border-left: 3px solid var(--rand); margin-bottom: 6px; }
+.pf-bl.rood { border-left-color: var(--rood); } .pf-bl.geel { border-left-color: #f59e0b; }
+.pf-hulp { border-left-color: var(--blauw); } .pf-hulp time { display: block; color: var(--zacht); font-size: 11.5px; }
+.pf-goed { color: var(--groen); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .pf-kaart, .pf-lijn, .pf-stap .bol { animation: none !important; } .pf-lijn { width: var(--breed); } }
+
 /* ── tab Live */
 #tab-live:not([hidden]) { display: grid; gap: 16px; }
 .lv-cijfers { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
@@ -471,6 +510,7 @@ body.wk-aan main { max-width: none; padding: 0; }
     <button data-tab="live">Live</button>
     <button data-tab="week" class="aan">Week</button>
     <button data-tab="overzicht">Overzicht</button>
+    <button data-tab="proef">Proef</button>
     <button data-tab="klanten">Klanten</button>
     <button data-tab="video">Videopagina</button>
     <button data-tab="website">Website</button>
@@ -513,6 +553,12 @@ body.wk-aan main { max-width: none; padding: 0; }
       <div class="lv-blok"><h2>Functies, laatste 7 dagen</h2><div id="lv-functies"></div></div>
       <div class="lv-blok"><h2>Schermen in het dashboard, 7 dagen</h2><div id="lv-schermen"></div></div>
     </div>
+  </section>
+
+  <section id="tab-proef" hidden>
+    <div class="pf-samen" id="pf-samen"><div>laden…</div></div>
+    <div id="pf-lijst"></div>
+    <p class="lv-klein" id="pf-voet"></p>
   </section>
 
   <!-- ─────────────────────────────── WEEK -->
@@ -1747,7 +1793,7 @@ function start() {
     const knop = document.querySelector(`#tabs button[data-tab="${bewaard}"]`);
     if (knop) knop.click();
   }
-  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators(); haalVideo();
+  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators(); haalVideo(); haalProef();
   // Elke minuut de snelle cijfers, elk kwartier de Google-cijfers. Die laatste
   // hebben server-side toch tien minuten cache en dagquota.
   setInterval(haalKern, 60000);
@@ -1759,6 +1805,7 @@ function start() {
   // Twintig seconden is vaak genoeg om een sessie te zien starten en stoppen,
   // en licht genoeg om de hele dag open te kunnen staan.
   setInterval(haalWerkplaats, 20000);
+  setInterval(() => { if (!document.hidden) haalProef(); }, 120000);
   setInterval(haalGroei, 300000);
   setInterval(haalHistorie, 300000);
   setInterval(haalWebsite, 900000);
@@ -2294,6 +2341,35 @@ document.addEventListener('mouseout', (e) => { if (e.target.closest('[data-tip]'
 document.addEventListener('focusin', (e) => { const x = e.target.closest && e.target.closest('[data-tip]'); if (x) { const r = x.getBoundingClientRect(); tip().textContent = x.dataset.tip; tip().style.opacity = 1; tip().style.left = r.left + 'px'; tip().style.top = (r.top - 34) + 'px'; } });
 document.addEventListener('focusout', () => { tip().style.opacity = 0; });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN) { haalNu(); haalWeek(); } });
+
+// ═════════════════════════════ PROEF ═════════════════════════════
+function pfDuur(iso) {
+  if (!iso) return '';
+  const u = (Date.now() - new Date(iso).getTime()) / 36e5;
+  return u < 1 ? 'zojuist' : u < 48 ? Math.round(u) + ' uur geleden' : Math.round(u / 24) + ' dagen geleden';
+}
+function pfDatum(iso) { return iso ? new Date(iso).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''; }
+function toonProef(d) {
+  const k = d.klanten || [];
+  const aantal = (st) => k.filter(x => x.stand === st).length;
+  el('pf-samen').innerHTML = [[k.length, 'nieuwe klanten, 14 dagen'], [aantal('loopt'), 'lopen goed'], [aantal('let op'), 'let op'], [aantal('vast'), 'zitten vast'],
+    [k.filter(x => x.geplaatst).length, 'hebben geplaatst']].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+  el('pf-lijst').innerHTML = k.map((x, n) => {
+    const eerste = x.stappen.findIndex(s => !s.klaar);
+    const klaar = x.stappen.filter(s => s.klaar).length;
+    const klas = x.stand === 'vast' ? 'vast' : x.stand === 'let op' ? 'letop' : '';
+    const pad = x.stappen.map((s, i) => `<div class="pf-stap ${s.klaar ? 'ok' : ''} ${i === eerste ? 'hier ' + klas : ''}" style="--i:${i}"><div class="bol">${s.klaar ? '✓' : i === eerste ? '!' : ''}</div>${veilig(s.naam)}<small>${s.klaar ? veilig(pfDuur(s.op)) + (s.info && s.naam === 'Artikelen' ? ' · ' + veilig(s.info) : '') : i === eerste ? 'hier staat hij' : ''}</small></div>`).join('');
+    const bl = x.blokkades.length ? x.blokkades.map(b => `<div class="pf-bl ${b.niveau}">${veilig(b.tekst)}</div>`).join('') : '<div class="pf-goed">Geen obstakels gemeten.</div>';
+    const hulp = x.hulp.length ? x.hulp.map(h => `<div class="pf-hulp">${veilig(h.tekst)}<time>${h.soort === 'mail' ? 'Mail' : 'Ronde' + (h.rondes ? ' ' + h.rondes : '')} · ${veilig(pfDatum(h.op))}</time></div>`).join('') : '<div class="lv-klein">Nog niets gedaan of verstuurd.</div>';
+    const proef = x.abonnement === 'trialing' && x.proef_dagen_over != null ? `proef nog ${Math.max(x.proef_dagen_over, 0)} dgn${x.kaart ? '' : ', geen betaalmethode'}` : x.abonnement;
+    return `<div class="pf-kaart ${klas}" style="animation-delay:${n * 0.08}s"><div class="pf-kop"><b>${veilig(x.email || x.user_id.slice(0, 8))}</b><span class="pf-stand ${klas || 'loopt'}">${veilig(x.stand)}</span><span class="lv-klein">aangemeld ${veilig(pfDuur(x.aangemeld))} · ${veilig(proef)} · ${x.artikelen} artikelen · ${x.geplaatst} geplaatst</span></div>
+      <div class="pf-pad"><div class="pf-lijn" style="--breed:${klaar <= 1 ? 0 : (klaar - 1) / 4 * 100}%"></div>${pad}</div>
+      <div class="pf-kolommen"><div><h3>Waar loopt hij tegenaan</h3>${bl}</div><div><h3>Wat er voor hem gedaan is</h3>${hulp}</div></div></div>`;
+  }).join('') || '<div class="lv-blok lv-klein">Geen nieuwe klanten in de laatste 14 dagen.</div>';
+  el('pf-voet').textContent = 'Bijgewerkt ' + pfDatum(d.bijgewerkt) + (d.hulp_gelezen ? '' : ' · de lijst met geboden hulp was niet leesbaar');
+}
+async function haalProef() { try { toonProef(await vraag('/api/beheer/proef')); } catch (e) { el('pf-samen').innerHTML = '<div>Niet geladen: ' + veilig(e.message) + '</div>'; } }
+document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.closest('button[data-tab="proef"]')) haalProef(); });
 
 el('in-wachtwoord').addEventListener('keydown', (e) => { if (e.key === 'Enter') inloggen(); });
 

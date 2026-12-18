@@ -995,6 +995,140 @@ def week_nu(user=Depends(get_current_user_full)):
     return _in_cache("week_nu", uit)
 
 
+
+# ---------------------------------------------------------------------------
+# Proef: nieuwe klanten in hun eerste weken (tab Proef). Per klant de stappen met
+# tijdstip, waar hij tegenaan loopt in gewone taal, en wat Claude/Daniel deden
+# (onboarding_klanten en onboarding_mails in leadgen_opslag, gevuld door de rondes).
+# ---------------------------------------------------------------------------
+_STAPNAMEN = ["Aangemeld", "Extensie", "Artikelen", "Eerste plaatsing"]
+
+
+def _fout_in_mensentaal(tekst: str) -> str:
+    t = (tekst or "").lower()
+    if "meer dan 3 dagen" in t or "stond te wachten" in t:
+        return "Computer met de extensie stond uit: plaatsopdrachten bleven liggen"
+    if "no price field" in t or "asking price" in t:
+        return "Marktplaats-advertentie heeft geen vraagprijs, dus niets te verversen"
+    if "not logged in" in t or "niet ingelogd" in t or "login" in t:
+        return "Niet ingelogd op het kanaal in Chrome"
+    if "left empty on the form" in t:
+        m = re.search(r"empty on the form: (\w+)", tekst or "")
+        w = re.search(r'"([^"]{1,40})" staat niet in de lijst', tekst or "")
+        return (f"Kanaal weigert veld {m.group(1) if m else '?'}: waarde \"{w.group(1)}\" staat niet in zijn lijst" if w
+                else f"Kanaalformulier: veld {m.group(1) if m else '?'} bleef leeg")
+    if "member id" in t and "vinted" in t:
+        return "Vinted: niet ingelogd of lidnummer niet te vinden op de pagina"
+    if "frame with id" in t:
+        return "Pagina in Chrome sloot tijdens het werk (extensie probeert opnieuw)"
+    if "photo" in t and "download" in t:
+        return "Foto's konden niet gedownload worden"
+    return (tekst or "onbekende fout").strip()[:140]
+
+
+def _proef_klant(db, uid: str, acc: dict, nu: datetime, staat: dict, mails: list) -> dict:
+    sinds = acc.get("aangemeld")
+    abo = (execute_with_retry(db.table("subscriptions").select("status,trial_ends_at,stripe_subscription_id")
+           .eq("user_id", uid).limit(1)).data or [{}])[0]
+    hart = (execute_with_retry(db.table("extension_heartbeat").select("last_seen,ext_version")
+            .eq("user_id", uid).limit(1)).data or [{}])[0]
+    items = execute_with_retry(db.table("items").select("id,price,created_at").eq("user_id", uid).limit(2000)).data or []
+    jobs = execute_with_retry(db.table("jobs").select("id,platform,action,status,created_at,done_at")
+                              .eq("user_id", uid).gte("created_at", sinds or _iso(14)).limit(500)).data or []
+    laatste = _tijd(hart.get("last_seen"))
+    eerste_item = min((_tijd(i["created_at"]) for i in items if i.get("created_at")), default=None)
+    gelukt = sorted((_tijd(j.get("done_at")) for j in jobs
+                     if j["action"] == "create" and j["status"] == "done" and j.get("done_at")), key=lambda x: x)
+    gelukt = [g for g in gelukt if g]
+    stappen = [
+        {"naam": "Aangemeld", "klaar": True, "op": sinds.isoformat() if sinds else None},
+        {"naam": "Extensie", "klaar": bool(laatste), "op": laatste.isoformat() if laatste else None,
+         "info": hart.get("ext_version")},
+        {"naam": "Artikelen", "klaar": bool(items), "op": eerste_item.isoformat() if eerste_item else None,
+         "info": f"{len(items)}"},
+        {"naam": "Eerste plaatsing", "klaar": bool(gelukt), "op": gelukt[0].isoformat() if gelukt else None},
+    ]
+    fouten: dict[str, int] = {}
+    for j in jobs:
+        if j["status"] == "error":
+            r = (execute_with_retry(db.table("jobs").select("fout:result->>error").eq("id", j["id"])).data or [{}])[0]
+            m = _fout_in_mensentaal(r.get("fout"))
+            fouten[m] = fouten.get(m, 0) + 1
+    blokkades = []
+    uren = (nu - sinds).total_seconds() / 3600 if sinds else 0
+    if not laatste:
+        blokkades.append({"niveau": "rood", "tekst": "Extensie nog nooit gemeld: zonder extensie wordt er niets geplaatst"})
+    elif (nu - laatste) > timedelta(days=2):
+        blokkades.append({"niveau": "geel", "tekst": f"Computer met extensie al {int((nu - laatste).total_seconds() // 86400)} dagen uit"})
+    if laatste and not items:
+        blokkades.append({"niveau": "rood", "tekst": "Extensie draait maar er zijn nog geen artikelen ingelezen"})
+    if items and not gelukt and jobs:
+        blokkades.append({"niveau": "geel", "tekst": "Plaatsopdrachten gestart, nog geen enkele geslaagd"})
+    zonder_prijs = sum(1 for i in items if not i.get("price"))
+    if zonder_prijs:
+        blokkades.append({"niveau": "geel", "tekst": f"{zonder_prijs} artikelen zonder prijs: alleen de klant weet die"})
+    for m, n in fouten.items():
+        blokkades.append({"niveau": "geel", "tekst": f"{m} ({n}x)"})
+    if not items and uren > 36:
+        blokkades.append({"niveau": "rood", "tekst": f"{int(uren)} uur na aanmelding nog niets ingelezen"})
+
+    rood = any(b["niveau"] == "rood" for b in blokkades)
+    stand = "vast" if rood else ("let op" if blokkades else "loopt")
+    if all(s["klaar"] for s in stappen) and not blokkades:
+        stand = "loopt"
+
+    hulp = []
+    st = staat.get(uid) or {}
+    for m in mails:
+        if m.get("user_id") == uid and not m.get("test"):
+            hulp.append({"op": m.get("op"), "soort": "mail", "tekst": f"Daniel mailde: \"{m.get('onderwerp', '')}\""})
+    if st.get("samenvatting"):
+        hulp.append({"op": st.get("laatst"), "soort": "ronde",
+                     "tekst": st["samenvatting"], "rondes": st.get("rondes")})
+    hulp.sort(key=lambda h: h.get("op") or "")
+
+    proef_tot = _tijd(abo.get("trial_ends_at"))
+    return {
+        "user_id": uid, "email": acc.get("email"), "aangemeld": sinds.isoformat() if sinds else None,
+        "uren_geleden": int(uren), "stand": stand, "stappen": stappen,
+        "abonnement": abo.get("status") or "geen", "kaart": bool(abo.get("stripe_subscription_id")),
+        "proef_dagen_over": (proef_tot - nu).days if proef_tot else None,
+        "artikelen": len(items), "geplaatst": len(gelukt),
+        "blokkades": blokkades, "hulp": hulp,
+    }
+
+
+@router.get("/proef")
+def proef(dagen: int = 14, user=Depends(get_current_user_full)):
+    """Nieuwe klanten van de laatste `dagen` dagen: stappen, blokkades en geboden hulp."""
+    _eigenaar(user)
+    klaar = _uit_cache("proef", 60)
+    if klaar:
+        return klaar
+    nu = _nu()
+    grens = nu - timedelta(days=max(1, min(dagen, 30)))
+    adressen = _adressen()
+    kandidaten = []
+    for uid, a in adressen.items():
+        t = _tijd(a.get("aangemeld"))
+        em = (a.get("email") or "").lower()
+        if t and t >= grens and not em.endswith(("@omnivaleur.com", "@omnivaleur.nl", "@revaleur.com")):
+            kandidaten.append((uid, {**a, "aangemeld": t}))
+    kandidaten.sort(key=lambda x: x[1]["aangemeld"], reverse=True)
+    staat = _leadgen_lezen("onboarding_klanten") or {}
+    mails = _leadgen_lezen("onboarding_mails") or []
+    db = get_db()
+    klanten = []
+    for uid, a in kandidaten[:20]:
+        try:
+            klanten.append(_proef_klant(db, uid, a, nu, staat if isinstance(staat, dict) else {},
+                                        mails if isinstance(mails, list) else []))
+        except Exception as e:  # noqa: BLE001
+            logger.warning("proef: %s: %s", uid, e)
+    return _in_cache("proef", {"bijgewerkt": nu.isoformat(), "klanten": klanten,
+                               "hulp_gelezen": isinstance(staat, dict) and bool(staat)})
+
+
 @router.get("/live")
 def live(user=Depends(get_current_user_full)):
     """Wat er nu in het dashboard gebeurt (tab Live). 10 seconden cache."""
