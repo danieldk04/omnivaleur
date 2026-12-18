@@ -42,7 +42,7 @@ meld dan als actiepunt voor Daniel [NU, 2 min]: "Exporteer het bunq-afschrift to
 ga door met de bedragen van de diensten zelf. Loop per dienst in de sheet na of de bedragen kloppen met bunq
 (Anthropic, ElevenLabs, CapCut, Google One, Supabase, Railway, Google Cloud) en zoek nieuwe terugkerende posten
 die nog niet in de sheet staan (zelfde naam in minstens twee maanden). Posten van Revaleur (Metricool, Shopify,
-Whop Fyndit) horen niet in deze sheet. Daniel bepaalt bij een onbekende post of hij bij Omnivaleur, Revaleur of privé hoort: vraag, raad niet.
+Whop Fyndit) horen niet in deze sheet (wel op tab Revaleur). Klus-inkomsten (zie onder) horen op tab Klussen. Daniel bepaalt bij een onbekende post of hij bij Omnivaleur, Revaleur of privé hoort: vraag, raad niet.
 Deze routine draait om 09:00. De maandcheck en kwartaalcheck van de doelen draaien om 14:00 en lezen deze sheet; zorg dat de totaalrijen dus klaar zijn voor 14:00.
 
 ## Altijd bijwerken, ook buiten de maandronde (Daniel, 01-11-2026)
@@ -70,3 +70,9 @@ Anthropic-tegoed loopt achter op het verbruik: een bijlading van USD 24,20 betaa
 ## Samengevoegd met de doelencheck (Daniel, 01-11-2026)
 
 Kosten en doelen zijn één routine: de geplande taak `omnivaleur-kosten-bijhouden` (1e van de maand, 09:00) doet eerst deze opdracht en daarna de skill `kwartaalcheck` (kwartaalmodus in jan/apr/jul/okt, anders maandmodus). De taken `kwartaalcheck-doelen-2027` en `maandcheck-doelen-2027` staan uit. De doelen staan nu als tabs "Doelen meetlog" en "Uitgangspunten" in deze sheet; de oude losse sheet "Doelen meetlog" is weg. Het eerste tabblad is "Overzicht" (alleen formules, nooit in schrijven); gebruik bij lezen en schrijven altijd de tabnaam, bijvoorbeeld Omnivaleur!F27. Formules in deze sheet gebruiken puntkomma's. Schrijf in tab "Doelen meetlog" alleen kolom B, C en D van de rij van de maand; de rest rekent mee.
+
+## Klussen (Daniel, 18-12-2026)
+
+Naast de eigen ondernemingen doet Daniel losse klus-dagen (nu voor een vaste opdrachtgever, bron in bunq: THE YOUNGONES BV). Dit is geen onderneming die hij opbouwt, dus het staat gescheiden: tab "Klussen" (instellingen B5 tot B8 met het maanddoel, maandrijen 11 tot 24 van 2026-11 tot 2027-12, totalen C26 tot C29) en een eigen blok onder aan "Overzicht" (rij 23 tot 29). Klussen tellen NIET mee in "Doelen meetlog" of de mijlpalen.
+
+Elke maand, bij de bunq-stap: tel de positieve betalingen van die opdrachtgever in de afgelopen volle maand op en schrijf het bedrag in tab Klussen, kolom C van die maand (korte opmerking in E). Nooit in kolom D of de totaalrijen schrijven (formules). Nieuwe opdrachtgever: nieuwe rij met eigen Bron, na overleg met Daniel. Bunq-export ouder dan 35 dagen: verzin geen bedrag. Meld in het rapport het klussenbedrag naast het doel (ONDER, IN DOEL of BOVEN) en houd bedragen buiten git en team-notes.
