@@ -21637,3 +21637,8 @@ Daniel heeft Facebook van Omnivaleur opnieuw verbonden en wil alles daar ook op.
 ## 18-12-2026: Leadgen aanvullen (routine, Claude)
 - Wachtrij voor 115, na 115: boven de 40, script deed niets. Koude-mailronde draait (laatste 24 uur 5 runs, geen gat).
 - 18-12-2026 (Toon): Vinted haalt bontadvertenties zelf weg (lammy coat 1D, 02-12). Verdwenen uit de Vinted-kast terwijl het artikel in de eigen webshop (WooCommerce/Shopify) nog op voorraad staat telt niet meer als verkoop en geeft ook geen vraag: alleen de Vinted-rij gaat naar het archief, de andere kanalen blijven. Code: jobs.py `webshop_op_voorraad`. Jas en Tabriz-tapijt (txl35) zijn op alle vier kanalen gezet; eBay met de hand ingevuld omdat lokale eBay-sleutels testsleutels zijn.
+
+## 18-12-2026: Beheer-tabblad "Proef" (Claude, vraag Daniel)
+- Nieuw tabblad Proef in /beheer: per nieuwe klant (14 dagen) een bewegende voortgangslijn aangemeld > extensie > artikelen > eerste plaatsing, de stap waar hij blijft hangen pulseert, obstakels in gewone taal, en rechts wat er voor hem gedaan is (verstuurde mails en de ronde-notities). Endpoint `/api/beheer/proef` (backend/api/beheer.py), leest `onboarding_klanten` en `onboarding_mails` uit leadgen_opslag. Commit ebfa459d, live.
+- Stand 18-12 middag: 3 nieuwste (kianroche13 geen extensie, koolfrederic computer uit sinds 14-12 en 15 artikelen zonder prijs, nehemiaboeken geen extensie, proef tot 19-12). Niets gerepareerd, geen mail (stap-regels: mailtje al verstuurd, 44 uur rust).
+- Zichtbaar geworden: tfezza85 Vinted-maat ("Universele maat", "46 (S) of kleiner" bestaan niet in Vinted-lijst) en Marktplaats-publicatie "Invoer te lang"/verzendopties; joannine.slijkhuis 42x "geen advertentievorm" bij artikelen zonder prijs. Nog niet onderzocht.
