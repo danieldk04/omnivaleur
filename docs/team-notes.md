@@ -21633,3 +21633,6 @@ Daniel heeft Facebook van Omnivaleur opnieuw verbonden en wil alles daar ook op.
 - Mail: geen klantvraag die een antwoord nodig had. Papa's Plectrums (Egbert) legde zelf uit en past de prijs in Admarkt aan; leeg blijven van "Nog niet op 2dehands" op 16-12 na meerdere keren proberen is niet verklaard (mechanisme onbekend), dus geen mail. Nee's: vintamersfoort, Soul Stores (geen webshop). Sasja (totindepuntjes) vroeg van de lijst af te gaan: affiliate-draad, niet aangeraakt. Rest spam.
 - 2b: geen verdachte kleur of maat (139 plaatsingen, 6 klanten). 2c: marktplaats nagekeken, a88de325 toont prijs 'SEE_DESCRIPTION' (prijs in tekst) en 7 boekensteunen in 1387 in plaats van 1500: nog niet bewezen of dat onze fout is. Niet gerepareerd.
 - Open foutsoorten: Marktplaats create "geen advertentievorm gekozen" (21x, 1 klant), Vinted scan niet ingelogd (klant-eigen), Vinted delete-knop (2x), 2dehands overzicht leeg (2x), 500 op /api/imports/summary (statement timeout, 2x). Niets gerepareerd.
+
+## 18-12-2026: Leadgen aanvullen (routine, Claude)
+- Wachtrij voor 115, na 115: boven de 40, script deed niets. Koude-mailronde draait (laatste 24 uur 5 runs, geen gat).
