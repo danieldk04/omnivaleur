@@ -1303,7 +1303,7 @@
       "pillar": "A",
       "format": "combo",
       "slug": "how-to-crosslist-from-etsy-to-ebay-automatically-for-resellers",
-      "status": "pending",
+      "status": "published",
       "nl_slug": "hoe-synchroniseer-je-etsy-naar-ebay-voor-tweedehandsverkopers",
       "priority": 138
     }
@@ -2644,6 +2644,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-to-create-a-reselling-inventory-system-that-works-across-platforms",
       "published_at": "2026-12-17T14:51:00.606981+00:00"
+    },
+    {
+      "keyword": "how to crosslist from Etsy to eBay automatically for resellers",
+      "slug": "how-to-crosslist-from-etsy-to-ebay-automatically-for-resellers",
+      "region": "nl",
+      "pillar": "A",
+      "format": "combo",
+      "action": "created",
+      "url_path": "/crosslisting/how-to-crosslist-from-etsy-to-ebay-automatically-for-resellers",
+      "published_at": "2026-12-18T14:36:33.095226+00:00"
     }
   ]
 }
