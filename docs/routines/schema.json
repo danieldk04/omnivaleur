@@ -2,6 +2,11 @@
   "uitleg": "Bron voor de waakhond (scripts/escaleren.py). Per routine: cron zoals in de geplande taak (lokale tijd), max_minuten voor een vastloper. aan=false of bewaken=false slaat een routine over. Wijzig je een geplande taak, wijzig hem hier ook. Eenmalige taken staan er bewust niet in. Cloudtaken van het tweede account (middagronde, onboarding-middag, kennisoverdracht-avond) staan erin met bewaken=false: ze geven geen hartslag aan de Mac-waakhond.",
   "routines": [
     {
+      "id": "omnivaleur-ochtendbriefing",
+      "cron": "45 8 * * *",
+      "max_minuten": 45
+    },
+    {
       "id": "omnivaleur-klantronde",
       "cron": "0 8 * * *",
       "max_minuten": 240
