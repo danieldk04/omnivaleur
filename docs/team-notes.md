@@ -21683,3 +21683,9 @@ Live (2a551f71) op zes pagina's: vinted-marktplaats, shopify-vinted, marktplaats
 
 ## 19-12-2026: vier gidsen herschreven (Claude, opdracht Daniel)
 Vinted-plaatstijd, Marktplaats-kosten, Vinted-bundels en Belgische belasting (EN) staan nieuw live, met beelden en rekentools; details in docs/seo-leerlog.md. Oude teksten hadden feitelijke fouten; NL-versies nog niet nagekeken.
+
+## 19-12-2026: SEO op echte data, wat werkt en wat niet (Claude)
+- Werkt: Search Console en Analytics voeden de blogmachine (300 pagina's, 500 zoekvragen, 59 landingspagina's in de run van vandaag).
+- Werkt niet: de zoekvolume-check (backend/services/google_ads.py). De blogworkflow geeft geen GOOGLE_ADS-geheimen mee, dus elk zoekwoord gaat ongefilterd door.
+- Gratis mogelijk: Bing Webmaster API (sleutel nodig) en Google Ads Keyword Planner (vereist Basic-toegang met merkverificatie; developer tokens zijn per 9-9-2026 vervallen, toegang hangt aan het Cloud-project). Ahrefs API alleen betaald.
+- Serper: sleutel op Daniels Mac heeft nog 44 zoekopdrachten.
