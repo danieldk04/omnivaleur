@@ -1,0 +1,144 @@
+[
+ {
+  "id": "2026-10-29-titels",
+  "datum": "2026-10-29",
+  "soort": "titel en omschrijving",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "dac7-vinted-reporting-rules-netherlands",
+   "how-to-create-bundles-on-vinted",
+   "marktplaats-fees-explained",
+   "best-time-to-post-on-vinted",
+   "how-to-avoid-selling-the-same-item-twice",
+   "how-to-photograph-clothes-for-vinted",
+   "how-does-marktplaats-buyer-protection-work",
+   "second-hand-sales-tax-belgium"
+  ],
+  "reden": "Weinig klikken op acht artikelen.",
+  "bewijs": "Toen alleen sitebrede cijfers vastgelegd (28 dagen: 9,4K vertoningen, 134 klikken); geen bewijs per pagina.",
+  "metingen": {}
+ },
+ {
+  "id": "2026-10-30-titels",
+  "datum": "2026-10-30",
+  "soort": "titel en omschrijving",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "margin-scheme-vat-second-hand-goods",
+   "omnivaleur-vs-crosslist",
+   "omnivaleur-vs-list-perfectly",
+   "marktplaats-to-2dehands-crosslisting",
+   "how-to-price-second-hand-items",
+   "shopify-to-vinted-crosslisting",
+   "omnivaleur-vs-vendoo"
+  ],
+  "reden": "Vervolg op 29-10.",
+  "bewijs": "Geen bewijs per pagina vastgelegd.",
+  "metingen": {}
+ },
+ {
+  "id": "2026-12-01-titels",
+  "datum": "2026-12-01",
+  "soort": "titel en omschrijving",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "how-to-use-marktplaats-in-english",
+   "how-to-change-shipping-options-on-vinted",
+   "how-to-cancel-an-order-on-vinted"
+  ],
+  "reden": "Veel vertoningen, weinig klikken (SEO-routine).",
+  "bewijs": "28 dagen ervoor: CTR 0,1%, 0,2% en 0% bij positie 6 tot 8.",
+  "metingen": {}
+ },
+ {
+  "id": "2026-12-12-titels",
+  "datum": "2026-12-12",
+  "soort": "titel",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "best-time-to-post-on-vinted",
+   "how-to-create-bundles-on-vinted",
+   "bundel-maken-op-vinted-nl",
+   "bestelling-annuleren-op-vinted-nl",
+   "verzendlabel-marktplaats-printen-nl",
+   "marktplaats-kosten-overzicht-nl"
+  ],
+  "reden": "Buiten de routine om (opdracht Daniel).",
+  "bewijs": "Geen bewijs per pagina vastgelegd.",
+  "metingen": {}
+ },
+ {
+  "id": "2026-12-15-titels",
+  "datum": "2026-12-15",
+  "soort": "titel en omschrijving",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "how-to-get-more-views-on-vinted",
+   "vinted-to-ebay"
+  ],
+  "reden": "SEO-routine.",
+  "bewijs": "28 dagen ervoor: CTR 0,35% en 0,87% bij positie 8 tot 9.",
+  "metingen": {}
+ },
+ {
+  "id": "2026-12-19-herschrijven",
+  "datum": "2026-12-19",
+  "soort": "pagina herschreven",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "best-time-to-post-on-vinted",
+   "marktplaats-fees-explained",
+   "how-to-create-bundles-on-vinted",
+   "second-hand-sales-tax-belgium",
+   "how-to-use-marktplaats-in-english",
+   "beste-tijd-om-te-plaatsen-op-vinted-nl",
+   "marktplaats-kosten-overzicht-nl",
+   "belasting-betalen-op-tweedehands-verkoop-belgie-nl",
+   "bundel-maken-op-vinted-nl"
+  ],
+  "reden": "Boven de top 3 uitkomen; oude teksten bevatten onjuiste feiten.",
+  "bewijs": "Onder andere: marktplaats english 4.809 vertoningen en 0 klikken op positie 5,8; onjuiste tarieven en stappen nagekeken bij de officiële bronnen.",
+  "metingen": {}
+ },
+ {
+  "id": "2026-12-19-landingsblok",
+  "datum": "2026-12-19",
+  "soort": "landingsblok bovenaan",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "vinted-naar-marktplaats-crosslisting",
+   "vinted-to-marktplaats-crosslisting",
+   "shopify-to-vinted-crosslisting",
+   "shopify-to-vinted-crosslisting-nl",
+   "marktplaats-naar-2dehands-crosslisting-nl",
+   "marktplaats-to-2dehands-crosslisting"
+  ],
+  "reden": "Overstappagina's brengen bezoekers maar weinig aanmeldingen.",
+  "bewijs": "Analytics 14-11 t/m 11-12: 43 bezoeken uit zoekmachines, 4 aanmeldingen.",
+  "metingen": {}
+ },
+ {
+  "id": "2026-12-19-samenvoegen",
+  "datum": "2026-12-19",
+  "soort": "dubbele pagina's samengevoegd",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "etsy-to-ebay-crosslisting",
+   "marktplaats-to-shopify-crosslisting",
+   "marktplaats-naar-shopify-crosslisting-nl",
+   "marktplaats-naar-etsy-crosslisten-nl",
+   "cross-list-from-marktplaats-to-etsy"
+  ],
+  "reden": "Twee pagina's over hetzelfde onderwerp.",
+  "bewijs": "Kannibalisatiecheck over 1.823 zoekvragen (18-09 t/m 16-12).",
+  "metingen": {}
+ }
+]

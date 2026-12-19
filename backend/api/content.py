@@ -866,15 +866,24 @@ async def zoekdata(token: str | None = None, days: int = 90):
 
 
 @router.get("/api/content/zoekvenster")
-async def zoekvenster(start: str, end: str, token: str | None = None):
-    """Search Console per pagina over een vast venster, voor de SEO-tests in
-    GitHub (scripts/seo_test.py, 19-12-2026)."""
+async def zoekvenster(start: str, end: str, token: str | None = None, dimensions: str = "page"):
+    """Search Console over een vast venster, voor het SEO-logboek in GitHub
+    (scripts/seo_test.py, 19-12-2026)."""
     _require_dashboard_token(token)
     from datetime import date
     from backend.services import search_console as gsc
     date.fromisoformat(start), date.fromisoformat(end)
+    wat = ["page", "query"] if dimensions == "page,query" else ["page"]
     return {"pages": await naast_de_lus(
-        lambda: gsc.query_window(["page"], start, end, row_limit=2000))}
+        lambda: gsc.query_window(wat, start, end, row_limit=25000 if len(wat) == 2 else 2000))}
+
+
+@router.get("/api/content/seo-kennis")
+async def seo_kennis(token: str | None = None):
+    """Het SEO-logboek met verse metingen, om in het logboek te bewaren."""
+    _require_dashboard_token(token)
+    from backend.content import seo_kennis as sk
+    return await naast_de_lus(lambda: sk.overzicht(sk.live_venster()))
 
 
 @router.get("/api/analytics/diag")

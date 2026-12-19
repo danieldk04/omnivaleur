@@ -31,7 +31,7 @@ from pydantic import BaseModel
 
 from backend.api.deps import get_current_user_full
 from backend.config import settings
-from backend.database import execute_with_retry, get_admin_db, get_db
+from backend.database import execute_with_retry, get_admin_db, get_db, naast_de_lus
 from backend.services.billing import is_owner_email as _is_owner_email
 
 logger = logging.getLogger(__name__)
@@ -1547,6 +1547,25 @@ def _voor_jou(signalen: dict, escalaties: list, starter: dict, probleem: str) ->
     orde = {"machine": 0, "geld": 1, "vertrek": 2, "concept": 3}
     lijst.sort(key=lambda a: orde.get(a["soort"], 4))
     return lijst
+
+
+@router.get("/seo")
+async def seo_kennis_scherm(vers: bool = False, user=Depends(get_current_user_full)):
+    """Wat de SEO-proeven tot nu toe geleerd hebben (19-12-2026)."""
+    _eigenaar(user)
+    gevonden = None if vers else _uit_cache("seo", 6 * 3600)
+    if gevonden:
+        return gevonden
+    from backend.content import seo_kennis as sk
+    try:
+        return _in_cache("seo", await naast_de_lus(lambda: sk.overzicht(sk.live_venster())))
+    except Exception as e:
+        logger.error(f"SEO-kennis niet gemeten: {e}")
+        alle = sk.lees()
+        for w in alle:
+            w["bewijskracht"] = sk.bewijskracht(w)
+        return {"fout": "Search Console gaf nu geen cijfers; dit is wat het logboek bewaard heeft.",
+                "gemeten_op": None, "lessen": sk.lessen(alle), "wijzigingen": alle}
 
 
 @router.get("/werkplaats")
