@@ -865,6 +865,18 @@ async def zoekdata(token: str | None = None, days: int = 90):
     }
 
 
+@router.get("/api/content/zoekvenster")
+async def zoekvenster(start: str, end: str, token: str | None = None):
+    """Search Console per pagina over een vast venster, voor de SEO-tests in
+    GitHub (scripts/seo_test.py, 19-12-2026)."""
+    _require_dashboard_token(token)
+    from datetime import date
+    from backend.services import search_console as gsc
+    date.fromisoformat(start), date.fromisoformat(end)
+    return {"pages": await naast_de_lus(
+        lambda: gsc.query_window(["page"], start, end, row_limit=2000))}
+
+
 @router.get("/api/analytics/diag")
 async def analytics_diagnostics(token: str | None = None, property: str | None = None):
     """Definitieve koppelingscheck (auth vs geen-data) voor GSC + GA4."""

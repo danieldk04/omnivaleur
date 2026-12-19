@@ -1,0 +1,84 @@
+"""
+Rekenwerk voor de SEO-tests (19-12-2026): een testgroep pagina's met dezelfde
+soort wijziging tegenover een vergelijkbare controlegroep die niet wordt
+aangeraakt. Zo vallen seizoen en Google-updates er grotendeels tegen weg.
+"""
+import random
+from datetime import date, timedelta
+
+VENSTERS = {28: (1, 28), 56: (29, 56), 90: (63, 90)}  # dagen na de wijziging
+
+
+def per_slug(rijen: list[dict]) -> dict:
+    """GSC-paginarijen optellen per slug (laatste stuk van het adres)."""
+    uit: dict = {}
+    for r in rijen:
+        url = r.get("url") or (r.get("keys") or [""])[0]
+        slug = url.split("#")[0].split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+        t = uit.setdefault(slug, {"clicks": 0, "impressions": 0, "pos_som": 0.0})
+        t["clicks"] += r.get("clicks", 0)
+        t["impressions"] += r.get("impressions", 0)
+        t["pos_som"] += r.get("position", 0) * r.get("impressions", 0)
+    return uit
+
+
+def verdeel(paginas: list[dict], naam: str) -> tuple[list[dict], list[dict]]:
+    """Paren van even drukke pagina's in dezelfde taal; per paar loot wie getest wordt."""
+    lot = random.Random(naam)
+    test, controle = [], []
+    for taal in sorted({p["language"] for p in paginas}):
+        rij = sorted((p for p in paginas if p["language"] == taal),
+                     key=lambda p: (-p["impressions"], p["slug"]))
+        for i in range(0, len(rij) - 1, 2):
+            paar = rij[i:i + 2]
+            lot.shuffle(paar)
+            test.append(paar[0])
+            controle.append(paar[1])
+    return test, controle
+
+
+def _som(data: dict, slugs: list[str]) -> tuple[int, int, float]:
+    r = [data[s] for s in slugs if s in data]
+    return (sum(x["clicks"] for x in r), sum(x["impressions"] for x in r),
+            sum(x["pos_som"] for x in r))
+
+
+def _verschil(voor: dict, na: dict, slugs: list[str]) -> tuple[float, float] | None:
+    """(verandering in CTR-procentpunten, verandering in positie) van een groep."""
+    cv, iv, pv = _som(voor, slugs)
+    cn, ineu, pn = _som(na, slugs)
+    if not iv or not ineu:
+        return None
+    return 100 * (cn / ineu - cv / iv), pn / ineu - pv / iv
+
+
+def meet(voor: dict, na: dict, test: list[str], controle: list[str], rondes: int = 2000) -> dict:
+    """Testgroep min controlegroep, met een 90%-marge door pagina's opnieuw te loten."""
+    t, c = _verschil(voor, na, test), _verschil(voor, na, controle)
+    if t is None or c is None:
+        return {"oordeel": "te weinig cijfers"}
+    lot = random.Random(1)
+    uitkomsten = []
+    for _ in range(rondes):
+        a = _verschil(voor, na, lot.choices(test, k=len(test)))
+        b = _verschil(voor, na, lot.choices(controle, k=len(controle)))
+        if a and b:
+            uitkomsten.append(a[0] - b[0])
+    uitkomsten.sort()
+    laag, hoog = uitkomsten[int(.05 * len(uitkomsten))], uitkomsten[int(.95 * len(uitkomsten)) - 1]
+    oordeel = "werkt" if laag > 0 else "werkt averechts" if hoog < 0 else "niet aantoonbaar"
+    return {"ctr_test": round(t[0], 3), "ctr_controle": round(c[0], 3),
+            "ctr_effect": round(t[0] - c[0], 3), "marge": [round(laag, 3), round(hoog, 3)],
+            "positie_effect": round(t[1] - c[1], 2),
+            "klikken_test": [_som(voor, test)[0], _som(na, test)[0]],
+            "klikken_controle": [_som(voor, controle)[0], _som(na, controle)[0]],
+            "oordeel": oordeel}
+
+
+def vensters(start: date, vandaag: date) -> dict:
+    """{meetmoment: (voorvenster, navenster)} voor de momenten waarvan de cijfers
+    al binnen zijn (Search Console loopt drie dagen achter)."""
+    voor = (start - timedelta(days=28), start - timedelta(days=1))
+    return {dag: (voor, (start + timedelta(days=a), start + timedelta(days=b)))
+            for dag, (a, b) in VENSTERS.items()
+            if start + timedelta(days=b) <= vandaag - timedelta(days=3)}

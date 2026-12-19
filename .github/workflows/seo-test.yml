@@ -1,0 +1,25 @@
+name: SEO-test meten
+
+on:
+  workflow_dispatch:
+    inputs:
+      opdracht:
+        description: 'meet, of: kandidaten <naam>'
+        required: true
+        default: meet
+
+jobs:
+  meet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements-content.txt
+      - env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          ANALYTICS_DASHBOARD_TOKEN: ${{ secrets.ANALYTICS_DASHBOARD_TOKEN }}
+          OPDRACHT: ${{ github.event.inputs.opdracht }}
+        run: python3 scripts/seo_test.py $OPDRACHT
