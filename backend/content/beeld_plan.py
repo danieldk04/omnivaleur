@@ -13,12 +13,14 @@ from __future__ import annotations
 DAGEN_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DAGEN_NL = ["Ma", "Di", "Wo", "Do", "Vr", "Za", "Zo"]
 GOED_TIJD = [(i, 3) for i in range(5)] + [(5, 1), (6, 1)]
+# Engels sinds 19-12: zondagavond en zaterdagochtend, vrijdagmiddag (gelijk aan het artikel).
+GOED_TIJD_EN = [(0, 3), (1, 3), (2, 3), (3, 3), (4, 2), (5, 1), (6, 1), (6, 3)]
 BLOKKEN = ["06–09", "09–11", "11–18", "18–21", "21–24"]
 
 PLAN: dict[str, tuple[str, dict, dict]] = {
     "best-time-to-post-on-vinted": ("heatmap",
-        dict(kicker="Posting times", kop="When buyers are online", dagen=DAGEN_EN, blokken=BLOKKEN, goed=GOED_TIJD,
-             label="Weekdays 18:00–21:00 · weekends 09:00–11:00"),
+        dict(kicker="Posting times", kop="When buyers are online", dagen=DAGEN_EN, blokken=BLOKKEN, goed=GOED_TIJD_EN,
+             label="Sunday 19:00–21:30 · Mon–Thu 19:00–21:00"),
         dict(kicker="Plaatstijden", kop="Wanneer kopers online zijn", dagen=DAGEN_NL, blokken=BLOKKEN, goed=GOED_TIJD,
              label="Doordeweeks 18:00–21:00 · weekend 09:00–11:00")),
     "how-to-cancel-an-order-on-vinted": ("telefoon",
@@ -40,14 +42,14 @@ PLAN: dict[str, tuple[str, dict, dict]] = {
              onder="Gemeld aan de Belastingdienst")),
     "how-to-create-bundles-on-vinted": ("telefoon",
         dict(kicker="Vinted guide", kop="Make a bundle", app="Vinted", scherm="Seller profile",
-             stappen=["Open the seller's profile", "Tap Shop", "Select Create bundle", "Request the bundle"]),
+             stappen=["Open the seller's profile", "Press Create bundle", "Add the items", "Review and buy"]),
         dict(kicker="Vinted gids", kop="Een bundel maken", app="Vinted", scherm="Verkopersprofiel",
              stappen=["Open het profiel", "Tik op Shop", "Kies Bundel maken", "Vraag de bundel aan"])),
     "marktplaats-fees-explained": ("kosten",
         dict(kicker="Marktplaats 2026", kop="What is free, what costs", gratis="Free", betaald="Paid",
-             rijen=[("Standard private listing", True, "No insertion fee in most categories"),
-                    ("Visibility boosts", False, "Top-adverteerders and Omhoogplaatsen"),
-                    ("Admarkt bidding", False, "Commercial sellers pay per click")]),
+             rijen=[("Clothing and books", True, "Free to list"),
+                    ("Phones and laptops", False, "Free for the first one or two ads"),
+                    ("Promotion", False, "Optional: Omhoogplaatsen, Dagtopper")]),
         dict(kicker="Marktplaats 2026", kop="Wat gratis is, wat kost", gratis="Gratis", betaald="Betaald",
              rijen=[("Gewone advertentie", True, "Geen plaatsingskosten in de meeste rubrieken"),
                     ("Meer zichtbaarheid", False, "Top-adverteerders en Omhoogplaatsen"),

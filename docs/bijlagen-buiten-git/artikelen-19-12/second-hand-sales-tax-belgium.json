@@ -1,0 +1,320 @@
+{
+ "id": "4009f8e6-f6fa-40be-a388-2760a940ad2e",
+ "pillar": "B",
+ "region": "nl",
+ "slug": "second-hand-sales-tax-belgium",
+ "intent_key": "nl:B:second-hand-sales-tax-belgium",
+ "primary_keyword": "second hand sales tax belgium",
+ "title": "Selling Second-Hand in Belgium: Do You Owe Tax? (2026)",
+ "meta_description": "Occasional second-hand sales are tax-free in Belgium. See when you must register, the 25,000 euro VAT threshold, the margin scheme and DAC7.",
+ "h1": "Second-Hand Sales Tax in Belgium: The Full 2026 Reseller Guide",
+ "quick_answer": "Private sellers in Belgium don't pay tax on occasional second-hand sales. Once you sell regularly for profit, you must register as self-employed, charge VAT above the €25,000 exemption threshold, and apply the margin scheme (Art. 58 §4 WBTW) on used goods bought without VAT. Platforms also report your sales to tax authorities under DAC7.",
+ "body_html": "<p>Most people selling their old clothes on Vinted or an unused drill on 2dehands never owe a cent of tax on it. The moment you start buying stock specifically to flip it — thrifting on Tuesday, listing on Wednesday, doing this every week — Belgium treats you as a reseller, and that comes with VAT obligations, registration duties, and reporting rules that didn't exist for you five years ago. The lines are clearer than most sellers assume, and the numbers below show exactly where they sit for 2026.</p>\n\n<h2>Do Private Sellers in Belgium Pay Tax When Selling Second-Hand Items?</h2>\n<p>No. If you're clearing out your closet, selling a bike you've owned for years, or offloading furniture after a move, that's a private, non-taxable transaction. Belgian tax law (and <a href=\"https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm\">EU VAT rules for online sellers</a>) only taxes economic activity — buying or producing goods with the intention of making a profit through repeated sales. Selling your own used possessions, even for more than you originally paid, doesn't count as economic activity on its own.</p>\n<p>There's no legal cap on how many personal items you can sell per year as a private person. The threshold that actually matters isn't a number of listings — it's whether you're selling things you bought <em>for yourself</em> versus things you bought <em>to resell</em>. A reseller who buys ten jackets at a flea market specifically to list them on Vinted is doing something categorically different from someone emptying a wardrobe, even if both end up with ten listings.</p>\n\n<figure class=\"platform-shot\" style=\"margin:24px 0\"><img src=\"/assets/platforms/ebay.webp\" alt=\"Screenshot of the eBay marketplace homepage\" width=\"1200\" height=\"667\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;border:1px solid #e2e8f0\"><figcaption style=\"font-size:13px;color:#64748b;margin-top:8px;text-align:center\">The eBay interface — global reach and a category structure listings must be mapped into.</figcaption></figure><figure class=\"info-kaart info-kaart-voorbeeld\" style=\"margin:32px 0;font-family:Inter,system-ui,-apple-system,sans-serif\"><div style=\"border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#f8fafc;box-shadow:0 8px 24px rgba(15,23,42,.08)\"><div style=\"display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0\"><span style=\"width:10px;height:10px;border-radius:50%;background:#f87171\"></span><span style=\"width:10px;height:10px;border-radius:50%;background:#fbbf24\"></span><span style=\"width:10px;height:10px;border-radius:50%;background:#34d399\"></span><span style=\"margin-left:10px;font-size:13px;font-weight:700;color:#0f172a\">Omnivaleur</span><span style=\"margin-left:auto;font-size:12px;color:#64748b\">Example in Omnivaleur</span></div><div style=\"padding:18px\"><div style=\"display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px\"><div style=\"flex:0 0 56px;height:56px;border-radius:10px;background:#ecfeff;display:flex;align-items:center;justify-content:center\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 11V5h12v6M4 11h16v4H4zM6 15v5M18 15v5\"/></svg></div><div style=\"flex:1 1 200px;min-width:0\"><div style=\"font-size:15px;font-weight:700;color:#0f172a\">Vintage oak dining table, 1970s, refinished</div><div style=\"margin-top:8px;display:flex;flex-wrap:wrap;gap:6px\"><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#ecfdf5;color:#047857;font-size:12.5px;font-weight:600\">2dehands · Live</span><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#ecfdf5;color:#047857;font-size:12.5px;font-weight:600\">Marktplaats · Live</span></div></div><div style=\"margin-left:auto;font-size:18px;font-weight:800;color:#0f172a;white-space:nowrap\">€120</div></div></div></div><figcaption style=\"margin-top:10px;font-size:13px;color:#64748b;text-align:center\">Illustration: how an item like this shows up in the Omnivaleur dashboard.</figcaption></figure><h2>When Does Occasional Selling Become a Taxable Business Activity in Belgium?</h2>\n<p>The FOD Financiën (Belgian tax authority) looks at a handful of factual indicators rather than one hard rule:</p>\n<ul>\n<li><strong>Regularity</strong> — selling every week versus a one-off clear-out</li>\n<li><strong>Intent to profit</strong> — buying stock below market value specifically to resell it</li>\n<li><strong>Organisation</strong> — a dedicated shop, branded listings, a storage setup, bulk sourcing trips</li>\n<li><strong>Volume and value</strong> — dozens of transactions a year versus a handful</li>\n</ul>\n<p>No single factor triggers business status alone. Selling 40 items in a year because you're finally decluttering a house isn't a business. Sourcing 40 items from thrift stores specifically to resell them for profit, even part-time, generally is — and the same logic applies whether you're in Antwerp or Amsterdam. Our guide on <a href=\"https://omnivaleur.com/reseller-tools/when-does-reselling-become-a-business-kvk\">when reselling becomes a business and how registration works</a> walks through the equivalent Dutch framework, which the Belgian tax office applies almost identically in practice.</p>\n\n<h2>Do You Need to Register as a Self-Employed Reseller in Belgium?</h2>\n<p>Once your activity qualifies as a business, you need an <strong>ondernemingsnummer</strong> through a recognised \"ondernemingsloket\" (business counter), and you must affiliate with a social insurance fund even if reselling is just a side activity (bijberoep) alongside a day job. Side-activity status still means real obligations: quarterly or annual VAT filing, income tax declarations under business income rather than miscellaneous income, and social contributions once your net profit crosses roughly €1,700 per year.</p>\n<p>Many resellers register as a \"bijberoep\" first to test the waters before going full-time. That's completely legal, but it doesn't reduce your VAT or invoicing duties — the rules below apply from the moment your turnover is business turnover, not from the moment you quit your job. If you're scaling from occasional thrift finds to a steady pipeline, our <a href=\"https://omnivaleur.com/reseller-tools/thrift-store-reselling-automation\">thrift store reselling automation setup guide</a> covers the operational side of sourcing and relisting at volume once registration is sorted.</p>\n\n<h2>How Does the Belgian Margin Scheme (Margeregeling) Work for VAT on Used Goods?</h2>\n<p>This is the part resellers get wrong most often. Once you're VAT-registered, you don't automatically charge 21% on your full selling price. If you bought the item from a private person, another margin-scheme reseller, or anyone who couldn't charge you VAT, Article 58 §4 WBTW lets you apply the <strong>margin scheme</strong>: VAT is calculated only on your profit margin, not the full price.</p>\n<h3>Worked Example: Per-Item Method</h3>\n<p>You buy a second-hand armchair from a private seller for €40 (no invoice, no VAT charged to you). You clean it up and sell it for €90.</p>\n<ul>\n<li>Margin = €90 − €40 = €50</li>\n<li>This €50 is treated as VAT-inclusive, so excl. VAT margin = €50 ÷ 1.21 = €41.32</li>\n<li>VAT due = €50 − €41.32 = <strong>€8.68</strong></li>\n</ul>\n<p>You owe €8.68 in VAT on that sale — not €18.90 (21% of the full €90), which is what you'd pay under standard VAT rules. The margin scheme exists precisely because you can't reclaim input VAT on a purchase where none was charged, so taxing the full price twice would be unfair.</p>\n<h3>Worked Example: Globalisation Method</h3>\n<p>For low-value, high-volume stock — secondhand books, small toys, costume jewellery — tracking margin per item is impractical. The globalisatiemethode lets you calculate margin across a batch per VAT period instead.</p>\n<p>Say you buy a lot of 50 second-hand paperbacks for €200 total and sell them across a month for a combined €350.</p>\n<ul>\n<li>Total margin = €350 − €200 = €150</li>\n<li>VAT-inclusive margin → excl. VAT = €150 ÷ 1.21 = €123.97</li>\n<li>VAT due for the period = <strong>€26.03</strong></li>\n</ul>\n<p>You can't mix methods freely within one category of goods — choose per-item or globalisation per activity and stay consistent, since switching back and forth is one of the first things an audit flags.</p>\n<h3>Mandatory Invoice Wording</h3>\n<p>Every invoice issued under the margin scheme must carry specific wording required by KB 53, in Dutch or French depending on your region — something to the effect of \"Bijzondere regeling – Gebruikte goederen\" (special scheme — second-hand goods). Leaving this off the invoice is treated as a formal VAT error even if the calculation itself is correct, so build it into your invoice template once and don't touch it.</p>\n\n<h2>Which Second-Hand Goods Actually Qualify for the Margin Scheme?</h2>\n<p>The scheme applies to furniture, clothing, electronics, musical instruments, vehicles, art, antiques and collectibles — provided you bought them from a non-VAT-charging source. It does <em>not</em> apply when:</p>\n<ul>\n<li>You bought the item new or from a VAT-registered supplier who charged you deductible VAT</li>\n<li>The goods are precious metals or gemstones sold loose (not set in jewellery)</li>\n<li>You're a car dealer using goods that don't meet the \"used vehicle\" definition under Belgian rules</li>\n</ul>\n<p>This is why keeping clean purchase records per category matters — a mixed inventory of margin-scheme clothing and new-with-tags stock sourced from a wholesaler needs two separate VAT treatments on the same invoice run. Specialised categories like <a href=\"https://omnivaleur.com/reseller-tools/vintage-watch-reselling-automation\">vintage watches</a>, <a href=\"https://omnivaleur.com/reseller-tools/luxury-handbag-reselling-automation\">luxury handbags</a> or <a href=\"https://omnivaleur.com/reseller-tools/vintage-camera-reselling-automation\">vintage cameras</a> usually qualify cleanly since they're almost always sourced second-hand, but mixed-source inventory needs more careful bookkeeping.</p>\n\n<figure class=\"platform-shot\" style=\"margin:24px 0\"><img src=\"/assets/platforms/2dehands.webp\" alt=\"Screenshot of the 2dehands marketplace interface\" width=\"1200\" height=\"667\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;border:1px solid #e2e8f0\"><figcaption style=\"font-size:13px;color:#64748b;margin-top:8px;text-align:center\">2dehands — the Belgian sister site of Marktplaats, with the same listing layout.</figcaption></figure><figure class=\"info-kaart info-kaart-checklist\" style=\"margin:32px 0;font-family:Inter,system-ui,-apple-system,sans-serif\"><div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px 22px;box-shadow:0 1px 3px rgba(15,23,42,.06)\"><div style=\"font-size:17px;font-weight:800;color:#0f172a;margin-bottom:6px\">Steps to set up as a registered reseller</div><ul style=\"list-style:none;margin:0;padding:0\"><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Decide if your activity qualifies as business based on regularity, intent, and volume</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Get an ondernemingsnummer through a recognised business counter if you&#x27;re doing this regularly</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Affiliate with a social insurance fund even if it&#x27;s a side activity alongside your day job</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Set up margin-scheme invoicing with the required wording per KB 53 in your region&#x27;s language</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Keep an aankoopregister logging date, seller details, description, and purchase price for each buy</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Choose either per-item or globalisation method for margin calculation and stay consistent</span></li></ul></div></figure><h2>What Is the Small Business VAT Exemption Threshold in Belgium for 2026?</h2>\n<p>Belgium's \"vrijstellingsregeling kleine ondernemingen\" exempts businesses with annual turnover under <strong>€25,000</strong> from charging VAT at all, for 2026. You still need an ondernemingsnummer and still must invoice customers, but you don't add VAT to the price and can't reclaim input VAT either. This threshold is calculated on total turnover, not profit — so a reseller doing €24,000 in sales on a 30% margin stays exempt, while one doing €26,000 doesn't, regardless of how thin the margin actually is.</p>\n<p>If you sell across borders — shipping from Belgium to German or French buyers via eBay or Etsy — the EU's One-Stop-Shop (OSS) scheme can apply once your cross-border sales exceed €10,000 a year, a separate threshold from the domestic exemption. The <a href=\"https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm\">EU's official VAT rules for online sellers</a> cover how OSS registration works if you're actively selling into multiple EU countries rather than just occasionally shipping there.</p>\n\n<h2>Does DAC7 Reporting Apply to Belgian Sellers on Vinted, eBay and 2dehands?</h2>\n<p>Yes, and this is the piece none of the margin-scheme guides mention. Under the EU's <a href=\"https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/dac7_en\">DAC7 directive</a>, online platforms — Vinted, eBay, 2dehands, Etsy, Marktplaats — must report sellers who hit <strong>30 transactions or €2,000 in total payouts</strong> within a calendar year to the tax authority in the seller's country of residence. For a Belgian resident, that's FOD Financiën. For a Dutch resident, the equivalent reporting goes to the <a href=\"https://www.belastingdienst.nl/wps/wcm/connect/nl/ondernemers/content/informatie-voor-verkopers-DAC7\">Belastingdienst</a>, since the directive applies across the EU with near-identical thresholds.</p>\n<p>DAC7 reporting isn't itself a tax bill. It's an information-sharing duty: the platform tells the tax office your name, bank account, and total sales, and the tax office cross-checks it against what you've declared. Cross 30 sales in a year as a private seller offloading your own wardrobe, and nothing changes — you still owe no tax, you just appear on a data feed. Cross that threshold while buying stock specifically to resell, and you've effectively handed the tax office the paper trail that proves you should have been VAT-registered from the start. Our breakdown of <a href=\"https://omnivaleur.com/reseller-tools/dac7-vinted-reporting-rules-netherlands\">DAC7 reporting rules on Vinted</a> goes deeper into exactly what data gets shared and when sellers get notified.</p>\n\n<h2>Which Platforms Work Best for Registered Resellers in Belgium in 2026?</h2>\n<p>Platform choice affects how easy invoicing, DAC7 reporting, and VAT documentation are to manage day to day.</p>\n<table>\n<tr><th>Platform</th><th>Business invoicing support</th><th>DAC7 reporting</th><th>Typical fees</th><th>Best for</th></tr>\n<tr><td>Vinted</td><td>Limited — no native VAT invoice fields</td><td>Yes, 30 sales / €2,000</td><td>Buyer protection fee, no seller fee</td><td>Clothing, accessories</td></tr>\n<tr><td>2dehands / Marktplaats</td><td>Manual, seller-managed</td><td>Yes</td><td>Mostly free, paid boosts optional</td><td>Furniture, local pickup items</td></tr>\n<tr><td>eBay</td><td>Business seller accounts with VAT invoice fields</td><td>Yes</td><td>Final value fee ~10-13%</td><td>Electronics, collectibles, cross-border</td></tr>\n<tr><td>Etsy</td><td>Business account + VAT settings</td><td>Yes</td><td>Listing fee + 6.5% transaction fee</td><td>Vintage, handmade, art</td></tr>\n<tr><td>Shopify</td><td>Full VAT/invoice control</td><td>Not platform-reported (your own store)</td><td>Subscription + payment processing</td><td>Established resellers building a brand</td></tr>\n</table>\n<p>Running the same stock across all five means juggling five different invoicing quirks, which is where most resellers lose track of margin-scheme paperwork. Spreading listings manually across <a href=\"https://omnivaleur.com/crosslisting/marktplaats-to-2dehands-crosslisting\">Marktplaats and 2dehands</a> or <a href=\"https://omnivaleur.com/crosslisting/vinted-to-marktplaats-crosslisting\">Vinted and Marktplaats</a> is manageable at low volume, but once you're registered and VAT-liable, inconsistent records across platforms are exactly what an audit picks apart first.</p>\n<p>Omnivaleur's stale-stock view flags listings that have been sitting unsold for a while, so slow inventory surfaces instead of quietly sinking to the bottom of your dashboard — useful for spotting which margin-scheme purchases are tying up cash without moving. And cross-listing in Omnivaleur runs one browser tab at a time on purpose, because parallel publishing across five marketplaces is what gets accounts rate-limited or flagged, which is the last thing a VAT-registered seller needs during an active audit window.</p>\n\n<h2>What Records and Invoices Must a Belgian Reseller Keep?</h2>\n<p>Once you're applying the margin scheme, you need an <strong>aankoopregister</strong> (purchase register) logging every acquisition: date, seller details, description, purchase price. For purchases from private individuals, an aankoopborderel — a simple purchase note you draft yourself with the seller's signature — substitutes for an invoice you obviously can't get from a non-business seller. If you use the globalisation method, you also need a vergelijkingsregister comparing purchase and sale totals per period. Keep everything for seven years, the standard Belgian retention period for VAT records.</p>\n<p>For proof of actual sales and buyer disputes, platform transaction records matter too — our guide to <a href=\"https://omnivaleur.com/reseller-tools/how-does-marktplaats-buyer-protection-work\">how Marktplaats buyer protection works</a> and advice on <a href=\"https://omnivaleur.com/reseller-tools/how-to-price-second-hand-items\">pricing second-hand items consistently</a> both help build the kind of paper trail that supports clean margin calculations when you're logging sale prices across multiple platforms.</p>\n\n<h2>What Happens If You Don't Comply With Belgian Reselling Tax Rules?</h2>\n<p>Non-compliance usually surfaces one of three ways: a DAC7 data mismatch, a buyer dispute that exposes business-level activity, or a routine FOD Financiën review of high-volume Vinted or eBay sellers. Consequences scale with how long the activity has run unregistered:</p>\n<ul>\n<li>Retroactive VAT assessment on past sales, often with a flat penalty percentage added</li>\n<li>Backdated social security contributions if the activity should have been declared as self-employment</li>\n<li>Fines for missing or incorrectly worded margin-scheme invoices, even when the VAT math itself was right</li>\n</ul>\n<p>None of this is designed to punish someone selling an old bike. It targets the pattern the tax office actually cares about: sourcing stock to resell, doing it regularly, and never registering. If you're already past a handful of sales a month and buying with resale in mind, registering now costs far less than a backdated assessment later. Consumer protection rules also shift once you're a registered business seller — buyers gain stronger return rights under the <a href=\"https://europa.eu/youreurope/citizens/consumers/shopping/index_en.htm\">EU's consumer shopping rights framework</a>, which don't apply to purely private sales between individuals.</p>\n<p>Scaling a registered reselling operation across categories — <a href=\"https://omnivaleur.com/reseller-tools/vintage-furniture-reselling-automation\">furniture</a>, <a href=\"https://omnivaleur.com/reseller-tools/jewelry-reselling-automation\">jewelry</a>, or <a href=\"https://omnivaleur.com/reseller-tools/collectibles-reselling-automation\">collectibles</a> — tends to multiply the invoicing workload fast, which is exactly when most resellers start looking for tools that keep listings, prices, and sold status synced across platforms rather than tracked by hand in five separate tabs.</p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/relisting-vs-bumping-second-hand\">Relisting vs Bumping Second Hand: 2026 Reseller Guide</a></p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/belgian-tax-rules-for-selling-on-vinted\">Belgian Tax Rules for Selling on Vinted (2026 Guide)</a></p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/belastingdienst-second-hand-selling-rules-netherlands\">Dutch Second Hand Selling Rules 2026: Tax &amp; Reseller Guide</a></p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/how-many-listings-do-you-need-to-make-sales\">How Many Listings Do You Need to Make Sales? (2026 Guide)</a></p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/do-you-pay-income-tax-when-selling-on-ebay-in-belgium\">Do You Pay Income Tax Selling on eBay in Belgium? (2026)</a></p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/do-you-owe-tax-on-marktplaats-and-vinted-sales-in-belgium-dac7-rules-2024\">Marktplaats &amp; Vinted Tax in Belgium: DAC7 Rules 2026</a></p>",
+ "faq": [
+  {
+   "answer": "No, platform count doesn't matter to the FOD Financiën — only your sourcing intent and frequency do. Listing the same ten personal items on Vinted, 2dehands and eBay simultaneously is still a private sale, not a business activity, because you didn't buy them to resell.",
+   "question": "Can I lose my private-seller status just by selling on multiple platforms at once?"
+  },
+  {
+   "answer": "Generally no. Goods imported from outside the EU are subject to import VAT at customs, which makes you eligible to deduct that VAT normally, removing the basis for the margin scheme on that specific purchase.",
+   "question": "Does the margin scheme still apply if I import second-hand goods from outside the EU?"
+  },
+  {
+   "answer": "Staying under the DAC7 reporting threshold means the platform won't report you automatically, but it doesn't exempt you from registering if your activity otherwise meets the business criteria. The two rules are independent of each other.",
+   "question": "What if I only sell as a side hustle and stay under €2,000 a year?"
+  },
+  {
+   "answer": "Yes, if your total turnover stays under €25,000 in 2026, you can remain VAT-exempt and simply not charge VAT at all, which makes the margin scheme calculation moot for as long as you stay below the threshold.",
+   "question": "Can I apply the margin scheme and the small business VAT exemption at the same time?"
+  },
+  {
+   "answer": "Largely yes, but car dealers face an added \"globalisatie\" restriction and must track each vehicle individually rather than batching margins, plus additional registration requirements with the vehicle registry that don't apply to clothing or furniture resellers.",
+   "question": "Do second-hand car sales follow the same margin scheme rules as other goods?"
+  }
+ ],
+ "featured_image_url": "https://omnivaleur.com/assets/blog/scene/second-hand-sales-tax-belgium.jpg",
+ "software_application_json_ld": {
+  "name": "Omnivaleur",
+  "@type": "SoftwareApplication",
+  "offers": {
+   "@type": "Offer",
+   "priceCurrency": "EUR"
+  },
+  "@context": "https://schema.org",
+  "description": "Automatically cross-list and sync listings across Marktplaats, 2dehands, Vinted, eBay, Etsy and Shopify, including background inventory sync.",
+  "featureList": [
+   "Automatic cross-listing to multiple platforms",
+   "Background sync of sold items",
+   "Bulk import of existing listings"
+  ],
+  "operatingSystem": "Web",
+  "applicationCategory": "BusinessApplication"
+ },
+ "competitor_research": {
+  "region": "nl",
+  "keyword": "second hand sales tax belgium",
+  "max_words": 1637,
+  "questions": [
+   "When Does Selling Second-Hand Become a Business Activity?",
+   "Do You Need to Register Your Business as a Reseller?",
+   "VAT on Second-Hand Goods in Belgium: What You Need to Know",
+   "What Can You Actually Sell as a Small Business Reseller?",
+   "Which Platforms Work Best for Business Resellers in Belgium?",
+   "Practical Tips for Running a Legal Reselling Operation in Belgium",
+   "Frequently Asked Questions",
+   "Start Your Reselling Business the Right Way",
+   "Wanneer wordt tweedehands verkopen een bedrijfsactiviteit?",
+   "Moet je je bedrijf registreren als wederverkoper?",
+   "Btw op tweedehands goederen in België: wat je moet weten",
+   "Wat kan je eigenlijk verkopen als wederverkoper?",
+   "Welke platformen werken het best voor zakelijke wederverkopers in België?",
+   "Praktische tips voor een legale wederverkoopactiviteit in België",
+   "Veelgestelde vragen",
+   "Start je wederverkoopbedrijf op de juiste manier",
+   "What is the margin scheme (margeregeling) in Belgium?",
+   "Which goods qualify for the Belgian margin scheme?",
+   "What is the difference between the per-item method and the globalisation method in Belgium?",
+   "What is the mandatory invoice text under the Belgian margin scheme?"
+  ],
+  "competitors": [
+   {
+    "h1": [
+     "Selling Second-Hand as a Business in Belgium: Rules & VAT"
+    ],
+    "h2": [
+     "Related Articles"
+    ],
+    "h3": [
+     "When Does Selling Second-Hand Become a Business Activity?",
+     "Do You Need to Register Your Business as a Reseller?",
+     "VAT on Second-Hand Goods in Belgium: What You Need to Know",
+     "What Can You Actually Sell as a Small Business Reseller?",
+     "Which Platforms Work Best for Business Resellers in Belgium?",
+     "Practical Tips for Running a Legal Reselling Operation in Belgium",
+     "Frequently Asked Questions",
+     "Start Your Reselling Business the Right Way",
+     "Serveerwagen horeca: zo kies je de juiste RVS afruimwagen",
+     "Regrouper ses articles pour vendre plus vite en Belgique",
+     "Artikelen bundelen en sneller verkopen op Belgische marketplaces"
+    ],
+    "url": "https://dealdone.be/blog/selling-second-hand-as-a-business-in-belgium-rules-vat",
+    "title": "Selling Second-Hand as a Business in Belgium: Rules & VAT | DealDone Blog",
+    "images": 4,
+    "schema": [
+     "Answer",
+     "Article",
+     "ContactPoint",
+     "FAQPage",
+     "ImageObject",
+     "Organization",
+     "Person",
+     "Question",
+     "WebSite"
+    ],
+    "tables": 0,
+    "questions": [
+     "When Does Selling Second-Hand Become a Business Activity?",
+     "Do You Need to Register Your Business as a Reseller?",
+     "VAT on Second-Hand Goods in Belgium: What You Need to Know",
+     "What Can You Actually Sell as a Small Business Reseller?",
+     "Which Platforms Work Best for Business Resellers in Belgium?",
+     "Practical Tips for Running a Legal Reselling Operation in Belgium",
+     "Frequently Asked Questions",
+     "Start Your Reselling Business the Right Way"
+    ],
+    "word_count": 1637,
+    "meta_description": "Want to sell second-hand as a business in Belgium? Learn the VAT rules, margin scheme, and best platforms to start reselling legally and confidently in 2026."
+   },
+   {
+    "h1": [
+     "Tweedehands verkopen als bedrijf in België: regels & btw"
+    ],
+    "h2": [
+     "Related Articles"
+    ],
+    "h3": [
+     "Wanneer wordt tweedehands verkopen een bedrijfsactiviteit?",
+     "Moet je je bedrijf registreren als wederverkoper?",
+     "Btw op tweedehands goederen in België: wat je moet weten",
+     "Wat kan je eigenlijk verkopen als wederverkoper?",
+     "Welke platformen werken het best voor zakelijke wederverkopers in België?",
+     "Praktische tips voor een legale wederverkoopactiviteit in België",
+     "Veelgestelde vragen",
+     "Start je wederverkoopbedrijf op de juiste manier",
+     "Serveerwagen horeca: zo kies je de juiste RVS afruimwagen",
+     "Regrouper ses articles pour vendre plus vite en Belgique",
+     "Artikelen bundelen en sneller verkopen op Belgische marketplaces"
+    ],
+    "url": "https://dealdone.be/blog/tweedehands-verkopen-als-bedrijf-in-belgi-regels-btw",
+    "title": "Tweedehands verkopen als bedrijf in België: regels & btw | DealDone Blog",
+    "images": 4,
+    "schema": [
+     "Answer",
+     "Article",
+     "ContactPoint",
+     "FAQPage",
+     "ImageObject",
+     "Organization",
+     "Person",
+     "Question",
+     "WebSite"
+    ],
+    "tables": 0,
+    "questions": [
+     "Wanneer wordt tweedehands verkopen een bedrijfsactiviteit?",
+     "Moet je je bedrijf registreren als wederverkoper?",
+     "Btw op tweedehands goederen in België: wat je moet weten",
+     "Wat kan je eigenlijk verkopen als wederverkoper?",
+     "Welke platformen werken het best voor zakelijke wederverkopers in België?",
+     "Praktische tips voor een legale wederverkoopactiviteit in België",
+     "Veelgestelde vragen",
+     "Start je wederverkoopbedrijf op de juiste manier"
+    ],
+    "word_count": 1601,
+    "meta_description": "Tweedehands verkopen als bedrijf in België? Leer de btw-regels, margeregeling en beste platformen om legaal te starten als wederverkoper in 2026."
+   },
+   {
+    "h1": [
+     "Belgian Margin Scheme (Margeregeling / Régime de la marge) 2026: VAT on Used Goods for Self-Employed"
+    ],
+    "h2": [
+     "Quick Answer",
+     "Who can apply the scheme?",
+     "How to calculate the VAT",
+     "Per-item method versus globalisatiemethode",
+     "Mandatory invoice text (KB 53)",
+     "Required records: aankoopregister and vergelijkingsregister",
+     "BTW-wagen versus marge-wagen",
+     "When the scheme cannot be used",
+     "Frequently Asked Questions"
+    ],
+    "h3": [
+     "What is the margin scheme in Belgium?",
+     "Which goods qualify?",
+     "What is the mandatory invoice text?",
+     "What is an aankoopborderel?",
+     "Can I deduct input VAT under the margin scheme?"
+    ],
+    "url": "https://taxmo.be/blog/belgian-margin-scheme-2026",
+    "title": "Belgian Margin Scheme 2026: VAT on Used Goods Guide | Taxmo",
+    "images": 0,
+    "schema": [
+     "Answer",
+     "Blog",
+     "BlogPosting",
+     "BreadcrumbList",
+     "DefinedTerm",
+     "DefinedTermSet",
+     "FAQPage",
+     "HowTo",
+     "HowToStep",
+     "HowToSupply",
+     "ImageObject",
+     "ListItem",
+     "Organization",
+     "PostalAddress",
+     "PropertyValue",
+     "Question",
+     "SpeakableSpecification",
+     "Thing",
+     "WebPage",
+     "WebSite"
+    ],
+    "tables": 0,
+    "questions": [
+     "What is the margin scheme (margeregeling) in Belgium?",
+     "Which goods qualify for the Belgian margin scheme?",
+     "What is the difference between the per-item method and the globalisation method in Belgium?",
+     "What is the mandatory invoice text under the Belgian margin scheme?",
+     "What is an aankoopborderel (purchase slip) and when is it mandatory?",
+     "Can I deduct input VAT on goods under the Belgian margin scheme?",
+     "Who can apply the scheme?",
+     "What is the margin scheme in Belgium?",
+     "Which goods qualify?",
+     "What is the mandatory invoice text?",
+     "What is an aankoopborderel?",
+     "Can I deduct input VAT under the margin scheme?"
+    ],
+    "word_count": 744,
+    "meta_description": "Belgian margin scheme (Art. 58 §4 WBTW) 2026: qualifying goods, calculation, mandatory Dutch/French invoice text, aankoopregister, globalisatie for car dealers."
+   }
+  ],
+  "covered_subtopics": [
+   "btw-wagen versus marge-wagen",
+   "frequently asked questions",
+   "how to calculate the vat",
+   "mandatory invoice text (kb 53)",
+   "per-item method versus globalisatiemethode",
+   "quick answer",
+   "related articles",
+   "required records: aankoopregister and vergelijkingsregister",
+   "when the scheme cannot be used",
+   "who can apply the scheme?"
+  ]
+ },
+ "related_slugs": [],
+ "status": "published",
+ "published_at": "2026-10-08T15:06:29.281275+00:00",
+ "created_at": "2026-10-08T15:06:29.409635+00:00",
+ "updated_at": "2026-10-08T15:06:29.409635+00:00",
+ "takeaways": [
+  "Occasional sales of your own used belongings stay tax-free in Belgium, no matter how many times you list them.",
+  "Regular buying-to-resell activity triggers VAT registration once the FOD Financiën sees profit intent and organisation.",
+  "The small business VAT exemption covers turnover up to €25,000 a year in 2026, but you must still register and invoice.",
+  "DAC7 forces Vinted, eBay, 2dehands and Etsy to report sellers who cross 30 sales or €2,000 in a calendar year.",
+  "The margin scheme taxes only your profit margin, not the full sale price, if you bought the item VAT-free."
+ ],
+ "article_json_ld": {
+  "@type": "Article",
+  "image": "https://omnivaleur.com/assets/blog/scene/second-hand-sales-tax-belgium.jpg",
+  "author": {
+   "url": "https://omnivaleur.com",
+   "name": "Daniel de Koning",
+   "@type": "Person",
+   "jobTitle": "Founder, Omnivaleur",
+   "knowsAbout": [
+    "cross-listing",
+    "reselling",
+    "Marktplaats",
+    "Vinted",
+    "eBay",
+    "Etsy",
+    "Shopify"
+   ]
+  },
+  "@context": "https://schema.org",
+  "headline": "Second-Hand Sales Tax in Belgium: The Full 2026 Reseller Guide",
+  "publisher": {
+   "@id": "https://omnivaleur.com/#organization",
+   "url": "https://omnivaleur.com",
+   "logo": {
+    "url": "https://omnivaleur.com/logo.png",
+    "@type": "ImageObject"
+   },
+   "name": "Omnivaleur",
+   "@type": "Organization",
+   "sameAs": [
+    "https://www.tiktok.com/@omnivaleur",
+    "https://www.instagram.com/omnivaleur/",
+    "https://www.youtube.com/@Omnivaleur",
+    "https://nl.pinterest.com/Omnivaleur/",
+    "https://www.threads.com/@omnivaleur",
+    "https://www.instagram.com/omnivaleurnl/",
+    "https://www.tiktok.com/@omni.valeur",
+    "https://www.youtube.com/@OmnivaleurNL",
+    "https://chromewebstore.google.com/detail/omnivaleur/gfaogapbhaacfbpdppdcmnkjndlphleh"
+   ]
+  },
+  "wordCount": 2320,
+  "inLanguage": "en",
+  "description": "Second-hand sales tax in Belgium explained: VAT thresholds, margin scheme math, DAC7 reporting and platform rules for 2026, with real euro examples.",
+  "dateModified": "2026-10-08T15:06:29.281275+00:00",
+  "datePublished": "2026-10-08T15:06:29.281275+00:00",
+  "mainEntityOfPage": {
+   "@id": "https://omnivaleur.com/reseller-tools/second-hand-sales-tax-belgium",
+   "@type": "WebPage"
+  }
+ },
+ "language": "en",
+ "translation_of": null
+}
