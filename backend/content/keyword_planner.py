@@ -191,6 +191,22 @@ def ga4_landingspaginas(days: int = 90, limit: int = 60) -> list[dict]:
             for r in rijen if (r.get("landingPage") or "").startswith("/")]
 
 
+def _volume_block(data: dict, aantal: int = 25) -> str:
+    """Gemeten Bing-zoekvolume (NL) bij de zoekvragen waar Google ons het vaakst toont."""
+    from backend.services import bing
+    if not bing.sleutel():
+        return "(no Bing volume data available)"
+    vragen = sorted(data.get("queries") or [], key=lambda q: -q.get("impressions", 0))[:aantal]
+    regels = []
+    for q in vragen:
+        woord = q.get("query") or (q.get("keys") or [""])[0]
+        v = bing.zoekvolume(woord) if woord else None
+        if v:
+            regels.append(f"- {woord}: {v} Bing searches per month in the Netherlands, we had {int(q.get('impressions', 0))} Google impressions")
+    print(f"  Bing: zoekvolume gevonden bij {len(regels)} van {len(vragen)} zoekvragen")
+    return "\n".join(regels) or "(no Bing volume data available)"
+
+
 def _performance_block(data: dict) -> str:
     """Real GSC performance data on already-published pages, if configured — biases new
     suggestions toward topics that are actually getting impressions/clicks."""
@@ -275,6 +291,9 @@ WHAT COMPETING CROSSLISTING TOOLS PUBLISH ON THEIR BLOGS (recent titles). These 
 
 SEARCH QUERIES WHERE GOOGLE ALREADY SHOWS US BUT NOT AT THE TOP (last 90 days). Proven demand: prefer topics that answer these directly:
 {_query_block(data)}
+
+MEASURED SEARCH VOLUME (Bing Webmaster data; Bing is much smaller than Google, so use it to compare topics, not as an absolute number):
+{_volume_block(data)}
 
 OUR BEST-PERFORMING PAGES IN GOOGLE SEARCH (Search Console, last 90 days):
 {_performance_block(data)}
