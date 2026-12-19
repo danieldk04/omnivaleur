@@ -77,3 +77,13 @@ Verder: van 263 artikelen in de sitemap hadden er 183 geen klik en 43 geen verto
 Niet gecontroleerd: wisselingen per week, top 10 in Google, externe links, aanmeldingen per pagina.
 
 Samengevoegd op 19-12 (Daniel: "Ja, voeg ze samen"): de vier paren hierboven. Oude rijen in content_pages staan op status 'redirected' (terugzetten: status 'published' en de regels in SAMENGEVOEGD["A"] weghalen), interne links op 14 pagina's aangepast. Later op 19-12 ook marktplaats-to-etsy-crosslisting-2026 naar cross-list-from-marktplaats-to-etsy (42 tegen 8 vertoningen).
+
+## 19-12-2026: vier Engelse gidsen volledig herschreven (opdracht Daniel, buiten de 8-wekenregel)
+Pagina's: best-time-to-post-on-vinted, marktplaats-fees-explained, how-to-create-bundles-on-vinted, second-hand-sales-tax-belgium.
+Niet opnieuw wijzigen voor 13-02-2027. Oordeel vanaf 16-01-2027 (28 dagen), vergelijken bij gelijke positie.
+Oude versies (titel, tekst, FAQ) en het bouwscript: docs/bijlagen-buiten-git/artikelen-19-12/.
+Google UK op 19-12 voor "best time to post on vinted 2026": Redrip, Reddit, ControlResell, Snappy, wij (5e), Vendy.
+Les: de oude, door AI geschreven teksten bevatten onjuiste feiten (Marktplaats-bumpprijzen, bundelstappen met "max 20" en "Request bundle",
+Belgische bewaartermijn 7 jaar). Feiten nu uit Vinted Help, help.marktplaats.nl (tarievenbestand, ook als zoekveld) en FOD Financiën.
+De Nederlandse versies zijn nog niet nagekeken. Heatmap-uren zijn een startadvies, geen Vinted-cijfers, en zo staat het er ook.
+Het zoekveld leest frontend/assets/data/marktplaats-tarieven.json (stand 19-12); Marktplaats kan tarieven wijzigen.

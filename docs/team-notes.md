@@ -21680,3 +21680,6 @@ Nieuwe dagelijkse taak `omnivaleur-ochtendbriefing` (08:45, alleen op Daniels Ma
 
 ## 19-12-2026: landingsblok op drie overstaproutes (Claude, Daniel: "Ja, bouw ze")
 Live (2a551f71) op zes pagina's: vinted-marktplaats, shopify-vinted, marktplaats-2dehands, NL en EN. Proef, meten na 13-02-2027; uitgangswaarde en afspraken in docs/seo-leerlog.md. De SEO-routine wijzigt deze zes tot dan niet. Besloten geen extra artikelen of pagina's hiervoor te maken.
+
+## 19-12-2026: vier gidsen herschreven (Claude, opdracht Daniel)
+Vinted-plaatstijd, Marktplaats-kosten, Vinted-bundels en Belgische belasting (EN) staan nieuw live, met beelden en rekentools; details in docs/seo-leerlog.md. Oude teksten hadden feitelijke fouten; NL-versies nog niet nagekeken.
