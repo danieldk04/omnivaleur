@@ -21663,3 +21663,6 @@ Nu · Klanten · Groei · Inzichten (was Week) · Werkplaats. Nu = geld, cijfers
 - Geen mail aan nieuwe klanten: niets veranderd sinds 18-12 (kianroche13 geen extensie, koolfrederic computer uit sinds 14-12, nehemiaboeken proef tot 19-12 en afgemeld).
 - Mail: Boekshare videomail verstuurd. Denise (95percent) niet verstuurd: `klant_mail.py` las "stop" uit onze eigen geciteerde koude mail (Outlook-citaat zonder ">"), dus vals alarm, niet omzeild. Siam (Ecomli) vraagt een wederzijdse vermelding: besluit Daniel.
 - WhatsApp niet gelezen: toegang kan in een geplande run niet worden goedgekeurd.
+
+## 19-12-2026: nameting Patta-vest (geplande run, Claude)
+- 19-12-2026: nameting Patta-vest: nog niet online. Oude advertentie geeft 410, plaatsopdracht 12ea70bd staat sinds 18-12 21:53 klaar (heren truien, maat 46 (S) of kleiner, 11 foto's, 99,99), computer van de klant laatst gezien 18-12 16:19, dus geen fout van ons en niets aangepast. Joannine sinds 18-12 18:30: 2 Marktplaats-plaatsingen done, 0 fouten, geen "geen advertentievorm".
