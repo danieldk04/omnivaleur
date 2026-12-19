@@ -239,8 +239,14 @@ def _related_pages_uit_db(page: dict, limit: int = 3) -> list[dict]:
 # dezelfde zoekopdracht. De verliezer staat in de database op 'redirected'.
 # Winnaar is de oudste, algemeenste pagina: die had de meeste inkomende links en
 # staat het langst in Google.
-SAMENGEVOEGD: dict[str, dict[str, str]] = {
-    "A": {},
+SAMENGEVOEGD: dict[str, dict] = {
+    # 19-12-2026: dubbele overstappagina's. Per taal, want het Nederlandse doel
+    # heeft een ander adres dan het Engelse.
+    "A": {
+        "how-to-crosslist-from-etsy-to-ebay-automatically-for-resellers": {"en": "etsy-to-ebay-crosslisting"},
+        "how-to-crosslist-from-marktplaats-to-shopify": {"en": "marktplaats-to-shopify-crosslisting", "nl": "marktplaats-naar-shopify-crosslisting"},
+        "marktplaats-naar-etsy-crosslisting": {"nl": "marktplaats-naar-etsy-crosslisten"},
+    },
     "B": {
         "vintage-book-reselling-automation": "book-reselling-automation",
         "vintage-books-reselling-automation": "book-reselling-automation",
@@ -302,6 +308,8 @@ def _tool_kaart(slug: str, language: str) -> dict | None:
 
 def _render_page(request: Request, language: str, pillar: str, slug: str) -> HTMLResponse:
     doel = SAMENGEVOEGD.get(pillar, {}).get(slug)
+    if isinstance(doel, dict):
+        doel = doel.get(language)
     if doel:
         return RedirectResponse(url=_url_path(language, pillar, doel), status_code=301)
     page = _get_page(language, pillar, slug)
