@@ -145,7 +145,7 @@ def antwoord(uid: str, mapnaam: str, tekst: str, echt: bool) -> int:
         aan = _adres(Z.kop_tekst(orig, "From"))
         fouten = redenen_tegen(aan, klanten, _tijd(Z.kop_tekst(orig, "Date")),
                                _verzonden(imap, date.today() - timedelta(days=30)),
-                               Z.kop_tekst(orig, "Subject") + "\n" + _eigen_tekst(orig), tekst)
+                               Z.kop_tekst(orig, "Subject") + "\n" + _eigen_tekst(orig, None), tekst)
         if fouten:
             print("NIET VERSTUURD:\n- " + "\n- ".join(fouten))
             return 2

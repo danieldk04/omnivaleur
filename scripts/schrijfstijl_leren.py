@@ -13,6 +13,7 @@ want er staan klantgegevens in. Alleen docs/schrijfstijl-daniel.md gaat mee.
 """
 import argparse
 import email
+import html
 import imaplib
 import json
 import os
@@ -31,8 +32,13 @@ NIEUW = DATA / "nieuw.json"
 MAX_TEKST = 3000
 CONCEPT_VENSTER = timedelta(days=4)
 
+# Ook Outlook: "-----Oorspronkelijk bericht-----" en "Op 18-12-2026, 10:21 heeft X geschreven:".
 CITAAT_START = re.compile(
-    r"^\s*(-{2,}\s*)?(Op|On)\s.+(schreef|wrote).*$|^\s*(Van|From):\s.+$", re.I)
+    r"^\s*(-{2,}\s*)?(Op|On)\s(?=.*\d).+(schreef|wrote|geschreven:).*$|"
+    r"^\s*-{2,}\s*(Oorspronkelijk bericht|Original Message)\s*-{2,}", re.I)
+# "Van:" is pas een citaatkop als er een tweede kopregel op volgt: een klant schrijft het ook zelf.
+CITAAT_VAN = re.compile(r"^\s*\*?(Van|From):\*?\s.+$", re.I)
+CITAAT_VERVOLG = re.compile(r"^\s*\*?(Verzonden|Sent|Datum|Date|Aan|To|Onderwerp|Subject):", re.I)
 
 
 def _env() -> None:
@@ -43,19 +49,37 @@ def _env() -> None:
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def _eigen_tekst(msg: email.message.EmailMessage) -> str:
+def _html_naar_regels(bron: str) -> str:
+    """Outlook stuurt soms alles op een regel: de regels volgen uit de blok-tags, niet uit de bron."""
+    bron = re.sub(r"(?is)<(head|style|script)\b.*?</\1>|<!--.*?-->", "", bron)
+    bron = re.sub(r"\s+", " ", bron)
+    bron = re.sub(r"(?i)<(br|hr)\b[^>]*>|</?(div|p|tr|li|ul|ol|table|blockquote|h\d)\b[^>]*>", "\n", bron)
+    return html.unescape(re.sub(r"<[^>]+>", "", bron)).replace("\xa0", " ")
+
+
+def _eigen_tekst(msg: email.message.EmailMessage, max_tekst: int | None = MAX_TEKST) -> str:
+    """Wat de afzender zelf schreef, zonder het geciteerde bericht eronder."""
     deel = msg.get_body(("plain",))
     if deel is not None:
         tekst = deel.get_content()
     else:
         deel = msg.get_body(("html",))
-        tekst = re.sub(r"<[^>]+>", " ", deel.get_content()) if deel else ""
-    regels = []
-    for regel in tekst.splitlines():
-        if regel.lstrip().startswith(">") or CITAAT_START.match(regel):
+        tekst = _html_naar_regels(deel.get_content()) if deel else ""
+    alle = tekst.splitlines()
+    gevuld = [r.strip() for r in alle if r.strip()]
+    regels, n = [], 0
+    for regel in alle:
+        if regel.strip():
+            n += 1
+        volgende = gevuld[n:n + 3]
+        # Een lange "Op ... geschreven:" loopt door op de volgende regel.
+        datumregel = re.match(r"(?i)\s*(Op|On)\s.*\d{1,2}:\d{2}", regel)
+        samen = f"{regel} {volgende[0]}" if datumregel and volgende else regel
+        if (regel.lstrip().startswith(">") or CITAAT_START.match(samen)
+                or (CITAAT_VAN.match(regel) and any(CITAAT_VERVOLG.match(v) for v in volgende))):
             break
         regels.append(regel.rstrip())
-    return re.sub(r"\n{3,}", "\n\n", "\n".join(regels)).strip()[:MAX_TEKST]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(regels)).strip()[:max_tekst]
 
 
 def _gezien() -> set[str]:

@@ -21666,3 +21666,6 @@ Nu · Klanten · Groei · Inzichten (was Week) · Werkplaats. Nu = geld, cijfers
 
 ## 19-12-2026: nameting Patta-vest (geplande run, Claude)
 - 19-12-2026: nameting Patta-vest: nog niet online. Oude advertentie geeft 410, plaatsopdracht 12ea70bd staat sinds 18-12 21:53 klaar (heren truien, maat 46 (S) of kleiner, 11 foto's, 99,99), computer van de klant laatst gezien 18-12 16:19, dus geen fout van ons en niets aangepast. Joannine sinds 18-12 18:30: 2 Marktplaats-plaatsingen done, 0 fouten, geen "geen advertentievorm".
+
+## 19-12-2026: klant_mail.py en Outlook-citaten (Claude)
+- Een geïnteresseerde reactie werd geweigerd als uitschrijfverzoek: de mail was alleen HTML op één regel, dus er werd niets van het citaat (onze "stop je gewoon weer") afgeknipt. `_eigen_tekst` maakt nu eerst regels van de HTML en kent de Outlook-kopregels. Een losse "Van:"-zin van de klant zelf knipt niet meer. Niets verstuurd.
