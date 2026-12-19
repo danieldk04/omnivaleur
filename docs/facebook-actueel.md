@@ -1,4 +1,4 @@
-# Facebook-actueel (bijgewerkt 17-12-2026)
+# Facebook-actueel (bijgewerkt 19-12-2026)
 
 Dit bestand wordt elke ochtend ververst door een routine en gaat voor op alles wat je eerder
 wist. Staat hier iets anders dan in je eigen kennis over een platform: dit bestand wint. Wat hier
@@ -6,7 +6,7 @@ niet staat en je niet zeker weet: zeg het als eigen ervaring of laat het weg. Zo
 (als dat aan staat) voor een vraag over regels of kosten, gebruik dan alleen bronnen van de
 laatste maanden en noem er niets uit als feit zonder dat de bron het zelf zegt.
 
-## Platformnieuws (laatst gecontroleerd 17-12-2026)
+## Platformnieuws (laatst gecontroleerd 19-12-2026)
 
 Vinted
 - Nieuwe voorwaarden sinds 8 oktober 2026: verkopers moeten ze accepteren om te blijven verkopen.
@@ -30,6 +30,8 @@ eBay
 - Onbevestigd (één secundaire bron, geen eBay-aankondiging gevonden): valutaomrekenkosten voor verkopers zouden met 0,25 procentpunt omhoog zijn gegaan per 1-2 december (VK 2,5 naar 2,75%; Duitsland, Frankrijk, Italië, Spanje 3 naar 3,25%).
 - Nederland en België: geen wijziging gevonden (controle 17-11). Frankrijk, Italië en Spanje: een bron noemt wijzigingen per 16 oktober, inhoud onbevestigd.
 
+(Controle 19-12: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay. Facebook-activiteitenlijst gelezen: alle reacties sinds 14-12 komen van de reageerbot, niets nieuws om van te leren.)
+
 (Controle 17-12: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay. De Facebook-activiteitenlijst is NIET gelezen (Chrome niet verbonden), de reacties hieronder zijn van de vorige controle.)
 
 (Controle 15-12: opnieuw niets nieuws bij Vinted, Marktplaats/2dehands of eBay (alleen herhaling van de voorwaarden van oktober); een Nederlandse blog noemt Vinted Pro-accounts per 25-11 zonder commissie voor verkopers, onbevestigd, niet als feit noemen. Facebook-activiteitenlijst gelezen: alle reacties sinds 07-12 komen van de reageerbot, niets nieuws om van te leren.)
@@ -37,6 +39,8 @@ eBay
 (Controle 13-12: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay. Facebook-activiteitenlijst gelezen: alle reacties sinds 07-12 komen van de reageerbot, dus niets nieuws om van te leren.)
 
 ## Wat er bij Omnivaleur de afgelopen weken veranderde (alleen wat verkopers merken)
+- 18-12: Vinted: haalt Vinted zelf een advertentie weg terwijl het artikel in je eigen webshop (WooCommerce/Shopify) nog op voorraad is, dan telt dat niet meer als verkocht en blijven de andere kanalen staan.
+- 17-12: WooCommerce en Shopify: gewijzigde foto's komen vanzelf op het artikel; herplaatsen haalt niets weg zolang de webshopfoto's nog niet gekopieerd zijn.
 - 16-12: 2dehands: een te lange Franse titel wordt ingekort tot 60 tekens (extensie 1.0.456, wacht mogelijk nog op de Chrome Web Store).
 - 15-12: 2dehands: je kunt instellen dat je zoekertje standaard ook in het Frans komt (extensie 1.0.455, wacht mogelijk nog op de Chrome Web Store).
 - 14-12: opzeggen in het dashboard is makkelijker te vinden: een knop bij Account, eerst een reden en een eenmalig aanbod, dan opzeggen; Facebook: bij een niet-ingevuld keuzeveld stuurt de extensie mee wat er stond (1.0.454, wacht mogelijk nog op de Chrome Web Store); WooCommerce: een ander productnummer geldt als een ander stuk en wordt niet meer voorgesteld om te koppelen.
@@ -57,8 +61,6 @@ eBay
 - 02-12: importscherm: zoeken op titel en alleen die stukken importeren, ook boven de 500; een losgekoppeld kanaal telt niet meer mee als actieve advertentie; automatische mails in het Nederlands voor .nl- en .be-adressen.
 - 30-11: Vinted: blijft de rubriek na de eerste poging leeg, dan probeert Omnivaleur het twee keer opnieuw (extensie 1.0.438); Magento-CSV inlezen voor klanten met een grote webshop.
 - 28-11: tipvenster in het dashboard kan verborgen worden (Hide this tip); Etsy-koppeling verder uitgebreid (alleen voor de eigenaar).
-- 27-11: Vinted: fleecejack komt in de juiste rubriek (extensie 1.0.436); prijskop op de site toont vier plannen, Plus en Ultra starten op 1 januari.
-- 26-11: Vinted-verkoopmelding toont nu de titel uit de mail en het aantal artikelen; Etsy-koppeling uitgebreid (alleen voor de eigenaar, nog niet open voor klanten).
 
 ## Daniels recente echte reacties (leer van toon, kopieer geen zinnen)
 - "Pfff vervelend hoor. Zelf nog geen pakje op de verkeerde plek gehad bij Mondial Relay, maar ik hoor het hier wel vaker. Foto van het pakje bij het punt bewaren iig, voor als de koper gaat zeuren"
