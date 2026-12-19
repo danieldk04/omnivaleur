@@ -893,3 +893,5 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 **19-12, platformcontrole:** geen platformwijziging. Marktplaats antwoordde in Daniels Chrome erg traag (merkzoeken 35 s, extensie wacht 3 s); nog niet bekend of klanten dat merken. Zie team-notes.
 
 **19-12, affiliate-outreach:** DM-variant "DM-aanbod" (concreet aanbod in de eerste DM) loopt naast DM-kort; vergelijken bij ongeveer 15 per variant. Details in `docs/affiliate-leerlog.md`.
+
+**19-12, landingspagina's:** drie overstaproutes hebben bovenaan een landingsblok (NL en EN, `backend/content/landing_routes.py`). Proef; niet wijzigen tot de meting van 13-02-2027 (`docs/seo-leerlog.md`).

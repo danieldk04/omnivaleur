@@ -21677,3 +21677,6 @@ Nu · Klanten · Groei · Inzichten (was Week) · Werkplaats. Nu = geld, cijfers
 
 ## 19-12-2026: ochtendbriefing (Claude, opdracht Daniel)
 Nieuwe dagelijkse taak `omnivaleur-ochtendbriefing` (08:45, alleen op Daniels Mac): Google Tasks, agenda en gisteren naast de focus uit het strategiedocument, met oordeel, via Telegram. Opdracht in `docs/routines/ochtendbriefing.md`, taken lezen met `scripts/google_taken.py` (alleen lezen, token in ~/.omnivaleur). Toestemming gegeven en proefbriefing verstuurd (19-12). Zelfde dag: OAuth-app (Google Cloud project claude-tasks-drive, account op authuser 1) op "In production" gezet met omnivaleur.com als homepage, privacy en voorwaarden; token daarna vernieuwd. Bericht kort gemaakt, gekleurd bolletje per domein.
+
+## 19-12-2026: landingsblok op drie overstaproutes (Claude, Daniel: "Ja, bouw ze")
+Live (2a551f71) op zes pagina's: vinted-marktplaats, shopify-vinted, marktplaats-2dehands, NL en EN. Proef, meten na 13-02-2027; uitgangswaarde en afspraken in docs/seo-leerlog.md. De SEO-routine wijzigt deze zes tot dan niet. Besloten geen extra artikelen of pagina's hiervoor te maken.
