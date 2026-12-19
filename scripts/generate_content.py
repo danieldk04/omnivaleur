@@ -74,6 +74,8 @@ async def main():
         zd = _zoekdata()
         print(f"[DRY RUN] zoekdata: {len(zd.get('pages') or [])} pagina's, {len(zd.get('queries') or [])} zoekvragen, "
               f"{len(zd.get('ga4_pages') or [])} landingspagina's uit Analytics")
+        from backend.content.keyword_planner import _volume_block
+        _volume_block(zd)  # print zelf hoeveel zoekvragen een Bing-volume kregen
         # Werkt het Gemini-vangnet? Eén korte vraag, alleen ja/nee in het logboek.
         from backend.services import gemini_vertaling
         try:

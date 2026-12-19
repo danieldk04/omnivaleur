@@ -90,3 +90,8 @@ Het zoekveld leest frontend/assets/data/marktplaats-tarieven.json (stand 19-12);
 
 ## 19-12-2026: ook de vier Nederlandse versies herschreven
 Zelfde opzet en zelfde termijn (niet wijzigen voor 13-02-2027, oordeel vanaf 16-01). Bouwscript build_nl.py in dezelfde map; oude versies als <slug>-nl.json.
+
+## 19-12-2026: how-to-use-marktplaats-in-english herschreven (op verzoek van Daniel, binnen de 8 weken)
+- Voor (3 maanden, Search Console): 10 klikken, 7.630 vert., CTR 0,1%, pos 6,6. "marktplaats english": 4.809 vert., 0 klikken, pos 5,8.
+- Top voor dat woord: marktplaats.nl, AI-overzicht, Reddit, Roomspot. De zoeker wil Marktplaats zelf in het Engels, dus eerste plek niet haalbaar.
+- Gedaan: knop die Marktplaats vertaald opent, zoeken in het Engels, woordenlijst, voorbeeldberichten; oude titel "Marktplaats in English: Is There an English Version?". Niet wijzigen voor 13-02-2027.
