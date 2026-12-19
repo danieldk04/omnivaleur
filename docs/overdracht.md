@@ -110,6 +110,8 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 
 ## Wat er sinds 28-10 gebeurde (de lijn, niet elk detail)
 
+- **19-12: zelflerende SEO.** Beheer, tabblad SEO. Logboek `backend/content/seo_logboek.json`, kansen `seo_kansen.json`, meting elke maandag via `seo-test.yml`. Pagina's alleen wijzigen met bewijs en alles in het logboek zetten (zie `docs/routines/seo-tweewekelijks.md`). Zoekvolumes komen uit Google Keyword Planner en Bing (`scripts/seo_data.py`).
+
 **Nieuwe plannen en prijzen (besluiten 09 en 11-11, alles gebouwd maar UIT).**
 - Vier plannen op actieve artikelen: Light 9,99 tot 20, Pro 19,99 tot 250, Plus 29,99 tot
   1.500, Ultra 49 onbeperkt (Etsy en nieuwe features later). Jaarbetaling: Light 99, Pro 199,
