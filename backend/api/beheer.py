@@ -1514,7 +1514,7 @@ def _voor_jou(signalen: dict, escalaties: list, starter: dict, probleem: str) ->
     # klantenservice op 06-09).
     grens = (datetime.now(timezone.utc) - timedelta(days=ESCALATIE_DAGEN)).isoformat()
     for e in escalaties:
-        if e.get("afgehandeld") or (e.get("wanneer") or "") < grens:
+        if e.get("afgehandeld") or (e.get("wanneer") and e["wanneer"] < grens):
             continue
         # Ging de escalatie over een storing die intussen is gerepareerd, dan is
         # er voor Daniel niets meer te doen. Nagemeten op 29-08-2026: vier van de
