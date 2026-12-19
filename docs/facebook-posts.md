@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 19-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 19-12], Startende Ondernemers, Ambitieuze Ondernemers
+Onderwerp: de opzegknop juist makkelijker vindbaar maken. Geen introductie, geen merknaam, geen link.
+
+> Ik heb laatst de opzegknop van mijn eigen software juist makkelijker te vinden gemaakt. Voelt een beetje als zelf de deur openhouden haha.
+>
+> Hij staat nu gewoon bij je account. Je zegt eerst waarom je weg wilt, krijgt één keer een aanbod, en daarna zeg je echt op.
+>
+> Eigenlijk wil ik vooral die reden horen. Hoe komen jullie erachter waarom een klant afhaakt?
+
+Check: gebouwd op 14-12 (docs/facebook-actueel.md).
+
+## 19-12-2026, cluster FOUNDERS (EN) [KLAAR VOOR 19-12], #BuildInPublic, VibeCoders BuildInPublic
+Onderwerp: een aanname over een ander platform die niet klopte. Geen link.
+
+> My tool had a simple rule. Listing gone from Vinted means the item sold, so take it down everywhere else.
+>
+> Except Vinted can also remove a listing itself, while the item is still sitting in the sellers own webshop, in stock. Now the webshop gets the last word. Felt very obvious about five minutes after I fixed it haha.
+>
+> What did you assume about someone elses platform that turned out wrong?
+
+Check: aangepast op 18-12 (docs/facebook-actueel.md).
+
 ## 17-12-2026, cluster RESELLERS (EN) [KLAAR VOOR 17-12], Ebay Resellers & Thrifters, Reseller Community
 Onderwerp: dubbel verkopen op drukke dagen. Geen introductie, geen merknaam, geen link.
 
