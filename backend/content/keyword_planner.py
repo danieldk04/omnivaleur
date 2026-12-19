@@ -25,7 +25,7 @@ from datetime import date, timedelta
 import anthropic
 
 from backend.config import settings
-from backend.services.google_ads import meets_volume_threshold
+from backend.services import google_ads
 from backend.services import search_console
 
 ZOEKDATA_URL = "https://omnivaleur.com/api/content/zoekdata"
@@ -192,19 +192,25 @@ def ga4_landingspaginas(days: int = 90, limit: int = 60) -> list[dict]:
 
 
 def _volume_block(data: dict, aantal: int = 25) -> str:
-    """Gemeten Bing-zoekvolume (NL) bij de zoekvragen waar Google ons het vaakst toont."""
+    """Gemeten zoekvolume (Google Keyword Planner en Bing) bij de zoekvragen
+    waar Google ons het vaakst toont."""
     from backend.services import bing
-    if not bing.sleutel():
-        return "(no Bing volume data available)"
     vragen = sorted(data.get("queries") or [], key=lambda q: -q.get("impressions", 0))[:aantal]
+    woorden = [w for w in (q.get("query") or (q.get("keys") or [""])[0] for q in vragen) if w]
+    google = google_ads.zoekvolumes(woorden, ("nl", "be"))
     regels = []
-    for q in vragen:
-        woord = q.get("query") or (q.get("keys") or [""])[0]
-        v = bing.zoekvolume(woord) if woord else None
-        if v:
-            regels.append(f"- {woord}: {v} Bing searches per month in the Netherlands, we had {int(q.get('impressions', 0))} Google impressions")
-    print(f"  Bing: zoekvolume gevonden bij {len(regels)} van {len(vragen)} zoekvragen")
-    return "\n".join(regels) or "(no Bing volume data available)"
+    for w in woorden:
+        delen = []
+        if google.get(w):
+            delen.append(f"{google[w]} Google searches per month (NL+BE)")
+        b = bing.zoekvolume(w) if bing.sleutel() else None
+        if b:
+            delen.append(f"{b} Bing searches per month (NL)")
+        if delen:
+            regels.append(f"- {w}: " + ", ".join(delen))
+    print(f"  Zoekvolume: Google bij {sum(1 for w in woorden if google.get(w))}, "
+          f"totaal bij {len(regels)} van {len(woorden)} zoekvragen")
+    return "\n".join(regels) or "(no search volume data available)"
 
 
 def _performance_block(data: dict) -> str:
@@ -292,7 +298,7 @@ WHAT COMPETING CROSSLISTING TOOLS PUBLISH ON THEIR BLOGS (recent titles). These 
 SEARCH QUERIES WHERE GOOGLE ALREADY SHOWS US BUT NOT AT THE TOP (last 90 days). Proven demand: prefer topics that answer these directly:
 {_query_block(data)}
 
-MEASURED SEARCH VOLUME (Bing Webmaster data; Bing is much smaller than Google, so use it to compare topics, not as an absolute number):
+MEASURED SEARCH VOLUME (Google Keyword Planner and Bing Webmaster data; prefer topics people really search for):
 {_volume_block(data)}
 
 OUR BEST-PERFORMING PAGES IN GOOGLE SEARCH (Search Console, last 90 days):
@@ -344,6 +350,12 @@ def suggest_keywords(
         logger.error(f"Keyword-suggestie mislukt: {e}")
         return []
 
+    # Gemeten volume bepaalt wie eerst een plek in de mix krijgt. Geen drempel:
+    # lange zinnen meet Google vaak als 0 en die leveren toch bezoekers op.
+    volumes = google_ads.zoekvolumes(
+        [w for i in ideas for w in (i.get("keyword"), i.get("nl_keyword")) if w], ("nl", "be"))
+    ideas.sort(key=lambda i: -((volumes.get(i.get("keyword")) or 0) + (volumes.get(i.get("nl_keyword")) or 0)))
+
     known_slugs = list(existing_slugs or []) + [_slugify(k) for k in existing_keywords]
     # Het model houdt zich niet altijd aan de mix; per soort nooit meer dan gevraagd.
     ruimte = {f: mix.count(f) for f in mix}
@@ -356,9 +368,6 @@ def suggest_keywords(
             continue
         if ruimte.get(fmt, 0) <= 0:
             logger.info(f"Keyword overgeslagen (soort {fmt} is al vol in deze ronde): {keyword}")
-            continue
-        if not meets_volume_threshold(keyword):
-            logger.info(f"Keyword overgeslagen (te weinig zoekvolume): {keyword}")
             continue
         slug = _slugify(keyword)
         if _is_duplicate_intent(slug, known_slugs):

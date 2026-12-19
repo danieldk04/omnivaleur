@@ -27,7 +27,7 @@ def test_model_mag_de_mix_niet_oprekken():
         f'{{"format": "niche", "keyword": "niche nummer {i}", "nl_keyword": "niche {i}"}}' for i in range(5)
     ) + ',{"format": "howto", "keyword": "how to sell faster on vinted", "nl_keyword": "sneller verkopen op vinted"}]'
     with patch("backend.services.taalmodel.vraag", return_value=antwoord), \
-         patch.object(kp, "meets_volume_threshold", return_value=True), \
+         patch.object(kp.google_ads, "zoekvolumes", return_value={}), \
          patch.object(research, "competitor_blog_topics", return_value=[]), \
          patch.object(kp, "_zoekdata", return_value={"pages": [], "queries": []}):
         items = kp.suggest_keywords([], [], [{"pillar": "A"}] * 12)
