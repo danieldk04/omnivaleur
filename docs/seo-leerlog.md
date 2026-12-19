@@ -87,3 +87,6 @@ Les: de oude, door AI geschreven teksten bevatten onjuiste feiten (Marktplaats-b
 Belgische bewaartermijn 7 jaar). Feiten nu uit Vinted Help, help.marktplaats.nl (tarievenbestand, ook als zoekveld) en FOD Financiën.
 De Nederlandse versies zijn nog niet nagekeken. Heatmap-uren zijn een startadvies, geen Vinted-cijfers, en zo staat het er ook.
 Het zoekveld leest frontend/assets/data/marktplaats-tarieven.json (stand 19-12); Marktplaats kan tarieven wijzigen.
+
+## 19-12-2026: ook de vier Nederlandse versies herschreven
+Zelfde opzet en zelfde termijn (niet wijzigen voor 13-02-2027, oordeel vanaf 16-01). Bouwscript build_nl.py in dezelfde map; oude versies als <slug>-nl.json.

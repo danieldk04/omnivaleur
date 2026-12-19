@@ -171,7 +171,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 
 ## Wat nu open staat (niemand hoeft te wachten op Daniel tenzij er "beslissing" staat)
 
-- 19-12: vier EN-gidsen herschreven (Vinted-plaatstijd, Marktplaats-kosten, bundels, Belgische belasting). NL-versies nog niet op feiten nagekeken; oude teksten bevatten fouten. Zie docs/seo-leerlog.md.
+- 19-12: vier gidsen in EN en NL herschreven (Vinted-plaatstijd, Marktplaats-kosten, bundels, Belgische belasting). Andere AI-gidsen kunnen zulke feitelijke fouten ook bevatten. Zie docs/seo-leerlog.md.
 - (07-12, Daniel, NU) Het bottoken van de kwartaalcheck stond sinds 22-11 in de openbare repo en staat nog in de geschiedenis: intrekken via BotFather en het nieuwe in `~/.claude/skills/kwartaalcheck/telegram.env` zetten. Zie Aanvulling 07-12.
 
 - (08-12, iedereen) Belofte aan listdraft (build in public, verviel 08-12): terugbetalingen en terugboekingen staan op de partnerpagina, voor jaarbetalingen staat niet met zoveel woorden of het percentage over het hele jaarbedrag gaat. Dat nog opschrijven en listdraft antwoorden.
