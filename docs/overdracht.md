@@ -889,3 +889,5 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Geen klantmail verstuurd; niets in de mailbox vroeg erom. Open uit de ronde: advertentievorm-fout Marktplaats (21x, 1 klant), `/api/imports/summary` statement timeout, boekensteunen in rubriek 1387 (klant a88de325). Zie team-notes 18-12.
 
 **19-12, platformcontrole:** geen platformwijziging. Marktplaats antwoordde in Daniels Chrome erg traag (merkzoeken 35 s, extensie wacht 3 s); nog niet bekend of klanten dat merken. Zie team-notes.
+
+**19-12, affiliate-outreach:** DM-variant "DM-aanbod" (concreet aanbod in de eerste DM) loopt naast DM-kort; vergelijken bij ongeveer 15 per variant. Details in `docs/affiliate-leerlog.md`.
