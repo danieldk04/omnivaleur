@@ -6,7 +6,9 @@ aangeraakt. Zo vallen seizoen en Google-updates er grotendeels tegen weg.
 import random
 from datetime import date, timedelta
 
-VENSTERS = {28: (1, 28), 56: (29, 56), 90: (63, 90)}  # dagen na de wijziging
+# Dagen na de wijziging; het voorvenster is steeds even lang. Na een week heeft
+# Google de meeste pagina's opnieuw gelezen.
+VENSTERS = {28: (1, 28), 56: (8, 56), 90: (42, 90)}
 
 
 def per_slug(rijen: list[dict]) -> dict:
@@ -78,7 +80,7 @@ def meet(voor: dict, na: dict, test: list[str], controle: list[str], rondes: int
 def vensters(start: date, vandaag: date) -> dict:
     """{meetmoment: (voorvenster, navenster)} voor de momenten waarvan de cijfers
     al binnen zijn (Search Console loopt drie dagen achter)."""
-    voor = (start - timedelta(days=28), start - timedelta(days=1))
-    return {dag: (voor, (start + timedelta(days=a), start + timedelta(days=b)))
+    return {dag: ((start - timedelta(days=b - a + 1), start - timedelta(days=1)),
+                  (start + timedelta(days=a), start + timedelta(days=b)))
             for dag, (a, b) in VENSTERS.items()
             if start + timedelta(days=b) <= vandaag - timedelta(days=3)}

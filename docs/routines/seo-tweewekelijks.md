@@ -9,6 +9,13 @@ Doel: meetbaar meer klikken uit Google zonder Google te storen. Rustig en lang m
 - Geen nieuwe artikelen toevoegen en niets publiceren. Dat doet de bestaande dagelijkse blogmachine.
 - Titel in de taal van de pagina. Klanttekst blijft tweetalig volgens CLAUDE.md. Geen streepje als leesteken.
 
+## SEO-tests (Daniel, 19-12-2026: "ja, bouw het")
+- Logboek: `docs/seo-tests.json`. Per test een testgroep met één soort wijziging en een even grote controlegroep.
+- Pagina's in een test (beide groepen, ook bij status voorstel) blijven onaangeraakt tot het oordeel op dag 56: niet kiezen in stap 4, geen titel, omschrijving of tekst wijzigen.
+- Elke ronde: `gh workflow run seo-test.yml -f opdracht="meet"`, lees de uitslag met `gh run view <id> --log` en zet hem in het leerlog. Dag 28 is een tussenstand, niets besluiten. Dag 56: "werkt" = titels houden en de aanpak uitbreiden, "werkt averechts" = oude titels terugzetten (staan in het logboek), "niet aantoonbaar" = laten staan en noteren. Dag 90: controle of het blijft.
+- Is er geen test met status voorstel of loopt, stel dan de volgende voor (`opdracht="kandidaten <naam>"`), één soort wijziging, en leg hem Daniel voor. Toepassen (`python3.13 scripts/seo_test.py toepassen <naam>`) alleen na zijn akkoord, daarna indexering aanvragen (stap 5b, hooguit 10 per dag), committen en pushen.
+- In het rapport: hoeveel vertoningen de groepen hebben. Bij kleine groepen is alleen een groot verschil zichtbaar.
+
 ## Stappen
 1. Lees `docs/seo-leerlog.md` (maak hem aan als hij niet bestaat: kolommen pagina, datum wijziging, oude titel, nieuwe titel, CTR/vertoningen/positie ervoor).
 2. Meet in Daniels Chrome (Claude in Chrome, eigen tabblad, daarna sluiten; niet uitloggen, niets wijzigen in Search Console of Ahrefs; de enige uitzondering is indexering aanvragen, stap 5b): Search Console, 28 dagen, per pagina, 250 rijen. Is Chrome niet verbonden of Ahrefs niet ingelogd: zeg het in het rapport en doe de rest.
