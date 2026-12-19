@@ -36,6 +36,7 @@ CSS = """<style>
 .ov-phone{max-width:290px;margin:0 auto;border:8px solid #0A1B3A;border-radius:34px;padding:16px;background:#fff;color:#0A1B3A}
 .ov-phone .row{display:flex;justify-content:space-between;gap:8px;border:1px solid #e6ebf5;border-radius:12px;padding:10px 12px;margin:8px 0}
 .ov-phone .btn2{display:block;text-align:center;background:#064BC7;color:#fff;border-radius:10px;padding:10px;font-weight:700;margin-top:8px}
+@media(max-width:600px){.ov.ov-box{padding:10px}.ov th,.ov td{padding:7px 5px;font-size:12.5px;overflow-wrap:break-word;hyphens:auto}}
 .ov figcaption{font-size:13px;color:#5B6B8C;text-align:center;margin-top:10px}
 </style>"""
 
