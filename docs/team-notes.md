@@ -21651,3 +21651,6 @@ Daniel heeft Facebook van Omnivaleur opnieuw verbonden en wil alles daar ook op.
 
 ## 18-12-2026 (avond): beheer-dashboard van 10 naar 5 tabbladen (Daniel: "less is more")
 Nu · Klanten · Groei · Inzichten (was Week) · Werkplaats. Nu = geld, cijfers, nieuwe klanten in proef (was tab Proef), kaart en "Net gebeurd"; de rest van Live zit achter "Meer cijfers". Groei = oude Overzicht, met Website, Videopagina, Mail en social, Creators als uitklapblokken. Oude links (#live, #proef, #overzicht, #website, #video, #marketing, #creators) springen naar het juiste nieuwe tabblad. Alle element-id's bleven gelijk, dus de data-koppelingen zijn ongewijzigd. Nieuwe opmaak onderaan de stijl in `frontend/beheer.html`.
+
+## 19-12-2026: Leadgen aanvullen (routine, Claude)
+- Wachtrij voor 94, na 94: boven de 40, script deed niets. Koude-mailronde draait (run van 07:58 UTC loopt, 5 geslaagde runs in de 24 uur ervoor), geen gat.
