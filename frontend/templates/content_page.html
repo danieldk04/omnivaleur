@@ -40,6 +40,12 @@
   gtag('config', 'G-VJ5BVD3GCH', (function(){try{if(/[?&]intern=1/.test(location.search))localStorage.setItem('ov_intern','1');if(/[?&]intern=0/.test(location.search))localStorage.removeItem('ov_intern');return localStorage.getItem('ov_intern')==='1'?{traffic_type:'internal'}:{};}catch(e){return{};}})());
 </script>
 {% include "_site_chrome_style.html" %}
+{% if landing %}<style>
+.hero.landing .hero-copy h1 { font-size: clamp(2rem, min(9vw, 2.6vw + 1rem), 3.25rem); margin-top: var(--space-md); }
+.hero.landing .landing-stappen { margin-top: var(--space-lg); display: grid; gap: var(--space-xs); padding-left: 1.2em; list-style: decimal; }
+.hero.landing .landing-klein { margin-top: var(--space-sm); font-size: var(--text-small); max-width: 52ch; }
+@media (max-width: 1000px) { .hero.landing .hero-shot { max-width: 640px; } }
+</style>{% endif %}
 </head>
 <body>
 
@@ -50,6 +56,26 @@
 {% include "_nav.html" %}
 
 <main>
+{% if landing %}
+<header class="hero landing on-field">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <nav class="breadcrumbs" aria-label="{{ 'Kruimelpad' if is_nl else 'Breadcrumb' }}">
+        <a href="{{ '/nl' if is_nl else '/' }}">Home</a><span>/</span>
+        <a href="{{ blog_index_path | default('/blog') }}">Blog</a>
+      </nav>
+      <h1>{{ page.h1 }}</h1>
+      <p class="lede">{{ landing.lede }}</p>
+      <ol class="landing-stappen">{% for s in landing.stappen %}<li>{{ s }}</li>{% endfor %}</ol>
+      <div class="hero-cta"><a class="btn btn-primary" data-cta="landing_boven" href="{{ landing.register }}">{{ landing.knop }}</a></div>
+      <p class="landing-klein">{{ landing.prijs }}</p>
+      <p class="landing-klein">{{ landing.chrome }}</p>
+      {% if language_switch %}<p class="landing-klein"><a href="{{ language_switch.url }}">{{ 'Read this page in English' if is_nl else 'Lees deze pagina in het Nederlands' }}</a></p>{% endif %}
+    </div>
+    <div class="hero-shot"><img src="{{ landing.beeld }}" alt="{{ 'Schermafbeelding van Omnivaleur' if is_nl else 'Screenshot of Omnivaleur' }}" width="1680" height="1050" fetchpriority="high"></div>
+  </div>
+</header>
+{% else %}
 <header class="page-head on-field">
   <div class="article-head">
   <nav class="breadcrumbs" aria-label="{{ 'Kruimelpad' if is_nl else 'Breadcrumb' }}">
@@ -72,10 +98,12 @@
     {% endif %}
   </div>
 </header>
+{% endif %}
 <div class="article-page">
   <article class="doc">
 
-    {% if page.featured_image_url %}
+    {% if landing %}<h2>{{ landing.uitleg }}</h2>{% endif %}
+    {% if page.featured_image_url and not landing %}
     <img class="featured-hero-img" src="{{ page.featured_image_url }}" alt="{{ page.hero_alt or page.h1 }}" width="1200" height="630" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
     {% endif %}
 
@@ -83,10 +111,12 @@
 
     {# Alleen de knop onderaan haalde 0 aanmeldingen uit ±560 bezoeken per 28 dagen
        (12-12-2026): driekwart van de lezers komt daar nooit. #}
+    {% if not landing %}
     <p style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-md);margin:var(--space-lg) 0">
       <span style="flex:1 1 260px">{% if page.language == 'nl' %}<strong>Verkoop je op meer dan één platform?</strong> Zet je item één keer in Omnivaleur en plaats het op Marktplaats, Vinted, eBay en meer.{% else %}<strong>Selling on more than one marketplace?</strong> Add an item once in Omnivaleur and list it on Vinted, Marktplaats, eBay and more.{% endif %}</span>
       <a class="btn btn-primary" data-cta="artikel_boven" href="/register{% if page.language == 'nl' %}?taal=nl{% endif %}">{{ 'Start 7 dagen gratis' if page.language == 'nl' else 'Start 7 days free' }}</a>
     </p>
+    {% endif %}
 
     {% if toc|length >= 3 %}
     <nav class="toc" aria-label="{{ 'Inhoudsopgave' if page.language == 'nl' else 'Table of contents' }}">

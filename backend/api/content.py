@@ -14,6 +14,7 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
+from backend.content.landing_routes import landingsblok
 from backend.config import settings
 from backend.content.branding import (  # noqa: F401  (her-geëxporteerd voor de rest van de codebase)
     KANAAL_LINKS,
@@ -383,6 +384,7 @@ def _render_page(request: Request, language: str, pillar: str, slug: str) -> HTM
             "language_switch": language_switch,
             "toc": toc,
             "tool_kaart": _tool_kaart(page["slug"], page.get("language", "en")),
+            "landing": landingsblok(language, slug),
             "related_pages": _related_pages(page),
             "og_image": og_image,
             "published_at": (article_json_ld.get("datePublished") or page.get("published_at") or "")[:10],

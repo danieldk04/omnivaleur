@@ -56,3 +56,8 @@ Ahrefs 15-12: crawl gestart en klaar, Health Score 99 (10-12: 98), AI Discoverab
 
 ### Tools (15-12)
 GA4 (`ga4_pages`, 90 dagen) bevat geen /tools-landingspagina's; Analytics in Chrome niet geopend. Zoekvragen 90 dagen met reken/check/template-woorden: allemaal 1 tot 9 vertoningen, geen onderwerp boven 100, dus geen nieuwe tool gebouwd en niets in de sheet gezet. Niet gedaan: 4b met geopende concurrentpagina's, tool-verbetering, SERP in Chrome. Titels live gecontroleerd pas na ruim 20 minuten (cache langer dan de 5 minuten uit de code).
+
+## 19-12-2026: landingsblok op drie overstaproutes (proef, opdracht Daniel)
+Bovenaan zes pagina's (NL en EN): vinted-marktplaats, shopify-vinted, marktplaats-2dehands. Titel, H1, omschrijving en adres ongewijzigd; artikel staat eronder. Code: backend/content/landing_routes.py.
+Uitgangswaarde (GA4 14-11 t/m 11-12, alle overstappagina's samen): 43 bezoeken uit zoekmachines, 4 aanmeldingen. Per pagina niet gemeten.
+Meten na 13-02-2027: per pagina aanmeldingen en cta_click landing_boven (GA4), en positie/CTR (Search Console) om te zien of Google niets verloor. Tot dan deze zes niet verder wijzigen.
