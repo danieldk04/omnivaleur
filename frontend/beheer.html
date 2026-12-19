@@ -2105,7 +2105,7 @@ function tekenBlikken() {
     const K = Object.fromEntries(WEEK.kaarten.map(x => [x.key, x]));
     const stappen = doenLijst(WEEK);
     const cijfer = (key, naam) => [K[key] && K[key].waarde != null ? wkTekst(K[key]) : '—', naam];
-    blik('week', stappen.length ? eersteZin(stappen[0].stap) : 'Nog geen stap die de cijfers dragen', stappen.length ? 'let' : '',
+    blik('week', stappen.length ? 'Eerst doen: ' + eersteZin(stappen[0].stap) : 'Nog geen stap die de cijfers dragen', stappen.length ? 'let' : '',
       [cijfer('signups', 'aanmeldingen vorige week'), cijfer('nieuwe_betalers', 'nieuwe betalers'), cijfer('actief', 'actieve klanten')],
       stappen.slice(1, 3).map(r => [eersteZin(r.stap), 'stil']));
   } else {
@@ -2133,7 +2133,7 @@ function tekenBlikken() {
 
 // Eerst de samenvatting, dan al het oude achter één knop. `houd` blijft zichtbaar.
 function inklappen() {
-  const houd = { klanten: (n) => n.querySelector && n.querySelector('#lv-klanten'), groei: (n) => n.querySelector && n.querySelector('#gr-omzet') };
+  const houd = { klanten: (n) => n.querySelector && n.querySelector('#lv-klanten'), groei: (n) => n.querySelector && n.querySelector('#gr-omzet'), seo: (n) => n.querySelector && n.querySelector('#seo-kring') };
   for (const sectie of document.querySelectorAll('main > section')) {
     const tab = sectie.id.slice(4);
     const alles = document.createElement('details');
