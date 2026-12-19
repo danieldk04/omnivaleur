@@ -48,17 +48,23 @@ def main() -> None:
     if run("git", "status", "--porcelain", "frontend/assets/blog/scene").strip():
         run("git", "commit", "-m", f"Onderwerpbeelden voor {len(zonder)} nieuwe pagina's\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>")
         run("git", "push", "origin", "main")
-    commit = run("git", "rev-parse", "--short=8", "HEAD").strip()
+    # De laatste commit die de beelden raakt, niet HEAD: een latere commit met alleen
+    # documentatie deployt niet, en dan wachtte dit voor niets (19-12-2026).
+    commit = run("git", "log", "-1", "--format=%H", "--", "frontend/assets/blog/scene").strip()
     for _ in range(30):
         try:
-            h = json.load(urllib.request.urlopen("https://omnivaleur.com/health", timeout=20))
-            if h.get("commit", "").startswith(commit[:7]) or h.get("commit") == commit:
+            vraag = urllib.request.Request("https://omnivaleur.com/health",
+                                           headers={"User-Agent": "omnivaleur-routine"})  # zonder: 403
+            h = json.load(urllib.request.urlopen(vraag, timeout=20))
+            live = h.get("commit", "")
+            if live and subprocess.run(["git", "merge-base", "--is-ancestor", commit, live],
+                                       cwd=ROOT, capture_output=True).returncode == 0:
                 break
         except Exception:
             pass
         time.sleep(20)
     else:
-        raise SystemExit("Server draait de commit nog niet; later opnieuw draaien, de database is niet omgezet.")
+        raise SystemExit("Server draait de beelden nog niet; later opnieuw draaien, de database is niet omgezet.")
     time.sleep(30)
     print(run("python3.13", "scripts/beeld_toepassen.py", "--apply")[-600:])
 
