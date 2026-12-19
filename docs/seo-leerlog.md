@@ -61,3 +61,17 @@ GA4 (`ga4_pages`, 90 dagen) bevat geen /tools-landingspagina's; Analytics in Chr
 Bovenaan zes pagina's (NL en EN): vinted-marktplaats, shopify-vinted, marktplaats-2dehands. Titel, H1, omschrijving en adres ongewijzigd; artikel staat eronder. Code: backend/content/landing_routes.py.
 Uitgangswaarde (GA4 14-11 t/m 11-12, alle overstappagina's samen): 43 bezoeken uit zoekmachines, 4 aanmeldingen. Per pagina niet gemeten.
 Meten na 13-02-2027: per pagina aanmeldingen en cta_click landing_boven (GA4), en positie/CTR (Search Console) om te zien of Google niets verloor. Tot dan deze zes niet verder wijzigen.
+
+## 19-12-2026: kannibalisatiecheck (skill keyword-cannibalization-check, Search Console 18-09 t/m 16-12)
+Zoekvraag plus pagina, 1.823 zoekvragen. Drempel verlaagd naar 50 vertoningen (standaard 100): 4 overlappende groepen, geen enkele met klikken op de gedeelde zoekvragen. Geen echt probleem.
+- marktplaats-to-vinted en vinted-to-marktplaats op "is vinted better than marktplaats" (327): andere richting, laten.
+- buyer-protection en fees-explained (128): andere intentie, laten.
+- best-flyp-alternative en omnivaleur-vs-flyp (115): laten, weinig volume.
+- omnivaleur-vs-oneshop en vs-vendoo op "oneshop vs vendoo" (58): laten.
+Wel vier paren met hetzelfde onderwerp in bijna hetzelfde adres (samenvoegen voorgesteld, nog niet gedaan):
+- /crosslisting/how-to-crosslist-from-etsy-to-ebay-automatically-for-resellers naar /crosslisting/etsy-to-ebay-crosslisting
+- /crosslisting/how-to-crosslist-from-marktplaats-to-shopify naar /crosslisting/marktplaats-to-shopify-crosslisting
+- /nl/crosslisten/how-to-crosslist-from-marktplaats-to-shopify naar /nl/crosslisten/marktplaats-naar-shopify-crosslisting
+- /nl/crosslisten/marktplaats-naar-etsy-crosslisting naar /nl/crosslisten/marktplaats-naar-etsy-crosslisten (42 tegen 3 vertoningen)
+Verder: van 263 artikelen in de sitemap hadden er 183 geen klik en 43 geen vertoning in 90 dagen (deels te nieuw om te oordelen).
+Niet gecontroleerd: wisselingen per week, top 10 in Google, externe links, aanmeldingen per pagina.
