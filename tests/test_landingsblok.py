@@ -29,3 +29,13 @@ def test_landingsblok(monkeypatch):
         assert 'data-cta="artikel_boven"' not in html
     gewoon = client.get("/crosslisting/ebay-to-shopify-crosslisting").text
     assert "landing_boven" not in gewoon and 'data-cta="artikel_boven"' in gewoon
+
+
+def test_links_vanaf_home_en_marktplaatsen():
+    from pathlib import Path
+    front = Path(__file__).parent.parent / "frontend"
+    for bestand, taal in [("index.html", "en"), ("nl.html", "nl"), ("marketplaces.html", "en"), ("marketplaces.nl.html", "nl")]:
+        html = (front / bestand).read_text()
+        for l, slug in PAGINAS:
+            if l == taal:
+                assert f'href="{content._url_path(l, "A", slug)}"' in html, (bestand, slug)
