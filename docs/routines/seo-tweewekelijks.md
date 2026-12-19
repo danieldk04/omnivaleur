@@ -9,12 +9,14 @@ Doel: meetbaar meer klikken uit Google zonder Google te storen. Rustig en lang m
 - Geen nieuwe artikelen toevoegen en niets publiceren. Dat doet de bestaande dagelijkse blogmachine.
 - Titel in de taal van de pagina. Klanttekst blijft tweetalig volgens CLAUDE.md. Geen streepje als leesteken.
 
-## SEO-tests (Daniel, 19-12-2026: "ja, bouw het")
-- Logboek: `docs/seo-tests.json`. Per test een testgroep met één soort wijziging en een even grote controlegroep.
-- Pagina's in een test (beide groepen, ook bij status voorstel) blijven onaangeraakt tot het oordeel op dag 56: niet kiezen in stap 4, geen titel, omschrijving of tekst wijzigen.
-- Elke ronde: `gh workflow run seo-test.yml -f opdracht="meet"`, lees de uitslag met `gh run view <id> --log` en zet hem in het leerlog. Dag 28 is een tussenstand, niets besluiten. Dag 56: "werkt" = titels houden en de aanpak uitbreiden, "werkt averechts" = oude titels terugzetten (staan in het logboek), "niet aantoonbaar" = laten staan en noteren. Dag 90: controle of het blijft.
-- Is er geen test met status voorstel of loopt, stel dan de volgende voor (`opdracht="kandidaten <naam>"`), één soort wijziging, en leg hem Daniel voor. Toepassen (`python3.13 scripts/seo_test.py toepassen <naam>`) alleen na zijn akkoord, daarna indexering aanvragen (stap 5b, hooguit 10 per dag), committen en pushen.
-- In het rapport: hoeveel vertoningen de groepen hebben. Bij kleine groepen is alleen een groot verschil zichtbaar.
+## Zelflerend logboek (Daniel, 19-12-2026: "een echt zelflerend systeem", "moet echt aantoonbaar bewijs voor zijn")
+Deze regels gaan voor op stap 4 en 5 hieronder waar ze verschillen. Daniel ziet alles in Beheer, tabblad SEO.
+- Opslag: `backend/content/seo_logboek.json` (elke wijziging met reden, bewijs en metingen) en `seo_kansen.json` (pagina's met bewijs). De GitHub-taak `seo-test.yml` werkt beide elke maandag bij; vers draaien: `gh workflow run seo-test.yml -f opdracht=meet`, daarna `git pull`.
+- **Alleen wijzigen met bewijs:** kies uit `seo_kansen.json` de pagina's met `vrij_vanaf` leeg (aantoonbaar minder klikken dan normaal op die positie, kans op toeval onder 5%). Geen kans vrij, dan niets wijzigen. Daniel gaf op 19-12 toestemming om met zulk bewijs zelf door te voeren.
+- **Elke wijziging in het logboek**, ook herschrijvingen en andere soorten, met `id`, `datum`, `soort`, `opzet` ("achteraf", of "test" bij loting met `controle`), `slugs`, `reden`, `bewijs` (echte cijfers), `metingen: {}`. Titels: zet `paginas` met `oud` en `nieuw`, `status: "voorstel"`, en draai `python3.13 scripts/seo_test.py toepassen <id>`. Daarna indexering aanvragen (stap 5b), committen en pushen.
+- Zijn er acht of meer vrije kansen tegelijk: loot de helft als controlegroep (`opzet: "test"`, `backend.content.seo_test.verdeel`). Alleen zo kan een les "bewezen" worden.
+- **Leren toepassen:** stand "bewezen: helpt" uit Beheer (of `meet`) = die aanpak gebruiken voor alle kansen; "bewezen: schaadt" = stoppen en de oude titels uit het logboek terugzetten; "aanwijzing" = eerst testen met loting. Bewezen lessen gaan vanzelf mee in de blogmachine.
+- Pagina's in een lopende test blijven met rust tot dag 56. In het rapport: welke lessen veranderd zijn en welke wijziging op welk bewijs berust.
 
 ## Stappen
 1. Lees `docs/seo-leerlog.md` (maak hem aan als hij niet bestaat: kolommen pagina, datum wijziging, oude titel, nieuwe titel, CTR/vertoningen/positie ervoor).

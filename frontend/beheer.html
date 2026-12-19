@@ -486,6 +486,7 @@ body.wk-aan main { max-width: none; padding: 0; }
 @keyframes lv-groei { from { width: 0; } }
 @media (prefers-reduced-motion: reduce) { .lv-groei { animation: none; } }
 
+.seo-knop { font: inherit; font-size: 13px; font-weight: 600; background: var(--kaart); color: var(--tekst); border: 1px solid var(--rand); border-radius: 10px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
 .seo-kop { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
 #tab-seo .lv-blok { margin-bottom: 14px; }
 .seo-tegels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -694,7 +695,7 @@ details.uitklap[open] > summary::after { transform: rotate(-135deg) translateY(-
 
   <!-- ─────────────────────────────── SEO -->
   <section id="tab-seo" hidden>
-    <div class="seo-kop"><span class="lv-klein" id="seo-stand">metingen ophalen…</span><button class="knop stil" type="button" onclick="haalSeo(true)">Opnieuw meten</button></div>
+    <div class="seo-kop"><span class="lv-klein" id="seo-stand">metingen ophalen…</span><button class="seo-knop" type="button" onclick="haalSeo(true)">Opnieuw meten</button></div>
     <div class="seo-tegels" id="seo-tegels"></div>
     <div class="lv-blok"><h2>Wat we geleerd hebben</h2><div id="seo-lessen"></div></div>
     <div class="lv-blok"><h2>Kansen met bewijs</h2><p class="lv-klein">Pagina's die aantoonbaar minder klikken halen dan onze andere pagina's op dezelfde plek in Google.</p><div id="seo-kansen"></div></div>
@@ -1919,11 +1920,13 @@ function toonSeo(d) {
   el('seo-tegels').innerHTML = [[wijz.length, 'wijzigingen gevolgd'], [gemeten, 'al gemeten'], [d.lessen.filter(l => l.stand.startsWith('bewezen')).length, 'bewezen lessen']]
     .map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('');
 
-  el('seo-lessen').innerHTML = [...d.lessen].sort((a, b) => (b.gemeten - a.gemeten) || (b.wijzigingen - a.wijzigingen)).map(l => `
-    <div class="seo-rij"><div class="seo-regel"><b>${veilig(l.soort)}</b>${seoChip(l.stand)}</div>` + (l.gemeten ? `
+  const nog = d.lessen.filter(l => !l.gemeten).map(l => l.soort);
+  el('seo-lessen').innerHTML = d.lessen.filter(l => l.gemeten).map(l => `
+    <div class="seo-rij"><div class="seo-regel"><b>${veilig(l.soort)}</b>${seoChip(l.stand)}</div>
       <div class="seo-balk"><i style="width:${l.kans}%"></i></div>
       <div class="lv-klein">${l.kans}% kans dat het helpt · klikpercentage ${seoGetal(l.effect)} punt t.o.v. niet gewijzigd · ${l.gemeten} van ${l.wijzigingen} gemeten</div>
-      <div class="seo-meer">${veilig(l.doen)}</div>` : '') + '</div>').join('');
+      <div class="seo-meer">${veilig(l.doen)}</div></div>`).join('')
+    + (nog.length ? `<div class="seo-rij lv-klein">Nog niet gemeten: ${nog.map(veilig).join(', ')}.</div>` : '');
 
   const k = (d.kansen && d.kansen.paginas) || [];
   el('seo-kansen').innerHTML = k.length ? k.map(p => `
