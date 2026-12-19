@@ -540,6 +540,29 @@ body.wk-aan main { max-width: none; padding: 0; }
 .seo-uitleg { padding-left: 18px; font-size: 13.5px; }
 @media (prefers-reduced-motion: reduce) { #tab-seo * { animation: none !important; } }
 
+/* ══ In één oogopslag (19-12-2026): elk tabblad begint hiermee, de rest is dicht ══ */
+.blik { max-width: 900px; margin: 0 auto 16px; }
+.blik-zin { display: flex; gap: 14px; align-items: center; font-size: 27px; font-weight: 800; letter-spacing: -.6px; line-height: 1.25; margin: 6px 0 16px; color: var(--tekst); }
+.blik-zin i { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; background: var(--groen); animation: blik-adem 2.4s ease-in-out infinite; }
+.blik-zin.let i { background: #f59e0b; } .blik-zin.fout i { background: var(--rood); }
+@keyframes blik-adem { 50% { box-shadow: 0 0 0 8px rgba(148,163,184,.18); } }
+.blik-tegels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.blik-tegels div { background: var(--kaart); border: 1px solid var(--rand); border-radius: 16px; padding: 16px 18px; font-size: 13px; color: var(--zacht); animation: blik-op .5s cubic-bezier(.2,.8,.2,1) both; }
+.blik-tegels div:nth-child(2) { animation-delay: .07s; } .blik-tegels div:nth-child(3) { animation-delay: .14s; }
+.blik-tegels b { display: block; font-size: 36px; font-weight: 800; letter-spacing: -1.4px; color: var(--tekst); white-space: nowrap; }
+@keyframes blik-op { from { opacity: 0; transform: translateY(10px); } }
+.blik-doe { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.blik-doe li { background: var(--kaart); border: 1px solid var(--rand); border-left: 4px solid #f59e0b; border-radius: 12px; padding: 11px 14px; font-size: 14.5px; color: var(--tekst); overflow-wrap: anywhere; }
+.blik-doe li.fout { border-left-color: var(--rood); }
+.blik-doe li.stil { border-left-color: var(--rand); color: var(--zacht); }
+details.alles { margin-top: 6px; }
+details.alles > summary { cursor: pointer; list-style: none; max-width: 900px; margin: 0 auto 14px; text-align: center; font-weight: 700; font-size: 14px; color: var(--zacht); border: 1px dashed var(--rand); border-radius: 12px; padding: 10px; }
+details.alles > summary::-webkit-details-marker { display: none; }
+details.alles > summary::after { content: " ▾"; } details.alles[open] > summary::after { content: " ▴"; }
+@media (max-width: 600px) { .blik-zin { font-size: 21px; } .blik-tegels { gap: 6px; } .blik-tegels div { padding: 11px; font-size: 11.5px; } .blik-tegels b { font-size: 23px; letter-spacing: -.6px; } }
+@media (prefers-reduced-motion: reduce) { .blik * { animation: none !important; } }
+header .knop.stil { background: var(--kaart); color: var(--zacht); border: 1px solid var(--rand); }
+
 /* ══ Nieuwe opmaak (18-12-2026): minder tabs, meer beeld, minder tekst ══ */
 body:not(.wk-aan) {
   --bg: #f3f5fa; --rand: #e6e9f2; --zacht: #6b7490; --blauw: #4f46e5; --tekst: #141a33;
@@ -2036,6 +2059,95 @@ async function haalSeo(vers) {
   catch (e) { el('seo-stand').textContent = 'Kon de SEO-kennis niet ophalen: ' + e.message; }
 }
 
+// ---------------------------------------------------------------- in één oogopslag
+const BLIK = { proef: null, werk: null, seo: null };
+const naamVan = (email) => String(email || '').split('@')[0];
+const eersteZin = (t) => String(t || '').split(/(?<=[.!?])\s/)[0];
+const kort = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t; };
+
+function blik(tab, zin, toon, tegels, doen) {
+  const doel = el('blik-' + tab);
+  if (!doel) return;
+  const meer = (doen || []).length - 3;
+  const html = `<div class="blik-zin ${toon}"><i></i><span>${veilig(zin)}</span></div>
+    <div class="blik-tegels">${tegels.map(([n, t]) => `<div><b>${veilig(n)}</b>${veilig(t)}</div>`).join('')}</div>`
+    + (doen && doen.length ? `<ul class="blik-doe">${doen.slice(0, 3).map(([tekst, soort]) => `<li class="${soort || ''}">${veilig(tekst)}</li>`).join('')}
+      ${meer > 0 ? `<li class="stil">en nog ${meer}, zie alle details</li>` : ''}</ul>` : '');
+  // Alleen bij een verandering opnieuw tekenen, anders begint de animatie elke halve minuut opnieuw.
+  if (doel.dataset.html !== html) { doel.dataset.html = html; doel.innerHTML = html; }
+}
+
+function tekenBlikken() {
+  const kern = LAATSTE.kern || {}, g = kern.geld || {}, k = kern.klanten || {};
+  const euroKort = (v) => v == null ? '—' : '€ ' + Math.round(v).toLocaleString('nl-NL');
+  const getalOf = (v) => v == null ? '—' : v;
+
+  if (LAATSTE.kern && BLIK.proef) {
+    const klanten = BLIK.proef.klanten || [];
+    const vast = klanten.filter(x => x.stand === 'vast');
+    const doen = vast.map(x => [`Help ${naamVan(x.email)}: ${kort((x.blokkades[0] || {}).tekst || 'zit vast', 80)}`, 'fout']);
+    if (g.open_facturen) doen.push([`${euroKort(g.open_bedrag)} niet geïnd (${g.open_facturen} ${g.open_facturen === 1 ? 'factuur' : 'facturen'})`]);
+    const bijna = (k.klanten || []).filter(r => r.dagen_over != null && r.dagen_over >= 0 && r.dagen_over <= 2);
+    if (bijna.length) doen.push([`Proef loopt bijna af: ${bijna.map(r => naamVan(r.email)).join(', ')}`]);
+    blik('nu', vast.length ? `${vast.length} ${vast.length === 1 ? 'nieuwe klant zit' : 'nieuwe klanten zitten'} vast` : doen.length ? `${doen.length} ${doen.length === 1 ? 'ding vraagt' : 'dingen vragen'} aandacht` : 'Alles loopt',
+      vast.length ? 'fout' : doen.length ? 'let' : '',
+      [[euroKort(g.mrr), 'omzet per maand'], [getalOf(g.betalend), 'betalende klanten'], [klanten.length, 'nieuw in 14 dagen']], doen);
+  }
+  if (LAATSTE.kern) {
+    blik('klanten', `${getalOf(k.actief_7d)} van ${getalOf(k.totaal)} accounts waren deze week actief`, k.actief_7d ? '' : 'fout',
+      [[getalOf(g.betalend), 'betalend'], [getalOf(g.proef), 'in proef'], [getalOf(k.nieuw_7d), 'nieuw deze week']]);
+    const a = (LAATSTE.web && LAATSTE.web.analytics) || {};
+    blik('groei', `${euroKort(g.mrr)} per maand, ${getalOf(k.nieuw_7d)} ${k.nieuw_7d === 1 ? 'nieuw account' : 'nieuwe accounts'} deze week`, k.nieuw_7d ? '' : 'let',
+      [[euroKort(g.mrr), 'omzet per maand'], [a.bezoeken_7d == null ? '—' : a.bezoeken_7d.toLocaleString('nl-NL'), 'bezoeken, 7 dagen'], [getalOf(k.nieuw_7d), 'nieuwe accounts']]);
+  }
+  if (WEEK && WEEK.kaarten) {
+    const K = Object.fromEntries(WEEK.kaarten.map(x => [x.key, x]));
+    const stappen = doenLijst(WEEK);
+    const cijfer = (key, naam) => [K[key] && K[key].waarde != null ? wkTekst(K[key]) : '—', naam];
+    blik('week', stappen.length ? eersteZin(stappen[0].stap) : 'Nog geen stap die de cijfers dragen', stappen.length ? 'let' : '',
+      [cijfer('signups', 'aanmeldingen vorige week'), cijfer('nieuwe_betalers', 'nieuwe betalers'), cijfer('actief', 'actieve klanten')],
+      stappen.slice(1, 3).map(r => [eersteZin(r.stap), 'stil']));
+  }
+  if (BLIK.seo) {
+    const d = BLIK.seo, kansen = (d.kansen && d.kansen.paginas) || [];
+    const vrij = kansen.filter(p => !p.vrij_vanaf).length;
+    const eerst = kansen.map(p => p.vrij_vanaf).filter(Boolean).sort()[0];
+    const les = d.lessen.filter(l => l.kans != null).sort((a, b) => b.gemeten - a.gemeten)[0];
+    blik('seo', vrij ? `${vrij} ${vrij === 1 ? 'pagina kan' : "pagina's kunnen"} nu beter, de routine pakt dat op` : eerst ? `Niets te doen. Eerstvolgende kans op ${seoDag(eerst)}` : 'Niets te doen', '',
+      [[les ? les.kans + '%' : '—', les ? `kans dat ${les.soort} helpt` : 'nog niets gemeten'], [kansen.length, "pagina's blijven achter"], [d.lessen.filter(l => l.stand.startsWith('bewezen')).length, 'bewezen lessen']]);
+  }
+  if (BLIK.werk && BLIK.werk.gekoppeld) {
+    const w = BLIK.werk, st = w.starter || {}, jij = w.voor_jou || [];
+    const stil = st.waarschuwing || w.sessie_probleem;
+    blik('systeem', stil ? 'Er wordt niets meer vanzelf opgepakt' : jij.length ? `${jij.length} ${jij.length === 1 ? 'punt wacht' : 'punten wachten'} op jou` : 'Alles draait, niets voor jou',
+      stil ? 'fout' : jij.length ? 'let' : '',
+      [[(w.wachtrij || []).length, 'storingen open'], [(w.gedaan || []).length, 'teruggemeld'], [klok(st.laatste_ronde) || 'nooit', 'laatste ronde']],
+      (stil ? [[kort(stil, 110), 'fout']] : []).concat(jij.map(a => [`${a.wie}: ${kort(a.wat, 90)}`])));
+  } else if (BLIK.werk) {
+    blik('systeem', BLIK.werk.reden || 'Nog niets doorgegeven', 'let', []);
+  }
+}
+
+// Eerst de samenvatting, dan al het oude achter één knop. `houd` blijft zichtbaar.
+function inklappen() {
+  const houd = { klanten: (n) => n.querySelector && n.querySelector('#lv-klanten'), groei: (n) => n.querySelector && n.querySelector('#gr-omzet') };
+  for (const sectie of document.querySelectorAll('main > section')) {
+    const tab = sectie.id.slice(4);
+    const alles = document.createElement('details');
+    alles.className = 'alles';
+    alles.innerHTML = '<summary>Alle details</summary>';
+    for (const kind of [...sectie.children]) if (!(houd[tab] && houd[tab](kind))) alles.appendChild(kind);
+    const kop = document.createElement('div');
+    kop.className = 'blik';
+    kop.id = 'blik-' + tab;
+    sectie.prepend(kop);
+    sectie.appendChild(alles);
+  }
+  const na = (naam, bewaar) => { const oud = window[naam]; window[naam] = function (d) { if (bewaar) BLIK[bewaar] = d; const r = oud.apply(this, arguments); tekenBlikken(); return r; }; };
+  na('toonKern'); na('toonWebsite'); na('toonWeek'); na('toonProef', 'proef'); na('toonWerkplaats', 'werk'); na('toonSeo', 'seo');
+}
+inklappen();
+
 function start() {
   el('inlog').style.display = 'none';
   el('scherm').style.display = 'block';
@@ -2181,6 +2293,7 @@ document.addEventListener('input', (e) => { if (e.target.id === 'lv-zoek') { LV_
 function lvTeken(t) {
   if (!lvAan() || !LV) { LV_LOOPT = false; return; }
   const cv = el('lv-kaart'), W = cv.clientWidth, H = cv.clientHeight, r = window.devicePixelRatio || 1;
+  if (!W) { requestAnimationFrame(lvTeken); return; }   // staat ingeklapt
   if (cv.width !== Math.round(W * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
   const x = cv.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
   const smal = W < 560, kl = LV.klanten.slice(0, 16), pl = Object.keys(LV.platforms).sort();
