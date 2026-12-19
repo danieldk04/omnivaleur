@@ -17,7 +17,29 @@
   ],
   "reden": "Weinig klikken op acht artikelen.",
   "bewijs": "Toen alleen sitebrede cijfers vastgelegd (28 dagen: 9,4K vertoningen, 134 klikken); geen bewijs per pagina.",
-  "metingen": {}
+  "metingen": {
+   "28": {
+    "kans": 78,
+    "vertoningen": 27600,
+    "ctr_test": -0.008,
+    "ctr_controle": -0.341,
+    "ctr_effect": 0.333,
+    "marge": [
+     -0.36,
+     0.969
+    ],
+    "positie_effect": 1.14,
+    "klikken_test": [
+     16,
+     54
+    ],
+    "klikken_controle": [
+     31,
+     38
+    ],
+    "oordeel": "niet aantoonbaar"
+   }
+  }
  },
  {
   "id": "2026-10-30-titels",
@@ -36,7 +58,29 @@
   ],
   "reden": "Vervolg op 29-10.",
   "bewijs": "Geen bewijs per pagina vastgelegd.",
-  "metingen": {}
+  "metingen": {
+   "28": {
+    "kans": 90,
+    "vertoningen": 2459,
+    "ctr_test": 0.303,
+    "ctr_controle": -0.329,
+    "ctr_effect": 0.632,
+    "marge": [
+     -0.182,
+     2.056
+    ],
+    "positie_effect": -0.4,
+    "klikken_test": [
+     6,
+     16
+    ],
+    "klikken_controle": [
+     31,
+     36
+    ],
+    "oordeel": "niet aantoonbaar"
+   }
+  }
  },
  {
   "id": "2026-12-01-titels",
