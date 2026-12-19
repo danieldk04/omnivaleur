@@ -76,4 +76,4 @@ Wel vier paren met hetzelfde onderwerp in bijna hetzelfde adres (samenvoegen voo
 Verder: van 263 artikelen in de sitemap hadden er 183 geen klik en 43 geen vertoning in 90 dagen (deels te nieuw om te oordelen).
 Niet gecontroleerd: wisselingen per week, top 10 in Google, externe links, aanmeldingen per pagina.
 
-Samengevoegd op 19-12 (Daniel: "Ja, voeg ze samen"): de vier paren hierboven. Oude rijen in content_pages staan op status 'redirected' (terugzetten: status 'published' en de regels in SAMENGEVOEGD["A"] weghalen), interne links op 14 pagina's aangepast. Nog open: Engels heeft ook twee Etsy-pagina's (cross-list-from-marktplaats-to-etsy en marktplaats-to-etsy-crosslisting-2026).
+Samengevoegd op 19-12 (Daniel: "Ja, voeg ze samen"): de vier paren hierboven. Oude rijen in content_pages staan op status 'redirected' (terugzetten: status 'published' en de regels in SAMENGEVOEGD["A"] weghalen), interne links op 14 pagina's aangepast. Later op 19-12 ook marktplaats-to-etsy-crosslisting-2026 naar cross-list-from-marktplaats-to-etsy (42 tegen 8 vertoningen).

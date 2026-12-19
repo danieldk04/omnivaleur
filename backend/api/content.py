@@ -246,6 +246,7 @@ SAMENGEVOEGD: dict[str, dict] = {
         "how-to-crosslist-from-etsy-to-ebay-automatically-for-resellers": {"en": "etsy-to-ebay-crosslisting"},
         "how-to-crosslist-from-marktplaats-to-shopify": {"en": "marktplaats-to-shopify-crosslisting", "nl": "marktplaats-naar-shopify-crosslisting"},
         "marktplaats-naar-etsy-crosslisting": {"nl": "marktplaats-naar-etsy-crosslisten"},
+        "marktplaats-to-etsy-crosslisting-2026": {"en": "cross-list-from-marktplaats-to-etsy"},
     },
     "B": {
         "vintage-book-reselling-automation": "book-reselling-automation",

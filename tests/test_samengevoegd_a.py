@@ -14,6 +14,7 @@ def test_doorverwijzing(monkeypatch):
         ("/crosslisting/how-to-crosslist-from-marktplaats-to-shopify", "/crosslisting/marktplaats-to-shopify-crosslisting"),
         ("/nl/crosslisten/how-to-crosslist-from-marktplaats-to-shopify", "/nl/crosslisten/marktplaats-naar-shopify-crosslisting"),
         ("/nl/crosslisten/marktplaats-naar-etsy-crosslisting", "/nl/crosslisten/marktplaats-naar-etsy-crosslisten"),
+        ("/crosslisting/marktplaats-to-etsy-crosslisting-2026", "/crosslisting/cross-list-from-marktplaats-to-etsy"),
     ]:
         r = client.get(oud, follow_redirects=False)
         assert (r.status_code, r.headers["location"]) == (301, nieuw), oud
