@@ -360,6 +360,16 @@ Write a genuinely BETTER article than whatever is currently there — deeper, mo
 """
 
 
+def _lessen_block() -> str:
+    """Wat met een test bewezen is over titels en teksten (seo_kennis.py)."""
+    try:
+        from backend.content.seo_kennis import bewezen_lessen
+        lessen = bewezen_lessen()
+    except Exception:
+        return ""
+    return f"\n\nPROVEN ON THIS SITE (follow these):\n{lessen}" if lessen else ""
+
+
 def _build_prompt(
     keyword: str,
     region: str,
@@ -438,7 +448,7 @@ Already-covered subtopics across those top 3 (do not just repeat these — find 
 Questions the top 3 answer (your article must answer EVERY one of these better, plus the questions they miss):
 {questions_block}
 
-BEAT THE TOP 3: your article must be the most complete and most useful result for this search. Cover every subtopic they cover, answer every question above, and add what they lack (NL/BE specifics, {CURRENT_YEAR} rules, worked examples with euro amounts, a comparison table if none of them has one). Your TITLE and META_DESCRIPTION must be more specific and more clickable than their titles and metas above, without copying their wording.
+BEAT THE TOP 3: your article must be the most complete and most useful result for this search. Cover every subtopic they cover, answer every question above, and add what they lack (NL/BE specifics, {CURRENT_YEAR} rules, worked examples with euro amounts, a comparison table if none of them has one). Your TITLE and META_DESCRIPTION must be more specific and more clickable than their titles and metas above, without copying their wording.{_lessen_block()}
 
 EXISTING Omnivaleur PAGES (weave in 4-6 contextual internal links where genuinely relevant, using these exact URLs, natural descriptive anchor text — never "click here" or a bare URL). Spread them across different sections rather than clustering them in one paragraph:
 {internal_links_block}

@@ -52,8 +52,7 @@ def bewijs() -> None:
     for r in haal("zoekvenster", dimensions="page,query", **vensters)["pages"]:
         url, vraag = r["keys"]
         zoek.setdefault(url.rstrip("/").rsplit("/", 1)[-1], []).append((r["impressions"], vraag, r["position"]))
-    vast = {s for w in sk.lees() if w.get("datum") is None or
-            (date.today() - date.fromisoformat(w["datum"])).days < 56 for s in w["slugs"] + w.get("controle", [])}
+    log = sk.lees()
     rijen = get_db().table("content_pages").select("slug,language,title,primary_keyword") \
         .eq("status", "published").limit(1000).execute().data
     uit = []
@@ -64,9 +63,14 @@ def bewijs() -> None:
         b = st.bewijs(d, kromme)
         top = [{"vraag": q, "vertoningen": i, "positie": round(p, 1)}
                for i, q, p in sorted(zoek.get(r["slug"], []), reverse=True)[:4]]
-        uit.append({**r, **b, "vast": r["slug"] in vast, "zoekvragen": top})
-    print("KROMME:" + json.dumps({k: round(100 * v, 2) for k, v in kromme.items()}))
-    print("JSON:" + json.dumps(sorted(uit, key=lambda x: x["p"]), ensure_ascii=False))
+        if b["bewezen"]:
+            uit.append({**r, **b, "vrij_vanaf": sk.vrij_vanaf(r["slug"], log), "zoekvragen": top})
+    uit.sort(key=lambda x: x["klikken"] - x["verwacht"])
+    sk.KANSEN.write_text(json.dumps({"gemeten_op": date.today().isoformat(), "paginas": uit},
+                                    ensure_ascii=False, indent=1) + "\n")
+    for x in uit:
+        print(f"KANS {x['slug']}: {x['klikken']} van {x['verwacht']} verwachte klikken, "
+              f"vrij vanaf {x['vrij_vanaf'] or 'nu'}")
 
 
 def toepassen(ident: str) -> None:

@@ -486,6 +486,27 @@ body.wk-aan main { max-width: none; padding: 0; }
 @keyframes lv-groei { from { width: 0; } }
 @media (prefers-reduced-motion: reduce) { .lv-groei { animation: none; } }
 
+.seo-kop { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+#tab-seo .lv-blok { margin-bottom: 14px; }
+.seo-tegels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.seo-tegels div { background: var(--kaart); border: 1px solid var(--rand); border-radius: 14px; padding: 12px 16px; color: var(--zacht); font-size: 12.5px; }
+.seo-tegels b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -1px; color: var(--tekst); }
+.seo-rij { border-top: 1px solid var(--rand); padding: 10px 0; }
+.seo-rij:first-child { border-top: 0; }
+.seo-regel { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.seo-chip { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 10px; background: var(--randzacht); color: var(--zacht); white-space: nowrap; }
+.seo-chip.goed { background: #e7f6ef; color: var(--groen); }
+.seo-chip.kans { background: #fdf0dd; color: var(--geel); }
+.seo-chip.slecht { background: #fdeaea; color: var(--rood); }
+.seo-balk { height: 6px; border-radius: 99px; background: var(--randzacht); margin: 7px 0 4px; max-width: 340px; }
+.seo-balk i { display: block; height: 100%; border-radius: 99px; background: var(--blauw); }
+.seo-rij summary { cursor: pointer; list-style: none; }
+.seo-rij summary::-webkit-details-marker { display: none; }
+.seo-meer { font-size: 13px; color: var(--zacht); margin-top: 8px; overflow-wrap: anywhere; }
+.seo-meer b { color: var(--tekst); }
+.seo-uitleg { padding-left: 18px; font-size: 13.5px; }
+@media (max-width: 600px) { .seo-tegels { gap: 6px; } .seo-tegels div { padding: 10px; } .seo-tegels b { font-size: 22px; } }
+
 /* ══ Nieuwe opmaak (18-12-2026): minder tabs, meer beeld, minder tekst ══ */
 body:not(.wk-aan) {
   --bg: #f3f5fa; --rand: #e6e9f2; --zacht: #6b7490; --blauw: #4f46e5; --tekst: #141a33;
@@ -585,6 +606,7 @@ details.uitklap[open] > summary::after { transform: rotate(-135deg) translateY(-
     <button data-tab="klanten">Klanten</button>
     <button data-tab="groei">Groei</button>
     <button data-tab="week">Inzichten</button>
+    <button data-tab="seo">SEO</button>
     <button data-tab="systeem">Werkplaats</button>
   </nav>
 </header>
@@ -668,6 +690,24 @@ details.uitklap[open] > summary::after { transform: rotate(-135deg) translateY(-
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <pattern id="wk-streep" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#c8cdfb"/><rect width="3" height="6" fill="#3340f2"/></pattern>
     </defs></svg>
+  </section>
+
+  <!-- ─────────────────────────────── SEO -->
+  <section id="tab-seo" hidden>
+    <div class="seo-kop"><span class="lv-klein" id="seo-stand">metingen ophalen…</span><button class="knop stil" type="button" onclick="haalSeo(true)">Opnieuw meten</button></div>
+    <div class="seo-tegels" id="seo-tegels"></div>
+    <div class="lv-blok"><h2>Wat we geleerd hebben</h2><div id="seo-lessen"></div></div>
+    <div class="lv-blok"><h2>Kansen met bewijs</h2><p class="lv-klein">Pagina's die aantoonbaar minder klikken halen dan onze andere pagina's op dezelfde plek in Google.</p><div id="seo-kansen"></div></div>
+    <div class="lv-blok"><h2>Wijzigingen en waarom</h2><div id="seo-log"></div></div>
+    <details class="lv-blok"><summary>Hoe dit werkt en waar het staat</summary>
+      <ol class="seo-uitleg">
+        <li><b>Bewijs.</b> Elke maandag vergelijken we per pagina de klikken met wat normaal is op die positie (90 dagen Search Console). Alleen bij minder dan 5% kans op toeval is het een kans.</li>
+        <li><b>Wijzigen.</b> De SEO-routine (1e en 15e) past alleen pagina's met bewijs aan en legt de reden vast.</li>
+        <li><b>Meten.</b> Na 28, 56 en 90 dagen vergelijken we met pagina's die niet zijn aangeraakt.</li>
+        <li><b>Leren.</b> "Bewezen" kan alleen na een test met loting. Wat bewezen is, gaat mee in nieuwe blogteksten en wordt breder toegepast; wat schaadt, draaien we terug.</li>
+        <li><b>Opslag.</b> In de code zelf: <code>seo_logboek.json</code> (wijzigingen en metingen) en <code>seo_kansen.json</code>. Elke versie blijft in de geschiedenis bewaard.</li>
+      </ol>
+    </details>
   </section>
 
   <!-- ─────────────────────────────── GROEI -->
@@ -1862,6 +1902,60 @@ document.getElementById('tabs').addEventListener('click', (e) => {
   window.scrollTo(0, 0);
 });
 
+// ---------------------------------------------------------------- SEO-kennis
+const seoDag = (s) => s ? new Date(s).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) : '';
+const seoPagina = (slug) => veilig(slug.replace(/-nl$/, ' (NL)').replace(/-/g, ' '));
+const seoGetal = (n) => (n > 0 ? '+' : '') + String(n).replace('.', ',');
+
+function seoChip(stand) {
+  const soort = stand.startsWith('bewezen: helpt') ? 'goed' : stand.includes('schaadt') || stand.includes('schaden') ? 'slecht' : stand.startsWith('aanwijzing') ? 'kans' : '';
+  return `<span class="seo-chip ${soort}">${veilig(stand)}</span>`;
+}
+
+function toonSeo(d) {
+  const wijz = d.wijzigingen.filter(w => w.datum);
+  const gemeten = wijz.filter(w => Object.keys(w.metingen || {}).length).length;
+  el('seo-stand').textContent = d.fout || ('Gemeten op ' + new Date(d.gemeten_op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
+  el('seo-tegels').innerHTML = [[wijz.length, 'wijzigingen gevolgd'], [gemeten, 'al gemeten'], [d.lessen.filter(l => l.stand.startsWith('bewezen')).length, 'bewezen lessen']]
+    .map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('');
+
+  el('seo-lessen').innerHTML = [...d.lessen].sort((a, b) => (b.gemeten - a.gemeten) || (b.wijzigingen - a.wijzigingen)).map(l => `
+    <div class="seo-rij"><div class="seo-regel"><b>${veilig(l.soort)}</b>${seoChip(l.stand)}</div>` + (l.gemeten ? `
+      <div class="seo-balk"><i style="width:${l.kans}%"></i></div>
+      <div class="lv-klein">${l.kans}% kans dat het helpt · klikpercentage ${seoGetal(l.effect)} punt t.o.v. niet gewijzigd · ${l.gemeten} van ${l.wijzigingen} gemeten</div>
+      <div class="seo-meer">${veilig(l.doen)}</div>` : '') + '</div>').join('');
+
+  const k = (d.kansen && d.kansen.paginas) || [];
+  el('seo-kansen').innerHTML = k.length ? k.map(p => `
+    <details class="seo-rij"><summary class="seo-regel"><span><b>${seoPagina(p.slug)}</b><br><span class="lv-klein">${p.klikken} klikken, normaal ${String(p.verwacht).replace('.', ',')} · positie ${String(p.positie).replace('.', ',')}</span></span>
+      <span class="seo-chip ${p.vrij_vanaf ? '' : 'kans'}">${p.vrij_vanaf ? 'wacht tot ' + seoDag(p.vrij_vanaf) : 'nu aanpakken'}</span></summary>
+      <div class="seo-meer">Titel: <b>${veilig(p.title)}</b><br>Meest gezocht: ${p.zoekvragen.map(q => veilig(q.vraag)).join(', ') || 'onbekend'}<br>Kans dat dit toeval is: ${String(Math.max(0.1, Math.round(p.p * 1000) / 10)).replace('.', ',')}%</div></details>`).join('')
+    : '<div class="lv-klein">Op dit moment geen pagina met hard bewijs.</div>';
+
+  const moment = (w) => {
+    const dagen = Object.keys(w.metingen || {}).map(Number).sort((a, b) => b - a);
+    if (w.status === 'niet gedaan') return ['niet gedaan', ''];
+    if (w.status === 'voorstel') return ['voorstel', 'kans'];
+    if (!dagen.length) return [w.volgende_meting ? 'meting vanaf ' + seoDag(w.volgende_meting) : 'loopt', ''];
+    const m = w.metingen[dagen[0]];
+    return [`dag ${dagen[0]}: ${m.oordeel}`, m.oordeel === 'werkt' ? 'goed' : m.oordeel === 'werkt averechts' ? 'slecht' : ''];
+  };
+  el('seo-log').innerHTML = [...d.wijzigingen].sort((a, b) => (b.datum || '9').localeCompare(a.datum || '9')).map(w => {
+    const [tekst, soort] = moment(w);
+    const metingen = Object.entries(w.metingen || {}).map(([dag, m]) => m.kans === undefined ? '' :
+      `<br>Dag ${dag}: klikpercentage ${seoGetal(m.ctr_effect)} punt (marge ${seoGetal(m.marge[0])} tot ${seoGetal(m.marge[1])}), ${m.kans}% kans dat het helpt. Klikken ${m.klikken_test[0]} → ${m.klikken_test[1]}, niet gewijzigde pagina's ${m.klikken_controle[0]} → ${m.klikken_controle[1]}.`).join('');
+    const titels = (w.paginas || []).map(p => `<br>Oud: ${veilig(p.oud)}<br>Nieuw: <b>${veilig(p.nieuw)}</b>`).join('');
+    return `<details class="seo-rij"><summary class="seo-regel"><span><b>${w.datum ? seoDag(w.datum) : '—'}</b> · ${veilig(w.soort)} · ${w.slugs.length} ${w.slugs.length === 1 ? 'pagina' : "pagina's"}</span><span class="seo-chip ${soort}">${veilig(tekst)}</span></summary>
+      <div class="seo-meer"><b>Waarom:</b> ${veilig(w.reden)}<br><b>Bewijs:</b> ${veilig(w.bewijs)}<br><b>Zekerheid van de meting:</b> ${veilig(w.bewijskracht)}${metingen}${titels}<br><b>Pagina's:</b> ${w.slugs.map(seoPagina).join(', ')}</div></details>`;
+  }).join('');
+}
+
+async function haalSeo(vers) {
+  if (vers) el('seo-stand').textContent = 'opnieuw meten…';
+  try { toonSeo(await vraag('/api/beheer/seo' + (vers ? '?vers=true' : ''))); }
+  catch (e) { el('seo-stand').textContent = 'Kon de SEO-kennis niet ophalen: ' + e.message; }
+}
+
 function start() {
   el('inlog').style.display = 'none';
   el('scherm').style.display = 'block';
@@ -1872,7 +1966,7 @@ function start() {
     const knop = document.querySelector(`#tabs button[data-tab="${bewaard}"]`);
     if (knop) knop.click();
   }
-  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators(); haalVideo(); haalProef();
+  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators(); haalVideo(); haalProef(); haalSeo();
   // Elke minuut de snelle cijfers, elk kwartier de Google-cijfers. Die laatste
   // hebben server-side toch tien minuten cache en dagquota.
   setInterval(haalKern, 60000);

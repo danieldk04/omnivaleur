@@ -1565,7 +1565,8 @@ async def seo_kennis_scherm(vers: bool = False, user=Depends(get_current_user_fu
         for w in alle:
             w["bewijskracht"] = sk.bewijskracht(w)
         return {"fout": "Search Console gaf nu geen cijfers; dit is wat het logboek bewaard heeft.",
-                "gemeten_op": None, "lessen": sk.lessen(alle), "wijzigingen": alle}
+                "gemeten_op": None, "lessen": sk.lessen(alle), "wijzigingen": alle,
+                "kansen": sk.kansen()}
 
 
 @router.get("/werkplaats")

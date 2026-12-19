@@ -27,12 +27,15 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           ANALYTICS_DASHBOARD_TOKEN: ${{ secrets.ANALYTICS_DASHBOARD_TOKEN }}
           OPDRACHT: ${{ github.event.inputs.opdracht || 'meet' }}
-        run: python3 scripts/seo_test.py $OPDRACHT
+        run: |
+          python3 scripts/seo_test.py $OPDRACHT
+          if [ "$OPDRACHT" = meet ]; then python3 scripts/seo_test.py bewijs; fi
       - name: Bewaar de metingen
         run: |
-          git diff --quiet backend/content/seo_logboek.json && exit 0
+          git add backend/content/seo_logboek.json backend/content/seo_kansen.json
+          git diff --staged --quiet && exit 0
           git config user.name "content-bot"
           git config user.email "content-bot@users.noreply.github.com"
-          git commit -m "auto: update SEO-metingen" backend/content/seo_logboek.json
+          git commit -m "auto: update SEO-metingen"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 15; done
           exit 1

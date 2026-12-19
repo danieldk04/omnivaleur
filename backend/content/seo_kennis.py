@@ -11,6 +11,7 @@ from pathlib import Path
 from backend.content import seo_test as st
 
 LOG = Path(__file__).with_name("seo_logboek.json")
+KANSEN = Path(__file__).with_name("seo_kansen.json")
 
 
 def lees() -> list[dict]:
@@ -19,6 +20,19 @@ def lees() -> list[dict]:
 
 def schrijf(wijzigingen: list[dict]) -> None:
     LOG.write_text(json.dumps(wijzigingen, ensure_ascii=False, indent=1) + "\n")
+
+
+def kansen() -> dict:
+    """Pagina's die aantoonbaar achterblijven, bijgewerkt door `seo_test.py bewijs`."""
+    return json.loads(KANSEN.read_text()) if KANSEN.exists() else {"gemeten_op": None, "paginas": []}
+
+
+def vrij_vanaf(slug: str, alle: list[dict]) -> str | None:
+    """Tot wanneer een pagina met rust gelaten wordt: 8 weken na de laatste wijziging."""
+    data = [date.fromisoformat(w["datum"]) for w in alle
+            if w.get("datum") and slug in w["slugs"] + w.get("controle", [])]
+    eind = max(data) + timedelta(days=56) if data else None
+    return eind.isoformat() if eind and eind > date.today() else None
 
 
 def controlegroep(w: dict, alle: list[dict], voor: dict, na: dict) -> list[str]:
@@ -60,8 +74,9 @@ def bewijskracht(w: dict) -> str:
 def lessen(alle: list[dict]) -> list[dict]:
     """Per soort wijziging: wat de metingen samen zeggen en wat we ermee doen."""
     uit = []
-    for soort in sorted({w["soort"] for w in alle}):
-        groep = [w for w in alle if w["soort"] == soort]
+    gedaan = [w for w in alle if w.get("datum")]
+    for soort in sorted({w["soort"] for w in gedaan}):
+        groep = [w for w in gedaan if w["soort"] == soort]
         # Het laatste meetmoment van elke wijziging telt, gewogen naar vertoningen.
         metingen = [(w, w["metingen"][max(w["metingen"], key=int)]) for w in groep if w.get("metingen")]
         metingen = [(w, m) for w, m in metingen if "kans" in m]
@@ -107,7 +122,8 @@ def overzicht(venster, vandaag: date | None = None) -> dict:
         w["volgende_meting"] = next(
             ((date.fromisoformat(w["datum"]) + timedelta(days=b + 3)).isoformat()
              for dag, (a, b) in st.VENSTERS.items() if str(dag) not in w["metingen"]), None) if w.get("datum") else None
-    return {"gemeten_op": datetime.now(timezone.utc).isoformat(), "lessen": lessen(alle), "wijzigingen": alle}
+    return {"gemeten_op": datetime.now(timezone.utc).isoformat(), "lessen": lessen(alle),
+            "wijzigingen": alle, "kansen": kansen()}
 
 
 def live_venster():

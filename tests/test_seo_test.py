@@ -51,7 +51,7 @@ def test_bewijs_alleen_bij_echte_achterstand():
 def test_achteraf_is_nooit_bewezen():
     from backend.content import seo_kennis as sk
     m = {"56": {"kans": 99, "vertoningen": 1000, "ctr_effect": 1, "positie_effect": 0}}
-    achteraf = {"soort": "titel", "opzet": "achteraf", "metingen": m}
+    achteraf = {"soort": "titel", "datum": "2026-01-01", "opzet": "achteraf", "metingen": m}
     assert sk.lessen([achteraf])[0]["stand"].startswith("aanwijzing")
     assert sk.lessen([{**achteraf, "opzet": "test"}])[0]["stand"] == "bewezen: helpt"
 

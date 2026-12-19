@@ -184,5 +184,47 @@
   "reden": "Twee pagina's over hetzelfde onderwerp.",
   "bewijs": "Kannibalisatiecheck over 1.823 zoekvragen (18-09 t/m 16-12).",
   "metingen": {}
+ },
+ {
+  "id": "2026-12-19-etsy-vinted",
+  "datum": "2026-12-19",
+  "soort": "titel",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "etsy-to-vinted-crosslisting-automation"
+  ],
+  "paginas": [
+   {
+    "slug": "etsy-to-vinted-crosslisting-automation",
+    "oud": "Etsy to Vinted Crosslisting Automation: 2026 Guide",
+    "nieuw": "Cross List Etsy to Vinted: What's Allowed and How (2026)"
+   }
+  ],
+  "reden": "Aantoonbaar minder klikken dan onze pagina's op dezelfde positie. De titel begint nu met wat mensen typen.",
+  "bewijs": "90 dagen: 1.356 vertoningen op positie 6,1, 4 klikken waar 10,9 normaal is (kans op toeval 1,6%). Meest gezocht: etsy to vinted, cross list etsy to vinted.",
+  "metingen": {}
+ },
+ {
+  "id": "2026-12-19-tien-titels",
+  "datum": null,
+  "soort": "titel",
+  "opzet": "test",
+  "status": "niet gedaan",
+  "slugs": [
+   "how-to-create-a-bundle-on-ebay-for-resellers",
+   "best-flyp-alternative-for-crosslisting",
+   "sneaker-reselling-automation-platforms",
+   "vinted-to-marktplaats-crosslisting",
+   "return-rights-on-second-hand-sales-netherlands",
+   "sports-equipment-reselling-automation",
+   "how-to-change-language-on-2dehands",
+   "where-to-source-items-for-second-hand-reselling",
+   "tool-and-equipment-reselling-automation",
+   "when-does-reselling-become-a-business-kvk"
+  ],
+  "reden": "Tien nieuwe titels waren voorgesteld als eerste test.",
+  "bewijs": "Geen van de tien haalt aantoonbaar minder klikken dan normaal (de beste: Flyp, kans op toeval 21%). Daarom niet gewijzigd.",
+  "metingen": {}
  }
 ]
