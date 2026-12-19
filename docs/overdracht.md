@@ -349,6 +349,8 @@ vorige ronde als gerepareerd noteerde, repareer je niet opnieuw: je meet alleen 
 
 ## Alleen Daniels Mac, bewust niet bij jou
 
+- `omnivaleur-ochtendbriefing` (08:45, sinds 19-12): Daniels persoonlijke briefing uit Google Tasks en agenda, `docs/routines/ochtendbriefing.md`.
+
 De Zoho-mailkoppeling (zijn mailbox), de agenda, Chrome met zijn inlogs (platformcontrole,
 Facebook, social, Web Store), de map `~/.omnivaleur/` (back-ups, sleutels, meetresultaten,
 `gemini-betaald-oud.txt`), de LaunchAgents, de map `data/schrijfstijl/` en `data/social/`
