@@ -160,6 +160,15 @@ def link_index(db) -> dict[str, dict]:
     return index
 
 
+def _inkorten(tekst: str, maximum: int) -> str:
+    """Op een heel woord afbreken zodat het in de databasekolom past. Een te
+    lange Nederlandse omschrijving brak op 19-12-2026 de hele blogrun."""
+    tekst = (tekst or "").strip()
+    if len(tekst) <= maximum:
+        return tekst
+    return tekst[: maximum + 1].rsplit(" ", 1)[0][:maximum].rstrip(" ,;:|-–—")
+
+
 def _save_page_row(
     db,
     *,
@@ -265,8 +274,8 @@ def _save_page_row(
         "language": language,
         "translation_of": translation_of,
         "primary_keyword": keyword,
-        "title": generated["title"],
-        "meta_description": generated["meta_description"],
+        "title": _inkorten(generated["title"], 70),
+        "meta_description": _inkorten(generated["meta_description"], 160),
         "h1": generated["h1"],
         "quick_answer": generated["quick_answer"],
         "takeaways": generated.get("takeaways") or [],
