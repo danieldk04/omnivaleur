@@ -21654,3 +21654,12 @@ Nu · Klanten · Groei · Inzichten (was Week) · Werkplaats. Nu = geld, cijfers
 
 ## 19-12-2026: Leadgen aanvullen (routine, Claude)
 - Wachtrij voor 94, na 94: boven de 40, script deed niets. Koude-mailronde draait (run van 07:58 UTC loopt, 5 geslaagde runs in de 24 uur ervoor), geen gat.
+
+## 19-12-2026: Dagelijkse klantfouten (klantronde, Claude)
+- 24 uur: 109+ gelukte plaatsingen bij 6 klanten, 0 open foutsoorten, 0 serverfouten (500). Kleur en maat: niets verdachts. Herplaatsingen 350 met en 26 zonder eigen rubriek (geen STORING).
+- 26cf5471: 19 Vinted-scans en 4 Vinted-verwijderingen mislukt, niet ingelogd op Vinted (klant-eigen).
+- Deco & Stones: prijs/tekstverschillen op Marktplaats zijn eigen aanpassingen van de klant (prijslijst per foto in de advertentietekst). 3 advertenties niet op de openbare lijst, pagina zegt niet "verlopen", niets aangepast.
+- Goudlief 628: 122, allemaal van vóór 02-11 (hoogste m2460825436), ongewijzigd. Egbert: 15 patches in 628, ook oud (m244x-m245x).
+- Geen mail aan nieuwe klanten: niets veranderd sinds 18-12 (kianroche13 geen extensie, koolfrederic computer uit sinds 14-12, nehemiaboeken proef tot 19-12 en afgemeld).
+- Mail: Boekshare videomail verstuurd. Denise (95percent) niet verstuurd: `klant_mail.py` las "stop" uit onze eigen geciteerde koude mail (Outlook-citaat zonder ">"), dus vals alarm, niet omzeild. Siam (Ecomli) vraagt een wederzijdse vermelding: besluit Daniel.
+- WhatsApp niet gelezen: toegang kan in een geplande run niet worden goedgekeurd.
