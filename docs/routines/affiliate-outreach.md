@@ -102,7 +102,8 @@ volledig vastgelegd. Een creator twee keer benaderen is dodelijk voor de indruk.
 voor de mail klaarstaat, alle vier:
 1. Zoho Verzonden en Inbox doorzoeken op adres, domein, naam en handle (niet alleen het exacte adres).
 2. Het tabblad Creators in "Omnivaleur E-mail outreach" en `creator_outreach_meting.py stand`.
-3. De Instagram-DM's van Daniel in Claude in Chrome (ingelogd): zoek het handle of de naam in Berichten, ook
+3. De Instagram-DM's in Claude in Chrome (ingelogd). Controleer EERST dat het account omnivaleur actief is (19-12
+   stond er een ander account open; wissel via de accountnaam boven de inbox en zet het daarna terug): zoek het handle of de naam in Berichten, ook
    in berichtverzoeken, en OPEN daarna altijd de chat zelf. Zoeken op handle toont een bestaand gesprek niet
    altijd (12-12: alleen "Meer accounts" terwijl er al een DM in stond). Alleen een lege chat telt als schoon.
    Staat er een gesprek, hoe oud ook: overslaan en in het leerlog noteren.
