@@ -62,3 +62,20 @@ def test_controlegroep_slaat_gewijzigde_paginas_over():
     w = {"id": "1", "datum": "2026-01-01", "slugs": ["a"]}
     ander = {"id": "2", "datum": "2026-01-20", "slugs": ["b"]}
     assert sk.controlegroep(w, [w, ander], data, data) == ["c"]
+
+
+def test_dalers_alleen_bij_echte_daling():
+    def p(klik, vert, pos):
+        return {"clicks": klik, "impressions": vert, "pos_som": vert * pos}
+    toen = {"zakt": p(2, 500, 5), "klikken-kwijt": p(20, 900, 8), "gelijk": p(10, 500, 6), "klein": p(9, 50, 3)}
+    nu = {"zakt": p(2, 500, 9), "klikken-kwijt": p(7, 900, 8), "gelijk": p(9, 500, 6.5), "klein": p(0, 50, 20)}
+    assert [d["naam"] for d in st.dalers(nu, toen, 200)] == ["klikken-kwijt", "zakt"]
+
+
+def test_latere_wijziging_maakt_lange_meting_ongeldig():
+    from backend.content import seo_kennis as sk
+    data = rijen({"a": 5, "b": 5})
+    w = {"id": "1", "datum": "2026-01-01", "slugs": ["a"]}
+    later = {"id": "2", "datum": "2026-03-01", "slugs": ["a"]}
+    uit = sk.meet_wijziging(w, [w, later], lambda b, e: data, date(2026, 12, 1))
+    assert list(uit) == ["28", "56"]

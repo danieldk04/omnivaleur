@@ -21716,3 +21716,8 @@ Beide verstuurd met `onboarding_mail.py` (Daniel: "doe dit alle 2 voor mij"). Bi
 - Kosten: GoDutch Starter gaat in 2027 van 12 naar 15 euro excl. btw (mail 18-12), meenemen bij de kostentaak van 1-1.
 - Goudlief 628: 115, allemaal van vóór 02-11. Nieuwe klanten: kianroche13 en koolfrederic kregen om 11:51 al een mail, niets te repareren.
 
+
+## 20-12-2026: SEO-routine, lange lijn en eerlijker A/B-testen (Claude, dictafoon Daniel 19-12)
+- Nieuw: `seo_test.py bewaak` (maandag, via seo-test.yml) bewaart weektotalen en wat er zakte (pagina's en zoekwoorden tegenover vorige maand en kwartaal) in `backend/content/seo_historie.json`; te zien in Beheer, SEO.
+- Meetmomenten nu 28, 56, 90 en 180 dagen; een meting vervalt als de pagina daarvoor opnieuw is gewijzigd.
+- Testen: een voorstel wijzigt titels óf omschrijvingen (`"veld": "omschrijving"`). Er loopt nog geen test met loting: de regel "alleen wijzigen met bewijs" laat die nu niet toe. Daniel moet daarover beslissen.

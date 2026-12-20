@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       opdracht:
-        description: 'meet of bewijs'
+        description: 'meet, bewijs of bewaak'
         required: true
         default: meet
 
@@ -29,10 +29,13 @@ jobs:
           OPDRACHT: ${{ github.event.inputs.opdracht || 'meet' }}
         run: |
           python3 scripts/seo_test.py $OPDRACHT
-          if [ "$OPDRACHT" = meet ]; then python3 scripts/seo_test.py bewijs; fi
+          if [ "$OPDRACHT" = meet ]; then
+            python3 scripts/seo_test.py bewijs
+            python3 scripts/seo_test.py bewaak
+          fi
       - name: Bewaar de metingen
         run: |
-          git add backend/content/seo_logboek.json backend/content/seo_kansen.json
+          git add backend/content/seo_logboek.json backend/content/seo_kansen.json backend/content/seo_historie.json
           git diff --staged --quiet && exit 0
           git config user.name "content-bot"
           git config user.email "content-bot@users.noreply.github.com"

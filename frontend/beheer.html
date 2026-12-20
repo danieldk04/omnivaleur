@@ -537,6 +537,9 @@ body.wk-aan main { max-width: none; padding: 0; }
 .seo-rij summary::-webkit-details-marker { display: none; }
 .seo-meer { font-size: 13px; color: var(--zacht); margin-top: 8px; overflow-wrap: anywhere; }
 .seo-meer b { color: var(--tekst); }
+.seo-trend { display: flex; align-items: flex-end; gap: 3px; height: 90px; }
+.seo-trend i { flex: 1; min-height: 2px; background: var(--blauw); border-radius: 4px 4px 0 0; transform-origin: bottom; animation: seo-op .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes seo-op { from { transform: scaleY(0); } }
 .seo-uitleg { padding-left: 18px; font-size: 13.5px; }
 @media (prefers-reduced-motion: reduce) { #tab-seo * { animation: none !important; } }
 
@@ -753,6 +756,8 @@ details.uitklap[open] > summary::after { transform: rotate(-135deg) translateY(-
   <section id="tab-seo" hidden>
     <div class="seo-kop"><span class="lv-klein" id="seo-stand">metingen ophalen…</span><button class="seo-knop" type="button" onclick="haalSeo(true)">Opnieuw meten</button></div>
     <div class="lv-blok seo-kring-blok"><div id="seo-kring"></div></div>
+    <div class="lv-blok"><h2>Klikken per week</h2><div id="seo-trend"></div></div>
+    <div class="lv-blok"><h2>Wat er zakte</h2><div id="seo-dalers"></div></div>
     <div class="lv-blok"><h2>Wat we geleerd hebben</h2><div id="seo-lessen"></div></div>
     <div class="lv-blok"><h2>Kansen met bewijs</h2><div class="seo-legenda"><span><i class="heb"></i>klikken nu</span><span><i class="mis"></i>gemist: normaal op die plek in Google</span></div><div id="seo-kansen"></div></div>
     <div class="lv-blok"><h2>Wijzigingen en waarom</h2><div id="seo-log"></div></div>
@@ -760,9 +765,9 @@ details.uitklap[open] > summary::after { transform: rotate(-135deg) translateY(-
       <ol class="seo-uitleg">
         <li><b>Bewijs.</b> Elke maandag vergelijken we per pagina de klikken met wat normaal is op die positie (90 dagen Search Console). Alleen bij minder dan 5% kans op toeval is het een kans.</li>
         <li><b>Wijzigen.</b> De SEO-routine (1e en 15e) past alleen pagina's met bewijs aan en legt de reden vast.</li>
-        <li><b>Meten.</b> Na 28, 56 en 90 dagen vergelijken we met pagina's die niet zijn aangeraakt.</li>
+        <li><b>Meten.</b> Na 28, 56, 90 en 180 dagen vergelijken we met pagina's die niet zijn aangeraakt.</li>
         <li><b>Leren.</b> "Bewezen" kan alleen na een test met loting. Wat bewezen is, gaat mee in nieuwe blogteksten en wordt breder toegepast; wat schaadt, draaien we terug.</li>
-        <li><b>Opslag.</b> In de code zelf: <code>seo_logboek.json</code> (wijzigingen en metingen) en <code>seo_kansen.json</code>. Elke versie blijft in de geschiedenis bewaard.</li>
+        <li><b>Opslag.</b> In de code zelf: <code>seo_logboek.json</code> (wijzigingen en metingen) en <code>seo_kansen.json</code>, met de lange lijn in <code>seo_historie.json</code>. Elke versie blijft in de geschiedenis bewaard.</li>
       </ol>
     </details>
   </section>
@@ -2008,9 +2013,21 @@ function seoMeter(kans, effect, marge) {
 // Meetlijn van een wijziging: hoe ver we zijn en wat elk meetmoment zei.
 function seoLijn(w) {
   if (!w.datum) return '';
-  const dagen = Math.min(90, Math.max(0, (Date.now() - new Date(w.datum)) / 864e5));
-  const stip = (d) => { const m = (w.metingen || {})[d]; return `<b class="${!m ? '' : m.oordeel === 'werkt' ? 'werkt' : m.oordeel === 'werkt averechts' ? 'averechts' : 'klaar'}" style="left:${d / .9}%"></b>`; };
-  return `<div class="seo-lijn"><i style="width:${dagen / .9}%"></i>${stip(28)}${stip(56)}${stip(90)}</div><div class="seo-dagen"><span>gewijzigd</span><span>28</span><span>56</span><span>90 dagen</span></div>`;
+  const dagen = Math.min(180, Math.max(0, (Date.now() - new Date(w.datum)) / 864e5));
+  const stip = (d) => { const m = (w.metingen || {})[d]; return `<b class="${!m ? '' : m.oordeel === 'werkt' ? 'werkt' : m.oordeel === 'werkt averechts' ? 'averechts' : 'klaar'}" style="left:${d / 1.8}%"></b>`; };
+  return `<div class="seo-lijn"><i style="width:${dagen / 1.8}%"></i>${stip(28)}${stip(56)}${stip(90)}${stip(180)}</div><div class="seo-dagen"><span>gewijzigd</span><span>28 · 56 · 90</span><span>180 dagen</span></div>`;
+}
+
+// De lange lijn: klikken per week, met daaronder wat terrein verloor.
+function seoHistorie(h) {
+  const top = Math.max(1, ...h.weken.map(w => w.klikken)), laatste = h.weken[h.weken.length - 1];
+  el('seo-trend').innerHTML = laatste ? `<div class="seo-trend">${h.weken.map(w => `<i style="height:${100 * w.klikken / top}%" title="t/m ${seoDag(w.tot)}: ${w.klikken} klikken, ${w.vertoningen} keer getoond, positie ${w.positie}"></i>`).join('')}</div>
+    <div class="seo-dagen"><span>${seoDag(h.weken[0].tot)}</span><span>${seoDag(laatste.tot)}: ${laatste.klikken} klikken · ${String(laatste.ctr).replace('.', ',')}% · positie ${String(laatste.positie).replace('.', ',')}</span></div>`
+    : '<div class="lv-klein">Nog niet gemeten.</div>';
+  const plek = (v) => v === null ? 'weg' : String(v).replace('.', ',');
+  el('seo-dalers').innerHTML = h.dalers.length ? h.dalers.map(d => `<div class="seo-rij"><div class="seo-regel"><b>${d.soort === 'pagina' ? seoPagina(d.naam) : veilig(d.naam)}</b><span class="seo-chip slecht">sinds vorig${d.sinds === 'maand' ? 'e maand' : ' kwartaal'}</span></div>
+    <div class="lv-klein">${d.soort} · positie ${plek(d.positie[0])} → ${plek(d.positie[1])} · klikken ${d.klikken[0]} → ${d.klikken[1]}</div></div>`).join('')
+    : '<div class="lv-klein">Niets gezakt.</div>';
 }
 
 function toonSeo(d) {
@@ -2018,6 +2035,7 @@ function toonSeo(d) {
   const gemeten = wijz.filter(w => Object.keys(w.metingen || {}).length).length;
   el('seo-stand').textContent = d.fout || ('Gemeten op ' + new Date(d.gemeten_op).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
   const kansen = (d.kansen && d.kansen.paginas) || [];
+  seoHistorie(d.historie || { weken: [], dalers: [] });
   el('seo-kring').innerHTML = seoKring([kansen.length, wijz.length, gemeten, d.lessen.filter(l => l.stand.startsWith('bewezen')).length]);
   seoTel(el('seo-kring'));
   const nog = d.lessen.filter(l => !l.gemeten).map(l => l.soort);

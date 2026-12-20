@@ -12,6 +12,7 @@ from backend.content import seo_test as st
 
 LOG = Path(__file__).with_name("seo_logboek.json")
 KANSEN = Path(__file__).with_name("seo_kansen.json")
+HISTORIE = Path(__file__).with_name("seo_historie.json")
 
 
 def lees() -> list[dict]:
@@ -27,6 +28,11 @@ def kansen() -> dict:
     return json.loads(KANSEN.read_text()) if KANSEN.exists() else {"gemeten_op": None, "paginas": []}
 
 
+def historie() -> dict:
+    """Weektotalen en dalers, bijgewerkt door `seo_test.py bewaak`."""
+    return json.loads(HISTORIE.read_text()) if HISTORIE.exists() else {"gemeten_op": None, "weken": [], "dalers": []}
+
+
 def vrij_vanaf(slug: str, alle: list[dict]) -> str | None:
     """Tot wanneer een pagina met rust gelaten wordt: 8 weken na de laatste wijziging."""
     data = [date.fromisoformat(w["datum"]) for w in alle
@@ -35,11 +41,13 @@ def vrij_vanaf(slug: str, alle: list[dict]) -> str | None:
     return eind.isoformat() if eind and eind > date.today() else None
 
 
-def controlegroep(w: dict, alle: list[dict], voor: dict, na: dict) -> list[str]:
+def controlegroep(w: dict, alle: list[dict], voor: dict, na: dict, tot: date | None = None) -> list[str]:
     """Voor een wijziging zonder loting: per gewijzigde pagina tot vijf even drukke
-    pagina's in dezelfde taal die 8 weken eromheen niet zijn aangeraakt."""
+    pagina's in dezelfde taal die niet zijn aangeraakt, van 8 weken ervoor tot het einde van de meting."""
     datum = date.fromisoformat(w["datum"])
-    geraakt = {s for x in alle if x.get("datum") and abs((date.fromisoformat(x["datum"]) - datum).days) <= 56
+    tot = max(tot or datum, datum + timedelta(days=56))
+    geraakt = {s for x in alle
+               if x.get("datum") and datum - timedelta(days=56) <= date.fromisoformat(x["datum"]) <= tot
                for s in x["slugs"] + x.get("controle", [])}
     vrij = [s for s in voor if s not in geraakt and s not in ("", "nl", "omnivaleur.com") and s in na]
     gekozen: list[str] = []
@@ -58,8 +66,12 @@ def meet_wijziging(w: dict, alle: list[dict], venster, vandaag: date) -> dict:
         return {}
     uit = {}
     for dag, (v, n) in st.vensters(date.fromisoformat(w["datum"]), vandaag).items():
+        # Is dezelfde pagina daarna opnieuw gewijzigd, dan meet je die andere wijziging mee.
+        if any(x.get("datum") and w["datum"] < x["datum"] <= n[1].isoformat()
+               and set(x["slugs"]) & set(w["slugs"]) for x in alle):
+            continue
         voor, na = venster(*v), venster(*n)
-        controle = w.get("controle") or controlegroep(w, alle, voor, na)
+        controle = w.get("controle") or controlegroep(w, alle, voor, na, n[1])
         slugs = [s for s in w["slugs"] if s in voor]
         if not slugs or not controle:
             continue
@@ -123,7 +135,7 @@ def overzicht(venster, vandaag: date | None = None) -> dict:
             ((date.fromisoformat(w["datum"]) + timedelta(days=b + 3)).isoformat()
              for dag, (a, b) in st.VENSTERS.items() if str(dag) not in w["metingen"]), None) if w.get("datum") else None
     return {"gemeten_op": datetime.now(timezone.utc).isoformat(), "lessen": lessen(alle),
-            "wijzigingen": alle, "kansen": kansen()}
+            "wijzigingen": alle, "kansen": kansen(), "historie": historie()}
 
 
 def live_venster():

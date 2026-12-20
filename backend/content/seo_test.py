@@ -9,7 +9,7 @@ from datetime import date, timedelta
 
 # Dagen na de wijziging; het voorvenster is steeds even lang. Na een week heeft
 # Google de meeste pagina's opnieuw gelezen.
-VENSTERS = {28: (1, 28), 56: (8, 56), 90: (42, 90)}
+VENSTERS = {28: (1, 28), 56: (8, 56), 90: (42, 90), 180: (91, 180)}
 
 
 def per_slug(rijen: list[dict]) -> dict:
@@ -120,3 +120,30 @@ def bewijs(d: dict, kromme: dict) -> dict:
     return {"vertoningen": d["impressions"], "klikken": d["clicks"], "positie": round(positie, 1),
             "verwacht": round(verwacht, 1), "p": round(min(som, 1.0), 4),
             "bewezen": verwacht >= 3 and som < 0.05}
+
+
+def week_totaal(data: dict) -> dict | None:
+    """Alle pagina's samen: de lange lijn. Geen vertoningen = niets gemeten."""
+    c, i, p = _som(data, list(data))
+    if not i:
+        return None
+    return {"klikken": c, "vertoningen": i, "ctr": round(100 * c / i, 2), "positie": round(p / i, 1)}
+
+
+def dalers(nu: dict, toen: dict, minimum: int) -> list[dict]:
+    """Wat zakte tegenover een eerder venster van 28 dagen: twee plekken of meer
+    naar beneden, of de helft van de klikken kwijt. Kleine aantallen zijn ruis."""
+    uit = []
+    for naam, v in toen.items():
+        if v["impressions"] < minimum:
+            continue
+        n = nu.get(naam) or {"clicks": 0, "impressions": 0, "pos_som": 0.0}
+        pv = v["pos_som"] / v["impressions"]
+        pn = n["pos_som"] / n["impressions"] if n["impressions"] else None
+        gezakt = pn is not None and pn - pv >= 2 and pn >= 1.25 * pv
+        kwijt = v["clicks"] >= 8 and n["clicks"] <= v["clicks"] / 2
+        if gezakt or kwijt or (n["impressions"] == 0):
+            uit.append({"naam": naam, "klikken": [v["clicks"], n["clicks"]],
+                        "vertoningen": [v["impressions"], n["impressions"]],
+                        "positie": [round(pv, 1), None if pn is None else round(pn, 1)]})
+    return sorted(uit, key=lambda x: (x["klikken"][1] - x["klikken"][0], -x["vertoningen"][0]))
