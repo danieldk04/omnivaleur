@@ -21702,3 +21702,7 @@ Vinted-plaatstijd, Marktplaats-kosten, Vinted-bundels en Belgische belasting (EN
 
 ## 20-12-2026: mails aan koolfrederic en kianroche13 (Claude, op verzoek van Daniel)
 Beide verstuurd met `onboarding_mail.py` (Daniel: "doe dit alle 2 voor mij"). Bij koolfrederic zijn twee Marktplaats-advertenties (polotrui grijs, sweatshirt blauw) op 14-12 weggehaald voor herplaatsing; de plaatsopdrachten verliepen omdat de computer uit stond, dus ze staan offline (listings op 'pending', niet 'relisting', dus de veger zet ze niet opnieuw klaar). Niet zelf opnieuw klaargezet: artikelprijs is 0 en welke prijskeuze het formulier dan krijgt is niet gemeten; de mail vraagt een prijs in te vullen en op Plaatsen te klikken. Proef: koolfrederic tot 21-12 20:38, kianroche13 tot 23-12. Volgende ronde: nameten of er iets gebeurd is.
+
+## 20-12-2026: leadgen aanvullen (Claude, routine, 11:52)
+- Wachtrij voor 104, na 104: het script deed niets (drempel 40), geen extra bron nodig.
+- Koude mail: rondes liepen in de laatste 24 uur, die van 11:48 was bij controle nog bezig; geen seintje gegeven. Twee van de laatste zes rondes staan op "cancelled" na ruim 2 uur (oorzaak nu niet nagekeken; op 16-12 was dat de tijdslimiet).
