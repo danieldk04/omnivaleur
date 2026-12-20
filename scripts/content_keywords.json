@@ -1306,6 +1306,56 @@
       "status": "published",
       "nl_slug": "hoe-synchroniseer-je-etsy-naar-ebay-voor-tweedehandsverkopers",
       "priority": 138
+    },
+    {
+      "keyword": "how to relist on eBay automatically for resellers",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "slug": "how-to-relist-on-ebay-automatically-for-resellers",
+      "status": "published",
+      "nl_slug": "hoe-automatisch-relisten-op-ebay-voor-verkopers",
+      "priority": 139
+    },
+    {
+      "keyword": "do you owe income tax on eBay sales in the Netherlands: DAC7 rules explained",
+      "region": "nl",
+      "pillar": "B",
+      "format": "money_rules",
+      "slug": "do-you-owe-income-tax-on-ebay-sales-in-the-netherlands-dac7-rules-explained",
+      "status": "pending",
+      "nl_slug": "moet-je-inkomstenbelasting-betalen-op-ebay-verkopen-in-nederland-dac7-regels-uitgelegd",
+      "priority": 140
+    },
+    {
+      "keyword": "how to set up shipping profiles on Shopify for second-hand sellers",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "slug": "how-to-set-up-shipping-profiles-on-shopify-for-second-hand-sellers",
+      "status": "pending",
+      "nl_slug": "verzendprofielen-instellen-op-shopify-voor-tweedehands-verkopers",
+      "priority": 141
+    },
+    {
+      "keyword": "how to sync inventory across Marktplaats, Vinted and eBay without double selling",
+      "region": "nl",
+      "pillar": "B",
+      "format": "strategy",
+      "slug": "how-to-sync-inventory-across-marktplaats-vinted-and-ebay-without-double-selling",
+      "status": "pending",
+      "nl_slug": "voorraadbeheer-synchroniseren-over-marktplaats-vinted-en-ebay-zonder-dubbel-verkopen",
+      "priority": 142
+    },
+    {
+      "keyword": "vintage and antique furniture reselling: pricing and listing strategy on eBay and Etsy",
+      "region": "nl",
+      "pillar": "B",
+      "format": "niche",
+      "slug": "vintage-and-antique-furniture-reselling-pricing-and-listing-strategy-on-ebay-and-etsy",
+      "status": "pending",
+      "nl_slug": "vintage-en-antiek-meubilair-doorverkopen-prijsstrategie-en-lijsten-op-ebay-en-etsy",
+      "priority": 143
     }
   ],
   "published": [
@@ -2654,6 +2704,16 @@
       "action": "created",
       "url_path": "/crosslisting/how-to-crosslist-from-etsy-to-ebay-automatically-for-resellers",
       "published_at": "2026-12-18T14:36:33.095226+00:00"
+    },
+    {
+      "keyword": "how to relist on eBay automatically for resellers",
+      "slug": "how-to-relist-on-ebay-automatically-for-resellers",
+      "region": "nl",
+      "pillar": "B",
+      "format": "howto",
+      "action": "created",
+      "url_path": "/reseller-tools/how-to-relist-on-ebay-automatically-for-resellers",
+      "published_at": "2026-12-20T14:02:20.114294+00:00"
     }
   ]
 }
