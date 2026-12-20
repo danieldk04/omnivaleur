@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 20-12-2026, cluster RESELLERS (EN) [KLAAR VOOR 20-12], Ebay Resellers & Thrifters, Reseller Community
+Onderwerp: account beperkt terwijl je niets fout deed. Geen introductie, geen merknaam, geen link.
+
+> Getting your selling account restricted while you did nothing wrong has to be one of the worst messages to wake up to. It happens to honest sellers too, and often nobody tells you why.
+>
+> The part people forget is that your titles, photos and prices usually live inside that account. Save them somewhere of your own while everything still works. Boring job, I know haha
+>
+> Has it happened to you? Did you get back in, and how long did it take
+
+Check: lessenbank 6 (Vinted blokkeert soms ten onrechte, facebook-actueel). Geen eigen ervaring geclaimd.
+
+## 20-12-2026, cluster EIGEN GROEP (Engels) [KLAAR VOOR 20-12], EU Resellers: Vinted, eBay & Crosslisting Community
+Onderwerp: vooringevulde velden. Geen introductie.
+
+> Check the fields a marketplace fills in for you. On Marktplaats the material on jewellery was already set to silver before anyone touched it, so gold pieces went online as silver.
+>
+> Easy to scroll past because a filled field looks done. Not great if you're the one selling gold for silver money haha
+>
+> Which field has a platform filled in wrong for you?
+
+Check: lessenbank 1. Geen eigen verkoop geclaimd.
+
 ## 19-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 19-12], Startende Ondernemers, Ambitieuze Ondernemers
 Onderwerp: de opzegknop juist makkelijker vindbaar maken. Geen introductie, geen merknaam, geen link.
 
