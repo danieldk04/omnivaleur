@@ -1,50 +1,16 @@
 {
- "gemeten_op": "2026-12-19",
+ "gemeten_op": "2026-12-20",
+ "testbaar": 1,
  "paginas": [
-  {
-   "slug": "how-to-use-marktplaats-in-english",
-   "language": "en",
-   "title": "Marktplaats in English: Open It Translated (2026)",
-   "primary_keyword": "how to use marktplaats in english",
-   "vertoningen": 7061,
-   "klikken": 9,
-   "positie": 6.5,
-   "verwacht": 56.8,
-   "p": 0.0,
-   "bewezen": true,
-   "vrij_vanaf": "2027-02-13",
-   "zoekvragen": [
-    {
-     "vraag": "marktplaats english",
-     "vertoningen": 4395,
-     "positie": 5.6
-    },
-    {
-     "vraag": "marktplaats english * * * * *",
-     "vertoningen": 329,
-     "positie": 9.3
-    },
-    {
-     "vraag": "marktplaats english *",
-     "vertoningen": 315,
-     "positie": 9.0
-    },
-    {
-     "vraag": "marktplaats english * * *",
-     "vertoningen": 302,
-     "positie": 9.4
-    }
-   ]
-  },
   {
    "slug": "how-to-create-bundles-on-vinted",
    "language": "en",
    "title": "How to Make a Bundle on Vinted (Buyers & Sellers, 2026)",
    "primary_keyword": "how to create bundles on vinted",
-   "vertoningen": 13062,
+   "vertoningen": 13149,
    "klikken": 13,
-   "positie": 9.1,
-   "verwacht": 40.8,
+   "positie": 9.2,
+   "verwacht": 38.6,
    "p": 0.0,
    "bewezen": true,
    "vrij_vanaf": "2027-02-13",
@@ -56,13 +22,13 @@
     },
     {
      "vraag": "how to make a bundle on vinted as a seller",
-     "vertoningen": 131,
+     "vertoningen": 135,
      "positie": 10.2
     },
     {
      "vraag": "how to bundle on vinted as a buyer",
-     "vertoningen": 128,
-     "positie": 9.0
+     "vertoningen": 135,
+     "positie": 9.1
     },
     {
      "vraag": "how to create a bundle on vinted",
@@ -72,85 +38,15 @@
    ]
   },
   {
-   "slug": "best-time-to-post-on-vinted",
-   "language": "en",
-   "title": "Best Time to Post on Vinted in 2026: Days & Hours",
-   "primary_keyword": "best time to post on Vinted",
-   "vertoningen": 26311,
-   "klikken": 65,
-   "positie": 7.0,
-   "verwacht": 82.2,
-   "p": 0.0295,
-   "bewezen": true,
-   "vrij_vanaf": "2027-02-13",
-   "zoekvragen": [
-    {
-     "vraag": "when to post on vinted",
-     "vertoningen": 152,
-     "positie": 7.2
-    },
-    {
-     "vraag": "best time to post on vinted",
-     "vertoningen": 137,
-     "positie": 10.2
-    },
-    {
-     "vraag": "what time zone does vinted use",
-     "vertoningen": 103,
-     "positie": 7.5
-    },
-    {
-     "vraag": "best times to post on vinted",
-     "vertoningen": 94,
-     "positie": 9.7
-    }
-   ]
-  },
-  {
-   "slug": "how-to-cancel-an-order-on-vinted",
-   "language": "en",
-   "title": "Cancel a Vinted Order as a Seller Without Bad Feedback",
-   "primary_keyword": "how to cancel an order on vinted",
-   "vertoningen": 2770,
-   "klikken": 1,
-   "positie": 8.3,
-   "verwacht": 8.7,
-   "p": 0.0017,
-   "bewezen": true,
-   "vrij_vanaf": "2027-01-26",
-   "zoekvragen": [
-    {
-     "vraag": "how to cancel an order on vinted as a seller",
-     "vertoningen": 12,
-     "positie": 7.6
-    },
-    {
-     "vraag": "how to cancel a vinted order as a seller",
-     "vertoningen": 7,
-     "positie": 8.6
-    },
-    {
-     "vraag": "how to cancel vinted order as a seller",
-     "vertoningen": 4,
-     "positie": 7.2
-    },
-    {
-     "vraag": "how do i cancel an order on vinted as a seller",
-     "vertoningen": 4,
-     "positie": 7.2
-    }
-   ]
-  },
-  {
    "slug": "etsy-to-vinted-crosslisting-automation",
    "language": "en",
    "title": "Cross List Etsy to Vinted: What's Allowed and How (2026)",
    "primary_keyword": "etsy to vinted crosslisting automation",
-   "vertoningen": 1356,
+   "vertoningen": 1358,
    "klikken": 4,
    "positie": 6.1,
-   "verwacht": 10.9,
-   "p": 0.0162,
+   "verwacht": 17.1,
+   "p": 0.0002,
    "bewezen": true,
    "vrij_vanaf": "2027-02-13",
    "zoekvragen": [
@@ -173,6 +69,111 @@
      "vraag": "vinted to etsy",
      "vertoningen": 41,
      "positie": 6.0
+    }
+   ]
+  },
+  {
+   "slug": "how-to-use-marktplaats-in-english",
+   "language": "en",
+   "title": "Marktplaats in English: Open It Translated (2026)",
+   "primary_keyword": "how to use marktplaats in english",
+   "vertoningen": 7633,
+   "klikken": 10,
+   "positie": 6.6,
+   "verwacht": 22.4,
+   "p": 0.0028,
+   "bewezen": true,
+   "vrij_vanaf": "2027-02-13",
+   "zoekvragen": [
+    {
+     "vraag": "marktplaats english",
+     "vertoningen": 4809,
+     "positie": 5.8
+    },
+    {
+     "vraag": "marktplaats english * * * * *",
+     "vertoningen": 343,
+     "positie": 9.3
+    },
+    {
+     "vraag": "marktplaats english *",
+     "vertoningen": 326,
+     "positie": 9.0
+    },
+    {
+     "vraag": "marktplaats english * * *",
+     "vertoningen": 313,
+     "positie": 9.5
+    }
+   ]
+  },
+  {
+   "slug": "how-to-price-second-hand-items",
+   "language": "en",
+   "title": "How to Price Second-Hand Items: Rules That Work (2026)",
+   "primary_keyword": "how to price second hand items",
+   "vertoningen": 1575,
+   "klikken": 9,
+   "positie": 6.1,
+   "verwacht": 19.8,
+   "p": 0.0055,
+   "bewezen": true,
+   "vrij_vanaf": "2026-12-25",
+   "zoekvragen": [
+    {
+     "vraag": "how to negotiate prices on second-hand apps",
+     "vertoningen": 99,
+     "positie": 5.2
+    },
+    {
+     "vraag": "help me calculate the fair market value of a secondhand item i want to buy, identify recent sale prices to suggest a fair offer, and give me 3 professional negotiation tips",
+     "vertoningen": 41,
+     "positie": 1.4
+    },
+    {
+     "vraag": "i resell items on a regular basis and think about marketplaces as part of an ongoing income stream. how do the selling prices of refurbished electronics on ebay compare to new ones?",
+     "vertoningen": 13,
+     "positie": 2
+    },
+    {
+     "vraag": "i do not sell secondhand items often, but when i do, i do it to de-clutter and i want to get the best price. how do the selling prices of refurbished electronics on ebay compare to new ones?",
+     "vertoningen": 12,
+     "positie": 6.5
+    }
+   ]
+  },
+  {
+   "slug": "how-to-cancel-an-order-on-vinted",
+   "language": "en",
+   "title": "Cancel a Vinted Order as a Seller Without Bad Feedback",
+   "primary_keyword": "how to cancel an order on vinted",
+   "vertoningen": 2794,
+   "klikken": 1,
+   "positie": 8.3,
+   "verwacht": 8.2,
+   "p": 0.0025,
+   "bewezen": true,
+   "vrij_vanaf": "2027-01-26",
+   "zoekvragen": [
+    {
+     "vraag": "how to cancel an order on vinted as a seller",
+     "vertoningen": 12,
+     "positie": 7.6
+    },
+    {
+     "vraag": "how to cancel a vinted order as a seller",
+     "vertoningen": 7,
+     "positie": 8.6
+    },
+    {
+     "vraag": "how to cancel vinted order as a seller",
+     "vertoningen": 4,
+     "positie": 7.2
+    },
+    {
+     "vraag": "how do i cancel an order on vinted as a seller",
+     "vertoningen": 4,
+     "positie": 7.2
     }
    ]
   }

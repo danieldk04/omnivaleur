@@ -19,23 +19,23 @@
   "bewijs": "Toen alleen sitebrede cijfers vastgelegd (28 dagen: 9,4K vertoningen, 134 klikken); geen bewijs per pagina.",
   "metingen": {
    "28": {
-    "kans": 78,
+    "kans": 80,
     "vertoningen": 27600,
     "ctr_test": -0.008,
-    "ctr_controle": -0.341,
-    "ctr_effect": 0.333,
+    "ctr_controle": -0.447,
+    "ctr_effect": 0.439,
     "marge": [
-     -0.36,
-     0.969
+     -0.402,
+     1.088
     ],
-    "positie_effect": 1.14,
+    "positie_effect": 0.96,
     "klikken_test": [
      16,
      54
     ],
     "klikken_controle": [
-     31,
-     38
+     30,
+     36
     ],
     "oordeel": "niet aantoonbaar"
    }
@@ -63,20 +63,20 @@
     "kans": 90,
     "vertoningen": 2459,
     "ctr_test": 0.303,
-    "ctr_controle": -0.329,
-    "ctr_effect": 0.632,
+    "ctr_controle": -0.391,
+    "ctr_effect": 0.694,
     "marge": [
-     -0.182,
-     2.056
+     -0.206,
+     2.086
     ],
-    "positie_effect": -0.4,
+    "positie_effect": -0.62,
     "klikken_test": [
      6,
      16
     ],
     "klikken_controle": [
-     31,
-     36
+     30,
+     35
     ],
     "oordeel": "niet aantoonbaar"
    }
