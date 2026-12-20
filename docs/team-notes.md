@@ -21721,3 +21721,6 @@ Beide verstuurd met `onboarding_mail.py` (Daniel: "doe dit alle 2 voor mij"). Bi
 - Nieuw: `seo_test.py bewaak` (maandag, via seo-test.yml) bewaart weektotalen en wat er zakte (pagina's en zoekwoorden tegenover vorige maand en kwartaal) in `backend/content/seo_historie.json`; te zien in Beheer, SEO.
 - Meetmomenten nu 28, 56, 90 en 180 dagen; een meting vervalt als de pagina daarvoor opnieuw is gewijzigd.
 - Testen: een voorstel wijzigt titels óf omschrijvingen (`"veld": "omschrijving"`). Daniel gaf op 20-12 akkoord: een test met loting mag ook op pagina's zonder hard bewijs, alleen de omschrijving, helft onaangeraakt. Test `2026-12-20-omschrijving-1` loopt sinds 20-12.
+
+## 20-12-2026: onderzoek ontevreden klanten van concurrenten (Claude, opdracht Daniel)
+Onderzoek in `docs/onderzoek-concurrentleads-20-12-2026.md`. Kern: de klachtenmarkt van Vendoo/Crosslist is Amerikaans en dus geen lead; bruikbaar zijn Nederlandse vragen naar een tool op Facebook en Reddit, alleen openbaar en met disclosure (DM/mail zonder toestemming blijft verboden, zie 26-09). Advies: geen Lead Monitor bouwen, vier weken handmatige proef. Reddit blijft voor scripts geblokkeerd; Prisma Reviews bestaat maar is nu niet nodig. Wacht op Daniels besluit over de uitzondering in social-reageren.md. Niets in code veranderd.

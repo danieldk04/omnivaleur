@@ -1,4 +1,5 @@
 # Overdracht: lees dit als eerste
+Aangevuld 20-12-2026 (cloudsessie, onderzoek concurrentleads): alleen documentatie, zie docs/onderzoek-concurrentleads-20-12-2026.md en team-notes 20-12. Open: [Daniel] besluit over reageren op alternatief-vragen.
 Aangevuld 20-12-2026 (klantronde, Daniels hoofdaccount, ±12:30): geen open klantfouten in onze code; SJS Audio en Egbert beantwoord; Denise en Ecomli deed Daniel zelf. Bianca (merk2007@) staat op de blokkade (Daniel, 20-12). Open: WhatsApp niet gelezen; maat One size op Vinted faalt soms (niet bewezen). Zie team-notes 20-12.
 Aangevuld 20-12-2026 (Daniel via ochtendbriefing): koolfrederic en kianroche13 gemaild over hun proef. Bij koolfrederic staan 2 weggehaalde advertenties nog offline tot die zelf een prijs invult en op Plaatsen klikt. Zie team-notes 20-12.
 Aangevuld 19-12-2026 (affiliate 10:30): 4 DM's vanaf @omnivaleur, geen nieuwe reacties. Instagram in Chrome stond op een ander account (thelittlewhoa): voor elke DM-ronde het account controleren en daarna terugzetten. Niets open.
