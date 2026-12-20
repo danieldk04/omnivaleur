@@ -1,4 +1,5 @@
 # Overdracht: lees dit als eerste
+Aangevuld 20-12-2026 (Daniel via ochtendbriefing): koolfrederic en kianroche13 gemaild over hun proef. Bij koolfrederic staan 2 weggehaalde advertenties nog offline tot die zelf een prijs invult en op Plaatsen klikt. Zie team-notes 20-12.
 Aangevuld 19-12-2026 (affiliate 10:30): 4 DM's vanaf @omnivaleur, geen nieuwe reacties. Instagram in Chrome stond op een ander account (thelittlewhoa): voor elke DM-ronde het account controleren en daarna terugzetten. Niets open.
 Aangevuld 19-12-2026 (mailfix): klant_mail.py knipt nu ook Outlook-citaten af (ook bij mail die alleen HTML is), in `schrijfstijl_leren._eigen_tekst`. Het bericht van Denise komt er in de proef door; er is niets verstuurd, [Daniel/klantronde] dat antwoord staat nog open. 30 tests in de volledige set zijn al rood zonder deze wijziging (niet uitgezocht).
 Aangevuld 19-12-2026 (klantronde, Daniels hoofdaccount): geen open klantfouten; Boekshare videomail verstuurd. Open: [Daniel] mail aan Denise (95percent) zelf sturen en beslissen over de linkruil met Ecomli; WhatsApp niet gelezen. Zie team-notes 19-12.
