@@ -21706,3 +21706,13 @@ Beide verstuurd met `onboarding_mail.py` (Daniel: "doe dit alle 2 voor mij"). Bi
 ## 20-12-2026: leadgen aanvullen (Claude, routine, 11:52)
 - Wachtrij voor 104, na 104: het script deed niets (drempel 40), geen extra bron nodig.
 - Koude mail: rondes liepen in de laatste 24 uur, die van 11:48 was bij controle nog bezig; geen seintje gegeven. Twee van de laatste zes rondes staan op "cancelled" na ruim 2 uur (oorzaak nu niet nagekeken; op 16-12 was dat de tijdslimiet).
+
+## 20-12-2026: klantronde (Claude, geplande taak, Daniels hoofdaccount)
+- Mail verstuurd: SJS Audio (videolink en prijs) en Egbert (korte bevestiging). Denise en Ecomli beantwoordde Daniel zelf op 19-12 (linkruil: ja, na plaatsing door hen).
+- Bianca (merk2007@) wil niet: niet beantwoord. Blokkade koude mail niet gezet (privacyplugin weigerde `leadgen_mail.py corrigeer`), Daniel draait het.
+- WhatsApp niet gelezen: toegang kan in een geplande run niet worden goedgekeurd.
+- Fouten: maat "One size" bij petten (8f91a370) faalt soms; Vinted biedt de maat wel aan (nagekeken op het formulier), mechanisme niet bewezen, niet aangepast. 2dehands-verlenging Egbert eenmalig op een Google Maps-tabblad. Vinted-scan brocantedepot verloopt omdat Vinted bij die klant uit staat.
+- Shopify-tweeling: 1 ring samengevoegd bij 26cf5471 (terugzetbestand in ~/.omnivaleur/herstel/). Theeblik bij brocantedepot bewust laten staan: bestelling 17-11 is ouder dan de advertentie (04-12) en Shopify heeft voorraad 1.
+- Kosten: GoDutch Starter gaat in 2027 van 12 naar 15 euro excl. btw (mail 18-12), meenemen bij de kostentaak van 1-1.
+- Goudlief 628: 115, allemaal van vóór 02-11. Nieuwe klanten: kianroche13 en koolfrederic kregen om 11:51 al een mail, niets te repareren.
+
