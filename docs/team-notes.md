@@ -21709,7 +21709,7 @@ Beide verstuurd met `onboarding_mail.py` (Daniel: "doe dit alle 2 voor mij"). Bi
 
 ## 20-12-2026: klantronde (Claude, geplande taak, Daniels hoofdaccount)
 - Mail verstuurd: SJS Audio (videolink en prijs) en Egbert (korte bevestiging). Denise en Ecomli beantwoordde Daniel zelf op 19-12 (linkruil: ja, na plaatsing door hen).
-- Bianca (merk2007@) wil niet: niet beantwoord. Blokkade koude mail niet gezet (privacyplugin weigerde `leadgen_mail.py corrigeer`), Daniel draait het.
+- Bianca (merk2007@) wil niet: niet beantwoord. Daniel zette haar zelf op de blokkade van de koude mail (20-12, `afgemeld` = True).
 - WhatsApp niet gelezen: toegang kan in een geplande run niet worden goedgekeurd.
 - Fouten: maat "One size" bij petten (8f91a370) faalt soms; Vinted biedt de maat wel aan (nagekeken op het formulier), mechanisme niet bewezen, niet aangepast. 2dehands-verlenging Egbert eenmalig op een Google Maps-tabblad. Vinted-scan brocantedepot verloopt omdat Vinted bij die klant uit staat.
 - Shopify-tweeling: 1 ring samengevoegd bij 26cf5471 (terugzetbestand in ~/.omnivaleur/herstel/). Theeblik bij brocantedepot bewust laten staan: bestelling 17-11 is ouder dan de advertentie (04-12) en Shopify heeft voorraad 1.
