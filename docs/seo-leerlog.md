@@ -99,3 +99,4 @@ Zelfde opzet en zelfde termijn (niet wijzigen voor 13-02-2027, oordeel vanaf 16-
 ## 20-12-2026: A/B-test 1, alleen omschrijving (Daniel: "Ja, start de test")
 9 testpagina's tegen 9 controlepagina's (Engels, geloot). Beide groepen met rust tot 14-02-2027 (56 dagen). Meting op dag 28, 56, 90 en 180 gaat vanzelf; id `2026-12-20-omschrijving-1` in seo_logboek.json, oude teksten staan daar.
 Groepen zijn klein (ongeveer 3.200 vertoningen in 90 dagen per groep): alleen een groot verschil wordt zichtbaar.
+Indexering aangevraagd op 20-12 voor 8 van de 9 testpagina's. how-many-listings-do-you-need-to-make-sales niet: dagquotum op; Google leest die vanzelf opnieuw.
