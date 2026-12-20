@@ -113,7 +113,7 @@ niets aan wat bij Daniels eigen taken hoort. Praktisch: gebruik `/usr/local/bin/
 ## Wat er sinds 28-10 gebeurde (de lijn, niet elk detail)
 
 - **19-12: zelflerende SEO.** Beheer, tabblad SEO. Logboek `backend/content/seo_logboek.json`, kansen `seo_kansen.json`, meting elke maandag via `seo-test.yml`. Pagina's alleen wijzigen met bewijs en alles in het logboek zetten (zie `docs/routines/seo-tweewekelijks.md`). Zoekvolumes komen uit Google Keyword Planner en Bing (`scripts/seo_data.py`).
-- **20-12: SEO lange lijn.** `seo_historie.json` (weektotalen en dalers, `seo_test.py bewaak`), metingen tot 180 dagen, tests op titel óf omschrijving. Nog geen loting-test: wacht op Daniels besluit.
+- **20-12: SEO lange lijn.** `seo_historie.json` (weektotalen en dalers, `seo_test.py bewaak`), metingen tot 180 dagen, tests op titel óf omschrijving. Eerste loting-test (omschrijving, 9 tegen 9) loopt sinds 20-12; die 18 pagina's niet wijzigen voor 14-02-2027.
 
 **Nieuwe plannen en prijzen (besluiten 09 en 11-11, alles gebouwd maar UIT).**
 - Vier plannen op actieve artikelen: Light 9,99 tot 20, Pro 19,99 tot 250, Plus 29,99 tot

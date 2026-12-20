@@ -95,3 +95,7 @@ Zelfde opzet en zelfde termijn (niet wijzigen voor 13-02-2027, oordeel vanaf 16-
 - Voor (3 maanden, Search Console): 10 klikken, 7.630 vert., CTR 0,1%, pos 6,6. "marktplaats english": 4.809 vert., 0 klikken, pos 5,8.
 - Top voor dat woord: marktplaats.nl, AI-overzicht, Reddit, Roomspot. De zoeker wil Marktplaats zelf in het Engels, dus eerste plek niet haalbaar.
 - Gedaan: knop die Marktplaats vertaald opent, zoeken in het Engels, woordenlijst, voorbeeldberichten; oude titel "Marktplaats in English: Is There an English Version?". Niet wijzigen voor 13-02-2027.
+
+## 20-12-2026: A/B-test 1, alleen omschrijving (Daniel: "Ja, start de test")
+9 testpagina's tegen 9 controlepagina's (Engels, geloot). Beide groepen met rust tot 14-02-2027 (56 dagen). Meting op dag 28, 56, 90 en 180 gaat vanzelf; id `2026-12-20-omschrijving-1` in seo_logboek.json, oude teksten staan daar.
+Groepen zijn klein (ongeveer 3.200 vertoningen in 90 dagen per groep): alleen een groot verschil wordt zichtbaar.

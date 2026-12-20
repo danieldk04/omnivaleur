@@ -21720,4 +21720,4 @@ Beide verstuurd met `onboarding_mail.py` (Daniel: "doe dit alle 2 voor mij"). Bi
 ## 20-12-2026: SEO-routine, lange lijn en eerlijker A/B-testen (Claude, dictafoon Daniel 19-12)
 - Nieuw: `seo_test.py bewaak` (maandag, via seo-test.yml) bewaart weektotalen en wat er zakte (pagina's en zoekwoorden tegenover vorige maand en kwartaal) in `backend/content/seo_historie.json`; te zien in Beheer, SEO.
 - Meetmomenten nu 28, 56, 90 en 180 dagen; een meting vervalt als de pagina daarvoor opnieuw is gewijzigd.
-- Testen: een voorstel wijzigt titels óf omschrijvingen (`"veld": "omschrijving"`). Er loopt nog geen test met loting: de regel "alleen wijzigen met bewijs" laat die nu niet toe. Daniel moet daarover beslissen.
+- Testen: een voorstel wijzigt titels óf omschrijvingen (`"veld": "omschrijving"`). Daniel gaf op 20-12 akkoord: een test met loting mag ook op pagina's zonder hard bewijs, alleen de omschrijving, helft onaangeraakt. Test `2026-12-20-omschrijving-1` loopt sinds 20-12.

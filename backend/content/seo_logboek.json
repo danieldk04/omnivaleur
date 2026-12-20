@@ -226,5 +226,93 @@
   "reden": "Tien nieuwe titels waren voorgesteld als eerste test.",
   "bewijs": "Geen van de tien haalt aantoonbaar minder klikken dan normaal (de beste: Flyp, kans op toeval 21%). Daarom niet gewijzigd.",
   "metingen": {}
+ },
+ {
+  "id": "2026-12-20-omschrijving-1",
+  "datum": "2026-12-20",
+  "soort": "omschrijving",
+  "opzet": "test",
+  "status": "loopt",
+  "slugs": [
+   "best-flyp-alternative-for-crosslisting",
+   "belgian-tax-rules-for-selling-on-vinted",
+   "marktplaats-to-vinted",
+   "omnivaleur-vs-sellraze",
+   "sports-equipment-reselling-automation",
+   "return-rights-on-second-hand-sales-netherlands",
+   "how-to-change-language-on-2dehands",
+   "how-to-delete-listings-on-2dehands",
+   "how-many-listings-do-you-need-to-make-sales"
+  ],
+  "controle": [
+   "how-to-create-a-bundle-on-ebay-for-resellers",
+   "sneaker-reselling-automation-platforms",
+   "clothing-reselling-automation-tools",
+   "omnivaleur-vs-zipsale",
+   "fashion-reselling-automation-platforms",
+   "omnivaleur-vs-oneshop",
+   "belastingdienst-second-hand-selling-rules-netherlands",
+   "where-to-source-items-for-second-hand-reselling",
+   "vinted-clothing-automation"
+  ],
+  "paginas": [
+   {
+    "slug": "best-flyp-alternative-for-crosslisting",
+    "veld": "omschrijving",
+    "oud": "Flyp doesn't support Marktplaats, 2dehands or Vinted. Compare real EU cross-listing alternatives — pricing, sync, setup — before you switch tools in 2026.",
+    "nieuw": "Flyp alternatives to consider if you sell in Europe: which ones list to Marktplaats, 2dehands, Vinted and eBay, compared on price, sync and setup."
+   },
+   {
+    "slug": "belgian-tax-rules-for-selling-on-vinted",
+    "veld": "omschrijving",
+    "oud": "DAC7 thresholds, occasional vs professional selling, tax rates and penalties for Belgian Vinted sellers in 2026 — with real euro examples.",
+    "nieuw": "Selling on Vinted in Belgium? See when Vinted reports your sales, when you actually owe tax and which records to keep. With euro examples."
+   },
+   {
+    "slug": "marktplaats-to-vinted",
+    "veld": "omschrijving",
+    "oud": "Move your Marktplaats listings to Vinted the smart way in 2026. Fee traps, DAC7 limits, category maps and sync rules explained by a reseller.",
+    "nieuw": "Is Vinted better than Marktplaats for clothes? See what to move over, what to keep on Marktplaats and how to avoid selling one item twice."
+   },
+   {
+    "slug": "omnivaleur-vs-sellraze",
+    "veld": "omschrijving",
+    "oud": "Comparing Omnivaleur and SellRaze for cross-listing. Discover pricing, supported platforms, sync behavior, and which tool fits your reselling workflow.",
+    "nieuw": "Omnivaleur or SellRaze? SellRaze leans on US marketplaces, Omnivaleur on Marktplaats, 2dehands and Vinted. Compare sync, stale stock and setup."
+   },
+   {
+    "slug": "sports-equipment-reselling-automation",
+    "veld": "omschrijving",
+    "oud": "Automate sports equipment reselling across Marktplaats, Vinted, eBay & Etsy in 2026. Cross-list bikes, skis and gym gear faster with Omnivaleur.",
+    "nieuw": "How to sell second hand sports gear online: which marketplaces suit bikes, skis and gym equipment, how to ship bulky items and how to list once."
+   },
+   {
+    "slug": "return-rights-on-second-hand-sales-netherlands",
+    "veld": "omschrijving",
+    "oud": "Understand return rights on second hand sales in the Netherlands. Learn Dutch consumer law, 14-day returns, C2C vs B2C rules, and platform policies.",
+    "nieuw": "Must you accept returns on second hand sales in the Netherlands? Private sellers usually not, business sellers give 14 days. Check your case."
+   },
+   {
+    "slug": "how-to-change-language-on-2dehands",
+    "veld": "omschrijving",
+    "oud": "Learn how to change your language settings on 2dehands in 2026. Practical guide for cross-border Belgian resellers managing multi-language accounts.",
+    "nieuw": "Switch 2dehands between Dutch and French: which settings to change, when to use 2ememain and how to handle messages in another language."
+   },
+   {
+    "slug": "how-to-delete-listings-on-2dehands",
+    "veld": "omschrijving",
+    "oud": "Delete listings on 2dehands step by step — app & desktop, delete vs deactivate, sold items, and the 2026 rules sellers get wrong.",
+    "nieuw": "Open the listing, tap Manage, then Delete. See when marking it sold is smarter, how to clear many listings and what you lose for good."
+   },
+   {
+    "slug": "how-many-listings-do-you-need-to-make-sales",
+    "veld": "omschrijving",
+    "oud": "Wondering how many listings do you need to make sales? Discover the exact numbers, sell-through rates, and catalog strategies for consistent European sales.",
+    "nieuw": "How many listings you need for a first sale and for steady daily sales, how to work out your sell through rate and how to grow without burning out."
+   }
+  ],
+  "reden": "Eerste A/B-test (Daniel akkoord, 20-12): alleen de omschrijving, gelote helft, ook op pagina's zonder hard bewijs. De nieuwe tekst beantwoordt de zoekvraag vooraan.",
+  "bewijs": "18 vrije Engelse pagina's, elk minstens 150 vertoningen en positie tot 20 in 90 dagen. Geloot in paren van even drukke pagina's: testgroep 3.218 vertoningen en 41 klikken, controlegroep 3.261 en 25.",
+  "metingen": {}
  }
 ]
