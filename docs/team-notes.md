@@ -21768,3 +21768,10 @@ Onderzoek in `docs/onderzoek-leadbronnen-21-12-2026.md`: tabel per bron, een eig
 - Playbook 3 (meeliften): al afgedekt door de Facebook-lead-regel (21-12) plus de wekelijkse controle; Google Alerts niet aangemaakt (Daniels account).
 - Playbook 5: onboarding bestaat al; het publieke aanbod "wij zetten je eerste 100 advertenties over" is bewust NIET gedaan (klantbelofte, Daniel beslist). Playbook 2 (Google Ads) uitgesteld.
 - (vervolg 22-12) Redrip-vergelijking in de wachtrij gezet (Daniel: "Ja, in wachtrij"): `scripts/content_keywords.json`, slug `omnivaleur-vs-redrip`, prioriteit 0 en dus het eerstvolgende artikel van de dagelijkse workflow `content-blog.yml` (08:00 UTC). Na de run nalezen: prijzen mogen er niet in staan (onbekend), geen gebruikersaantallen of testimonials van Redrip.
+
+## 21-12-2026: leadsignalen (klachten over concurrenten, Google Alerts)
+Daniel vroeg hoe reageren op mensen die klagen over concurrenten in de routine past. `scripts/lead_signalen.py` zoekt wekelijks
+(stap 8 van de verversroutine, maandag 09:30) via Serper en optioneel Google Alerts-RSS (`~/.omnivaleur/google-alerts-feeds.txt`)
+naar openbare posts, filtert ruis, dedupliceert en schrijft `data/social/lead-signalen.md`; de socialronde leest dat (prompt, buiten git).
+Alleen reageren onder openbare posts, nooit DM of mail (11.7). Proefrun: filter werkt (5 treffers, allemaal Engelstalig of tool-blogs, 0 NL/BE).
+Serper-tegoed bleek OP ("Not enough credits"); Daniel moet bijvullen, anders draait alleen Alerts.
