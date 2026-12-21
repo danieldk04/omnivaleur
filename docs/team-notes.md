@@ -21741,3 +21741,7 @@ Onderzoek in `docs/onderzoek-concurrentleads-20-12-2026.md`. Kern: de klachtenma
 ## 21-12-2026: reageren op alternatief-vragen mag (Daniel, "voor de volle 100%, zolang het werkt")
 Blok ALTERNATIEF-VRAGEN in docs/routines/social-reageren.md: alleen Europese leads die zelf om een tool vragen, openbaar, uit Daniels eigen account, met disclosure-zin. Daniel wilde "alsof het menselijk is, op het randje": menselijke toon ja, maar geen nepaccount, geen verzwegen eigenaarschap (verborgen reclame is verboden), geen DM uit eigen beweging. Proef tot 18-01-2027. Facebook blijft concept-voor-Daniel.
 - (vervolg 21-12) Voorkeur Nederland en België: NL/BE-leads gaan voor, rest van Europa alleen als er die dag geen is.
+
+## 21-12-2026: draadtest bewezen via Zoho-koppeling en Gmail (Claude, cloudsessie)
+- Drie testmails via de Zoho-koppeling aan Daniels Gmail met In-Reply-To/References: Gmail toont ze als één gesprek, Zoho bewaarde de koppen. Het scriptpad (SMTP) is nog niet gedraaid: opdracht staat in docs/overdracht.md voor de andere ontwikkelaar.
+- Daniels Mac: ~/Documents/omnivaleur staat in iCloud en `git pull` faalt daar (mmap failed). Werk in een kopie buiten iCloud.
