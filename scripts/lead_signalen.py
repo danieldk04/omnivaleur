@@ -5,6 +5,10 @@ Bronnen (alleen openbaar, niets omzeild):
   1. Serper (Google-index, ± €0,02 per run), zoekopdrachten in LEADVRAGEN, laatste week.
   2. Google Alerts via RSS: één feed-URL per regel in ~/.omnivaleur/google-alerts-feeds.txt (optioneel).
 
+Elke treffer is LEAD (Europese tool of Europese markt: benaderen via openbaar antwoord) of INFO (Amerikaanse tool: alleen
+voor productverbetering, gearchiveerd in data/concurrenten/inzichten.md). Lijst tools: scripts/lead_concurrenten.json.
+Feeds-bestand: per regel "lead|URL" of "info|URL" (zonder voorvoegsel telt als lead).
+
 Uitvoer: data/social/lead-signalen.md (nieuwe treffers, nooit twee keer dezelfde) en data/social/lead-signalen-state.json.
 Dit script reageert nergens en haalt geen contactgegevens op: een lead is een openbare post waar de socialronde onder
 kan reageren (blok ALTERNATIEF-VRAGEN in social-reageren.md). Geen DM of mail (Telecommunicatiewet 11.7).
@@ -24,6 +28,7 @@ import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
 UIT = ROOT / "data" / "social" / "lead-signalen.md"
+INZICHTEN = ROOT / "data" / "concurrenten" / "inzichten.md"
 STATE = ROOT / "data" / "social" / "lead-signalen-state.json"
 SERPER_SLEUTEL = Path.home() / ".omnivaleur" / "serper-sleutel.txt"
 ALERTS = Path.home() / ".omnivaleur" / "google-alerts-feeds.txt"
@@ -50,6 +55,25 @@ VRAAG = re.compile(r"tool|alternatie|app\b|software|klacht|probleem|werkt niet|d
 def relevant(t):
     tekst = f"{t['titel']} {t['tekst']}"
     return bool(ONDERWERP.search(tekst) and VRAAG.search(tekst))
+
+
+LIJST = json.loads((ROOT / "scripts" / "lead_concurrenten.json").read_text())
+MARKT = re.compile(LIJST["europese_markt"], re.I)
+
+
+def _noemt(groep, tekst):
+    return [n for n, pats in LIJST[groep].items() if any(re.search(p, tekst, re.I) for p in pats)]
+
+
+def soort(t):
+    """'lead' = Europese gebruiker bij een Europese tool of markt (benaderen via openbaar antwoord),
+    'info' = Amerikaanse tool zonder Europese markt (alleen leren)."""
+    tekst = f"{t['titel']} {t['tekst']} {t['url']}"
+    eu, us = _noemt("eu", tekst), _noemt("us", tekst)
+    t["tools"] = eu + us
+    if eu or (MARKT.search(tekst) and not us) or (us and MARKT.search(tekst)):
+        return "lead"
+    return "lead" if t.get("feedtag") == "lead" and not us else "info"
 
 
 def serper():
@@ -79,7 +103,8 @@ def alerts():
     if not ALERTS.exists():
         return []
     uit = []
-    for feed in [r.strip() for r in ALERTS.read_text().splitlines() if r.strip() and not r.startswith("#")]:
+    for regel in [r.strip() for r in ALERTS.read_text().splitlines() if r.strip() and not r.startswith("#")]:
+        tag, _, feed = regel.partition("|") if "|" in regel and not regel.startswith("http") else ("lead", "", regel)
         try:
             x = httpx.get(feed, timeout=30, follow_redirects=True)
             x.raise_for_status()
@@ -98,8 +123,23 @@ def alerts():
             titel = re.sub(r"<[^>]+>", "", (e.findtext("a:title", "", ns) or ""))
             tekst = re.sub(r"<[^>]+>", "", (e.findtext("a:content", "", ns) or ""))
             uit.append({"bron": "google-alert", "titel": titel, "url": href, "tekst": tekst[:300],
-                        "datum": e.findtext("a:updated", "", ns)})
+                        "datum": e.findtext("a:updated", "", ns), "feedtag": tag})
     return uit
+
+
+def melden(n_leads, n_info):
+    """Eén bericht aan Daniel via de bestaande wachtrij (Telegram, gebundeld, 'vandaag'). Zonder AI."""
+    import subprocess
+    week = datetime.now(timezone.utc).strftime("%G-W%V")
+    tekst = f"Leadsignalen: {n_leads} mogelijke leads (Europese tools) en {n_info} informatiepunten (Amerikaanse tools)."
+    vraag = ("De socialronde zet concepten klaar in data/social/laatste-rapport.txt; plaats ze zelf onder de openbare post."
+             if n_leads else "Alleen informatie, geen actie nodig; die gaat naar de Te-bouwen-lijst.")
+    try:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "escaleren.py"), "melden", "--bron", "lead-signalen",
+                        "--sleutel", f"lead-signalen-{week}", "--urgentie", "vandaag", "--tekst", tekst, "--vraag", vraag],
+                       timeout=60, check=False)
+    except Exception as e:
+        print(f"Melden aan Daniel mislukt: {e}", file=sys.stderr)
 
 
 def main():
@@ -113,13 +153,15 @@ def main():
             continue
         gezien.add(url)
         nieuw.append(t)
-    regels = [f"# Lead-signalen {datetime.now(timezone.utc):%d-%m-%Y}",
-              "Nieuwe openbare treffers. Beoordeel zelf: vraagt iemand om een tool of klaagt hij over een concurrent",
-              "(NL/BE eerst)? Dan lead-regel in facebook-reageren.md/ALTERNATIEF-VRAGEN. Anders negeren.", ""]
-    for t in nieuw:
-        regels.append(f"- {t['titel']} ({t['datum'] or 'datum onbekend'}) {t['url']}\n  {t['tekst'][:200]}")
-    if not nieuw:
-        regels.append("Niets nieuws deze week.")
+    leads = [t for t in nieuw if soort(t) == "lead"]
+    info = [t for t in nieuw if t not in leads]
+    regel = lambda t: f"- [{', '.join(t.get('tools') or ['geen tool genoemd'])}] {t['titel']} ({t['datum'] or 'datum onbekend'}) {t['url']}\n  {t['tekst'][:200]}"
+    regels = [f"# Lead-signalen {datetime.now(timezone.utc):%d-%m-%Y}", "",
+              "## LEADS: Europese gebruikers bij Europese tools (reageren onder de openbare post, nooit DM of mail)",
+              "Beoordeel zelf: vraagt iemand om een tool of klaagt hij? Dan lead-regel in facebook-reageren.md/ALTERNATIEF-VRAGEN.", ""]
+    regels += [regel(t) for t in leads] or ["Niets nieuws deze week."]
+    regels += ["", "## INFORMATIE: Amerikaanse tools, niet benaderen (ontbrekende functies, klachten: voor productverbetering)", ""]
+    regels += [regel(t) for t in info] or ["Niets nieuws deze week."]
     if s is None:
         regels.insert(3, "WAARSCHUWING: Serper-tegoed is op, alleen Google Alerts is meegenomen. Meld dit aan Daniel.")
     tekst = "\n".join(regels) + "\n"
@@ -127,7 +169,13 @@ def main():
         print(tekst)
         return
     UIT.write_text(tekst)
+    if info:
+        INZICHTEN.parent.mkdir(parents=True, exist_ok=True)
+        with INZICHTEN.open("a") as f:
+            f.write(f"\n## {datetime.now(timezone.utc):%d-%m-%Y}\n" + "\n".join(regel(t) for t in info) + "\n")
     STATE.write_text(json.dumps(sorted(gezien)))
+    if leads or info:
+        melden(len(leads), len(info))
     print(f"{len(nieuw)} nieuwe treffers in {UIT.relative_to(ROOT)}")
 
 

@@ -21779,3 +21779,11 @@ Serper-tegoed bleek OP ("Not enough credits"); Daniel moet bijvullen, anders dra
 ## 21-12-2026: platformcontrole, geen afwijking (Claude, routine)
 - Vinted (7 proefartikelen, wonen/wanddecoraties) en Marktplaats + 2dehands (serverkasten, servers, tablet-hoezen): alleen de bekende artefacten (kleur/halswijdte/maat bij rubrieken zonder die velden; merk niet gelukt bij serverkasten en servers, wel bij tablet-hoezen op beide sites). Niets geplaatst, tabblad gesloten. Uitslag in data/platformcontrole/2026-12-21.json. Boek niet gedraaid (zat niet in de set van vandaag).
 - Vergelijking met 19-12 liet alleen wanddecoraties-merk zien: kwam door mijn lege merk in de proefpayload, met merk "IKEA" ok. Merk bij serverkasten/servers is voor het eerst gemeten, dus niet te vergelijken; Marktplaats vandaag snel (formulier binnen seconden).
+
+## 21-12-2026: leads versus informatie, alerts voor alle concurrenten (Daniel)
+Daniel: reacties van Europeanen bij Europese tools en Google Alert-treffers zijn LEADS (benaderen via openbaar antwoord, nooit DM
+of mail); klachten of ontbrekende functies bij Amerikaanse tools zijn INFORMATIE voor productverbetering. Nu 7 Google Alerts (RSS, account
+Omnivaleur) voor alle tools uit de Drive-sheet "Crosslisting Concurrenten (1).xlsx" plus nieuwe vondsten; feeds in
+`~/.omnivaleur/google-alerts-feeds.txt` (`lead|`/`info|`). `scripts/lead_concurrenten.json` bevat de tools (eu/us); de sheet zelf is een
+.xlsx die de Drive-koppeling niet mag bewerken, dus aanvullingen staan in dat JSON-bestand. Script meldt wekelijks via Telegram (urgentie vandaag);
+de verversroutine (stap 8) verwerkt leads (concept voor Daniel) en informatie (docs/concurrent-inzichten.md en Te-bouwen-lijst).

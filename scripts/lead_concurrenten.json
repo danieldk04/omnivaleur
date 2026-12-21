@@ -1,0 +1,33 @@
+{
+  "_uitleg": "Bron: Drive-sheet 'Crosslisting Concurrenten (1).xlsx' (9-11-2026, Similarweb juni 2026) plus vondsten op het web (21-12-2026). Die xlsx kan de Drive-koppeling niet bewerken, dus aanvullingen staan hier. 'eu' = actief in Europa of met Vinted/Kleinanzeigen/Wallapop/Marktplaats: reacties van mensen daaronder zijn LEADS (openbaar reageren, nooit DM of mail). 'us' = Amerikaans, geen directe concurrent: alleen INFORMATIE voor productverbetering. Nieuwe tool? Zet hem hier erbij, patronen zijn regex (kleine letters).",
+  "eu": {
+    "Fluf": ["fluf connect", "fluf\\.io"],
+    "Crosslee": ["crosslee"],
+    "Relistly": ["relistly"],
+    "Redrip": ["redrip"],
+    "StoFlow": ["stoflow"],
+    "Zeedrop": ["zeedrop"],
+    "Ruit.es": ["ruit\\.es"],
+    "Evriwhere": ["evriwhere"],
+    "Zipsale": ["zipsale"],
+    "SellerAgent": ["selleragent"],
+    "Foxtail": ["foxtail\\.ai"],
+    "Resylr": ["resylr"],
+    "Sellraze": ["sellraze"],
+    "Crosslist.com": ["crosslist\\.com"],
+    "Vendoo": ["vendoo"],
+    "List Perfectly": ["list perfectly", "listperfectly"],
+    "ExportYourStore": ["exportyourstore"],
+    "FillSell": ["fillsell"],
+    "tissuco": ["tissuco"],
+    "PassOn": ["passon"],
+    "Sell AI": ["sell ai\\b"]
+  },
+  "us": {
+    "Flyp": ["joinflyp", "flyp crosslist"],
+    "Nifty": ["nifty\\.ai", "nifty crosslist"],
+    "Selleraider": ["selleraider"],
+    "Listelf": ["listelf"]
+  },
+  "europese_markt": "vinted|marktplaats|2dehands|2ememain|kleinanzeigen|wallapop|leboncoin|bol\\.com|\\.nl/|\\.be/|\\.de/|\\.fr/|\\.es/|\\.it/"
+}

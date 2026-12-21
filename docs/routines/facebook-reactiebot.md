@@ -25,8 +25,17 @@ Stappen:
    overstapt, dit kost het bij ons"), zonder de concurrent af te kraken. Bij een gewijzigde prijs ook `backend/content/concurrent_feiten.py` en de vs-pagina bijwerken.
    Een nieuwe tool die in zoekresultaten of Facebookgroepen opduikt: voeg hem toe aan `CONCURRENTEN` in het script.
 
-8. Leadsignalen (sinds 21-12-2026): draai `python3 scripts/lead_signalen.py`. Het zoekt via Serper (± €0,02) en, als
-   `~/.omnivaleur/google-alerts-feeds.txt` bestaat, via Google Alerts-RSS naar openbare posts van mensen die een
-   crosslist-tool zoeken of klagen over een concurrent, en schrijft alleen nieuwe treffers naar
-   `data/social/lead-signalen.md`. De socialronde verwerkt ze (lead-regel in `facebook-reageren.md`). Meld in je rapport
-   hoeveel treffers er waren en hoeveel daarvan NL/BE waren.
+8. Leadsignalen (sinds 21-12-2026): draai `python3 scripts/lead_signalen.py`. Bronnen: Serper (± €0,02) en de Google Alerts-RSS
+   in `~/.omnivaleur/google-alerts-feeds.txt` (regels `lead|URL` of `info|URL`; 7 alerts op het account Omnivaleur). Tools staan
+   in `scripts/lead_concurrenten.json`: `eu` (Europees of met Vinted/Marktplaats/Kleinanzeigen/Wallapop) geeft LEADS, `us`
+   (Amerikaans, geen directe concurrent) geeft alleen INFORMATIE. Het script meldt zelf één bericht aan Daniel (Telegram,
+   urgentie `vandaag`, via `escaleren.py melden`) met de aantallen. Daarna jij:
+   - **Leads** (`data/social/lead-signalen.md`, deel LEADS): per echte vraag of klacht van iemand uit NL/BE/Europa de lead-regel
+     in `facebook-reageren.md` (log `soort: alternatief`, concept voor Daniel in `laatste-rapport.txt`). Melding aan Daniel:
+     `escaleren.py melden --bron lead-signalen --sleutel lead-<url-hash> --urgentie vandaag --tekst "Lead: <vraag in een zin>, <url>" --vraag "Concept staat klaar, plaatsen?"`, hooguit 3 per week. Nooit DM of mail.
+   - **Informatie** (deel INFORMATIE, ook `data/concurrenten/inzichten.md`): haal er concrete wensen en klachten uit ("tool X mist
+     functie Y") en kijk of Omnivaleur dat al kan. Kan het: zet het als argument in de vs-pagina of social. Kan het niet: zoek in
+     de Te-bouwen-lijst (`scripts/te_bouwen.py lijst`), teller omhoog of nieuwe regel met status Overwegen en de bron in de opmerking.
+     Vat de week samen in `docs/concurrent-inzichten.md` (nieuwste bovenaan, 5 regels) en push.
+   - Kom je op het web een concurrent tegen die niet in `scripts/lead_concurrenten.json` staat: voeg hem toe (eu of us) en een
+     alert-feed als hij actief is. Meld in je rapport het aantal leads, het aantal NL/BE, en welke Te-bouwen-regels veranderden.
