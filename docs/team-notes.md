@@ -21787,3 +21787,14 @@ Omnivaleur) voor alle tools uit de Drive-sheet "Crosslisting Concurrenten (1).xl
 `~/.omnivaleur/google-alerts-feeds.txt` (`lead|`/`info|`). `scripts/lead_concurrenten.json` bevat de tools (eu/us); de sheet zelf is een
 .xlsx die de Drive-koppeling niet mag bewerken, dus aanvullingen staan in dat JSON-bestand. Script meldt wekelijks via Telegram (urgentie vandaag);
 de verversroutine (stap 8) verwerkt leads (concept voor Daniel) en informatie (docs/concurrent-inzichten.md en Te-bouwen-lijst).
+
+## 21-12-2026 (18:00): Toon, vachten in betaalrubriek en WhatsApp-concept (Claude, opdracht Daniel)
+- Klacht uit WhatsApp (15:44 t/m 16:50): vachten uit de Vinted-import faalden op Marktplaats en 2dehands met "charges for adverts in Wonen overige huis en inrichting"; hij wiste ze zonder resultaat.
+- Oorzaak gemeten: de import zette 98d74562 en 3163cd43 in rubriek "wonen overige huis en inrichting" (betaald bij Toon). De vachten die wel lukten staan in "wonen vachten" (Woonaccessoires | Overige, gratis).
+- Code: `_is_vacht` in `backend/api/imports.py`; staat "vacht" in de titel en kiest het model "overige" (of niets), dan wint "wonen vachten". Proef `tests/test_vacht_gaat_naar_wonen_vachten.py` (oude code faalt, nieuwe slaagt). Twee andere tests (`test_grote_catalogus`, `test_vinted_categories`) falen ook zonder deze wijziging, niet door mij veroorzaakt.
+- Data: categorie van beide items op "wonen vachten" gezet en via `publish_to_platforms` opnieuw geplaatst; om 17:50 stonden alle vier de plaatsingen actief met advertentienummer.
+- Niet gedaan: bij twee verkochte vachten (b97d46a7, ab7a1f50) staat de webshop (woocommerce) nog op actief; niet onderzocht of dat bedoeld is. De melding "bestaat al met dezelfde tekst" (tweelingcontrole bij import) is niet aangepast: vandaag staan er geen genegeerde vacht-kandidaten meer.
+- OPEN voor de klantronde 22-12 (08:00): zet het WhatsApp-concept hieronder klaar in de chat "Toon Omnivaleur" (typen, NIET versturen) en meld dat in het rapport. Daniel kiest zelf wanneer hij het stuurt.
+
+Concept WhatsApp aan Toon:
+"Hoi Toon, goed nieuws: de twee vachten die rood stonden (roze kussen en bonte bergschaap) staan nu op Marktplaats en 2dehands online. Ze stonden in een rubriek waar Marktplaats geld voor vraagt; ik heb ze in de gratis vachtenrubriek gezet. Vachten die je nieuw importeert komen daar voortaan zelf in terecht. Verkoopt een vacht op Vinted, dan haalt Omnivaleur hem ook weg op de andere sites; mocht er een oude verkochte tussen staan, laat het me weten. Een nieuwe vacht met dezelfde tekst als een oude mag gewoon: Omnivaleur vraagt dan alleen of het dezelfde is."

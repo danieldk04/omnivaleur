@@ -1591,6 +1591,20 @@ def _is_grand_foulard(title: str | None, description: str | None = None) -> bool
     return re.search(r"\bgrand\s?foulards?\b", tekst) is not None
 
 
+def _is_vacht(title: str | None) -> bool:
+    """Schapen- of lamsvacht: een eigen rubriek ("wonen vachten"), nooit "overige".
+
+    Toon (dejuistetoon), 21-12-2026: twee geimporteerde vachten kwamen in
+    "wonen overige huis en inrichting" terecht. Die rubriek kost bij hem op
+    Marktplaats en 2dehands geld ("charges for adverts"), dus ze faalden, terwijl
+    de vachten in "wonen vachten" (Woonaccessoires | Overige, gratis) gewoon online
+    gingen. Staat het woord er, dan wint de tekst van het model, net als bij
+    schoenen en de grand foulard.
+    """
+    return re.search(r"\b(schapen|lams|lammeren|bonte)?vacht(je|jes|en)?\b",
+                     (title or "").lower()) is not None
+
+
 # Schoenwoorden in het Nederlands en Engels, als heel woord. Alleen gebruikt
 # samen met een kindersignaal, dus "boot" als vaartuig doet hier geen kwaad.
 _SCHOEN_WOORDEN = (
@@ -2222,6 +2236,12 @@ async def _infer_attributes_smart(title: str | None, description: str | None,
         )
         merged["gender"] = "wonen"
         merged["category"] = "wonen plaids en woondekens"
+
+    # Een vacht hoort in "wonen vachten", niet in de verzamelrubriek "overige".
+    if _is_vacht(title) and str(merged.get("category") or "") in (
+            "", "wonen overige huis en inrichting"):
+        merged["gender"] = "wonen"
+        merged["category"] = "wonen vachten"
 
     return merged
 
