@@ -1,4 +1,4 @@
-# Facebook-reactiebot: dagelijks verversen (07:30)
+# Facebook-reactiebot: wekelijks verversen (maandag 09:30, sinds 21-12-2026; was om de dag)
 
 Daniel, 07-11-2026. Doel: het Claude Project "Facebook-reactiebot" antwoordt op actuele informatie en leert van
 Daniels echte reacties. Het Project "Facebook-reactiebot v2" (claude.ai/code/project/chan_01RSDHcESSnzUiKX9YCrKkDg) heeft de repo danieldk04/omnivaleur als context en leest `docs/facebook-actueel.md` zelf bij elk gesprek. De opdracht zelf staat in `docs/facebook-reactiebot.md`.

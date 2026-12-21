@@ -48,7 +48,7 @@
     },
     {
       "id": "omnivaleur-facebook-reactiebot-verversen",
-      "cron": "30 9 1-31/2 * *",
+      "cron": "30 9 * * 1",
       "max_minuten": 90
     },
     {

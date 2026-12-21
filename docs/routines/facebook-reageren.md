@@ -63,6 +63,17 @@ pb in plaats van link), hooguit bij 1 op de 5 reacties.
 - Werkt: reageren onder een post in de openbare groep #BuildInPublic (opmerkingsveld onder de post, tekst typen, het verzendpijltje rechts klikken; daarna op de pagina controleren dat de reactie er staat).
 - EU Resellers (Daniels eigen groep) heeft maar 9 leden en geen posts van anderen: overslaan.
 
+## Lead-regel (samengevoegd 21-12-2026, Daniel: "mag, als het bevorderlijk is")
+Dezelfde groepsbezoeken, geen aparte routine. Zie je tijdens het zoeken een post van iemand die zelf om een crosslist- of
+Vinted/Marktplaats-tool vraagt, of klaagt over FLUF, Crosslee, Vendoo, Redrip of een andere tool (alle drie de voorwaarden
+uit het blok ALTERNATIEF-VRAGEN in `social-reageren.md`, NL/BE eerst), dan:
+1. Log een regel in `data/social/gedaan.jsonl` met `soort: alternatief`, platform facebook, groep, posturl, auteur en een
+   halve zin wat hij vroeg. Ook als je niet reageert.
+2. Reageer NIET zelf met de disclosure-zin: Facebook blijft concept-voor-Daniel. Schrijf het concept (echt antwoord eerst,
+   daarna "full disclosure, ik bouw zelf Omnivaleur") in `data/social/laatste-rapport.txt` onder kop "Lead-concepten".
+3. Nooit DM of vriendschapsverzoek (Telecommunicatiewet 11.7). Meet op 18-01-2027: aantal leads per week; onder 3 per week
+   betekent dat betaalde Facebook-scrapers niet de moeite zijn (`docs/onderzoek-leadbronnen-21-12-2026.md`).
+
 ## Risico dat Daniel kent
 Facebook kan een account tijdelijk beperken of blokkeren voor automatisch gedrag, en het gaat om Daniels eigen profiel
 met zijn echte naam. Daarom de lage aantallen, geen links, één per groep en stoppen bij elke melding. Een groepsbeheerder
