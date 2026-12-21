@@ -1427,54 +1427,63 @@ PROMOTEST_VARIANTEN = [
     ("B", lambda o: (re.sub(r"\bje\b", "jouw", o, count=1) if re.search(r"\bje\b", o)
                      else o + "?"), False, False),                      # zonder List-Unsubscribe
     ("C", lambda o: "Een " + o[:1].lower() + o[1:], True, True),        # met pixel (html)
+    ("D", lambda o: "Even een " + o[:1].lower() + o[1:], True, False),  # herhaling van A: meet de ruis
 ]
 
 
-def _alias(adres: str, label: str) -> str:
-    """jij@gmail.com -> jij+a@gmail.com: komt in dezelfde inbox, maar Gmail kan er met
-    `deliveredto:` per variant op zoeken, ook als de onderwerpen op elkaar lijken."""
+def _alias(adres: str, label: str, reeks: str = "") -> str:
+    """jij@gmail.com -> jij+promotestxa@gmail.com: komt in dezelfde inbox, maar Gmail kan er
+    met `deliveredto:` per variant op zoeken, ook als de onderwerpen op elkaar lijken.
+    `reeks` maakt verse adressen voor een tweede ronde."""
     lokaal, _, domein = adres.partition("@")
-    return f"{lokaal.split('+')[0]}+promotest{label.lower()}@{domein}"
+    return f"{lokaal.split('+')[0]}+promotest{reeks}{label.lower()}@{domein}"
 
 
 def promotest(args) -> None:
     """Welk verschil brengt mail 1 in Promoties? (Daniel, 21-12-2026)
 
-    Stuurt de ECHTE mail 1 in drie varianten aan een plusadres van JE EIGEN Gmail, met per
+    Stuurt de ECHTE mail 1 in vier varianten aan plusadressen van JE EIGEN Gmail, met per
     variant maar één ding anders:
       A  precies zoals mail 1 nu uitgaat (platte tekst, List-Unsubscribe, geen pixel)
       B  als A, maar zonder List-Unsubscribe
       C  als A, maar met de HTML-versie met onzichtbare pixel
-    De onderwerpen verschillen een woord, zodat Gmail ze niet in één gesprek stopt en de
-    eerste de rest niet meetrekt. Schrijft niets in de leadstatus.
-    Daarna kijk je in Gmail, of laat je Claude kijken, waar elke variant landt.
-    Gebruik: leadgen_mail.py promotest jouw@gmail.com"""
+      D  herhaling van A: als A en D verschillen, is de meting zelf te onrustig
+    DEZELFDE tekst voor alle varianten: de sjabloonkeuze hangt aan het adres, dus de tekst
+    wordt gekozen voor het hoofdadres en alleen de ontvanger wordt het plusadres (de eerste
+    ronde deed dat per plusadres en vergeleek zo verschillende teksten). De onderwerpen
+    verschillen een paar woorden, zodat Gmail ze niet in één gesprek stopt. Schrijft niets
+    in de leadstatus. Daarna kijk je in Gmail, of laat je Claude kijken, waar elke variant landt.
+    Gebruik: leadgen_mail.py promotest jouw@gmail.com [--reeks 2]"""
     adres = args.adres.strip().lower()
     if "@" not in adres:
         sys.exit("Geef je eigen e-mailadres op.")
+    reeks = getattr(args, "reeks", "") or ""
     host = _controleer_afzender()
     gebruiker = _need("MAIL_USER")
     with _postbode(gebruiker, host) as stuur:
         for label, onderwerp_fn, met_lu, met_pixel in PROMOTEST_VARIANTEN:
-            lead = {"email": _alias(adres, label), "naam": "Test", "bedrijf": "Testbedrijf"}
-            b = _bericht(lead, 0, gebruiker, None)
+            alias = _alias(adres, label, reeks)
+            # tekst en sjabloon voor het HOOFDadres, zodat elke variant dezelfde tekst heeft
+            b = _bericht({"email": adres, "naam": "Test", "bedrijf": "Testbedrijf"}, 0, gebruiker, None)
+            del b["To"]
+            b["To"] = alias
             onderwerp = onderwerp_fn(b["Subject"])
             del b["Subject"]
             b["Subject"] = onderwerp
             if not met_lu:
                 del b["List-Unsubscribe"]
             if met_pixel:
-                b.add_alternative(_open_pixel_html(lead["email"], b.get_content(), "promotest"),
+                b.add_alternative(_open_pixel_html(alias, b.get_content(), "promotest"),
                                   subtype="html")
             stuur(b)
-            print(f"  → variant {label} verstuurd aan {lead['email']}: {onderwerp}"
+            print(f"  → variant {label} verstuurd aan {alias}: {onderwerp}"
                   f"  [List-Unsubscribe: {'ja' if met_lu else 'nee'}, pixel: {'ja' if met_pixel else 'nee'}]",
                   flush=True)
-            time.sleep(20)          # niet drie mails in één seconde van dezelfde afzender
+            time.sleep(20)          # niet vier mails in één seconde van dezelfde afzender
     print("\nKlaar. Kijk over een paar minuten in Gmail per variant, bijvoorbeeld met de zoekopdracht")
-    print("  category:promotions deliveredto:" + _alias(adres, "a"))
-    print("  category:primary deliveredto:" + _alias(adres, "a"))
-    print("en dan hetzelfde voor b en c. Promoties of Primair is het antwoord.")
+    print("  category:promotions deliveredto:" + _alias(adres, "a", reeks))
+    print("  category:primary deliveredto:" + _alias(adres, "a", reeks))
+    print("en dan hetzelfde voor b, c en d. Promoties of Primair is het antwoord.")
 
 
 def send(args) -> None:
@@ -6104,6 +6113,7 @@ def main() -> None:
 
     pt = sub.add_parser("promotest", help="stuur mail 1 in drie varianten aan jezelf: wat brengt hem in Promoties?")
     pt.add_argument("adres", help="je EIGEN Gmail-adres, nooit een lead")
+    pt.add_argument("--reeks", default="", help="tekst in de plusadressen, voor een nieuwe ronde (bijv. 2)")
     pt.set_defaults(func=promotest)
 
     c = sub.add_parser("check", help="antwoorden, afmeldingen en bounces ophalen")
