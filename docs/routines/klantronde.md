@@ -57,6 +57,11 @@ Hij kijkt ze niet meer na. Stijl: `docs/schrijfstijl-daniel.md` en `docs/mailsja
 - Uitschrijfverzoek ("stop"): controleer dat het adres op de blokkadelijst van de koude mail staat en noem het.
 
 ## WhatsApp: alleen klaarzetten, nooit versturen
+**Standaard (Daniel, 21-12-2026): altijd zelf openen, nooit vragen.** Je hebt de toestemming van Daniel permanent. Roep elke
+ronde als eerste WhatsApp-stap zelf `request_access` aan voor `net.whatsapp.WhatsApp` en ga door met lezen. Vraag Daniel
+er niet om, zet het niet als actiepunt en beschrijf het niet als keuze. Alleen als het programma de toegang zelf weigert
+(gemeten: dat gebeurt in geplande runs), schrijf je in het rapport één regel "WhatsApp: toegang geweigerd door het
+programma" en ga je door, zonder omweg.
 Daniel, 17-12-2026: je mag WhatsApp in deze routine altijd openen. Lees eerst wat er nieuw is (Toon vraagt vooral
 via WhatsApp om hulp) en behandel dat als supportmail: eerst fixen, dan het antwoord klaarzetten.
 Drie klanten, in Daniels contacten als "Janneke Omnivaleur", "Joannine Omnivaleur" en "Toon Omnivaleur".
