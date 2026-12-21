@@ -20,7 +20,7 @@ PLATFORMEN = {"ebay": "eBay", "shopify": "Shopify", "marktplaats": "Marktplaats"
               "etsy": "Etsy", "vinted": "Vinted", "woocommerce": "WooCommerce"}
 
 CONCURRENTEN = {
-    "omnivaleur-vs-oneshop": "OneShop", "best-flyp-alternative-for-crosslisting": "Flyp", "omnivaleur-vs-crosslee": "Crosslee",
+    "omnivaleur-vs-oneshop": "OneShop", "best-flyp-alternative-for-crosslisting": "Flyp", "omnivaleur-vs-crosslee": "Crosslee", "omnivaleur-vs-redrip": "Redrip",
     "omnivaleur-vs-crosslist": "Crosslist", "omnivaleur-vs-zenlister": "Zenlister", "best-resylr-alternative": "Resylr",
     "omnivaleur-vs-nifty": "Nifty", "omnivaleur-vs-zipsale": "Zipsale", "omnivaleur-vs-resylr-which-crosslisting-tool-is-better": "Resylr",
     "omnivaleur-vs-flyp-crosslisting": "Flyp", "omnivaleur-vs-vendoo": "Vendoo", "omnivaleur-vs-foxtail": "Foxtail",

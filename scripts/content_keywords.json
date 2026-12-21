@@ -1356,6 +1356,17 @@
       "status": "pending",
       "nl_slug": "vintage-en-antiek-meubilair-doorverkopen-prijsstrategie-en-lijsten-op-ebay-en-etsy",
       "priority": 143
+    },
+    {
+      "keyword": "Omnivaleur vs Redrip: vergelijking en alternatief voor Marktplaats, 2dehands en Vinted",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "slug": "omnivaleur-vs-redrip",
+      "nl_slug": "omnivaleur-vs-redrip-vergelijking",
+      "status": "pending",
+      "priority": 0,
+      "opmerking": "22-12-2026 (Daniel: 'Ja, in wachtrij'). Redrip noemt Marktplaats en 2dehands op zijn NL-homepage. Feiten: backend/content/concurrent_feiten.py; prijzen onbekend, niet noemen."
     }
   ],
   "published": [
