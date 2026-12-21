@@ -25,3 +25,8 @@ Stappen:
    overstapt, dit kost het bij ons"), zonder de concurrent af te kraken. Bij een gewijzigde prijs ook `backend/content/concurrent_feiten.py` en de vs-pagina bijwerken.
    Een nieuwe tool die in zoekresultaten of Facebookgroepen opduikt: voeg hem toe aan `CONCURRENTEN` in het script.
 
+8. Leadsignalen (sinds 21-12-2026): draai `python3 scripts/lead_signalen.py`. Het zoekt via Serper (± €0,02) en, als
+   `~/.omnivaleur/google-alerts-feeds.txt` bestaat, via Google Alerts-RSS naar openbare posts van mensen die een
+   crosslist-tool zoeken of klagen over een concurrent, en schrijft alleen nieuwe treffers naar
+   `data/social/lead-signalen.md`. De socialronde verwerkt ze (lead-regel in `facebook-reageren.md`). Meld in je rapport
+   hoeveel treffers er waren en hoeveel daarvan NL/BE waren.

@@ -20,3 +20,12 @@ def test_prijsverhoging_wordt_gezien():
 
 def test_tekst_haalt_scripts_weg():
     assert m.tekst_van("<script>var x='€5'</script><p>€9</p>") == "€9"
+
+
+def test_lead_signalen_filter():
+    import importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location("ls", pathlib.Path(__file__).resolve().parent.parent / "scripts" / "lead_signalen.py")
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    assert m.relevant({"titel": "Welke tool voor Vinted en Marktplaats?", "tekst": ""})
+    assert not m.relevant({"titel": "Fluffy Cat with Blue Whiskers", "tekst": "Garmin app"})
+    assert not m.relevant({"titel": "Vinted kerstkrans", "tekst": "mooie dag"})

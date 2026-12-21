@@ -74,6 +74,11 @@ uit het blok ALTERNATIEF-VRAGEN in `social-reageren.md`, NL/BE eerst), dan:
 3. Nooit DM of vriendschapsverzoek (Telecommunicatiewet 11.7). Meet op 18-01-2027: aantal leads per week; onder 3 per week
    betekent dat betaalde Facebook-scrapers niet de moeite zijn (`docs/onderzoek-leadbronnen-21-12-2026.md`).
 
+Bronnen voor leads buiten de groepsbezoeken: `data/social/lead-signalen.md` (Serper plus optioneel Google Alerts-RSS, elke
+maandag ververst door `scripts/lead_signalen.py`). Google Alerts: Daniel maakt eenmalig alerts aan (bijv. "crosslee
+alternatief", "fluf vinted", "tool vinted marktplaats"), kiest bezorgen als RSS-feed en zet de feed-URL's, één per regel,
+in `~/.omnivaleur/google-alerts-feeds.txt`. Zonder dat bestand draait alleen Serper.
+
 ## Risico dat Daniel kent
 Facebook kan een account tijdelijk beperken of blokkeren voor automatisch gedrag, en het gaat om Daniels eigen profiel
 met zijn echte naam. Daarom de lage aantallen, geen links, één per groep en stoppen bij elke melding. Een groepsbeheerder
