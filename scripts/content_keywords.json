@@ -1364,7 +1364,7 @@
       "format": "competitor",
       "slug": "omnivaleur-vs-redrip",
       "nl_slug": "omnivaleur-vs-redrip-vergelijking",
-      "status": "pending",
+      "status": "published",
       "priority": 0,
       "opmerking": "22-12-2026 (Daniel: 'Ja, in wachtrij'). Redrip noemt Marktplaats en 2dehands op zijn NL-homepage. Feiten: backend/content/concurrent_feiten.py; prijzen onbekend, niet noemen."
     }
@@ -2725,6 +2725,16 @@
       "action": "created",
       "url_path": "/reseller-tools/how-to-relist-on-ebay-automatically-for-resellers",
       "published_at": "2026-12-20T14:02:20.114294+00:00"
+    },
+    {
+      "keyword": "Omnivaleur vs Redrip: vergelijking en alternatief voor Marktplaats, 2dehands en Vinted",
+      "slug": "omnivaleur-vs-redrip",
+      "region": "nl",
+      "pillar": "C",
+      "format": "competitor",
+      "action": "created",
+      "url_path": "/vs/omnivaleur-vs-redrip",
+      "published_at": "2026-12-21T17:29:08.997537+00:00"
     }
   ]
 }
