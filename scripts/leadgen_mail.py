@@ -1309,6 +1309,9 @@ def _echte_draad(adres: str, onderwerp1: str = "", sinds=None, vanaf=None) -> tu
         return [], ""
 
 
+MAIL1_MET_AFMELDKOP = False
+
+
 def _bericht(lead: dict, n: int, van: str, st: dict | None = None,
              echt: tuple[list[str], str] | None = None) -> EmailMessage:
     onderwerp, tekst = _mailtekst(lead, n, st)
@@ -1334,7 +1337,11 @@ def _bericht(lead: dict, n: int, van: str, st: dict | None = None,
     msg["Message-ID"] = make_msgid(domain=van.split("@")[-1] or "omnivaleur.nl")
     # Zonder deze kop ziet een mailprogramma geen nette afmeldweg en telt het
     # eerder als spam. Met een mailto hoef je er geen webpagina voor te bouwen.
-    msg["List-Unsubscribe"] = f"<mailto:{van}?subject=stop>"
+    # Uitzondering mail 1 (Daniel, 21-12-2026): met de kop landde mail 1 in Gmail onder
+    # Promoties, zonder in Primair (promotest ronde 2, team-notes). Mail 2 en 3 houden
+    # hem. Zet MAIL1_MET_AFMELDKOP op True om terug te draaien.
+    if n >= 1 or MAIL1_MET_AFMELDKOP:
+        msg["List-Unsubscribe"] = f"<mailto:{van}?subject=stop>"
     msg.set_content(tekst)
     # Vanaf mail 2 meten we of er geopend wordt; mail 1 blijft schone tekst.
     # Zie _open_pixel_html voor het waarom van die grens.
@@ -1470,8 +1477,9 @@ def promotest(args) -> None:
             onderwerp = onderwerp_fn(b["Subject"])
             del b["Subject"]
             b["Subject"] = onderwerp
-            if not met_lu:
-                del b["List-Unsubscribe"]
+            del b["List-Unsubscribe"]
+            if met_lu:
+                b["List-Unsubscribe"] = f"<mailto:{gebruiker}?subject=stop>"
             if met_pixel:
                 b.add_alternative(_open_pixel_html(alias, b.get_content(), "promotest"),
                                   subtype="html")

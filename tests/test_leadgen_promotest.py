@@ -70,3 +70,14 @@ def test_zonder_adres_stopt_hij():
     import pytest
     with pytest.raises(SystemExit):
         _draai("geenadres")
+
+
+def test_mail_1_heeft_geen_afmeldkop_maar_mail_2_en_3_wel():
+    # Promotest ronde 2 (21-12-2026): de kop zette mail 1 in Promoties.
+    lead = {"email": "iemand@gmail.com", "naam": "Test", "bedrijf": "Testbedrijf"}
+    with mock.patch.object(m, "_mailtekst", lambda l, n, st=None: ("Onderwerp", "Hi")):
+        assert m._bericht(lead, 0, "jij@omnivaleur.nl", None)["List-Unsubscribe"] is None
+        for n in (1, 2):
+            assert m._bericht(lead, n, "jij@omnivaleur.nl", None)["List-Unsubscribe"]
+        with mock.patch.object(m, "MAIL1_MET_AFMELDKOP", True):
+            assert m._bericht(lead, 0, "jij@omnivaleur.nl", None)["List-Unsubscribe"]
