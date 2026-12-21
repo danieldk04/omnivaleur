@@ -73,7 +73,8 @@ Onderzoek en bronnen: `docs/onderzoek-concurrentleads-20-12-2026.md`.
 
 **Wie telt als lead (alle drie nodig):**
 1. Vraagt zelf om een tool of alternatief, of klaagt over delisten, synchroniseren of Marktplaats/Vinted-ondersteuning ("welke tool", "alternative to", "switching from", "anything that works with Vinted/Marktplaats").
-2. Zit aantoonbaar in Europa: schrijft Nederlands, Frans of Duits, noemt Vinted, Marktplaats, 2dehands, Kleinanzeigen, Leboncoin, euro/pond/btw/PostNL/DHL, een Europees land, of zit in een Europese subreddit of groep. Bij twijfel: overslaan.
+2. Zit aantoonbaar in Europa, bij voorkeur Nederland of België (grootste markt, Daniel 21-12): NL/BE-leads gaan voor, andere Europese leads alleen als er die dag geen NL/BE-lead is.
+   Herkenning: schrijft Nederlands, Frans of Duits, noemt Vinted, Marktplaats, 2dehands, Kleinanzeigen, Leboncoin, euro/pond/btw/PostNL/DHL, een Europees land, of zit in een Europese subreddit of groep. Bij twijfel: overslaan.
 3. De concurrent is in Europa actief of de vraag gaat over Europese kanalen: FLUF, Crosslee, Ruit, Resylr, Zipsale, Vintie, Voolist, List Perfectly (Vinted Lite), Vendoo (voor zijn EU-gebruikers). Een Amerikaanse verkoper op Poshmark/Mercari is geen lead.
 
 **Zo reageer je:**
