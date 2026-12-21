@@ -21775,3 +21775,7 @@ Daniel vroeg hoe reageren op mensen die klagen over concurrenten in de routine p
 naar openbare posts, filtert ruis, dedupliceert en schrijft `data/social/lead-signalen.md`; de socialronde leest dat (prompt, buiten git).
 Alleen reageren onder openbare posts, nooit DM of mail (11.7). Proefrun: filter werkt (5 treffers, allemaal Engelstalig of tool-blogs, 0 NL/BE).
 Serper-tegoed bleek OP ("Not enough credits"); Daniel moet bijvullen, anders draait alleen Alerts.
+
+## 21-12-2026: platformcontrole, geen afwijking (Claude, routine)
+- Vinted (7 proefartikelen, wonen/wanddecoraties) en Marktplaats + 2dehands (serverkasten, servers, tablet-hoezen): alleen de bekende artefacten (kleur/halswijdte/maat bij rubrieken zonder die velden; merk niet gelukt bij serverkasten en servers, wel bij tablet-hoezen op beide sites). Niets geplaatst, tabblad gesloten. Uitslag in data/platformcontrole/2026-12-21.json. Boek niet gedraaid (zat niet in de set van vandaag).
+- Vergelijking met 19-12 liet alleen wanddecoraties-merk zien: kwam door mijn lege merk in de proefpayload, met merk "IKEA" ok. Merk bij serverkasten/servers is voor het eerst gemeten, dus niet te vergelijken; Marktplaats vandaag snel (formulier binnen seconden).
