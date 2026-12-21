@@ -43,3 +43,9 @@ def test_relistly_blok_verwijst_naar_eigen_site():
     blok = feitenblok("Omnivaleur vs Relistly omnivaleur-vs-relistly")
     assert "VERIFIED FACTS ABOUT RELISTLY" in blok and "relistly.io" in blok
     assert "fluf.io" not in blok
+
+
+def test_redrip_blok_noemt_geen_prijs():
+    from backend.content.concurrent_feiten import feitenblok
+    blok = feitenblok("Omnivaleur vs Redrip")
+    assert "REDRIP" in blok and "Prijzen of plannen" in blok

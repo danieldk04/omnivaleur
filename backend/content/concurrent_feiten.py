@@ -142,6 +142,37 @@ FEITEN = {
 - The FAQ must answer, each in 2-4 sentences from the facts above only: "Is Omnivaleur a good Relistly alternative?", "What does Relistly cost?", "Does Relistly work with Marktplaats and 2dehands?", "Does Relistly relist automatically?", "Is Relistly in the Chrome Web Store?".
 - Do not invent numbers, customer counts or speed claims for Omnivaleur.""",
     },
+    "redrip": {
+        "naam": "Redrip",
+        "site": "redrip.app",
+        "regel_valuta": "Redrip shows no prices on its public pages; do not state any price.",
+        "bron": "redrip.app/nl/ en /en/ (homepage), redrip.app/en/comparisons/",
+        "gelezen": "22-12-2026",
+        "zeker": [
+            "Chrome-extensie; de Nederlandse homepage noemt Vinted, Marktplaats, 2ememain (2dehands), Vestiaire Collective, eBay, Depop, Whatnot, Grailed en Facebook Marketplace; de Engelse pagina noemt ook Poshmark en Gumtree.",
+            "Eigen omschrijving: 'free to start'; het herplaatst Vinted-artikelen gratis zodat je niet voor Bumps hoeft te betalen, verplaatst artikelen tussen platforms en draait meerdere accounts tegelijk.",
+            "Vestigt zich op Vinted-gebruikers (pagina's 'Vinted bot', 'Vinted automation', gidsen over herplaatsen en het Vinted-algoritme); de vergelijkingspagina's zijn geschreven voor verkopers in het VK, de VS en Europa.",
+            "De site is in minstens acht talen beschikbaar, waaronder Nederlands, Duits, Frans en Spaans.",
+        ],
+        "onbekend": [
+            "Prijzen of plannen: staan niet op de openbare pagina's die we lazen. Noem geen prijs en geen 'gratis voor altijd'.",
+            "Hoe diep Marktplaats en 2dehands worden ondersteund (verlengen, rubriekcontrole, weghalen na verkoop): niet beschreven.",
+            "Het aantal gebruikers en de claim '4,7 op de Chrome Web Store': dat zegt de site zelf, niet onafhankelijk nagelezen. Citeer geen testimonials.",
+            "Of Redrip automatisch weghaalt na verkoop op de andere kanalen: niet vastgesteld.",
+        ],
+        "eigen_sterk": [
+            "Automatisch verlengen van Marktplaats en 2dehands na 27 dagen zit bij Omnivaleur in Pro (€19,99).",
+            "Omnivaleur is gebouwd voor Marktplaats, 2dehands, Vinted, eBay en Shopify vanuit Europa; het dashboard en de support zijn Nederlands en Engels.",
+        ],
+        "eigen_zwak": [
+            "Redrip noemt 'free to start' en meer kanalen (onder meer Depop, Vestiaire, Whatnot, Grailed).",
+            "Redrip richt zich sterk op Vinted en op het gratis herplaatsen daar; Omnivaleur heeft een betaald plan nodig voor meer dan 20 actieve artikelen.",
+        ],
+        "zoekdoelen": """SEARCH TARGETS for this page (people search "redrip alternatief", "redrip vs omnivaleur", "redrip marktplaats", "redrip review"):
+- TITLE (max 60 characters) must contain "Redrip" and "Omnivaleur" and the word "alternative" or "vs"; META_DESCRIPTION (max 155 characters) must say it is an honest comparison and mention Marktplaats and 2dehands.
+- The FAQ must answer, each in 2-4 sentences from the facts above only: "Is Omnivaleur a good Redrip alternative?", "Does Redrip work with Marktplaats and 2dehands?", "What does Redrip cost?" (say it could not be confirmed).
+- Do not invent numbers, customer counts or speed claims for Omnivaleur.""",
+    },
 }
 
 

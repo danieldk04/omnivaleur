@@ -19,3 +19,9 @@ Stappen:
    (uit `git log --since="21 days ago"`, alleen wat verkopers merken), laatste vijf tot tien echte reacties.
 5. Commit en push `docs/facebook-actueel.md`: de repo is de bron, het Project leest hem daar. (Het oude Drive-bestand mag je laten liggen.)
 6. Melden alleen als iets niet lukte (niet ingelogd, Facebook toont een controle of checkpoint: dan stoppen en niets herhalen).
+7. Prijsbewaking concurrenten (sinds 22-12-2026, playbook 4): draai `python3 scripts/concurrent_monitor.py` (zet de stand in
+   `data/concurrenten/`, buiten git). Meldt hij "PRIJZEN VERANDERD" of "NIET GELEZEN" bij dezelfde concurrent twee weken achter
+   elkaar, zet het dan in je rapport aan Daniel met oud en nieuw, en schrijf een kort, feitelijk concept ("Dit is hoe je
+   overstapt, dit kost het bij ons"), zonder de concurrent af te kraken. Bij een gewijzigde prijs ook `backend/content/concurrent_feiten.py` en de vs-pagina bijwerken.
+   Een nieuwe tool die in zoekresultaten of Facebookgroepen opduikt: voeg hem toe aan `CONCURRENTEN` in het script.
+
