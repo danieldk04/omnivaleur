@@ -67,6 +67,50 @@ Bing-API (bestaat niet meer), Prisma Reviews en Trustpilot (geen NL/BE-volume, n
 Er hoeft nu **geen geld** uitgegeven te worden. Alleen als je later wilt dat ik Brand24 of Mention test: dat vraagt een
 proefaccount op jouw naam en een betaalmethode, en ik zou dan eerst 50 resultaten meten voor je iets betaalt.
 
+## Ronde 2 (21-12, na Daniels vraag: "echt onderzoek, geld mag, ik wil contactgegevens"): wat kan wél
+Getoetst: kan je via een API of betaalde scraper (liefst) openbare berichten, reviews en forumklachten van NL/BE-mensen
+binnenhalen, en kan je die mensen dan zelf benaderen? Prijzen komen van leveranciers en blogs (ongecontroleerd).
+
+### Het wettelijke hek (verandert niets aan hoe goedkoop of slim de bron is)
+- Binnenhalen van **openbare** posts en reviews mag technisch en is juridisch het minst gevoelige deel (Meta v. Bright Data,
+  jan 2024: uitgelogd scrapen van openbare data viel niet onder Metas voorwaarden; geen precedent, zaak ingetrokken).
+  Wel AVG: je verwerkt persoonsgegevens, dus een grondslag (gerechtvaardigd belang), informatieplicht (art. 14) en bewaartermijn.
+- **Benaderen** is het knelpunt, onafhankelijk van hoe je aan de gegevens kwam. Art. 11.7 Telecommunicatiewet vraagt
+  voorafgaande toestemming voor ongevraagde commerciële e-mail, sms en DM; sinds 2009 geldt het verbod ook voor rechtspersonen
+  (Stb. 2008, 525). Eenmanszaken tellen in onze eigen vastlegging als particulier (kennisbank 26-09). Een uitspraak of
+  ACM-standpunt specifiek over eenmanszaken vond ik niet. Dit is dus geen voorkeur van mij of van de routines, het is de wet.
+  Conclusie: **contactgegevens van de mensen uit je lijst gebruiken voor een eigen mail of DM kan niet**, ook niet als ze
+  openlijk een alternatief zoeken. Dat een bron het technisch toestaat, doet daar niets aan af.
+- Wat wél mag: openbaar reageren op hun post (zoals in ALTERNATIEF-VRAGEN), bedrijven (rechtspersonen) mailen op een adres dat
+  het bedrijf zelf publiceert, en hen bereiken met **advertenties** (geen contactgegevens nodig), zie route D.
+- Raad ik niet aan, ook niet met geld: nieuwe accounts na een ban, captcha- of proxy-omzeiling tegen sites die scripts weren
+  (Reddit, Trustpilot, Vinted), en scrapers die ingelogd in besloten groepen lezen.
+
+### Routes met geld, gerangschikt op wat ze opleveren
+| Route | Wat het levert | Prijs (ongecontroleerd) | Beoordeling |
+|---|---|---|---|
+| A. **Facebook-groepen luisteren**: Groouply (alarm zodra een zoekwoord in een open of besloten groep verschijnt, volgens eigen pagina) of Apify-actors voor openbare groepen (`apify/facebook-groups-scraper` e.a.) | Posttekst, auteursnaam, link, reacties; alleen **openbare** groepen bij de scrapers | Apify ± $2,60 tot $4 per 1.000 posts (gratis tier $5 per maand dekt ± 1.500 posts); Groouply niet geprijsd | De enige route die de echte NL/BE-vragen kan vinden. Beperking: de meeste NL-groepen zijn besloten, dus de scraper ziet ze niet. Dan blijft alleen Groouply (vraagt Facebook-inlog, grijs) of Daniels eigen Chrome. **Eerst proef met 10 openbare NL-groepen en 200 posts** |
+| B. **Social listening Awario** ($29 tot $39 per maand): Facebook, Reddit, forums, YouTube, blogs, nieuws op zoekwoorden, ook Nederlands | Mentions met auteur en link | Awario ± $29 tot $39; Brand24 ± $149 tot $199; Mention/Talkwalker/Meltwater duur en zonder lijstprijs | Awario is de goedkoopste die Reddit en forums dekt. Facebook-groepen waarschijnlijk niet (alleen openbare pagina's). Proefperiode nemen en 50 mentions tellen. Brand24 niet |
+| C. **Reviews van concurrenten**: Apify-actors voor de Chrome Web Store (reviewernaam, tekst, datum) en Shopify App Store; Trustpilot-API alleen voor je eigen reviews | Weergavenaam, tekst, sterren | $0,10 tot $5 per 1.000 reviews, centen | Goedkoop en betrouwbaar om klachten te lezen en taal/land te schatten. Crosslee heeft 4 gebruikers, FLUF en Vendoo meer. Alleen een **weergavenaam**: geen contactgegeven. Waarde: leren welke klachten we kunnen oplossen en voor de vergelijkingspagina's |
+| D. **Advertenties op intentie**: Google Ads op "crosslee alternatief", "fluf alternatief", "vinted marktplaats tegelijk plaatsen", plus Meta-advertenties op interesse in Vinted/Marktplaats | De mensen zelf, zonder dat wij hun gegevens hebben of hoeven te hebben | Google gem. CPC NL €1,20 tot €2,80 (IT/software €3 tot €7); Meta CPC ± €0,40 tot €0,72, CPM €5 tot €18 | **Dit is de wettelijke vervanger voor "contactgegevens"**: zij vinden ons, met ja-toestemming bij aanmelden. Eerst Keyword Planner kijken: de zoekvolumes van "crosslee alternatief" zijn waarschijnlijk klein, dus per klik duur maar het totaalbedrag klein. Proef €50 tot €100 over twee weken |
+| E. **Reddit via een gelicenseerde dataleverancier** (Data365, Octolens, e.a.) | Posts en reacties op zoekwoord, land niet gegarandeerd | Onbekend, vaak ordegrootte honderden euro per maand; officiële commerciële route heeft een contractdrempel (bronnen noemen $12.000, ongecontroleerd) | Niet de moeite: in de Serper-meting geen NL/BE-Reddit-leads en geen volume. Overslaan |
+| F. Forums (Radar-forum, Tweakers, Vinted-community, Kleinanzeigen, Leboncoin) | Geen API of RSS gevonden; Leboncoin verbiedt robots | n.v.t. | Alleen via Google Alerts/Serper (zie eerder, ± 0 leads) of handmatig |
+
+### Aanbeveling ronde 2 (hooguit twee bronnen, laagste kosten eerst)
+1. **Proef Facebook-groepen (route A)**, maximaal $10 in Apify, ná jouw akkoord en een token (zie vraag). Doel: tellen hoeveel
+   NL/BE-posts per week in openbare groepen om een tool vragen. Is het getal onder 3 per week, dan niet verder, en blijft de
+   bestaande ronde in Daniels Chrome.
+2. **Proef advertenties op intentie (route D)**, €50 tot €100, na jouw akkoord. Dit is de enige route die garantie geeft dat de mensen
+   echt zoeken, en de enige die mag zonder hun gegevens te verwerken.
+Daarnaast zonder kosten: Awario of Groouply alleen testen als route A te weinig vindt.
+
+### Vragen aan Daniel (geld en toestemming)
+1. Apify-token (de huidige `.env` heeft er geen) en akkoord voor maximaal $10 proef op openbare Facebook-groepen?
+2. Akkoord voor een advertentieproef van €50 tot €100 op Google Ads (concurrentzoektermen)? Dit is de wettelijke manier om
+   dezelfde mensen te bereiken.
+3. Weet dat benaderen van individuen met gevonden contactgegevens niet in de proef zit: dat is Telecommunicatiewet 11.7, niet uit te
+   onderhandelen met geld of een betere scraper.
+
 ## Facebook-routines: wat er al is, wat het oplevert, hoe samenvoegen (laatste stap)
 Er draaien vijf losse dingen rond Facebook. Gemeten uit `data/social/gedaan.jsonl`, `lessen.md` en git (21-12).
 
