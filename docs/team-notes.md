@@ -21736,3 +21736,6 @@ Onderzoek in `docs/onderzoek-concurrentleads-20-12-2026.md`. Kern: de klachtenma
 ## 21-12-2026: koude mail 2 en 3 in de draad van mail 1 (Claude, opdracht Daniel)
 - Probleem: mail 3 ("Een vraag voor ik stop") kwam als losse mail binnen, zonder verband met mail 1 en 2.
 - Nu: elke koude mail krijgt een eigen Message-ID (bewaard in `state[...]["verstuurd"]`, met onderwerp); mail 2 en 3 krijgen In-Reply-To + References en onderwerp "Re: <onderwerp mail 1>". Leads die al mail 1 kregen vóór deze wijziging hebben geen opgeslagen id: die krijgen alleen "Re:" + onderwerp (Gmail draadt dan op onderwerp). Via Resend (server) is het Message-ID best effort.
+
+## 21-12-2026: reageren op alternatief-vragen mag (Daniel, "voor de volle 100%, zolang het werkt")
+Blok ALTERNATIEF-VRAGEN in docs/routines/social-reageren.md: alleen Europese leads die zelf om een tool vragen, openbaar, uit Daniels eigen account, met disclosure-zin. Daniel wilde "alsof het menselijk is, op het randje": menselijke toon ja, maar geen nepaccount, geen verzwegen eigenaarschap (verborgen reclame is verboden), geen DM uit eigen beweging. Proef tot 18-01-2027. Facebook blijft concept-voor-Daniel.
