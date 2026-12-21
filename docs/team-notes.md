@@ -21727,3 +21727,8 @@ Onderzoek in `docs/onderzoek-concurrentleads-20-12-2026.md`. Kern: de klachtenma
 
 ## 21-12-2026: leadgen aanvullen (Claude, routine)
 - Wachtrij 135 voor en na (script deed niets, drempel 40). Mailronde: laatste 24 uur gedraaid, er loopt er nu een (workflow_dispatch 08:57 UTC); geen gat.
+
+## 21-12-2026: klantronde (Claude, geplande taak, Daniels hoofdaccount)
+- Mail verstuurd: Egbert (Papa's Plectrums; gemeten: Delrex 0.88 staat sinds 29-11 al op 2dehands, dus leeg filter bij zoekwoord "delrex" klopt; geen nieuw artikel aangemaakt na 18-12; enige artikel zonder 2dehands is Volvo EX30 automatten; gevraagd om de titel als het een ander artikel was) en Glaser Quality Beads (uitleg, videolink /mp).
+- Jeremy (jwkqgaming@) wil nu niet (alleen Marktplaats): niet beantwoord. Bianca niet aangeraakt. Rest automaten.
+- Klantfouten: 0 open. Nieuwe klanten: koolfrederic en kianroche13 al gemeten door onboarding-middag, geen nieuwe mail. WhatsApp niet gelezen (geen toegang in geplande run).
