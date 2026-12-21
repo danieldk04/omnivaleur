@@ -21724,3 +21724,6 @@ Beide verstuurd met `onboarding_mail.py` (Daniel: "doe dit alle 2 voor mij"). Bi
 
 ## 20-12-2026: onderzoek ontevreden klanten van concurrenten (Claude, opdracht Daniel)
 Onderzoek in `docs/onderzoek-concurrentleads-20-12-2026.md`. Kern: de klachtenmarkt van Vendoo/Crosslist is Amerikaans en dus geen lead; bruikbaar zijn Nederlandse vragen naar een tool op Facebook en Reddit, alleen openbaar en met disclosure (DM/mail zonder toestemming blijft verboden, zie 26-09). Advies: geen Lead Monitor bouwen, vier weken handmatige proef. Reddit blijft voor scripts geblokkeerd; Prisma Reviews bestaat maar is nu niet nodig. Wacht op Daniels besluit over de uitzondering in social-reageren.md. Niets in code veranderd.
+
+## 21-12-2026: leadgen aanvullen (Claude, routine)
+- Wachtrij 135 voor en na (script deed niets, drempel 40). Mailronde: laatste 24 uur gedraaid, er loopt er nu een (workflow_dispatch 08:57 UTC); geen gat.
