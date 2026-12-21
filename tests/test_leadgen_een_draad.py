@@ -28,3 +28,12 @@ def test_mail3_reageert_op_de_draad_van_mail1():
 def test_mail1_heeft_een_message_id_en_geen_verwijzing():
     b = _maak(0, None)
     assert b["Message-ID"] and not b["In-Reply-To"]
+
+
+def test_echte_message_ids_uit_verzonden_gaan_voor():
+    echt = (["<a@zoho.eu>", "<b@zoho.eu>"], "Vraagje over jullie Marktplaats-aanbod")
+    with mock.patch.object(m, "_mailtekst", return_value=("Een vraag voor ik stop", "tekst")):
+        b = m._bericht(LEAD, 2, "jij@omnivaleur.nl", ST, echt)
+    assert b["In-Reply-To"] == "<b@zoho.eu>"
+    assert b["References"] == "<a@zoho.eu> <b@zoho.eu>"
+    assert b["Subject"] == "Re: Vraagje over jullie Marktplaats-aanbod"

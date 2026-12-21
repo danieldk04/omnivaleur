@@ -1233,7 +1233,40 @@ def _mailtekst(lead: dict, n: int, st: dict | None = None) -> tuple[str, str]:
     return onderwerp, _netjes(kern + "\n\n\x00" + t["HANDTEKENING"]["tekst_je"])
 
 
-def _bericht(lead: dict, n: int, van: str, st: dict | None = None) -> EmailMessage:
+def _echte_draad(adres: str) -> tuple[list[str], str]:
+    """De Message-ID's die Zoho ECHT aan onze eerdere mails gaf (oud naar nieuw), en
+    het echte onderwerp van de eerste. Zoho mag een eigen Message-ID zetten (zie de
+    koppen van een verzonden mail: "@zoho.eu"); verwijzen we naar een zelf verzonnen
+    id dat nooit bestond, dan hangt mail 3 nog steeds los. Daarom lezen we ze terug
+    uit Verzonden. Geen verbinding of niets gevonden: lege lijst, en _bericht valt
+    terug op wat we zelf bewaarden."""
+    host, gebruiker = os.environ.get("IMAP_HOST"), os.environ.get("MAIL_USER")
+    wachtwoord = os.environ.get("MAIL_PASS")
+    if not (host and gebruiker and wachtwoord and adres):
+        return [], ""
+    try:
+        with imaplib.IMAP4_SSL(host, 993) as imap:
+            imap.login(gebruiker, wachtwoord)
+            imap.select('"Verzonden"', readonly=True)
+            _, d = imap.search(None, f'(TO "{adres}")')
+            mids, eerste = [], ""
+            for nr in (d[0] or b"").split():
+                _, ruw = imap.fetch(nr, "(BODY.PEEK[HEADER.FIELDS (MESSAGE-ID SUBJECT)])")
+                if not ruw or not ruw[0] or not isinstance(ruw[0], tuple):
+                    continue
+                kop = email.message_from_bytes(ruw[0][1])
+                mid = re.sub(r"\s+", "", _leesbaar(kop.get("Message-ID")))
+                if mid.startswith("<"):
+                    mids.append(mid)
+                    eerste = eerste or re.sub(r"\s+", " ", _leesbaar(kop.get("Subject"))).strip()
+            return mids, eerste
+    except Exception as e:  # noqa: BLE001 — nooit de verzending breken
+        print(f"  (draad niet uit Verzonden gelezen: {e})")
+        return [], ""
+
+
+def _bericht(lead: dict, n: int, van: str, st: dict | None = None,
+             echt: tuple[list[str], str] | None = None) -> EmailMessage:
     onderwerp, tekst = _mailtekst(lead, n, st)
     msg = EmailMessage()
     msg["From"] = f"{AFZENDER_NAAM} <{van}>"
@@ -1246,7 +1279,10 @@ def _bericht(lead: dict, n: int, van: str, st: dict | None = None) -> EmailMessa
         basis = eerste.get("onderwerp") or _onderwerp(lead, 0, st)
         basis = re.sub(r"^(re:\s*)+", "", basis, flags=re.I)
         onderwerp = "Re: " + basis
-        mids = [v["mid"] for v in (st or {}).get("verstuurd", []) if v.get("mid")]
+        echte_mids, echt_onderwerp = echt or ([], "")
+        if echt_onderwerp:
+            onderwerp = "Re: " + re.sub(r"^(re:\s*)+", "", echt_onderwerp, flags=re.I)
+        mids = echte_mids or [v["mid"] for v in (st or {}).get("verstuurd", []) if v.get("mid")]
         if mids:
             msg["In-Reply-To"] = mids[-1]
             msg["References"] = " ".join(mids)
@@ -1262,6 +1298,49 @@ def _bericht(lead: dict, n: int, van: str, st: dict | None = None) -> EmailMessa
         msg.add_alternative(_open_pixel_html(lead["email"], tekst, BEURTEN[n][0]),
                             subtype="html")
     return msg
+
+
+def draadtest(args) -> None:
+    """Bewijs dat mail 1, 2 en 3 echt in één draad komen (Daniel, 21-12-2026).
+
+    Stuurt de drie echte sjabloonmails, via dezelfde weg als de gewone verzending, aan
+    JE EIGEN adres (niet aan een lead), zonder iets in de leadstatus te schrijven. Leest
+    daarna uit Verzonden terug wat Zoho er echt van maakte en toont per mail Subject,
+    In-Reply-To en References. Open daarna je eigen inbox: het moet één gesprek van
+    drie mails zijn.
+    Gebruik: leadgen_mail.py draadtest jouw@adres.nl"""
+    adres = args.adres.strip().lower()
+    host = _controleer_afzender()
+    gebruiker = _need("MAIL_USER")
+    lead = {"email": adres, "naam": "Test", "bedrijf": "Testbedrijf"}
+    st: dict = {"verstuurd": []}
+    with _postbode(gebruiker, host) as stuur:
+        for n in range(len(BEURTEN)):
+            echt = _echte_draad(adres) if n >= 1 and not _resend_actief() else None
+            b = _bericht(lead, n, gebruiker, st, echt)
+            stuur(b)
+            st["verstuurd"].append({"beurt": BEURTEN[n][0], "onderwerp": b["Subject"],
+                                    "mid": b["Message-ID"]})
+            print(f"  → mail {n + 1} verstuurd: {b['Subject']}", flush=True)
+            time.sleep(25)          # Zoho moet hem eerst in Verzonden zetten
+    mids, eerste = _echte_draad(adres)
+    print(f"\nVerzonden bevat {len(mids)} mail(s) aan {adres}; eerste onderwerp: {eerste!r}")
+    host_i = os.environ.get("IMAP_HOST")
+    with imaplib.IMAP4_SSL(host_i, 993) as imap:
+        imap.login(gebruiker, _need("MAIL_PASS"))
+        imap.select('"Verzonden"', readonly=True)
+        _, d = imap.search(None, f'(TO "{adres}")')
+        ok = True
+        for i, nr in enumerate((d[0] or b"").split()[-3:]):
+            _, ruw = imap.fetch(nr, "(BODY.PEEK[HEADER.FIELDS (SUBJECT MESSAGE-ID IN-REPLY-TO REFERENCES)])")
+            kop = email.message_from_bytes(ruw[0][1])
+            irt, ref = (_leesbaar(kop.get("In-Reply-To")).strip(), _leesbaar(kop.get("References")).strip())
+            print(f"\n  mail {i + 1}: {_leesbaar(kop.get('Subject'))}\n    Message-ID : {_leesbaar(kop.get('Message-ID')).strip()}"
+                  f"\n    In-Reply-To: {irt or '-'}\n    References : {ref or '-'}")
+            if i >= 1 and (not irt or not ref):
+                ok = False
+    print("\nUITKOMST:", "koppen aanwezig, controleer nu in je inbox dat het één gesprek is."
+          if ok else "FOUT: mail 2 of 3 mist In-Reply-To/References.")
 
 
 def send(args) -> None:
@@ -1460,7 +1539,9 @@ def _verstuur(rij: list, gebruiker: str, host: str, state: dict,
             sleutel = lead["email"].lower()
             vooraf = state.get(sleutel)            # None bij een nieuwe lead
             try:
-                bericht = _bericht(lead, n, gebruiker, vooraf)
+                bericht = _bericht(lead, n, gebruiker, vooraf,
+                                   _echte_draad(lead["email"]) if n >= 1 and not _resend_actief()
+                                   else None)
                 stuur(bericht)
             except Exception as e:  # noqa: BLE001 — één weigering stopt de rest niet
                 print(f"  ! {lead['email']}: {e}")
@@ -5882,6 +5963,10 @@ def main() -> None:
                         help="oude standaard verkoopmails uit Concepten halen")
     sw.add_argument("--dry-run", action="store_true", help="alleen tonen, niets weggooien")
     sw.set_defaults(func=sjablonen_weg)
+
+    dt = sub.add_parser("draadtest", help="stuur mail 1-3 aan jezelf en toon of ze één draad zijn")
+    dt.add_argument("adres", help="je EIGEN adres, nooit een lead")
+    dt.set_defaults(func=draadtest)
 
     c = sub.add_parser("check", help="antwoorden, afmeldingen en bounces ophalen")
     c.add_argument("--dagen", type=int, default=30)
