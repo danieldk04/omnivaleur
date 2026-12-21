@@ -1244,19 +1244,30 @@ def _zonder_re(onderwerp: str) -> str:
     return re.sub(r"^(re:\s*)+", "", schoon, flags=re.I).strip().casefold()
 
 
+def _kop_tijd(kop) -> float:
+    """Verzendmoment uit de Date-kop als tijdstempel; 0 als die ontbreekt of onleesbaar is."""
+    try:
+        return parsedate_to_datetime(kop.get("Date")).timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def _draad_van(adres: str, st: dict | None) -> tuple[list[str], str]:
     """De echte draad van DEZE reeks: alleen mails met het onderwerp van mail 1 en
     vanaf de dag dat die ging."""
     eerste = ((st or {}).get("verstuurd") or [{}])[0]
-    sinds = None
+    sinds = vanaf = None
     try:
-        sinds = datetime.fromisoformat(eerste["op"]).date() if eerste.get("op") else None
+        if eerste.get("op"):
+            moment = datetime.fromisoformat(eerste["op"])
+            sinds = moment.date()
+            vanaf = moment.timestamp() - 120     # "op" wordt iets na het verzenden gezet
     except ValueError:
         pass
-    return _echte_draad(adres, eerste.get("onderwerp") or "", sinds)
+    return _echte_draad(adres, eerste.get("onderwerp") or "", sinds, vanaf)
 
 
-def _echte_draad(adres: str, onderwerp1: str = "", sinds=None) -> tuple[list[str], str]:
+def _echte_draad(adres: str, onderwerp1: str = "", sinds=None, vanaf=None) -> tuple[list[str], str]:
     """De Message-ID's die Zoho ECHT aan onze eerdere mails gaf (oud naar nieuw), en
     het echte onderwerp van de eerste. Zoho mag een eigen Message-ID zetten (zie de
     koppen van een verzonden mail: "@zoho.eu"); verwijzen we naar een zelf verzonnen
@@ -1280,12 +1291,14 @@ def _echte_draad(adres: str, onderwerp1: str = "", sinds=None) -> tuple[list[str
             _, d = imap.search(None, zoek)
             mids, eerste = [], ""
             for nr in (d[0] or b"").split():
-                _, ruw = imap.fetch(nr, "(BODY.PEEK[HEADER.FIELDS (MESSAGE-ID SUBJECT)])")
+                _, ruw = imap.fetch(nr, "(BODY.PEEK[HEADER.FIELDS (MESSAGE-ID SUBJECT DATE)])")
                 if not ruw or not ruw[0] or not isinstance(ruw[0], tuple):
                     continue
                 kop = email.message_from_bytes(ruw[0][1])
                 if onderwerp1 and _zonder_re(_leesbaar(kop.get("Subject"))) != _zonder_re(onderwerp1):
                     continue
+                if vanaf and _kop_tijd(kop) < vanaf:
+                    continue         # eerdere mail met hetzelfde onderwerp, andere reeks
                 mid =re.sub(r"\s+", "", _leesbaar(kop.get("Message-ID")))
                 if mid.startswith("<"):
                     mids.append(mid)
@@ -1345,24 +1358,30 @@ def draadtest(args) -> None:
     gebruiker = _need("MAIL_USER")
     lead = {"email": adres, "naam": "Test", "bedrijf": "Testbedrijf"}
     st: dict = {"verstuurd": []}
+    start = datetime.now()          # alleen mails vanaf nu horen bij deze test
+    def reeks() -> dict:
+        return {"verstuurd": [{**st["verstuurd"][0], "op": start.isoformat(timespec="seconds")}]}
     with _postbode(gebruiker, host) as stuur:
         for n in range(len(BEURTEN)):
-            vandaag = date.today().isoformat()
-            echt = (_draad_van(adres, {"verstuurd": [{**st["verstuurd"][0], "op": vandaag}]})
-                    if n >= 1 and not _resend_actief() else None)
+            echt = (_draad_van(adres, reeks()) if n >= 1 and not _resend_actief() else None)
             b = _bericht(lead, n, gebruiker, st, echt)
             stuur(b)
             st["verstuurd"].append({"beurt": BEURTEN[n][0], "onderwerp": b["Subject"],
-                                    "mid": b["Message-ID"]})
+                                    "mid": b["Message-ID"],
+                                    "op": datetime.now().isoformat(timespec="seconds")})
             print(f"  → mail {n + 1} verstuurd: {b['Subject']}", flush=True)
-            time.sleep(25)          # Zoho moet hem eerst in Verzonden zetten
-    mids, eerste = _draad_van(adres, {"verstuurd": [{**st["verstuurd"][0], "op": date.today().isoformat()}]})
+            # Zoho moet hem eerst in Verzonden zetten: wacht tot hij er staat (max 90 s).
+            for _ in range(18):
+                time.sleep(5)
+                if len(_draad_van(adres, reeks())[0]) >= n + 1:
+                    break
+    mids, eerste = _draad_van(adres, reeks())
     print(f"\nVerzonden (deze test) bevat {len(mids)} mail(s) aan {adres}; eerste onderwerp: {eerste!r}")
     host_i = os.environ.get("IMAP_HOST")
     with imaplib.IMAP4_SSL(host_i, 993) as imap:
         imap.login(gebruiker, _need("MAIL_PASS"))
         imap.select('"Verzonden"', readonly=True)
-        _, d = imap.search(None, f'(TO "{adres}" SINCE {_imap_datum(date.today())})')
+        _, d = imap.search(None, f'(TO "{adres}" SINCE {_imap_datum(start.date())})')
         ok = True
         # Alleen de mails van DEZE test (onderwerp van mail 1), op verzenddatum gesorteerd,
         # niet "de laatste drie in de map": die kunnen van een eerdere test of ronde zijn.
@@ -1375,22 +1394,26 @@ def draadtest(args) -> None:
             kop = email.message_from_bytes(ruw[0][1])
             if _zonder_re(_leesbaar(kop.get("Subject"))) != _zonder_re(onderwerp1):
                 continue
-            try:
-                wanneer = email.utils.parsedate_to_datetime(kop.get("Date"))
-            except (TypeError, ValueError):
-                wanneer = datetime.min
-            gevonden.append((wanneer.timestamp() if wanneer != datetime.min else 0, kop))
+            if _kop_tijd(kop) < start.timestamp() - 120:
+                continue             # van een eerdere test met hetzelfde onderwerp
+            gevonden.append((_kop_tijd(kop), kop))
         gevonden.sort(key=lambda x: x[0])
+        vorige_mid = ""
         for i, (_, kop) in enumerate(gevonden[-len(BEURTEN):]):
             irt, ref = (_leesbaar(kop.get("In-Reply-To")).strip(), _leesbaar(kop.get("References")).strip())
+            mid = re.sub(r"\s+", "", _leesbaar(kop.get("Message-ID")))
             n_ref = len(ref.split())
-            print(f"\n  mail {i + 1}: {_leesbaar(kop.get('Subject'))}\n    Message-ID : {_leesbaar(kop.get('Message-ID')).strip()}"
+            print(f"\n  mail {i + 1}: {_leesbaar(kop.get('Subject'))}\n    Message-ID : {mid}"
                   f"\n    In-Reply-To: {irt or '-'}\n    References : {n_ref} verwijzing(en)")
             if i >= 1 and (not irt or not ref):
                 ok = False
             if n_ref > i:            # mail 2 hoort naar 1 te verwijzen, mail 3 naar 2
                 print("    ! verwijst naar meer mails dan deze reeks")
                 ok = False
+            if i >= 1 and re.sub(r"\s+", "", irt) != vorige_mid:
+                print("    ! reageert niet op de mail ervoor")
+                ok = False
+            vorige_mid = mid
         if len(gevonden) < len(BEURTEN):
             print(f"\n  ! maar {len(gevonden)} van {len(BEURTEN)} mails teruggevonden in Verzonden")
             ok = False

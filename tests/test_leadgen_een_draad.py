@@ -71,3 +71,28 @@ def test_echte_draad_negeert_oude_mails_met_ander_onderwerp():
     assert mids == ["<een@zoho.eu>", "<twee@zoho.eu>"]
     assert eerste == "Vraagje over je aanbod"
     assert "SINCE 21-Dec-2026" in imap.zoek
+
+
+def test_echte_draad_negeert_eerdere_mail_met_zelfde_onderwerp_van_eerder_vandaag():
+    """Een eerdere testronde vandaag heeft hetzelfde onderwerp; alleen vanaf mail 1 telt."""
+    koppen = {
+        b"1": b"Message-ID: <oud@zoho.eu>\r\nSubject: Vraagje\r\nDate: Mon, 21 Dec 2026 09:00:00 +0000\r\n\r\n",
+        b"2": b"Message-ID: <een@zoho.eu>\r\nSubject: Vraagje\r\nDate: Mon, 21 Dec 2026 11:00:00 +0000\r\n\r\n",
+        b"3": b"Message-ID: <twee@zoho.eu>\r\nSubject: Re: Vraagje\r\nDate: Mon, 21 Dec 2026 11:05:00 +0000\r\n\r\n",
+    }
+
+    class Imap:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def login(self, *a): pass
+        def select(self, *a, **k): pass
+        def search(self, _, zoek): return "OK", [b"1 2 3"]
+        def fetch(self, nr, _): return "OK", [(b"x", koppen[nr])]
+
+    from datetime import datetime, timezone
+    mail1 = datetime(2026, 12, 21, 11, 0, 5, tzinfo=timezone.utc).astimezone().replace(tzinfo=None)
+    st = {"verstuurd": [{"onderwerp": "Vraagje", "op": mail1.isoformat(timespec="seconds")}]}
+    env = {"IMAP_HOST": "h", "MAIL_USER": "u", "MAIL_PASS": "p"}
+    with mock.patch.dict(m.os.environ, env), mock.patch.object(m.imaplib, "IMAP4_SSL", return_value=Imap()):
+        mids, _ = m._draad_van("a@b.nl", st)
+    assert mids == ["<een@zoho.eu>", "<twee@zoho.eu>"]
