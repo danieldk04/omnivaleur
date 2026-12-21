@@ -1,5 +1,5 @@
 {
- "gemeten_op": "2026-12-20",
+ "gemeten_op": "2026-12-21",
  "weken": [
   {
    "tot": "2026-07-12",
@@ -171,12 +171,12 @@
     1
    ],
    "vertoningen": [
-    389,
-    195
+    386,
+    203
    ],
    "positie": [
-    7.7,
-    22.2
+    7.6,
+    21.6
    ],
    "soort": "pagina",
    "sinds": "maand"
@@ -188,12 +188,12 @@
     0
    ],
    "vertoningen": [
-    796,
-    78
+    791,
+    75
    ],
    "positie": [
-    6.9,
-    14.9
+    6.8,
+    15.3
    ],
    "soort": "pagina",
    "sinds": "maand"
@@ -202,32 +202,15 @@
    "naam": "marketplaces",
    "klikken": [
     3,
-    2
+    3
    ],
    "vertoningen": [
-    602,
-    746
+    597,
+    737
    ],
    "positie": [
-    7.3,
-    17.2
-   ],
-   "soort": "pagina",
-   "sinds": "maand"
-  },
-  {
-   "naam": "margin-scheme-vat-second-hand-goods",
-   "klikken": [
-    3,
-    2
-   ],
-   "vertoningen": [
-    215,
-    207
-   ],
-   "positie": [
-    7.3,
-    10.3
+    7.8,
+    17.4
    ],
    "soort": "pagina",
    "sinds": "maand"
@@ -235,12 +218,12 @@
   {
    "naam": "second-hand-sales-tax-belgium",
    "klikken": [
-    5,
+    6,
     6
    ],
    "vertoningen": [
-    480,
-    385
+    472,
+    379
    ],
    "positie": [
     4.7,
@@ -256,12 +239,12 @@
     8
    ],
    "vertoningen": [
-    1066,
-    1185
+    1061,
+    1176
    ],
    "positie": [
-    9.3,
-    15.0
+    9.2,
+    15.4
    ],
    "soort": "pagina",
    "sinds": "maand"
@@ -290,7 +273,7 @@
     0
    ],
    "vertoningen": [
-    235,
+    234,
     1
    ],
    "positie": [

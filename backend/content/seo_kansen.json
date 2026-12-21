@@ -1,16 +1,16 @@
 {
- "gemeten_op": "2026-12-20",
- "testbaar": 1,
+ "gemeten_op": "2026-12-21",
+ "testbaar": 0,
  "paginas": [
   {
    "slug": "how-to-create-bundles-on-vinted",
    "language": "en",
    "title": "How to Make a Bundle on Vinted (Buyers & Sellers, 2026)",
    "primary_keyword": "how to create bundles on vinted",
-   "vertoningen": 13149,
+   "vertoningen": 13273,
    "klikken": 13,
    "positie": 9.2,
-   "verwacht": 38.6,
+   "verwacht": 37.9,
    "p": 0.0,
    "bewezen": true,
    "vrij_vanaf": "2027-02-13",
@@ -22,12 +22,12 @@
     },
     {
      "vraag": "how to make a bundle on vinted as a seller",
-     "vertoningen": 135,
-     "positie": 10.2
+     "vertoningen": 143,
+     "positie": 10.3
     },
     {
      "vraag": "how to bundle on vinted as a buyer",
-     "vertoningen": 135,
+     "vertoningen": 143,
      "positie": 9.1
     },
     {
@@ -38,22 +38,57 @@
    ]
   },
   {
+   "slug": "how-to-use-marktplaats-in-english",
+   "language": "en",
+   "title": "Marktplaats in English: Open It Translated (2026)",
+   "primary_keyword": "how to use marktplaats in english",
+   "vertoningen": 9990,
+   "klikken": 10,
+   "positie": 6.7,
+   "verwacht": 28.5,
+   "p": 0.0001,
+   "bewezen": true,
+   "vrij_vanaf": "2027-02-13",
+   "zoekvragen": [
+    {
+     "vraag": "marktplaats english",
+     "vertoningen": 6794,
+     "positie": 6.1
+    },
+    {
+     "vraag": "marktplaats english * * * * *",
+     "vertoningen": 371,
+     "positie": 9.3
+    },
+    {
+     "vraag": "marktplaats english * * *",
+     "vertoningen": 349,
+     "positie": 9.4
+    },
+    {
+     "vraag": "marktplaats english *",
+     "vertoningen": 343,
+     "positie": 9.0
+    }
+   ]
+  },
+  {
    "slug": "etsy-to-vinted-crosslisting-automation",
    "language": "en",
    "title": "Cross List Etsy to Vinted: What's Allowed and How (2026)",
    "primary_keyword": "etsy to vinted crosslisting automation",
-   "vertoningen": 1358,
+   "vertoningen": 1345,
    "klikken": 4,
    "positie": 6.1,
-   "verwacht": 17.1,
+   "verwacht": 17.2,
    "p": 0.0002,
    "bewezen": true,
    "vrij_vanaf": "2027-02-13",
    "zoekvragen": [
     {
      "vraag": "etsy to vinted",
-     "vertoningen": 74,
-     "positie": 8.4
+     "vertoningen": 71,
+     "positie": 8.3
     },
     {
      "vraag": "cross list etsy to vinted",
@@ -73,50 +108,15 @@
    ]
   },
   {
-   "slug": "how-to-use-marktplaats-in-english",
-   "language": "en",
-   "title": "Marktplaats in English: Open It Translated (2026)",
-   "primary_keyword": "how to use marktplaats in english",
-   "vertoningen": 7633,
-   "klikken": 10,
-   "positie": 6.6,
-   "verwacht": 22.4,
-   "p": 0.0028,
-   "bewezen": true,
-   "vrij_vanaf": "2027-02-13",
-   "zoekvragen": [
-    {
-     "vraag": "marktplaats english",
-     "vertoningen": 4809,
-     "positie": 5.8
-    },
-    {
-     "vraag": "marktplaats english * * * * *",
-     "vertoningen": 343,
-     "positie": 9.3
-    },
-    {
-     "vraag": "marktplaats english *",
-     "vertoningen": 326,
-     "positie": 9.0
-    },
-    {
-     "vraag": "marktplaats english * * *",
-     "vertoningen": 313,
-     "positie": 9.5
-    }
-   ]
-  },
-  {
    "slug": "how-to-price-second-hand-items",
    "language": "en",
    "title": "How to Price Second-Hand Items: Rules That Work (2026)",
    "primary_keyword": "how to price second hand items",
-   "vertoningen": 1575,
+   "vertoningen": 1601,
    "klikken": 9,
    "positie": 6.1,
-   "verwacht": 19.8,
-   "p": 0.0055,
+   "verwacht": 20.5,
+   "p": 0.0037,
    "bewezen": true,
    "vrij_vanaf": "2026-12-25",
    "zoekvragen": [
@@ -147,11 +147,11 @@
    "language": "en",
    "title": "Cancel a Vinted Order as a Seller Without Bad Feedback",
    "primary_keyword": "how to cancel an order on vinted",
-   "vertoningen": 2794,
+   "vertoningen": 2828,
    "klikken": 1,
    "positie": 8.3,
-   "verwacht": 8.2,
-   "p": 0.0025,
+   "verwacht": 8.1,
+   "p": 0.0028,
    "bewezen": true,
    "vrij_vanaf": "2027-01-26",
    "zoekvragen": [
