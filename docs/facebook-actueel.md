@@ -1,4 +1,4 @@
-# Facebook-actueel (bijgewerkt 19-12-2026)
+# Facebook-actueel (bijgewerkt 21-12-2026)
 
 Dit bestand wordt elke ochtend ververst door een routine en gaat voor op alles wat je eerder
 wist. Staat hier iets anders dan in je eigen kennis over een platform: dit bestand wint. Wat hier
@@ -6,7 +6,7 @@ niet staat en je niet zeker weet: zeg het als eigen ervaring of laat het weg. Zo
 (als dat aan staat) voor een vraag over regels of kosten, gebruik dan alleen bronnen van de
 laatste maanden en noem er niets uit als feit zonder dat de bron het zelf zegt.
 
-## Platformnieuws (laatst gecontroleerd 19-12-2026)
+## Platformnieuws (laatst gecontroleerd 21-12-2026)
 
 Vinted
 - Nieuwe voorwaarden sinds 8 oktober 2026: verkopers moeten ze accepteren om te blijven verkopen.
@@ -29,6 +29,8 @@ eBay
 - Duitsland: sinds juli 2026 vast 5% voor tweedehands in sommige rubrieken, alleen voor zakelijke accounts. Particulieren betalen daar sinds 2023 niets.
 - Onbevestigd (één secundaire bron, geen eBay-aankondiging gevonden): valutaomrekenkosten voor verkopers zouden met 0,25 procentpunt omhoog zijn gegaan per 1-2 december (VK 2,5 naar 2,75%; Duitsland, Frankrijk, Italië, Spanje 3 naar 3,25%).
 - Nederland en België: geen wijziging gevonden (controle 17-11). Frankrijk, Italië en Spanje: een bron noemt wijzigingen per 16 oktober, inhoud onbevestigd.
+
+(Controle 21-12: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay; de valutaomrekenkosten van eBay per 1-2 december staan nu ook in een tweede bron (Value Added Resource), nog geen eBay-aankondiging. Onbevestigd, één bron: Vinted Catalogue Rules (VK) per 29 december, jaartal niet bevestigd. De Facebook-activiteitenlijst is NIET gelezen (Chrome niet verbonden), de reacties hieronder zijn van de vorige controle.)
 
 (Controle 19-12: geen nieuwe verkopersregels gevonden bij Vinted, Marktplaats/2dehands of eBay. Facebook-activiteitenlijst gelezen: alle reacties sinds 14-12 komen van de reageerbot, niets nieuws om van te leren.)
 
