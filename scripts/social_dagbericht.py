@@ -140,12 +140,15 @@ def tekst_bericht(datum: str, cijfers: str, items: dict | None) -> str:
         items = {"EN": items}
     taken = {l: i for l, i in (items or {}).items() if i and i.get("taak")}
     dag = datetime.fromisoformat(datum).strftime("%d-%m")
-    regels = [f"Social {dag}", "", "Gisteren:", cijfers.strip() or "(geen nieuwe cijfers)", ""]
+    # Opmaak (Daniel, 21-12-2026: overzichtelijker): kop, streep, cijfers per video op eigen regel,
+    # dan de taak. Cijferregels mogen "EN:"/"NL:" kopjes en "- " regels bevatten; die blijven staan.
+    streep = "\u2500" * 18
+    regels = [f"SOCIAL {dag}", streep, "CIJFERS (laatste 3 dagen)", cijfers.strip() or "(geen nieuwe cijfers)", streep]
     if not taken:
-        regels.append("Jouw taak vandaag: niets.")
+        regels.append("JOUW TAAK VANDAAG: niets.")
         return "\n".join(regels)
     for lijn, item in taken.items():
-        kop = "Jouw taak vandaag:" if len(taken) == 1 else f"Jouw taak vandaag, {'Engels (@omnivaleur)' if lijn == 'EN' else 'Nederlands (Danieldevs)'}:"
+        kop = "JOUW TAAK VANDAAG" if len(taken) == 1 else f"JOUW TAAK VANDAAG, {'Engels (@omnivaleur)' if lijn == 'EN' else 'Nederlands (Danieldevs)'}"
         regels += [kop, item["taak"], ""]
         if item.get("titel"):
             regels += ["Titel (YouTube):", item["titel"], ""]
