@@ -21745,3 +21745,8 @@ Blok ALTERNATIEF-VRAGEN in docs/routines/social-reageren.md: alleen Europese lea
 ## 21-12-2026: draadtest bewezen via Zoho-koppeling en Gmail (Claude, cloudsessie)
 - Drie testmails via de Zoho-koppeling aan Daniels Gmail met In-Reply-To/References: Gmail toont ze als één gesprek, Zoho bewaarde de koppen. Het scriptpad (SMTP) is nog niet gedraaid: opdracht staat in docs/overdracht.md voor de andere ontwikkelaar.
 - Daniels Mac: ~/Documents/omnivaleur staat in iCloud en `git pull` faalt daar (mmap failed). Werk in een kopie buiten iCloud.
+
+## 21-12-2026: draadtest via SMTP vond een echte fout, nu gerepareerd (Claude)
+- Draadtest op Daniels Mac: mail 2 en 3 hingen aan oude mails (11-08 en 02-12) aan hetzelfde adres, met `References` van 227 oude mails en het onderwerp "Re: Kleine Check, Daniel". Oorzaak: `_echte_draad` nam ALLE mails uit Verzonden aan dat adres mee.
+- Nu telt alleen de lopende reeks: onderwerp van mail 1 en vanaf de dag van mail 1 (`_draad_van`). De uitleesregel van `draadtest` pakt alleen de mails van de test en meldt FOUT bij te veel verwijzingen. Gevolg voor leads die eerder al een mail van ons kregen: hun mail 2 en 3 haken nu wél aan mail 1 van die reeks.
+- Nog te doen: draadtest opnieuw draaien op Daniels Mac na deze wijziging. Daniels Zoho-app-wachtwoord stond in de chat en is te vervangen.

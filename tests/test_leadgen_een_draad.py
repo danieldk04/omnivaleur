@@ -37,3 +37,37 @@ def test_echte_message_ids_uit_verzonden_gaan_voor():
     assert b["In-Reply-To"] == "<b@zoho.eu>"
     assert b["References"] == "<a@zoho.eu> <b@zoho.eu>"
     assert b["Subject"] == "Re: Vraagje over jullie Marktplaats-aanbod"
+
+
+def test_imap_datum_is_altijd_engels():
+    from datetime import date
+    assert m._imap_datum(date(2026, 12, 1)) == "01-Dec-2026"
+
+
+def test_echte_draad_negeert_oude_mails_met_ander_onderwerp():
+    """Een eerdere ronde aan hetzelfde adres mag de draad niet kapen (21-12-2026)."""
+    koppen = {
+        b"1": b"Message-ID: <oud@zoho.eu>\r\nSubject: Kleine Check, Daniel\r\n\r\n",
+        b"2": b"Message-ID: <een@zoho.eu>\r\nSubject: Vraagje over je aanbod\r\n\r\n",
+        b"3": b"Message-ID: <twee@zoho.eu>\r\nSubject: Re: Vraagje over je aanbod\r\n\r\n",
+    }
+
+    class Imap:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def login(self, *a): pass
+        def select(self, *a, **k): pass
+        def search(self, _, zoek):
+            self.zoek = zoek
+            return "OK", [b"1 2 3"]
+        def fetch(self, nr, _):
+            return "OK", [(b"x", koppen[nr])]
+
+    imap = Imap()
+    env = {"IMAP_HOST": "h", "MAIL_USER": "u", "MAIL_PASS": "p"}
+    from datetime import date
+    with mock.patch.dict(m.os.environ, env), mock.patch.object(m.imaplib, "IMAP4_SSL", return_value=imap):
+        mids, eerste = m._echte_draad("a@b.nl", "Vraagje over je aanbod", date(2026, 12, 21))
+    assert mids == ["<een@zoho.eu>", "<twee@zoho.eu>"]
+    assert eerste == "Vraagje over je aanbod"
+    assert "SINCE 21-Dec-2026" in imap.zoek
