@@ -21732,3 +21732,7 @@ Onderzoek in `docs/onderzoek-concurrentleads-20-12-2026.md`. Kern: de klachtenma
 - Mail verstuurd: Egbert (Papa's Plectrums; gemeten: Delrex 0.88 staat sinds 29-11 al op 2dehands, dus leeg filter bij zoekwoord "delrex" klopt; geen nieuw artikel aangemaakt na 18-12; enige artikel zonder 2dehands is Volvo EX30 automatten; gevraagd om de titel als het een ander artikel was) en Glaser Quality Beads (uitleg, videolink /mp).
 - Jeremy (jwkqgaming@) wil nu niet (alleen Marktplaats): niet beantwoord. Bianca niet aangeraakt. Rest automaten.
 - Klantfouten: 0 open. Nieuwe klanten: koolfrederic en kianroche13 al gemeten door onboarding-middag, geen nieuwe mail. WhatsApp niet gelezen (geen toegang in geplande run).
+
+## 21-12-2026: koude mail 2 en 3 in de draad van mail 1 (Claude, opdracht Daniel)
+- Probleem: mail 3 ("Een vraag voor ik stop") kwam als losse mail binnen, zonder verband met mail 1 en 2.
+- Nu: elke koude mail krijgt een eigen Message-ID (bewaard in `state[...]["verstuurd"]`, met onderwerp); mail 2 en 3 krijgen In-Reply-To + References en onderwerp "Re: <onderwerp mail 1>". Leads die al mail 1 kregen vóór deze wijziging hebben geen opgeslagen id: die krijgen alleen "Re:" + onderwerp (Gmail draadt dan op onderwerp). Via Resend (server) is het Message-ID best effort.

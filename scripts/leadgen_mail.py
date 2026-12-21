@@ -1238,7 +1238,20 @@ def _bericht(lead: dict, n: int, van: str, st: dict | None = None) -> EmailMessa
     msg = EmailMessage()
     msg["From"] = f"{AFZENDER_NAAM} <{van}>"
     msg["To"] = lead["email"]
+    # Eén draad (Daniel, 21-12-2026): mail 2 en 3 reageren op de mails ervoor, met
+    # "Re:" + het onderwerp van mail 1, zodat ze onder mail 1 staan en mail 3 niet
+    # uit het niks komt. Elke mail krijgt een eigen Message-ID die we bewaren.
+    if n >= 1:
+        eerste = ((st or {}).get("verstuurd") or [{}])[0]
+        basis = eerste.get("onderwerp") or _onderwerp(lead, 0, st)
+        basis = re.sub(r"^(re:\s*)+", "", basis, flags=re.I)
+        onderwerp = "Re: " + basis
+        mids = [v["mid"] for v in (st or {}).get("verstuurd", []) if v.get("mid")]
+        if mids:
+            msg["In-Reply-To"] = mids[-1]
+            msg["References"] = " ".join(mids)
     msg["Subject"] = onderwerp
+    msg["Message-ID"] = make_msgid(domain=van.split("@")[-1] or "omnivaleur.nl")
     # Zonder deze kop ziet een mailprogramma geen nette afmeldweg en telt het
     # eerder als spam. Met een mailto hoef je er geen webpagina voor te bouwen.
     msg["List-Unsubscribe"] = f"<mailto:{van}?subject=stop>"
@@ -1359,7 +1372,7 @@ def _resend_stuur(msg: EmailMessage) -> None:
         "subject": msg["Subject"],
         "text": (plat if plat is not None else msg).get_content(),
     }
-    koppen = {k: msg[k] for k in ("List-Unsubscribe", "In-Reply-To", "References")
+    koppen = {k: msg[k] for k in ("List-Unsubscribe", "In-Reply-To", "References", "Message-ID")
               if msg[k]}
     if koppen:
         lading["headers"] = koppen
@@ -1447,7 +1460,8 @@ def _verstuur(rij: list, gebruiker: str, host: str, state: dict,
             sleutel = lead["email"].lower()
             vooraf = state.get(sleutel)            # None bij een nieuwe lead
             try:
-                stuur(_bericht(lead, n, gebruiker, vooraf))
+                bericht = _bericht(lead, n, gebruiker, vooraf)
+                stuur(bericht)
             except Exception as e:  # noqa: BLE001 — één weigering stopt de rest niet
                 print(f"  ! {lead['email']}: {e}")
                 continue
@@ -1458,7 +1472,9 @@ def _verstuur(rij: list, gebruiker: str, host: str, state: dict,
             if _vorm(lead) == "jullie":
                 st.setdefault("vorm_test", not st["verstuurd"])      # telt mee in abtest
             st["verstuurd"].append({"beurt": BEURTEN[n][0],
-                                    "op": datetime.now().isoformat(timespec="seconds")})
+                                    "op": datetime.now().isoformat(timespec="seconds"),
+                                    "onderwerp": bericht["Subject"],
+                                    "mid": bericht["Message-ID"]})
             st["laatste"] = datetime.now().isoformat(timespec="seconds")
             try:
                 _save_state(state)      # na elke mail, zodat een crash niets dubbel doet
@@ -1472,7 +1488,7 @@ def _verstuur(rij: list, gebruiker: str, host: str, state: dict,
                                f"maar niet genoteerd; controleer die ene met de hand.")
                 return verstuurd + 1
             verstuurd += 1
-            boek.verstuurd(lead, n, _onderwerp(lead, n, st), reeks=st["variant"])
+            boek.verstuurd(lead, n, bericht["Subject"], reeks=st["variant"])
             print(f"  → [{st['variant']}] {BEURTEN[n][0]} {lead['email']}", flush=True)
             if i < len(rij) - 1:
                 time.sleep(random.uniform(*PAUZE))
