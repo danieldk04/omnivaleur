@@ -44,7 +44,7 @@ kan beantwoorden (eerste klanten, organisch groeien, extensie bouwen, prijs bepa
 - Posts ouder dan 24 uur, posts met al 30 reacties (je verdwijnt), accounts zonder echte inhoud.
 - Posts waar Daniel geen eigen ervaring bij heeft. Verzin er geen. Een korte reactie zonder advies is beter dan
   een verzonnen ervaring. Is er niets goeds te zeggen: sla over. Liever 2 goede reacties dan 6 matige.
-- Iedereen die klaagt over een concurrent (Vendoo, List Perfectly, Crosslist): niets negatiefs zeggen.
+- Iedereen die klaagt over een concurrent (Vendoo, List Perfectly, Crosslist): niets negatiefs zeggen. Enige uitzondering: het blok ALTERNATIEF-VRAGEN hieronder.
 
 ## Hoe je schrijft
 Zelfde stijl als `docs/facebook-reactiebot.md` (kort, 1 tot 3 zinnen, eigen ervaring eerst, geen AI-taal, geen
@@ -65,6 +65,31 @@ Bij ongeveer één op de vijf reacties. Staat de naam al in Daniels bio, dan hoe
 - X laadt traag: wacht 4 seconden na navigate voor get_page_text. Zoektermen "vinted", "crosslist" en "reselling" geven vooral referralcodes; "first customers" en "solo founder" geven echte vragen.
 - De toestemmingscontrole van de geplande sessie blokkeerde op 07-11 twee keer het plaatsen (X "Reply" en Indie Hackers "Post comment"), een derde keer niet. Niet omheen werken: log het, schrijf wat klaarstond in het rapport en meld het Daniel.
 - Controleer elk "voor ons" of "bij mij" tegen de repo. Koude mail naar leads bestaat bij Omnivaleur, dus zeg nooit dat het volledig zonder outreach ging als je de koude mail noemt.
+
+## ALTERNATIEF-VRAGEN (Daniel, 21-12-2026: "mag voor de volle 100%, zolang het werkt")
+Doel: reageren op mensen die zelf vragen om een alternatief voor, of een tool tegen het probleem van, een concurrent.
+Eén bron per dag in volgorde X, Reddit, Indie Hackers; Facebook blijft alleen lezen (reactiebot maakt concept, Daniel plakt).
+Onderzoek en bronnen: `docs/onderzoek-concurrentleads-20-12-2026.md`.
+
+**Wie telt als lead (alle drie nodig):**
+1. Vraagt zelf om een tool of alternatief, of klaagt over delisten, synchroniseren of Marktplaats/Vinted-ondersteuning ("welke tool", "alternative to", "switching from", "anything that works with Vinted/Marktplaats").
+2. Zit aantoonbaar in Europa, bij voorkeur Nederland of België (grootste markt, Daniel 21-12): NL/BE-leads gaan voor, andere Europese leads alleen als er die dag geen NL/BE-lead is.
+   Herkenning: schrijft Nederlands, Frans of Duits, noemt Vinted, Marktplaats, 2dehands, Kleinanzeigen, Leboncoin, euro/pond/btw/PostNL/DHL, een Europees land, of zit in een Europese subreddit of groep. Bij twijfel: overslaan.
+3. De concurrent is in Europa actief of de vraag gaat over Europese kanalen: FLUF, Crosslee, Ruit, Resylr, Zipsale, Vintie, Voolist, List Perfectly (Vinted Lite), Vendoo (voor zijn EU-gebruikers). Een Amerikaanse verkoper op Poshmark/Mercari is geen lead.
+
+**Zo reageer je:**
+- Eerst een echt, kort antwoord op de vraag (eigen ervaring uit de repo, niets verzinnen). Daarna één zin met onze naam: "full disclosure, ik bouw zelf Omnivaleur, doet Vinted, Marktplaats, 2dehands, eBay en Shopify in één." Die zin blijft ALTIJD staan, ook op Reddit. Geen link bij de eerste reactie; vraagt iemand erom, dan pas.
+- Schrijf in Daniels stijl (zie boven). Menselijk klinken mag en moet: kort, spreektaal, geen AI-frasen. Wel altijd vanuit Daniels eigen, echte account en onder zijn echte naam.
+- Nooit de concurrent afkraken of er iets onwaars over zeggen. Zeg wat wij anders doen en wat niet kan (bijvoorbeeld: nog geen mobiele app).
+- Plafond: 3 van deze reacties per dag in totaal, 1 per dag op Reddit, nooit twee onder dezelfde persoon, minstens 10 minuten ertussen.
+
+**Wat NIET mag, ook niet "op het randje" (Daniel kent het risico niet in juridische zin, dus ik leg het vast):**
+- Geen tweede, nep- of wegwerpaccount en nooit doen alsof je een gewone tevreden gebruiker bent. Verborgen reclame is in Nederland en de EU een verboden oneerlijke handelspraktijk (Wet oneerlijke handelspraktijken, zwarte lijst) en op Reddit een bangrond.
+- Geen DM of mail uit eigen beweging. Reageert iemand zelf terug, dan mag je in dat gesprek verder, ook per DM.
+- Op Indie Hackers het eerlijke AI-vinkje blijven kiezen.
+- Stoppen en melden bij waarschuwing, verwijderde reactie, beperkt bereik of captcha.
+
+**Uitvoering:** Claude in Chrome in Daniels ingelogde browser (zoals boven), niet via API of scripts: Reddit blokkeert scripts en wil een contract voor de API. Zoek via de zoekbalk van de site en Google Alerts-mails (`site:reddit.com "alternative to" vinted` met laatste 24 uur). Log elke reactie in `data/social/gedaan.jsonl` met veld `soort: alternatief`, en tel na 72 uur: reacties, upvotes, aanmeldingen. Na 4 weken (18-01-2027) het resultaat in het rapport zetten en met Daniel beslissen of het blijft.
 
 ## Uitvoering
 1. Lees `data/social/gedaan.jsonl` (bestaat het niet: maak het, het bestand blijft buiten git). Elke regel: datum, platform,
