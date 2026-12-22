@@ -1,0 +1,429 @@
+1
+00:00:00,470 --> 00:00:05,589
+Warum wird ein Artikel auf Vinted gesehen und ein
+anderer kaum?
+
+2
+00:00:05,589 --> 00:00:09,349
+Vinted beantwortet das selbst, auf einer Seite im
+Hilfe-Center.
+
+3
+00:00:09,349 --> 00:00:11,750
+Dort stehen fünfzehn Faktoren.
+
+4
+00:00:11,750 --> 00:00:16,355
+In diesem Video gehen wir die wichtigsten durch, und
+was du jeweils tun kannst.
+
+5
+00:00:16,695 --> 00:00:23,175
+Das Beispiel ist ein echter Artikel aus unserem
+Lager: eine marineblaue Polo-Sport-Fleecejacke,
+Herren L.
+
+6
+00:00:23,175 --> 00:00:28,588
+Am Ende hast du eine Checkliste mit sechs Punkten
+für jeden Artikel ohne Aufrufe.
+
+7
+00:00:29,428 --> 00:00:34,468
+Vinted sagt auch, welche Faktoren am meisten zählen.
+Wir nehmen sie in dieser Reihenfolge.
+
+8
+00:00:34,468 --> 00:00:36,307
+Zuerst die Filter.
+
+9
+00:00:36,307 --> 00:00:39,588
+Dann beworbene Inhalte, dazu gehören neue Artikel.
+
+10
+00:00:39,588 --> 00:00:47,828
+Dann das, was Vinted Attraktivität nennt: wie neu
+der Artikel ist, wie viele Leute reagiert haben,
+Preis und Zustand.
+
+11
+00:00:47,828 --> 00:00:51,968
+Auch Personalisierung spielt mit, je nachdem, was
+ein Käufer vorher angesehen hat.
+
+12
+00:00:52,268 --> 00:00:57,908
+Die Reihenfolge zählt: Ein Problem im ersten Schritt
+gleichst du im dritten nicht aus.
+
+13
+00:00:57,908 --> 00:01:01,408
+Ein guter Preis hilft nicht, wenn der Artikel schon
+herausgefiltert ist.
+
+14
+00:01:01,799 --> 00:01:12,120
+Also zuerst die Filter. Filtert ein Käufer nach
+Kategorie, Marke, Größe oder Farbe, zeigt Vinted nur
+passende Artikel.
+
+15
+00:01:12,120 --> 00:01:18,125
+Vinted filtert auch selbst, etwa Artikel, die im
+Land des Käufers nicht verfügbar sind.
+
+16
+00:01:18,545 --> 00:01:20,944
+So geht das schief.
+
+17
+00:01:20,944 --> 00:01:25,265
+In unserer Lagerliste stand diese Jacke als
+Pullover.
+
+18
+00:01:25,265 --> 00:01:28,224
+Angenommen, wir hätten sie so auf Vinted
+eingestellt.
+
+19
+00:01:28,224 --> 00:01:35,665
+Ein Käufer, der Jacken öffnet und nach Marke und
+Größe L filtert, würde sie nie sehen.
+
+20
+00:01:35,665 --> 00:01:37,584
+Sie stünde nicht weiter unten.
+
+21
+00:01:37,584 --> 00:01:39,352
+Sie wäre gar nicht da.
+
+22
+00:01:39,691 --> 00:01:42,971
+Prüfe also bei jedem Artikel fünf Felder.
+
+23
+00:01:42,971 --> 00:01:46,331
+Die Kategorie, so genau wie Vinted es erlaubt.
+
+24
+00:01:46,331 --> 00:01:52,412
+Die Marke. Die Größe auf dem Etikett. Die
+Hauptfarbe. Und ein ehrlicher Zustand.
+
+25
+00:01:52,412 --> 00:01:58,221
+Ist eines falsch oder leer, kann der Artikel aus
+jeder Suche mit diesem Filter fallen.
+
+26
+00:01:59,141 --> 00:02:06,341
+Dann der Text. Vinted nutzt die Beschreibung, um zu
+beurteilen, wie gut ein Artikel zu einer Suche
+passt.
+
+27
+00:02:06,341 --> 00:02:10,502
+Der Titel wird nicht extra genannt, aber dafür gilt
+dasselbe.
+
+28
+00:02:10,502 --> 00:02:13,268
+Nutze die Wörter, die ein Käufer eintippen würde.
+
+29
+00:02:13,568 --> 00:02:18,967
+Ein Titel wie „tolle Jacke, kaum getragen“ nennt
+weder Marke noch Art noch Größe.
+
+30
+00:02:18,967 --> 00:02:20,568
+Vergleiche das mit diesem.
+
+31
+00:02:20,568 --> 00:02:29,948
+Polo Sport Ralph Lauren Fleecejacke, marineblau,
+Herren L. Leicht zu merken: Marke, Artikel, Farbe,
+Größe.
+
+32
+00:02:30,247 --> 00:02:34,448
+Beantworte in der Beschreibung die Fragen, die ein
+Käufer dir sonst schicken müsste.
+
+33
+00:02:34,448 --> 00:02:37,168
+Das Material, hier Polyester.
+
+34
+00:02:37,168 --> 00:02:46,959
+Und die Maße, denn Größen unterscheiden sich je nach
+Marke und Jahrzehnt. Diese Jacke: Ärmel 61
+Zentimeter, Schultern 57.
+
+35
+00:02:47,758 --> 00:02:49,479
+Fotos erfüllen zwei Aufgaben.
+
+36
+00:02:49,479 --> 00:02:54,199
+Vinted zählt sie zu den Artikeldaten, und Käufer
+entscheiden danach.
+
+37
+00:02:54,199 --> 00:03:03,614
+Ein vollständiger Satz zeigt den ganzen Artikel vor
+ruhigem Hintergrund, Markenetikett, Pflegeetikett,
+Details wie Reißverschluss und Taschen und jede
+Gebrauchsspur.
+
+38
+00:03:03,913 --> 00:03:06,753
+Gebrauchsspuren zu zeigen, fühlt sich vielleicht
+falsch an.
+
+39
+00:03:06,753 --> 00:03:10,114
+Bei dieser Jacke ist der Stoff an einem Ärmel
+verblasst.
+
+40
+00:03:10,114 --> 00:03:16,852
+Wer das auf den Fotos gesehen hat, ist beim
+Auspacken nicht überrascht. Und Überraschungen
+führen zu Rückgaben.
+
+41
+00:03:17,651 --> 00:03:22,812
+Bekommt ein Artikel fast keine Aufrufe, prüfe, ob er
+ausgeblendet wurde.
+
+42
+00:03:22,812 --> 00:03:25,852
+Vinted nennt mehrere Gründe, einen Artikel
+auszublenden.
+
+43
+00:03:25,852 --> 00:03:35,526
+Die falsche Kategorie. Schlechte Fotos. Eine Reihe
+fremder Markennamen. Zu viele Hashtags. Oder Werbung
+für einen anderen Marktplatz.
+
+44
+00:03:35,866 --> 00:03:39,546
+Vinted schickt dir dann eine Nachricht ins Postfach.
+
+45
+00:03:39,546 --> 00:03:42,586
+Behebe das Problem, und der Artikel wird wieder
+sichtbar.
+
+46
+00:03:42,586 --> 00:03:45,152
+Bei einem ausgeblendeten Artikel brauchst du keinen
+Einspruch.
+
+47
+00:03:45,953 --> 00:03:53,913
+Dann der Zeitpunkt. Neue Artikel zählen als
+beworbene Inhalte und bekommen beim Hochladen
+zusätzliche Sichtbarkeit.
+
+48
+00:03:53,913 --> 00:03:57,272
+Die Zeit seit dem Hochladen ist auch ein eigener
+Faktor.
+
+49
+00:03:57,272 --> 00:04:00,557
+Das erklärt, warum Aufrufe oft früh kommen und dann
+nachlassen.
+
+50
+00:04:00,978 --> 00:04:07,858
+Alles auf einmal hochzuladen verstärkt das nicht,
+denn auch die Häufigkeit zählt.
+
+51
+00:04:07,858 --> 00:04:13,858
+Lädst du viel in kurzer Zeit hoch, zeigt Vinted die
+Artikel in einem ausgewogenen Verhältnis.
+
+52
+00:04:13,858 --> 00:04:21,997
+Wir lesen das so: Zwanzig Artikel an einem Abend
+teilen sich die Aufmerksamkeit. Drei pro Tag bringen
+jeden Tag etwas Neues.
+
+53
+00:04:22,918 --> 00:04:28,677
+Damit zu einem beliebten Rat: den Artikel löschen
+und neu hochladen.
+
+54
+00:04:28,677 --> 00:04:34,517
+Die Regel von Vinted: Derselbe Artikel darf nicht
+doppelt online sein, Duplikate können entfernt
+werden.
+
+55
+00:04:34,517 --> 00:04:36,997
+Lass also nie zwei Kopien online.
+
+56
+00:04:36,997 --> 00:04:40,598
+Ob neues Hochladen hilft, sagt die Seite nicht.
+
+57
+00:04:40,598 --> 00:04:44,754
+Wenn du es tust, verbessere den Artikel vorher.
+Sonst wiederholst du das Ergebnis.
+
+58
+00:04:45,413 --> 00:04:48,293
+Den Preis um einen Cent zu ändern, ist ähnlich.
+
+59
+00:04:48,293 --> 00:04:55,254
+Die Seite nennt den Preis und die Zeit seit dem
+Hochladen. Dass eine Änderung die Uhr zurücksetzt,
+steht dort nicht.
+
+60
+00:04:55,254 --> 00:04:59,439
+Eine echte Preissenkung ist etwas anderes, denn der
+Preis selbst ist ein Faktor.
+
+61
+00:05:00,519 --> 00:05:03,720
+Ein Bump ist Sichtbarkeit, für die du bezahlst.
+
+62
+00:05:03,720 --> 00:05:10,360
+Er setzt einen Artikel im Feed und in der Suche
+höher: drei Tage, sieben Tage oder bis zum Verkauf.
+
+63
+00:05:10,360 --> 00:05:13,747
+Die Kosten hängen vom Artikel ab, also rechne vorher
+nach.
+
+64
+00:05:14,047 --> 00:05:18,887
+Ein Beispiel: Du hast eine Jacke für zwölf Euro
+gekauft und willst dreißig.
+
+65
+00:05:18,887 --> 00:05:23,206
+Ein Bump für zwei Euro lässt dir sechzehn. Das kann
+sich lohnen.
+
+66
+00:05:23,206 --> 00:05:27,047
+Aber nimm ein T-Shirt, für vier gekauft, für sechs
+verkauft.
+
+67
+00:05:27,047 --> 00:05:29,980
+Da kostet ein Bump für einen Euro die Hälfte des
+Gewinns.
+
+68
+00:05:30,781 --> 00:05:33,380
+Woher weißt du, welches Problem du hast?
+
+69
+00:05:33,380 --> 00:05:35,620
+Schau auf die Zahlen unter deinem Artikel.
+
+70
+00:05:35,620 --> 00:05:38,420
+Das ist unsere eigene Faustregel, nicht die von
+Vinted.
+
+71
+00:05:38,420 --> 00:05:43,060
+Wenige Aufrufe deuten auf Filter, Text oder einen
+ausgeblendeten Artikel.
+
+72
+00:05:43,060 --> 00:05:52,896
+Viele Aufrufe, wenige Favoriten: das erste Foto oder
+der Preis. Viele Favoriten ohne Verkauf heißt oft,
+dass Käufer auf einen besseren Preis warten.
+
+73
+00:05:53,815 --> 00:05:56,055
+Das Ganze hat eine Grenze.
+
+74
+00:05:56,055 --> 00:06:03,096
+Das Ranking entscheidet, wer deinen Artikel auf
+Vinted sieht. Wer nur auf eBay oder Marktplaats
+schaut, findet ihn nicht.
+
+75
+00:06:03,096 --> 00:06:08,995
+Du kannst ihn dort auch einstellen, solange du ihn
+nach dem Verkauf überall entfernst.
+
+76
+00:06:09,415 --> 00:06:12,055
+Für diesen letzten Schritt machen wir Software.
+
+77
+00:06:12,055 --> 00:06:16,136
+In Omnivaleur gibst du einen Artikel einmal ein und
+wählst die Marktplätze.
+
+78
+00:06:16,136 --> 00:06:19,096
+Wird er verkauft, gehen die anderen Angebote
+offline.
+
+79
+00:06:19,096 --> 00:06:21,694
+Der Link steht unten. Sieben Tage kostenlos testen.
+
+80
+00:06:22,613 --> 00:06:28,293
+Zusammengefasst: Nimm den Artikel, der am längsten
+online ist, und prüfe sechs Dinge.
+
+81
+00:06:28,293 --> 00:06:33,093
+Eins: Kategorie, Marke, Größe, Farbe und Zustand.
+
+82
+00:06:33,093 --> 00:06:36,454
+Zwei: ein Titel in den Worten des Käufers.
+
+83
+00:06:36,454 --> 00:06:39,413
+Drei: Material und Maße.
+
+84
+00:06:39,413 --> 00:06:42,613
+Vier: Fotos vom Etikett und von Gebrauchsspuren.
+
+85
+00:06:42,613 --> 00:06:44,934
+Fünf: ob er ausgeblendet wurde.
+
+86
+00:06:44,934 --> 00:06:47,541
+Und sechs: ein Preis, der dir noch Gewinn lässt.
+
+87
+00:06:47,961 --> 00:06:54,041
+Notiere heute die Aufrufe, ändere, was nötig ist,
+und vergleiche nach einer Woche.
+
+88
+00:06:54,041 --> 00:07:01,629
+Das sagt dir mehr als jeder allgemeine Rat, auch
+unserer. Die Vinted-Seiten sind in der Beschreibung
+verlinkt, damit du sie selbst lesen kannst.
+

@@ -1,0 +1,430 @@
+1
+00:00:00,470 --> 00:00:05,589
+Pourquoi une annonce Vinted est-elle vue, et une
+autre presque pas ?
+
+2
+00:00:05,589 --> 00:00:09,349
+Vinted y répond lui-même, sur une page de son centre
+d'aide.
+
+3
+00:00:09,349 --> 00:00:11,750
+Elle cite quinze paramètres.
+
+4
+00:00:11,750 --> 00:00:16,355
+Dans cette vidéo, on passe en revue les plus
+importants, et ce que vous pouvez y faire.
+
+5
+00:00:16,695 --> 00:00:23,175
+L'exemple est un vrai article de notre stock : une
+veste polaire Polo Sport bleu marine, homme, taille
+L.
+
+6
+00:00:23,175 --> 00:00:28,588
+À la fin, vous aurez une liste de six points pour
+toute annonce qui n'a pas de vues.
+
+7
+00:00:29,428 --> 00:00:34,468
+Vinted indique aussi quels facteurs pèsent le plus :
+suivons cet ordre.
+
+8
+00:00:34,468 --> 00:00:36,307
+D'abord, les filtres.
+
+9
+00:00:36,307 --> 00:00:39,588
+Puis les contenus mis en avant, dont les nouvelles
+annonces.
+
+10
+00:00:39,588 --> 00:00:47,828
+Puis ce que Vinted appelle l'attrait de l'article :
+sa récence, les interactions, le prix et l'état.
+
+11
+00:00:47,828 --> 00:00:51,968
+La personnalisation compte aussi, selon ce que
+l'acheteur a déjà consulté.
+
+12
+00:00:52,268 --> 00:00:57,908
+L'ordre compte : un problème à la première étape ne
+se rattrape pas à la troisième.
+
+13
+00:00:57,908 --> 00:01:01,408
+Un bon prix n'aide pas une annonce déjà écartée par
+les filtres.
+
+14
+00:01:01,799 --> 00:01:12,120
+Les filtres d'abord. Quand un acheteur filtre par
+catégorie, marque, taille ou couleur, Vinted ne
+montre que ce qui correspond.
+
+15
+00:01:12,120 --> 00:01:18,125
+Vinted applique aussi ses propres filtres, par
+exemple pour les articles indisponibles dans le pays
+de l'acheteur.
+
+16
+00:01:18,545 --> 00:01:20,944
+Voici comment ça peut mal tourner.
+
+17
+00:01:20,944 --> 00:01:25,265
+Dans notre propre stock, cette veste était classée
+comme pull.
+
+18
+00:01:25,265 --> 00:01:28,224
+Imaginons qu'on l'ait mise ainsi sur Vinted.
+
+19
+00:01:28,224 --> 00:01:35,665
+Un acheteur qui ouvre les vestes, puis filtre sur la
+marque et la taille L, ne la verrait jamais.
+
+20
+00:01:35,665 --> 00:01:37,584
+Elle ne serait pas plus bas dans la page.
+
+21
+00:01:37,584 --> 00:01:39,352
+Elle n'y serait pas du tout.
+
+22
+00:01:39,691 --> 00:01:42,971
+Pour chaque article, vérifiez donc cinq champs.
+
+23
+00:01:42,971 --> 00:01:46,331
+La catégorie, aussi précise que Vinted le permet.
+
+24
+00:01:46,331 --> 00:01:52,412
+La marque. La taille sur l'étiquette. La couleur
+principale. Et un état honnête.
+
+25
+00:01:52,412 --> 00:01:58,221
+Si l'un d'eux est faux ou vide, l'article peut
+disparaître de toute recherche utilisant ce filtre.
+
+26
+00:01:59,141 --> 00:02:06,341
+Ensuite, le texte. Vinted utilise la description
+pour juger si un article correspond à une recherche.
+
+27
+00:02:06,341 --> 00:02:10,502
+Le titre n'est pas mentionné à part, mais la même
+logique s'applique.
+
+28
+00:02:10,502 --> 00:02:13,268
+Utilisez les mots qu'un acheteur taperait.
+
+29
+00:02:13,568 --> 00:02:18,967
+Un titre comme « superbe veste, à peine portée » ne
+donne ni marque, ni type, ni taille.
+
+30
+00:02:18,967 --> 00:02:20,568
+Comparez avec celui-ci.
+
+31
+00:02:20,568 --> 00:02:29,948
+Veste polaire Polo Sport Ralph Lauren, bleu marine,
+homme L. Un ordre facile à retenir : marque,
+article, couleur, taille.
+
+32
+00:02:30,247 --> 00:02:34,448
+Dans la description, répondez aux questions que
+l'acheteur devrait sinon vous envoyer.
+
+33
+00:02:34,448 --> 00:02:37,168
+La matière, ici du polyester.
+
+34
+00:02:37,168 --> 00:02:46,959
+Et les mesures, car les tailles varient selon les
+marques et les décennies. Cette veste : manche 61
+centimètres, épaules 57.
+
+35
+00:02:47,758 --> 00:02:49,479
+Les photos ont deux rôles.
+
+36
+00:02:49,479 --> 00:02:54,199
+Vinted les compte parmi les données de l'article, et
+les acheteurs décident avec.
+
+37
+00:02:54,199 --> 00:03:03,614
+Une série complète montre l'article entier sur fond
+neutre, l'étiquette de marque, l'étiquette
+d'entretien, les détails comme la fermeture et les
+poches, et chaque trace d'usure.
+
+38
+00:03:03,913 --> 00:03:06,753
+Montrer l'usure peut sembler jouer contre vous.
+
+39
+00:03:06,753 --> 00:03:10,114
+Sur cette veste, le tissu a passé le long d'une
+manche.
+
+40
+00:03:10,114 --> 00:03:16,852
+Mais un acheteur qui l'a vu en photo ne sera pas
+surpris à la réception. Et ce sont les surprises qui
+provoquent les retours.
+
+41
+00:03:17,651 --> 00:03:22,812
+Si une annonce n'a presque aucune vue, vérifiez si
+elle a été masquée.
+
+42
+00:03:22,812 --> 00:03:25,852
+Vinted donne plusieurs raisons de masquer une
+annonce.
+
+43
+00:03:25,852 --> 00:03:35,526
+La mauvaise catégorie. Des photos de mauvaise
+qualité. Une série de marques sans rapport. Trop de
+hashtags. Ou la promotion d'une autre plateforme.
+
+44
+00:03:35,866 --> 00:03:39,546
+Dans ce cas, Vinted vous envoie un message dans
+votre boîte de réception.
+
+45
+00:03:39,546 --> 00:03:42,586
+Corrigez le problème, et l'annonce redevient
+visible.
+
+46
+00:03:42,586 --> 00:03:45,152
+Pour une annonce masquée, inutile de faire appel.
+
+47
+00:03:45,953 --> 00:03:53,913
+Ensuite, le moment. Les nouvelles annonces comptent
+comme contenu mis en avant : un article gagne en
+visibilité à sa mise en ligne.
+
+48
+00:03:53,913 --> 00:03:57,272
+Le temps écoulé depuis la mise en ligne est aussi un
+paramètre.
+
+49
+00:03:57,272 --> 00:04:00,557
+Cela explique pourquoi les vues arrivent souvent
+tôt, puis ralentissent.
+
+50
+00:04:00,978 --> 00:04:07,858
+Mais tout publier d'un coup ne multiplie pas
+l'effet, car la fréquence compte aussi.
+
+51
+00:04:07,858 --> 00:04:13,858
+Si vous publiez beaucoup en peu de temps, Vinted
+montre vos articles de façon proportionnée.
+
+52
+00:04:13,858 --> 00:04:21,997
+Notre lecture : vingt articles en une soirée se
+partagent l'attention. Trois par jour pendant une
+semaine, c'est du nouveau chaque jour.
+
+53
+00:04:22,918 --> 00:04:28,677
+Venons-en à un conseil répandu : supprimer l'annonce
+et la remettre en ligne.
+
+54
+00:04:28,677 --> 00:04:34,517
+La règle de Vinted : un même article ne peut pas
+être publié deux fois, et les doublons peuvent être
+supprimés.
+
+55
+00:04:34,517 --> 00:04:36,997
+Ne gardez donc jamais deux copies en ligne.
+
+56
+00:04:36,997 --> 00:04:40,598
+La page ne dit pas si republier aide.
+
+57
+00:04:40,598 --> 00:04:44,754
+Si vous le faites, corrigez d'abord l'annonce.
+Sinon, vous obtiendrez le même résultat.
+
+58
+00:04:45,413 --> 00:04:48,293
+Changer le prix d'un centime, c'est pareil.
+
+59
+00:04:48,293 --> 00:04:55,254
+La page mentionne le prix et le temps depuis la mise
+en ligne. Elle ne dit pas qu'une modification remet
+le compteur à zéro.
+
+60
+00:04:55,254 --> 00:04:59,439
+Une vraie baisse de prix est différente, car le prix
+est lui-même un facteur.
+
+61
+00:05:00,519 --> 00:05:03,720
+Un boost, c'est de la visibilité payante.
+
+62
+00:05:03,720 --> 00:05:10,360
+Il place un article plus haut dans le fil et la
+recherche : trois jours, sept jours, ou jusqu'à la
+vente.
+
+63
+00:05:10,360 --> 00:05:13,747
+Le coût dépend de l'article : faites le calcul avant
+de payer.
+
+64
+00:05:14,047 --> 00:05:18,887
+Par exemple, vous avez acheté une veste douze euros
+et vous en demandez trente.
+
+65
+00:05:18,887 --> 00:05:23,206
+Un boost à deux euros vous laisse seize euros. Cela
+peut valoir le coup.
+
+66
+00:05:23,206 --> 00:05:27,047
+Mais prenez un T-shirt acheté quatre euros et vendu
+six.
+
+67
+00:05:27,047 --> 00:05:29,980
+Là, un boost d'un euro prend la moitié du bénéfice.
+
+68
+00:05:30,781 --> 00:05:33,380
+Comment savoir lequel de ces points est votre
+problème ?
+
+69
+00:05:33,380 --> 00:05:35,620
+Regardez les chiffres sous votre annonce.
+
+70
+00:05:35,620 --> 00:05:38,420
+C'est notre propre règle, pas celle de Vinted.
+
+71
+00:05:38,420 --> 00:05:43,060
+Peu de vues : les filtres, le texte, ou une annonce
+masquée.
+
+72
+00:05:43,060 --> 00:05:52,896
+Beaucoup de vues mais peu de favoris : la première
+photo ou le prix. Beaucoup de favoris sans vente :
+les acheteurs attendent souvent un meilleur prix.
+
+73
+00:05:53,815 --> 00:05:56,055
+Tout cela a une limite.
+
+74
+00:05:56,055 --> 00:06:03,096
+Le classement décide qui voit votre article sur
+Vinted. Qui ne regarde que sur eBay ou Marktplaats
+ne le trouvera pas.
+
+75
+00:06:03,096 --> 00:06:08,995
+Vous pouvez aussi l'y publier, à condition de le
+retirer partout dès qu'il est vendu.
+
+76
+00:06:09,415 --> 00:06:12,055
+C'est pour cette dernière étape que nous créons un
+logiciel.
+
+77
+00:06:12,055 --> 00:06:16,136
+Dans Omnivaleur, vous saisissez un article une fois
+et choisissez les plateformes.
+
+78
+00:06:16,136 --> 00:06:19,096
+Quand il est vendu, les autres annonces sont
+retirées.
+
+79
+00:06:19,096 --> 00:06:21,694
+Le lien est ci-dessous, avec sept jours d'essai
+gratuit.
+
+80
+00:06:22,613 --> 00:06:28,293
+En résumé : prenez l'annonce en ligne depuis le plus
+longtemps et vérifiez six points.
+
+81
+00:06:28,293 --> 00:06:33,093
+Un : la catégorie, la marque, la taille, la couleur
+et l'état.
+
+82
+00:06:33,093 --> 00:06:36,454
+Deux : un titre avec les mots de l'acheteur.
+
+83
+00:06:36,454 --> 00:06:39,413
+Trois : la matière et les mesures.
+
+84
+00:06:39,413 --> 00:06:42,613
+Quatre : des photos de l'étiquette et de l'usure.
+
+85
+00:06:42,613 --> 00:06:44,934
+Cinq : si elle a été masquée.
+
+86
+00:06:44,934 --> 00:06:47,541
+Et six : un prix qui vous laisse encore un bénéfice.
+
+87
+00:06:47,961 --> 00:06:54,041
+Notez le nombre de vues aujourd'hui, changez ce
+qu'il faut, et comparez après une semaine.
+
+88
+00:06:54,041 --> 00:07:01,629
+Cela vous en dira plus que tout conseil général, y
+compris le nôtre. Les pages de Vinted sont en
+description, pour les lire vous-même.
+

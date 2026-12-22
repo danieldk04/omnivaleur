@@ -25,7 +25,7 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 ## Plaatsen (Daniel, 22-12-2026: "plaats ze allebei, optimaliseer voor SEO")
 - Elke video krijgt een eigen zoekwoord uit `seo_data.py volume` (gb en us). Zoekwoord vooraan in titel (max 60 tekens) en eerste zin van de beschrijving. Nooit twee video's op hetzelfde woord.
 - Hoofdstukken: eerste regel 0:00, minstens 3, elk minstens 10 seconden, met zoekwoorden in de namen. Drie hashtags onderaan. Categorie 27 (Education), geen Made for kids.
-- Links met `utm_source=youtube&utm_medium=video&utm_campaign=yt-<onderwerp>`, zodat aanmeldingen per video te tellen zijn.
+- Hoofdlink is `omnivaleur.com/v/<kort>`, in de tweede alinea: die telt de klik en geeft `utm_campaign=yt-<onderwerp>` mee. Links naar artikelen houden de lange vorm.
 - Upload: bestanden boven ongeveer 50 MB weigert onze Supabase-emmer. Gebruik Schedchie `create_upload_slot`, `curl -T` naar de link, `confirm_upload`, dan `schedule_post` als private met de thumbnail als `cover`.
   Daarna in Studio ondertitels (.srt), tags en eindscherm, en pas dan openbaar of ingepland. Chrome kan zelf hoogstens 10 MB uploaden.
 
@@ -45,6 +45,12 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 - Een ingeplande video verschijnt vanzelf op het tijdstip `openbaar`; tot dan toont het artikel de volgende in de rij. Verschuif je de datum in Studio, pas hem hier ook aan.
 - YouTube laadt pas na een klik (snelheid en cookies). De YouTube-ondertitels gaan uit, omdat ze al in beeld staan. Afspelen telt in GA4 als `artikel_video`.
 - Controleer eerst of het artikel hetzelfde zegt als de video. `relisting-vs-bumping-second-hand` beloofde dat opnieuw plaatsen de rangschikking reset; dat is op 22-12-2026 aangepast en daarna kreeg het artikel de video.
+
+### Talen en Shorts (22-12-2026)
+- Studio, Talen, Taal toevoegen: eerst titel en beschrijving, dan "Handmatige ondertiteling", Bestand uploaden, Met timing. Na Publiceren staat er "1 gepubliceerd".
+  De bestandskiezer opent een venster van de Mac: vang `HTMLInputElement.prototype.click` op en vul het invoerveld met `file_upload`.
+- Een kijker met een Nederlandse, Duitse of Franse YouTube ziet daarna vanzelf de vertaalde titel. Controleer dus de Engelse titel in Studio, niet op de pagina.
+- Shorts uit de lange video: `remotion/short.tsx` (`SH1`, `SH2`), zelfde stem en woordtijden. Bouwen in een eigen bundel: `BUNDEL=remotion-tmp/short-bundle`.
 
 ### Studio, wat eerder misging
 - Een geüploade .srt is eerst een concept: open Ondertiteling en klik op Klaar, anders ziet de kijker hem niet. Controle: de speler meldt dan een eigen `en`-spoor.
@@ -75,6 +81,7 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 - Ik kan de stem en de muziek niet beluisteren, alleen meten.
 
 ## Onderwerpen, op vraag (YouTube Data API en Search Console, 22-12-2026)
+Vervangen door de rij in `logboek.json` (kans, vertoningen, volume). De tabel blijft staan als bewijs.
 Vergelijk weergaven met abonnees: een klein kanaal met veel weergaven betekent dat het onderwerp trekt.
 
 | Volgorde | Onderwerp | Bewijs |

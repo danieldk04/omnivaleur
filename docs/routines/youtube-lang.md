@@ -12,13 +12,14 @@ Lees eerst [docs/youtube-longform.md](../youtube-longform.md): stijl, stem, bouw
 
 ## 1. Oogsten (elke run eerst)
 1. `python3.13 scripts/escaleren.py antwoorden`: staat er een antwoord op een `yt-akkoord-...`, voer dan eerst stap 6 uit voor die video.
-2. `python3.13 scripts/video/long/logboek.py meet` haalt weergaven en aanmeldingen op.
+2. `python3.13 scripts/video/long/logboek.py meet` haalt weergaven, kliks naar de site en aanmeldingen op.
 3. Kijktijd: Schedchie `get_account_analytics` (kanaal Omnivaleur, 28 dagen). Zet per lange video `avgViewPercentage` en `avgWatch` erin met
    `logboek.py cijfers <id> --kijk_pct .. --kijk_s ..`. YouTube loopt een paar dagen achter; ontbreekt het, laat het leeg en vul nooit een schatting in.
 4. Op vrijdag ook uit Studio (Chrome, eigen tabblad, daarna sluiten): klikpercentage, vertoningen en het deel dat na 30 seconden nog kijkt, van elke video
    die rond dag 7 of dag 28 zit. Bekijk bij de zwakste video waar de kijkers weglopen en welke zin daar staat.
 5. Lopende tests in Studio ("Testrapport bekijken"): is er een uitslag, zet hem in `tests` in `logboek.json`. Geen winnaar is ook een uitslag.
-6. `logboek.py advies` en schrijf op vrijdag één les bovenaan `docs/youtube-leerlog.md`: datum, cijfers, wat je anders doet, hoe zeker dat is.
+   Zet het deel na 30 seconden er altijd bij (`--pct30`): zonder dat cijfer krijgt "opening" nooit een winnaar.
+6. `logboek.py advies` (stijl telt op percentage bekeken, opening op wie er na 30 seconden nog is, lengte op bekeken seconden) en schrijf op vrijdag één les bovenaan `docs/youtube-leerlog.md`: datum, cijfers, wat je anders doet, hoe zeker dat is.
 
 ## 2. Kiezen
 `logboek.py volgende` geeft het onderwerp, de varianten, wat er getest wordt en de datum. Houd je eraan: er verandert één ding tegelijk, anders leer je niets.
@@ -27,12 +28,20 @@ Staan er minder dan 5 onderwerpen in de rij, vul dan aan: `seo_data.py volume ..
 positie 5 tot 20), en YouTube-suggesties. Per vier video's ongeveer twee vragen, één vergelijking en één handleiding, zolang de cijfers niets anders zeggen.
 Nooit twee video's op hetzelfde zoekwoord.
 
+**Eerst haalbaar, dan groot.** De volgorde komt uit `rang()` in `logboek.py`: kans op YouTube (`kansen.py`), vertoningen van ons artikel, dan pas Google-volume.
+Meet het gekozen onderwerp opnieuw als de meting ouder is dan 14 dagen: `python3.13 scripts/video/long/kansen.py "<zoekwoord>"` en zet `kans` in
+`logboek.json`. Hoogstens 5 zoekwoorden per run: de sleutel mag 100 keer per dag zoeken en de klachtenradar (15:15) gebruikt hem ook. Bij fout 429: zoekpagina's in
+Chrome openen en `--lijst` gebruiken (uitleg bovenin het script). Een kans onder 45 sla je over, behalve bij een handleiding.
+Elke vierde video is vanzelf een vergelijking of handleiding.
+
 ## 3. Maken
 - Kijk eerst naar de drie best bekeken video's op dat zoekwoord: wat beantwoorden ze, wat ontbreekt. Neem de vraag over, nooit de woorden.
 - Elke bewering heeft een bron die je vandaag opende (bij voorkeur de hulppagina van het platform), in de beschrijving. Prijzen van concurrenten op de dag zelf
   nakijken; in een vergelijking zeg je dat wij Omnivaleur maken en noem je ook wanneer de ander beter past.
 - Script volgens het recept. Antwoord op de zoekvraag binnen 30 seconden. Zoekwoord in de eerste gesproken zin.
 - Nieuw verhaal, nieuwe beelden, nieuwe hoofdpersoon per video. Hergebruik bouwstenen (`kit2.tsx`), niet hele scènes.
+- Titelvormen die bij kleine kanalen ver boven hun abonnees uitkwamen: een getal met uitkomst, beginnersgids met jaartal, "wat ik eerder had willen weten", fouten en
+  waarschuwingen. Neem de vorm, nooit de woorden, en verzin nooit een eigen resultaat ("I sold 45 items") dat er niet is.
 - Drie thumbnails: één groot gezicht (stock of getekend), het platform leesbaar, hooguit vijf woorden. Bekijk ze op telefoonformaat naast de concurrenten.
 
 ## 4. Poort (alles ja, anders repareren)
@@ -43,9 +52,16 @@ Nooit twee video's op hetzelfde zoekwoord.
 
 ## 5. Klaarzetten
 1. Upload via Schedchie (`create_upload_slot`, `curl -T`, `confirm_upload`, `schedule_post` met thumbnail als `cover`) op kanaal Omnivaleur, als `unlisted`.
-2. Studio: ondertitels (.srt, daarna op Klaar), tags, eindscherm met een vaste video, hoofdstukken, hashtags, `utm_campaign=yt-<onderwerp>` (hooguit 40 tekens).
-3. Zet de video in `logboek.json` (`routine: true`, `akkoord: false`, `varianten`, `openbaar` = de datum van `logboek.py volgende`).
-4. **Moet Daniel goedkeuren:** `python3.13 scripts/escaleren.py melden --bron omnivaleur-youtube-lang --sleutel yt-akkoord-<video-id> --urgentie vandaag
+2. Studio: ondertitels (.srt, daarna op Klaar), tags, eindscherm met een vaste video, hoofdstukken, hashtags.
+   Tweede alinea van de beschrijving is de link `https://omnivaleur.com/v/<kort>`. Voeg `kort` en `campagne` (`yt-<onderwerp>`, hooguit 40 tekens) eerst toe in
+   `backend/content/artikel_video.py` en controleer dat de link live doorstuurt. Bij een vergelijking of handleiding wijst `naar` naar die pagina.
+3. **Nederlands, Duits en Frans** (Studio, Talen): ondertitels, titel (max 60 tekens) en beschrijving. Vertaal zelf, in hele zinnen, in een `.vertaling.tsv`;
+   `vertaal_srt.py` zet de tijden erbij en stopt als er een regel mist. De titel vooraan het zoekwoord in die taal. Zeg in de beschrijving dat de stem Engels is.
+4. **Twee Shorts** uit de sterkste stukken: elk te begrijpen zonder de video, 20 tot 35 seconden, opnieuw opgebouwd in 1080x1920 (`remotion/short.tsx`), nooit een
+   uitsnede van het liggende beeld. Upload als `private`, koppel in Studio bij "Gerelateerde video" de lange video, plan daarna in om 12:00 op dag 2 en dag 6 na de
+   lange video (16:00 is van de dagelijkse Shorts). De Shorts gaan alleen online als de lange video openbaar is.
+5. Zet de video in `logboek.json` (`routine: true`, `akkoord: false`, `varianten`, `openbaar` = de datum van `logboek.py volgende`).
+6. **Moet Daniel goedkeuren:** `python3.13 scripts/escaleren.py melden --bron omnivaleur-youtube-lang --sleutel yt-akkoord-<video-id> --urgentie vandaag
    --tekst "Nieuwe video: <titel>, <link>. Gepland <dag> 18:00." --vraag "Akkoord, of wat moet anders?"`. Zonder antwoord gaat hij niet online.
    Verloopt de datum, kies dan de volgende vrije plek. Vraag niet opnieuw. **Niet meer nodig:** ga meteen door met stap 6.
 
@@ -60,6 +76,8 @@ Nooit twee video's op hetzelfde zoekwoord.
 ## 7. Testen na het plaatsen
 - Dag 0 of 1 na openbaar: Studio, Experimenten, A/B-test, "Alleen thumbnail", met de drie thumbnails. Uitslag binnen twee weken.
 - Daarna pas "Alleen titel", met twee titels waarin het zoekwoord vooraan staat. Nooit titel en thumbnail tegelijk, want dan weet je niet wat hielp.
+- Zodra hij openbaar is: een reactie van het kanaal met een echte vraag aan de kijker en de link naar het artikel, en die vastzetten. Beloof niet dat iemand antwoord krijgt.
+- Na 6 routinevideo's: haalt de mediaan de vorige zes niet, of lukt de poort steeds nipt, stel Daniel dan voor om naar twee per week te gaan.
 - Indexering aanvragen in Search Console voor de artikelen die een video kregen (hoogstens 10 per dag, samen met de SEO-ronde).
 - Dezelfde les uit drie tests of meer: schrijf hem als regel in `docs/youtube-longform.md`. Eén uitslag is een aanwijzing.
 
@@ -67,3 +85,10 @@ Nooit twee video's op hetzelfde zoekwoord.
 Commit alleen eigen bestanden bij naam en push naar main. Verander je iets groots, zet het in `docs/team-notes.md`. Rapport in de vier blokjes, op vrijdag met de cijfers van de week.
 Limieten: de gratis Gemini-stem heeft een daglimiet (neem de lite-versie), het ElevenLabs-tegoed is van de socialroutines. Is de stem op, bouw alles af en maak de stem de volgende run.
 Kom je niet verder (login verlopen, upload geweigerd): `escaleren.py melden` met een vaste sleutel. Botcontroles nooit omzeilen.
+
+## Waarom deze keuzes (bron erbij, zodat we geen fabels volgen)
+- YouTube zoekt op relevantie (titel, tags, beschrijving, wat er in de video zit), kijktijd bij die zoekvraag en kwaliteit: support.google.com/youtube/answer/16090438.
+- Reacties hangen in 1,3 miljoen zoekresultaten sterk samen met een hoge plek (samenhang, geen bewijs van oorzaak): backlinko.com/how-to-rank-youtube-videos.
+- Vertaalde titels en beschrijvingen maken een video vindbaar in die taal: support.google.com/youtube/answer/13338784. Het cijfer van 25% kijktijd daar gaat over nagesynchroniseerd geluid.
+- Gerelateerde video bij een Short: advies van YouTube zelf (blog.youtube, 14-07-2026), zonder cijfer voor kleine kanalen. Meet het dus zelf in Studio.
+- Voor alle andere "wegingsfactoren" uit SEO-blogs is geen bron te vinden: niet op bouwen.

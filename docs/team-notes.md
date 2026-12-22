@@ -21907,3 +21907,8 @@ Daniel: het beheerdashboard moet "de all-in-one place" zijn waarin hij ziet wat 
 
 ## 22-12-2026: vaste routine voor lange YouTube-video's (opdracht Daniel)
 Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat het systeem steeds leert, ondersteunend aan de blogs, geplaatst via Schedchie en geoptimaliseerd voor SEO. Zijn keuzes: hij keurt de eerste 6 video's goed (via Telegram), daarna plaatst Claude zelf; alles Engels; vragen van verkopers, vergelijkingen en handleidingen; winnaar op kijktijd, dan aanmeldingen. Taak `omnivaleur-youtube-lang` (ma, wo, vr 17:30), opdracht in `docs/routines/youtube-lang.md`. Zijn eigen gezicht komt niet in thumbnails.
+
+## 22-12-2026: videoroutine aangescherpt op bewijs (Daniel: "verwerk ze tot het meest optimale (bewezen)")
+- Onderwerpen op haalbaarheid voor een klein kanaal, daarna pas op zoekvolume (`kansen.py`, `rang()`). Eerlijker meten: opening op 30 seconden, lengte op seconden, stijl op percentage. Kliks tellen via `omnivaleur.com/v/<kort>`.
+- Elke lange video krijgt ondertitels, titel en beschrijving in NL, DE en FR (stem blijft Engels), een vastgezette reactie en twee eigen Shorts met een koppeling naar de lange video. Video A en B zijn hierop al bijgewerkt.
+- Tegen Daniel gezegd dat succes niet te garanderen is. Na 6 video's beslissen of drie per week de kwaliteit aankan.
