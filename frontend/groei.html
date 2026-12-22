@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Groei — Omnivaleur</title>
-<link rel="stylesheet" href="/assets/groei.css?v=5">
+<link rel="stylesheet" href="/assets/groei.css?v=6">
 </head>
 <body>
 <form id="inlog">
@@ -119,11 +119,34 @@ function toonOntwikkeling() {
   const streep = [...new Set(binnen.map((w) => w.i))].map((i) => `<line x1="${x(i)}" x2="${x(i)}" y1="0" y2="100" stroke="var(--warn)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`).join('');
   el('o-grafiek').innerHTML = waarden.length < 2 ? '<div class="leeg">Nog te weinig weken met cijfers.</div>'
     : `<div class="o-as"><span>hoogste ${nl(max, Number.isInteger(max) ? 0 : 1)}</span><span>laatste volle week ${nl(reeks[reeks.length - 1], 1).replace(/,0$/, '')}</span></div>
-      <div class="o-vlak"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="${O_NAMEN[O_KEUZE]} per week">${streep}<polyline points="${punten.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>
+      <div class="o-vlak"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="${O_NAMEN[O_KEUZE]} per week">${streep}<polyline points="${punten.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><i class="o-lijn" hidden></i><i class="o-punt" hidden></i><div class="o-tip" hidden></div></div>
       <div class="o-as"><span>${weken[0].split('-').reverse().slice(0, 2).join('-')}</span><span>${weken[weken.length - 1].split('-').reverse().slice(0, 2).join('-')}</span></div>
       <div class="o-lijst">${binnen.map((w) => `<div><span class="chip let">${w.datum.split('-').reverse().slice(0, 2).join('-')}</span> ${veilig(w.titel)}</div>`).join('') || '<div class="muted">Geen wijzigingen in deze periode.</div>'}</div>
       <p class="muted">Een streepje laat zien wanneer, niet dat het daardoor kwam. Bewijs komt uit de A/B-tests.</p>`;
 }
+// Muis of vinger op de grafiek: de week en de waarde van het dichtstbijzijnde punt.
+function oTip(e) {
+  const vlak = e.target.closest('.o-vlak'); if (!vlak) return oTipWeg();
+  const reeks = D.reeksen[O_KEUZE].slice(0, -1), weken = D.weken.slice(0, -1), r = vlak.getBoundingClientRect();
+  const muis = (e.clientX - r.left) / r.width * (weken.length - 1);
+  let i = -1;
+  reeks.forEach((v, k) => { if (v != null && (i < 0 || Math.abs(k - muis) < Math.abs(i - muis))) i = k; });
+  if (i < 0) return;
+  const max = Math.max(...reeks.filter((v) => v != null), 0), min = Math.min(...reeks.filter((v) => v != null), 0);
+  const links = i / Math.max(1, weken.length - 1) * 100, boven = 96 - (reeks[i] - min) / (max - min || 1) * 92;
+  const waarde = ['winst', 'mrr'].includes(O_KEUZE) ? euro(reeks[i]) : O_KEUZE.endsWith('_pct') ? nl(reeks[i], 1) + '%' : nl(reeks[i]);
+  const hier = WIJZIGINGEN.filter((w) => w.datum >= weken[i] && w.datum < D.weken[i + 1]);
+  const [lijn, punt, tip] = ['.o-lijn', '.o-punt', '.o-tip'].map((s) => vlak.querySelector(s));
+  lijn.style.left = punt.style.left = links + '%'; punt.style.top = boven + '%';
+  tip.innerHTML = `<b>${waarde}</b><br>week van ${weken[i].split('-').reverse().join('-')}${hier.map((w) => `<br><span class="muted">${veilig(w.titel)}</span>`).join('')}`;
+  lijn.hidden = punt.hidden = tip.hidden = false;
+  // aan de rechterhelft klapt het kaartje naar links, zodat het binnen beeld blijft
+  tip.style.left = links > 50 ? '' : `calc(${links}% + 10px)`; tip.style.right = links > 50 ? `calc(${100 - links}% + 10px)` : '';
+}
+const oTipWeg = () => document.querySelectorAll('.o-lijn, .o-punt, .o-tip').forEach((x) => { x.hidden = true; });
+el('o-grafiek').onpointermove = el('o-grafiek').onpointerdown = oTip;
+el('o-grafiek').onpointerleave = (e) => { if (e.pointerType === 'mouse') oTipWeg(); };
+
 el('o-keuze').onclick = (e) => { const b = e.target.closest('[data-o]'); if (b) { O_KEUZE = b.dataset.o; toonOntwikkeling(); } };
 
 function toonBehoud(d) {
