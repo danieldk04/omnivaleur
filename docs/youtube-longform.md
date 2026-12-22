@@ -46,6 +46,8 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 - YouTube laadt pas na een klik (snelheid en cookies). De YouTube-ondertitels gaan uit, omdat ze al in beeld staan. Afspelen telt in GA4 als `artikel_video`.
 - Controleer eerst of het artikel hetzelfde zegt als de video. `relisting-vs-bumping-second-hand` beloofde dat opnieuw plaatsen de rangschikking reset; dat is op 22-12-2026 aangepast en daarna kreeg het artikel de video.
 
+- De klikteller telt alleen een echte paginaklik. Linkcontroles tellen niet, en ook niet wie het dashboard al eens opende (de service worker verandert het verzoek): je eigen Chrome telt dus niet mee, test in een schone browser.
+
 ### Talen en Shorts (22-12-2026)
 - Studio, Talen, Taal toevoegen: eerst titel en beschrijving, dan "Handmatige ondertiteling", Bestand uploaden, Met timing. Na Publiceren staat er "1 gepubliceerd".
   De bestandskiezer opent een venster van de Mac: vang `HTMLInputElement.prototype.click` op en vul het invoerveld met `file_upload`.
