@@ -1,0 +1,190 @@
+{
+ "title": "How the Vinted Algorithm Works",
+ "voice": "Sadaltager",
+ "style": "Read this as the narrator of a calm, well-researched explainer video for adults who sell second-hand clothes. Sound like an experienced teacher who knows the subject: warm, measured, matter-of-fact, clear articulation, natural pauses, falling intonation at the end of statements. No hype, no suspense, no salesman tone.",
+ "take": [
+  [
+   "intro1",
+   "order2"
+  ],
+  [
+   "filter1",
+   "title1"
+  ],
+  [
+   "title2",
+   "photo2"
+  ],
+  [
+   "hidden1",
+   "time2"
+  ],
+  [
+   "relist1",
+   "bump2"
+  ],
+  [
+   "measure1",
+   "more2"
+  ],
+  [
+   "recap1",
+   "recap2"
+  ]
+ ],
+ "source": "https://www.vinted.co.uk/help/409 (gelezen 22-12-2026), help/62, help/340, help/375, help/35",
+ "lines": [
+  [
+   "intro1",
+   "Vinted publishes a page in its help centre that explains how listings are ranked and recommended. It names fifteen parameters. In this video, we go through the ones that matter most, and what you can do about each of them."
+  ],
+  [
+   "intro2",
+   "The example is a real item from our own stock: a navy Polo Sport fleece jacket, men's large. By the end, you'll have a checklist of six points that you can use on any listing that isn't getting views."
+  ],
+  [
+   "order1",
+   "Vinted also says which factors weigh the most, so let's take them in that order. First come the filters. Then promoted content, which includes new listings. Then what Vinted calls item attractiveness: how recent the item is, how many people have interacted with it, the price, and the condition. Personalisation, based on what a buyer has looked at before, also plays a part."
+  ],
+  [
+   "order2",
+   "The order matters, because you can't make up for a problem at the first step with effort at the third. A good price doesn't help a listing that has already been filtered out."
+  ],
+  [
+   "filter1",
+   "So, filters first. When a buyer filters on category, brand, size or colour, Vinted only shows the items that match. It also applies filters of its own, for example to leave out items that aren't available in the buyer's country."
+  ],
+  [
+   "filter2",
+   "Here is how that goes wrong. In our own stock list, this jacket was filed as a jumper. Suppose we had listed it that way on Vinted. A buyer who opens jackets, and then filters on the brand and size large, would never see it. It wouldn't be lower on the page. It wouldn't be on the page."
+  ],
+  [
+   "filter3",
+   "So for every item, check five fields. The category, as specific as Vinted allows. The brand. The size on the label. The main colour. And an honest condition. If one of them is wrong or empty, the item can drop out of every search that uses that filter."
+  ],
+  [
+   "title1",
+   "Then the text. Vinted uses the item description to judge how relevant an item is to a search. The page doesn't mention the title separately, but the same logic applies. Use the words that a buyer would type."
+  ],
+  [
+   "title2",
+   "A title like, great jacket, barely worn, has no brand, no type and no size in it. Compare that with this one. Polo Sport Ralph Lauren fleece jacket, navy, men's large. An order that is easy to remember is brand, item, colour, size."
+  ],
+  [
+   "title3",
+   "In the description, answer the questions that a buyer would otherwise have to send you. The material, which is polyester here. And the measurements, because sizes differ between brands and between decades. This jacket measures sixty-one centimetres along the sleeve, and fifty-seven across the shoulders."
+  ],
+  [
+   "photo1",
+   "Photos do two jobs. Vinted counts them as part of the item's data, and buyers use them to decide. A complete set shows the whole item on a plain background, the brand label, the care label, details such as the zip and the pockets, and every sign of wear."
+  ],
+  [
+   "photo2",
+   "Showing wear can feel like working against yourself. On this jacket, the fabric has faded along one sleeve. But a buyer who has already seen that in the photos won't be surprised when the parcel arrives. And surprises are what lead to returns."
+  ],
+  [
+   "hidden1",
+   "If a listing gets almost no views at all, check whether it has been hidden. Vinted gives several reasons for hiding a listing. The wrong category. Poor quality photos. A row of unrelated brand names. Too many hashtags. Or a description that promotes another marketplace."
+  ],
+  [
+   "hidden2",
+   "When that happens, Vinted sends you a message in your inbox. Correct the problem, and the listing becomes visible again. For a hidden listing, you don't need to appeal."
+  ],
+  [
+   "time1",
+   "Next, timing. New listings count as promoted content, so an item gets extra visibility when you upload it. The time since upload is also a parameter of its own. That explains why views often come early, and then slow down."
+  ],
+  [
+   "time2",
+   "But uploading everything at once doesn't multiply that effect, because listing frequency is on the list as well. If you upload many items in a short period, Vinted shows them to buyers in a proportionate way. Our reading is that twenty items on one evening have to share the attention. Three a day, for a week, gives you something new to show every day."
+  ],
+  [
+   "relist1",
+   "That brings us to a popular piece of advice: delete the listing, and upload it again. Vinted's rule is that the same item can't be listed twice, and that duplicates can be removed. So never keep two copies online. Whether relisting helps, the page doesn't say. If you do it, correct the listing first. Otherwise you repeat the same result."
+  ],
+  [
+   "relist2",
+   "Changing the price by one cent is similar. The page mentions the price, and it mentions the time since upload. It doesn't say that an edit resets the clock. A real price reduction is different, because the price itself is one of the factors."
+  ],
+  [
+   "bump1",
+   "A bump is visibility that you pay for. It places one item higher in the feed and in search, for three days, seven days, or until it sells. The cost depends on the item, so work it out before you pay."
+  ],
+  [
+   "bump2",
+   "As an example, say you bought a jacket for twelve euros, and you're asking thirty. A bump of two euros leaves you with sixteen. That can be worth it. But take a T-shirt, bought for four and sold for six. There, a bump of one euro takes half of your profit."
+  ],
+  [
+   "measure1",
+   "How do you know which of these is your problem? Look at the numbers under your listing. This is our own rule of thumb, not Vinted's. Few views points to the filters, the text, or a hidden listing. Many views but few favourites points to the first photo, or the price. And many favourites without a sale often means that buyers are waiting for a better price."
+  ],
+  [
+   "more1",
+   "There is one limit to all of this. Ranking decides who sees your item among the people who use Vinted. Someone who only looks on eBay or Marktplaats won't come across it. You can list the same item there too, as long as you take it down everywhere as soon as it sells."
+  ],
+  [
+   "more2",
+   "That last step is what we make software for. In Omnivaleur, you enter an item once and choose the marketplaces. When it sells, the other listings are taken down. The link is below, and you can try it free for seven days."
+  ],
+  [
+   "recap1",
+   "To summarise. Take the listing that has been online the longest, and check six things. One, the category, brand, size, colour and condition. Two, a title in the buyer's words. Three, the material and the measurements. Four, photos of the label and the wear. Five, whether it has been hidden. And six, a price that still leaves you a profit."
+  ],
+  [
+   "recap2",
+   "Write down the number of views today, change what needs changing, and compare it again after a week. That tells you more than any general advice, including ours. The Vinted pages we used are linked in the description, so you can read them yourself."
+  ]
+ ],
+ "geluid": [],
+ "youtube": {
+  "titel": "How the Vinted Algorithm Works (From Vinted's Own Help Page)",
+  "alternatieven": [
+   "Why Your Vinted Listings Get No Views (Vinted Explains It)",
+   "I Read Vinted's 15 Ranking Rules So You Don't Have To"
+  ],
+  "beschrijving": "Vinted explains in its own help centre how listings are ranked and recommended: fifteen parameters, and which ones matter most. This video turns that page into six things you can check on your slowest listing.\n\nSources (read 22 December 2026)\nHow Vinted recommends and ranks: https://www.vinted.co.uk/help/409\nWhy a listing gets hidden: https://www.vinted.co.uk/help/62\nWhat a Bump does: https://www.vinted.co.uk/help/340\nUploading and duplicates: https://www.vinted.co.uk/help/375\n\nOmnivaleur, list once and sell on several marketplaces (7 days free): https://omnivaleur.com\n\nNot affiliated with Vinted. Amounts and view counts in the video are examples. Where we give our own reading of the page, we say so.",
+  "tags": "vinted algorithm, how to sell on vinted, vinted tips for sellers, vinted no views, sell faster on vinted, vinted bump, vinted relist, vinted reselling",
+  "hoofdstukken": [
+   [
+    "hook1",
+    "Eleven views in two weeks"
+   ],
+   [
+    "doors1",
+    "The three doors"
+   ],
+   [
+    "filter1",
+    "Door one: filters"
+   ],
+   [
+    "words1",
+    "Titles and descriptions that match"
+   ],
+   [
+    "hidden1",
+    "Is your listing hidden?"
+   ],
+   [
+    "time1",
+    "When and how often to upload"
+   ],
+   [
+    "myth1",
+    "Delete and relist, price edits"
+   ],
+   [
+    "bump1",
+    "Is a bump worth it?"
+   ],
+   [
+    "more1",
+    "Buyers who aren't on Vinted"
+   ],
+   [
+    "recap1",
+    "The checklist"
+   ]
+  ]
+ }
+}

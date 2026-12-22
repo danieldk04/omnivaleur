@@ -3,6 +3,13 @@
 Opdracht Daniel: uitlegvideo's van een paar minuten of langer, 1920x1080, Engels, met voice-over en zonder gezicht. Echte beelden, veel beweging,
 geen AI-slop, onderwerpen op basis van zoekdata. Proef 1: `vinted-algorithm` (5:37). Nog niet geplaatst en nog niet door Daniel beoordeeld.
 
+## Oordeel van Daniel op proef 1 (22-12-2026): dit gaat voor op de stijl hieronder
+- Goed begin, maar: altijd ondertitels in beeld, informatiever, en beeld en stem minder AI-achtig, liefst met echte beelden (hoeft geen eigen materiaal te zijn).
+- De stem legt rustig uit met gezag, zonder spanning; spanning hoort bij de shorts. Gekozen stem: Gemini `Sadaltager` (`gemini-3.8-flash-tts`, gratis sleutel).
+- Nieuw script: `vinted-algorithm-v2.json`. Drie stijlproeven in `remotion/proef.tsx` (gefilmd, echte productfoto's, animatie). Bouw de volledige video pas na zijn keuze.
+- Deze stem leest de regieaanwijzing hardop voor: zoek met de spraakherkenning waar de echte tekst begint en knip alles ervoor weg.
+- Stockclips: Mixkit, 720p (1080p geeft 403). Dozen in Daniels eigen filmpjes tonen verzendlabels: niet gebruiken zonder die weg te snijden.
+
 ## Stijl
 - De huisstijl van omnivaleur.com: kobalt, mint, inkt, papier, letter Clash Grotesk. Geen poppetjes en geen gegenereerde beelden. Een spijkerjas is de hoofdpersoon van begin tot eind.
 - Elke scène is een pure functie van de tijd. Beelden starten op het gesproken woord: `at('alinea', 'woord')`. Een andere stem of tekst vraagt dus geen handwerk aan de timing.
