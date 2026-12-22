@@ -1,5 +1,29 @@
 # Trendonderzoek per run (nieuwste bovenaan)
 
+## 22-12-2026 (later), EN: Instagram in Daniels Chrome (ingelogd), zoeken op "reseller animation" en "storytime animation"
+Cijfers komen uit de postpagina's (likes/reacties; weergaven zijn niet te zien). Alleen de vorm wordt overgenomen.
+**Wat viraal gaat (storytime animation):**
+| Account | Vorm | Likes / reacties | Wat het doet |
+|---|---|---|---|
+| Ricks Clips | 2D, "Why cashiers keep winning the lottery" | 377K / 818 | nieuwsgierigheidsvraag "Why X keep Y", eenvoudige platte tekening, grote ondertitel |
+| oddhourtales | "Night 1 of 7. Rule 2: never answer the radio after 3 AM" | 216K / 1.403 | REGELS-horror, serie met dagnummer, eindigt op cliffhanger |
+| Stick Motion | "What would you do?" stickfiguur-dilemma | 196K / 6.282 | vraag onderaan zet reacties in gang (6K reacties) |
+| Stickfall | "A year in a coma, $10,000 in the bank, now a taxi costs one cent" | 134K / 249 | WAT-ALS-premisse in de eerste zin, stickfiguren |
+| you.have.72hours | onbekend nummer stuurt regels, "every rule has been right so far" | 34K / 3.551 | REGELS-serie, veel reacties |
+| What If? | "Comment CLIPS and I'll DM you the free guide" | 15 tot 18K | reageren-met-een-woord als CTA (DM-funnel) |
+| Stick Motion | "Everyone in the city just got the same text. Except you." | 23K / 419 | intrigerende premisse, groot decor |
+Beeld: veel 2D (stickfiguren, platte tekeningen met dikke contouren), plus 3D-mensensimulaties en dominoes; ondertitels groot en wit/geel; één verteller.
+**Reselling/crosslist-niche (reseller animation):**
+- **supply.mp4**: Pixar-achtige 3D-mensen (AI-video), 28,3K likes, 1.397 reacties, CTA "comment hoodie for access" (ManyChat-funnel). Is AI-beeld: Daniel keurde AI-beelden af (17-12); alleen de vorm (reactie-woord, 3D-mensen in luxe winkel) is bruikbaar.
+- **salelinx** (crosslister, directe concurrent): "Sold the same hoodie twice. Again. List once to Depop, Vinted & eBay" 1.1K likes; "How do resellers make it to the top? They stop doing it all by hand" 71 likes. Zelfde pijnpunt als wij, dus de vorm is bewezen.
+- **Strange Shifts**: afleveringen "Ep. 32 | Clearance Moves" 3,1K likes. Reeks met nummers.
+- **Niko**: "He offered $85. Then showed up with $40." 535 likes, 2D, getal-in-de-hook.
+- **Dayscent** (app, merk): "My last $40 went on a $300 cologne. It's fake, and she wants to pay me $180 for it. SELL or TELL?" platte 2D, dilemma-vraag als slot, app pas onderaan.
+- **Jeremy Tips**: "Is this still available?" / "$20?" 22 likes: simpel, maar de vraag is wat wij ook deden.
+- Haxfunded (trading-merk): Santa-pakken als metafoor, tweedelig scherm met data.
+**Patronen om te kopiëren:** (1) premisse met getal of regel in zin 1; (2) REGELS-serie met dagnummer ("Night 1 of 7"); (3) "What would you do?" of "SELL or TELL?" dilemma met vraag als laatste beeld; (4) "Why X keep Y" uitleg; (5) reactie-woord als CTA; (6) reeks met aflevering; (7) 2D stickfiguren/platte tekening is net zo viraal als 3D en veel sneller te maken; (8) merken (Dayscent, SaleLinx) zetten het product pas in de laatste seconden.
+Niet gemeten: lengte en tempo van deze video's (niet gedownload). TikTok niet bekeken in deze ronde.
+
 ## 22-12-2026, EN (geplande run, week 53)
 Alleen Google- en YouTube-suggesties bekeken (vinted seller: fees, scams, "sent wrong item", "cancelled order"; ebay reseller: storage, day in the life; thrift flip). TikTok en Instagram niet bekeken in deze run. Backtest te dun (9 voorspelde video's, nodig 12): verdeeld over niveaus, geen conclusie.
 Hooks: "Is this still available?" (vraag die elke verkoper kent), verkeerd geadresseerd pakket, cadeau doorverkopen (Boxing Day), nieuwjaarsfeest met stockroom, kat in de kerstdozen. Overgeslagen: scams/oplichting (maakt kopers bang).
