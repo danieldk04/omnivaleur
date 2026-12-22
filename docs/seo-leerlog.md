@@ -105,3 +105,4 @@ Indexering aangevraagd op 20-12 voor 8 van de 9 testpagina's. how-many-listings-
 - `relisting-vs-bumping-second-hand` en `how-to-get-more-views-on-vinted` (EN en NL): alles over reset, shadowbans, spamfilters en vaste Vinted-prijzen vervangen door wat Vinted zelf schrijft, met links; eigen advies staat als eigen advies. Titels en omschrijvingen gelijk. Niet wijzigen voor 16-02-2027.
 - De gids over de beste plaatstijd (EN en NL) van 19-12 was op 21-12 om 07:00 overschreven door de wekelijkse AI-ronde. Teruggezet; die ronde slaat nu pagina's uit het SEO-logboek en alles jonger dan 56 dagen over. De meting van 2026-12-19-herschrijven mist voor deze gids dus 21 en 22 december.
 - Oude versies en script: docs/bijlagen-buiten-git/artikelen-22-12/.
+- Indexering aangevraagd op 22-12 voor alle zes de pagina's. Search Console toonde voor de overschreven gids 52% minder vertoningen dan normaal.
