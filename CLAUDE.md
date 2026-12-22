@@ -91,6 +91,8 @@ zelf te vinden: skill `interview-daniel` in `.claude/skills/`.
 
 - Social video's (sinds 10-11-2026): elke dinsdag 09:30 taak `omnivaleur-social-videos`, 3 tot 4 geanimeerde video's in renno-stijl voor Daniel om te plaatsen, met meting van vorige week; opdracht in `docs/routines/social-videos.md`, leerlog `docs/social-video-leerlog.md`, recept `docs/video-recept.md`.
 
+- Lange YouTube-video's (sinds 22-12-2026): ma, wo en vr 17:30 taak `omnivaleur-youtube-lang`, één Engelse uitlegvideo per run bij de blogs, met A/B-tests; opdracht in `docs/routines/youtube-lang.md`, leerlog `docs/youtube-leerlog.md`.
+
 - Kosten (sinds 04-10-2026): alle maandelijkse kosten van Omnivaleur staan in de Drive-sheet "Kosten en doelen (Omnivaleur en Revaleur)" (map Omnivaleur),
   elke 1e van de maand bijgewerkt door taak `omnivaleur-kosten-bijhouden`; opdracht in `docs/routines/kosten-bijhouden.md`.
 

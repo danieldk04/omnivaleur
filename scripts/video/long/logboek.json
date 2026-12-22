@@ -1,0 +1,193 @@
+{
+ "uitleg": "Bron voor scripts/video/long/logboek.py. videos: wat geplaatst is met varianten en metingen. onderwerpen: rij op volgorde, gb/us = Google-zoekvolume per maand (Keyword Planner, 22-12-2026).",
+ "videos": [
+  {
+   "id": "Ve_EFmNLO7Y",
+   "titel": "How the Vinted Algorithm Works (From Vinted's Own Help Page)",
+   "zoekwoord": "vinted algorithm",
+   "campagne": "yt-vinted-algorithm",
+   "openbaar": "2026-12-22",
+   "varianten": {
+    "stijl": "gefilmd",
+    "opening": "probleem",
+    "lengte": "5-7"
+   },
+   "akkoord": true,
+   "routine": false,
+   "tests": [
+    {
+     "soort": "thumbnail",
+     "start": "2026-12-22",
+     "varianten": [
+      "A1 gezicht, only 11 views",
+      "A2 muur met kleding, buried"
+     ],
+     "uitslag": null
+    }
+   ],
+   "metingen": [
+    {
+     "datum": "2026-12-22",
+     "dagen": 0,
+     "weergaven": 4,
+     "likes": 0,
+     "reacties": 0,
+     "aanmeldingen": 0
+    }
+   ]
+  },
+  {
+   "id": "xrKj73uzkYM",
+   "titel": "How to Get More Views on Vinted: 6 Checks for Every Listing",
+   "zoekwoord": "how to get more views on vinted",
+   "campagne": "yt-vinted-views",
+   "openbaar": "2026-12-27",
+   "varianten": {
+    "stijl": "animatie",
+    "opening": "probleem",
+    "lengte": "5-7"
+   },
+   "akkoord": true,
+   "routine": false,
+   "tests": [],
+   "metingen": []
+  }
+ ],
+ "onderwerpen": [
+  {
+   "zoekwoord": "how to sell on vinted",
+   "gb": 6600,
+   "us": 6600,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-photograph-clothes-for-vinted",
+    "how-to-get-more-views-on-vinted"
+   ],
+   "hoek": "Van eerste foto tot uitbetaling, voor beginners. Er is nog geen eigen beginnersartikel: stel dat voor aan de SEO-ronde."
+  },
+  {
+   "zoekwoord": "crosslisting",
+   "gb": 3600,
+   "us": 8100,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-avoid-selling-the-same-item-twice",
+    "vinted-to-ebay"
+   ],
+   "hoek": "Wat het is, wanneer het loont en wanneer niet, met een eerlijke rekensom."
+  },
+  {
+   "zoekwoord": "vinted vs ebay",
+   "gb": 390,
+   "us": 1000,
+   "soort": "vraag",
+   "blogs": [
+    "vinted-to-ebay"
+   ],
+   "hoek": "Zelfde kledingstuk op beide: kosten, kopers, verzending. Kosten vers nakijken op beide sites."
+  },
+  {
+   "zoekwoord": "what sells best on vinted",
+   "gb": 1000,
+   "us": 1300,
+   "soort": "vraag",
+   "blogs": [
+    "where-to-source-items-for-second-hand-reselling"
+   ],
+   "hoek": "Alleen met een echte bron of eigen cijfers; geen verzonnen lijstjes."
+  },
+  {
+   "zoekwoord": "vinted fees",
+   "gb": 590,
+   "us": 1300,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-calculate-profit-margin-reselling",
+    "vinted-to-ebay"
+   ],
+   "hoek": "Wat koper en verkoper betalen, per land nakijken."
+  },
+  {
+   "zoekwoord": "vendoo review",
+   "gb": 20,
+   "us": 320,
+   "soort": "vergelijking",
+   "blogs": [
+    "omnivaleur-vs-vendoo"
+   ],
+   "hoek": "Eerlijk: voor wie Vendoo beter past en voor wie Omnivaleur. Prijzen op de dag zelf nakijken; zeg dat wij Omnivaleur maken."
+  },
+  {
+   "zoekwoord": "vinted tax",
+   "gb": 480,
+   "us": 210,
+   "soort": "vraag",
+   "blogs": [
+    "dac7-vinted-reporting-rules-netherlands",
+    "belgian-tax-rules-for-selling-on-vinted"
+   ],
+   "hoek": "Wanneer Vinted je gegevens doorgeeft (DAC7). Uitleg, geen belastingadvies; alleen officiële bronnen."
+  },
+  {
+   "zoekwoord": "vinted holiday mode",
+   "gb": 480,
+   "us": 10,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-set-holiday-mode-on-vinted"
+   ],
+   "hoek": "Kort: aanzetten, wat kopers zien, wat er met biedingen gebeurt."
+  },
+  {
+   "zoekwoord": "how to make a bundle on vinted",
+   "gb": 210,
+   "us": 50,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-create-bundles-on-vinted",
+    "how-to-sell-bundles-on-vinted-step-by-step-for-resellers"
+   ],
+   "hoek": "Ons artikel kreeg 13.273 vertoningen in Google op positie 9."
+  },
+  {
+   "zoekwoord": "vinted account blocked",
+   "gb": 390,
+   "us": 30,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-get-more-views-on-vinted"
+   ],
+   "hoek": "Wat Vinted zelf noemt als reden en hoe je bezwaar maakt. Nooit omzeilen aanraden."
+  },
+  {
+   "zoekwoord": "omnivaleur tutorial",
+   "gb": 0,
+   "us": 0,
+   "soort": "handleiding",
+   "blogs": [
+    "how-to-avoid-selling-the-same-item-twice"
+   ],
+   "hoek": "Account maken, winkels koppelen, eerste artikel plaatsen. Weinig zoekvraag; doel is de proefweek."
+  },
+  {
+   "zoekwoord": "marktplaats in english",
+   "gb": 40,
+   "us": 210,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-use-marktplaats-in-english"
+   ],
+   "hoek": "Ons artikel kreeg 6.794 vertoningen in Google op positie 6."
+  },
+  {
+   "zoekwoord": "how to relist on vinted",
+   "gb": 260,
+   "us": 90,
+   "soort": "vraag",
+   "blogs": [
+    "relisting-vs-bumping-second-hand"
+   ],
+   "hoek": "Mag het, wanneer helpt het, wat zegt Vinted erover."
+  }
+ ]
+}

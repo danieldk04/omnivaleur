@@ -1,5 +1,7 @@
 # Lange YouTube-video's (horizontaal, sinds 22-12-2026)
 
+Vaste routine: `docs/routines/youtube-lang.md` (ma, wo, vr 17:30). Dit bestand is het recept.
+
 Opdracht Daniel: uitlegvideo's van een paar minuten of langer, 1920x1080, Engels, met voice-over en zonder gezicht. Echte beelden, veel beweging,
 geen AI-slop, onderwerpen op basis van zoekdata. Eerste twee video's: 22-12-2026, zie "Geplaatst".
 
@@ -94,5 +96,6 @@ Nederlands: op "marktplaats verkopen tips" haalde maar een lange video veel weer
 - Dus: één groot gezicht (mag getekend zijn), Vinted leesbaar, hooguit vier of vijf woorden, één beeld van het probleem. Bekijk hem altijd op telefoonformaat naast de concurrenten. Geen verzonnen bedragen of cijfers als resultaat.
 - Loopt sinds 22-12-2026: video A, A/B-test "alleen thumbnail", A1 tegen A2 (uitslag binnen 2 weken). Studio kan ook titels testen, of titel en thumbnail samen: test er steeds één tegelijk. Video B: B3 tegen B1 en B2 starten na 27-12.
 - YouTube Studio test drie thumbnails tegen elkaar ("Test & compare", alleen op de computer, niet bij privé-video's) en kiest op kijktijd. Bij weinig vertoningen komt er geen winnaar.
+- `maak.py` zoekt zijn beelden in een map `src` ernaast: zet voor het bouwen een kopie van `~/shorts-3d/thumbs-src` klaar in een werkmap buiten de repo, samen met het script.
 - **Nooit Daniels eigen gezicht of foto in een thumbnail of video** (Daniel, 22-12-2026).
 - Opties A1, A2 en B1-B3 met bouwscript: `scripts/video/long/thumbs/`. Daniel koos op 22-12-2026 A1 (video A) en B3 (video B); de rest is testmateriaal. Een nieuw plaatje op de site krijgt een nieuwe bestandsnaam, anders toont de browser het oude.

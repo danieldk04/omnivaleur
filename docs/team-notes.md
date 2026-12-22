@@ -21905,5 +21905,5 @@ Daniel: het beheerdashboard moet "de all-in-one place" zijn waarin hij ziet wat 
 - Fout gevonden: `run_evaluation_cycle` herschreef elke maandag een pagina met AI zonder te kijken naar handwerk of lopende tests, en zette zo op 21-12 de gids over plaatstijden terug naar onjuiste tekst. Gids hersteld, bescherming met test `tests/test_evaluator_rust.py`.
 - Daniel vindt de thumbnails van de lange video's niet aantrekkelijk genoeg; zes opties en onderzoek in `docs/youtube-longform.md`.
 
-## 22-12-2026: vaste routine voor lange YouTube-video's (opdracht Daniel, nog in te vullen)
-Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat het systeem steeds leert, ondersteunend aan de blogs, geplaatst via Schedchie en geoptimaliseerd voor SEO. De invulling (wie keurt goed, taal, startdatum) is hem gevraagd; bouw de geplande taak pas na zijn antwoord. Zijn eigen gezicht komt niet in thumbnails.
+## 22-12-2026: vaste routine voor lange YouTube-video's (opdracht Daniel)
+Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat het systeem steeds leert, ondersteunend aan de blogs, geplaatst via Schedchie en geoptimaliseerd voor SEO. Zijn keuzes: hij keurt de eerste 6 video's goed (via Telegram), daarna plaatst Claude zelf; alles Engels; vragen van verkopers, vergelijkingen en handleidingen; winnaar op kijktijd, dan aanmeldingen. Taak `omnivaleur-youtube-lang` (ma, wo, vr 17:30), opdracht in `docs/routines/youtube-lang.md`. Zijn eigen gezicht komt niet in thumbnails.
