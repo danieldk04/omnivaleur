@@ -26,6 +26,7 @@ from pathlib import Path
 import asyncio
 import traceback
 import uuid
+from backend.services import herkomst
 from backend.api import items, listings, platforms, webhooks, jobs, uploads, shopify, auth, billing, imports, content, tools, notifications, beheer, gebruik, tracking, referrals, mail_verbinding, i18n, verzending, account, bronfotos, ai_pakket, revaleur_koppeling
 from backend.scheduler import start_scheduler, stop_scheduler
 
@@ -426,12 +427,21 @@ async def app_page():
     return FileResponse(FRONTEND / "app.html")
 
 
+app.middleware("http")(herkomst.middleware)
+
+
+@app.get("/beheer/details")
+async def beheer_details_page():
+    """Het uitgebreide beheerscherm (alle tabbladen), achter het groeischerm."""
+    return FileResponse(FRONTEND / "beheer.html")
+
+
 @app.get("/beheer")
 async def beheer_page():
     """Het beheerscherm. Bewust een eigen adres en niet een tabblad in de app:
     het staat vol klantgegevens en hoort niet in hetzelfde scherm te zitten dat
     ook gewone gebruikers openen."""
-    return FileResponse(FRONTEND / "beheer.html")
+    return FileResponse(FRONTEND / "groei.html")
 
 
 @app.get("/marketplaces")

@@ -22,6 +22,8 @@ import logging
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
+from backend.services import herkomst
+
 logger = logging.getLogger(__name__)
 
 WEKEN_STANDAARD = 12
@@ -395,7 +397,7 @@ def _gebruikers() -> list[dict]:
             meta = getattr(u, "user_metadata", None) or {}
             uit.append({"id": u.id, "email": u.email, "aangemeld": ts_van(str(u.created_at)),
                         "bevestigd": bool(getattr(u, "email_confirmed_at", None)),
-                        "bron": meta.get("signup_bron")})
+                        "bron": meta.get("signup_bron"), "herkomst": meta.get("herkomst")})
         if len(lijst) < 1000:
             break
         pagina += 1
@@ -500,8 +502,12 @@ def kanalen(gebruikers: list[dict], eerste_betaald: dict[str, float] | None,
             naam = KANAAL_NAMEN[u["bron"]]
         elif (u.get("email") or "").lower() in (door_mail or ()):
             naam = "Koude mail"
+        elif herkomst.kanaal_van(u.get("herkomst")) not in (None, "Direct"):
+            naam = herkomst.kanaal_van(u.get("herkomst"))
         elif u.get("bron") in KANAAL_NAMEN:
             naam = KANAAL_NAMEN[u["bron"]]
+        elif u.get("herkomst"):
+            naam = "Direct"
         else:
             naam = "Geen opgave"
             zonder += 1
@@ -1478,7 +1484,29 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
         functies = {"weken": [{k: v for k, v in w.items() if not k.startswith("_")} for w in fweken],
                     "gemeten_sinds": fg["auto_delisten_gemeten_sinds"], "risico_klanten": risico}
 
+    tabel_voor_groei = {
+        "signups": signups, "mrr": mrr,
+        "mails": lm["mails_verstuurd"] if lm else [], "antwoorden": lm["antwoorden"] if lm else [],
+    }
+    groei = None
+    try:
+        from backend.services import ga4, groei_dashboard
+        bezoek = (ga4.sessions_by_day((date.today() - timedelta(days=113)).isoformat(), date.today().isoformat())
+                  if ga is not None else None)
+        groei = groei_dashboard.bouw(
+            maandagen=maandagen, gebruikers=gebruikers, items=items, jobs=jobs, subs=subs, eerste=eerste,
+            klant_van_user=klant_van_user, verwijzingen=verwijzingen,
+            door_mail=set(mailonderzoek["door_mail"]) if mailonderzoek else set(),
+            tabel=tabel_voor_groei, bezoek_per_dag=bezoek)
+        groei["kanalen"] = kn
+        groei["verkeer"] = ga
+        groei["bronnen_stuk"] = sorted(k for k, v in bronnen.items() if not v.get("ok"))
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Groeischerm mislukt: %s", e)
+        bronnen["Groeischerm"] = {"ok": False, "reden": f"{type(e).__name__}: {str(e)[:120]}"}
+
     return {
+        "groei": groei,
         "tijd": datetime.now(timezone.utc).isoformat(),
         "weken": [{"maandag": m.isoformat(), "label": _label(m), "lopend": i == n - 1}
                   for i, m in enumerate(maandagen)],

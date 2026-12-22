@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Groei — Omnivaleur</title>
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url('/assets/fonts/bricolage.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('/assets/fonts/hanken.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f5f2, #0b0d0c); --card: light-dark(#ffffff, #141716); --soft: light-dark(#eef0ec, #1c201e);
+  --ink: light-dark(#141a17, #eef2f0); --ink2: light-dark(#424b47, #bcc5c1); --muted: light-dark(#616b66, #8d9792);
+  --line: light-dark(#e2e6e2, #262b29); --accent: light-dark(#3340f2, #8b95ff); --money: light-dark(#0f7a54, #3fca93);
+  --down: light-dark(#c93a3f, #ff7479); --warn: light-dark(#a96a00, #f0b429);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 'Hanken Grotesk', -apple-system, 'Segoe UI', sans-serif; }
+h1, h2, .groot { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 16px 20px 60px; }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+h1 { font-size: 20px; margin: 0; font-weight: 700; }
+h2 { font-size: 15px; margin: 0 0 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+h2 small { font: 500 12px 'Hanken Grotesk', sans-serif; color: var(--muted); letter-spacing: 0; }
+.pil { border: 1px solid var(--line); background: var(--card); color: var(--ink2); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12.5px; text-decoration: none; cursor: pointer; }
+.rechts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stip { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--money); margin-right: 6px; }
+.stip.uit { background: var(--down); }
+.kaart { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.kpi .l { color: var(--muted); font-size: 12.5px; }
+.kpi .groot { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi .v { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.op { color: var(--money); } .neer { color: var(--down); }
+.kpi svg { display: block; width: 100%; height: 34px; margin-top: 8px; overflow: visible; }
+.doel { height: 6px; background: var(--soft); border-radius: 4px; margin: 8px 0 4px; overflow: hidden; }
+.doel i { display: block; height: 100%; background: var(--money); border-radius: 4px; }
+.rij2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.tr { display: grid; grid-template-columns: 92px 1fr 96px; gap: 10px; align-items: center; padding: 7px 0; }
+.spoor { position: relative; height: 18px; background: var(--soft); border-radius: 5px; }
+.spoor i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--accent); min-width: 3px; }
+.tr.lek i { background: var(--warn); }
+.tr .w { text-align: right; font-variant-numeric: tabular-nums; }
+.tr .w small, .muted { color: var(--muted); font-size: 12px; }
+.chip { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--ink2); white-space: nowrap; }
+.chip.goed { color: var(--money); background: color-mix(in srgb, var(--money) 14%, transparent); }
+.chip.let { color: var(--warn); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.chip.slecht { color: var(--down); background: color-mix(in srgb, var(--down) 14%, transparent); }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: left; padding: 0 6px 6px 0; }
+td { padding: 7px 6px 7px 0; border-top: 1px solid var(--line); vertical-align: middle; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.balk { height: 3px; border-radius: 2px; background: var(--accent); margin-top: 4px; min-width: 2px; }
+.lijst { max-height: 340px; overflow-y: auto; }
+.klant { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.klant:first-child, .item:first-child { border-top: 0; }
+.klant .naam { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stappen { display: flex; gap: 3px; }
+.stappen i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.stappen i.aan { background: var(--accent); }
+.item { padding: 10px 0; border-top: 1px solid var(--line); }
+.item b { font-weight: 700; }
+.item .kop { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.item button { font: inherit; font-size: 12px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; margin-right: 12px; }
+details summary { cursor: pointer; color: var(--accent); font-size: 12.5px; margin-top: 8px; }
+input, select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.formrij { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; } .formrij input[type=text] { flex: 1; min-width: 160px; }
+.knop { font: inherit; font-weight: 700; background: var(--accent); color: light-dark(#fff, #0b0d0c); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.radar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.tegel { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.tegel a { color: var(--accent); font-size: 12px; }
+.tegel .les { margin-top: 6px; }
+.leeg { color: var(--muted); padding: 10px 0; }
+#melding { margin-bottom: 12px; }
+#inlog { max-width: 320px; margin: 90px auto; padding: 0 16px; display: none; }
+#inlog input, #inlog button { width: 100%; margin-bottom: 10px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 960px) { .rij2 { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .wrap { padding: 12px 12px 40px; } .kpi .groot { font-size: 27px; } .kaart { padding: 14px; } input, select { font-size: 16px; } .tr { grid-template-columns: 82px 1fr 78px; gap: 8px; } }
+</style>
+</head>
+<body>
+<form id="inlog">
+  <h1>Omnivaleur groei</h1><br>
+  <input id="in-email" type="email" placeholder="E-mail" autocomplete="username" aria-label="E-mail">
+  <input id="in-wachtwoord" type="password" placeholder="Wachtwoord" autocomplete="current-password" aria-label="Wachtwoord">
+  <button class="knop">Inloggen</button>
+  <div class="neer" id="in-fout"></div>
+</form>
+
+<div class="wrap" id="scherm" hidden>
+  <header>
+    <h1>Groei</h1>
+    <span class="muted" id="live"></span>
+    <div class="rechts">
+      <span class="muted" id="vers"></span>
+      <button class="pil" id="thema" type="button">Licht / donker</button>
+      <a class="pil" href="/beheer/details">Alle details</a>
+    </div>
+  </header>
+  <div id="melding"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="rij2">
+    <section class="kaart"><h2>Trechter <small>aanmeldingen laatste 8 weken</small></h2><div id="trechter"></div></section>
+    <section class="kaart"><h2>Waar ze vandaan komen <small>12 weken</small></h2><div id="kanalen"></div></section>
+  </div>
+  <div class="rij2">
+    <section class="kaart"><h2>Nieuwe klanten <small>14 dagen</small></h2><div class="lijst" id="klanten"></div></section>
+    <section class="kaart"><h2>Wat we wijzigden, en het effect <small>4 weken voor en erna</small></h2>
+      <div class="lijst" id="experimenten"></div>
+      <details><summary>Wijziging vastleggen</summary>
+        <form class="formrij" id="exp-form">
+          <input type="text" id="exp-titel" placeholder="Wat heb je veranderd?" required aria-label="Wijziging">
+          <select id="exp-metriek" aria-label="Meetcijfer"></select>
+          <input type="date" id="exp-datum" required aria-label="Datum">
+          <button class="knop">Volg dit</button>
+        </form>
+      </details>
+    </section>
+  </div>
+  <section class="kaart" style="margin-bottom:12px"><h2>Volgende groeistap <small>uit je eigen cijfers</small></h2><div id="stappen"></div></section>
+  <section class="kaart"><h2>Markt <small>concurrenten en succesverhalen</small></h2><div class="radar" id="radar"></div></section>
+</div>
+
+<script>
+const API = location.hostname === 'localhost' ? 'http://localhost:8001' : '';
+// Oude links naar een tabblad (/beheer#week) blijven werken.
+if (location.hash.length > 1) location.replace('/beheer/details' + location.hash);
+let TOKEN = localStorage.getItem('ov_beheer_token') || '';
+let VERVERS = localStorage.getItem('ov_beheer_refresh') || '';
+let D = null, TIMER = null;
+const el = (id) => document.getElementById(id);
+const veilig = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nl = (x, d = 0) => x == null ? '—' : Number(x).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const euro = (x) => x == null ? '—' : (x < 0 ? '−€ ' : '€ ') + nl(Math.abs(x));
+
+const thema = localStorage.getItem('ov_thema');
+if (thema) document.documentElement.dataset.theme = thema;
+el('thema').onclick = () => {
+  const donker = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  document.documentElement.dataset.theme = donker ? 'light' : 'dark';
+  localStorage.setItem('ov_thema', document.documentElement.dataset.theme);
+};
+
+async function vernieuw() {
+  if (!VERVERS) return 'uit';
+  try {
+    const r = await fetch(API + '/api/auth/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: VERVERS }) });
+    if (!r.ok) return (r.status === 401 || r.status === 403) ? 'uit' : 'hik';
+    const d = await r.json();
+    if (!d.access_token) return 'hik';
+    TOKEN = d.access_token; localStorage.setItem('ov_beheer_token', TOKEN);
+    if (d.refresh_token) { VERVERS = d.refresh_token; localStorage.setItem('ov_beheer_refresh', VERVERS); }
+    return 'ok';
+  } catch { return 'hik'; }
+}
+async function vraag(pad, body, nogmaals) {
+  const r = await fetch(API + pad, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+  if (r.status === 401 && !nogmaals) {
+    const u = await vernieuw();
+    if (u === 'ok') return vraag(pad, body, true);
+    if (u === 'hik') throw new Error('server even niet bereikbaar');
+  }
+  if (r.status === 401 || r.status === 403) { toonInlog(); throw new Error('niet ingelogd'); }
+  if (!r.ok) throw new Error('server ' + r.status);
+  return r.json();
+}
+function toonInlog() { el('scherm').hidden = true; el('inlog').style.display = 'block'; }
+el('inlog').onsubmit = async (e) => {
+  e.preventDefault(); el('in-fout').textContent = '';
+  try {
+    const r = await fetch(API + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: el('in-email').value.trim(), password: el('in-wachtwoord').value }) });
+    const d = await r.json();
+    if (!r.ok || !d.access_token) { el('in-fout').textContent = d.detail || 'Inloggen mislukt.'; return; }
+    TOKEN = d.access_token; VERVERS = d.refresh_token || '';
+    localStorage.setItem('ov_beheer_token', TOKEN); localStorage.setItem('ov_beheer_refresh', VERVERS);
+    start();
+  } catch (err) { el('in-fout').textContent = 'Inloggen mislukt: ' + err.message; }
+};
+
+function lijn(reeks, kleur) {
+  const p = reeks.map((v, i) => [i, v]).filter(([, v]) => v != null);
+  if (p.length < 2) return '';
+  const min = Math.min(...p.map((x) => x[1])), max = Math.max(...p.map((x) => x[1])), b = max - min || 1;
+  const xy = ([i, v]) => `${(i / (reeks.length - 1) * 100).toFixed(1)},${(30 - (v - min) / b * 26).toFixed(1)}`;
+  return `<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="${p.map(xy).join(' ')}" fill="none" stroke="${kleur}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+function delta(nu, basis, naam, geld) {
+  if (nu == null || basis == null) return '';
+  const d = nu - basis, rond = Math.abs(d) < (geld ? 1 : 0.5);
+  const tekst = rond ? 'gelijk' : (d > 0 ? '▲ ' : '▼ ') + (geld ? euro(Math.abs(d)) : nl(Math.abs(d), Number.isInteger(d) ? 0 : 1));
+  return `<span><span class="${rond ? '' : d > 0 ? 'op' : 'neer'}">${tekst}</span> ${naam}</span>`;
+}
+function kpi(label, reeks, { geld, lopend, extra = '', titel = '' } = {}) {
+  // lopend = de stand van nu; anders de laatste volle week. Vergelijken met de week ervoor en 4 weken.
+  const n = reeks.length, i = lopend ? n - 1 : n - 2;
+  const nu = reeks[i], vorige = reeks[i - 1];
+  const vier = reeks.slice(Math.max(0, i - 4), i).filter((x) => x != null);
+  const gem = vier.length ? vier.reduce((a, b) => a + b, 0) / vier.length : null;
+  return `<div class="kaart kpi" title="${veilig(titel)}"><div class="l">${label}</div>
+    <div class="groot">${geld ? euro(nu) : nl(nu)}</div>
+    <div class="v">${delta(nu, vorige, 'vs week', geld)}${delta(nu, gem, 'vs 4 wk', geld)}</div>${extra}
+    ${lijn(reeks.slice(0, i + 1), geld ? 'var(--money)' : 'var(--accent)')}</div>`;
+}
+
+function toonKpis(d) {
+  const r = d.reeksen, winst = r.winst[r.winst.length - 1], doel = d.doel;
+  const balk = doel && winst != null ? `<div class="doel"><i style="width:${Math.max(0, Math.min(100, winst / doel.winst * 100))}%"></i></div>
+    <div class="muted">doel ${euro(doel.winst)} op ${doel.datum.split('-').reverse().join('-')}${winst < doel.winst ? ', nog ' + euro(doel.winst - winst) : ', gehaald'}</div>` : '';
+  const plannen = (d.plannen || []).map((p) => `${p.plan} ${p.klanten}`).join(' · ');
+  el('kpis').innerHTML =
+    kpi('Winst per maand', r.winst, { geld: true, lopend: true, extra: balk, titel: `MRR zonder btw, min Stripe-kosten en ${euro(d.kosten)} vaste kosten (peildatum ${d.kosten_peildatum})` }) +
+    kpi('Betalende klanten', r.betalers, { lopend: true, extra: `<div class="muted">${veilig(plannen)}</div>` }) +
+    kpi('Omzet per maand (MRR)', r.mrr, { geld: true, lopend: true, titel: 'Oude weken zijn een schatting' }) +
+    kpi('Actieve klanten', r.actief, { extra: '<div class="muted">laatste volle week</div>', titel: 'Op minstens 2 dagen zelf geplaatst of verwijderd, of een verkoop automatisch verwerkt' });
+}
+
+function toonTrechter(d) {
+  const nu = d.trechter.nu, was = d.trechter.eerder;
+  const rijen = [['bezoek', 'Bezoeken'], ['aanmelding', 'Aanmeldingen'], ['geactiveerd', '30+ artikelen'], ['betaalt', 'Betaalt'], ['blijft', 'Blijft (30 d)']];
+  const pct = (t, k) => {
+    const basis = { aanmelding: t.bezoek, geactiveerd: t.aanmelding, betaalt: t.geactiveerd, blijft: t.blijft_basis }[k];
+    return basis && t[k] != null ? t[k] / basis : null;
+  };
+  // Het grootste lek: de laagste doorstroom na het aanmelden (bezoek naar aanmelding is altijd klein).
+  const kand = ['geactiveerd', 'betaalt', 'blijft'].map((k) => [k, pct(nu, k)]).filter((x) => x[1] != null);
+  const lek = kand.length ? kand.reduce((a, b) => b[1] < a[1] ? b : a)[0] : null;
+  // Balken op wortelschaal: anders zijn alle stappen onder de bezoeken onzichtbaar.
+  const max = Math.sqrt(Math.max(1, ...rijen.map(([k]) => nu[k] || 0)));
+  el('trechter').innerHTML = rijen.map(([k, naam]) => {
+    const p = pct(nu, k), q = pct(was, k);
+    const sub = p == null ? '' : `${nl(p * 100, p < 0.1 ? 1 : 0)}%${q != null ? ' (was ' + nl(q * 100, q < 0.1 ? 1 : 0) + '%)' : ''}`;
+    return `<div class="tr ${k === lek ? 'lek' : ''}"><span>${naam}${k === lek ? '<br><span class="chip let">grootste lek</span>' : ''}</span>
+      <div class="spoor">${nu[k] == null ? '' : `<i style="width:${Math.sqrt(nu[k]) / max * 100}%"></i>`}</div>
+      <span class="w">${nl(nu[k])}<br><small>${sub}</small></span></div>`;
+  }).join('') + (nu.blijft_basis === 0 ? '<div class="muted">"Blijft" vult zich zodra betalers 30 dagen klant zijn.</div>' : '');
+}
+
+function toonKanalen(d) {
+  const k = d.kanalen;
+  if (!k || !k.rijen.length) { el('kanalen').innerHTML = '<div class="leeg">Nog geen aanmeldingen in dit venster.</div>'; return; }
+  const max = Math.max(...k.rijen.map((r) => r.aanmeldingen));
+  let h = `<table><tr><th>Kanaal</th><th class="n">Aanm.</th><th class="n">Betaalt</th><th class="n">Laatste 4 wk</th></tr>` +
+    k.rijen.slice(0, 8).map((r) => `<tr><td>${veilig(r.kanaal)}<div class="balk" style="width:${r.aanmeldingen / max * 100}%"></div></td>
+      <td class="n">${r.aanmeldingen}</td><td class="n">${r.betalend == null ? '—' : r.betalend}${r.conversie_pct != null && !r.weinig_data ? ` <span class="muted">${nl(r.conversie_pct)}%</span>` : ''}</td>
+      <td class="n">${r.laatste4}</td></tr>`).join('') + '</table>';
+  if (k.zonder_opgave_pct) h += `<div class="muted" style="margin-top:8px">${k.zonder_opgave_pct}% zonder herkomst: van vóór de automatische meting.</div>`;
+  const v = d.verkeer;
+  if (v && v.kanalen) h += `<details><summary>Bezoekers volgens Google Analytics</summary><table>` +
+    v.kanalen.slice(0, 7).map((r) => `<tr><td>${veilig(r.kanaal)}</td><td class="n">${nl(r.sessies)} bezoeken</td><td class="n">${nl(r.conversies)} conversies</td></tr>`).join('') +
+    `</table><table>` + (v.paginas || []).slice(0, 5).map((r) => `<tr><td style="word-break:break-all">${veilig(r.pagina)}</td><td class="n">${nl(r.sessies)}</td><td class="n">${r.betrokken_pct}% blijft</td></tr>`).join('') + '</table></details>';
+  el('kanalen').innerHTML = h;
+}
+
+function toonKlanten(d) {
+  const kleur = { betaalt: 'goed', warm: 'goed', twijfelt: 'let', 'haakt af': 'slecht' };
+  const stap = ['aangemeld', 'e-mail bevestigd', 'artikelen ingelezen', 'geplaatst', 'betaalt'];
+  el('klanten').innerHTML = d.klanten.length ? d.klanten.map((k) => `<div class="klant">
+    <span class="stappen" title="${stap[k.stap]}">${[1, 2, 3, 4].map((i) => `<i class="${k.stap >= i ? 'aan' : ''}"></i>`).join('')}</span>
+    <div><div class="naam">${veilig(k.email)}</div><div class="muted">${veilig(k.bron)} · ${k.dagen} d klant · ${k.artikelen} artikelen · ${k.geplaatst} geplaatst${k.eerste_pagina ? ' · via ' + veilig(k.eerste_pagina) : ''}</div></div>
+    <span class="chip ${kleur[k.neigt]}" title="${veilig(k.reden)}">${k.neigt}</span></div>`).join('') : '<div class="leeg">Geen nieuwe aanmeldingen in de laatste 14 dagen.</div>';
+}
+
+function toonExperimenten(lijst, metrieken) {
+  const kleur = { beter: 'goed', slechter: 'slecht', 'te weinig data': 'let' };
+  el('experimenten').innerHTML = lijst.length ? lijst.map((e) => `<div class="item"><div class="kop"><b>${veilig(e.titel)}</b>
+    <span class="chip ${kleur[e.effect.status] || ''}">${e.effect.status}</span></div>
+    <div class="muted">${veilig(e.datum.split('-').reverse().join('-'))} · ${veilig(e.metriek_naam)}: ${nl(e.effect.voor, 1)} → ${e.effect.weken_na ? nl(e.effect.na, 1) : 'nog geen volle week'}</div></div>`).join('') : '<div class="leeg">Nog niets vastgelegd.</div>';
+  if (!el('exp-metriek').options.length) el('exp-metriek').innerHTML = Object.entries(metrieken).map(([k, v]) => `<option value="${k}">${veilig(v)}</option>`).join('');
+}
+
+function toonStappen(lijst) {
+  el('stappen').innerHTML = lijst.length ? '<div class="radar">' + lijst.map((s) => `<div class="tegel"><b>${veilig(s.kop)}</b> <span class="chip">${s.sterkte === 'sterk' ? 'sterk bewijs' : 'richting'}</span>
+    <div class="les">${veilig(s.stap)}</div><div class="muted">${veilig(s.bewijs)}</div>
+    <div class="item" style="border:0;padding:6px 0 0"><button data-id="${veilig(s.id)}" data-status="gedaan">Gedaan</button><button data-id="${veilig(s.id)}" data-status="negeren">Negeren</button></div></div>`).join('') + '</div>'
+    : '<div class="leeg">Verschijnt na de eerste volledige berekening.</div>';
+}
+
+function toonRadar(lijst) {
+  const nieuw = [...lijst].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 6);
+  el('radar').innerHTML = nieuw.length ? nieuw.map((r) => `<div class="tegel"><span class="chip ${r.soort === 'concurrent' ? 'let' : 'goed'}">${veilig(r.soort)}</span> <b>${veilig(r.bedrijf)}</b>
+    <div class="les">${veilig(r.wat)}</div><div class="les"><span class="muted">Voor ons:</span> ${veilig(r.les)}</div>
+    <div class="muted">${veilig(r.datum.split('-').reverse().join('-'))} · ${/^https:\/\//.test(r.bron || '') ? `<a href="${veilig(r.bron)}" target="_blank" rel="noopener">bron</a>` : veilig(r.bron)}</div></div>`).join('') : '<div class="leeg">Nog niets verzameld.</div>';
+}
+
+async function laad(ververs) {
+  clearTimeout(TIMER);
+  let wacht = 60000;
+  try {
+    const a = await vraag('/api/beheer/groei-scherm' + (ververs ? '?ververs=true' : ''));
+    toonRadar(a.radar || []);
+    D = a.data;
+    if (!D) {
+      el('melding').innerHTML = `<div class="kaart">${a.fout ? 'Berekenen mislukt: ' + veilig(a.fout) : 'Eerste berekening loopt, ongeveer een minuut…'}</div>`;
+      wacht = 6000;
+    } else {
+      const stuk = D.bronnen_stuk || [];
+      el('melding').innerHTML = stuk.length ? `<div class="kaart"><span class="chip let">let op</span> Niet bereikbaar: ${stuk.map(veilig).join(', ')}. Die cijfers tonen —.</div>` : '';
+      toonKpis(D); toonTrechter(D); toonKanalen(D); toonKlanten(D);
+      toonExperimenten(a.experimenten || [], a.metrieken || {});
+      toonStappen(a.stappen || []);
+      const min = Math.round((Date.now() - new Date(D.tijd)) / 60000);
+      el('vers').textContent = `bijgewerkt ${min < 1 ? 'zojuist' : min < 90 ? min + ' min geleden' : Math.round(min / 60) + ' uur geleden'}${a.bezig ? ' · ververst' : ''}`;
+      if (a.bezig) wacht = 15000;
+    }
+  } catch (e) { if (e.message !== 'niet ingelogd') el('vers').textContent = 'geen verbinding: ' + e.message; }
+  if (!el('scherm').hidden) TIMER = setTimeout(laad, wacht);
+}
+async function live() {
+  if (el('scherm').hidden) return;
+  try {
+    const n = await vraag('/api/beheer/week/nu');
+    el('live').innerHTML = `<span class="stip"></span>vandaag ${nl(n.aanmeldingen_vandaag)} aanmeldingen · ${nl(n.actief_vandaag)} klanten aan het werk`;
+  } catch { el('live').innerHTML = '<span class="stip uit"></span>live niet bereikbaar'; }
+}
+
+el('stappen').onclick = async (e) => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  try { await vraag('/api/beheer/week/inzicht', { id: b.dataset.id, status: b.dataset.status }); b.closest('.tegel').remove(); } catch { b.textContent = 'Mislukt, probeer opnieuw'; }
+};
+el('exp-form').onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await vraag('/api/beheer/experiment', { titel: el('exp-titel').value, metriek: el('exp-metriek').value, datum: el('exp-datum').value });
+    el('exp-titel').value = ''; laad();
+  } catch (err) { alert('Niet bewaard: ' + err.message); }
+};
+
+function start() {
+  el('inlog').style.display = 'none'; el('scherm').hidden = false;
+  el('exp-datum').value = new Date().toISOString().slice(0, 10);
+  laad(); live();
+}
+setInterval(live, 30000);
+if (TOKEN) start(); else toonInlog();
+</script>
+</body>
+</html>

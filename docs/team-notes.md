@@ -21815,3 +21815,12 @@ Concept WhatsApp aan Toon:
 - Glaser Quality Beads (uid 1925) vroeg "wat pakken jullie per transactie": beantwoord, niets per transactie, Pro 19,99 excl. btw per maand, 7 dagen gratis.
 
 **22-12 (social EN week 53, extra, Daniel):** Daniel vond de vijf blokvideo's eentonig (steeds "één regel"-sjabloon). Er zijn drie extra video's bij in de reseller3d-wereld, andere vormen: `commentary` (sportcommentator, 29-12), `signs` (lijst, 30-12), `fourminutes` (mythe/prijs, 01-01-2027); code in `scripts/video/reseller3d/week53_specs.py`. Routine `docs/routines/social-videos.md` heeft onderdeel B2 (variatie, één variabele testen per video, kijken bij andere kanalen). Drive-koppeling neemt max 7 MB: map "Week 53" staat leeg in Drive, Daniel zet de mp4's er zelf in.
+
+## 22-12-2026: nieuw groeischerm op /beheer (Claude, cloudsessie, besluit Daniel)
+- Daniel wil een dagelijks scherm gericht op strategische groei: weinig ruis, visueel, laptop en telefoon, licht en donker, per abonnement, met kosten en winst. Geen Revaleur. Geen losse klantfouten (die doen de routines); alleen escaleren als het echt misgaat.
+- Live: `/beheer` is nu `frontend/groei.html`; het oude scherm met alle tabbladen staat op `/beheer/details` (oude #-links werken).
+- Actief = in de week op minstens 2 dagen zelf geplaatst of verwijderd, of een verkoop automatisch verwerkt. Geactiveerd = 30+ artikelen binnen 7 dagen. Door Claude gekozen op Daniels verzoek, nog niet getoetst tegen wie blijft betalen.
+- Winst op dat scherm is alleen Omnivaleur en draagt het doel van € 4.000 (voorstel, door Daniel niet tegengesproken). Kosten staan in `backend/content/groei_instellingen.json`.
+- Herkomst wordt vanaf nu gemeten: eigen cookie `ov_bron` bij het eerste bezoek, bij aanmelden in user_metadata `herkomst` (`backend/services/herkomst.py`). Privacypagina aangevuld.
+- Elke groeiwijziging leggen we vast in `backend/content/experimenten.json`; concurrenten en succesverhalen via skill `marktradar` (maandag).
+- Daniel wil vooral groei: wat zegt de literatuur, wat werkt bij anderen, wat doen concurrenten.

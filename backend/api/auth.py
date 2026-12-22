@@ -2,8 +2,9 @@ import asyncio
 import logging
 import re
 from time import monotonic as _mono
-from fastapi import APIRouter, HTTPException, Header, Depends
+from fastapi import APIRouter, HTTPException, Header, Depends, Request
 from pydantic import BaseModel
+from backend.services import herkomst
 from backend.database import (AuthTijdelijkOnbereikbaar, auth_met_herkansing,
                                get_admin_db, get_db, verse_auth_client)
 from backend.api.deps import get_current_user_full, vergeet_inlogbewijs
@@ -70,16 +71,20 @@ def _code_voor_aanmelding(body: AuthRequest) -> str | None:
 
 
 @router.post("/register")
-async def register(body: AuthRequest):
+async def register(body: AuthRequest, request: Request = None):
     db = get_db()
     code = _code_voor_aanmelding(body)
+    meta = {"signup_bron": body.bron} if body.bron in BRON_ANTWOORDEN else {}
+    gemeten = herkomst.uit_cookie(request.cookies.get(herkomst.COOKIE)) if request is not None else None
+    if gemeten:
+        meta["herkomst"] = gemeten
     try:
         res = verse_auth_client().auth.sign_up({
             "email": body.email,
             "password": body.password,
             "options": {
                 "email_redirect_to": "https://omnivaleur.com/",
-                **({"data": {"signup_bron": body.bron}} if body.bron in BRON_ANTWOORDEN else {}),
+                **({"data": meta} if meta else {}),
             },
         })
         if res.user is None:

@@ -25,6 +25,8 @@ Stappen:
    overstapt, dit kost het bij ons"), zonder de concurrent af te kraken. Bij een gewijzigde prijs ook `backend/content/concurrent_feiten.py` en de vs-pagina bijwerken.
    Een nieuwe tool die in zoekresultaten of Facebookgroepen opduikt: voeg hem toe aan `CONCURRENTEN` in het script.
 
+7b. Marktradar voor het groeischerm (sinds 22-12-2026): volg de skill `.claude/skills/marktradar/SKILL.md`.
+
 8. Leadsignalen (sinds 21-12-2026): draai `python3 scripts/lead_signalen.py`. Bronnen: Serper (± €0,02) en de Google Alerts-RSS
    in `~/.omnivaleur/google-alerts-feeds.txt` (regels `lead|URL` of `info|URL`; 7 alerts op het account Omnivaleur). Tools staan
    in `scripts/lead_concurrenten.json`: `eu` (Europees of met Vinted/Marktplaats/Kleinanzeigen/Wallapop) geeft LEADS, `us`

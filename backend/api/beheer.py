@@ -899,6 +899,7 @@ def _week_bouwen(weken: int) -> None:
         data = bouw_week(weken, bewaar=True)   # alleen de server bewaart het inzichtenlog
         with _week_slot:
             _week.update(data=data, tijd=time.time(), fout=None, weken=weken)
+        _groei_bewaren(data.get("groei"))
     except Exception as e:  # noqa: BLE001
         logger.exception("Weekdashboard bouwen mislukt")
         with _week_slot:
@@ -930,6 +931,61 @@ def week(weken: int = 12, ververs: bool = False, user=Depends(get_current_user_f
         return {"bezig": True, "fout": _week["fout"]}
     return {**_week["data"], "bezig": _week["bezig"], "leeftijd_sec": round(time.time() - _week["tijd"]),
             "fout": _week["fout"]}
+
+
+def _groei_bewaren(groei: dict | None) -> None:
+    """De laatste stand van het groeischerm, zodat het na een uitrol meteen iets toont."""
+    if not groei:
+        return
+    try:
+        get_admin_db().table("leadgen_opslag").upsert(
+            {"naam": "groei_cache", "inhoud": groei}, on_conflict="naam").execute()
+    except Exception as e:  # noqa: BLE001
+        logger.warning("Groeischerm niet bewaard: %s", e)
+
+
+@router.get("/groei-scherm")
+def groei_scherm(ververs: bool = False, user=Depends(get_current_user_full)):
+    """Alles voor het groeischerm op /beheer. Antwoordt meteen: uit het geheugen of de
+    bewaarde stand, en rekent op de achtergrond opnieuw als die ouder is dan 10 minuten."""
+    _eigenaar(user)
+    from backend.services import groei_dashboard as gd
+    data = (_week["data"] or {}).get("groei")
+    if not data or ververs or time.time() - _week["tijd"] > WEEK_VERVERS_NA:
+        _week_starten(_week["weken"] or 12)
+    data = data or _leadgen_lezen("groei_cache")
+    uit = {"bezig": _week["bezig"], "fout": _week["fout"], "data": data,
+           "radar": gd.lees("marktradar.json", []), "metrieken": gd.EXPERIMENT_METRIEKEN}
+    if data:
+        uit["experimenten"] = gd.experimenten(data, _leadgen_lezen("experimenten"))
+    log = ((_week["data"] or {}).get("onderzoek") or {}).get("log") or []
+    uit["stappen"] = [r for r in log if r.get("status") == "actief"][:3]
+    return uit
+
+
+class Experiment(BaseModel):
+    titel: str
+    metriek: str
+    datum: str
+
+
+@router.post("/experiment")
+def experiment_toevoegen(body: Experiment, user=Depends(get_current_user_full)):
+    """Een wijziging vastleggen waarvan het scherm het effect daarna volgt."""
+    _eigenaar(user)
+    from backend.services.groei_dashboard import EXPERIMENT_METRIEKEN
+    from datetime import date as _date
+    try:
+        _date.fromisoformat(body.datum)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Unknown status")
+    if body.metriek not in EXPERIMENT_METRIEKEN or not body.titel.strip():
+        raise HTTPException(status_code=400, detail="Unknown status")
+    lijst = _leadgen_lezen("experimenten") or []
+    lijst.append({"titel": body.titel.strip()[:120], "metriek": body.metriek, "datum": body.datum})
+    get_admin_db().table("leadgen_opslag").upsert(
+        {"naam": "experimenten", "inhoud": lijst[-100:]}, on_conflict="naam").execute()
+    return {"ok": True}
 
 
 class InzichtStatus(BaseModel):

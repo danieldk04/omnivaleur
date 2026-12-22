@@ -1,0 +1,16 @@
+{
+  "uitleg": "Kosten en doelen voor het groeischerm op /beheer. Bron: strategiedocument (Drive) en de sheet Kosten en doelen. De maandelijkse kostentaak werkt kosten_per_maand en kosten_peildatum bij.",
+  "kosten_per_maand": 97,
+  "kosten_peildatum": "2026-12-01",
+  "btw": 0.21,
+  "stripe_pct": 0.015,
+  "stripe_vast": 0.25,
+  "einddoel": 4000,
+  "doelen": [
+    {"datum": "2026-12-31", "winst": 500},
+    {"datum": "2027-03-31", "winst": 1200},
+    {"datum": "2027-06-30", "winst": 2000},
+    {"datum": "2027-09-30", "winst": 3000},
+    {"datum": "2027-12-31", "winst": 4000}
+  ]
+}
