@@ -42,7 +42,7 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 - Elke nieuwe lange video komt ook in de artikelen die hetzelfde uitleggen: `backend/content/artikel_video.py` (video, moment van openbaar worden, artikelen). Thumbnail als jpg in `frontend/assets/blog/video/`.
 - Een ingeplande video verschijnt vanzelf op het tijdstip `openbaar`; tot dan toont het artikel de volgende in de rij. Verschuif je de datum in Studio, pas hem hier ook aan.
 - YouTube laadt pas na een klik (snelheid en cookies). De YouTube-ondertitels gaan uit, omdat ze al in beeld staan. Afspelen telt in GA4 als `artikel_video`.
-- Bewust niet bij `relisting-vs-bumping-second-hand`: dat artikel zegt stellig dat opnieuw plaatsen de rangschikking reset, de video zegt dat Vinted dat nergens schrijft.
+- Controleer eerst of het artikel hetzelfde zegt als de video. `relisting-vs-bumping-second-hand` beloofde dat opnieuw plaatsen de rangschikking reset; dat is op 22-12-2026 aangepast en daarna kreeg het artikel de video.
 
 ### Studio, wat eerder misging
 - Een geüploade .srt is eerst een concept: open Ondertiteling en klik op Klaar, anders ziet de kijker hem niet. Controle: de speler meldt dan een eigen `en`-spoor.
@@ -87,3 +87,10 @@ Vergelijk weergaven met abonnees: een klein kanaal met veel weergaven betekent d
 | 8 | Omnivaleur-handleidingen (starten, eerste artikel, verkoop) | weinig zoekvraag; bedoeld voor klanten en de proefperiode |
 
 Nederlands: op "marktplaats verkopen tips" haalde maar een lange video veel weergaven (177.696), de rest bleef laag.
+
+## Thumbnails: wat werkt (onderzoek 22-12-2026, Daniel: "mogen wel aantrekkelijker")
+- vidIQ, 500 doorgebroken video's (juli 2026): gezicht in 69% van alle en 80% van de top 50, contrast 56% en 46%; 28% geen tekst, 24% één tot drie woorden; overdreven gezicht maar 5%. Samenhang, geen bewijs van oorzaak.
+- Eigen telling, 26 best bekeken Vinted-video's op YouTube: bijna altijd een groot gezicht, het woord Vinted groot in beeld en een telefoon, scherm of geld als bewijs. Onze eerste twee hadden niets daarvan.
+- Dus: één groot gezicht (mag getekend zijn), Vinted leesbaar, hooguit vier of vijf woorden, één beeld van het probleem. Bekijk hem altijd op telefoonformaat naast de concurrenten. Geen verzonnen bedragen of cijfers als resultaat.
+- YouTube Studio test drie thumbnails tegen elkaar ("Test & compare", alleen op de computer, niet bij privé-video's) en kiest op kijktijd. Bij weinig vertoningen komt er geen winnaar.
+- Opties A1-A3 en B1-B3 met bouwscript: `scripts/video/long/thumbs/`. De keuze ligt bij Daniel.

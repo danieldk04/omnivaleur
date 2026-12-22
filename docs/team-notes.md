@@ -21899,3 +21899,8 @@ Daniel: het beheerdashboard moet "de all-in-one place" zijn waarin hij ziet wat 
 - Daniel: "plaats ze allebei, dit is echt top", geoptimaliseerd voor vindbaarheid in YouTube en Google. Hij laat de cijfers beslissen welke stijl blijft.
 - A (gefilmd) staat sinds 22-12 openbaar, B (animatie) staat ingepland op zondag 27-12 18:00, zodat ze elkaar bij de start niet in de weg zitten. Elk een eigen zoekwoord.
 - Links, meetplan en valkuilen in Studio: `docs/youtube-longform.md`, kopje "Geplaatst".
+
+## 22-12-2026: Vinted-artikelen naar de feiten, maandagronde begrensd, thumbnailopties (Claude, Daniel: "Ja, pas ze aan")
+- Vier artikelen (opnieuw plaatsen en meer weergaven, EN en NL) zeggen nu alleen wat Vinted zelf schrijft; ook het advies om foto's bij te snijden zodat Vinted ze niet herkent is eruit. Video A staat nu ook bij het artikel over opnieuw plaatsen.
+- Fout gevonden: `run_evaluation_cycle` herschreef elke maandag een pagina met AI zonder te kijken naar handwerk of lopende tests, en zette zo op 21-12 de gids over plaatstijden terug naar onjuiste tekst. Gids hersteld, bescherming met test `tests/test_evaluator_rust.py`.
+- Daniel vindt de thumbnails van de lange video's niet aantrekkelijk genoeg; zes opties en onderzoek in `docs/youtube-longform.md`.

@@ -1,0 +1,835 @@
+[
+ {
+  "id": "e52892de-c650-4f7e-b213-0c333bf6b199",
+  "pillar": "B",
+  "region": "nl",
+  "slug": "relisting-vs-bumping-second-hand",
+  "intent_key": "nl:B:relisting-vs-bumping-second-hand",
+  "primary_keyword": "relisting vs bumping second hand",
+  "title": "Relisting vs Bumping Second Hand: 2026 Reseller Guide",
+  "meta_description": "Relisting vs bumping second hand items: discover costs, platform algorithms, shadowban risks, and how to revive stale inventory across EU marketplaces.",
+  "h1": "Relisting vs Bumping Second Hand: The Complete 2026 Reseller Visibility Guide",
+  "quick_answer": "Relisting deletes a stale listing and publishes a brand-new post for free, resetting algorithm freshness. Bumping pays a marketplace fee (€1.15 to €3.50) to artificially boost the existing listing for three to seven days. Relisting works best for stale stock; bumping suits urgent sales on hot items.",
+  "body_html": "<p>Every European reseller encounters the wall of stale inventory. You source a solid vintage jacket or a collectible board game, photograph it, write an accurate description, and price it fairly. Two weeks later, the listing sits at the bottom of the feed with zero favorites and single-digit impressions. You face two choices: pay the platform to bump the item, or manually delete and relist it from scratch.</p>\n\n<p>Choosing between relisting and bumping dictates your profit margins and how algorithms treat your account. If you bump too often, micro-fees consume your margins. If you relist carelessly, platform bots flag your account for duplicate spam. Let us dissect how both methods function behind the scenes across major second-hand marketplaces in 2026.</p>\n\n<h2>What is the mechanical difference between relisting and bumping?</h2>\n\n<p>The primary difference lies in database indexing and financial cost. When you pay for a bump—such as an \"Item Spotlight\" or \"Bump\" on Vinted, or an \"Omhoogplaatsen\" on Marktplaats and 2dehands—the marketplace retains your original listing ID, favorite count, and historical engagement data. The database simply flags your item with a temporary promotional priority tag. For three to seven days, the search engine injects your listing into top feed positions and sponsored slots for users searching related keywords.</p>\n\n<p>Relisting, by contrast, creates an entirely new database record. You delete or archive the existing listing and publish an independent product entry. This action assigns a brand-new timestamp, a fresh URL, and a clean slate. The platform algorithm treats the item as newly listed stock, pushing it directly into the \"Newest\" feeds without charging promotional fees.</p>\n\n<p>Bumping buys temporary visibility for an established, aging listing. Relisting exploits algorithmic freshness by resetting the item's digital lifecycle. Neither approach fixes fundamentally flawed listings with poor lighting or unrealistic pricing, but both give competitive items a second chance at buyer discovery.</p>\n\n<figure class=\"app-shot\" style=\"margin:28px 0\"><img src=\"/assets/dashboard/stale-listings.webp\" alt=\"Omnivaleur stale stock screen flagging listings that have been sitting unsold\" width=\"1200\" height=\"633\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;border:1px solid #e2e8f0\"><figcaption style=\"font-size:13px;color:#64748b;margin-top:8px;text-align:center\">Stale stock is flagged automatically, so the items quietly sitting unsold for months surface instead of disappearing down the list.</figcaption></figure><figure class=\"info-kaart info-kaart-voorbeeld\" style=\"margin:32px 0;font-family:Inter,system-ui,-apple-system,sans-serif\"><div style=\"border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#f8fafc;box-shadow:0 8px 24px rgba(15,23,42,.08)\"><div style=\"display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0\"><span style=\"width:10px;height:10px;border-radius:50%;background:#f87171\"></span><span style=\"width:10px;height:10px;border-radius:50%;background:#fbbf24\"></span><span style=\"width:10px;height:10px;border-radius:50%;background:#34d399\"></span><span style=\"margin-left:10px;font-size:13px;font-weight:700;color:#0f172a\">Omnivaleur</span><span style=\"margin-left:auto;font-size:12px;color:#64748b\">Example in Omnivaleur</span></div><div style=\"padding:18px\"><div style=\"display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px\"><div style=\"flex:0 0 56px;height:56px;border-radius:10px;background:#ecfeff;display:flex;align-items:center;justify-content:center\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4l3 2 3-2 5 3-2 4-2-1v10H8V10l-2 1-2-4z\"/></svg></div><div style=\"flex:1 1 200px;min-width:0\"><div style=\"font-size:15px;font-weight:700;color:#0f172a\">Levi&#x27;s 501 straight leg denim W32 L32</div><div style=\"margin-top:8px;display:flex;flex-wrap:wrap;gap:6px\"><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#ecfdf5;color:#047857;font-size:12.5px;font-weight:600\">Vinted · Live</span><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#eff6ff;color:#1d4ed8;font-size:12.5px;font-weight:600\">Marktplaats · Publishing</span><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#f1f5f9;color:#475569;font-size:12.5px;font-weight:600\">2dehands · Sold</span></div></div><div style=\"margin-left:auto;font-size:18px;font-weight:800;color:#0f172a;white-space:nowrap\">€45</div></div></div></div><figcaption style=\"margin-top:10px;font-size:13px;color:#64748b;text-align:center\">Illustration: how an item like this shows up in the Omnivaleur dashboard.</figcaption></figure><h2>What does bumping cost across European marketplaces?</h2>\n\n<p>Paid bumping costs vary wildly depending on the platform, item category, and listing value. Micro-fees accumulate rapidly when applied across a growing inventory backlog. Here is a breakdown of what bumping costs on primary European second-hand platforms:</p>\n\n<figure class=\"infographic\" style=\"margin:32px 0;\"><svg viewBox=\"0 0 620 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Average Cost (EUR)\" style=\"width:100%;height:auto;max-width:620px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif\"><title>Average Cost (EUR)</title><desc>Vinted: 1.15–1.95; Marktplaats: 1.99–3.5; 2dehands: 1.5–3; eBay (DE/NL/FR): 2–12</desc><text x=\"0\" y=\"20\" font-size=\"15\" fill=\"#0f172a\" font-weight=\"700\"><tspan x=\"0\" dy=\"0\">Average Cost (EUR)</tspan></text><text x=\"0\" y=\"69\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"0\" dy=\"0\">Vinted</tspan></text><rect x=\"210\" y=\"58\" width=\"340\" height=\"14\" rx=\"7\" fill=\"#f1f5f9\"/><rect x=\"242.6\" y=\"58\" width=\"22.7\" height=\"14\" rx=\"4\" fill=\"#2563eb\"/><text x=\"273.2\" y=\"69\" font-size=\"13\" fill=\"#64748b\">1.15–1.95</text><text x=\"0\" y=\"109\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"0\" dy=\"0\">Marktplaats</tspan></text><rect x=\"210\" y=\"98\" width=\"340\" height=\"14\" rx=\"7\" fill=\"#f1f5f9\"/><rect x=\"266.4\" y=\"98\" width=\"42.8\" height=\"14\" rx=\"4\" fill=\"#2563eb\"/><text x=\"317.2\" y=\"109\" font-size=\"13\" fill=\"#64748b\">1.99–3.5</text><text x=\"0\" y=\"149\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"0\" dy=\"0\">2dehands</tspan></text><rect x=\"210\" y=\"138\" width=\"340\" height=\"14\" rx=\"7\" fill=\"#f1f5f9\"/><rect x=\"252.5\" y=\"138\" width=\"42.5\" height=\"14\" rx=\"4\" fill=\"#2563eb\"/><text x=\"303.0\" y=\"149\" font-size=\"13\" fill=\"#64748b\">1.5–3</text><text x=\"0\" y=\"189\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"0\" dy=\"0\">eBay (DE/NL/FR)</tspan></text><rect x=\"210\" y=\"178\" width=\"340\" height=\"14\" rx=\"7\" fill=\"#f1f5f9\"/><rect x=\"266.7\" y=\"178\" width=\"283.3\" height=\"14\" rx=\"4\" fill=\"#2563eb\"/><text x=\"558.0\" y=\"189\" font-size=\"13\" fill=\"#64748b\">2–12</text></svg><figcaption style=\"font-size:14px;color:#64748b;margin-top:8px;\">Visual summary of the table below: Average Cost (EUR).</figcaption></figure><table>\n  <thead>\n    <tr>\n      <th>Marketplace</th>\n      <th>Feature Name</th>\n      <th>Average Cost (EUR)</th>\n      <th>Duration</th>\n      <th>Best Suited For</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong>Vinted</strong></td>\n      <td>Standard Bump / Spotlight</td>\n      <td>€1.15 – €1.95 (Bump) / €6.95 (Wardrobe Spotlight)</td>\n      <td>3 days (Bump) / 7 days (Spotlight)</td>\n      <td>Mid-to-high demand clothing priced over €25</td>\n    </tr>\n    <tr>\n      <td><strong>Marktplaats</strong></td>\n      <td>Omhoogplaatsen / Dagtopper</td>\n      <td>€1.99 – €3.50 per bump</td>\n      <td>1 day push (Omhoogplaatsen) / 24 hrs top spot</td>\n      <td>High-value local pickup items, furniture, tools</td>\n    </tr>\n    <tr>\n      <td><strong>2dehands</strong></td>\n      <td>Omhoogbieden / Topadvertentie</td>\n      <td>€1.50 – €3.00 per action</td>\n      <td>Variable based on category competitiveness</td>\n      <td>Regional sales in Flanders, electronics, bikes</td>\n    </tr>\n    <tr>\n      <td><strong>eBay (DE/NL/FR)</strong></td>\n      <td>Promoted Listings Standard</td>\n      <td>Cost-per-sale (typically 2% to 12% ad fee)</td>\n      <td>Entire listing duration until sold</td>\n      <td>Long-tail items, collectibles, international buyers</td>\n    </tr>\n  </tbody>\n</table>\n\n<p>On Vinted, a three-day bump on a €12 t-shirt costs €1.15. That single bump consumes nearly 10% of your gross sales price. If the item requires two rounds of bumping before selling, your promotional cost reaches €2.30. Factoring in packaging materials and your initial sourcing outlay, your net profit collapses. Calculating unit economics before deploying paid boosts is critical, as detailed in our guide on <a href=\"https://omnivaleur.com/reseller-tools/how-to-price-second-hand-items\">how to price second-hand items</a>.</p>\n\n<p>Marktplaats and 2dehands operate on fee models where promotional costs scale higher in commercial categories. Using paid bumps on lower-margin items rarely generates a positive return on investment. Resellers who track their books realize quickly that paid bumps should be reserved for inventory carrying substantial profit cushions.</p>\n\n<h2>When is bumping worth your money, and when is it a waste?</h2>\n\n<p>Bumping functions as an accelerator, not a cure. If a listing failed to attract favorites, views, or offers over four weeks, pushing it to the top of the feed will not compel buyers to purchase it. Bumping an unattractive listing merely broadcasts bad photos and high prices to more shoppers faster.</p>\n\n<p>Pay to bump an item only under these specific operational conditions:</p>\n\n<ul>\n  <li><strong>High existing interest:</strong> The item has accumulated 15 or more favorites, but no browser has pulled the trigger. A bump pushes the listing back into those watchers' active feeds and alerts them that the item is gaining renewed traction.</li>\n  <li><strong>Time-sensitive seasonal demand:</strong> You hold winter coats in early November, festival wear in June, or holiday gifts two weeks before Christmas. The selling window is narrow, making immediate search visibility worth the micro-fee.</li>\n  <li><strong>High average order value:</strong> On a designer handbag priced at €180, an investment of €1.95 for a bump represents barely 1% of the sale value. If that placement accelerates inventory turnover by two weeks, the capital efficiency justifies the cost.</li>\n  <li><strong>Wardrobe Spotlights during sourcing drops:</strong> On Vinted, activating a 7-day Wardrobe Spotlight (€6.95) works exceptionally well right after uploading 20 to 30 curated pieces. It exposes your entire closet to matching buyers who purchase multi-item bundles.</li>\n</ul>\n\n<p>Conversely, bumping proves wasteful on commodity items with high competition. Do not bump basic fast-fashion basics, widely available mass-market books, or items priced below €20. For stock in those brackets, paid promotions systematically erase your margins. To master baseline view generation without paying platforms, review the operational steps in <a href=\"https://omnivaleur.com/reseller-tools/how-to-get-more-views-on-vinted\">how to get more views on Vinted</a>.</p>\n\n<h2>Can relisting get your marketplace accounts banned or shadowbanned?</h2>\n\n<p>Yes. Aggressive, unmanaged relisting triggers automated anti-spam algorithms on modern marketplaces. Platforms prefer that sellers pay for visibility boosts rather than recycling listings for free. As a result, engineering teams implement systems designed to catch automated or repetitive listing recreation.</p>\n\n<p>Vinted operates strict duplicate-detection algorithms. When you upload photos matching the exact pixel dimensions, EXIF data, or visual hash of an item deleted five minutes prior, the algorithm flags the new upload as duplicate spam. The consequences range from silent algorithmic suppression—a \"shadowban\" where impressions drop to near zero—to temporary account suspensions. To understand platform account health, you must respect marketplace policies as thoroughly as statutory compliance like <a href=\"https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/dac7_en\" target=\"_blank\" rel=\"noopener\">DAC7 tax reporting EU rules</a> or domestic guidelines from the <a href=\"https://www.belastingdienst.nl/wps/wcm/connect/nl/ondernemers/content/informatie-voor-verkopers-DAC7\" target=\"_blank\" rel=\"noopener\">Belastingdienst DAC7 seller guidelines</a>.</p>\n\n<p>To relist safely without triggering account flags, adhere to this operational protocol:</p>\n\n<figure class=\"infographic\" style=\"margin:32px 0;\"><svg viewBox=\"0 0 620 392\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Step overview\" style=\"width:100%;height:auto;max-width:620px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif\"><title>Step overview</title><desc>Wait before deleting: Allow a stale listing to sit for at least 21 to 30 days before recycling it. → Retake or modify product photos: Crop the main image slightly, adjust brightness or contrast by 3-5%, or swap the lead image for an alternate angle. → Rewrite the listing title and description: Rephrase your copy. → Adjust your price point: Relisting at the exact same uncompetitive price yields identical results.</desc><line x1=\"18\" y1=\"52\" x2=\"18\" y2=\"110\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"34\" r=\"16\" fill=\"#2563eb\"/><text x=\"18\" y=\"39\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">1</text><text x=\"48\" y=\"39\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"48\" dy=\"0\">Wait before deleting: Allow a stale listing to sit for at</tspan><tspan x=\"48\" dy=\"17\">least 21 to 30 days before recycling it.</tspan></text><line x1=\"18\" y1=\"146\" x2=\"18\" y2=\"204\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"128\" r=\"16\" fill=\"#2563eb\"/><text x=\"18\" y=\"133\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2</text><text x=\"48\" y=\"133\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"48\" dy=\"0\">Retake or modify product photos: Crop the main image slightly,</tspan><tspan x=\"48\" dy=\"17\">adjust brightness or contrast by 3-5%, or swap the lead image</tspan><tspan x=\"48\" dy=\"17\">for an alternate angle.</tspan></text><line x1=\"18\" y1=\"240\" x2=\"18\" y2=\"298\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"222\" r=\"16\" fill=\"#2563eb\"/><text x=\"18\" y=\"227\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3</text><text x=\"48\" y=\"227\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"48\" dy=\"0\">Rewrite the listing title and description: Rephrase your copy.</tspan></text><circle cx=\"18\" cy=\"316\" r=\"16\" fill=\"#2563eb\"/><text x=\"18\" y=\"321\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4</text><text x=\"48\" y=\"321\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"48\" dy=\"0\">Adjust your price point: Relisting at the exact same</tspan><tspan x=\"48\" dy=\"17\">uncompetitive price yields identical results.</tspan></text></svg><figcaption style=\"font-size:14px;color:#64748b;margin-top:8px;\">The steps below at a glance.</figcaption></figure><ol>\n  <li><strong>Wait before deleting:</strong> Allow a stale listing to sit for at least 21 to 30 days before recycling it. Never delete and recreate a listing within 48 hours.</li>\n  <li><strong>Retake or modify product photos:</strong> Crop the main image slightly, adjust brightness or contrast by 3-5%, or swap the lead image for an alternate angle. Changing the visual framing prevents hash-matching algorithms from identifying identical images.</li>\n  <li><strong>Rewrite the listing title and description:</strong> Rephrase your copy. If your title was \"Vintage Levi's 501 Jeans Blue W32\", rewrite it as \"Levi's 501 Straight Leg Denim W32 L32 Vintage Blue Wash\". Update keywords to capture missed search queries.</li>\n  <li><strong>Adjust your price point:</strong> Relisting at the exact same uncompetitive price yields identical results. Lower the price by 5-10%, or increase it slightly if you intend to send aggressive private offers to new likers.</li>\n</ol>\n\n<figure class=\"info-kaart info-kaart-checklist\" style=\"margin:32px 0;font-family:Inter,system-ui,-apple-system,sans-serif\"><div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px 22px;box-shadow:0 1px 3px rgba(15,23,42,.06)\"><div style=\"font-size:17px;font-weight:800;color:#0f172a;margin-bottom:6px\">How to relist old inventory safely</div><ul style=\"list-style:none;margin:0;padding:0\"><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">wait at least twenty-one to thirty days before deleting a stale listing</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">crop the main image slightly or adjust contrast by three to five percent</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">rewrite the product title and description with new keywords</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">lower the price by five to ten percent or adjust for private offers</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #0e7490;color:#0e7490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">publish during high-traffic evening periods between nineteen and twenty-one thirty</span></li></ul></div></figure><h2>How long does manual relisting take versus multi-channel automation?</h2>\n\n<p>Manual relisting is labor-intensive. For an individual item, the workflow requires locating original image files on your phone or desktop, downloading existing descriptions, deleting the old marketplace post, cropping photos to alter image metadata, uploading the media, selecting categories and attributes, and publishing. Done properly, this process consumes four to seven minutes per item.</p>\n\n<p>If your inventory holds 150 items across your workspace, recycling a third of that catalog manually every month demands 3.5 to 6 hours of repetitive data entry. That is operational time stolen directly from sourcing, product preparation, or order fulfillment.</p>\n\n<p>Smart operators eliminate manual entry by maintaining centralized product records. Omnivaleur publishes to seven channels from one intake form: Marktplaats, 2dehands, Vinted, eBay, Shopify, WooCommerce and Facebook Marketplace (beta). Instead of cycling visibility on a single platform, you distribute products across separate buyer networks simultaneously.</p>\n\n<p>A single item in Omnivaleur typically carries 3-5 active listings at once; the app tracks each platform's status separately. When a listing grows stale on one channel, you can delist and refresh that channel's record in seconds without retyping titles, attributes, or pricing structures from scratch.</p>\n\n<h2>How do algorithms rank fresh listings versus bumped posts?</h2>\n\n<p>Search algorithms on modern second-hand platforms balance two opposing forces: buyer relevance and marketplace monetization. Understanding their mechanics allows you to manipulate rank strategically.</p>\n\n<h3>The algorithmic life cycle of a fresh listing</h3>\n<p>When an item is first created, marketplace algorithms grant it an initial discovery test. On platforms like Vinted, Depop, and eBay, new items are pushed into recent feeds and real-time category searches for 24 to 72 hours. The platform monitors initial engagement closely: click-through rates (CTR) from search results, image expansions, favorite counts, and message inquiries.</p>\n\n<p>If users demonstrate immediate interest, the algorithm prolongs elevated rank. If users scroll past without engaging, the listing drops down the chronological and relevance indexes. By week three, organic discovery falls off a cliff. Relisting resets this evaluation cycle entirely, offering a second chance to catch active buyers during peak evening shopping hours.</p>\n\n<h3>How paid bumps interact with the ranking index</h3>\n<p>Paid bumps do not improve listing quality; they force placement. When you buy a bump on Marktplaats or Vinted, your item bypasses normal algorithmic testing and appears in dedicated promotional positions or top-of-page feeds. However, search engines remain conversion-focused. If your bumped listing receives thousands of impressions but zero clicks, modern algorithms note the poor engagement and lower its secondary organic visibility once the promotional period expires.</p>\n\n<p>Bumping works best when applied to items that already possess compelling visual presentation and market-aligned pricing. If your photography is substandard, relisting with improved imagery outperforms paid bumps every single time. Resellers moving high volumes of apparel can review our tactical manual on <a href=\"https://omnivaleur.com/reseller-tools/how-to-photograph-clothes-for-vinted\">how to photograph clothes for Vinted</a> to optimize CTR before spending ad money.</p>\n\n<h2>What is the ideal workflow to revive stale second-hand stock?</h2>\n\n<p>Rather than guessing whether to bump or relist, implement an objective decision tree. Evaluate your aging inventory every 14 days using this systematic framework:</p>\n\n<ol>\n  <li><strong>Day 1 to 14 (The Launch Window):</strong> Publish the listing across your core channels. Ensure descriptions contain precise brand, size, and condition metadata. Send direct discount offers to any user who favorites the item within 48 hours.</li>\n  <li><strong>Day 15 to 21 (The Evaluation Stage):</strong> Audit the listing metrics:\n    <ul>\n      <li><em>Scenario A (High views/favorites, no sale):</em> Send a targeted public price reduction of at least 10%. All current likers receive an automated platform notification. If the item carries a high margin (over €40 profit), purchase a 3-day paid bump right after dropping the price.</li>\n      <li><em>Scenario B (Zero favorites, low views):</em> The listing missed the algorithm. Do not spend money bumping this post. Flag it for relisting.</li>\n    </ul>\n  </li>\n  <li><strong>Day 30 (The Complete Refresh):</strong>\n    <ul>\n      <li>Delete the stale listing from the platform entirely.</li>\n      <li>Retake the cover photo under clean lighting or crop existing photos to clear file signatures.</li>\n      <li>Check competitor prices to ensure market alignment.</li>\n      <li>Relist during high-traffic evening periods (Sunday to Thursday, 19:00 to 21:30 CET).</li>\n    </ul>\n  </li>\n  <li><strong>Day 45+ (Multi-Channel Cross-Listing):</strong> If an item fails to sell on Vinted despite a relist, migrate it to a different audience. An item languishing on Vinted may find an immediate buyer on Marktplaats or eBay, where older demographics look for specific models. Learn how to bridge these ecosystems in our tutorial on <a href=\"https://omnivaleur.com/crosslisting/marktplaats-to-vinted\">Marktplaats to Vinted cross-listing</a>.</li>\n</ol>\n\n<h2>How does cross-listing outperform both bumping and relisting?</h2>\n\n<p>Resellers often lock themselves into an artificial dilemma: should I pay Vinted €1.50 to bump this jacket, or take five minutes to relist it? Both choices limit the item to one localized pool of shoppers.</p>\n\n<p>Cross-listing bypasses that limitation entirely. When you expand beyond a single app, you gain visibility across multiple European buying habits. Vinted dominates casual fashion across France, the Netherlands, Belgium, and Italy. Marktplaats controls Dutch domestic household goods. 2dehands serves Flemish Belgian trade. eBay opens doors to international collectors in Germany, the UK, and the United States who pay premium rates for niche inventory.</p>\n\n<p>Expanding across these platforms instantly multiplies impressions without paying recurring bump fees. A vintage leather jacket sitting unnoticed on Vinted for three weeks can sell within 48 hours when syndicated to Marktplaats and eBay. When managing multi-platform stock, keeping inventory synchronized is essential to prevent operational mishaps; review our standard operating procedure on <a href=\"https://omnivaleur.com/reseller-tools/how-to-avoid-selling-the-same-item-twice\">how to avoid selling the same item twice</a>.</p>\n\n<p>Every commercial transaction across the EU must also respect clear operational boundaries, including standard statutory <a href=\"https://europa.eu/youreurope/citizens/consumers/shopping/index_en.htm\" target=\"_blank\" rel=\"noopener\">EU consumer rights</a>. Understanding return policies and commercial thresholds protects your business longevity across all channels. If you are scaling beyond casual personal clearing, check our tax analysis on <a href=\"https://omnivaleur.com/reseller-tools/when-does-reselling-become-a-business-kvk\">when reselling becomes a business under KVK rules</a>.</p>\n\n<p>Instead of constantly fighting algorithm drop-offs on one platform, build a resilient multi-channel workflow. Relist smart, bump sparingly on premium inventory, and let multi-platform syndication do the heavy lifting for your store visibility.</p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/how-to-set-up-automatic-relisting-on-2dehands\">Automatic Relisting on 2dehands: Setup Guide 2026</a></p>",
+  "faq": [
+   {
+    "answer": "Dropping your price by at least 10% on platforms like Vinted and 2dehands sends an instant push notification to everyone who favorited the item. However, it does not push the listing back to the very top of general search results like a paid bump or a fresh relist does.",
+    "question": "Does dropping the price on a stale listing act like a bump?"
+   },
+   {
+    "answer": "No, mass-deleting dozens of items in a single hour triggers platform anti-bot filters and flags your profile for automated spam. Space your delisting and relisting actions out across several days, processing batches of five to ten items per session.",
+    "question": "Should I delete all stale listings at the same time before relisting?"
+   },
+   {
+    "answer": "When you delete a listing to relist it, all accumulated favorites and active chat threads for that listing are permanently erased. If an item already has dozens of watchers, try sending deep private discount offers before deleting the listing.",
+    "question": "What happens to existing item favorites when I relist an item?"
+   },
+   {
+    "answer": "Yes, provided you use dedicated automation platforms that mimic human input delays and maintain compliant integrations. Avoid unverified browser extensions that inject unauthorized scripts, as marketplace security filters routinely flag and suspend accounts using aggressive scraping scripts.",
+    "question": "Can I use third-party listing tools without violating platform terms?"
+   }
+  ],
+  "featured_image_url": "https://omnivaleur.com/assets/blog/scene/relisting-vs-bumping-second-hand.jpg",
+  "software_application_json_ld": {
+   "name": "Omnivaleur",
+   "@type": "SoftwareApplication",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR"
+   },
+   "@context": "https://schema.org",
+   "description": "Automatically cross-list and sync listings across Marktplaats, 2dehands, Vinted, eBay, Shopify, WooCommerce and Facebook Marketplace (beta), including background inventory sync.",
+   "featureList": [
+    "Automatic cross-listing to multiple platforms",
+    "Background sync of sold items",
+    "Bulk import of existing listings"
+   ],
+   "operatingSystem": "Web",
+   "applicationCategory": "BusinessApplication"
+  },
+  "competitor_research": {
+   "region": "nl",
+   "keyword": "relisting vs bumping second hand",
+   "max_words": 1000,
+   "questions": [
+    "How often should you relist your Vinted items?",
+    "Can relisting get my Vinted account banned?",
+    "What's the difference between 'bumping' and 'relisting' on Vinted?",
+    "How long does manual relisting take?",
+    "Should you tweak the item before relisting it?",
+    "What is relisting?",
+    "Relisting vs Bumping: what's the difference?",
+    "What's the difference between \"bumping\" and \"relisting\" on Vinted?",
+    "How do I relist an item on Vinted?",
+    "Does relisting on Vinted cost anything?",
+    "Is it better to bump or relist on Vinted?",
+    "How often should I relist items on Vinted?",
+    "How long does a bump last on Vinted?",
+    "Is bumping on Vinted worth it?",
+    "Does bumping guarantee a sale?",
+    "Can you bump for free on Vinted?",
+    "What is the difference between bumping and relisting on Vinted?"
+   ],
+   "competitors": [
+    {
+     "h1": [
+      "Why and how to relist your Vinted items"
+     ],
+     "h2": [
+      "What is relisting?",
+      "Why it works",
+      "Relisting vs Bumping: what's the difference?",
+      "How to relist manually",
+      "Mistakes to avoid",
+      "The ideal frequency",
+      "How long does manual relisting really take",
+      "Automate it with Relisted",
+      "FAQ — Your most frequent questions",
+      "Go further"
+     ],
+     "h3": [
+      "How often should you relist your Vinted items?",
+      "Can relisting get my Vinted account banned?",
+      "What's the difference between \"bumping\" and \"relisting\" on Vinted?",
+      "How long does manual relisting take?",
+      "Should you tweak the item before relisting it?",
+      "Relist in 1 click"
+     ],
+     "url": "https://relisted.io/en/blog/relist-vinted",
+     "title": "Why and how to relist your Vinted items | Relisted",
+     "images": 1,
+     "schema": [
+      "Answer",
+      "BlogPosting",
+      "FAQPage",
+      "HowTo",
+      "HowToStep",
+      "ImageObject",
+      "Organization",
+      "Question",
+      "WebPage"
+     ],
+     "tables": 0,
+     "questions": [
+      "How often should you relist your Vinted items?",
+      "Can relisting get my Vinted account banned?",
+      "What's the difference between 'bumping' and 'relisting' on Vinted?",
+      "How long does manual relisting take?",
+      "Should you tweak the item before relisting it?",
+      "What is relisting?",
+      "Relisting vs Bumping: what's the difference?",
+      "What's the difference between \"bumping\" and \"relisting\" on Vinted?"
+     ],
+     "word_count": 1000,
+     "meta_description": "The complete guide to relisting on Vinted: why it works, when to do it, and the mistakes to avoid. Boost your sales."
+    },
+    {
+     "h1": [
+      "HowtorelistanitemonVinted"
+     ],
+     "h2": [
+      "On this page",
+      "How to relist, step by step",
+      "What relisting costs you",
+      "When relisting is the right move",
+      "When to bump or drop the price instead",
+      "Deciding this across a large closet",
+      "Frequently asked questions",
+      "More onvisibility"
+     ],
+     "h3": [
+      "How do I relist an item on Vinted?",
+      "Does relisting on Vinted cost anything?",
+      "Is it better to bump or relist on Vinted?",
+      "How often should I relist items on Vinted?"
+     ],
+     "url": "https://www.vintsale.com/guides/how-to-relist-on-vinted",
+     "title": "How to Relist on Vinted (and When Not To) | VintSale",
+     "images": 0,
+     "schema": [
+      "Answer",
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "FAQPage",
+      "ImageObject",
+      "ListItem",
+      "Organization",
+      "Question",
+      "WebPage",
+      "WebSite"
+     ],
+     "tables": 0,
+     "questions": [
+      "How do I relist an item on Vinted?",
+      "Does relisting on Vinted cost anything?",
+      "Is it better to bump or relist on Vinted?",
+      "How often should I relist items on Vinted?"
+     ],
+     "word_count": 678,
+     "meta_description": "How to relist a Vinted item step by step, what relisting costs you, and when bumping or a price drop is the better choice."
+    },
+    {
+     "h1": [
+      "Whatdoes“bumped”meanonVinted?"
+     ],
+     "h2": [
+      "On this page",
+      "Why listings need bumping at all",
+      "What bumping costs",
+      "Bump vs relist: which to use",
+      "When bumping is a waste of money",
+      "Bumping at scale without babysitting it",
+      "Frequently asked questions",
+      "More onvisibility"
+     ],
+     "h3": [
+      "How long does a bump last on Vinted?",
+      "Is bumping on Vinted worth it?",
+      "Does bumping guarantee a sale?",
+      "Can you bump for free on Vinted?",
+      "What is the difference between bumping and relisting on Vinted?"
+     ],
+     "url": "https://www.vintsale.com/guides/what-does-bumped-mean-on-vinted",
+     "title": "What Does Bumped Mean on Vinted? Bump Explained (2026) | VintSale",
+     "images": 0,
+     "schema": [
+      "Answer",
+      "Article",
+      "BreadcrumbList",
+      "ContactPoint",
+      "FAQPage",
+      "ImageObject",
+      "ListItem",
+      "Organization",
+      "Question",
+      "WebPage",
+      "WebSite"
+     ],
+     "tables": 0,
+     "questions": [
+      "How long does a bump last on Vinted?",
+      "Is bumping on Vinted worth it?",
+      "Does bumping guarantee a sale?",
+      "Can you bump for free on Vinted?",
+      "What is the difference between bumping and relisting on Vinted?"
+     ],
+     "word_count": 830,
+     "meta_description": "Bumping on Vinted pushes a listing back to the top of search results for 3 days. Here is what it costs, when it works, and when relisting is the better move."
+    }
+   ],
+   "covered_subtopics": [
+    "automate it with relisted",
+    "bump vs relist: which to use",
+    "bumping at scale without babysitting it",
+    "deciding this across a large closet",
+    "faq — your most frequent questions",
+    "frequently asked questions",
+    "go further",
+    "how long does manual relisting really take",
+    "how to relist manually",
+    "how to relist, step by step",
+    "mistakes to avoid",
+    "more onvisibility",
+    "on this page",
+    "relisting vs bumping: what's the difference?",
+    "the ideal frequency",
+    "what bumping costs",
+    "what is relisting?",
+    "what relisting costs you",
+    "when bumping is a waste of money",
+    "when relisting is the right move",
+    "when to bump or drop the price instead",
+    "why it works",
+    "why listings need bumping at all"
+   ]
+  },
+  "related_slugs": [],
+  "status": "published",
+  "published_at": "2026-10-09T14:48:58.947796+00:00",
+  "created_at": "2026-10-09T14:48:59.080986+00:00",
+  "updated_at": "2026-10-09T14:48:59.080986+00:00",
+  "takeaways": [
+   "Bumping pays platforms for temporary search visibility, whereas relisting resets algorithmic organic rank without upfront costs.",
+   "Re-uploading duplicate photos on Vinted without metadata changes triggers automated spam detection and shadowbans.",
+   "Marktplaats and 2dehands charge higher bump fees that often erode margins on inventory priced under €30.",
+   "Cross-listing across multiple European platforms generates more views than paying to bump an uncompetitive item repeatedly."
+  ],
+  "article_json_ld": {
+   "@type": "Article",
+   "image": "https://omnivaleur.com/assets/blog/scene/relisting-vs-bumping-second-hand.jpg",
+   "author": {
+    "url": "https://omnivaleur.com",
+    "name": "Daniel de Koning",
+    "@type": "Person",
+    "jobTitle": "Founder, Omnivaleur",
+    "knowsAbout": [
+     "cross-listing",
+     "reselling",
+     "Marktplaats",
+     "Vinted",
+     "eBay",
+     "Etsy",
+     "Shopify"
+    ]
+   },
+   "@context": "https://schema.org",
+   "headline": "Relisting vs Bumping Second Hand: The Complete 2026 Reseller Visibility Guide",
+   "publisher": {
+    "@id": "https://omnivaleur.com/#organization",
+    "url": "https://omnivaleur.com",
+    "logo": {
+     "url": "https://omnivaleur.com/logo.png",
+     "@type": "ImageObject"
+    },
+    "name": "Omnivaleur",
+    "@type": "Organization",
+    "sameAs": [
+     "https://www.tiktok.com/@omnivaleur",
+     "https://www.instagram.com/omnivaleur/",
+     "https://www.youtube.com/@Omnivaleur",
+     "https://nl.pinterest.com/Omnivaleur/",
+     "https://www.threads.com/@omnivaleur",
+     "https://www.instagram.com/omnivaleurnl/",
+     "https://www.tiktok.com/@omni.valeur",
+     "https://www.youtube.com/@OmnivaleurNL",
+     "https://chromewebstore.google.com/detail/omnivaleur/gfaogapbhaacfbpdppdcmnkjndlphleh"
+    ]
+   },
+   "wordCount": 2461,
+   "inLanguage": "en",
+   "description": "Relisting vs bumping second hand items: discover costs, platform algorithms, shadowban risks, and how to revive stale inventory across EU marketplaces.",
+   "dateModified": "2026-10-09T14:48:58.947796+00:00",
+   "datePublished": "2026-10-09T14:48:58.947796+00:00",
+   "mainEntityOfPage": {
+    "@id": "https://omnivaleur.com/reseller-tools/relisting-vs-bumping-second-hand",
+    "@type": "WebPage"
+   }
+  },
+  "language": "en",
+  "translation_of": null
+ },
+ {
+  "id": "63279647-7d41-49b1-b32b-5468bf842f04",
+  "pillar": "B",
+  "region": "nl",
+  "slug": "opnieuw-plaatsen-of-omhoogbellen-nl",
+  "intent_key": "nl:B:opnieuw-plaatsen-of-omhoogbellen-nl",
+  "primary_keyword": "relisting vs bumping second hand",
+  "title": "Relisten vs Omhoogplaatsen: Gids voor Resellers 2026",
+  "meta_description": "Relisten versus omhoogplaatsen van tweedehands artikelen: ontdek kosten, algoritmes, shadowban-risico's en hoe je dode voorraad nieuw leven inblaast.",
+  "h1": "Relisten vs Omhoogplaatsen Tweedehands: De Volledige Zichtbaarheidsgids voor Resellers 2026",
+  "quick_answer": "Relisten verwijdert een dode advertentie en publiceert gratis een gloednieuwe post, waardoor de algoritme-scores gereset worden. Omhoogplaatsen kost een platformfee (€1,15 tot €3,50) om een bestaande advertentie tijdelijk een duwtje in de rug te geven. Relisten werkt het best bij dode voorraad; omhoogplaatsen past bij snelle verkopen van populaire items.",
+  "body_html": "<p>Elke Europese reseller komt de muur van dode voorraad tegen. Je scoort een solide vintage jas of een verzamelbaar bordspel, fotografeert het, schrijft een nauwkeurige beschrijving en prijst het eerlijk. Twee weken later bungelt de advertentie onderaan de feed met nul favorieten en handvol vertoningen. Je hebt twee keuzes: het platform betalen om het item omhoog te plaatsen, of het handmatig verwijderen en helemaal opnieuw relisten.</p>\n\n<p>De keuze tussen relisten en omhoogplaatsen bepaalt je winstmarges en hoe algoritmes met je account omgaan. Als je te vaak omhoogplaatst, vreten microfees je marges op. Als je onzorgvuldig relist, vlaggen platformbots je account voor dubbele spam. Laten we ontleden hoe beide methoden achter de schermen werken op grote tweedehandsmarktplaatsen in 2026.</p>\n\n<h2>Wat is het mechanische verschil tussen relisten en omhoogplaatsen?</h2>\n\n<p>Het primaire verschil zit in database-indexering en financiële kosten. Wanneer je betaalt voor een omhoogplaatsing — zoals een \"Uitgelicht item\" of \"Omhoogplaatsen\" op Vinted, of \"Omhoogplaatsen\" op Marktplaats en 2dehands — behoudt de marktplaats je originele advertentie-ID, aantal favorieten en historische engagementdata. De marktplaatsvlag geeft je item simpelweg een tijdelijke promotionele prioriteitsvlag. Drie tot zeven dagen lang injecteert de zoekmachine je advertentie in de top van de feed en in gesponsorde slots voor gebruikers die zoeken op gerelateerde trefwoorden.</p>\n\n<p>Relisten daarentegen creëert een geheel nieuw databaserecord. Je verwijdert of archiveert de bestaande advertentie en publiceert een onafhankelijk product. Deze actie wijst een gloednieuwe tijdstempel, een verse URL en een schone lei toe. Het platformalgoritme behandelt het item als nieuw geplaatste voorraad en duwt het direct in de \"Nieuwste\" feeds zonder promotiekosten in rekening te brengen.</p>\n\n<p>Omhoogplaatsen koopt tijdelijke zichtbaarheid voor een gevestigde, verouderende advertentie. Relisten buit de algoritmische frisheid uit door de digitale levenscyclus van het item te resetten. Geen van beide benaderingen fixt fundamenteel gebrekkige advertenties met slechte belichting of onrealistische prijzen, maar beide geven concurrerende items een tweede kans om ontdekt te worden door kopers.</p>\n\n<figure class=\"app-shot\" style=\"margin:28px 0\"><img src=\"/assets/dashboard/stale-listings.webp\" alt=\"Omnivaleur stale stock screen flagging listings that have been sitting unsold\" width=\"1200\" height=\"633\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;border:1px solid #e2e8f0\"><figcaption style=\"font-size:13px;color:#64748b;margin-top:8px;text-align:center\">Dode voorraad wordt automatisch gemarkeerd, zodat de items die al maanden onverkocht liggen naar boven komen in plaats van weg te zakken in de lijst.</figcaption></figure><figure class=\"platform-shot\" style=\"margin:24px 0\"><img src=\"/assets/platforms/marktplaats.webp\" alt=\"Screenshot van de Marktplaats-interface\" width=\"1200\" height=\"750\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;border-radius:10px;border:1px solid #e2e8f0\"><figcaption style=\"font-size:13px;color:#64748b;margin-top:8px;text-align:center\">De Marktplaats-interface — zoekbalk, categorieën en het advertentie-overzicht waar verkopers in plaatsen.</figcaption></figure><h2>Wat kost omhoogplaatsen op Europese marktplaatsen?</h2>\n\n<p>De kosten voor betaald omhoogplaatsen variëren enorm per platform, artikelcategorie en advertentiewaarde. Microfees stapelen zich snel op wanneer je ze toepast op een groeiende voorraadachterstand. Hier is een overzicht van wat omhoogplaatsen kost op de belangrijkste Europese tweedehandsplatformen:</p>\n\n<figure class=\"infographic\" style=\"margin:32px 0;\"><svg viewBox=\"0 0 620 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Gemiddelde kosten (EUR)\" style=\"width:100%;height:auto;max-width:620px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif\"><title>Gemiddelde kosten (EUR)</title><desc>Vinted: 1.15–1.95; Marktplaats: 1.99–3.5; 2dehands: 1.5–3; eBay (DE/NL/FR): 2–12</desc><text x=\"0\" y=\"20\" font-size=\"15\" fill=\"#0f172a\" font-weight=\"700\"><tspan x=\"0\" dy=\"0\">Gemiddelde kosten (EUR)</tspan></text><text x=\"0\" y=\"69\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"0\" dy=\"0\">Vinted</tspan></text><rect x=\"210\" y=\"58\" width=\"340\" height=\"14\" rx=\"7\" fill=\"#f1f5f9\"/><rect x=\"242.6\" y=\"58\" width=\"22.7\" height=\"14\" rx=\"4\" fill=\"#2563eb\"/><text x=\"273.2\" y=\"69\" font-size=\"13\" fill=\"#64748b\">1.15–1.95</text><text x=\"0\" y=\"109\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"0\" dy=\"0\">Marktplaats</tspan></text><rect x=\"210\" y=\"98\" width=\"340\" height=\"14\" rx=\"7\" fill=\"#f1f5f9\"/><rect x=\"266.4\" y=\"98\" width=\"42.8\" height=\"14\" rx=\"4\" fill=\"#2563eb\"/><text x=\"317.2\" y=\"109\" font-size=\"13\" fill=\"#64748b\">1.99–3.5</text><text x=\"0\" y=\"149\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"0\" dy=\"0\">2dehands</tspan></text><rect x=\"210\" y=\"138\" width=\"340\" height=\"14\" rx=\"7\" fill=\"#f1f5f9\"/><rect x=\"252.5\" y=\"138\" width=\"42.5\" height=\"14\" rx=\"4\" fill=\"#2563eb\"/><text x=\"303.0\" y=\"149\" font-size=\"13\" fill=\"#64748b\">1.5–3</text><text x=\"0\" y=\"189\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"0\" dy=\"0\">eBay (DE/NL/FR)</tspan></text><rect x=\"210\" y=\"178\" width=\"340\" height=\"14\" rx=\"7\" fill=\"#f1f5f9\"/><rect x=\"266.7\" y=\"178\" width=\"283.3\" height=\"14\" rx=\"4\" fill=\"#2563eb\"/><text x=\"558.0\" y=\"189\" font-size=\"13\" fill=\"#64748b\">2–12</text></svg><figcaption style=\"font-size:14px;color:#64748b;margin-top:8px;\">Visueel overzicht van de tabel hieronder: Gemiddelde kosten (EUR).</figcaption></figure><table>\n  <thead>\n    <tr>\n      <th>Marktplaats</th>\n      <th>Functienaam</th>\n      <th>Gemiddelde kosten (EUR)</th>\n      <th>Duur</th>\n      <th>Meest geschikt voor</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong>Vinted</strong></td>\n      <td>Standaard bump / Spotlight</td>\n      <td>€1,15 – €1,95 (Bump) / €6,95 (Kledingkast Spotlight)</td>\n      <td>3 dagen (Bump) / 7 dagen (Spotlight)</td>\n      <td>Kleding met gemiddelde tot hoge vraag geprijsd boven €25</td>\n    </tr>\n    <tr>\n      <td><strong>Marktplaats</strong></td>\n      <td>Omhoogplaatsen / Dagtopper</td>\n      <td>€1,99 – €3,50 per bump</td>\n      <td>1 dag push (Omhoogplaatsen) / 24 uur topstek</td>\n      <td>Lokaal op te halen items met hoge waarde, meubels, gereedschap</td>\n    </tr>\n    <tr>\n      <td><strong>2dehands</strong></td>\n      <td>Omhoogbieden / Topadvertentie</td>\n      <td>€1,50 – €3,00 per actie</td>\n      <td>Variabel op basis van categorieconcurrentie</td>\n      <td>Regionale verkoop in Vlaanderen, elektronica, fietsen</td>\n    </tr>\n    <tr>\n      <td><strong>eBay (DE/NL/FR)</strong></td>\n      <td>Promoted Listings Standard</td>\n      <td>Kosten per verkoop (doorgaans 2% tot 12% ad fee)</td>\n      <td>Gehele advertentieduur tot verkoop</td>\n      <td>Long-tail items, verzamelobjecten, internationale kopers</td>\n    </tr>\n  </tbody>\n</table>\n\n<p>Op Vinted kost een driedaagse bump op een T-shirt van €12 al €1,15. Die enkele bump snoept bijna 10% van je Bruto verkoopprijs op. Als het item twee rondes van omhoogplaatsen nodig heeft voordat het verkoopt, bereikt je promotiekostenpost €2,30. Als je verpakkingsmaterialen en je inkoopkosten meetelt, stort je netimandemunt in elkaar. Het berekenen van je unit economics voordat je betaalde boosts inzet is cruciaal, zoals we uitleggen in onze gids over <a href=\"/nl/reseller-tools/tweedehands-artikelen-prijzen-strategie\">hoe je tweedehands artikelen prijst</a>.</p>\n\n<p>Marktplaats en 2dehands werken met fee-modellen waarbij promotiekosten hoger oplopen in commerciële categorieën. Het inzetten van betaalde bumps op artikelen met lagere marges levert zelden een positief rendement op. Resellers die hun boeken bijhouden realiseren zich snel dat betaalde bumps gereserveerd moeten worden voor voorraad met flinke winstbuffers.</p>\n\n<h2>Wanneer is omhoogplaatsen je geld waard en wanneer is het zonde?</h2>\n\n<p>Omhoogplaatsen fungeert als een versneller, geen remedie. Als een advertentie gedurende vier weken geen favorieten, weergaven of biedingen aantrok, zal het pushen naar de top van de feed kopers niet dwingen om het te kopen. Het omhoogplaatsen van een onaantrekkelijk item zendt simpelweg slechte foto's en hoge prijzen sneller uit naar meer shoppers.</p>\n\n<p>Betaal alleen voor een omhoogplaatsing onder deze specifieke operationele omstandigheden:</p>\n\n<ul>\n  <li><strong>Hoge bestaande interesse:</strong> Het item heeft 15 of meer favorieten verzameld, maar geen enkele kijker heeft de knoop doorgehakt. Een bump duwt de advertentie terug naar de actieve feeds van diekijkers en waarschuwt ze dat het item weer tractie krijgt.</li>\n  <li><strong>Tijdsgevoelige seizoensvraag:</strong> Je hebt winterjassen begin november, festivaloutfits in juni, of kerstcadeaus twee weken voor Kerstmis. Het verkoopvenster is smal, waardoor directe zoekzichtbaarheid de microfee waard is.</li>\n  <li><strong>Hoge gemiddelde orderwaarde:</strong> Bij een designer handtas van €180 vertegenwoordigt een investering van €1,95 voor een bump nauwelijks 1% van de verkoopwaarde. Als die plaatsing de voorraadomloopsnelheid met twee weken versnelt, rechtvaardigt de kapitaalefficiëntie de kosten.</li>\n  <li><strong>Kledingkast Spotlights tijdens inkoopdrops:</strong> Op Vinted werkt het activeren van een Wardrobe Spotlight van 7 dagen (€6,95) uitzonderlijk goed direct na het uploaden van 20 tot 30 gecureerde stuks. Het stelt je hele kast bloot aan kopers die meerdere items tegelijk bundelen.</li>\n</ul>\n\n<p>Daarentegen blijkt omhoogplaatsen verspillend bij massaproducten met moordende concurrentie. Ga geen basic fast-fashion items, alom verkrijgbare boeken of artikelen onder de €20 omhoogplaatsen. Voor voorraad in die categorieën wissen betaalde promoties systematisch je marges uit. Om basale weergaven te genereren zonder platforms te betalen, bekijk je de operationele stappen in <a href=\"/nl/reseller-tools/hoe-krijg-je-meer-weergaven-op-vinted\">hoe je meer weergaven krijgt op Vinted</a>.</p>\n\n<h2>Kan relisten ervoor zorgen dat je marktplaatsaccounts worden gebanned of geshadowbanned?</h2>\n\n<p>Ja. Agressief, onbeheerd relisten activeert geautomatiseerde anti-spamalgoritmes op moderne marktplaatsen. Platforms hebben liever dat verkopers betalen voor zichtbaarheidsboosts in plaats van advertenties gratis te recyclen. Hierdoor implementeren engineeringteams systemen die ontworpen zijn om geautomatiseerde of herhalende advertentiemanipulatie te vangen.</p>\n\n<p>Vinted hanteert strikte algoritmes voor het detecteren van duplicaten. Wanneer je foto's uploadt die exact overeenkomen met de pixelafmetingen, EXIF-data of visuele hash van een item dat vijf minuten eerder is verwijderd, vlagt het algoritme de nieuwe upload als dubbele spam. De consequenties variëren van stille algoritmische onderdrukking — een \"shadowban\" waarbij vertoningen dalen tot bijna nul — tot tijdelijke accountopschortingen. Om de gezondheid van je platformaccount te begrijpen, moet je het marktplaatsbeleid net zo serieus nemen als wettelijke naleving zoals <a href=\"https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/dac7_en\" target=\"_blank\" rel=\"noopener\">DAC7 belastingrapportage EU-regels</a> of nationale richtlijnen van de <a href=\"https://www.belastingdienst.nl/wps/wcm/connect/nl/ondernemers/content/informatie-voor-verkopers-DAC7\" target=\"_blank\" rel=\"noopener\">Belastingdienst DAC7-verkopersrichtlijnen</a>.</p>\n\n<p>Om veilig te relisten zonder accountvlaggen te activeren, houd je je aan dit operationele protocol:</p>\n\n<figure class=\"infographic\" style=\"margin:32px 0;\"><svg viewBox=\"0 0 620 392\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Stappenoverzicht\" style=\"width:100%;height:auto;max-width:620px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif\"><title>Stappenoverzicht</title><desc>Wacht voor het verwijderen: Laat een dode advertentie ten minste 21 tot 30 dagen staan voordat je hem recycled. → Maak nieuwe productfoto's of pas ze aan: Snijd de hoofdafbeelding iets bij, pas helderheid of contrast aan met 3-5%, of wissel de hoofdfoto in voor een andere hoek. → Herschrijf de titel en beschrijving: Herformuleer je tekst. → Pas je prijs aan: Het relisten tegen exact dezelfde niet-concurrerende prijs levert identieke resultaten op.</desc><line x1=\"18\" y1=\"52\" x2=\"18\" y2=\"110\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"34\" r=\"16\" fill=\"#2563eb\"/><text x=\"18\" y=\"39\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">1</text><text x=\"48\" y=\"39\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"48\" dy=\"0\">Wacht voor het verwijderen: Laat een dode advertentie ten</tspan><tspan x=\"48\" dy=\"17\">minste 21 tot 30 dagen staan voordat je hem recycled.</tspan></text><line x1=\"18\" y1=\"146\" x2=\"18\" y2=\"204\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"128\" r=\"16\" fill=\"#2563eb\"/><text x=\"18\" y=\"133\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2</text><text x=\"48\" y=\"133\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"48\" dy=\"0\">Maak nieuwe productfoto's of pas ze aan: Snijd de</tspan><tspan x=\"48\" dy=\"17\">hoofdafbeelding iets bij, pas helderheid of contrast aan</tspan><tspan x=\"48\" dy=\"17\">met 3-5%, of wissel de hoofdfoto in voor een andere hoek.</tspan></text><line x1=\"18\" y1=\"240\" x2=\"18\" y2=\"298\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"222\" r=\"16\" fill=\"#2563eb\"/><text x=\"18\" y=\"227\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3</text><text x=\"48\" y=\"227\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"48\" dy=\"0\">Herschrijf de titel en beschrijving: Herformuleer je tekst.</tspan></text><circle cx=\"18\" cy=\"316\" r=\"16\" fill=\"#2563eb\"/><text x=\"18\" y=\"321\" font-size=\"14\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4</text><text x=\"48\" y=\"321\" font-size=\"14\" fill=\"#0f172a\"><tspan x=\"48\" dy=\"0\">Pas je prijs aan: Het relisten tegen exact dezelfde</tspan><tspan x=\"48\" dy=\"17\">niet-concurrerende prijs levert identieke resultaten op.</tspan></text></svg><figcaption style=\"font-size:14px;color:#64748b;margin-top:8px;\">De stappen hieronder in het kort.</figcaption></figure><ol>\n  <li><strong>Wacht voor het verwijderen:</strong> Laat een dode advertentie ten minste 21 tot 30 dagen staan voordat je hem recycled. Verwijder en hermaak nooit een advertentie binnen 48 uur.</li>\n  <li><strong>Maak nieuwe productfoto's of pas ze aan:</strong> Snijd de hoofdafbeelding iets bij, pas helderheid of contrast aan met 3-5%, of wissel de hoofdfoto in voor een andere hoek. Het veranderen van de visuele uitsnede voorkomt dat hash-matching-algoritmes identieke afbeeldingen herkennen.</li>\n  <li><strong>Herschrijf de titel en beschrijving:</strong> Herformuleer je tekst. Als je titel \"Vintage Levi's 501 Jeans Blue W32\" was, herschrijf deze dan als \"Levi's 501 Straight Leg Denim W32 L32 Vintage Blauwe Washed\". Update trefwoorden om gemiste zoekopdrachten te vangen.</li>\n  <li><strong>Pas je prijs aan:</strong> Het relisten tegen exact dezelfde niet-concurrerende prijs levert identieke resultaten op. Verlaag de prijs met 5-10%, of verhoog hem iets als je van plan bent agressieve privé-aanbiedingen te sturen naar nieuwe likers.</li>\n</ol>\n<h2>Hoeveel tijd kost handmatig relisten versus multi-channel automatisering?</h2>\n\n<p>Handmatig relisten kost veel tijd. Voor een enkel artikel vereist de workflow het opzoeken van originele afbeeldingsbestanden op je telefoon of desktop, het downloaden van bestaande beschrijvingen, het verwijderen van de oude marktplaats-post, het bijsnijden van foto's om bestandsmetadata aan te passen, het uploaden van de media, en het selecteren van categorieën en attributen. Als je dit goed doet, kost dit proces vier tot zeven minuten per item.</p>\n\n<p>Als je voorraad 150 items telt in je werkruimte, kost het maandelijks handmatig recyclen van een derde van die catalogus je 3,5 tot 6 uur aan repetitieve data-invoer. Dat is operationele tijd die direct gestolen wordt van het inkopen, klaarmaken van producten of orderverwerking.</p>\n\n<p>Slimme ondernemers elimineren handmatige invoer door gecentraliseerde productgegevens bij te houden. Omnivaleur publiceert naar zeven kanalen vanuit één invoerformulier: Marktplaats, 2dehands, Vinted, eBay, Shopify, WooCommerce en Facebook Marketplace (beta). In plaats van zichtbaarheid te cyclen op één platform, verspreid je producten tegelijkertijd over afzonderlijke kopersnetwerken.</p>\n\n<p>Eén enkel item in Omnivaleur heeft doorgaans 3-5 actieve advertenties tegelijk; de app houdt de status van elk platform afzonderlijk bij. Wanneer een advertentie doodloopt op het ene kanaal, kun je de registratie van dat kanaal binnen seconden verwijderen en verversen zonder titels, attributen of prijzen helemaal opnieuw in te typen.</p>\n\n<h2>Hoe rangschikken algoritmes verse advertenties versus omhooggeplaatste posts?</h2>\n\n<p>Zoekalgoritmes op moderne tweedehandsplatformen balanceren twee tegengestelde krachten: relevantie voor de koper en monetisatie van de marktplaats. Door hun mechanisme te begrijpen, kun je de ranking strategisch beïnvloeden.</p>\n\n<h3>De algoritmische levenscyclus van een verse advertentie</h3>\n<p>Wanneer een item voor het eerst wordt aangemaakt, gunnen marktplaatsalgoritmes het een initiële ontdekkingstest. Op platforms zoals Vinted, Depop en eBay worden nieuwe items gedurende 24 tot 72 uur in recente feeds en realtime categoriezoekopdrachten geduwd. Het platform volgt de vroege betrokkenheid nauwlettend: click-through rates (CTR) vanuit zoekresultaten, uitgeklapte foto's, aantal favorieten en chatvragen.</p>\n\n<p>Als gebruikers direct interesse tonen, verlengt het algoritme de verhoogde positie. Als gebruikers er zonder interactie langs scrollen, zakt de advertentie in de chronologische en relevantie-indexen. Tegen week treedt de organische ontdekking in een vrije val. Relisten reset deze evaluatiecyclus volledig, wat een tweede kans biedt om actieve kopers te bereiken tijdens piekuren in de avond.</p>\n\n<h3>Hoe betaalde bumps interacteren met de rankingindex</h3>\n<p>Betaalde bumps verbeteren de advertentiekwaliteit niet; ze forceren een plek. Wanneer je een bump koopt op Marktplaats of Vinted, slaat je item normale algoritmische tests over en verschijnt het in speciale promotieposities of top-of-page feeds. Zoekmachines blijven echter conversiegericht. Als jouw omhooggeplaatste advertentie duizenden vertoningen krijgt maar nul klikken, merken moderne algoritmes de slechte betrokkenheid op en verlagen ze je secundaire organische zichtbaarheid zodra de promotieperiode afloopt.</p>\n\n<p>Omhoogplaatsen werkt het best wanneer het wordt toegepast op items die al een overtuigende visuele presentatie en marktconforme prijs hebben. Als je fotografie onder de maat is, presteert relisten met verbeterde beelden elke keer weer beter dan betaalde bumps. Resellers die grote volumes kleding verplaatsen kunnen onze tactische handleiding bekijken over <a href=\"/nl/reseller-tools/kleding-fotograferen-voor-vinted\">hoe je kleding fotografeert voor Vinted</a> om je CTR te optimaliseren voordat je advertentiegeld uitgeeft.</p>\n\n<h2>Wat is de ideale workflow om dode tweedehands voorraad nieuw leven in te blazen?</h2>\n\n<p>In plaats van te gokken of je moet omhoogplaatsen of relisten, implementeer je een objectieve beslisboom. Evalueer je verouderende voorraad elke 14 dagen met dit systematische framework:</p>\n\n<ol>\n  <li><strong>Dag 1 tot 14 (Het lanceervenster):</strong> Publiceer de advertentie op je kernkanalen. Zorg ervoor dat beschrijvingen precieze merk-, maat- en conditiemetadata bevatten. Stuur directe kortingsaanbiedingen naar elke gebruiker die het item binnen 48 uur favoriet maakt.</li>\n  <li><strong>Dag 15 tot 21 (De evaluatiefase):</strong> Controleer de advertentiemetrics:\n    <ul>\n      <li><em>Scenario A (Hoge weergaven/favorieten, geen verkoop):</em> Stuur een gerichte openbare prijsverlaging van minstens 10%. Alle huidige likers ontvangen een geautomatiseerde platformnotificatie. Als het item een hoge marge heeft (meer dan €40 winst), koop dan direct na het verlagen van de prijs een betaalde bump van 3 dagen.</li>\n      <li><em>Scenario B (Nul favorieten, lage weergaven):</em> De advertentie heeft het algoritme gemist. Geef geen geld uit aan het omhoogplaatsen van deze post. Markeer hem om te relisten.</li>\n    </ul>\n  </li>\n  <li><strong>Dag 30 (De complete opfrisbeurt):</strong>\n    <ul>\n      <li>Verwijder de dode advertentie volledig van het platform.</li>\n      <li>Maak de omslagfoto opnieuw bij schone belichting of snijd bestaande foto's bij om bestandshandtekeningen te wissen.</li>\n      <li>Controleer concurrentieprijzen om marktconformiteit te garanderen.</li>\n      <li>Relist tijdens drukke avondperiodes (zondag tot donderdag, 19:00 tot 21:30 uur CET).</li>\n    </ul>\n  </li>\n  <li><strong>Dag 45+ (Multi-channel crosslisten):</strong> Als een item op Vinted niet verkoopt ondanks een relist, migreer het dan naar een ander publiek. Een item dat wegkwijnt op Vinted kan een directe koper vinden op Marktplaats of eBay, waar oudere demografieën naar specifieke modellen zoeken. Leer hoe je deze ecosystemen overbrugt in onze tutorial over <a href=\"/nl/crosslisten/marktplaats-naar-vinted\">Marktplaats naar Vinted crosslisten</a>.</li>\n</ol>\n\n<h2>Hoe verslaat crosslisten zowel omhoogplaatsen als relisten?</h2>\n\n<p>Resellers sluiten zichzelf vaak op in een kunstmatig dilemma: moet ik Vinted €1,50 betalen om deze jas omhoog te plaatsen, of vijf minuten nemen om hem te relisten? Beide keuzes beperken het item tot één gelokaliseerde pool van shoppers.</p>\n\n<p>Crosslisten omzeilt die beperking volledig. Wanneer je uitbreidt buiten één app, krijg je zichtbaarheid over meerdere Europese koopgewoonten. Vinted domineert casual mode in Frankrijk, Nederland, België en Italië. Marktplaats beheerst de Nederlandse huishoudelijke goederen. 2dehands bedient de Vlaamse Belgische handel. eBay opent de deur naar internationale verzamelaars in Duitsland, het VK en de Verenigde Staten die premium prijzen betalen voor nichevoorraad.</p>\n\n<p>Uitbreiden over deze platforms vermenigvuldigt direct de vertoningen zonder terugkerende bumpfees te betalen. Een vintage leren jas die drie weken onopgemerkt op Vinted ligt, kan binnen 48 uur verkopen wanneer deze wordt gesyndiceerd naar Marktplaats en eBay. Bij het beheren van multi-platformvoorraad is het essentieel om de inventaris gesynchroniseerd te houden om operationele ongelukken te voorkomen; bekijk onze standaard werkinstructie over <a href=\"/nl/reseller-tools/hoe-voorkom-je-dat-je-hetzelfde-item-twee-keer-verkoopt\">hoe je voorkomt dat je hetzelfde item twee keer verkoopt</a>.</p>\n\n<p>Elke commerciële transactie in de EU moet ook duidelijke operationele grenzen respecteren, inclusief de wettelijke <a href=\"https://europa.eu/youreurope/citizens/consumers/shopping/index_en.htm\" target=\"_blank\" rel=\"noopener\">EU-consumentenrechten</a>. Het begrijpen van retourbeleid en commerciële drempels beschermt de levensduur van je onderneming op alle kanalen. Als je opschaalt voorbij casual privé-opruiming, bekijk dan onze belastinganalyse over <a href=\"/nl/reseller-tools/wanneer-kvk-nodig-voor-verkopen-op-marktplaats\">wanneer doorverkopen een onderneming wordt onder KVK-regels</a>.</p>\n\n<p>In plaats van constant te vechten tegen algoritmische dalen op één platform, bouw je een veerkrachtige multi-channel workflow. Relist slim, plaats spaarzaam omhoog bij premium voorraad, and laat multi-platform syndicatie het zware werk doen voor de zichtbaarheid van je winkel.</p>\n<p class=\"related-read\"><strong>Lees ook:</strong> <a href=\"/nl/reseller-tools/btw-margeregeling-tweedehands\">Margieregeling BTW Tweedehands Goederen: Gids 2026</a></p>",
+  "faq": [
+   {
+    "answer": "Het verlagen van je prijs met minstens 10% op platforms zoals Vinted en 2dehands stuurt een directe pushnotificatie naar iedereen die het item als favoriet heeft aangemerkt. Het duwt de advertentie echter niet terug naar de allerhoogste plek in algemene zoekresultaten zoals een betaalde bump of een verse relist dat doet.",
+    "question": "Werkt het verlagen van de prijs op een dode advertentie hetzelfde als een bump?"
+   },
+   {
+    "answer": "Nee, het massaal verwijderen van tientallen items in een enkel uur triggert anti-botfilters van platforms en vlagt je profiel voor geautomatiseerde spam. Spreid je acties voor het verwijderen en relisten over verschillende dagen, waarbij je batches van vijf tot tien items per sessie verwerkt.",
+    "question": "Moet ik alle dode advertenties tegelijk verwijderen voordat ik ze relist?"
+   },
+   {
+    "answer": "Wanneer je een advertentie verwijdert om hem te relisten, worden alle verzamelde favorieten en actieve chatthreads voor die advertentie permanent gewist. Als een item al tientallen kijkers heeft, probeer dan diepe privé-kortingsaanbiedingen te sturen voordat je de advertentie verwijdert.",
+    "question": "Wat gebeurt er met bestaande itemfavorieten wanneer ik een item relist?"
+   },
+   {
+    "answer": "Ja, op voorwaarde dat je gebruikmaakt van toegewijde automatiseringsplatformen die menselijke invoervertragingen nabootsen en compatibele integraties onderhouden. Vermijd niet-geeverifieerde browserextensies die ongeautoriseerde scripts injecteren, aangezien marktplaatsbeveiligingsfilters regelmatig accounts vlaggen en schorsen die agressieve scrapingscripts gebruiken.",
+    "question": "Kan ik listingtools van derden gebruiken zonder platformvoorwaarden te schenden?"
+   }
+  ],
+  "featured_image_url": "https://omnivaleur.com/assets/blog/scene/opnieuw-plaatsen-of-omhoogbellen-nl.jpg",
+  "software_application_json_ld": {
+   "name": "Omnivaleur",
+   "@type": "SoftwareApplication",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR"
+   },
+   "@context": "https://schema.org",
+   "description": "Automatically cross-list and sync listings across Marktplaats, 2dehands, Vinted, eBay, Shopify, WooCommerce and Facebook Marketplace (beta), including background inventory sync.",
+   "featureList": [
+    "Automatic cross-listing to multiple platforms",
+    "Background sync of sold items",
+    "Bulk import of existing listings"
+   ],
+   "operatingSystem": "Web",
+   "applicationCategory": "BusinessApplication"
+  },
+  "competitor_research": null,
+  "related_slugs": [],
+  "status": "published",
+  "published_at": "2026-10-09T14:49:26.885735+00:00",
+  "created_at": "2026-10-09T14:49:27.000554+00:00",
+  "updated_at": "2026-10-09T14:49:27.000554+00:00",
+  "takeaways": [
+   "Omhoogplaatsen betaalt platforms voor tijdelijke zoekzichtbaarheid, terwijl relisten de organische rangschikking reset zonder startkosten.",
+   "Het opnieuw uploaden van dubbele foto's op Vinted zonder metadatabewijzigingen activeert automatische spandetectie en shadowbans.",
+   "Marktplaats en 2dehands rekenen hogere omhoogplaatsfees die marges op voorraad onder de €30 vaak opeten.",
+   "Crosslisten op meerdere Europese platforms genereert meer weergaven dan betalen om een niet-concurrerend item herhaaldelijk omhoog te plaatsen."
+  ],
+  "article_json_ld": {
+   "@type": "Article",
+   "image": "https://omnivaleur.com/assets/blog/scene/opnieuw-plaatsen-of-omhoogbellen-nl.jpg",
+   "author": {
+    "url": "https://omnivaleur.com",
+    "name": "Daniel de Koning",
+    "@type": "Person",
+    "jobTitle": "Founder, Omnivaleur",
+    "knowsAbout": [
+     "cross-listing",
+     "reselling",
+     "Marktplaats",
+     "Vinted",
+     "eBay",
+     "Etsy",
+     "Shopify"
+    ]
+   },
+   "@context": "https://schema.org",
+   "headline": "Relisten vs Omhoogplaatsen Tweedehands: De Volledige Zichtbaarheidsgids voor Resellers 2026",
+   "publisher": {
+    "@id": "https://omnivaleur.com/#organization",
+    "url": "https://omnivaleur.com",
+    "logo": {
+     "url": "https://omnivaleur.com/logo.png",
+     "@type": "ImageObject"
+    },
+    "name": "Omnivaleur",
+    "@type": "Organization",
+    "sameAs": [
+     "https://www.tiktok.com/@omnivaleur",
+     "https://www.instagram.com/omnivaleur/",
+     "https://www.youtube.com/@Omnivaleur",
+     "https://nl.pinterest.com/Omnivaleur/",
+     "https://www.threads.com/@omnivaleur",
+     "https://www.instagram.com/omnivaleurnl/",
+     "https://www.tiktok.com/@omni.valeur",
+     "https://www.youtube.com/@OmnivaleurNL",
+     "https://chromewebstore.google.com/detail/omnivaleur/gfaogapbhaacfbpdppdcmnkjndlphleh"
+    ]
+   },
+   "wordCount": 2486,
+   "inLanguage": "nl",
+   "description": "Relisten versus omhoogplaatsen van tweedehands artikelen: ontdek kosten, algoritmes, shadowban-risico's en hoe je dode voorraad nieuw leven inblaast.",
+   "dateModified": "2026-10-09T14:49:26.885735+00:00",
+   "datePublished": "2026-10-09T14:49:26.885735+00:00",
+   "mainEntityOfPage": {
+    "@id": "https://omnivaleur.com/nl/reseller-tools/opnieuw-plaatsen-of-omhoogbellen",
+    "@type": "WebPage"
+   }
+  },
+  "language": "nl",
+  "translation_of": "nl:B:relisting-vs-bumping-second-hand"
+ },
+ {
+  "id": "2cd3f485-35c7-4a2c-9a76-abacb45c5cf7",
+  "pillar": "B",
+  "region": "nl",
+  "slug": "how-to-get-more-views-on-vinted",
+  "intent_key": "nl:B:how-to-get-more-views-on-vinted",
+  "primary_keyword": "how to get more views on vinted",
+  "title": "Get More Views on Vinted: Fix Zero Views Fast (2026)",
+  "meta_description": "Items stuck at zero views on Vinted? See how search and newest-first sorting work, then fix titles, photos, price and relisting to get seen.",
+  "h1": "How to Get More Views on Vinted in 2026: The Complete Reseller Guide",
+  "quick_answer": "To get more views on Vinted, optimize your titles with exact brand names and item types, photograph items in bright natural light against a neutral background, and list new items during UK peak traffic hours between 6 PM and 9 PM. Avoid using generic keywords and leverage multi-platform listings to maximize exposure.",
+  "body_html": "<p>If your items are sitting in your virtual closet without a single click, you are likely fighting against the Vinted search algorithm rather than working with it. Second-hand selling has evolved rapidly, and the platform rules governing visibility change year by year. In 2026, mere luck won't cut it. You need a deliberate strategy to push your garments, accessories, and collectibles to the top of buyer feeds.</p>\n\n<p>Every serious seller hits a plateau where listings stall. Understanding why your inventory is invisible is the first step to turning stagnant stock into steady sales. Let us break down the exact mechanics of the search algorithm, the common mistakes that kill visibility, and the advanced workflows professional resellers use to generate consistent traffic.</p>\n\n<h2>Why Am I Not Getting Views on Vinted?</h2>\n<p>Zero views usually points to one of three culprits: algorithmic suppression due to duplicate content, poor keyword optimization in your title, or posting during dead hours when buyer traffic is at absolute zero. Vinted operates on a recency-plus-relevance model. When you upload an item, it receives an initial burst of visibility. If no one clicks, favorites, or buys within that window, the algorithm pushes it down to make room for fresher listings.</p>\n\n<p>Another major reason for low views is category mismatch or keyword stuffing. Sellers often try to game the system by dumping unrelated brand names into their descriptions. The Vinted search engine flags this behavior, filtering out listings that attempt to mislead shoppers. To understand how strict platform guidelines have become, review the official guidelines in the <a href=\"https://www.vinted.com/help/4-selling\">Vinted Help Selling section</a> for compliant listing practices.</p>\n\n<p>Furthermore, if you are selling high-end pieces, your exposure might be bottlenecked by how you frame your brand identity. Proper categorization is non-negotiable. If you want to scale your operations beyond a single app, adopting automated tools like <a href=\"https://omnivaleur.com/reseller-tools/vinted-clothing-automation\">Vinted Reselling Automation</a> can help you maintain clean, synchronized inventory across multiple sales channels without manual errors.</p>\n\n<figure class=\"info-kaart info-kaart-voorbeeld\" style=\"margin:32px 0;font-family:Inter,system-ui,-apple-system,sans-serif\"><div style=\"border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#f8fafc;box-shadow:0 8px 24px rgba(15,23,42,.08)\"><div style=\"display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0\"><span style=\"width:10px;height:10px;border-radius:50%;background:#f87171\"></span><span style=\"width:10px;height:10px;border-radius:50%;background:#fbbf24\"></span><span style=\"width:10px;height:10px;border-radius:50%;background:#34d399\"></span><span style=\"margin-left:10px;font-size:13px;font-weight:700;color:#0f172a\">Omnivaleur</span><span style=\"margin-left:auto;font-size:12px;color:#64748b\">Example in Omnivaleur</span></div><div style=\"padding:18px\"><div style=\"display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px\"><div style=\"flex:0 0 56px;height:56px;border-radius:10px;background:#f5f3ff;display:flex;align-items:center;justify-content:center\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4l3 2 3-2 5 3-2 4-2-1v10H8V10l-2 1-2-4z\"/></svg></div><div style=\"flex:1 1 200px;min-width:0\"><div style=\"font-size:15px;font-weight:700;color:#0f172a\">Zara floral print silk blouse, size S</div><div style=\"margin-top:8px;display:flex;flex-wrap:wrap;gap:6px\"><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#ecfdf5;color:#047857;font-size:12.5px;font-weight:600\">Vinted · Live</span><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#ecfdf5;color:#047857;font-size:12.5px;font-weight:600\">eBay · Live</span><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#fefce8;color:#a16207;font-size:12.5px;font-weight:600\">Marktplaats · Queued</span></div></div><div style=\"margin-left:auto;font-size:18px;font-weight:800;color:#0f172a;white-space:nowrap\">€25</div></div></div></div><figcaption style=\"margin-top:10px;font-size:13px;color:#64748b;text-align:center\">Illustration: how an item like this shows up in the Omnivaleur dashboard.</figcaption></figure><h2>What Is the Best Time to List on Vinted UK?</h2>\n<p>Timing dictates whether your initial listing boost reaches active buyers or gets buried overnight. In the UK market, the sweet spot for posting new inventory falls between 6:00 PM and 9:00 PM on weekdays, with Sunday afternoons acting as prime shopping territory. During these hours, commuters, students, and working professionals browse their feeds while relaxing at home.</p>\n\n<p>Avoid listing items late at night or during early morning hours when platform traffic drops to a trickle. If you post a vintage jacket at 3:00 AM, its initial algorithmic push expires before most users even open the app. Professional resellers schedule their drops carefully. If you want to dive deeper into scheduling mechanics, check out this guide on the <a href=\"https://omnivaleur.com/reseller-tools/best-time-to-post-on-vinted\">Best Time to Post on Vinted</a> to align your workflow with peak buyer behavior.</p>\n\n<p>Consistency matters just as much as timing. Dropping one item a day keeps your closet active in the eyes of the search engine, whereas uploading twenty items at once and disappearing for a month leads to sudden visibility drops. Think of your closet as a retail storefront that requires daily upkeep to stay relevant.</p>\n\n<h2>Should I Bump My Listings on Vinted?</h2>\n<p>Bumping items costs a small fee but instantly thrusts your listing back to the top of relevant search results. However, blindly bumping every single piece in your inventory will quickly drain your profit margins. You should reserve paid bumps exclusively for high-demand items, seasonal pieces, or products that already have a healthy number of favorites but have not yet converted into a sale.</p>\n\n<p>For example, if you list a winter coat in October and it gathers twenty favorites but no buyers, a well-timed bump can give it the final push it needs. Conversely, bumping a low-margin t-shirt that cost five euros rarely makes financial sense after accounting for platform fees and postage. When evaluating your pricing strategy across different platforms, understanding how other marketplaces handle fees is crucial. You can compare how different sites operate by reading up on <a href=\"https://omnivaleur.com/reseller-tools/marktplaats-fees-explained\">Marktplaats Fees Explained</a> to ensure your profit margins remain intact.</p>\n\n<p>Keep in mind that while platform tools like refreshing or bumping can help, free methods should always come first. Omnivaleur's Vinted refresh tool caps itself at 8 free refreshes per day and states outright that no tool can guarantee a marketplace won't account-flag your profile if abused. Use automated features wisely to avoid triggering security filters.</p>\n\n<h2>Does Cross-Listing on Other Platforms Help My Vinted Sales?</h2>\n<p>Relying on a single marketplace limits your potential customer base. Cross-listing — the practice of publishing the exact same inventory across multiple platforms simultaneously — is the most effective way to multiply your views and accelerate inventory turnover. A buyer who is not active on Vinted might find your item on a localized platform instead.</p>\n\n<p>When you expand your reach, you dramatically increase the probability of a fast sale. A single item in Omnivaleur typically carries 3-5 active listings at once; the app tracks each platform's status separately so you never accidentally sell the same item twice. If you primarily list locally and want to expand your audience, transitioning your workflow using a <a href=\"https://omnivaleur.com/crosslisting/2dehands-to-vinted\">2dehands to Vinted Crosslisting Guide</a> bridges the gap between different regional buyer pools.</p>\n\n<p>Managing multiple platforms manually, however, opens the door to costly double-sales where an item sells on Vinted and eBay at the exact same time. Utilizing specialized cross-listing infrastructure prevents these headaches. To see how specialized software stacks up against manual workflows or alternative tools, read this <a href=\"https://omnivaleur.com/vs/omnivaleur-vs-zipsale\">Omnivaleur vs Zipsale Honest Reseller Comparison</a>.</p>\n\n<p><table>\n<thead>\n<tr>\n<th>Platform Feature</th>\n<th>Vinted</th>\n<th>Marktplaats</th>\n<th>eBay</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Primary Audience</td>\n<td>Fashion & Apparel</td>\n<td>General Local Goods</td>\n<td>Global Collectors</td>\n</tr>\n<tr>\n<td>Listing Speed</td>\n<td>Fast (Mobile First)</td>\n<td>Moderate</td>\n<td>Detailed (Desktop Preferred)</td>\n</tr>\n<tr>\n<td>Visibility Mechanic</td>\n<td>Recency & Keywords</td>\n<td>Paid Upgrades & Local Search</td>\n<td>Algorithmic SEO & Promoted Listings</td>\n</tr>\n<tr>\n<td>Best Strategy</td>\n<td>Clear Photos & Brand Tags</td>\n<td>Local Pickup & Detailed Specs</td>\n<td>SKU Management & Global Shipping</td>\n</tr>\n</tbody>\n</table></p>\n\n<figure class=\"info-kaart info-kaart-checklist\" style=\"margin:32px 0;font-family:Inter,system-ui,-apple-system,sans-serif\"><div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px 22px;box-shadow:0 1px 3px rgba(15,23,42,.06)\"><div style=\"font-size:17px;font-weight:800;color:#0f172a;margin-bottom:6px\">How to get your listings seen</div><ul style=\"list-style:none;margin:0;padding:0\"><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #7c3aed;color:#7c3aed;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Take clear photos in natural daylight against a plain wall</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #7c3aed;color:#7c3aed;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Draft the title using brand, item type, color, and size</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #7c3aed;color:#7c3aed;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Include exact measurements and fabric details in the description</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #7c3aed;color:#7c3aed;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Post the listing between 6:00 PM and 9:00 PM on a weekday</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #7c3aed;color:#7c3aed;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">Save paid bumps for seasonal items that already have favorites</span></li></ul></div></figure><h2>How Do I Write Titles and Descriptions That Rank Higher?</h2>\n<p>The Vinted search algorithm scans your title first, giving it significantly more weight than the description body or hashtags. If your title is vague, your item will never appear when a buyer searches for a specific brand or garment type. Avoid filler words, emojis, and meaningless punctuation marks that clutter the search string.</p>\n\n<p>A high-converting title follows a strict formula: Brand + Item Type + Color + Material or Size. For example, instead of writing \"Cute summer top worn once nice floral pattern\", write \"Zara Floral Print Blouse Silk Blend Size S\". This precise structure matches the exact queries real buyers type into the search bar. For more specialized product categories, such as high-end timepieces or collectibles, tailoring your nomenclature is equally important. You can explore niche optimization strategies in the Vintage Watch Reselling Automation Guide.</p>\n\n<p>Your description should complement the title by answering questions before the buyer even asks them. Include exact measurements in centimeters, fabric composition pulled from the care label, and an honest assessment of any flaws. Transparency reduces return rates and builds long-term profile authority. Additionally, keep legal and consumer compliance in mind; you can review broader e-commerce standards via the <a href=\"https://europa.eu/youreurope/citizens/consumers/shopping/index_en.htm\">Your Europe Consumer Rights Portal</a>.</p>\n\n<h2>How Do Photos Affect My Vinted Visibility?</h2>\n<p>Visual quality acts as an instant psychological trigger for buyers scrolling through endless grids of clothing. Listings with dark, blurry, or cluttered background photos get scrolled past instantly. The algorithm itself rewards listings that generate high click-through rates, and a clean, bright thumbnail photo is the number one driver of clicks.</p>\n\n<p>Shoot your items in bright natural daylight near a window, avoiding harsh direct sunlight that creates deep shadows. Use a neutral background—a plain white wall or a clean wooden floor works best. Your very first photo should always display the full item clearly against that neutral backdrop. Subsequent photos should capture close-ups of the brand label, care instructions, material texture, and any signs of wear.</p>\n\n<p>If you are selling apparel, modeling the item or using a mannequin dramatically outperforms flat lays on a carpet. Buyers want to see how the garment drapes and fits on a human frame. For further technical tips on upgrading your visual presentation, take a look at the comprehensive <a href=\"https://omnivaleur.com/reseller-tools/how-to-photograph-clothes-for-vinted\">How to Photograph Clothes for Vinted Pro Reseller Guide</a>.</p>\n\n<h2>What Are the Tax and Compliance Rules for Active Resellers?</h2>\n<p>As your view counts and sales volume grow, your reselling activity may transition from a casual hobby into a commercial venture. European tax transparency laws, specifically DAC7, require digital platforms to report seller revenue to local tax authorities once you exceed specific thresholds—typically 30 transactions or two thousand euros in total sales within a calendar year.</p>\n\n<p>Understanding these thresholds prevents unexpected letters from tax agencies. If you are operating from the Netherlands, you can review official guidelines directly through the <a href=\"https://www.belastingdienst.nl/wps/wcm/connect/nl/ondernemers/content/informatie-voor-verkopers-DAC7\">Belastingdienst DAC7 Information Page</a>. Across the wider European Union, regulatory oversight is coordinated through the <a href=\"https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/dac7_en\">European Commission DAC7 Overview</a>.</p>\n\n<p>Keeping accurate records of your purchase costs, shipping expenses, and platform fees from day one makes tax season straightforward. Whether you sell ten items a month or hundreds, treating your inventory like a real business ensures sustainable long-term growth.</p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/second-hand-sales-tax-belgium\">Second-Hand Sales Tax Belgium: 2026 Reseller Rules</a></p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/how-to-create-bundles-on-vinted\">How to Create Bundles on Vinted: Reseller Guide (2026)</a></p>\n<p class=\"related-read\"><strong>Related guide:</strong> <a href=\"/reseller-tools/how-to-sell-bundles-on-vinted-step-by-step-for-resellers\">How to Sell Bundles on Vinted in 2026: Reseller Guide</a></p>",
+  "faq": [
+   {
+    "answer": "Deleting and re-uploading stale listings is a common strategy to secure a fresh algorithm boost, but doing it too frequently can trigger Vinted's spam filters. Always make minor adjustments to your photos, title, or price before re-uploading to ensure the listing appears distinct to the system.",
+    "question": "Does Vinted penalize accounts for deleting and re-uploading old items?"
+   },
+   {
+    "answer": "Hashtags have very little impact on Vinted search rankings compared to titles and proper category selection. Placing a few relevant tags at the bottom of your description can help, but stuffing irrelevant model codes or trending brand names will hurt your visibility.",
+    "question": "Are hashtags effective for getting views on Vinted search?"
+   },
+   {
+    "answer": "Vinted prioritizes trustworthy sellers with high ratings and fast shipping histories to protect buyer experience. A closet filled with five-star reviews and fast dispatch badges receives subtle algorithmic preference over brand-new accounts with zero feedback.",
+    "question": "How does my seller rating affect my item visibility in search results?"
+   },
+   {
+    "answer": "Using unauthorized third-party bots to spam refreshes or artificially inflate favorites violates Vinted terms of service and almost always leads to permanent account suspension. Always rely on legitimate multi-channel management tools that respect platform API boundaries.",
+    "question": "Can I use automated bots to gain more views on Vinted?"
+   }
+  ],
+  "featured_image_url": "https://omnivaleur.com/assets/blog/scene/how-to-get-more-views-on-vinted.jpg",
+  "software_application_json_ld": {
+   "name": "Omnivaleur",
+   "@type": "SoftwareApplication",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR"
+   },
+   "@context": "https://schema.org",
+   "description": "Automatically cross-list and sync listings across Marktplaats, 2dehands, Vinted, eBay, Etsy and Shopify, including background inventory sync.",
+   "featureList": [
+    "Automatic cross-listing to multiple platforms",
+    "Background sync of sold items",
+    "Bulk import of existing listings"
+   ],
+   "operatingSystem": "Web",
+   "applicationCategory": "BusinessApplication"
+  },
+  "competitor_research": {
+   "region": "nl",
+   "keyword": "how to get more views on vinted",
+   "max_words": 1535,
+   "questions": [
+    "Why am I not getting views on Vinted?",
+    "What is the best time to list on Vinted UK?",
+    "Should I bump my listings on Vinted?",
+    "Does cross-listing on other platforms help my Vinted sales?",
+    "What are the best tips for increasing sales on Vinted?",
+    "How can I get more views on my Vinted listings?",
+    "How frequently should you post new items on Vinted?",
+    "Do hashtags work on Vinted?",
+    "How can I write a good description on Vinted?",
+    "Does Vinted use hashtags for search?",
+    "How do I get more views on Vinted?",
+    "Does Vinted rank newer listings higher?",
+    "What is the best title format for Vinted?",
+    "Does seller rating affect Vinted search ranking?"
+   ],
+   "competitors": [
+    {
+     "h1": [],
+     "h2": [
+      "1. Write Titles That Match What Buyers Search",
+      "2. Get Your Photos Right",
+      "3. Price Competitively (Not Cheaply)",
+      "4. List at Peak Times",
+      "5. Select the Correct Brand and Category",
+      "6. Use Strategic Hashtags",
+      "7. Relist Items That Haven’t Sold",
+      "8. Build Your Seller Reputation",
+      "9. Use Bumps Strategically (Not on Everything)",
+      "10. Cross-List on Other Platforms",
+      "The Compound Effect",
+      "Skip the Manual Work",
+      "Frequently Asked Questions"
+     ],
+     "h3": [
+      "Read next"
+     ],
+     "url": "https://vinting.app/blog/how-to-get-more-views-on-vinted",
+     "title": "How to Get More Views on Vinted: 10 Proven Strategies",
+     "images": 0,
+     "schema": [
+      "Answer",
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "ImageObject",
+      "ListItem",
+      "Organization",
+      "Question"
+     ],
+     "tables": 0,
+     "questions": [
+      "Why am I not getting views on Vinted?",
+      "What is the best time to list on Vinted UK?",
+      "Should I bump my listings on Vinted?",
+      "Does cross-listing on other platforms help my Vinted sales?"
+     ],
+     "word_count": 1535,
+     "meta_description": "Not getting views on Vinted? 10 proven strategies that actually work: from optimising your titles to timing your listings and using Vinted search well."
+    },
+    {
+     "h1": [],
+     "h2": [
+      "What Matters To The Vinted Algorithm",
+      "How To Boost Engagement",
+      "How To Upload More Often",
+      "How Get More Views on Vinted",
+      "Frequently Asked Questions"
+     ],
+     "h3": [
+      "Use A Bot for Vinted",
+      "Join A Vinted Community On Facebook Or Discord",
+      "Optimize your Listings",
+      "Re-Upload Your Listings",
+      "Source New Items",
+      "Crosslist To Other Marketplaces",
+      "What are the best tips for increasing sales on Vinted?",
+      "How can I get more views on my Vinted listings?",
+      "How frequently should you post new items on Vinted?",
+      "Do hashtags work on Vinted?",
+      "How can I write a good description on Vinted?"
+     ],
+     "url": "https://selleraider.com/vinted-algorithm/",
+     "title": "Vinted Algorithm: How to Beat it & Sell More (2026) - SellerAider",
+     "images": 0,
+     "schema": [
+      "Article",
+      "BreadcrumbList",
+      "EntryPoint",
+      "ImageObject",
+      "ListItem",
+      "Organization",
+      "Person",
+      "ReadAction",
+      "SearchAction",
+      "WebPage",
+      "WebSite"
+     ],
+     "tables": 0,
+     "questions": [
+      "What are the best tips for increasing sales on Vinted?",
+      "How can I get more views on my Vinted listings?",
+      "How frequently should you post new items on Vinted?",
+      "Do hashtags work on Vinted?",
+      "How can I write a good description on Vinted?"
+     ],
+     "word_count": 1447,
+     "meta_description": "Learn how to beat the Vinted algorithm with expert tips and strategies. Learn how to optimize your listings, boost visibility, and sell more effectively on Vinted this year."
+    },
+    {
+     "h1": [],
+     "h2": [
+      "How Vinted Search Works",
+      "The Ranking Factors (High to Low Impact)",
+      "Optimising Your Title: The Most Important Thing You Can Do",
+      "Hashtags: Use Buyer Language, Not Model Codes",
+      "Photos: Quality Signals That Affect Ranking",
+      "The Relisting Strategy",
+      "Building Your Seller Profile for Long-Term Visibility",
+      "Write Better Vinted Listings Instantly",
+      "Frequently Asked Questions"
+     ],
+     "h3": [
+      "Read next"
+     ],
+     "url": "https://vinting.app/blog/vinted-seo-algorithm",
+     "title": "Vinted Algorithm 2026: How to Rank Higher & Get More Views",
+     "images": 1,
+     "schema": [
+      "Answer",
+      "Article",
+      "BreadcrumbList",
+      "FAQPage",
+      "ImageObject",
+      "ListItem",
+      "Organization",
+      "Question"
+     ],
+     "tables": 0,
+     "questions": [
+      "Does Vinted use hashtags for search?",
+      "How do I get more views on Vinted?",
+      "Does Vinted rank newer listings higher?",
+      "What is the best title format for Vinted?",
+      "Does seller rating affect Vinted search ranking?"
+     ],
+     "word_count": 1315,
+     "meta_description": "Titles beat hashtags and recency beats everything. Here's how the Vinted algorithm ranks listings in 2026: and how to get more views and sales."
+    }
+   ],
+   "covered_subtopics": [
+    "1. write titles that match what buyers search",
+    "10. cross-list on other platforms",
+    "2. get your photos right",
+    "3. price competitively (not cheaply)",
+    "4. list at peak times",
+    "5. select the correct brand and category",
+    "6. use strategic hashtags",
+    "7. relist items that haven’t sold",
+    "8. build your seller reputation",
+    "9. use bumps strategically (not on everything)",
+    "building your seller profile for long-term visibility",
+    "frequently asked questions",
+    "hashtags: use buyer language, not model codes",
+    "how get more views on vinted",
+    "how to boost engagement",
+    "how to upload more often",
+    "how vinted search works",
+    "optimising your title: the most important thing you can do",
+    "photos: quality signals that affect ranking",
+    "skip the manual work",
+    "the compound effect",
+    "the ranking factors (high to low impact)",
+    "the relisting strategy",
+    "what matters to the vinted algorithm",
+    "write better vinted listings instantly"
+   ]
+  },
+  "related_slugs": [],
+  "status": "published",
+  "published_at": "2026-10-04T13:35:35.304614+00:00",
+  "created_at": "2026-10-04T13:35:35.393783+00:00",
+  "updated_at": "2026-10-04T13:35:35.393783+00:00",
+  "takeaways": [
+   "Vinted search prioritizes accurate keyword-rich titles over generic hashtags or model codes.",
+   "Listing new items or refreshing stale inventory during evening peak hours drives immediate algorithmic visibility.",
+   "Clear, well-lit photos taken in natural daylight signal high quality to potential buyers.",
+   "Cross-listing inventory across multiple platforms dramatically increases the overall velocity of your sales."
+  ],
+  "article_json_ld": {
+   "@type": "Article",
+   "image": "https://omnivaleur.com/assets/blog/scene/how-to-get-more-views-on-vinted.jpg",
+   "author": {
+    "url": "https://omnivaleur.com",
+    "name": "Daniel de Koning",
+    "@type": "Person",
+    "jobTitle": "Founder, Omnivaleur",
+    "knowsAbout": [
+     "cross-listing",
+     "reselling",
+     "Marktplaats",
+     "Vinted",
+     "eBay",
+     "Etsy",
+     "Shopify"
+    ]
+   },
+   "@context": "https://schema.org",
+   "headline": "How to Get More Views on Vinted in 2026: The Complete Reseller Guide",
+   "publisher": {
+    "@id": "https://omnivaleur.com/#organization",
+    "url": "https://omnivaleur.com",
+    "logo": {
+     "url": "https://omnivaleur.com/logo.png",
+     "@type": "ImageObject"
+    },
+    "name": "Omnivaleur",
+    "@type": "Organization",
+    "sameAs": [
+     "https://www.tiktok.com/@omnivaleur",
+     "https://www.instagram.com/omnivaleur/",
+     "https://www.youtube.com/@Omnivaleur",
+     "https://nl.pinterest.com/Omnivaleur/",
+     "https://www.threads.com/@omnivaleur",
+     "https://www.instagram.com/omnivaleurnl/",
+     "https://www.tiktok.com/@omni.valeur",
+     "https://www.youtube.com/@OmnivaleurNL",
+     "https://chromewebstore.google.com/detail/omnivaleur/gfaogapbhaacfbpdppdcmnkjndlphleh"
+    ]
+   },
+   "wordCount": 1679,
+   "inLanguage": "en",
+   "description": "Stuck with zero views on Vinted? Learn how the 2026 search algorithm works, fix your titles, optimize photos, and cross-list to sell faster.",
+   "dateModified": "2026-10-04T13:35:35.304614+00:00",
+   "datePublished": "2026-10-04T13:35:35.304614+00:00",
+   "mainEntityOfPage": {
+    "@id": "https://omnivaleur.com/reseller-tools/how-to-get-more-views-on-vinted",
+    "@type": "WebPage"
+   }
+  },
+  "language": "en",
+  "translation_of": null
+ },
+ {
+  "id": "138002d8-559a-44b0-812c-49367c2176c2",
+  "pillar": "B",
+  "region": "nl",
+  "slug": "hoe-krijg-je-meer-weergaven-op-vinted-nl",
+  "intent_key": "nl:B:hoe-krijg-je-meer-weergaven-op-vinted-nl",
+  "primary_keyword": "how to get more views on vinted",
+  "title": "Meer weergaven op Vinted: De gids voor resellers in 2026",
+  "meta_description": "Heb je nul weergaven op Vinted? Leer hoe het algoritme in 2026 werkt, optimaliseer je titels en foto's, en ga crosslisten om sneller te verkopen.",
+  "h1": "Meer weergaven op Vinted in 2026: De complete gids voor resellers",
+  "quick_answer": "Om meer weergaven op Vinted te krijgen, optimaliseer je je titels met exacte merknamen en itemtypes, fotografeer je items in helder daglicht tegen een neutrale achtergrond, en plaats je nieuwe artikelen tijdens piekuren tussen 18:00 en 21:00 uur. Vermijd generieke zoekwoorden en zet meerdere platforms in voor maximale exposure.",
+  "body_html": "<p>Als je artikelen in je virtuele kast liggen zonder een enkele klik, vecht je waarschijnlijk tegen het Vinted-zoekalgoritme in plaats de handen ineen te sloepen. Tweedehands verkoop is snel geëvolueerd en de regels voor zichtbaarheid veranderen elk jaar. In 2026 kom je er niet meer met pure geluk. Je hebt een bewuste strategie nodig om je kleding, accessoires en verzamelobjecten naar de top van de kopersfeeds te duwen.</p>\n\n<p>Elke serieuze verkoper bereikt een punt waarop de verkopen stagneren. Begrijpen waarom je voorraad onzichtbaar is, is de eerste stap om dooie boel om te zetten in stabiele verkopen. Laten we de exacte werking van het zoekalgoritme doornemen, net als de veelgemaakte fouten die je zichtbaarheid nekken en de geavanceerde workflows die professionele resellers inzetten voor consistent verkeer.</p>\n\n<h2>Waarom krijg ik geen weergaven op Vinted?</h2>\n<p>Nul weergaven wijst meestal op een van de drie boosdoeners: onderdrukking door het algoritme vanwege dubbele inhoud, slechte zoekwoordoptimalisatie in je titel, of posten op dode momenten waarop er absoluut geen kopersactie is. Vinted werkt op basis van nieuwheid en relevantie. Wanneer je een item uploadt, krijg je een eerste boost in zichtbaarheid. Als niemand klikt, favorieten toevoekt of koopt binnen dat venster, duwt het algoritme je item naar beneden om plaats te maken voor versere advertenties.</p>\n\n<p>Een andere belangrijke reden voor lage weergaven is een verkeerde categorie of het volproppen met zoekwoorden. Verkopers proberen het systeem vaak te omzeilen door niet-gerelateerde merknamen in hun beschrijvingen te zetten. De zoekmachine van Vinted pikt dit gedrag eruit en filtert advertenties die shoppers proberen te misleiden. Om te zien hoe streng de richtlijnen van het platform inmiddels zijn, kun je de officiële regels nalezen in het <a href=\"https://www.vinted.com/help/4-selling\">Vinted Help-gedeelte over verkopen</a> voor het correct plaatsen van advertenties.</p>\n\n<p>Daarnaast kan je bereik, als je high-end stukken verkoopt, worden belemmerd door hoe je jouw merkidentiteit neerzet. De juiste categorie kiezen is onbespreekbaar. Als je je operatie wilt opschalen voorbij één app, helpt het gebruik van geautomatiseerde tools zoals <a href=\"/nl/reseller-tools/vinted-clothing-automation\">Vinted Reselling Automation</a> je om schone, gesynchroniseerde voorraad te behouden over meerdere verkoopkanalen zonder handmatige fouten.</p>\n\n<figure class=\"info-kaart info-kaart-voorbeeld\" style=\"margin:32px 0;font-family:Inter,system-ui,-apple-system,sans-serif\"><div style=\"border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;background:#f8fafc;box-shadow:0 8px 24px rgba(15,23,42,.08)\"><div style=\"display:flex;align-items:center;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0\"><span style=\"width:10px;height:10px;border-radius:50%;background:#f87171\"></span><span style=\"width:10px;height:10px;border-radius:50%;background:#fbbf24\"></span><span style=\"width:10px;height:10px;border-radius:50%;background:#34d399\"></span><span style=\"margin-left:10px;font-size:13px;font-weight:700;color:#0f172a\">Omnivaleur</span><span style=\"margin-left:auto;font-size:12px;color:#64748b\">Voorbeeld in Omnivaleur</span></div><div style=\"padding:18px\"><div style=\"display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px\"><div style=\"flex:0 0 56px;height:56px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 16h18v2H3zM4 16l1-7h4l2 3 6 1a4 4 0 014 3\"/></svg></div><div style=\"flex:1 1 200px;min-width:0\"><div style=\"font-size:15px;font-weight:700;color:#0f172a\">nike air max 90 sneakers maat 42</div><div style=\"margin-top:8px;display:flex;flex-wrap:wrap;gap:6px\"><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#ecfdf5;color:#047857;font-size:12.5px;font-weight:600\">Vinted · Live</span><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#eff6ff;color:#1d4ed8;font-size:12.5px;font-weight:600\">Marktplaats · Wordt geplaatst</span><span style=\"display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;white-space:nowrap;background:#fefce8;color:#a16207;font-size:12.5px;font-weight:600\">eBay · In de rij</span></div></div><div style=\"margin-left:auto;font-size:18px;font-weight:800;color:#0f172a;white-space:nowrap\">€65</div></div></div></div><figcaption style=\"margin-top:10px;font-size:13px;color:#64748b;text-align:center\">Illustratie: zo staat een artikel als dit in het Omnivaleur-dashboard.</figcaption></figure><h2>Wat is de beste tijd om te plaatsen op Vinted UK?</h2>\n<p>De timing bepaalt of je eerste plaatsingsboost actieve kopers bereikt of 's nachts wegzakt. Op de Britse markt ligt het ideale moment om nieuwe voorraad te plaatsen tussen 18:00 en 21:00 uur op doordeweekse avonden, en zijn zondagmiddagen toplocaties om te shoppen. Tijdens deze uren bladeren reizigers, studenten en werkende professionals lekker thuis op de bank door hun feed.</p>\n\n<p>Vermijd het plaatsen van items diep in de nacht of 's ochtends vroeg wanneer het verkeer op het platform op een laag pitje staat. Als je om 03:00 uur een vintage jasje online zet, is de initiële algoritmische push al verlopen voordat de meeste gebruikers de app überhaupt openen. Professionele resellers plannen hun drops zorgvuldig. Als je dieper wilt duiken in de mechanica van planning, bekijk dan deze gids over de <a href=\"/nl/reseller-tools/beste-tijd-om-te-plaatsen-op-vinted\">Beste tijd om te posten op Vinted</a> om je workflow af te stemmen op het piekgedrag van kopers.</p>\n\n<p>Consistentie is net zo belangrijk als timing. Elke dag één item online zetten houdt je kast actief in de ogen van de zoekmachine, terwijl twintig items tegelijk uploaden en dan een maand verdwijnen leidt tot plotselinge zichtbaarheiddalingen. Zie je digitale kast als een echte winkelvloer die dagelijks onderhoud nodig heeft om relevant te blijven.</p>\n\n<h2>Moet ik mijn advertenties een 'bump' geven op Vinted?</h2>\n<p>Het geven van een bump kost een klein bedrag, maar duwt je advertentie direct weer naar de top van de relevante zoekresultaten. Echter, blindelings elk kledingstuk in je voorraad een betaalde bump geven hakt flink in je winstmarge. Bewaar betaalde bumps uitsluitend voor artikelen waar veel vraag naar is, seizoensgebonden stukken, of producten die al een flink aantal favorieten hebben verzameld maar nog niet zijn verkocht.</p>\n\n<p>Als je bijvoorbeeld in oktober een winterjas online zet en die verzamelt twintig favorieten maar geen kopers, dan kan een goed getimede bump net dat zetje geven dat nodig is. Daarentegen heeft het nauwelijks financieel nut om een goedkoop t-shirt dat vijf euro kost een bump te geven als je rekening houdt met platformkosten en verzendkosten. Bij het bepalen van je prijsstrategie op verschillende platforms is het cruciaal om te begrijpen hoe andere marktplaatsen met kosten omgaan. Je kunt vergelijken hoe verschillende sites werken door je in te lezen over <a href=\"/nl/reseller-tools/marktplaats-kosten-overzicht\">Marktplaats Kosten Uitgelegd</a> om je winstmarges veilig te stellen.</p>\n\n<p>Onthoud dat hoewel platformtools zoals vernieuwen of bumpen kunnen helpen, gratis methoden altijd op de eerste plaats moeten komen. De Vinted-vernieuwtool van Omnivaleur beperkt zichzelf tot maximaal 8 gratis vernieuwingen per dag en zegt er direct bij dat geen enkele tool kan garanderen dat een marktplaats je profiel niet markeert bij misbruik. Zet geautomatiseerde functies slim in om te voorkomen dat je beveiligingsfilters triggert.</p>\n\n<h2>Helpt crosslisten op andere platforms bij mijn Vinted-verkoop?</h2>\n<p>Alleen op een enkele marktplaats vertrouwen beperkt je potentiële klantenbestand. Crosslisten — het tegelijkertijd publiceren van exact dezelfde voorraad op meerdere platforms — is de meest effectieve manier om je weergaven te vermenigvuldigen en je voorraadomzet te versnellen. Een koper die niet actief is op Vinted vindt je item misschien wel op een lokaal platform.</p>\n\n<p>Wanneer je je bereik vergroot, vergroot je daarmee drastisch de kans op een snelle verkoop. Eén enkel item in Omnivaleur heeft doorgaans tegelijkertijd 3 tot 5 actieve advertenties lopen; de app volgt de status van elk platform apart zodat je nooit per ongeluk hetzelfde item twee keer verkoopt. Als je voornamelijk lokaal adverteert en je doelgroep wilt vergroten, vormt het overstappen op een workflow via de <a href=\"/nl/crosslisten/2dehands-naar-vinted\">2dehands naar Vinted Crosslisting Gids</a> de brug tussen verschillende regionale kopersgroepen.</p>\n\n<p>Het handmatig beheren van meerdere platforms zorgt echter voor het risico op vervelende dubbele verkopen, waarbij een item op exact hetzelfde moment op Vinted en eBay wordt verkocht. Het gebruik van gespecialiseerde crosslisting-infrastructuur voorkomt dit soort hoofdpijn. Om te zien hoe gespecialiseerde software zich verhoudt tot handmatige workflows of alternatieve tools, lees je deze <a href=\"/nl/vergelijking/omnivaleur-vs-zipsale-vergelijking\">Eerlijke Reseller Vergelijking: Omnivaleur vs Zipsale</a>.</p>\n\n<p><table>\n<thead>\n<tr>\n<th>Platformfunctie</th>\n<th>Vinted</th>\n<th>Marktplaats</th>\n<th>eBay</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Primaire doelgroep</td>\n<td>Mode & Kleding</td>\n<td>Algemene lokale goederen</td>\n<td>Wereldwijde verzamelaars</td>\n</tr>\n<tr>\n<td>Plaatsingssnelheid</td>\n<td>Snel (Mobile First)</td>\n<td>Matig</td>\n<td>Gedetailleerd (Desktop heeft de voorkeur)</td>\n</tr>\n<tr>\n<td>Zichtbaarheidsmechanisme</td>\n<td>Nieuwheid & Zoekwoorden</td>\n<td>Betaalde upgrades & lokale zoekopdrachten</td>\n<td>Algoritmische SEO & Promoted Listings</td>\n</tr>\n<tr>\n<td>Beste strategie</td>\n<td>Heldere foto's & merk-tags</td>\n<td>Lokaal ophalen & gedetailleerde specs</td>\n<td>SKU-beheer & wereldwijde verzending</td>\n</tr>\n</tbody>\n</table></p>\n<figure class=\"info-kaart info-kaart-checklist\" style=\"margin:32px 0;font-family:Inter,system-ui,-apple-system,sans-serif\"><div style=\"background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px 22px;box-shadow:0 1px 3px rgba(15,23,42,.06)\"><div style=\"font-size:17px;font-weight:800;color:#0f172a;margin-bottom:6px\">Zo krijg je meer weergaven</div><ul style=\"list-style:none;margin:0;padding:0\"><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #2563eb;color:#2563eb;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">kies een schone en neutrale achtergrond voor je foto</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #2563eb;color:#2563eb;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">plaats je nieuwe items tussen 18:00 en 21:00 uur</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #2563eb;color:#2563eb;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">gebruik de vaste formule voor je advertentietitel</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #2563eb;color:#2563eb;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">vermijd het volproppen met irrelevante merknamen</span></li><li style=\"display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid #f1f5f9\"><span style=\"flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #2563eb;color:#2563eb;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center\">&#10003;</span><span style=\"font-size:15px;color:#0f172a;line-height:1.45\">bewaar betaalde bumps alleen voor populaire items</span></li></ul></div></figure><h2>Hoe schrijf ik titels en beschrijvingen die hoger ranken?</h2>\n<p>Het Vinted-zoekalgoritme scant je titel als eerste en weegt deze veel zwaarder dan de beschrijving of hashtags. Als je titel vaag is, verschijnt je item nooit wanneer een koper zoekt naar een specifiek merk of kledingtype. Vermijd stopwoorden, emoji's en loze leestekens die de zoekopdracht vervuilen.</p>\n\n<p>Een titel die goed converteert volgt een strikte formule: Merk + Itemtype + Kleur + Materiaal of Maat. Schrijf in plaats van \"Leuke zomertop 1 keer gedragen mooi bloemenpatroon\" bijvoorbeeld \"Zara Bloemenprint Blouse Zijdemix Maat S\". Deze precieze structuur komt exact overeen met de zoektermen die echte kopers intypen in de zoekbalk. Voor meer gespecialiseerde productcategorieën, zoals high-end horloges of verzamelobjecten, is het net zo belangrijk om je nomenclatuur hierop aan te passen. Je kunt niche-optimalisatiestrategieën ontdekken in de Vintage Horloge Reselling Automatisering Gids.</p>\n\n<p>Je beschrijving moet een aanvulling zijn op de titel door al vragen te beantwoorden voordat de koper ze stelt. Vermeld exacte afmetingen in centimeters, de stofsamenstelling die op het waslabel staat, en een eerlijke beoordeling van eventuele mankementen. Transparantie verlaagt het retourpercentage en bouwt langetermijnautoriteit op voor je profiel. Houd daarnaast rekening met wet- en regelgeving voor consumenten; bredere e-commerce standaarden kun je nalezen via het <a href=\"https://europa.eu/youreurope/citizens/consumers/shopping/index_en.htm\">Your Europe Consumentenrechten Portaal</a>.</p>\n\n<h2>Hoe beïnvloeden foto's mijn zichtbaarheid op Vinted?</h2>\n<p>Visuele kwaliteit werkt als een direct psychologisch signaal voor kopers die eindeloze kledinggrids doorbladeren. Advertenties met donkere, wazige of rommelige achtergronden worden direct voorbijgescrold. Het algoritme beloont zelf advertenties met hoge click-through rates, en een schone, heldere miniatuurfoto is de belangrijkste motor achter het genereren van klikken.</p>\n\n<p>Fotografeer je items in helder, natuurlijk daglicht bij een raam, en vermijd keihard direct zonlicht dat diepe schaduwen creëert. Gebruik een neutrale achtergrond — een effen witte muur of een schone houten vloer werkt het best. Je allereerste foto moet het volledige item altijd duidelijk laten zien tegen die neutrale achtergrond. De volgende foto's leggen details vast zoals het merklabel, de wasvoorschriften, de textuur van de stof en eventuele gebruikssporen.</p>\n\n<p>Verkoop je kleding, dan presteert het tonen van het item op een model of pop aanzienlijk beter dan plat neergelegde items op een tapijt. Kopers willen zien hoe een kledingstuk valt en aansluit op een menselijk lichaam. Bekijk voor verdere technische tips over het upgraden van je visuele presentatie de uitgebreide <a href=\"/nl/reseller-tools/kleding-fotograferen-voor-vinted\">Gids voor Pro Resellers: Kleding Fotograferen voor Vinted</a>.</p>\n\n<h2>Wat zijn de belasting- en nalevingsregels voor actieve resellers?</h2>\n<p>Naarmate je weergaven en verkoopvolume groeien, kan je reselling-activiteit verschuiven van een casual hobby naar een commerciële onderneming. Europese wetgeving op het gebied van belastingtransparantie, met name DAC7, verplicht digitale platforms om de omzet van verkopers door te geven aan lokale belastingdiensten zodra je bepaalde drempels overschrijdt — doorgaans 30 transacties of tweeduizend euro aan totale omzet binnen een kalenderjaar.</p>\n\n<p>Door deze grenzen te kennen voorkom je onverwachte brieven van de Belastingdienst. Als je vanuit Nederland opereert, kun je de officiële richtlijnen direct bekijken via de <a href=\"https://www.belastingdienst.nl/wps/wcm/connect/nl/ondernemers/content/informatie-voor-verkopers-DAC7\">Informatiepagina over DAC7 van de Belastingdienst</a>. Binnen de bredere Europese Unie wordt het overkoepelende toezicht gecoördineerd via het <a href=\"https://taxation-customs.ec.europa.eu/taxation/tax-transparency-cooperation/administrative-co-operation-and-mutual-assistance/dac7_en\">DAC7 Overzicht van de Europese Commissie</a>.</p>\n\n<p>Het vanaf dag één nauwkeurig bijhouden van je inkoopkosten, verzendkosten en platformkosten maakt de belastingaangifte een stuk eenvoudiger. Of je nu tien items per maand verkoopt of honderden, het behandelen van je voorraad als een echt bedrijf zorgt voor duurzame groei op de lange termijn.</p>\n<p class=\"related-read\"><strong>Lees ook:</strong> <a href=\"/nl/reseller-tools/hoe-werkt-marktplaats-kopersbescherming\">Marktplaats Koperbescherming Gids 2026 voor Resellers</a></p>\n<p class=\"related-read\"><strong>Lees ook:</strong> <a href=\"/nl/reseller-tools/verzendopties-wijzigen-op-vinted\">Verzendopties Wijzigen op Vinted (Gids 2026)</a></p>\n<p class=\"related-read\"><strong>Lees ook:</strong> <a href=\"/nl/reseller-tools/belastingen-bij-verkoop-op-vinted-belgi\">Belgische belastingregels voor Vinted (gids 2026)</a></p>\n<p class=\"related-read\"><strong>Lees ook:</strong> <a href=\"/nl/reseller-tools/bundel-maken-op-vinted\">Vinted Bundels Maken: Gids voor Resellers (2026)</a></p>",
+  "faq": [
+   {
+    "answer": "Het verwijderen en opnieuw uploaden van oude advertenties is een veelgebruikte strategie om een frisse algoritme-boost te krijgen, maar als je dit te vaak doet, kun je de spamfilters van Vinted triggeren. Breng altijd kleine aanpassingen aan in je foto's, titel of prijs voordat je opnieuw uploadt, zodat het item nieuw overkomt op het systeem.",
+    "question": "Straffef Vinted accounts als je oude items verwijdert en opnieuw uploadt?"
+   },
+   {
+    "answer": "Hashtags hebben erg weinig invloed op de zoekresultaten van Vinted in vergelijking met titels en een correcte categorisering. Een paar relevante tags onderaan je beschrijving plaatsen kan helpen, maar het volproppen met niet-relevante modelcodes of trending merknamen schaadt je zichtbaarheid.",
+    "question": "Zijn hashtags effectief om weergaven te krijgen in de Vinted-zoekresultaten?"
+   },
+   {
+    "answer": "Vinted prioriteert betrouwbare verkopers met hoge beoordelingen en een snelle verzendhistorie om de koperstevredenheid te waarborgen. Een kast vol vijfsterrenreviews en snelle verzendbadges krijgt een subtiele algoritmische voorkeur boven splinternieuwe accounts zonder feedback.",
+    "question": "Hoe beïnvloedt mijn verkopersbeoordeling de zichtbaarheid van mijn items in de zoekresultaten?"
+   },
+   {
+    "answer": "Het gebruik van niet-geautoriseerde bots van derden om vernieuwingen te spammen of het aantal favorieten kunstmatig op te krikken is in strijd met de servicevoorwaarden van Vinted en leidt bijna altijd tot permanente schorsing van je account. Maak altijd gebruik van legitieme tools voor meerkanaalsbeheer die de grenzen van de platform-API respecteren.",
+    "question": "Kan ik geautomatiseerde bots gebruiken om meer weergaven te krijgen op Vinted?"
+   }
+  ],
+  "featured_image_url": "https://omnivaleur.com/assets/blog/scene/hoe-krijg-je-meer-weergaven-op-vinted-nl.jpg",
+  "software_application_json_ld": {
+   "name": "Omnivaleur",
+   "@type": "SoftwareApplication",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR"
+   },
+   "@context": "https://schema.org",
+   "description": "Automatically cross-list and sync listings across Marktplaats, 2dehands, Vinted, eBay, Etsy and Shopify, including background inventory sync.",
+   "featureList": [
+    "Automatic cross-listing to multiple platforms",
+    "Background sync of sold items",
+    "Bulk import of existing listings"
+   ],
+   "operatingSystem": "Web",
+   "applicationCategory": "BusinessApplication"
+  },
+  "competitor_research": null,
+  "related_slugs": [],
+  "status": "published",
+  "published_at": "2026-10-04T13:36:29.410871+00:00",
+  "created_at": "2026-10-04T13:36:29.686404+00:00",
+  "updated_at": "2026-10-04T13:36:29.686404+00:00",
+  "takeaways": [
+   "Vinted-zoekresultaten prioriteren nauwkeurige titels vol zoekwoorden boven generieke hashtags of modelcodes.",
+   "Het plaatsen van nieuwe items of het vernieuwen van oude voorraad tijdens de avondpiek zorgt direct voor meer zichtbaarheid in het algoritme.",
+   "Heldere, goed belichte foto's in natuurlijk daglicht stralen hoge kwaliteit uit naar potentiële kopers.",
+   "Door je voorraad te crosslisten op meerdere platforms stijgt de omloopsnelheid van je verkoop dramatisch."
+  ],
+  "article_json_ld": {
+   "@type": "Article",
+   "image": "https://omnivaleur.com/assets/blog/scene/hoe-krijg-je-meer-weergaven-op-vinted-nl.jpg",
+   "author": {
+    "url": "https://omnivaleur.com",
+    "name": "Daniel de Koning",
+    "@type": "Person",
+    "jobTitle": "Founder, Omnivaleur",
+    "knowsAbout": [
+     "cross-listing",
+     "reselling",
+     "Marktplaats",
+     "Vinted",
+     "eBay",
+     "Etsy",
+     "Shopify"
+    ]
+   },
+   "@context": "https://schema.org",
+   "headline": "Meer weergaven op Vinted in 2026: De complete gids voor resellers",
+   "publisher": {
+    "@id": "https://omnivaleur.com/#organization",
+    "url": "https://omnivaleur.com",
+    "logo": {
+     "url": "https://omnivaleur.com/logo.png",
+     "@type": "ImageObject"
+    },
+    "name": "Omnivaleur",
+    "@type": "Organization",
+    "sameAs": [
+     "https://www.tiktok.com/@omnivaleur",
+     "https://www.instagram.com/omnivaleur/",
+     "https://www.youtube.com/@Omnivaleur",
+     "https://nl.pinterest.com/Omnivaleur/",
+     "https://www.threads.com/@omnivaleur",
+     "https://www.instagram.com/omnivaleurnl/",
+     "https://www.tiktok.com/@omni.valeur",
+     "https://www.youtube.com/@OmnivaleurNL",
+     "https://chromewebstore.google.com/detail/omnivaleur/gfaogapbhaacfbpdppdcmnkjndlphleh"
+    ]
+   },
+   "wordCount": 1759,
+   "inLanguage": "nl",
+   "description": "Heb je nul weergaven op Vinted? Leer hoe het algoritme in 2026 werkt, optimaliseer je titels en foto's, en ga crosslisten om sneller te verkopen.",
+   "dateModified": "2026-10-04T13:36:29.410871+00:00",
+   "datePublished": "2026-10-04T13:36:29.410871+00:00",
+   "mainEntityOfPage": {
+    "@id": "https://omnivaleur.com/nl/reseller-tools/hoe-krijg-je-meer-weergaven-op-vinted",
+    "@type": "WebPage"
+   }
+  },
+  "language": "nl",
+  "translation_of": "nl:B:how-to-get-more-views-on-vinted"
+ }
+]

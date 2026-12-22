@@ -40,6 +40,8 @@ ARTIKELEN = {
     ("nl", "kleding-fotograferen-voor-vinted"): ("weergaven", "algoritme"),
     ("en", "best-time-to-post-on-vinted"): ("algoritme",),
     ("nl", "beste-tijd-om-te-plaatsen-op-vinted"): ("algoritme",),
+    ("en", "relisting-vs-bumping-second-hand"): ("algoritme",),
+    ("nl", "opnieuw-plaatsen-of-omhoogbellen"): ("algoritme",),
 }
 
 

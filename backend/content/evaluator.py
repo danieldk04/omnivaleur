@@ -19,8 +19,10 @@ alleen het opslaan van de historie overgeslagen, niet de evaluatie zelf.
 """
 from __future__ import annotations
 
+import json
 import logging
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from pathlib import Path
 
 from backend.database import get_db
 from backend.services.search_console import get_queries_for_page, get_top_pages
@@ -56,6 +58,41 @@ EXPECTED_CTR = [
 # Haal je minder dan deze fractie van de verwachte CTR, dan telt het als
 # onderpresterend op CTR. Bewust ruim (0.5) — CTR fluctueert sterk per keyword.
 CTR_SHORTFALL_RATIO = 0.5
+
+
+# Zo lang blijft een pagina met rust nadat hij gewijzigd is of in een test zit
+# (docs/routines/seo-tweewekelijks.md: hooguit één wijziging per 8 weken).
+RUST_DAGEN = 56
+LOGBOEK = Path(__file__).with_name("seo_logboek.json")
+
+
+def beschermde_slugs(vandaag: date | None = None) -> set[str]:
+    """
+    Pagina's uit het SEO-logboek die nog met rust gelaten moeten worden.
+
+    Op 21-12-2026 schreef deze ronde een gids over die Daniel twee dagen eerder
+    met de hand had laten herschrijven: de AI-versie met onjuiste feiten kwam
+    terug. Controlepagina's van een test tellen ook mee, anders meet die niets.
+    """
+    vandaag = vandaag or datetime.now(timezone.utc).date()
+    slugs: set[str] = set()
+    for regel in json.loads(LOGBOEK.read_text()):
+        if regel.get("status") != "loopt" or not regel.get("datum"):
+            continue
+        if (vandaag - date.fromisoformat(regel["datum"])).days < RUST_DAGEN:
+            slugs.update(regel.get("slugs") or [])
+            slugs.update(regel.get("controle") or [])
+    return slugs
+
+
+def _dagen_sinds(raw: str | None) -> int | None:
+    try:
+        moment = datetime.fromisoformat((raw or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - moment).days
 
 
 def _expected_ctr(position: float) -> float:
@@ -160,7 +197,7 @@ def evaluate_all(days: int = 90) -> list[dict]:
     db = get_db()
     pages = (
         db.table("content_pages")
-        .select("id,intent_key,pillar,region,slug,language,primary_keyword,title,published_at,created_at,translation_of")
+        .select("id,intent_key,pillar,region,slug,language,primary_keyword,title,published_at,created_at,translation_of,gewijzigd:article_json_ld->>dateModified")
         .eq("status", "published")
         .execute()
         .data
@@ -195,6 +232,7 @@ def evaluate_all(days: int = 90) -> list[dict]:
                 "slug": page["slug"],
                 "translation_of": page.get("translation_of"),
                 "age_days": age_days,
+                "days_since_change": _dagen_sinds(page.get("gewijzigd")),
                 "verdict": verdict,
                 "score": score,
                 "reason": reason,
@@ -243,13 +281,21 @@ def refresh_candidates(results: list[dict]) -> list[dict]:
     Vertaalde (NL-)rijen worden overgeslagen: die worden door de pijplijn altijd
     uit hun Engelse bron hergenereerd, dus refreshen doe je op het origineel —
     anders wordt de vertaling meteen daarna toch weer overschreven.
+
+    Wat korter dan RUST_DAGEN geleden wijzigde of in een lopende test zit, blijft staan.
     """
+    met_rust = beschermde_slugs()
+    # Een refresh schrijft ook de Nederlandse tweeling over, dus die beschermt mee.
+    beschermd = {r["translation_of"] for r in results if r["translation_of"] and r["slug"] in met_rust}
     return [
         r
         for r in results
         if r["verdict"] in ("striking", "low_ctr", "buried", "no_data")
         and r["score"] > 0
         and not r["translation_of"]
+        and r["slug"] not in met_rust
+        and r["intent_key"] not in beschermd
+        and (r.get("days_since_change") is None or r["days_since_change"] >= RUST_DAGEN)
     ]
 
 

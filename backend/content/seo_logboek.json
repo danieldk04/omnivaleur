@@ -314,5 +314,21 @@
   "reden": "Eerste A/B-test (Daniel akkoord, 20-12): alleen de omschrijving, gelote helft, ook op pagina's zonder hard bewijs. De nieuwe tekst beantwoordt de zoekvraag vooraan.",
   "bewijs": "18 vrije Engelse pagina's, elk minstens 150 vertoningen en positie tot 20 in 90 dagen. Geloot in paren van even drukke pagina's: testgroep 3.218 vertoningen en 41 klikken, controlegroep 3.261 en 25.",
   "metingen": {}
+ },
+ {
+  "id": "2026-12-22-vinted-feiten",
+  "datum": "2026-12-22",
+  "soort": "pagina herschreven",
+  "opzet": "achteraf",
+  "status": "loopt",
+  "slugs": [
+   "relisting-vs-bumping-second-hand",
+   "opnieuw-plaatsen-of-omhoogbellen-nl",
+   "how-to-get-more-views-on-vinted",
+   "hoe-krijg-je-meer-weergaven-op-vinted-nl"
+  ],
+  "reden": "Teksten beloofden dingen over het Vinted-algoritme die Vinted nergens schrijft (reset bij opnieuw plaatsen, shadowbans, foto's bijsnijden tegen herkenning). Titels en omschrijvingen niet gewijzigd.",
+  "bewijs": "Vinted-hulppagina's 409, 62, 340 en 375, gelezen op 22-12-2026. Let op: how-to-get-more-views-on-vinted zit ook in 2026-12-15-titels, dat effect is niet meer apart te meten.",
+  "metingen": {}
  }
 ]
