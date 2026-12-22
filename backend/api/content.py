@@ -733,6 +733,16 @@ FB_GROEP_LINK = {
     "campagne": "groep-en",
 }
 
+# De link op Daniels eigen Facebookprofiel (Daniel, 22-12-2026). In de meeste groepen mag
+# Omnivaleur niet genoemd worden; wie door een reactie nieuwsgierig wordt, klikt op zijn naam.
+# Geen onderdeel van KANAAL_LINKS: dat zijn merkprofielen (sameAs), dit is een persoon.
+FB_PROFIEL_LINK = {
+    "kanaal": "Facebookprofiel van Daniel", "taal": "NL",
+    "profiel": "", "kort": "fb-nl",
+    "pad": "/nl", "source": "facebook", "medium": "social",
+    "campagne": "profiel-nl",
+}
+
 
 def kanaal_pad(k: dict) -> str:
     """Het pad met tags, opgebouwd uit één afspraak in plaats van uit het hoofd.

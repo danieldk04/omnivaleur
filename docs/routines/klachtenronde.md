@@ -22,14 +22,14 @@ jij. Volledig autonoom", ook YouTube, ook onder tutorials van concurrenten, en "
 1. `python3.13 scripts/escaleren.py routine begin omnivaleur-klachtenronde`, `escaleren.py antwoorden`.
 2. `python3.13 scripts/klachtenradar.py zoek`. Leest YouTube (16 zoekopdrachten, 6 talen), Bluesky en App Store-reviews. Lees daarna
    `data/social/klachten/kandidaten.json` helemaal; het script filtert op woorden, jij oordeelt. Klaar: `klachtenradar.py beoordeeld`.
-3. **Facebook, alleen lezen**, in Daniels Chrome (Claude in Chrome, nieuw tabblad, na afloop sluiten). Hooguit 6 zoekopdrachten per
-   dag, rustig achter elkaar, via de gewone zoekbalk met filter "Recente berichten". Korte termen werken, zinnen niet:
+3. **Facebook, alleen lezen**, in Daniels Chrome (Claude in Chrome, nieuw tabblad, na afloop sluiten). Hooguit 4 zoekopdrachten in
+   deze taak (de sociale ronde zoekt zelf 2 keer per ronde naar verse blokkades), rustig achter elkaar, via de gewone zoekbalk met filter "Recente berichten". Korte termen werken, zinnen niet:
    `vinted geblokkeerd`, `vinted pro geblokkeerd`, `vinted commerciele verkoop`, `vinted beperking`, `crosslee`, `fluf vinted`,
    `vinted gesperrt`, `vinted compte bloqué`. Wissel af. Open de post, lees ook de reacties: de beste lead stond op 22-12 in de
    reacties. Bij een melding, controle of inlogscherm: stoppen, `escaleren.py melden --sleutel login-facebook`, niet opnieuw proberen.
 4. Web: 2 zoekopdrachten met WebSearch, afwisselend per land (forums, tweakers, mydealz, community.ebay.de, forocoches). Serper heeft geen
    tegoed meer; dat hoeft niet bijgevuld te worden zolang deze stap draait.
-5. Elke lead: `klachtenradar.py voeg --url --bron --land --tool --auteur --vraag --concept [--vertaling]`. Het script weigert dubbelen,
+5. Elke lead: `klachtenradar.py voeg --url --bron --land --tool --auteur --vraag --concept --gepost JJJJ-MM-DD [--vertaling]`. Het script weigert dubbelen,
    VK/VS, links, gedachtestreepjes en reclame zonder afzender. Neem de link naar de reactie zelf, niet alleen naar de post.
 6. YouTube, tutorials en vergelijkingen van concurrenten (FLUF, Crosslist, Vendoo, Crosslee, StoFlow, Bleam, Redrip, Relisto, Ruit): kijk in
    `kandidaten.json` en onder video's van de laatste 60 dagen naar kijkers met een echte vraag waar nog geen goed antwoord onder staat, en
@@ -53,6 +53,9 @@ gebeurd: hij kreeg zelf 5 dagen beperking wegens commerciele verkoop en werd daa
 - Nooit een concurrent afkraken, nooit adviseren om een blokkade te omzeilen of een tweede Vinted-account te maken.
 
 ## Plaatsen (blok KLACHTENWACHTRIJ in de sociale ronde)
+0. **Eerst vers zoeken** (Daniel 22-12: sneller reageren). Elke ronde 2 zoekopdrachten op Facebook, filter Recente berichten, afwisselend
+   `vinted geblokkeerd`, `vinted pro geblokkeerd`, `vinted account geblokkeerd`, `vinted beperking`, `crosslee`, `fluf vinted`. Alleen posts
+   van hooguit 2 dagen oud die aan 'Wie telt als lead' voldoen: `voeg ... --gepost <datum>`. Verse leads gaan in `volgende` voor.
 1. `python3.13 scripts/klachtenradar.py volgende` geeft de volgende lead en bewaakt de plafonds: Facebook 8 per dag (alle reacties samen),
    hooguit 2 per groep, YouTube 3 per dag. Maximaal 3 leads per ronde, minstens 5 minuten ertussen; doe intussen een ander platform.
 2. Open de link en lees post en reacties opnieuw. Is het intussen opgelost, staat er al een reactie van Daniel of Omnivaleur, of klopt het
@@ -73,6 +76,12 @@ Geen DM, mail of vriendschapsverzoek uit eigen beweging (Telecommunicatiewet 11.
 vragenlijsten invullen. X niet openen. Reddit alleen via gewone zoekresultaten lezen, niet reageren (account geblokkeerd). Bluesky alleen
 lezen: bots mogen daar alleen reageren als ze getagd zijn. Instagram niet doorzoeken: 22-12 gemeten, onder posts van FLUF en Ruit stond geen
 klacht. Namen en teksten blijven in `data/social/klachten/` (buiten git) en worden na 30 dagen gewist.
+
+## Leren van wat werkt
+Metingen gaan via het blok LEREN van de sociale ronde (`scripts/social_leren.py`): dat vergelijkt nu ook per Facebookgroep en per bron.
+Vanaf 5 gemeten reacties in een groep: geen enkele like of antwoord, dan 4 weken overslaan (zet het in `groepen.json`). Een groep of
+vorm die beter scoort, krijgt voorrang. Klanten: op `/beheer` staat Facebook als herkomst; de link op Daniels profiel is
+`omnivaleur.com/fb-nl` (campagne `profiel-nl`).
 
 ## Meten en stoppen
 18-01-2027: aantal leads, geplaatst, antwoord, aanmelding. Minder dan 3 goede leads per week of na 4 weken geen enkele aanmelding: voorstel aan

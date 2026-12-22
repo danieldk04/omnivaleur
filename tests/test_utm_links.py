@@ -19,13 +19,13 @@ REPO = Path(__file__).parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
 from backend.api.content import (  # noqa: E402
-    FB_GROEP_LINK, KANAAL_LINKS, MAIL_LINK, kanaal_link, korte_link,
+    FB_GROEP_LINK, FB_PROFIEL_LINK, KANAAL_LINKS, MAIL_LINK, kanaal_link, korte_link,
 )
 from backend.main import KORTE_LINKS  # noqa: E402
 from backend.services import ga4  # noqa: E402
 import leadgen_mail as L  # noqa: E402
 
-ALLE = KANAAL_LINKS + [MAIL_LINK, FB_GROEP_LINK]
+ALLE = KANAAL_LINKS + [MAIL_LINK, FB_GROEP_LINK, FB_PROFIEL_LINK]
 
 
 def _tags(link: str) -> dict:

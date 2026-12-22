@@ -307,7 +307,7 @@ def voeg(a):
         return 1
     nr = max([r["nr"] for r in rij], default=0) + 1
     rij.append({"nr": nr, "datum": f"{_nu():%Y-%m-%d}", "url": a.url, "kern": _kern(a.url), "bron": a.bron, "land": a.land.upper(), "tool": a.tool,
-                "auteur": a.auteur, "vraag": a.vraag, "concept": a.concept, "vertaling": a.vertaling, "status": "open"})
+                "auteur": a.auteur, "gepost": a.gepost, "vraag": a.vraag, "concept": a.concept, "vertaling": a.vertaling, "status": "open"})
     _schrijf("wachtrij.json", rij)
     print(f"lead {nr} toegevoegd")
     return 0
@@ -351,10 +351,11 @@ def _vandaag_gedaan():
 
 
 def volgende():
-    """NL en BE eerst. Geeft niets als het plafond van het platform of de groep bereikt is."""
+    """Vers eerst (hooguit 2 dagen oud: dan leest de vrager nog mee), daarna NL en BE. Geeft niets als het plafond van het platform of de groep bereikt is."""
     gedaan = _vandaag_gedaan()
     rij = [r for r in _lees("wachtrij.json", []) if r["status"] in ("open", "gemeld") and r["concept"]]
-    for r in sorted(rij, key=lambda r: (r["land"] not in ("NL", "BE"), r["nr"])):
+    vers = f"{datetime.now() - timedelta(days=2):%Y-%m-%d}"
+    for r in sorted(rij, key=lambda r: (r.get("gepost", "") < vers, r["land"] not in ("NL", "BE"), r["nr"])):
         zelfde = [g for g in gedaan if g.get("platform") == r["bron"]]
         if r["bron"] not in PLAFOND or len(zelfde) >= PLAFOND[r["bron"]]:
             continue
@@ -405,7 +406,7 @@ def main(argv=None):
     v = s.add_parser("voeg")
     for n in ("url", "bron", "land", "vraag"):
         v.add_argument("--" + n, required=True)
-    for n in ("tool", "auteur", "concept", "vertaling"):
+    for n in ("tool", "auteur", "concept", "vertaling", "gepost"):
         v.add_argument("--" + n, default="")
     s.add_parser("lijst").add_argument("--alles", action="store_true")
     s.add_parser("volgende")

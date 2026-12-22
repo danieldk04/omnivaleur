@@ -80,6 +80,14 @@ def test_volgende_nl_eerst_met_plafond_en_log(tmp_path, monkeypatch, capsys):
     assert "niets te plaatsen" in nu()
 
 
+def test_volgende_verse_post_gaat_voor(kr, capsys):
+    kr.main(["voeg", "--url", "https://www.facebook.com/groups/1/posts/1/", "--bron", "facebook", "--land", "NL", "--vraag", "v", "--concept", "oud", "--gepost", "2026-01-01"])
+    kr.main(["voeg", "--url", "https://www.facebook.com/groups/1/posts/2/", "--bron", "facebook", "--land", "DE", "--vraag", "v", "--concept", "vers", "--gepost", "2099-01-01"])
+    capsys.readouterr()
+    kr.main(["volgende"])
+    assert '"vers"' in capsys.readouterr().out
+
+
 def test_twee_reacties_onder_een_facebookpost_en_al_gereageerd(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("KLACHTEN_MAP", str(tmp_path / "klachten"))
     import scripts.klachtenradar as m

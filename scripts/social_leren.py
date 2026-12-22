@@ -16,6 +16,25 @@ BASIS = pathlib.Path(__file__).resolve().parent.parent / "data" / "social"
 MARKER = "## AUTOMATISCHE INZICHTEN"
 
 
+def groepsnamen():
+    """Nummer naar naam, uit groepen.json ("Naam (nummer, ...)")."""
+    try:
+        d = json.loads((BASIS / "groepen.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    uit = {}
+    for lijst in d.values():
+        for regel in lijst if isinstance(lijst, list) else []:
+            m = re.match(r"(?:.*\(19-11\)\. )?(.+?) \((\w+)", regel)
+            nr = re.search(r"\b(\d{12,17})\b", regel)
+            if m and nr:
+                uit[nr[1]] = m[1]
+    return uit
+
+
+NAMEN = groepsnamen()
+
+
 def lees():
     rijen = {}
     for lijn in (BASIS / "gedaan.jsonl").read_text(encoding="utf-8").splitlines():
@@ -56,6 +75,13 @@ def kenmerken(r):
         "slordig": "ja" if re.search(r"\b(iig|pb|haha|imo|w/)\b|^[a-z]", t) else "nee",
         "opent met korte reactie": "ja" if re.match(r"^(\w+\W+){0,3}(hoor|haha|pfff|ja|nee|eerlijk|herkenbaar|lekker)", t, re.I) else "nee",
     }
+    # Welke bron en welke Facebookgroep leveren gesprekken op (Daniel, 22-12-2026: meer van wat werkt)
+    k["bron"] = r.get("bron") or "gewone ronde"
+    if r.get("soort") == "post":
+        k["soort"] = "eigen post"
+    groep = re.search(r"facebook\.com/groups/([\w.-]+)", r.get("url") or "")
+    if groep:
+        k["facebookgroep"] = NAMEN.get(groep[1], groep[1])
     if "post_leeftijd_min" in r:
         m = float(r["post_leeftijd_min"])
         k["post leeftijd"] = "<60 min" if m < 60 else "1 tot 6 uur" if m < 360 else ">6 uur"
@@ -73,21 +99,29 @@ def main():
         regels.append(f"- Nog te weinig metingen ({len(gemeten)}; vanaf 10 komen hier uitkomsten). Blijf elke ronde 24 uur oude reacties meten.")
     else:
         groepen = collections.defaultdict(list)
+        # Vergelijk binnen een platform: Instagram haalt altijd meer likes en een positie, dus anders
+        # luidt elk advies "doe minder Facebook" (gezien op 22-12-2026).
+        per_platform = collections.defaultdict(list)
+        for r, s in gemeten:
+            per_platform[r.get("platform", "?")].append(s)
+        gem_platform = {p: statistics.mean(lijst) for p, lijst in per_platform.items()}
         for r, s in gemeten:
             for naam, waarde in kenmerken(r).items():
-                groepen[(naam, waarde)].append(s)
+                if naam != "platform":
+                    groepen[(naam, waarde)].append(s - gem_platform[r.get("platform", "?")])
         gemiddeld = statistics.mean(s for _, s in gemeten)
-        regels.append(f"- Gemiddelde score alle reacties: {gemiddeld:.1f} (likes + 3 per antwoord + 5 bovenaan).")
+        regels.append(f"- Gemiddelde score alle reacties: {gemiddeld:.1f} (likes + 3 per antwoord + 5 bovenaan). "
+                      + "Per platform: " + ", ".join(f"{p} {g:.1f} (n={len(per_platform[p])})" for p, g in sorted(gem_platform.items())) + ". Hieronder: verschil met het eigen platform.")
         uitkomst = []
         for (naam, waarde), lijst in groepen.items():
             if len(lijst) >= 4:
-                uitkomst.append((statistics.mean(lijst) - gemiddeld, naam, waarde, len(lijst), statistics.mean(lijst)))
+                uitkomst.append((statistics.mean(lijst), naam, waarde, len(lijst)))
         uitkomst.sort(reverse=True)
-        for verschil, naam, waarde, n, gem in [u for u in uitkomst if u[0] > 0.5][:5]:
-            regels.append(f"- Beter dan gemiddeld: {naam} = {waarde} (n={n}, score {gem:.1f}, {verschil:+.1f}). Doe dit vaker.")
-        for verschil, naam, waarde, n, gem in uitkomst[-3:]:
+        for verschil, naam, waarde, n in [u for u in uitkomst if u[0] > 0.5][:5]:
+            regels.append(f"- Beter dan gemiddeld: {naam} = {waarde} (n={n}, {verschil:+.1f}). Doe dit vaker.")
+        for verschil, naam, waarde, n in uitkomst[-3:]:
             if verschil < -0.5:
-                regels.append(f"- Slechter dan gemiddeld: {naam} = {waarde} (n={n}, score {gem:.1f}, {verschil:+.1f}). Doe dit minder.")
+                regels.append(f"- Slechter dan gemiddeld: {naam} = {waarde} (n={n}, {verschil:+.1f}). Doe dit minder.")
         regels.append("- 80% van de reacties volgt de beste vorm, 20% is een bewuste proef (zet dan veld variant in gedaan.jsonl).")
     tekst = "\n".join(regels) + "\n"
     print(tekst)
