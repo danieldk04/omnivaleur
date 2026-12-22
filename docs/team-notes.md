@@ -21850,3 +21850,4 @@ Concept WhatsApp aan Toon:
 ## 22-12-2026: strategie en klachten over concurrenten (Claude, vraag Daniel)
 - Onderzoek en cijfers: docs/strategie-22-12-2026.md. Daniel wil klachten onder posts van concurrenten verzamelen, meenemen in wat we bouwen en mensen benaderen als dat past.
 - Niets besloten of gebouwd. Advies aan Daniel: huidige klanten op 19,99 houden (wijkt af van zijn besluit van 09-11); wacht op antwoord.
+- Daniel (22-12): winstdoelen bevestigd ("De doelen zijn goed zo"): 500 (31-12-26), 1.200 (31-3-27), 2.000 (30-6-27), 3.000 (30-9-27), 4.000 per maand (31-12-27).
