@@ -15,6 +15,11 @@ dag, `data/social/ronde-prompt.txt`). Daniel krijgt hier geen concepten, vragen 
 Reageer alleen als iemand om een tool of hulp vraagt, ergens op vastloopt waar wij echt ervaring mee hebben, of een
 vraag stelt in een gesprek over verkopen op meerdere sites. Niet als het gesprek ouder is dan 14 dagen, al is opgelost,
 meer dan 30 reacties heeft, gesloten is, of een advertentie is. Dan `overgeslagen` met de reden.
+- **Alleen Europa, NL en BE eerst.** VK en VS bedient Omnivaleur niet (Daniel, 22-12): nooit als lead benaderen of onze naam
+  noemen, alleen een productles. Land onduidelijk: niet noemen.
+- Kijk eerst in `data/social/gedaan.jsonl`: de klachtenronde (`klachtenronde.md`: YouTube, Bluesky, App Store, Facebook)
+  benadert ook mensen. Staat de post of persoon erin, dan `overgeslagen`.
+- Groepsregel "geen promotie" (zoals Vinted Pro Verkopers): wel helpen, Omnivaleur niet noemen.
 - Eerst een echt, kort antwoord. Alleen feiten uit de repo. Past Omnivaleur bij de vraag, dan één zin met eigen belang
   erbij ("full disclosure, I build Omnivaleur, it does Vinted, Marktplaats, 2dehands, eBay and Shopify"). Geen link,
   tenzij iemand erom vraagt. Nooit een concurrent afkraken, nooit doen alsof je een gewone gebruiker bent.
