@@ -1,0 +1,571 @@
+1
+00:00:00,470 --> 00:00:03,350
+Why does one listing on Vinted get seen,
+
+2
+00:00:03,350 --> 00:00:05,589
+and another one hardly at all?
+
+3
+00:00:05,589 --> 00:00:09,349
+Vinted answers that itself, on a page in its help centre.
+
+4
+00:00:09,349 --> 00:00:11,750
+It names fifteen parameters.
+
+5
+00:00:11,750 --> 00:00:14,630
+In this video, we go through the ones that matter most,
+
+6
+00:00:14,630 --> 00:00:16,355
+and what you can do about each of them.
+
+7
+00:00:16,695 --> 00:00:19,495
+The example is a real item from our own stock:
+
+8
+00:00:19,495 --> 00:00:23,175
+a navy Polo Sport fleece jacket, men's large.
+
+9
+00:00:23,175 --> 00:00:26,135
+By the end, you'll have a checklist of six points that you can
+
+10
+00:00:26,135 --> 00:00:28,588
+use on any listing that isn't getting views.
+
+11
+00:00:29,428 --> 00:00:32,307
+Vinted also says which factors weigh the most,
+
+12
+00:00:32,307 --> 00:00:34,468
+so let's take them in that order.
+
+13
+00:00:34,468 --> 00:00:36,307
+First come the filters.
+
+14
+00:00:36,307 --> 00:00:39,588
+Then promoted content, which includes new listings.
+
+15
+00:00:39,588 --> 00:00:42,468
+Then what Vinted calls item attractiveness:
+
+16
+00:00:42,468 --> 00:00:45,347
+how recent the item is, how many people have interacted with
+
+17
+00:00:45,347 --> 00:00:47,828
+it, the price, and the condition.
+
+18
+00:00:47,828 --> 00:00:50,948
+Personalisation, based on what a buyer has looked at before,
+
+19
+00:00:50,948 --> 00:00:51,968
+also plays a part.
+
+20
+00:00:52,268 --> 00:00:55,427
+The order matters, because you can't make up for a problem at
+
+21
+00:00:55,427 --> 00:00:57,908
+the first step with effort at the third.
+
+22
+00:00:57,908 --> 00:01:00,707
+A good price doesn't help a listing that has already been filtered
+
+23
+00:01:00,707 --> 00:01:01,408
+out.
+
+24
+00:01:01,799 --> 00:01:06,760
+So, filters first. When a buyer filters on category,
+
+25
+00:01:06,760 --> 00:01:12,120
+brand, size or colour, Vinted only shows the items that match.
+
+26
+00:01:12,120 --> 00:01:15,719
+It also applies filters of its own, for example to leave out
+
+27
+00:01:15,719 --> 00:01:18,125
+items that aren't available in the buyer's country.
+
+28
+00:01:18,545 --> 00:01:20,944
+Here is how that goes wrong.
+
+29
+00:01:20,944 --> 00:01:25,265
+In our own stock list, this jacket was filed as a jumper.
+
+30
+00:01:25,265 --> 00:01:28,224
+Suppose we had listed it that way on Vinted.
+
+31
+00:01:28,224 --> 00:01:33,105
+A buyer who opens jackets, and then filters on the brand and
+
+32
+00:01:33,105 --> 00:01:35,665
+size large, would never see it.
+
+33
+00:01:35,665 --> 00:01:37,584
+It wouldn't be lower on the page.
+
+34
+00:01:37,584 --> 00:01:39,352
+It wouldn't be on the page.
+
+35
+00:01:39,691 --> 00:01:42,971
+So for every item, check five fields.
+
+36
+00:01:42,971 --> 00:01:46,331
+The category, as specific as Vinted allows.
+
+37
+00:01:46,331 --> 00:01:49,132
+The brand. The size on the label.
+
+38
+00:01:49,132 --> 00:01:52,412
+The main colour. And an honest condition.
+
+39
+00:01:52,412 --> 00:01:56,492
+If one of them is wrong or empty, the item can drop out of every
+
+40
+00:01:56,492 --> 00:01:58,221
+search that uses that filter.
+
+41
+00:01:59,141 --> 00:02:03,701
+Then the text. Vinted uses the item description to judge how
+
+42
+00:02:03,701 --> 00:02:06,341
+relevant an item is to a search.
+
+43
+00:02:06,341 --> 00:02:08,741
+The page doesn't mention the title separately,
+
+44
+00:02:08,741 --> 00:02:10,502
+but the same logic applies.
+
+45
+00:02:10,502 --> 00:02:13,268
+Use the words that a buyer would type.
+
+46
+00:02:13,568 --> 00:02:16,168
+A title like, great jacket, barely worn,
+
+47
+00:02:16,168 --> 00:02:18,967
+has no brand, no type and no size in it.
+
+48
+00:02:18,967 --> 00:02:20,568
+Compare that with this one.
+
+49
+00:02:20,568 --> 00:02:23,927
+Polo Sport Ralph Lauren fleece jacket, navy,
+
+50
+00:02:23,927 --> 00:02:28,168
+men's large. An order that is easy to remember is brand,
+
+51
+00:02:28,168 --> 00:02:29,948
+item, colour, size.
+
+52
+00:02:30,247 --> 00:02:32,927
+In the description, answer the questions that a buyer would
+
+53
+00:02:32,927 --> 00:02:34,448
+otherwise have to send you.
+
+54
+00:02:34,448 --> 00:02:37,168
+The material, which is polyester here.
+
+55
+00:02:37,168 --> 00:02:40,527
+And the measurements, because sizes differ between brands and
+
+56
+00:02:40,527 --> 00:02:44,127
+between decades. This jacket measures sixty-one centimetres
+
+57
+00:02:44,127 --> 00:02:46,959
+along the sleeve, and fifty-seven across the shoulders.
+
+58
+00:02:47,758 --> 00:02:49,479
+Photos do two jobs.
+
+59
+00:02:49,479 --> 00:02:52,118
+Vinted counts them as part of the item's data,
+
+60
+00:02:52,118 --> 00:02:54,199
+and buyers use them to decide.
+
+61
+00:02:54,199 --> 00:02:57,399
+A complete set shows the whole item on a plain background,
+
+62
+00:02:57,399 --> 00:03:01,399
+the brand label, the care label, details such as the zip and
+
+63
+00:03:01,399 --> 00:03:03,614
+the pockets, and every sign of wear.
+
+64
+00:03:03,913 --> 00:03:06,753
+Showing wear can feel like working against yourself.
+
+65
+00:03:06,753 --> 00:03:10,114
+On this jacket, the fabric has faded along one sleeve.
+
+66
+00:03:10,114 --> 00:03:12,913
+But a buyer who has already seen that in the photos won't be
+
+67
+00:03:12,913 --> 00:03:14,913
+surprised when the parcel arrives.
+
+68
+00:03:14,913 --> 00:03:16,852
+And surprises are what lead to returns.
+
+69
+00:03:17,651 --> 00:03:20,731
+If a listing gets almost no views at all,
+
+70
+00:03:20,731 --> 00:03:22,812
+check whether it has been hidden.
+
+71
+00:03:22,812 --> 00:03:25,852
+Vinted gives several reasons for hiding a listing.
+
+72
+00:03:25,852 --> 00:03:27,211
+The wrong category.
+
+73
+00:03:27,211 --> 00:03:28,731
+Poor quality photos.
+
+74
+00:03:28,731 --> 00:03:31,051
+A row of unrelated brand names.
+
+75
+00:03:31,051 --> 00:03:35,526
+Too many hashtags. Or a description that promotes another marketplace.
+
+76
+00:03:35,866 --> 00:03:39,546
+When that happens, Vinted sends you a message in your inbox.
+
+77
+00:03:39,546 --> 00:03:42,586
+Correct the problem, and the listing becomes visible again.
+
+78
+00:03:42,586 --> 00:03:45,152
+For a hidden listing, you don't need to appeal.
+
+79
+00:03:45,953 --> 00:03:50,633
+Next, timing. New listings count as promoted content,
+
+80
+00:03:50,633 --> 00:03:53,913
+so an item gets extra visibility when you upload it.
+
+81
+00:03:53,913 --> 00:03:57,272
+The time since upload is also a parameter of its own.
+
+82
+00:03:57,272 --> 00:03:59,513
+That explains why views often come early,
+
+83
+00:03:59,513 --> 00:04:00,557
+and then slow down.
+
+84
+00:04:00,978 --> 00:04:04,818
+But uploading everything at once doesn't multiply that effect,
+
+85
+00:04:04,818 --> 00:04:07,858
+because listing frequency is on the list as well.
+
+86
+00:04:07,858 --> 00:04:10,337
+If you upload many items in a short period,
+
+87
+00:04:10,337 --> 00:04:13,858
+Vinted shows them to buyers in a proportionate way.
+
+88
+00:04:13,858 --> 00:04:17,538
+Our reading is that twenty items on one evening have to share
+
+89
+00:04:17,538 --> 00:04:19,937
+the attention. Three a day, for a week,
+
+90
+00:04:19,937 --> 00:04:21,997
+gives you something new to show every day.
+
+91
+00:04:22,918 --> 00:04:25,877
+That brings us to a popular piece of advice:
+
+92
+00:04:25,877 --> 00:04:28,677
+delete the listing, and upload it again.
+
+93
+00:04:28,677 --> 00:04:32,437
+Vinted's rule is that the same item can't be listed twice,
+
+94
+00:04:32,437 --> 00:04:34,517
+and that duplicates can be removed.
+
+95
+00:04:34,517 --> 00:04:36,997
+So never keep two copies online.
+
+96
+00:04:36,997 --> 00:04:40,598
+Whether relisting helps, the page doesn't say.
+
+97
+00:04:40,598 --> 00:04:42,997
+If you do it, correct the listing first.
+
+98
+00:04:42,997 --> 00:04:44,754
+Otherwise you repeat the same result.
+
+99
+00:04:45,413 --> 00:04:48,293
+Changing the price by one cent is similar.
+
+100
+00:04:48,293 --> 00:04:51,494
+The page mentions the price, and it mentions the time since
+
+101
+00:04:51,494 --> 00:04:55,254
+upload. It doesn't say that an edit resets the clock.
+
+102
+00:04:55,254 --> 00:04:58,293
+A real price reduction is different, because the price itself
+
+103
+00:04:58,293 --> 00:04:59,439
+is one of the factors.
+
+104
+00:05:00,519 --> 00:05:03,720
+A bump is visibility that you pay for.
+
+105
+00:05:03,720 --> 00:05:07,000
+It places one item higher in the feed and in search,
+
+106
+00:05:07,000 --> 00:05:10,360
+for three days, seven days, or until it sells.
+
+107
+00:05:10,360 --> 00:05:13,747
+The cost depends on the item, so work it out before you pay.
+
+108
+00:05:14,047 --> 00:05:17,286
+As an example, say you bought a jacket for twelve euros,
+
+109
+00:05:17,286 --> 00:05:18,887
+and you're asking thirty.
+
+110
+00:05:18,887 --> 00:05:21,766
+A bump of two euros leaves you with sixteen.
+
+111
+00:05:21,766 --> 00:05:23,206
+That can be worth it.
+
+112
+00:05:23,206 --> 00:05:27,047
+But take a T-shirt, bought for four and sold for six.
+
+113
+00:05:27,047 --> 00:05:29,980
+There, a bump of one euro takes half of your profit.
+
+114
+00:05:30,781 --> 00:05:33,380
+How do you know which of these is your problem?
+
+115
+00:05:33,380 --> 00:05:35,620
+Look at the numbers under your listing.
+
+116
+00:05:35,620 --> 00:05:38,420
+This is our own rule of thumb, not Vinted's.
+
+117
+00:05:38,420 --> 00:05:41,380
+Few views points to the filters, the text,
+
+118
+00:05:41,380 --> 00:05:43,060
+or a hidden listing.
+
+119
+00:05:43,060 --> 00:05:46,500
+Many views but few favourites points to the first photo,
+
+120
+00:05:46,500 --> 00:05:50,661
+or the price. And many favourites without a sale often means
+
+121
+00:05:50,661 --> 00:05:52,896
+that buyers are waiting for a better price.
+
+122
+00:05:53,815 --> 00:05:56,055
+There is one limit to all of this.
+
+123
+00:05:56,055 --> 00:05:59,096
+Ranking decides who sees your item among the people who use
+
+124
+00:05:59,096 --> 00:06:03,096
+Vinted. Someone who only looks on eBay or Marktplaats won't
+
+125
+00:06:03,096 --> 00:06:06,375
+come across it. You can list the same item there too,
+
+126
+00:06:06,375 --> 00:06:08,995
+as long as you take it down everywhere as soon as it sells.
+
+127
+00:06:09,415 --> 00:06:12,055
+That last step is what we make software for.
+
+128
+00:06:12,055 --> 00:06:16,136
+In Omnivaleur, you enter an item once and choose the marketplaces.
+
+129
+00:06:16,136 --> 00:06:19,096
+When it sells, the other listings are taken down.
+
+130
+00:06:19,096 --> 00:06:21,694
+The link is below, and you can try it free for seven days.
+
+131
+00:06:22,613 --> 00:06:26,533
+To summarise. Take the listing that has been online the longest,
+
+132
+00:06:26,533 --> 00:06:28,293
+and check six things.
+
+133
+00:06:28,293 --> 00:06:33,093
+One, the category, brand, size, colour and condition.
+
+134
+00:06:33,093 --> 00:06:36,454
+Two, a title in the buyer's words.
+
+135
+00:06:36,454 --> 00:06:39,413
+Three, the material and the measurements.
+
+136
+00:06:39,413 --> 00:06:42,613
+Four, photos of the label and the wear.
+
+137
+00:06:42,613 --> 00:06:44,934
+Five, whether it has been hidden.
+
+138
+00:06:44,934 --> 00:06:47,541
+And six, a price that still leaves you a profit.
+
+139
+00:06:47,961 --> 00:06:51,961
+Write down the number of views today, change what needs changing,
+
+140
+00:06:51,961 --> 00:06:54,041
+and compare it again after a week.
+
+141
+00:06:54,041 --> 00:06:56,281
+That tells you more than any general advice,
+
+142
+00:06:56,281 --> 00:07:00,521
+including ours. The Vinted pages we used are linked in the description,
+
+143
+00:07:00,521 --> 00:07:01,629
+so you can read them yourself.

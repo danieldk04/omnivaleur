@@ -164,6 +164,9 @@ personen, niets wat Omnivaleur iets laat beloven wat niet klopt). Bruikbare extr
 `social_posts`) voor wat bezoekers nu aanspreekt. Noteer in `docs/social-video-leerlog.md` wat je zag en gebruikte. Trendgeluid uit een platformbibliotheek kan alleen Daniel
 onder de video zetten: noem het dan in het .txt-bestand; de video klopt ook zonder.
 
+**Lange YouTube-video's (sinds 22-12-2026):** meet ook de video's onder "Geplaatst" in `docs/youtube-longform.md` (kijkers na 30 seconden, gemiddelde kijktijd,
+klikpercentage, aanmeldingen per campagne), zet de cijfers daar neer en voer de open punten uit die er staan.
+
 ## Stap 3: meetdata vastleggen en kiezen (het leersysteem)
 1. Zet elke gemeten plaatsing in `docs/social-video-metingen.csv`. Kolommen die bij het maken al zijn ingevuld: `format` (verhaalvorm), `hook_type`, `voice`, `lengte_s`,
    `cta`, `pain`, `promo`, `music`, `stijl`. Waardenlijsten: `docs/social-video-formats.md`. Een plaatsing zonder platform is een geplande, nog niet gemeten rij.

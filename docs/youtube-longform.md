@@ -1,7 +1,7 @@
 # Lange YouTube-video's (horizontaal, sinds 22-12-2026)
 
 Opdracht Daniel: uitlegvideo's van een paar minuten of langer, 1920x1080, Engels, met voice-over en zonder gezicht. Echte beelden, veel beweging,
-geen AI-slop, onderwerpen op basis van zoekdata. Proef 1: `vinted-algorithm` (5:37). Nog niet geplaatst en nog niet door Daniel beoordeeld.
+geen AI-slop, onderwerpen op basis van zoekdata. Eerste twee video's: 22-12-2026, zie "Geplaatst".
 
 ## Oordeel van Daniel op proef 1 (22-12-2026): dit gaat voor op de stijl hieronder
 - Goed begin, maar: altijd ondertitels in beeld, informatiever, en beeld en stem minder AI-achtig, liefst met echte beelden (hoeft geen eigen materiaal te zijn).
@@ -19,6 +19,31 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 - Stem: `voice.py <naam> gemini`. Het gratis model heeft een daglimiet (op 22-12 na ongeveer tien aanvragen); `gemini-3.8-flash-lite-tts` heeft dezelfde stem en een eigen limiet (samenvatting van v2).
   De stem leest soms de hele tekst twee keer: het script neemt de laatste keer. Let altijd op de regel "gehoord anders".
 - Controleer stockclips op leesbare adressen of namen (42136 toont verderop een bezorgadres: alleen de eerste 2 seconden gebruiken).
+
+## Plaatsen (Daniel, 22-12-2026: "plaats ze allebei, optimaliseer voor SEO")
+- Elke video krijgt een eigen zoekwoord uit `seo_data.py volume` (gb en us). Zoekwoord vooraan in titel (max 60 tekens) en eerste zin van de beschrijving. Nooit twee video's op hetzelfde woord.
+- Hoofdstukken: eerste regel 0:00, minstens 3, elk minstens 10 seconden, met zoekwoorden in de namen. Drie hashtags onderaan. Categorie 27 (Education), geen Made for kids.
+- Links met `utm_source=youtube&utm_medium=video&utm_campaign=yt-<onderwerp>`, zodat aanmeldingen per video te tellen zijn.
+- Upload: bestanden boven ongeveer 50 MB weigert onze Supabase-emmer. Gebruik Schedchie `create_upload_slot`, `curl -T` naar de link, `confirm_upload`, dan `schedule_post` als private met de thumbnail als `cover`.
+  Daarna in Studio ondertitels (.srt), tags en eindscherm, en pas dan openbaar of ingepland. Chrome kan zelf hoogstens 10 MB uploaden.
+
+### Geplaatst
+| Video | Zoekwoord (gb+us per maand) | Stand | Campagne |
+|---|---|---|---|
+| A gefilmd: [How the Vinted Algorithm Works](https://youtu.be/Ve_EFmNLO7Y) | vinted algorithm (280) | openbaar 22-12-2026 | `yt-vinted-algorithm` |
+| B animatie: [How to Get More Views on Vinted](https://youtu.be/xrKj73uzkYM) | how to get more views on vinted (800) | gepland zo 27-12-2026 18:00 | `yt-vinted-views` |
+
+- Beide video's hebben hetzelfde verhaal; daarom vijf dagen ertussen en een eigen titel, beschrijving, hoofdstukken en thumbnail.
+- Vanaf di 29-12: zet in Studio het rechtervak van het eindscherm van A op video B (nu tijdelijk een Short), en meet beide video's met de dinsdagroutine.
+  Vergelijk op gelijke leeftijd (eerste 7 en 28 dagen): percentage dat na 30 seconden nog kijkt, gemiddelde kijktijd, klikpercentage, aanmeldingen per campagne.
+  Zoekwoord, titel, thumbnail en dag verschillen ook, dus het verschil is een aanwijzing en geen bewijs voor de stijl.
+
+### Studio, wat eerder misging
+- Een geüploade .srt is eerst een concept: open Ondertiteling en klik op Klaar, anders ziet de kijker hem niet. Controle: de speler meldt dan een eigen `en`-spoor.
+- Eindscherm "Meest recente upload" pakt ook een ingeplande video en toont dan "niet beschikbaar". Kies een specifieke video. Vakken: 7:02:15 tot het eind (minimaal 5 seconden).
+- Enter in het datumveld klapt het inplannen dicht: kies datum en tijd uit de lijst. Kijk na het opslaan altijd op de echte pagina.
+- De browser kan alleen bestanden uit de projectmap uploaden, niet uit Downloads.
+- AI-label: niet nodig voor een algemene AI-stem zonder echte personen of realistische scènes.
 
 ## Stijl
 - De huisstijl van omnivaleur.com: kobalt, mint, inkt, papier, letter Clash Grotesk. Geen poppetjes en geen gegenereerde beelden. Een spijkerjas is de hoofdpersoon van begin tot eind.

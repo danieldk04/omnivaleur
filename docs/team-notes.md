@@ -21894,3 +21894,8 @@ Daniel: het beheerdashboard moet "de all-in-one place" zijn waarin hij ziet wat 
 ## 22-12-2026: lange YouTube-video, twee volledige versies (Claude, opdracht Daniel)
 - Daniel wil twee stijlen naast elkaar: A gefilmd beeld met echte productfoto's, B animatie. Zelfde script (7:08), stem Sadaltager en ondertitels. Eisen: snelheid, gezag, informatief en aantrekkelijk.
 - Beide gemaakt, nog niet geplaatst; wacht op zijn oordeel. Recept: `docs/youtube-longform.md`.
+
+## 22-12-2026: beide lange YouTube-video's geplaatst (Claude, opdracht Daniel)
+- Daniel: "plaats ze allebei, dit is echt top", geoptimaliseerd voor vindbaarheid in YouTube en Google. Hij laat de cijfers beslissen welke stijl blijft.
+- A (gefilmd) staat sinds 22-12 openbaar, B (animatie) staat ingepland op zondag 27-12 18:00, zodat ze elkaar bij de start niet in de weg zitten. Elk een eigen zoekwoord.
+- Links, meetplan en valkuilen in Studio: `docs/youtube-longform.md`, kopje "Geplaatst".
