@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Details — Omnivaleur</title>
+<link rel="stylesheet" href="/assets/groei.css?v=2">
+</head>
+<body>
+<form id="inlog">
+  <h1>Omnivaleur details</h1><br>
+  <input id="in-email" type="email" placeholder="E-mail" autocomplete="username" aria-label="E-mail">
+  <input id="in-wachtwoord" type="password" placeholder="Wachtwoord" autocomplete="current-password" aria-label="Wachtwoord">
+  <button class="knop">Inloggen</button>
+  <div class="neer" id="in-fout"></div>
+</form>
+
+<div class="wrap" id="scherm" hidden>
+  <header>
+    <a class="pil" href="/beheer">← Groei</a>
+    <h1>Details</h1>
+    <div class="rechts"><button class="pil" id="thema" type="button">Licht / donker</button></div>
+  </header>
+  <details class="kaart sectie" id="creators"><summary>Creators en affiliates <small>wie brengt klanten</small></summary><div class="in"></div></details>
+  <details class="kaart sectie" id="mail"><summary>Koude mail <small>wat levert het op</small></summary><div class="in"></div></details>
+  <details class="kaart sectie" id="website"><summary>Website en Google <small>verkeer en zoekklikken</small></summary><div class="in"></div></details>
+  <details class="kaart sectie" id="social"><summary>Social <small>wat doen de berichten</small></summary><div class="in"></div></details>
+  <details class="kaart sectie" id="klanten"><summary>Klanten en gebruik <small>wie ze zijn, wat ze gebruiken</small></summary><div class="in"></div></details>
+  <details class="kaart sectie" id="versturen"><summary>Mail versturen <small>update en slapende klanten</small></summary><div class="in"></div></details>
+</div>
+
+<script src="/assets/groei.js?v=2"></script>
+<script src="/assets/details.js?v=1"></script>
+</body>
+</html>

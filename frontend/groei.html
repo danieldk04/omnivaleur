@@ -5,82 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Groei — Omnivaleur</title>
-<style>
-@font-face { font-family: 'Bricolage Grotesque'; src: url('/assets/fonts/bricolage.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: 'Hanken Grotesk'; src: url('/assets/fonts/hanken.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-:root {
-  color-scheme: light dark;
-  --page: light-dark(#f4f5f2, #0b0d0c); --card: light-dark(#ffffff, #141716); --soft: light-dark(#eef0ec, #1c201e);
-  --ink: light-dark(#141a17, #eef2f0); --ink2: light-dark(#424b47, #bcc5c1); --muted: light-dark(#616b66, #8d9792);
-  --line: light-dark(#e2e6e2, #262b29); --accent: light-dark(#3340f2, #8b95ff); --money: light-dark(#0f7a54, #3fca93);
-  --down: light-dark(#c93a3f, #ff7479); --warn: light-dark(#a96a00, #f0b429);
-}
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 'Hanken Grotesk', -apple-system, 'Segoe UI', sans-serif; }
-h1, h2, .groot { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
-.wrap { max-width: 1480px; margin: 0 auto; padding: 16px 20px 60px; }
-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-h1 { font-size: 20px; margin: 0; font-weight: 700; }
-h2 { font-size: 15px; margin: 0 0 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-h2 small { font: 500 12px 'Hanken Grotesk', sans-serif; color: var(--muted); letter-spacing: 0; }
-.pil { border: 1px solid var(--line); background: var(--card); color: var(--ink2); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12.5px; text-decoration: none; cursor: pointer; }
-.rechts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.stip { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--money); margin-right: 6px; }
-.stip.uit { background: var(--down); }
-.kaart { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
-.kpi .l { color: var(--muted); font-size: 12.5px; }
-.kpi .groot { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
-.kpi .v { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.op { color: var(--money); } .neer { color: var(--down); }
-.kpi svg { display: block; width: 100%; height: 34px; margin-top: 8px; overflow: visible; }
-.doel { height: 6px; background: var(--soft); border-radius: 4px; margin: 8px 0 4px; overflow: hidden; }
-.doel i { display: block; height: 100%; background: var(--money); border-radius: 4px; }
-.rij2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
-.tr { display: grid; grid-template-columns: 92px 1fr 96px; gap: 10px; align-items: center; padding: 7px 0; }
-.spoor { position: relative; height: 18px; background: var(--soft); border-radius: 5px; }
-.spoor i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--accent); min-width: 3px; }
-.tr.lek i { background: var(--warn); }
-.tr .w { text-align: right; font-variant-numeric: tabular-nums; }
-.tr .w small, .muted { color: var(--muted); font-size: 12px; }
-.chip { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--ink2); white-space: nowrap; }
-.chip.goed { color: var(--money); background: color-mix(in srgb, var(--money) 14%, transparent); }
-.chip.let { color: var(--warn); background: color-mix(in srgb, var(--warn) 16%, transparent); }
-.chip.slecht { color: var(--down); background: color-mix(in srgb, var(--down) 14%, transparent); }
-table { width: 100%; border-collapse: collapse; }
-th { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: left; padding: 0 6px 6px 0; }
-td { padding: 7px 6px 7px 0; border-top: 1px solid var(--line); vertical-align: middle; }
-td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.balk { height: 3px; border-radius: 2px; background: var(--accent); margin-top: 4px; min-width: 2px; }
-.lijst { max-height: 340px; overflow-y: auto; }
-.klant { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
-.klant:first-child, .item:first-child { border-top: 0; }
-.klant .naam { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.stappen { display: flex; gap: 3px; }
-.stappen i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.stappen i.aan { background: var(--accent); }
-.item { padding: 10px 0; border-top: 1px solid var(--line); }
-.item b { font-weight: 700; }
-.item .kop { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-.item button { font: inherit; font-size: 12px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; margin-right: 12px; }
-details summary { cursor: pointer; color: var(--accent); font-size: 12.5px; margin-top: 8px; }
-input, select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
-.formrij { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; } .formrij input[type=text] { flex: 1; min-width: 160px; }
-.knop { font: inherit; font-weight: 700; background: var(--accent); color: light-dark(#fff, #0b0d0c); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
-.radar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.tegel { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-.tegel a { color: var(--accent); font-size: 12px; }
-.tegel .les { margin-top: 6px; }
-.leeg { color: var(--muted); padding: 10px 0; }
-#melding { margin-bottom: 12px; }
-#inlog { max-width: 320px; margin: 90px auto; padding: 0 16px; display: none; }
-#inlog input, #inlog button { width: 100%; margin-bottom: 10px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 960px) { .rij2 { grid-template-columns: minmax(0, 1fr); } .kpis { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .wrap { padding: 12px 12px 40px; } .kpi .groot { font-size: 27px; } .kaart { padding: 14px; } input, select { font-size: 16px; } .tr { grid-template-columns: 82px 1fr 78px; gap: 8px; } }
-</style>
+<link rel="stylesheet" href="/assets/groei.css?v=2">
 </head>
 <body>
 <form id="inlog">
@@ -126,61 +51,12 @@ input, select { font: inherit; color: var(--ink); background: var(--card); borde
 </div>
 
 <script>
-const API = location.hostname === 'localhost' ? 'http://localhost:8001' : '';
 // Oude links naar een tabblad (/beheer#week) blijven werken.
 if (location.hash.length > 1) location.replace('/beheer/details' + location.hash);
-let TOKEN = localStorage.getItem('ov_beheer_token') || '';
-let VERVERS = localStorage.getItem('ov_beheer_refresh') || '';
+</script>
+<script src="/assets/groei.js?v=2"></script>
+<script>
 let D = null, TIMER = null;
-const el = (id) => document.getElementById(id);
-const veilig = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nl = (x, d = 0) => x == null ? '—' : Number(x).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
-const euro = (x) => x == null ? '—' : (x < 0 ? '−€ ' : '€ ') + nl(Math.abs(x));
-
-const thema = localStorage.getItem('ov_thema');
-if (thema) document.documentElement.dataset.theme = thema;
-el('thema').onclick = () => {
-  const donker = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-  document.documentElement.dataset.theme = donker ? 'light' : 'dark';
-  localStorage.setItem('ov_thema', document.documentElement.dataset.theme);
-};
-
-async function vernieuw() {
-  if (!VERVERS) return 'uit';
-  try {
-    const r = await fetch(API + '/api/auth/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: VERVERS }) });
-    if (!r.ok) return (r.status === 401 || r.status === 403) ? 'uit' : 'hik';
-    const d = await r.json();
-    if (!d.access_token) return 'hik';
-    TOKEN = d.access_token; localStorage.setItem('ov_beheer_token', TOKEN);
-    if (d.refresh_token) { VERVERS = d.refresh_token; localStorage.setItem('ov_beheer_refresh', VERVERS); }
-    return 'ok';
-  } catch { return 'hik'; }
-}
-async function vraag(pad, body, nogmaals) {
-  const r = await fetch(API + pad, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
-  if (r.status === 401 && !nogmaals) {
-    const u = await vernieuw();
-    if (u === 'ok') return vraag(pad, body, true);
-    if (u === 'hik') throw new Error('server even niet bereikbaar');
-  }
-  if (r.status === 401 || r.status === 403) { toonInlog(); throw new Error('niet ingelogd'); }
-  if (!r.ok) throw new Error('server ' + r.status);
-  return r.json();
-}
-function toonInlog() { el('scherm').hidden = true; el('inlog').style.display = 'block'; }
-el('inlog').onsubmit = async (e) => {
-  e.preventDefault(); el('in-fout').textContent = '';
-  try {
-    const r = await fetch(API + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: el('in-email').value.trim(), password: el('in-wachtwoord').value }) });
-    const d = await r.json();
-    if (!r.ok || !d.access_token) { el('in-fout').textContent = d.detail || 'Inloggen mislukt.'; return; }
-    TOKEN = d.access_token; VERVERS = d.refresh_token || '';
-    localStorage.setItem('ov_beheer_token', TOKEN); localStorage.setItem('ov_beheer_refresh', VERVERS);
-    start();
-  } catch (err) { el('in-fout').textContent = 'Inloggen mislukt: ' + err.message; }
-};
-
 function lijn(reeks, kleur) {
   const p = reeks.map((v, i) => [i, v]).filter(([, v]) => v != null);
   if (p.length < 2) return '';

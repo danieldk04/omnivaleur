@@ -21826,3 +21826,7 @@ Concept WhatsApp aan Toon:
 - Daniel wil vooral groei: wat zegt de literatuur, wat werkt bij anderen, wat doen concurrenten.
 
 **22-12 (social EN, 2D-stijl, Daniel: "onderzoek wat werkt, kopieer de stijl"):** Instagram bekeken in Daniels Chrome (ingelogd). Nieuwe motor `scripts/video/stick2d/` (2D-stickfiguren, 30 s renderen) met drie video's naar virale vormen: `rules1` (REGELS-serie, 02-01), `dilemma` (SELL or TELL, 03-01), `whydouble` (WHY-uitleg, 04-01). Onderzoek en patronen in `docs/social-video-trends-onderzoek.md`, regels in routine B3. Alle drie Omnivaleur-accounts, 15:00 UTC.
+
+## 22-12-2026: detailpagina in dezelfde stijl (Claude, cloudsessie, verzoek Daniel)
+- "Alle details" (`/beheer/details`) is nu `frontend/details.html`: zelfde stijl en eisen als het groeischerm, geen tabbladen, zes inklapbare blokken die pas laden bij openen. Gedeelde opmaak en inloggen in `frontend/assets/groei.css` en `groei.js`.
+- Het oude scherm staat ongelinkt op `/beheer/oud` als vangnet. Niet overgenomen: de bewegende kaart, de werkplaats (routines handelen die af), het inzichtenlog en de videopagina.

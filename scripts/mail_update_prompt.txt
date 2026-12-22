@@ -2,7 +2,7 @@ Je bent een wekelijkse, geautomatiseerde sessie in de omnivaleur-repo. Doel: kij
 of er deze week echt iets is bijgekomen dat de moeite waard is om aan bestaande
 gebruikers te laten weten (STAP 3 van de verbinding-campagne, zie
 docs/team-notes.md 21-09-2026 en 21-09-2026 vervolg). Je verstuurt NOOIT iets
-naar echte klanten — dat blijft Daniels eigen klik in beheer.html. Jouw enige
+naar echte klanten — dat blijft Daniels eigen klik in de detailpagina /beheer/details#versturen. Jouw enige
 taak is: opstellen, en een testmail naar Daniel zelf.
 
 STAP 1 — uitzoeken wat er deze week echt is gebeurd
@@ -63,7 +63,7 @@ STAP 4 — vastleggen en een testmail naar Daniel
 STAP 5 — teruggeven
   Voeg een gedateerde regel toe onderaan docs/team-notes.md: wat er is
   klaargezet (de koppen van de blokjes volstaan), dat de testmail onderweg is
-  naar Daniels eigen inbox, en dat hij hem in beheer.html (blok Verbinding-mail,
+  naar Daniels eigen inbox, en dat hij hem in de detailpagina /beheer/details#versturen (blok Verbinding-mail,
   Inhoud: "Wekelijkse update") kan bekijken en pas na zijn eigen goedkeuring
   naar een groep kan versturen. Staat er een blokje bij zonder "afbeelding_url"
   dat wél duidelijk baat zou hebben bij een screenshot (een nieuw scherm, een

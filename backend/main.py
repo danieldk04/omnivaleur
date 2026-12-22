@@ -432,7 +432,13 @@ app.middleware("http")(herkomst.middleware)
 
 @app.get("/beheer/details")
 async def beheer_details_page():
-    """Het uitgebreide beheerscherm (alle tabbladen), achter het groeischerm."""
+    """De details achter het groeischerm, in dezelfde stijl."""
+    return FileResponse(FRONTEND / "details.html")
+
+
+@app.get("/beheer/oud")
+async def beheer_oud_page():
+    """Het vorige beheerscherm, als vangnet (kaart, werkplaats). Nergens gelinkt."""
     return FileResponse(FRONTEND / "beheer.html")
 
 
