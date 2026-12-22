@@ -21798,3 +21798,9 @@ de verversroutine (stap 8) verwerkt leads (concept voor Daniel) en informatie (d
 
 Concept WhatsApp aan Toon:
 "Hoi Toon, goed nieuws: de twee vachten die rood stonden (roze kussen en bonte bergschaap) staan nu op Marktplaats en 2dehands online. Ze stonden in een rubriek waar Marktplaats geld voor vraagt; ik heb ze in de gratis vachtenrubriek gezet. Vachten die je nieuw importeert komen daar voortaan zelf in terecht. Verkoopt een vacht op Vinted, dan haalt Omnivaleur hem ook weg op de andere sites; mocht er een oude verkochte tussen staan, laat het me weten. Een nieuwe vacht met dezelfde tekst als een oude mag gewoon: Omnivaleur vraagt dan alleen of het dezelfde is."
+
+## 22-12-2026: klantronde (Claude, geplande taak, Daniels hoofdaccount)
+- Mail verstuurd: Denise (95percent.nl, vraag naar betaling/afhandeling/retour op Vinted: alles blijft bij Vinted, wij plaatsen alleen; 7 dagen gratis). Egbert dankte, geen antwoord nodig. Bianca (merk2007@) en Jeremy (jwkqgaming@) wilden niet: niet beantwoord. Rest automaten en spam.
+- Onboarding: absbreimachines (81b5c291) kreeg de `bevestiging`-mail (e-mail nooit bevestigd). kianroche13: nog geen extensie, proef tot 23-12 20:40, geen nieuwe mail (20-12 al gemaild).
+- Klantfouten: 13 foutsoorten, 7 open beoordeeld als klant (betaalde rubriek Wonen overige bij 96e30080, verwijderopdrachten bij stille computers, eenmalige tab-fouten). Kenmerken schoon (72 plaatsingen). Goudlief 628: 122, hoogste m2460825436, geen nieuwe. 522-fouten van Supabase 21-12 13:47 eenmalig.
+- 2 onderwerpbeelden gepusht (83d6699d). WhatsApp niet gelezen: toegang geweigerd in geplande run.
