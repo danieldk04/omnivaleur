@@ -21851,3 +21851,14 @@ Concept WhatsApp aan Toon:
 - Onderzoek en cijfers: docs/strategie-22-12-2026.md. Daniel wil klachten onder posts van concurrenten verzamelen, meenemen in wat we bouwen en mensen benaderen als dat past.
 - Niets besloten of gebouwd. Advies aan Daniel: huidige klanten op 19,99 houden (wijkt af van zijn besluit van 09-11); wacht op antwoord.
 - Daniel (22-12): winstdoelen bevestigd ("De doelen zijn goed zo"): 500 (31-12-26), 1.200 (31-3-27), 2.000 (30-6-27), 3.000 (30-9-27), 4.000 per maand (31-12-27).
+
+## 22-12-2026: iedereen naar de nieuwe prijzen, YouTube-sleutel (Daniel)
+- Besluit Daniel: "Nee, iedereen omhoog". Het advies om huidige klanten op 19,99 te houden is afgewezen; het besluit van 09-11 blijft staan. Niet opnieuw voorleggen.
+- Stand: schakelaar NIEUWE_PLANNEN_AAN uit, geen enkel Stripe-schema gezet. Proefrun van de fasering (29,99 per 1-1, 39 per 1-4, 49 per 1-7) klopt voor de vier grote accounts. Het script werkt alleen voor 01-01. Plus gaat niet vanzelf: de klant kiest zelf, vanaf 15-01 worden nieuwe artikelen boven de grens geweigerd.
+- Mail B ging op 20-11 uit. Klanten van na die datum hebben hem niet gehad; de voorwaarden vragen 30 dagen vooraf.
+- YouTube: eigen sleutel "Omnivaleur klachten Mac", alleen voor YouTube Data API v3, in ~/.omnivaleur/youtube-sleutel.txt. Getest: 106 video's, 1.782 reacties in een ronde. Van 489 reacties over crosslisttools gaan er 51 over weghalen na verkoop, 25 over bans, 13 over prijs, 9 over dubbele advertenties, 9 over traagheid of storingen (woordtelling, ook vragen en lof). Nederlandse video's leverden geen toolvragen op.
+
+## 22-12-2026 (later): prijsstappen grote accounts staan in Stripe (akkoord Daniel)
+- Alle vier de grote accounts hebben een Stripe-schema: 29,99 per 01-01, 39 per 01-04, 49 per 01-07 (excl. btw), geen verrekening tussendoor, na 01-08 loopt het gewoon door. Vooraf gecontroleerd dat elk van hen op 20-11 de persoonlijke mail kreeg; achteraf de fasen en de voorbeeldfactuur in Stripe nagelezen.
+- Facturen van voor 01-01 blijven 19,99.
+- Open: NIEUWE_PLANNEN_AAN in Railway op 01-01-2027; mail aan de Plus-klant die na 20-11 begon (concept klaar, noemt 1 februari, dan moet de grens van 15-01 voor die klant ook naar 1 februari).
