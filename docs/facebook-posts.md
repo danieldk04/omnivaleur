@@ -3,6 +3,28 @@
 Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
 
+## 22-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 22-12], Startende Ondernemers, Ambitieuze Ondernemers
+Onderwerp: iets met de hand doen zolang het klein is. Geen introductie, geen merknaam, geen link.
+
+> Ik heb een partnerprogramma voor mijn software en het uitbetalen doe ik gewoon met de hand. Per partner maak ik een overzichtje en dat gaat mee met de betaling.
+>
+> Een eigen inlogpagina voor partners klinkt veel netter, maar voor een paar mensen ga ik dat nu niet bouwen haha.
+>
+> Wat doen jullie nog steeds handmatig, en wanneer was voor jullie het moment om het toch te automatiseren?
+
+Check: komt uit je eigen antwoord op Indie Hackers van 18-12 (overzicht per partner, nog geen partnerlogin). Er is volgens je reactie van begin december nog niet veel of niets uitbetaald; klopt "uitbetalen doe ik met de hand" niet, maak er dan "ga ik met de hand doen" van.
+
+## 22-12-2026, cluster FOUNDERS (EN) [KLAAR VOOR 22-12], #BuildInPublic, VibeCoders BuildInPublic
+Onderwerp: wanneer beloon je een aanbrenger. Geen link.
+
+> I asked people what they thought about referral rewards and one idea stuck. Don't only pay when the friend pays, give something when they hit a first milestone too.
+>
+> Makes sense to me, because paying can take a while and by then the person who shared it has forgotten they did haha. Haven't built that part though.
+>
+> What worked better for you, money, credit or a perk in the product?
+
+Check: lessenbank 16 (reacties op Dag 165). "Haven't built that part" even nakijken.
+
 ## 20-12-2026, cluster RESELLERS (EN) [KLAAR VOOR 20-12], Ebay Resellers & Thrifters, Reseller Community
 Onderwerp: account beperkt terwijl je niets fout deed. Geen introductie, geen merknaam, geen link.
 
