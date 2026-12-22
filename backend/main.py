@@ -10,7 +10,7 @@ import re
 from urllib.parse import urlparse
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
-from fastapi import FastAPI, Request
+from fastapi import BackgroundTasks, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -546,6 +546,32 @@ def _korte_link_route(doel: str):
 
 for _code, _doel in KORTE_LINKS.items():
     app.get(f"/{_code}", include_in_schema=False)(_korte_link_route(_doel))
+
+
+def _tel_videoklik(campagne: str) -> None:
+    """Kliks per lange YouTube-video, voor het leerlogboek (scripts/video/long/logboek.py). Alleen een aantal, niets over de bezoeker."""
+    from backend.database import get_admin_db
+    try:
+        db = get_admin_db()
+        rij = db.table("leadgen_opslag").select("inhoud").eq("naam", "youtube_kliks").execute().data
+        tel = (rij[0].get("inhoud") if rij else None) or {}
+        tel[campagne] = tel.get(campagne, 0) + 1
+        db.table("leadgen_opslag").upsert({"naam": "youtube_kliks", "inhoud": tel}, on_conflict="naam").execute()
+    except Exception as e:
+        logger.warning("Videoklik niet geteld: %s", e)
+
+
+@app.get("/v/{kort}", include_in_schema=False)
+async def video_doorsturen(kort: str, request: Request, taken: BackgroundTasks):
+    """Link in de beschrijving van een lange YouTube-video. Tellen gebeurt na het doorsturen, dus de bezoeker wacht nooit."""
+    from backend.content.artikel_video import video_link
+    gevonden = video_link(kort)
+    if not gevonden:
+        return RedirectResponse("/?utm_source=youtube&utm_medium=video", status_code=307)
+    campagne, doel = gevonden
+    if not re.search(r"bot|crawl|spider|slurp|preview|fetch|curl|python", request.headers.get("user-agent") or "bot", re.I):
+        taken.add_task(_tel_videoklik, campagne)
+    return RedirectResponse(doel, status_code=307)
 
 
 @app.exception_handler(StarletteHTTPException)

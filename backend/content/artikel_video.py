@@ -3,6 +3,8 @@
 Per artikel de video's op volgorde van voorkeur; getoond wordt de eerste die al openbaar is.
 Zo verschijnt een ingeplande video vanzelf en ziet niemand "video niet beschikbaar".
 Nieuwe video: zet hem in VIDEOS en koppel hem hieronder aan de artikelen die hetzelfde uitleggen.
+`kort` is de link in de YouTube-beschrijving: omnivaleur.com/v/<kort>. Die telt de klik (backend/main.py)
+en stuurt door met de meet-tags van `campagne`; met `naar` kan dat een andere pagina dan de homepage zijn.
 """
 from datetime import datetime, timezone
 
@@ -11,6 +13,8 @@ SITE_URL = "https://omnivaleur.com"
 VIDEOS = {
     "algoritme": {
         "id": "Ve_EFmNLO7Y",
+        "kort": "algorithm",
+        "campagne": "yt-vinted-algorithm",
         "titel": "How the Vinted Algorithm Works (From Vinted's Own Help Page)",
         "beschrijving": "Vinted's help centre names fifteen parameters that decide which listings buyers see. "
                         "This video goes through the ones that matter most, with one real jacket as the example.",
@@ -21,6 +25,8 @@ VIDEOS = {
     },
     "weergaven": {
         "id": "xrKj73uzkYM",
+        "kort": "views",
+        "campagne": "yt-vinted-views",
         "titel": "How to Get More Views on Vinted: 6 Checks for Every Listing",
         "beschrijving": "Six checks for any Vinted listing that hardly gets seen: the five fields, title and "
                         "description, measurements, photos, hidden listings and price.",
@@ -43,6 +49,14 @@ ARTIKELEN = {
     ("en", "relisting-vs-bumping-second-hand"): ("algoritme",),
     ("nl", "opnieuw-plaatsen-of-omhoogbellen"): ("algoritme",),
 }
+
+
+def video_link(kort: str) -> tuple[str, str] | None:
+    """(campagne, doel met meet-tags) van een korte videolink, of None als hij niet bestaat."""
+    for v in VIDEOS.values():
+        if v["kort"] == kort:
+            return v["campagne"], f"{v.get('naar', '/')}?utm_source=youtube&utm_medium=video&utm_campaign={v['campagne']}"
+    return None
 
 
 def artikel_video(language: str, slug: str, nu: datetime | None = None) -> dict | None:

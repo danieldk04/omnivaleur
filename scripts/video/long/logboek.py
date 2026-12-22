@@ -8,6 +8,7 @@
 """
 import argparse
 import json
+import math
 import statistics
 import sys
 import urllib.error
@@ -21,6 +22,9 @@ BESTAND = Path(__file__).with_name("logboek.json")
 SLEUTEL = Path.home() / ".omnivaleur" / "youtube-sleutel.txt"
 # Wat per video verschilt. Er verandert één ding tegelijk ten opzichte van de vorige video.
 FACTOREN = {"stijl": ("gefilmd", "animatie"), "opening": ("probleem", "antwoord"), "lengte": ("5-7", "8-10")}
+# Elke factor op het cijfer dat hij echt beïnvloedt. Een langere video verliest altijd op percentage, dus lengte telt in seconden;
+# een opening beoordeel je op wie er na 30 seconden nog is.
+MAAT = {"stijl": "kijk_pct", "opening": "pct30", "lengte": "kijk_s"}
 MIN_PER_VARIANT = 4      # minder video's per kant: geen conclusie
 MIN_WEERGAVEN = 50       # onder dit aantal zegt een kijktijdpercentage niets
 MIN_VERSCHIL = 0.15      # kleiner verschil dan 15% noemen we gelijk
@@ -52,37 +56,39 @@ def meting_van_vandaag(video: dict, op: date) -> dict:
     return m
 
 
-def bij_leeftijd(video: dict, dagen: int = 7) -> dict | None:
+def bij_leeftijd(video: dict, dagen: int = 7, maat: str = "kijk_pct") -> dict | None:
     """De meting het dichtst bij `dagen`, met cijfers: alleen gelijke leeftijden zijn te vergelijken."""
     ruimte = max(3, dagen // 4)
-    goed = [m for m in video["metingen"] if abs(m["dagen"] - dagen) <= ruimte and m.get("kijk_pct") is not None]
+    goed = [m for m in video["metingen"] if abs(m["dagen"] - dagen) <= ruimte and m.get(maat) is not None]
     return min(goed, key=lambda m: abs(m["dagen"] - dagen)) if goed else None
 
 
 def advies(d: dict, dagen: int = 7) -> dict:
-    """Per factor: winnaar, of waarom er nog geen is. Kijktijd beslist, aanmeldingen staan erbij."""
+    """Per factor: winnaar, of waarom er nog geen is. Kijkgedrag beslist, kliks en aanmeldingen staan erbij."""
     uit = {}
     for factor, varianten in FACTOREN.items():
+        maat = MAAT[factor]
         rij = {}
         for v in varianten:
             punten = [(x, m) for x in d["videos"] if x["varianten"].get(factor) == v
-                      and (m := bij_leeftijd(x, dagen)) and m.get("weergaven", 0) >= MIN_WEERGAVEN]
+                      and (m := bij_leeftijd(x, dagen, maat)) and m.get("weergaven", 0) >= MIN_WEERGAVEN]
             rij[v] = {"videos": len(punten),
-                      "kijk_pct": round(statistics.median(m["kijk_pct"] for _, m in punten), 1) if punten else None,
+                      maat: round(statistics.median(m[maat] for _, m in punten), 1) if punten else None,
+                      "kliks_per_100": round(100 * sum(m.get("kliks", 0) for _, m in punten) / sum(m["weergaven"] for _, m in punten), 1) if punten else None,
                       "aanmeldingen": sum(m.get("aanmeldingen", 0) for _, m in punten)}
         a, b = varianten
         winnaar, reden = None, ""
         if min(rij[a]["videos"], rij[b]["videos"]) < MIN_PER_VARIANT:
             reden = f"te weinig video's (nodig: {MIN_PER_VARIANT} per kant met {MIN_WEERGAVEN}+ weergaven)"
         else:
-            hoog, laag = sorted((a, b), key=lambda v: -rij[v]["kijk_pct"])
-            verschil = rij[hoog]["kijk_pct"] / max(rij[laag]["kijk_pct"], 0.1) - 1
+            hoog, laag = sorted((a, b), key=lambda v: -rij[v][maat])
+            verschil = rij[hoog][maat] / max(rij[laag][maat], 0.1) - 1
             if verschil < MIN_VERSCHIL:
                 reden = "geen duidelijk verschil"
             elif rij[hoog]["aanmeldingen"] < rij[laag]["aanmeldingen"] and rij[laag]["aanmeldingen"] >= 5:
                 winnaar, reden = laag, "minder kijktijd, maar aantoonbaar meer aanmeldingen"
             else:
-                winnaar, reden = hoog, f"{verschil:.0%} meer kijktijd (aanwijzing, onderwerpen verschillen)"
+                winnaar, reden = hoog, f"{verschil:.0%} beter op {maat} (aanwijzing, onderwerpen verschillen)"
         uit[factor] = {"varianten": rij, "winnaar": winnaar, "reden": reden}
     return uit
 
@@ -133,6 +139,30 @@ def aanmeldingen_per_campagne() -> dict:
         pagina += 1
 
 
+def kliks_per_campagne() -> dict:
+    from backend.database import get_admin_db
+    rij = get_admin_db().table("leadgen_opslag").select("inhoud").eq("naam", "youtube_kliks").execute().data
+    return (rij[0]["inhoud"] if rij else None) or {}
+
+
+def rang(t: dict) -> float:
+    """Volgorde van de onderwerpen. Kans op YouTube telt het zwaarst; daarna vertoningen van ons eigen artikel (daar komt de video
+    meteen in te staan) en de zoekvraag in Google. Logaritmisch, zodat één groot woord niet alles wint."""
+    return round(t.get("kans", 40) + 8 * math.log10(1 + t.get("blog_vert", 0)) + 5 * math.log10(1 + t["gb"] + t["us"]) + t.get("bij", 0), 1)
+
+
+def kies_onderwerp(d: dict) -> tuple[dict | None, list[dict]]:
+    """Hoogste rang, maar elke vierde video is geen zoekvraag: Daniel wil ook vergelijkingen en handleidingen (22-12-2026)."""
+    gedaan = {x["zoekwoord"] for x in d["videos"]}
+    rij = sorted((t for t in d["onderwerpen"] if t["zoekwoord"] not in gedaan), key=rang, reverse=True)
+    eigen = [x.get("soort", "vraag") for x in d["videos"] if x.get("routine")]
+    if len(eigen) >= 3 and set(eigen[-3:]) == {"vraag"}:
+        anders = [t for t in rij if t["soort"] != "vraag"]
+        if anders:
+            return anders[0], rij
+    return (rij[0] if rij else None), rij
+
+
 def meet(d: dict, vandaag: date) -> None:
     live = [x for x in d["videos"] if x["openbaar"] <= vandaag.isoformat()]
     if not live:
@@ -146,10 +176,10 @@ def meet(d: dict, vandaag: date) -> None:
         except urllib.error.HTTPError as e:
             sys.exit(f"YouTube gaf fout {e.code}")   # nooit de link tonen: daar staat de sleutel in
     try:
-        aanm = aanmeldingen_per_campagne()
+        aanm, kliks = aanmeldingen_per_campagne(), kliks_per_campagne()
     except Exception as e:
-        aanm = None
-        print("aanmeldingen niet gelezen:", type(e).__name__)
+        aanm = kliks = None
+        print("kliks en aanmeldingen niet gelezen:", type(e).__name__)
     for x in live:
         s = stats.get(x["id"])
         if not s:
@@ -158,8 +188,8 @@ def meet(d: dict, vandaag: date) -> None:
         m = meting_van_vandaag(x, vandaag)
         m |= {"weergaven": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)), "reacties": int(s.get("commentCount", 0))}
         if aanm is not None:
-            m["aanmeldingen"] = aanm.get(x["campagne"], 0)
-        print(f"{m['dagen']:>4} dagen {m['weergaven']:>6} weergaven {m.get('aanmeldingen', '?'):>3} aanmeldingen  {x['titel']}")
+            m["aanmeldingen"], m["kliks"] = aanm.get(x["campagne"], 0), kliks.get(x["campagne"], 0)
+        print(f"{m['dagen']:>4} dagen {m['weergaven']:>6} weergaven {m.get('kliks', '?'):>3} kliks {m.get('aanmeldingen', '?'):>3} aanmeldingen  {x['titel']}")
 
 
 def main() -> None:
@@ -186,10 +216,11 @@ def main() -> None:
         for f, r in advies(d).items():
             print(f"{f}: {r['winnaar'] or 'nog geen winnaar'} ({r['reden']})  {r['varianten']}")
     else:
-        gedaan = {x["zoekwoord"] for x in d["videos"]}
-        rij = [t for t in d["onderwerpen"] if t["zoekwoord"] not in gedaan]
+        keuze, rij = kies_onderwerp(d)
+        for t in rij[:6]:
+            print(f"{rang(t):>6}  {t['soort']:<12} {t['zoekwoord']}")
         keus, test = volgende_varianten(d)
-        print("onderwerp:", json.dumps(rij[0], ensure_ascii=False) if rij else "LEEG: vul de lijst aan")
+        print("onderwerp:", json.dumps(keuze, ensure_ascii=False) if keuze else "LEEG: vul de lijst aan")
         print("nog in de rij:", len(rij))
         print("varianten:", keus, "| getest:", test)
         print("openbaar op:", volgende_plek(d, vandaag), "18:00")

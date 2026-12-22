@@ -1,5 +1,5 @@
 {
- "uitleg": "Bron voor scripts/video/long/logboek.py. videos: wat geplaatst is met varianten en metingen. onderwerpen: rij op volgorde, gb/us = Google-zoekvolume per maand (Keyword Planner, 22-12-2026).",
+ "uitleg": "Bron voor scripts/video/long/logboek.py. videos: wat geplaatst is met varianten en metingen. onderwerpen: gb/us = Google-zoekvolume per maand (Keyword Planner), kans = kansen.py (YouTube, 0-100, 40 als nog niet gemeten), blog_vert = vertoningen van ons artikel in Google in 3 maanden, bij = extra punten als Omnivaleur er vanzelf in past. logboek.py sorteert zelf.",
  "videos": [
   {
    "id": "Ve_EFmNLO7Y",
@@ -32,9 +32,11 @@
      "weergaven": 4,
      "likes": 0,
      "reacties": 0,
-     "aanmeldingen": 0
+     "aanmeldingen": 0,
+     "kliks": 0
     }
-   ]
+   ],
+   "soort": "vraag"
   },
   {
    "id": "xrKj73uzkYM",
@@ -50,93 +52,22 @@
    "akkoord": true,
    "routine": false,
    "tests": [],
-   "metingen": []
+   "metingen": [],
+   "soort": "vraag"
   }
  ],
  "onderwerpen": [
   {
-   "zoekwoord": "how to sell on vinted",
-   "gb": 6600,
-   "us": 6600,
+   "zoekwoord": "best time to post on vinted",
+   "gb": 880,
+   "us": 480,
    "soort": "vraag",
    "blogs": [
-    "how-to-photograph-clothes-for-vinted",
-    "how-to-get-more-views-on-vinted"
+    "best-time-to-post-on-vinted"
    ],
-   "hoek": "Van eerste foto tot uitbetaling, voor beginners. Er is nog geen eigen beginnersartikel: stel dat voor aan de SEO-ronde."
-  },
-  {
-   "zoekwoord": "crosslisting",
-   "gb": 3600,
-   "us": 8100,
-   "soort": "vraag",
-   "blogs": [
-    "how-to-avoid-selling-the-same-item-twice",
-    "vinted-to-ebay"
-   ],
-   "hoek": "Wat het is, wanneer het loont en wanneer niet, met een eerlijke rekensom."
-  },
-  {
-   "zoekwoord": "vinted vs ebay",
-   "gb": 390,
-   "us": 1000,
-   "soort": "vraag",
-   "blogs": [
-    "vinted-to-ebay"
-   ],
-   "hoek": "Zelfde kledingstuk op beide: kosten, kopers, verzending. Kosten vers nakijken op beide sites."
-  },
-  {
-   "zoekwoord": "what sells best on vinted",
-   "gb": 1000,
-   "us": 1300,
-   "soort": "vraag",
-   "blogs": [
-    "where-to-source-items-for-second-hand-reselling"
-   ],
-   "hoek": "Alleen met een echte bron of eigen cijfers; geen verzonnen lijstjes."
-  },
-  {
-   "zoekwoord": "vinted fees",
-   "gb": 590,
-   "us": 1300,
-   "soort": "vraag",
-   "blogs": [
-    "how-to-calculate-profit-margin-reselling",
-    "vinted-to-ebay"
-   ],
-   "hoek": "Wat koper en verkoper betalen, per land nakijken."
-  },
-  {
-   "zoekwoord": "vendoo review",
-   "gb": 20,
-   "us": 320,
-   "soort": "vergelijking",
-   "blogs": [
-    "omnivaleur-vs-vendoo"
-   ],
-   "hoek": "Eerlijk: voor wie Vendoo beter past en voor wie Omnivaleur. Prijzen op de dag zelf nakijken; zeg dat wij Omnivaleur maken."
-  },
-  {
-   "zoekwoord": "vinted tax",
-   "gb": 480,
-   "us": 210,
-   "soort": "vraag",
-   "blogs": [
-    "dac7-vinted-reporting-rules-netherlands",
-    "belgian-tax-rules-for-selling-on-vinted"
-   ],
-   "hoek": "Wanneer Vinted je gegevens doorgeeft (DAC7). Uitleg, geen belastingadvies; alleen officiële bronnen."
-  },
-  {
-   "zoekwoord": "vinted holiday mode",
-   "gb": 480,
-   "us": 10,
-   "soort": "vraag",
-   "blogs": [
-    "how-to-set-holiday-mode-on-vinted"
-   ],
-   "hoek": "Kort: aanzetten, wat kopers zien, wat er met biedingen gebeurt."
+   "hoek": "Ons best vertoonde artikel. Op YouTube gaat nog geen enkele van de eerste tien titels hierover. Zeg eerlijk wat Vinted wel en niet bevestigt; het artikel is op 19-12 herschreven en is de bron.",
+   "kans": 62,
+   "blog_vert": 24522
   },
   {
    "zoekwoord": "how to make a bundle on vinted",
@@ -147,7 +78,120 @@
     "how-to-create-bundles-on-vinted",
     "how-to-sell-bundles-on-vinted-step-by-step-for-resellers"
    ],
-   "hoek": "Ons artikel kreeg 13.273 vertoningen in Google op positie 9."
+   "hoek": "Korting instellen, verzendmaat, fouten. De best bekeken uitleg is ruim zes jaar oud.",
+   "kans": 65,
+   "blog_vert": 13418
+  },
+  {
+   "zoekwoord": "how to sell on vinted",
+   "gb": 6600,
+   "us": 6600,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-photograph-clothes-for-vinted",
+    "how-to-get-more-views-on-vinted"
+   ],
+   "hoek": "Van eerste foto tot uitbetaling, voor beginners. Er is nog geen eigen beginnersartikel: stel dat voor aan de SEO-ronde.",
+   "kans": 70
+  },
+  {
+   "zoekwoord": "vinted shipping",
+   "gb": 260,
+   "us": 2900,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-change-shipping-options-on-vinted"
+   ],
+   "hoek": "Pakketmaten, labels, wat de koper betaalt. Kleine kanalen halen hier tienduizenden weergaven.",
+   "kans": 83,
+   "blog_vert": 5776
+  },
+  {
+   "zoekwoord": "how to cancel an order on vinted",
+   "gb": 1600,
+   "us": 590,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-cancel-an-order-on-vinted"
+   ],
+   "hoek": "Als koper en als verkoper, met wat er met je geld gebeurt.",
+   "kans": 66,
+   "blog_vert": 2884
+  },
+  {
+   "zoekwoord": "what sells best on vinted",
+   "gb": 1000,
+   "us": 1300,
+   "soort": "vraag",
+   "blogs": [
+    "where-to-source-items-for-second-hand-reselling"
+   ],
+   "hoek": "Alleen met een echte bron of eigen cijfers; geen verzonnen lijstjes.",
+   "kans": 76
+  },
+  {
+   "zoekwoord": "vinted reselling",
+   "gb": 3600,
+   "us": 9900,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-build-a-reselling-inventory-from-scratch",
+    "where-to-source-items-for-second-hand-reselling"
+   ],
+   "hoek": "Beginnen met doorverkopen: eerste inkoop, rekensom, eerste week. Geen beloofde verdiensten.",
+   "kans": 63,
+   "bij": 5
+  },
+  {
+   "zoekwoord": "crosslisting",
+   "gb": 3600,
+   "us": 8100,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-avoid-selling-the-same-item-twice",
+    "vinted-to-ebay"
+   ],
+   "hoek": "Wat het is, wanneer het loont en wanneer niet, met een eerlijke rekensom.",
+   "kans": 56,
+   "blog_vert": 1832,
+   "bij": 10
+  },
+  {
+   "zoekwoord": "vinted vs ebay",
+   "gb": 390,
+   "us": 1000,
+   "soort": "vraag",
+   "blogs": [
+    "vinted-to-ebay"
+   ],
+   "hoek": "Zelfde kledingstuk op beide: kosten, kopers, verzending. Kosten vers nakijken op beide sites.",
+   "kans": 53,
+   "blog_vert": 1386,
+   "bij": 10
+  },
+  {
+   "zoekwoord": "how to price items on vinted",
+   "gb": 70,
+   "us": 110,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-price-second-hand-items"
+   ],
+   "hoek": "Verkochte prijzen opzoeken, ruimte voor biedingen, wanneer zakken.",
+   "kans": 56,
+   "blog_vert": 1637
+  },
+  {
+   "zoekwoord": "vinted fees",
+   "gb": 590,
+   "us": 1300,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-calculate-profit-margin-reselling",
+    "vinted-to-ebay"
+   ],
+   "hoek": "Wat koper en verkoper betalen, per land nakijken.",
+   "kans": 56
   },
   {
    "zoekwoord": "vinted account blocked",
@@ -157,7 +201,48 @@
    "blogs": [
     "how-to-get-more-views-on-vinted"
    ],
-   "hoek": "Wat Vinted zelf noemt als reden en hoe je bezwaar maakt. Nooit omzeilen aanraden."
+   "hoek": "Wat Vinted zelf noemt als reden en hoe je bezwaar maakt. Nooit omzeilen aanraden.",
+   "kans": 51
+  },
+  {
+   "zoekwoord": "vinted tax",
+   "gb": 480,
+   "us": 210,
+   "soort": "vraag",
+   "blogs": [
+    "dac7-vinted-reporting-rules-netherlands",
+    "belgian-tax-rules-for-selling-on-vinted"
+   ],
+   "hoek": "Wanneer Vinted je gegevens doorgeeft (DAC7). Uitleg, geen belastingadvies; alleen officiële bronnen.",
+   "kans": 45,
+   "blog_vert": 1161
+  },
+  {
+   "zoekwoord": "best crosslisting app",
+   "gb": 20,
+   "us": 320,
+   "soort": "vergelijking",
+   "blogs": [
+    "omnivaleur-vs-vendoo",
+    "omnivaleur-vs-crosslist",
+    "omnivaleur-vs-list-perfectly"
+   ],
+   "hoek": "Vier hulpmiddelen naast elkaar op dezelfde punten, prijzen op de dag zelf nagekeken, met voor wie elk past. Zeg meteen dat wij er een van maken.",
+   "kans": 49,
+   "bij": 10
+  },
+  {
+   "zoekwoord": "vendoo review",
+   "gb": 20,
+   "us": 320,
+   "soort": "vergelijking",
+   "blogs": [
+    "omnivaleur-vs-vendoo"
+   ],
+   "hoek": "Eerlijk: voor wie Vendoo beter past en voor wie Omnivaleur. Prijzen op de dag zelf nakijken; zeg dat wij Omnivaleur maken.",
+   "blog_vert": 251,
+   "bij": 10,
+   "naar": "/vs/omnivaleur-vs-vendoo"
   },
   {
    "zoekwoord": "omnivaleur tutorial",
@@ -170,6 +255,19 @@
    "hoek": "Account maken, winkels koppelen, eerste artikel plaatsen. Weinig zoekvraag; doel is de proefweek."
   },
   {
+   "zoekwoord": "reseller inventory system",
+   "gb": 0,
+   "us": 0,
+   "soort": "handleiding",
+   "blogs": [
+    "how-to-create-a-reselling-inventory-system-that-works-across-platforms",
+    "how-to-organize-inventory-for-reselling"
+   ],
+   "hoek": "Labels, plekken, een lijst en daarna hetzelfde in Omnivaleur. Laat het echte dashboard zien met een demo-account.",
+   "kans": 45,
+   "bij": 5
+  },
+  {
    "zoekwoord": "marktplaats in english",
    "gb": 40,
    "us": 210,
@@ -177,7 +275,9 @@
    "blogs": [
     "how-to-use-marktplaats-in-english"
    ],
-   "hoek": "Ons artikel kreeg 6.794 vertoningen in Google op positie 6."
+   "hoek": "Ons artikel kreeg 6.794 vertoningen in Google op positie 6.",
+   "kans": 43,
+   "blog_vert": 15654
   },
   {
    "zoekwoord": "how to relist on vinted",
@@ -188,6 +288,17 @@
     "relisting-vs-bumping-second-hand"
    ],
    "hoek": "Mag het, wanneer helpt het, wat zegt Vinted erover."
+  },
+  {
+   "zoekwoord": "vinted holiday mode",
+   "gb": 480,
+   "us": 10,
+   "soort": "vraag",
+   "blogs": [
+    "how-to-set-holiday-mode-on-vinted"
+   ],
+   "hoek": "Kort: aanzetten, wat kopers zien, wat er met biedingen gebeurt.",
+   "kans": 41
   }
  ]
 }

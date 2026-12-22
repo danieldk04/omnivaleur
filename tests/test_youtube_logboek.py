@@ -13,7 +13,7 @@ _s.loader.exec_module(lb)
 def _video(n, stijl, pct, weergaven=200, aanm=0, **extra):
     return {"id": str(n), "openbaar": f"2027-01-{n + 1:02d}", "zoekwoord": f"z{n}",
             "varianten": {"stijl": stijl, "opening": "probleem", "lengte": "5-7"},
-            "metingen": [{"datum": "x", "dagen": 7, "kijk_pct": pct, "weergaven": weergaven, "aanmeldingen": aanm}], **extra}
+            "metingen": [{"datum": "x", "dagen": 7, "kijk_pct": pct, "pct30": 60, "kijk_s": 170, "weergaven": weergaven, "aanmeldingen": aanm}], **extra}
 
 
 def _set(aantal, film=50, anim=35, **k):
@@ -69,3 +69,42 @@ def test_echt_logboek_klopt():
         assert all(x["varianten"][f] in v for f, v in lb.FACTOREN.items())
     woorden = [t["zoekwoord"] for t in d["onderwerpen"]]
     assert len(woorden) == len(set(woorden))
+
+
+def test_lengte_telt_in_seconden_niet_in_percentage():
+    """Een langere video verliest altijd op percentage; dat mag hem niet de verliezer maken."""
+    d = {"videos": []}
+    for i in range(8):
+        x = _video(i, "gefilmd", 30 if i % 2 else 45)
+        x["varianten"]["lengte"] = "8-10" if i % 2 else "5-7"
+        x["metingen"][0]["kijk_s"] = 230 if i % 2 else 160
+        d["videos"].append(x)
+    assert lb.advies(d)["lengte"]["winnaar"] == "8-10"
+
+
+def test_elke_vierde_video_is_geen_zoekvraag():
+    d = {"videos": [{"zoekwoord": f"q{i}", "soort": "vraag", "routine": True} for i in range(3)],
+         "onderwerpen": [{"zoekwoord": "a", "soort": "vraag", "gb": 9000, "us": 9000}, {"zoekwoord": "b", "soort": "handleiding", "gb": 0, "us": 0}]}
+    assert lb.kies_onderwerp(d)[0]["zoekwoord"] == "b"
+    d["videos"][-1]["soort"] = "handleiding"
+    assert lb.kies_onderwerp(d)[0]["zoekwoord"] == "a"
+
+
+def test_korte_videolink_telt_alleen_mensen(monkeypatch):
+    from fastapi.testclient import TestClient
+    from backend import main
+    geteld = []
+    monkeypatch.setattr(main, "_tel_videoklik", geteld.append)
+    c = TestClient(main.app)
+    r = c.get("/v/algorithm", headers={"user-agent": "Mozilla/5.0 (iPhone)"}, follow_redirects=False)
+    assert r.status_code == 307 and "utm_campaign=yt-vinted-algorithm" in r.headers["location"]
+    c.get("/v/algorithm", headers={"user-agent": "Googlebot/2.1"}, follow_redirects=False)
+    assert c.get("/v/bestaat-niet", headers={"user-agent": "Mozilla"}, follow_redirects=False).status_code == 307
+    assert geteld == ["yt-vinted-algorithm"]
+
+
+def test_site_en_logboek_gebruiken_dezelfde_campagne():
+    from backend.content.artikel_video import VIDEOS
+    log = {x["id"]: x["campagne"] for x in json.loads(lb.BESTAND.read_text())["videos"]}
+    assert all(log[v["id"]] == v["campagne"] for v in VIDEOS.values())
+    assert len({v["kort"] for v in VIDEOS.values()}) == len(VIDEOS)
