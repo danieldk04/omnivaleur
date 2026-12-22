@@ -21890,3 +21890,7 @@ Daniel: het beheerdashboard moet "de all-in-one place" zijn waarin hij ziet wat 
 - Proef 1 gemaakt: "How the Vinted Algorithm Works", Engels, 5:37, op basis van Vinteds eigen helppagina's. Nog niet geplaatst; wacht op Daniels oordeel over stijl en stem.
 - Werkwijze en onderwerpenlijst: `docs/youtube-longform.md`, code in `scripts/video/long/`.
 - Let op: het ElevenLabs-tegoed is op (de proef gebruikte de laatste ongeveer 1.700 credits). De proef heeft daarom de gratis stem Kokoro. De socialroutines hebben tot de nieuwe maand geen ElevenLabs-stem.
+
+## 22-12-2026: lange YouTube-video, twee volledige versies (Claude, opdracht Daniel)
+- Daniel wil twee stijlen naast elkaar: A gefilmd beeld met echte productfoto's, B animatie. Zelfde script (7:08), stem Sadaltager en ondertitels. Eisen: snelheid, gezag, informatief en aantrekkelijk.
+- Beide gemaakt, nog niet geplaatst; wacht op zijn oordeel. Recept: `docs/youtube-longform.md`.

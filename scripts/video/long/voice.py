@@ -1,4 +1,4 @@
-"""voice.py <naam> [kokoro|elevenlabs]: voice-over per alinea; alle tijden in de video volgen hieruit, dus van stem wisselen mag altijd.
+"""voice.py <naam> [kokoro|elevenlabs|gemini]: voice-over per alinea; alle tijden in de video volgen hieruit, dus van stem wisselen mag altijd.
 Draai met ~/claude-animation-skills/kit/.venv/bin/python. Bestaande takes blijven staan (map ~/shorts-3d/long-takes).
 Schrijft ~/shorts-3d/public/long/<naam>.wav en ~/shorts-3d/src/videos/long/<naam>.json (woorden en alineatijden)."""
 import json, os, sys, re, base64, urllib.request, subprocess, hashlib, difflib, numpy as np, soundfile as sf
@@ -21,6 +21,32 @@ if eng == 'elevenlabs':
         except urllib.error.HTTPError as e: sys.exit(f'{i} {e.code} {e.read()[:200]}')   # stopt meteen, zodat een leeg tegoed niet half opgaat
         open(p, 'wb').write(d); return len(t)
     with ThreadPoolExecutor(2) as ex: print('tekens gebruikt', sum(ex.map(take, S['lines']))); tempo = 1.06
+elif eng == 'gemini':   # gratis sleutel; de stem leest de regieaanwijzing vaak hardop voor, dus alles voor de eerste echte woorden gaat eraf
+    key = re.sub(r'^[A-Za-z_]*=', '', open(os.path.expanduser('~/.omnivaleur/gemini-gratis.txt')).read().strip()); path = lambda i, t: f"{T}/{i}-{h(S['voice'] + t)}.wav"; tempo = S.get('tempo', 1.0)
+    sys.path.insert(0, KIT); import words as W; rec0 = W.recognizer(); W.recognizer = lambda: rec0; ids = [i for i, _ in S['lines']]; clean = lambda w: re.sub('[^a-z0-9]', '', w.lower())
+    def raw(g):
+        f = f"{T}/take-{g[0][0]}-{h(S['voice'] + S['style'] + ''.join(t for _, t in g))}.wav"
+        if os.path.exists(f): return f
+        body = json.dumps({"contents": [{"parts": [{"text": S['style'] + "\n\n" + "\n\n".join(t for _, t in g)}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": S['voice']}}}}}).encode()
+        try: d = json.load(urllib.request.urlopen(urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent', data=body, headers={'x-goog-api-key': key, 'content-type': 'application/json'}), timeout=280))
+        except urllib.error.HTTPError as e: print(g[0][0], e.code, (lambda q: re.findall(r'"quotaId": "([^"]+)|retryDelay": "([^"]+)', q) or q[:300])(e.read().decode())); return None
+        q = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data']); open(f, 'wb').write(q) if q[:4] == b'RIFF' else sf.write(f, np.frombuffer(q, '<i2'), 24000); return f
+    G = [S['lines'][ids.index(a):ids.index(b) + 1] for a, b in S['take']]; G = [g for g in G if not all(os.path.exists(path(*l)) for l in g)]
+    with ThreadPoolExecutor(3) as ex: F = list(ex.map(raw, G))
+    if None in F: sys.exit('niet alle takes gelukt; opnieuw draaien vult aan')
+    for g, f in zip(G, F):
+        hw = W.recognise(W.load(f)); txt = ' '.join(t for _, t in g); a = [clean(w) for w in txt.split()]; b = [clean(w) for w, _ in hw]
+        k = next(m.b - m.a for m in difflib.SequenceMatcher(None, a, b, False).get_matching_blocks() if m.size >= 3 and m.a < 8); k = max([k] + [j for j in range(len(b) - 5) if sum(p == q for p, q in zip(a[:6], b[j:j + 6])) >= 5]); al = W.follow_script(hw[max(0, k):], txt)
+        x, sr = sf.read(f, dtype='float32'); env = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); n0 = 0; print(g[0][0], 'aanwijzing eraf tot', round(hw[max(0, k)][1], 1), 's van', round(len(x) / sr, 1))
+        def stil(lo, hi):   # midden van de langste stilte
+            z = env[int(max(0, lo) * sr):int(hi * sr)] < .006; best = (0, 0); c = 0
+            for j, v in enumerate(z):
+                c = c + 1 if v else 0
+                if c > best[0]: best = (c, j - c // 2)
+            return max(0, lo) + best[1] / sr
+        cuts = [stil(al[0][1] - .9, al[0][1] + .12)]
+        for i, t in g: n0 += len(t.split()); cuts.append(stil(al[n0 - 1][1], al[n0][1] + .15) if n0 < len(al) else len(x) / sr)
+        for (i, t), c0, c1 in zip(g, cuts, cuts[1:]): y = x[int(c0 * sr):int(c1 * sr)]; nz = np.where(np.abs(y) > .01)[0]; sf.write(path(i, t), y[max(0, nz[0] - 900):nz[-1] + 2200], sr)
 else:
     from kokoro_onnx import Kokoro
     V, SP = S.get('kokoro', 'am_michael'), S.get('speed', 1.08); path = lambda i, t: f"{T}/{i}-{h(V + str(SP) + spoken(t))}.wav"; tempo = 1.0; k = None

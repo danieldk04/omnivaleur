@@ -36,7 +36,7 @@
  "lines": [
   [
    "intro1",
-   "Vinted publishes a page in its help centre that explains how listings are ranked and recommended. It names fifteen parameters. In this video, we go through the ones that matter most, and what you can do about each of them."
+   "Why does one listing on Vinted get seen, and another one hardly at all? Vinted answers that itself, on a page in its help centre. It names fifteen parameters. In this video, we go through the ones that matter most, and what you can do about each of them."
   ],
   [
    "intro2",
@@ -135,7 +135,368 @@
    "Write down the number of views today, change what needs changing, and compare it again after a week. That tells you more than any general advice, including ours. The Vinted pages we used are linked in the description, so you can read them yourself."
   ]
  ],
- "geluid": [],
+ "geluid": [
+  [
+   "intro1",
+   "fifteen",
+   0,
+   "pop"
+  ],
+  [
+   "intro2",
+   "checklist",
+   0,
+   "pop"
+  ],
+  [
+   "order1",
+   "filters",
+   0,
+   "pop"
+  ],
+  [
+   "order1",
+   "promoted",
+   0,
+   "pop"
+  ],
+  [
+   "order1",
+   "attractiveness",
+   0,
+   "pop"
+  ],
+  [
+   "order1",
+   "personalisation",
+   0,
+   "pop"
+  ],
+  [
+   "order2",
+   "filtered",
+   0,
+   "thud"
+  ],
+  [
+   "filter1",
+   "category",
+   0,
+   "tick"
+  ],
+  [
+   "filter1",
+   "brand",
+   0,
+   "tick"
+  ],
+  [
+   "filter1",
+   "size",
+   0,
+   "tick"
+  ],
+  [
+   "filter1",
+   "colour",
+   0,
+   "tick"
+  ],
+  [
+   "filter2",
+   "filed",
+   0,
+   "thud"
+  ],
+  [
+   "filter2",
+   "never",
+   0,
+   "thud"
+  ],
+  [
+   "filter3",
+   "category",
+   0,
+   "tick"
+  ],
+  [
+   "filter3",
+   "brand",
+   0,
+   "tick"
+  ],
+  [
+   "filter3",
+   "size",
+   0,
+   "tick"
+  ],
+  [
+   "filter3",
+   "colour",
+   0,
+   "tick"
+  ],
+  [
+   "filter3",
+   "condition",
+   0,
+   "tick"
+  ],
+  [
+   "title2",
+   "brand",
+   0,
+   "pop"
+  ],
+  [
+   "title2",
+   "type",
+   0,
+   "pop"
+  ],
+  [
+   "title2",
+   "size",
+   0,
+   "pop"
+  ],
+  [
+   "title2",
+   "brand",
+   1,
+   "tick"
+  ],
+  [
+   "title2",
+   "item",
+   0,
+   "tick"
+  ],
+  [
+   "title2",
+   "colour",
+   0,
+   "tick"
+  ],
+  [
+   "title2",
+   "size",
+   1,
+   "tick"
+  ],
+  [
+   "title3",
+   "material",
+   0,
+   "pop"
+  ],
+  [
+   "title3",
+   "sixtyone",
+   0,
+   "tick"
+  ],
+  [
+   "title3",
+   "fiftyseven",
+   0,
+   "tick"
+  ],
+  [
+   "photo1",
+   "whole",
+   0,
+   "tick"
+  ],
+  [
+   "photo1",
+   "label",
+   0,
+   "tick"
+  ],
+  [
+   "photo1",
+   "care",
+   0,
+   "tick"
+  ],
+  [
+   "photo1",
+   "zip",
+   0,
+   "tick"
+  ],
+  [
+   "photo1",
+   "pockets",
+   0,
+   "tick"
+  ],
+  [
+   "photo1",
+   "wear",
+   0,
+   "tick"
+  ],
+  [
+   "hidden1",
+   "wrong",
+   0,
+   "pop"
+  ],
+  [
+   "hidden1",
+   "poor",
+   0,
+   "pop"
+  ],
+  [
+   "hidden1",
+   "row",
+   0,
+   "pop"
+  ],
+  [
+   "hidden1",
+   "too",
+   0,
+   "pop"
+  ],
+  [
+   "hidden1",
+   "promotes",
+   0,
+   "pop"
+  ],
+  [
+   "hidden2",
+   "visible",
+   0,
+   "ding"
+  ],
+  [
+   "relist1",
+   "removed",
+   0,
+   "thud"
+  ],
+  [
+   "relist2",
+   "cent",
+   0,
+   "tick"
+  ],
+  [
+   "relist2",
+   "real",
+   0,
+   "pop"
+  ],
+  [
+   "bump1",
+   "places",
+   0,
+   "whoosh"
+  ],
+  [
+   "bump1",
+   "three",
+   0,
+   "tick"
+  ],
+  [
+   "bump1",
+   "seven",
+   0,
+   "tick"
+  ],
+  [
+   "bump1",
+   "until",
+   0,
+   "tick"
+  ],
+  [
+   "bump2",
+   "sixteen",
+   0,
+   "ding"
+  ],
+  [
+   "bump2",
+   "half",
+   0,
+   "thud"
+  ],
+  [
+   "measure1",
+   "few",
+   0,
+   "pop"
+  ],
+  [
+   "measure1",
+   "many",
+   0,
+   "pop"
+  ],
+  [
+   "measure1",
+   "many",
+   1,
+   "pop"
+  ],
+  [
+   "more1",
+   "sells",
+   0,
+   "thud"
+  ],
+  [
+   "more2",
+   "free",
+   0,
+   "ding"
+  ],
+  [
+   "recap1",
+   "one",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "two",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "three",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "four",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "five",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "six",
+   1,
+   "ding"
+  ]
+ ],
  "youtube": {
   "titel": "How the Vinted Algorithm Works (From Vinted's Own Help Page)",
   "alternatieven": [
@@ -146,20 +507,24 @@
   "tags": "vinted algorithm, how to sell on vinted, vinted tips for sellers, vinted no views, sell faster on vinted, vinted bump, vinted relist, vinted reselling",
   "hoofdstukken": [
    [
-    "hook1",
-    "Eleven views in two weeks"
+    "intro1",
+    "What Vinted says about ranking"
    ],
    [
-    "doors1",
-    "The three doors"
+    "order1",
+    "What weighs the most"
    ],
    [
     "filter1",
-    "Door one: filters"
+    "Filters: the five fields"
    ],
    [
-    "words1",
-    "Titles and descriptions that match"
+    "title1",
+    "Title and description"
+   ],
+   [
+    "photo1",
+    "Which photos to take"
    ],
    [
     "hidden1",
@@ -170,7 +535,7 @@
     "When and how often to upload"
    ],
    [
-    "myth1",
+    "relist1",
     "Delete and relist, price edits"
    ],
    [
@@ -178,13 +543,44 @@
     "Is a bump worth it?"
    ],
    [
+    "measure1",
+    "Views, favourites, no sale: what it means"
+   ],
+   [
     "more1",
     "Buyers who aren't on Vinted"
    ],
    [
     "recap1",
-    "The checklist"
+    "The six-point checklist"
    ]
   ]
- }
+ },
+ "muziek": [
+  [
+   "intro1",
+   "filter1",
+   "mixkit-480-chill.mp3"
+  ],
+  [
+   "filter1",
+   "photo1",
+   "mixkit-282-lofi.mp3"
+  ],
+  [
+   "photo1",
+   "relist1",
+   "mixkit-480-chill.mp3"
+  ],
+  [
+   "relist1",
+   "more1",
+   "mixkit-135-lofi.mp3"
+  ],
+  [
+   "more1",
+   null,
+   "mixkit-282-lofi.mp3"
+  ]
+ ]
 }

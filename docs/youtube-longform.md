@@ -6,9 +6,19 @@ geen AI-slop, onderwerpen op basis van zoekdata. Proef 1: `vinted-algorithm` (5:
 ## Oordeel van Daniel op proef 1 (22-12-2026): dit gaat voor op de stijl hieronder
 - Goed begin, maar: altijd ondertitels in beeld, informatiever, en beeld en stem minder AI-achtig, liefst met echte beelden (hoeft geen eigen materiaal te zijn).
 - De stem legt rustig uit met gezag, zonder spanning; spanning hoort bij de shorts. Gekozen stem: Gemini `Sadaltager` (`gemini-3.8-flash-tts`, gratis sleutel).
-- Nieuw script: `vinted-algorithm-v2.json`. Drie stijlproeven in `remotion/proef.tsx` (gefilmd, echte productfoto's, animatie). Bouw de volledige video pas na zijn keuze.
+- Nieuw script: `vinted-algorithm-v2.json`. Drie stijlproeven in `remotion/proef.tsx` (gefilmd, echte productfoto's, animatie). Hij koos daarna voor twee volledige versies, zie hieronder.
 - Deze stem leest de regieaanwijzing hardop voor: zoek met de spraakherkenning waar de echte tekst begint en knip alles ervoor weg.
 - Stockclips: Mixkit, 720p (1080p geeft 403). Dozen in Daniels eigen filmpjes tonen verzendlabels: niet gebruiken zonder die weg te snijden.
+
+## A/B: twee stijlen, zelfde verhaal (Daniel, 22-12-2026)
+Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 gecombineerd, en stijl 3. Eisen: snelheid en gezag behouden, informatief en aantrekkelijk samen.
+- A (`VA`, `remotion/va.tsx`): gefilmd beeld (Mixkit) en echte productfoto's. B (`VB`, `remotion/vb.tsx`): getekend, met een marineblauwe fleecejas als hoofdpersoon.
+- Zelfde script, stem, muziek en ondertitels, zodat alleen de stijl verschilt. Gedeelde uitlegscenes (som, weekschema, grafiek, markten) staan in `kit2.tsx` met een thema per stijl.
+- `Cuts` in `kit2.tsx`: een lijst shots met begintijd op het gesproken woord; elk shot loopt tot het volgende.
+- YouTube kan titels en thumbnails testen, geen hele video's. Vergelijk stijlen dus op het percentage dat na 30 seconden nog kijkt en de gemiddelde kijktijd.
+- Stem: `voice.py <naam> gemini`. Het gratis model heeft een daglimiet (op 22-12 na ongeveer tien aanvragen); `gemini-3.8-flash-lite-tts` heeft dezelfde stem en een eigen limiet (samenvatting van v2).
+  De stem leest soms de hele tekst twee keer: het script neemt de laatste keer. Let altijd op de regel "gehoord anders".
+- Controleer stockclips op leesbare adressen of namen (42136 toont verderop een bezorgadres: alleen de eerste 2 seconden gebruiken).
 
 ## Stijl
 - De huisstijl van omnivaleur.com: kobalt, mint, inkt, papier, letter Clash Grotesk. Geen poppetjes en geen gegenereerde beelden. Een spijkerjas is de hoofdpersoon van begin tot eind.
