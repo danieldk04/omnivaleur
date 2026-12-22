@@ -31,6 +31,9 @@ jij. Volledig autonoom", ook YouTube, ook onder tutorials van concurrenten, en "
    tegoed meer; dat hoeft niet bijgevuld te worden zolang deze stap draait.
 5. Elke lead: `klachtenradar.py voeg --url --bron --land --tool --auteur --vraag --concept --gepost JJJJ-MM-DD [--vertaling]`. Het script weigert dubbelen,
    VK/VS, links, gedachtestreepjes en reclame zonder afzender. Neem de link naar de reactie zelf, niet alleen naar de post.
+   **Elke echte klacht** (ook uit VK/VS en ook zonder antwoord) noteer je voor het tabblad Gesprekken op `/beheer`:
+   `python3.13 scripts/social_naar_beheer.py klacht --onderwerp <code> --over <tool of platform> --waar <bron> --wat "<een zin in eigen woorden>" --datum <datum> --url <url>`.
+   Codes: `social_naar_beheer.py onderwerpen`. Nooit een naam of letterlijk citaat. Lof, vragen over verzendkosten en gepraat tellen niet.
 6. YouTube, tutorials en vergelijkingen van concurrenten (FLUF, Crosslist, Vendoo, Crosslee, StoFlow, Bleam, Redrip, Relisto, Ruit): kijk in
    `kandidaten.json` en onder video's van de laatste 60 dagen naar kijkers met een echte vraag waar nog geen goed antwoord onder staat, en
    zet die in de wachtrij. Staat er geen vraag, dan hooguit 1 losse reactie per dag die iets toevoegt aan de video zelf (een ervaring, een
@@ -39,7 +42,7 @@ jij. Volledig autonoom", ook YouTube, ook onder tutorials van concurrenten, en "
 7. Vrijdag: `klachtenradar.py stand`, en vat klachten samen bovenaan `docs/concurrent-inzichten.md` (hooguit 5 regels, geen namen van
    personen). Komt een klacht 3 keer of vaker voor: zoek hem in de Te-bouwen-lijst, teller omhoog of nieuwe regel met status Overwegen.
    Kan Omnivaleur het al, noteer het dan als argument voor koude mail en vergelijkingspagina's.
-8. `escaleren.py routine klaar omnivaleur-klachtenronde "<aantallen>"`.
+8. `python3.13 scripts/social_naar_beheer.py` (zet de stand op `/beheer`), dan `escaleren.py routine klaar omnivaleur-klachtenronde "<aantallen>"`.
 
 ## Hoe je schrijft
 Lees `docs/facebook-reactiebot.md` (toon en echte voorbeelden) en `docs/schrijfstijl-daniel.md`. Kort, 1 tot 4 zinnen, spreektaal, eerst

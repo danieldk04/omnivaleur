@@ -21880,3 +21880,7 @@ Concept WhatsApp aan Toon:
 ## 22-12-2026: Facebook en YouTube volledig autonoom (Daniel)
 
 Daniel: "Ik plaats op het moment op Facebook helemaal niks zelf. Dat doe jij allemaal voor me", "volledig autonoom", ook reageren op klachten over concurrenten en onder YouTube-tutorials van concurrenten, en "Facebook mag wel vaker dan 1 keer per dag". Gevolg: geen conceptberichten meer via Telegram, plafond Facebook van 4 naar 8 reacties per dag (2 per groep), YouTube 3 per dag als kanaal Omnivaleur, en de 2 dagelijkse groepsposts plaatst de sociale ronde zelf. Grenzen die blijven: alleen Europa als lead, eigen belang noemen, geen DM uit eigen beweging, geen reclame waar de groep dat verbiedt, stoppen bij een waarschuwing. Geplande taken in de app mogen in automodus niet plaatsen (08-11), daarom plaatst de LaunchAgent-ronde.
+
+## 22-12-2026: /beheer is de ene plek waar Daniel ziet wat er gebeurt (Daniel)
+
+Daniel: het beheerdashboard moet "de all-in-one place" zijn waarin hij ziet wat de routines doen, visueel en zonder ruis; geen namen van benaderde mensen nodig, wel waar klachten over gaan en welke berichten geplaatst zijn. Een nieuwe routine die iets naar buiten doet, zet haar resultaat dus ook op /beheer. Profiel: oude Facebookbio was "Building Omnivaleur & Revaleur for European Resellers who want to Automate their Listings.", nu "Verkoopt op Vinted, Marktplaats en eBay. Bouwt Omnivaleur, één keer plaatsen en overal verkopen."

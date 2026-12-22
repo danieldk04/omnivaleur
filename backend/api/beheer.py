@@ -1634,6 +1634,39 @@ def _voor_jou(signalen: dict, escalaties: list, starter: dict, probleem: str) ->
     return lijst
 
 
+@router.get("/gesprekken")
+def gesprekken(user=Depends(get_current_user_full)):
+    """Wat de sociale rondes op Daniels Mac doen en leren (Daniel, 22-12-2026). Gevuld door
+    scripts/social_naar_beheer.py, zonder namen van mensen. Aanmeldingen komen uit de eigen herkomstmeting."""
+    _eigenaar(user)
+    gevonden = _uit_cache("gesprekken", 60)
+    if gevonden:
+        return gevonden
+    log = _leadgen_lezen("social_log")
+    if not log:
+        return {"leeg": True}
+    return _in_cache("gesprekken", {**log, "aanmeldingen": _aanmeldingen_social()})
+
+
+def _aanmeldingen_social() -> dict | None:
+    """Aanmeldingen per sociaal kanaal sinds de meting begon (22-12-2026). None als het niet te lezen is."""
+    from backend.services.herkomst import kanaal_van
+    uit: dict[str, int] = {}
+    try:
+        for page in range(1, 21):
+            deel = get_admin_db().auth.admin.list_users(page=page, per_page=200) or []
+            for u in deel:
+                kanaal = kanaal_van((u.user_metadata or {}).get("herkomst"))
+                if kanaal in ("Facebook", "YouTube", "Instagram", "Indie Hackers", "Reddit", "Bluesky", "X / Twitter"):
+                    uit[kanaal] = uit.get(kanaal, 0) + 1
+            if len(deel) < 200:
+                break
+    except Exception as e:
+        logger.warning("Aanmeldingen per kanaal niet te lezen: %s", e)
+        return None
+    return uit
+
+
 @router.get("/tests")
 def tests_overzicht(user=Depends(get_current_user_full)):
     """De vaste beschrijving van elke test (wat is A, wat is B, wat leerden we)."""

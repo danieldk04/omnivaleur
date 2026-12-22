@@ -42,7 +42,8 @@ Haal er wel uit wat we kunnen gebruiken:
 1. Welke klacht of wens staat er, over welke tool?
 2. Kan Omnivaleur het al? Dan is het een argument: één regel in `docs/concurrent-inzichten.md`, bovenaan.
 3. Kan het niet? Zoek in de Te-bouwen-lijst (`scripts/te_bouwen.py lijst`): teller omhoog of nieuwe regel, Overwegen.
-4. Commit en push alleen de bestanden die je zelf wijzigde, bij naam. Nooit DM of mail.
+4. Noteer de klacht ook voor `/beheer`: `python3.13 scripts/social_naar_beheer.py klacht ...` (zie `klachtenronde.md`, stap 5).
+5. Commit en push alleen de bestanden die je zelf wijzigde, bij naam. Nooit DM of mail.
 
 ## Vermeldingen van Omnivaleur (soort merk)
 Lees wat er staat en leg het vast. Een klacht van een echte klant: `scripts/escaleren.py melden` met `--urgentie vandaag`.
