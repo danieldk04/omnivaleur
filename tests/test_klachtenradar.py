@@ -54,15 +54,30 @@ def test_zelfde_post_maar_een_keer_en_vk_geweigerd(kr, capsys):
     assert kr.main(["GB" if a == "NL" else a for a in VOEG]) == 1
 
 
-def test_bericht_nl_eerst_hooguit_drie_en_niet_dubbel(kr, capsys):
-    for n, land in enumerate(["FR", "DE", "ES", "BE"]):
-        kr.main(["voeg", "--url", f"https://x.eu/{n}", "--bron", "forum", "--land", land, "--vraag", "v", "--concept", f"tekst{n}"])
-    capsys.readouterr()
-    kr.main(["bericht"])
-    eerste = capsys.readouterr().out
-    assert eerste.index("BE:") < eerste.index("FR:") and eerste.count("Plak dit") == 3
-    kr.main(["bericht"])
-    assert capsys.readouterr().out.count("Plak dit") == 1
+def test_volgende_nl_eerst_met_plafond_en_log(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("KLACHTEN_MAP", str(tmp_path / "klachten"))
+    import scripts.klachtenradar as m
+    m = importlib.reload(m)
+    for n, land in enumerate(["FR", "BE", "NL", "NL"]):
+        groep = 1 if n < 3 else 2
+        m.main(["voeg", "--url", f"https://www.facebook.com/groups/{groep}/posts/{n}/", "--bron", "facebook", "--land", land, "--vraag", "v", "--concept", f"tekst{n}"])
+
+    def nu():
+        capsys.readouterr()
+        m.main(["volgende"])
+        return capsys.readouterr().out
+    assert "tekst1" in nu()
+    m.main(["zet", "2", "geplaatst"])
+    m.main(["zet", "2", "geplaatst"])
+    assert (tmp_path / "gedaan.jsonl").read_text().count("tekst1") == 1
+    assert "tekst2" in nu()
+    m.main(["zet", "3", "geplaatst"])
+    assert "tekst3" in nu()  # groep 1 zit op 2 per dag, dus eerst groep 2
+    m.main(["zet", "4", "geplaatst"])
+    assert "niets te plaatsen" in nu()
+    monkeypatch.setitem(m.PLAFOND, "facebook", 3)
+    monkeypatch.setattr(m, "PER_GROEP", 9)
+    assert "niets te plaatsen" in nu()
 
 
 def test_twee_reacties_onder_een_facebookpost_en_al_gereageerd(tmp_path, monkeypatch, capsys):

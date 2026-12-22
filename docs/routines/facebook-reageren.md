@@ -3,7 +3,8 @@
 Daniel, 08-11-2026: precies hetzelfde als `docs/routines/social-reageren.md`, maar dan in zijn Facebookgroepen. Dit
 heft de oude afspraak "niets plaatst namens Daniel" op voor reacties in groepen. Lees eerst `social-reageren.md`: de
 regels over stijl, wat je weet, wat je overslaat en het noemen van Omnivaleur gelden hier gewoon. Alleen REAGEREN op
-andere mensen, nooit een eigen post of een eigen bericht in een groep plaatsen. Building in public doet Daniel zelf.
+andere mensen in dit bestand. Sinds 22-12-2026 (Daniel: "Ik plaats op Facebook helemaal niks zelf, dat doe jij allemaal") plaatst de sociale
+ronde ook de dagelijkse groepsposts, zie het blok DAGPOST FACEBOOK in `data/social/ronde-prompt.txt`.
 
 ## Werkwijze
 In Daniels ingelogde Chrome (Claude in Chrome, nieuw tabblad, na afloop sluiten). Facebook vraagt niet naar AI, maar
@@ -21,8 +22,8 @@ Startende Ondernemers; Ambitieuze ondernemers (Nederlands).
 Overslaan: groepen met "promotie", "promoten", "reclame" of "geen regels" in de naam: daar staan alleen advertenties.
 
 ## Aantallen (harde plafonds per dag)
-- Maximaal 4 reacties per dag in totaal (Facebook is strenger dan X), 2 per ronde, minstens 10 minuten tussen twee reacties.
-- Maximaal 1 reactie per groep per dag, nooit twee keer onder dezelfde persoon op een dag.
+- Maximaal 8 reacties per dag in totaal (Daniel 22-12: mag vaker; was 4), 3 per ronde, minstens 5 minuten tussen twee reacties.
+- Maximaal 2 reacties per groep per dag, nooit twee keer onder dezelfde persoon op een dag.
 - Niet liken, geen vriendschapsverzoeken, geen lidmaatschapsaanvragen, geen berichten (pb). Wil iemand een pb, dan
   schrijft Daniel dat zelf.
 

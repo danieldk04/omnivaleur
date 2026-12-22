@@ -21876,3 +21876,7 @@ Concept WhatsApp aan Toon:
 - Alleen Europa: VK en VS bedient Omnivaleur niet, die zijn hooguit een productles.
 - Overstapaanbod (advertenties overzetten voor overstappers): volgens Daniel weinig zinvol, niet opnieuw voorstellen.
 - Gemeten: gericht zoeken op Facebook naar geblokkeerde Vinted-accounts gaf 2 goede NL-leads, 740 YouTube-reacties gaven er 0.
+
+## 22-12-2026: Facebook en YouTube volledig autonoom (Daniel)
+
+Daniel: "Ik plaats op het moment op Facebook helemaal niks zelf. Dat doe jij allemaal voor me", "volledig autonoom", ook reageren op klachten over concurrenten en onder YouTube-tutorials van concurrenten, en "Facebook mag wel vaker dan 1 keer per dag". Gevolg: geen conceptberichten meer via Telegram, plafond Facebook van 4 naar 8 reacties per dag (2 per groep), YouTube 3 per dag als kanaal Omnivaleur, en de 2 dagelijkse groepsposts plaatst de sociale ronde zelf. Grenzen die blijven: alleen Europa als lead, eigen belang noemen, geen DM uit eigen beweging, geen reclame waar de groep dat verbiedt, stoppen bij een waarschuwing. Geplande taken in de app mogen in automodus niet plaatsen (08-11), daarom plaatst de LaunchAgent-ronde.

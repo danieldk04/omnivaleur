@@ -25,7 +25,7 @@ meer dan 30 reacties heeft, gesloten is, of een advertentie is. Dan `overgeslage
   tenzij iemand erom vraagt. Nooit een concurrent afkraken, nooit doen alsof je een gewone gebruiker bent.
 - **Indie Hackers:** altijd het vinkje "Yes, an AI agent, for a person". Telt mee in het dagplafond van 3.
 - **Facebookgroep:** alleen in groepen onder "bruikbaar" in `data/social/groepen.json` waarvan de regels dit toestaan,
-  hooguit 1 leadreactie per dag, telt mee in het plafond. Anders `overgeslagen`, geen concept voor Daniel.
+  hooguit 2 reacties per groep per dag, telt mee in het plafond van 8 (Daniel 22-12: mag vaker dan 1 keer per dag). Anders `overgeslagen`, geen concept voor Daniel.
 - **Instagram:** gewone reactie volgens het Instagram-blok, zonder pitch.
 - Controleer dat de reactie staat, log in `data/social/gedaan.jsonl` met `soort: alternatief` en `bron: google-alert`.
 - Reageert iemand terug: antwoord in dezelfde draad in de volgende ronde.

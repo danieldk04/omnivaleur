@@ -68,7 +68,7 @@ Bij ongeveer één op de vijf reacties. Staat de naam al in Daniels bio, dan hoe
 
 ## ALTERNATIEF-VRAGEN (Daniel, 21-12-2026: "mag voor de volle 100%, zolang het werkt")
 Doel: reageren op mensen die zelf vragen om een alternatief voor, of een tool tegen het probleem van, een concurrent.
-Reddit staat uit: Daniel is daar geblokkeerd (21-12), en een nieuw account maken om dat te omzeilen is ban-ontwijking en mag niet. Eén bron per dag in volgorde X, Indie Hackers; Facebook blijft alleen lezen (reactiebot maakt concept, Daniel plakt).
+Reddit staat uit: Daniel is daar geblokkeerd (21-12), en een nieuw account maken om dat te omzeilen is ban-ontwijking en mag niet. Eén bron per dag in volgorde X, Indie Hackers; Facebook en YouTube plaatst de ronde sinds 22-12 zelf (`facebook-reageren.md`, `klachtenronde.md`).
 Onderzoek en bronnen: `docs/onderzoek-concurrentleads-20-12-2026.md`.
 
 **Wie telt als lead (alle drie nodig):**

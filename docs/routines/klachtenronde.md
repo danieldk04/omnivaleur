@@ -1,9 +1,12 @@
 # Klachtenronde: dagelijks klagers over concurrenten vinden (Daniel, 22-12-2026)
 
 Opdracht van Daniel: "constant op zoek naar nieuwe klanten, op basis van klachten die ze hebben op concurrenten, op de meest
-betrouwbare kanalen, in de schrijfstijl die ik hanteer". Taak `omnivaleur-klachtenronde`, elke dag 15:15 op Daniels Mac.
-Twee uitkomsten: (1) hooguit 3 mensen per dag met een kant-en-klaar antwoord dat **Daniel zelf plaatst**, (2) klachten die
-vaker terugkomen als productles in de Te-bouwen-lijst.
+betrouwbare kanalen, in de schrijfstijl die ik hanteer". Tweede besluit, zelfde dag: "Ik plaats op Facebook helemaal niks zelf. Dat doe
+jij. Volledig autonoom", ook YouTube, ook onder tutorials van concurrenten, en "Facebook mag wel vaker dan 1 keer per dag".
+**Daniel krijgt geen concepten en plaatst niets.** Twee delen:
+- **Zoeken:** taak `omnivaleur-klachtenronde`, elke dag 15:15, vult de wachtrij en leert van klachten.
+- **Plaatsen:** de sociale ronde (LaunchAgent, tot 3 keer per dag) plaatst wat in de wachtrij staat. Een geplande taak in de app mag in
+  automodus niet plaatsen (gemeten 08-11), daarom staat dit hier gescheiden.
 
 ## Wie telt als lead
 - Zit in Europa, NL en BE eerst. **VK en VS nooit** (Daniel 22-12): daar werkt Omnivaleur niet voor. Wel bruikbaar als productles.
@@ -16,8 +19,7 @@ vaker terugkomen als productles in de Te-bouwen-lijst.
 - Post van hooguit 30 dagen oud. Overslaan: namaak of andere verboden spullen, reclame, ruzie, iemand die alleen zijn kast opruimt.
 
 ## Stappen
-1. `python3.13 scripts/escaleren.py routine begin omnivaleur-klachtenronde`, `escaleren.py antwoorden`. Antwoordde Daniel "1 geplaatst"
-   of "2 overslaan", verwerk dat met `klachtenradar.py zet <nr> geplaatst|overgeslagen|antwoord|aangemeld`.
+1. `python3.13 scripts/escaleren.py routine begin omnivaleur-klachtenronde`, `escaleren.py antwoorden`.
 2. `python3.13 scripts/klachtenradar.py zoek`. Leest YouTube (16 zoekopdrachten, 6 talen), Bluesky en App Store-reviews. Lees daarna
    `data/social/klachten/kandidaten.json` helemaal; het script filtert op woorden, jij oordeelt. Klaar: `klachtenradar.py beoordeeld`.
 3. **Facebook, alleen lezen**, in Daniels Chrome (Claude in Chrome, nieuw tabblad, na afloop sluiten). Hooguit 6 zoekopdrachten per
@@ -29,9 +31,11 @@ vaker terugkomen als productles in de Te-bouwen-lijst.
    tegoed meer; dat hoeft niet bijgevuld te worden zolang deze stap draait.
 5. Elke lead: `klachtenradar.py voeg --url --bron --land --tool --auteur --vraag --concept [--vertaling]`. Het script weigert dubbelen,
    VK/VS, links, gedachtestreepjes en reclame zonder afzender. Neem de link naar de reactie zelf, niet alleen naar de post.
-6. `klachtenradar.py bericht` geeft hooguit 3 concepten. Is er uitvoer, stuur die dan letterlijk door:
-   `escaleren.py melden --bron klachtenronde --sleutel klachten-<datum> --urgentie vandaag --tekst "<uitvoer>" --vraag "Plaats wat je goed vindt en antwoord bijvoorbeeld: 1 geplaatst, 2 overslaan."`
-   Is er niets, dan geen bericht. Nooit een zwakke lead toevoegen om iets te kunnen melden.
+6. YouTube, tutorials en vergelijkingen van concurrenten (FLUF, Crosslist, Vendoo, Crosslee, StoFlow, Bleam, Redrip, Relisto, Ruit): kijk in
+   `kandidaten.json` en onder video's van de laatste 60 dagen naar kijkers met een echte vraag waar nog geen goed antwoord onder staat, en
+   zet die in de wachtrij. Staat er geen vraag, dan hooguit 1 losse reactie per dag die iets toevoegt aan de video zelf (een ervaring, een
+   aanvulling, een vraag aan de maker). Nooit "gebruik liever Omnivaleur" onder andermans tutorial: dat is reclame en wordt verwijderd.
+   Geen concept voor Daniel, geen bericht als er niets is. Nooit een zwakke lead toevoegen om iets te kunnen plaatsen.
 7. Vrijdag: `klachtenradar.py stand`, en vat klachten samen bovenaan `docs/concurrent-inzichten.md` (hooguit 5 regels, geen namen van
    personen). Komt een klacht 3 keer of vaker voor: zoek hem in de Te-bouwen-lijst, teller omhoog of nieuwe regel met status Overwegen.
    Kan Omnivaleur het al, noteer het dan als argument voor koude mail en vergelijkingspagina's.
@@ -43,20 +47,32 @@ iets waar die persoon wat aan heeft, taal van de post (dan ook `--vertaling` in 
 gebeurd: hij kreeg zelf 5 dagen beperking wegens commerciele verkoop en werd daarna Vinted Pro; hij verkoopt zelf op Vinted, Marktplaats,
 2dehands, eBay en Shopify.
 - **Verbiedt de groep promotie, of weet je het niet:** noem Omnivaleur niet. Help en eindig met een echte vraag ("waar verkoop je nu nog?").
-  Antwoordt iemand, dan mag Daniel in dat gesprek vertellen wat hij bouwt, met erbij dat het van hem is.
+  Antwoordt iemand en vraagt die door, dan mag je in dat gesprek vertellen wat Daniel bouwt, met erbij dat het van hem is.
 - **Vraagt iemand zelf om een tool en mag het:** antwoord eerst, dan een zin met eigen belang ("klein stukje eigen belang, ik bouw zelf
   Omnivaleur"). Nooit een tool aanraden zonder erbij te zeggen dat hij van Daniel is.
 - Nooit een concurrent afkraken, nooit adviseren om een blokkade te omzeilen of een tweede Vinted-account te maken.
 
-## Verdeling met de sociale ronde
-Google Alerts (`gesprekken.md`) en posts die de sociale ronde in groepen tegenkomt, handelt die ronde zelf af, zonder Daniel. Deze ronde
-zoekt gericht en zet concepten klaar. `voeg` kijkt in `data/social/gedaan.jsonl`, zodat niemand twee keer benaderd wordt. Hooguit 1 antwoord per
-groep per dag: staan er twee leads in dezelfde groep, zeg er dan bij welke voor morgen is.
+## Plaatsen (blok KLACHTENWACHTRIJ in de sociale ronde)
+1. `python3.13 scripts/klachtenradar.py volgende` geeft de volgende lead en bewaakt de plafonds: Facebook 8 per dag (alle reacties samen),
+   hooguit 2 per groep, YouTube 3 per dag. Maximaal 3 leads per ronde, minstens 5 minuten ertussen; doe intussen een ander platform.
+2. Open de link en lees post en reacties opnieuw. Is het intussen opgelost, staat er al een reactie van Daniel of Omnivaleur, of klopt het
+   concept niet meer: `zet <nr> overgeslagen` of pas de tekst aan. Twee keer dezelfde tekst plaatsen mag nooit.
+3. Plaats. YouTube gaat als kanaal **Omnivaleur**, dus schrijf daar "wij". Facebook gaat als Daniel, dus "ik".
+4. Herlaad en kijk of de reactie er staat, dan `zet <nr> geplaatst --tekst "<wat er echt staat>"`. Dat logt hem ook in `gedaan.jsonl`.
+5. Antwoordt iemand terug (blok BUILD IN PUBLIC leest Facebookmeldingen en YouTubemeldingen): antwoord dezelfde ronde in dezelfde draad en
+   `zet <nr> antwoord`. Vraagt iemand hoe Daniel het zelf doet, vertel dan kort over Omnivaleur, met erbij dat het van hem is. Vraagt iemand
+   om een privébericht of een afspraak: `escaleren.py melden --urgentie vandaag`, dat is het enige dat naar Daniel gaat.
+6. Weigert Facebook of YouTube iets, of komt er een controle, waarschuwing of verwijderde reactie: dat platform de rest van de dag dicht,
+   melden met sleutel `login-facebook` of `login-youtube`, niet omzeilen.
+
+Google Alerts (`gesprekken.md`) loopt in dezelfde ronde en telt mee in dezelfde plafonds. `voeg` kijkt in `data/social/gedaan.jsonl`, zodat
+niemand twee keer benaderd wordt.
 
 ## Wat niet mag
-Geen DM, mail of vriendschapsverzoek uit eigen beweging (Telecommunicatiewet 11.7). Niets zelf plaatsen, ook niet op YouTube. Geen tweede
-account. X niet openen. Reddit alleen via gewone zoekresultaten lezen, niet reageren (account geblokkeerd). Instagram niet doorzoeken:
-22-12 gemeten, onder posts van FLUF en Ruit stond geen klacht. Namen en teksten blijven in `data/social/klachten/` (buiten git) en worden na 30 dagen gewist.
+Geen DM, mail of vriendschapsverzoek uit eigen beweging (Telecommunicatiewet 11.7). Geen tweede account. Geen lid worden van groepen of
+vragenlijsten invullen. X niet openen. Reddit alleen via gewone zoekresultaten lezen, niet reageren (account geblokkeerd). Bluesky alleen
+lezen: bots mogen daar alleen reageren als ze getagd zijn. Instagram niet doorzoeken: 22-12 gemeten, onder posts van FLUF en Ruit stond geen
+klacht. Namen en teksten blijven in `data/social/klachten/` (buiten git) en worden na 30 dagen gewist.
 
 ## Meten en stoppen
 18-01-2027: aantal leads, geplaatst, antwoord, aanmelding. Minder dan 3 goede leads per week of na 4 weken geen enkele aanmelding: voorstel aan

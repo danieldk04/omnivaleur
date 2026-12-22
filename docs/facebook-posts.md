@@ -1,9 +1,9 @@
 # Facebook-posts: conceptposten per cluster (nieuwste bovenaan)
 
-Daniel plaatst zelf en cross-post binnen het cluster. Per dag minstens 1 post; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
-Kijk bij elke post even naar "Check": dat zijn de zinnen waar jij moet bevestigen dat ze voor jou kloppen.
+Sinds 22-12-2026 plaatst de sociale ronde de posts zelf (Daniel: "Ik plaats op Facebook helemaal niks zelf"): 2 per dag, elk in 1 groep; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
+Een zin die niet uit de repo te bewijzen is, gaat eruit; er gaan geen Check-vragen meer naar Daniel.
 
-## 22-12-2026, cluster ONDERNEMERS (NL) [KLAAR VOOR 22-12], Startende Ondernemers, Ambitieuze Ondernemers
+## 22-12-2026, cluster ONDERNEMERS (NL) [GEPLAATST 22-12 in Startende Ondernemers, wacht op beheerder], Startende Ondernemers, Ambitieuze Ondernemers
 Onderwerp: iets met de hand doen zolang het klein is. Geen introductie, geen merknaam, geen link.
 
 > Ik heb een partnerprogramma voor mijn software en het uitbetalen doe ik gewoon met de hand. Per partner maak ik een overzichtje en dat gaat mee met de betaling.

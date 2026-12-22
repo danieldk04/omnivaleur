@@ -4,12 +4,12 @@
   python3.13 scripts/klachtenradar.py zoek [--droog]     nieuwe kandidaten naar data/social/klachten/kandidaten.json
   python3.13 scripts/klachtenradar.py voeg --url U --bron youtube --land FR --tool Fluf --vraag "..." [--concept "..."]
   python3.13 scripts/klachtenradar.py lijst [--alles]    open leads met concept
-  python3.13 scripts/klachtenradar.py bericht            tekst voor Daniel (hooguit 3 leads), markeert ze als gemeld
+  python3.13 scripts/klachtenradar.py volgende           de eerstvolgende lead om te plaatsen, binnen de dagplafonds
   python3.13 scripts/klachtenradar.py zet <nr> geplaatst|overgeslagen|antwoord|aangemeld
   python3.13 scripts/klachtenradar.py stand              aantallen per week, bron en status
 
 Bronnen, alleen officieel en openbaar: YouTube Data API, de zoekfunctie van Bluesky, de reviewfeed van de App Store.
-Het script plaatst nergens iets en stuurt niemand een bericht. Opdracht: docs/routines/klachtenronde.md.
+Het script plaatst zelf niets; de sociale ronde plaatst wat hier klaarstaat. Opdracht: docs/routines/klachtenronde.md.
 Reacties worden hooguit 30 dagen bewaard (voorwaarden YouTube API); daarna blijven alleen nummer, bron en status over.
 """
 import argparse
@@ -29,7 +29,9 @@ SLEUTEL = Path.home() / ".omnivaleur" / "youtube-sleutel.txt"
 YT = "https://www.googleapis.com/youtube/v3/"
 LIJST = json.loads((ROOT / "scripts" / "lead_concurrenten.json").read_text())
 STATUSSEN = ("open", "gemeld", "geplaatst", "overgeslagen", "antwoord", "aangemeld")
-MAX_PER_BERICHT = 3
+# Dagplafonds (Daniel, 22-12-2026: Facebook mag vaker dan 1 keer per dag). Telt alles mee uit gedaan.jsonl.
+PLAFOND = {"facebook": 8, "youtube": 3}
+PER_GROEP = 2
 BEWAARDAGEN = 30
 
 # (taal, regio, zoekopdracht). Elke zoekopdracht kost 100 van de 10.000 gratis eenheden per dag.
@@ -317,26 +319,50 @@ def zet(a):
         if r["nr"] == a.nr:
             r["status"], r["bijgewerkt"] = a.status, f"{_nu():%Y-%m-%d}"
             _schrijf("wachtrij.json", rij)
+            if a.status == "geplaatst" and not _al_gereageerd(r["url"]):
+                # Zelfde logboek als de sociale ronde, zodat plafonds, meting en 'niemand twee keer' kloppen
+                with (MAP.parent / "gedaan.jsonl").open("a") as f:
+                    f.write(json.dumps({"datum": f"{datetime.now():%Y-%m-%d}", "tijd": f"{datetime.now():%H:%M}", "platform": r["bron"], "cat": "V", "soort": "alternatief",
+                                        "bron": "klachtenronde", "url": r["url"], "auteur": r["auteur"], "tekst": a.tekst or r["concept"]}, ensure_ascii=False) + "\n")
             print(f"lead {a.nr}: {a.status}")
             return 0
     print("onbekend nummer", file=sys.stderr)
     return 1
 
 
-def bericht(droog=False):
-    """NL en BE eerst, dan de rest van Europa. Hooguit 3 per keer, zodat het een klusje van een paar minuten blijft."""
-    rij = _lees("wachtrij.json", [])
-    klaar = sorted([r for r in rij if r["status"] == "open" and r["concept"]], key=lambda r: (r["land"] not in ("NL", "BE"), r["nr"]))[:MAX_PER_BERICHT]
-    if not klaar:
+def _groep(url):
+    m = re.search(r"facebook\.com/groups/([\w.-]+)", url)
+    return m[1] if m else ""
+
+
+def _vandaag_gedaan():
+    """Echte plaatsingen van vandaag; metingen en concepten tellen niet mee."""
+    log, dag, uit, gezien = MAP.parent / "gedaan.jsonl", f"{datetime.now():%Y-%m-%d}", [], set()
+    for regel in log.read_text().splitlines() if log.exists() else []:
+        try:
+            r = json.loads(regel)
+        except ValueError:
+            continue
+        sleutel = (r.get("platform"), r.get("url"), r.get("tekst"))
+        if r.get("datum", "")[:10] == dag and not r.get("meting") and r.get("status") != "klaargezet" and sleutel not in gezien:
+            gezien.add(sleutel)
+            uit.append(r)
+    return uit
+
+
+def volgende():
+    """NL en BE eerst. Geeft niets als het plafond van het platform of de groep bereikt is."""
+    gedaan = _vandaag_gedaan()
+    rij = [r for r in _lees("wachtrij.json", []) if r["status"] in ("open", "gemeld") and r["concept"]]
+    for r in sorted(rij, key=lambda r: (r["land"] not in ("NL", "BE"), r["nr"])):
+        zelfde = [g for g in gedaan if g.get("platform") == r["bron"]]
+        if r["bron"] not in PLAFOND or len(zelfde) >= PLAFOND[r["bron"]]:
+            continue
+        if _groep(r["url"]) and sum(_groep(g.get("url", "")) == _groep(r["url"]) for g in zelfde) >= PER_GROEP:
+            continue
+        print(json.dumps({k: r[k] for k in ("nr", "bron", "land", "auteur", "vraag", "url", "concept")}, ensure_ascii=False, indent=1))
         return 0
-    delen = []
-    for r in klaar:
-        extra = f"\n(in het Nederlands: {r['vertaling']})" if r.get("vertaling") else ""
-        delen.append(f"{r['nr']}. {r['bron']}, {r['land']}: {r['vraag']}\n{r['url']}\nPlak dit eronder:\n{r['concept']}{extra}")
-        r["status"] = "gemeld"
-    if not droog:
-        _schrijf("wachtrij.json", rij)
-    print("\n\n".join(delen))
+    print("niets te plaatsen")
     return 0
 
 
@@ -382,10 +408,11 @@ def main(argv=None):
     for n in ("tool", "auteur", "concept", "vertaling"):
         v.add_argument("--" + n, default="")
     s.add_parser("lijst").add_argument("--alles", action="store_true")
-    s.add_parser("bericht").add_argument("--droog", action="store_true")
+    s.add_parser("volgende")
     z = s.add_parser("zet")
     z.add_argument("nr", type=int)
     z.add_argument("status", choices=STATUSSEN)
+    z.add_argument("--tekst", default="")
     s.add_parser("stand")
     s.add_parser("beoordeeld")
     a = p.parse_args(argv)
@@ -395,7 +422,7 @@ def main(argv=None):
         k["kandidaten"] = []
         _schrijf("kandidaten.json", k)
         return 0
-    return {"zoek": lambda: zoek(a.droog), "voeg": lambda: voeg(a), "lijst": lambda: lijst(a.alles), "bericht": lambda: bericht(a.droog),
+    return {"zoek": lambda: zoek(a.droog), "voeg": lambda: voeg(a), "lijst": lambda: lijst(a.alles), "volgende": volgende,
             "zet": lambda: zet(a), "stand": stand}[a.wat]()
 
 

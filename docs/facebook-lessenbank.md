@@ -12,7 +12,7 @@ optionele, lichte brug naar Omnivaleur.
 - Schrijfstijl van Daniel (data/social/lessen.md SCHRIJFSTIJL): kort, menselijk, een beetje slordig, geen "tbh", geen gedachtestreepjes, geen 100%-claims.
 - Geen juridisch of belastingadvies: "check de bron of je boekhouder".
 - Taal van de groep (NL/BE: Nederlands, #BuildInPublic: Engels).
-- Posten gaat alleen in groepen waar eigen posts zijn toegestaan (groepsscan, stap 3). Daniel ziet elke post voor hij live gaat.
+- Posten gaat alleen in groepen waar eigen posts zijn toegestaan (groepsscan, stap 3). De sociale ronde plaatst ze zelf (Daniel 22-12-2026).
 
 ## Clusters (Daniel 20-11-2026)
 Eén post per cluster, daarna cross-posten in alle groepen van dat cluster (zie docs/facebook-groepsscan.md). Per dag komt er minstens 1 post, de routine zet elke dag het volgende cluster klaar (volgorde: resellers, ondernemers, founders, eigen groep, en weer van voren).
