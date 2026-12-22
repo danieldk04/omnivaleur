@@ -1,0 +1,204 @@
+<title>Omnivaleur plannenvoorstel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Indeling: vier plankolommen naast elkaar, elk met de kernbelofte bovenaan en een
+   trap van "alles uit het vorige plan, plus ...". Palet en lettertypen volgen de site. */
+:root{
+  --field:oklch(46% .205 262); --field-deep:oklch(40% .19 262);
+  --signal:oklch(87% .12 162); --signal-ink:oklch(32% .09 162);
+  --ink:oklch(22% .06 262); --muted:oklch(44% .03 258);
+  --paper:oklch(98.5% .004 240); --paper-2:oklch(95.5% .01 240); --rule:oklch(88% .015 250);
+  --warn:oklch(45% .11 70); --warn-bg:oklch(94% .05 85);
+  --live:oklch(42% .11 162); --live-bg:oklch(94% .05 162);
+  --bg:var(--paper); --fg:var(--ink); --card:#fff; --card-top:var(--paper-2);
+  --font-display:"Space Grotesk","Hanken Grotesk",ui-sans-serif,sans-serif;
+  --font-body:"Hanken Grotesk",ui-sans-serif,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:oklch(19% .04 262); --fg:oklch(96% .01 250); --muted:oklch(78% .03 255); --rule:oklch(36% .05 262);
+  --card:oklch(24% .05 262); --card-top:oklch(28% .06 262);
+  --signal:oklch(80% .12 162); --signal-ink:oklch(92% .08 162);
+  --warn:oklch(85% .1 80); --warn-bg:oklch(32% .06 70); --live:oklch(86% .1 162); --live-bg:oklch(30% .06 162); --field:oklch(70% .15 262); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(19% .04 262); --fg:oklch(96% .01 250); --muted:oklch(78% .03 255); --rule:oklch(36% .05 262);
+  --card:oklch(24% .05 262); --card-top:oklch(28% .06 262);
+  --signal:oklch(80% .12 162); --signal-ink:oklch(92% .08 162);
+  --warn:oklch(85% .1 80); --warn-bg:oklch(32% .06 70); --live:oklch(86% .1 162); --live-bg:oklch(30% .06 162); --field:oklch(70% .15 262); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--font-body);padding-block:32px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2rem,4.5vw,3rem)} h2{font-size:1.5rem} h3{font-size:1.35rem}
+p{margin:0}
+.lede{color:var(--muted);max-width:68ch;margin-top:12px}
+.tag{font:700 .72rem/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* kerncijfers */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fact{border:1px solid var(--rule);border-radius:8px;padding:16px;background:var(--card)}
+.fact b{display:block;font:700 1.9rem/1.1 var(--font-display);font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.fact span{color:var(--muted);font-size:.9rem}
+
+/* plankolommen */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+@media (max-width:1020px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px solid var(--rule);border-radius:8px;background:var(--card);display:flex;flex-direction:column;min-width:0}
+.plan.top{border:2px solid var(--field)}
+.plan header{padding:20px;background:var(--card-top);border-radius:7px 7px 0 0;display:flex;flex-direction:column;gap:6px}
+.plan.top header{background:var(--field);color:#fff}
+.plan.top header .tag,.plan.top header .sub{color:oklch(92% .03 262)}
+.price{font:700 2.2rem/1 var(--font-display);font-variant-numeric:tabular-nums}
+.price small{font:400 .85rem var(--font-body);opacity:.8}
+.limit{font-weight:600}
+.sub{color:var(--muted);font-size:.9rem}
+.body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.erf{font-size:.85rem;font-weight:600;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;font-size:.93rem}
+li span:first-child{min-width:0}
+.st{font:700 .68rem/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:4px;white-space:nowrap}
+.st.live{background:var(--live-bg);color:var(--live)}
+.st.klaar{background:var(--paper-2);color:var(--muted);border:1px solid var(--rule)}
+.st.bouw{background:var(--warn-bg);color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.why{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);font-size:.88rem;color:var(--muted)}
+
+/* trap vriendenactie */
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rung{border:1px solid var(--rule);border-radius:8px;padding:16px;background:var(--card)}
+.rung b{display:block;font:700 1.15rem var(--font-display);margin:4px 0}
+.rung.mint{background:var(--signal);color:var(--signal-ink);border-color:transparent}
+.rung.mint .tag{color:var(--signal-ink)}
+
+.note{border-left:4px solid var(--field);padding:4px 0 4px 16px;max-width:74ch}
+.note.warn{border-color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 .72rem var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+</style>
+
+<div class="wrap">
+  <div>
+    <p class="tag">Voorstel, nog niet op de site</p>
+    <h1>Vier plannen, elk met een reden om door te groeien</h1>
+    <p class="lede">Nu verschillen Pro, Plus en Ultra vooral in aantal artikelen. Dat is een grens, geen reden om meer te willen betalen. Hieronder staat per plan wat erin zit, wat er al werkt en wat nog gebouwd moet worden. Jij beslist wat erin komt; daarna zet ik het in dezelfde vorm op de site en in het dashboard.</p>
+  </div>
+
+  <section aria-labelledby="k1">
+    <h2 id="k1">Wat de cijfers zeggen (gemeten 27-11)</h2>
+    <div class="facts" style="margin-top:16px">
+      <div class="fact"><span class="tag">Betalende klanten</span><b>12</b><span>allemaal op Pro, €19,99. Daarnaast 4 in proef.</span></div>
+      <div class="fact"><span class="tag">Passen straks in Pro</span><b>4</b><span>95 tot 216 actieve artikelen</span></div>
+      <div class="fact"><span class="tag">Zouden Plus worden</span><b>4</b><span>632 tot 1.309 actieve artikelen</span></div>
+      <div class="fact"><span class="tag">Zouden Ultra worden</span><b>4</b><span>2.919 tot 5.733 actieve artikelen</span></div>
+      <div class="fact"><span class="tag">Maandomzet</span><b>€240 → €396</b><span>als iedereen op zijn plan landt, +65%. Dit klopt alleen als niemand opzegt.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k2">
+    <h2 id="k2">Het plan per kolom</h2>
+    <div class="legend" style="margin:12px 0 16px">
+      <span><span class="st live">Live</span> werkt nu voor klanten</span>
+      <span><span class="st klaar">Klaar, uit</span> gebouwd en gemeten, vlag staat uit</span>
+      <span><span class="st bouw">Nog bouwen</span> bestaat nog niet</span>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <header><span class="tag">Particulier</span><h3>Light</h3>
+          <p class="price">€9,99 <small>/mnd incl. btw</small></p><p class="limit">Tot 20 actieve artikelen</p></header>
+        <div class="body">
+          <ul>
+            <li><span>Alle kanalen: Marktplaats, 2dehands, Vinted, eBay, Shopify, WooCommerce, Facebook</span><span class="st live">Live</span></li>
+            <li><span>Eigen prijs per platform</span><span class="st live">Live</span></li>
+            <li><span>Automatisch verwijderen bij verkoop</span><span class="st live">Live</span></li>
+            <li><span>Herplaatsen elke 27 dagen</span><span class="st live">Live</span></li>
+            <li><span>Vertaling naar Nederlands</span><span class="st live">Live</span></li>
+            <li><span>Categorie, kleur en maat vooraf ingevuld uit je titel</span><span class="st live">Live</span></li>
+          </ul>
+          <p class="why">Alles wat een particulier nodig heeft om zonder gedoe te verkopen.</p>
+        </div>
+      </article>
+
+      <article class="plan">
+        <header><span class="tag">Handelaar</span><h3>Pro</h3>
+          <p class="price">€19,99 <small>/mnd excl. btw</small></p><p class="limit">Tot 250 actieve artikelen</p></header>
+        <div class="body">
+          <p class="erf">Alles van Light, plus</p>
+          <ul>
+            <li><span>Bulk-import van je bestaande advertenties</span><span class="st live">Live</span></li>
+            <li><span>Analyse, winst en margecalculator</span><span class="st live">Live</span></li>
+            <li><span>Prijs automatisch verlagen bij ladenhoeders</span><span class="st live">Live</span></li>
+            <li><span>Eén inbox voor berichten en biedingen</span><span class="st live">Live</span></li>
+            <li><span>Wekelijks overzicht: wat verdient aandacht</span><span class="st bouw">Nog bouwen</span></li>
+          </ul>
+          <p class="why">Voor wie er geld mee verdient en wil zien welke artikelen het opleveren.</p>
+        </div>
+      </article>
+
+      <article class="plan top">
+        <header><span class="tag">Grotere voorraad</span><h3>Plus</h3>
+          <p class="price">€29,99 <small>/mnd excl. btw</small></p><p class="limit">Tot 1.500 actieve artikelen</p></header>
+        <div class="body">
+          <p class="erf">Alles van Pro, plus</p>
+          <ul>
+            <li><span>Wijzigingen voor al je artikelen in gewone taal ("alle prijzen 10% omhoog"), met voorbeeld en ongedaan maken</span><span class="st klaar">Klaar, uit</span></li>
+            <li><span>Titels slim inkorten voor Marktplaats, 2dehands en Vinted</span><span class="st klaar">Klaar, uit</span></li>
+            <li><span>Btw-rapport per kwartaal voor de margeregeling (export)</span><span class="st bouw">Nog bouwen</span></li>
+            <li><span>Tweede gebruiker, bijvoorbeeld een medewerker</span><span class="st bouw">Nog bouwen</span></li>
+          </ul>
+          <p class="why">Wie honderden artikelen heeft wint tijd met bulkwerk en administratie, niet met nog een kanaal.</p>
+        </div>
+      </article>
+
+      <article class="plan">
+        <header><span class="tag">Alles</span><h3>Ultra</h3>
+          <p class="price">€49 <small>/mnd excl. btw</small></p><p class="limit">Onbeperkt aantal artikelen</p></header>
+        <div class="body">
+          <p class="erf">Alles van Plus, plus</p>
+          <ul>
+            <li><span>Etsy</span><span class="st bouw">Nog bouwen</span></li>
+            <li><span>Achtergrond van foto's verwijderen</span><span class="st klaar">Klaar, uit</span></li>
+            <li><span>Conceptantwoord op koperberichten en biedingen</span><span class="st bouw">Nog bouwen</span></li>
+            <li><span>Nieuwe functies eerst</span><span class="st bouw">Nog bouwen</span></li>
+            <li><span>Voorrang bij support</span><span class="st bouw">Nog bouwen</span></li>
+          </ul>
+          <p class="why">Voor wie niet meer wil nadenken over grenzen en elke nieuwe functie meteen wil.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="k3">
+    <h2 id="k3">Etsy past hier niet in zonder besluit</h2>
+    <div class="note warn" style="margin-top:12px">
+      <p>In de aanvraag bij Etsy staat Etsy in elk plan en gratis (besluit 25-11). De site en de plannen zetten Etsy bij Ultra. Etsy's API-voorwaarden (§5) laten niet toe dat je betaalt voor wat Etsy zelf gratis biedt. Dit moet je kiezen voor de plannen live gaan. Mijn advies: Etsy gratis in elk plan en Ultra op andere dingen laten rusten, zoals in de kolom hierboven. De Etsy-regel in Ultra haal je dan weg.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="k4">
+    <h2 id="k4">Uitnodigen: hoe verdien je een hoger plan</h2>
+    <p class="lede">Zo staat het nu live. De korting loopt via Stripe-tegoed en geldt alleen voor betalende vrienden op Pro of hoger.</p>
+    <div class="ladder" style="margin-top:16px">
+      <div class="rung"><span class="tag">1 vriend</span><b>2 maanden gratis</b><p>Plus €10 per maand korting zolang hij betaalt, nooit meer dan 50% van wat hij betaalt. Na 1 januari €5.</p></div>
+      <div class="rung"><span class="tag">3 vrienden</span><b>AI-pakket</b><p>Elke AI-functie zodra die live gaat. Het ontgrendelen zelf is nog niet gebouwd.</p></div>
+      <div class="rung mint"><span class="tag">5 vrienden</span><b>Ultra</b><p>Alle functies. Ook hier is het ontgrendelen nog niet gebouwd.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="k5">
+    <h2 id="k5">Wat uitnodigen tot nu toe opleverde</h2>
+    <div class="scroll" style="margin-top:12px"><table>
+      <thead><tr><th>Bron</th><th>Codes</th><th>Kliks</th><th>Aanmeldingen</th><th>Betalend</th></tr></thead>
+      <tbody>
+        <tr><td>Klanten onderling (62 codes)</td><td>3 met een klik</td><td>11</td><td>1</td><td>1 (Voordeelsieraden, via Zilverwebsite)</td></tr>
+        <tr><td>Creators en eigen links (14 codes)</td><td>4 met een klik</td><td>103, waarvan 80 op één creator (16 kliks op codes zonder rij)</td><td>1</td><td>0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lede">Van 62 klanten met een persoonlijke code heeft er één een betalende vriend gebracht. Het probleem zit vóór de klik: bijna niemand deelt zijn link. Een deelknop in het dashboard en een regel in de verkoopmail zijn de goedkoopste manier om dat te veranderen.</p>
+  </section>
+</div>
