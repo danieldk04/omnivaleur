@@ -85,6 +85,9 @@ Concurrenten die al in de niche zitten (kijk elke run wat zij nieuw doen): SaleL
 Nieuwe poppetjes, decors en gebaren bouw je in `Stick.tsx`; je mag ook een derde motor bouwen als een vorm dat vraagt. Gebruik alle skills die helpen
 (`hook-master`, `viral-scout`, `visual-match`, `cartoon-3d-short`) en laat de hooks langs `four-failures-check` lopen voor je rendert.
 
+
+**TikTok in Chrome (Daniel, 22-12-2026: ja, elke run).** Naast Instagram bekijk je elke run TikTok in Daniels Chrome (`mcp__claude-in-chrome__*`, hij is ingelogd en geeft toestemming): zoek "reseller animation", "storytime animation", "vinted" en bekijk per zoekterm de bovenste 10 video's (volgers, likes, reacties, vorm, hook, lengte). Komt er een CAPTCHA, los die niet op: noteer het en ga door met Instagram. Leg de patronen vast in `docs/social-video-trends-onderzoek.md`, sluit je tabblad daarna en log nooit uit.
+
 ### C. Realistisch maken (nu niet in gebruik, zie B)
 Clips: `cd ~/freefield && npm run -s app -- video-t2v --set "prompt=..." --set duration=4 --set enhance=false --set "aspect=9:16 (Portrait Widescreen)" --set seed=N --out ~/Downloads/omnivaleur-ugc/clips/<naam>`
 (Freefield op Modal; 30 dollar gratis per maand, hoogstens 20 clips per run). Sluit elke prompt af met: "Vertical amateur iPhone video,
