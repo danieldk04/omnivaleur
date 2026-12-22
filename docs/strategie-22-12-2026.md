@@ -40,3 +40,12 @@ Vinted: Redrip meldt sinds 21-07-2026 beperkingen van 24 uur; Crosslist stopte o
 5. Marktplaats en 2dehands als kern, Vinted als extra.
 
 Kapot gevonden: `activatie_trechter.py` en `klantonderzoek.py` lopen vast op een time-out op `import_candidates`.
+
+## Aanvulling 22-12: Europese klagers persoonlijk benaderen (vraag Daniel)
+- YouTube in zes talen (FR, DE, ES, IT, NL, EN): 90 video's, 1.565 reacties, een handvol echte klachten over een genoemde
+  tool, geen enkele uit NL of BE. Franse kijkers vragen vooral of je account geblokkeerd raakt.
+- Instagram, met de hand bekeken: fluf.connect heeft 615 volgers, drie bekeken posts met of over FLUF hadden 0 reacties;
+  ruit.es heeft 1.433 volgers, een bekeken post had 1 vraag en geen klacht. Er valt daar dus bijna niets te halen.
+- Koude DM's aan klagers: niet doen. Telecommunicatiewet 11.7, en Daniels Instagram was in augustus 2026 al geblokkeerd.
+- Voorstel, nog niet gebouwd: wekelijkse klachtenronde (YouTube in zes talen, Trustpilot lezen) met twee uitkomsten:
+  klachten naar docs/concurrent-inzichten.md en de te-bouwen-lijst, en openbare vragen als conceptantwoord voor Daniel.
