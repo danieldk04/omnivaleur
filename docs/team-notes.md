@@ -21862,3 +21862,9 @@ Concept WhatsApp aan Toon:
 - Alle vier de grote accounts hebben een Stripe-schema: 29,99 per 01-01, 39 per 01-04, 49 per 01-07 (excl. btw), geen verrekening tussendoor, na 01-08 loopt het gewoon door. Vooraf gecontroleerd dat elk van hen op 20-11 de persoonlijke mail kreeg; achteraf de fasen en de voorbeeldfactuur in Stripe nagelezen.
 - Facturen van voor 01-01 blijven 19,99.
 - Open: NIEUWE_PLANNEN_AAN in Railway op 01-01-2027; mail aan de Plus-klant die na 20-11 begon (concept klaar, noemt 1 februari, dan moet de grens van 15-01 voor die klant ook naar 1 februari).
+
+## 22-12-2026: klachtenronde (Claude, opdracht Daniel)
+- Daniel wil constant nieuwe klanten zoeken op basis van klachten over concurrenten, op de betrouwbaarste kanalen en in zijn stijl. Gebouwd als dagelijkse ronde; Daniel plaatst de antwoorden zelf.
+- Alleen Europa: VK en VS bedient Omnivaleur niet, die zijn hooguit een productles.
+- Overstapaanbod (advertenties overzetten voor overstappers): volgens Daniel weinig zinvol, niet opnieuw voorstellen.
+- Gemeten: gericht zoeken op Facebook naar geblokkeerde Vinted-accounts gaf 2 goede NL-leads, 740 YouTube-reacties gaven er 0.
