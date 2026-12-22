@@ -1,5 +1,5 @@
-"""Stand van de A/B-tests in de koude mail, voor de routine die uitdagers schrijft.
-Gebruik (met SUPABASE_URL en SUPABASE_KEY in de omgeving): python3 scripts/mail_test_stand.py
+"""Stand van de A/B-tests en de open groeistappen, voor de maandagronde die ze uitvoert.
+Gebruik (met SUPABASE_URL en SUPABASE_KEY in de omgeving): python3 scripts/groei_stand.py
 Toont alleen aantallen, geen adressen."""
 import json
 import sys
@@ -22,7 +22,8 @@ def main() -> None:
     warm = {str(r.get("adres", "")).lower() for r in reacties if r.get("soort") == "warm"}
     stand = wd.mail_tests(wd._leadgen("mail_state") or {}, lead, reageerde, warm, set(),
                           test_rondes.ronde_sinds(wd._leadgen("test_besluiten")))
-    print(json.dumps(stand, ensure_ascii=False, indent=2))
+    stappen = [s for s in wd.log_lijst(wd.log_laden()) if s.get("status") == "actief"][:3]
+    print(json.dumps({"mailtests": stand, "groeistappen": stappen}, ensure_ascii=False, indent=2, default=str))
 
 
 if __name__ == "__main__":

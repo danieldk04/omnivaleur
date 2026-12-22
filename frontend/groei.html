@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Groei — Omnivaleur</title>
-<link rel="stylesheet" href="/assets/groei.css?v=3">
+<link rel="stylesheet" href="/assets/groei.css?v=5">
 </head>
 <body>
 <form id="inlog">
@@ -28,6 +28,12 @@
   </header>
   <div id="melding"></div>
   <div class="kpis" id="kpis"></div>
+  <section class="kaart"><h2>Ontwikkeling <small>12 weken, streepjes zijn onze wijzigingen</small></h2>
+    <div class="filters" id="o-keuze"></div><div id="o-grafiek"></div></section>
+  <div class="rij2">
+    <section class="kaart"><h2>Behoud <small>per aanmeldmaand: nog actief · betaalt</small></h2><div id="behoud"></div></section>
+    <section class="kaart"><h2>Waarom je omzet verandert <small>MRR per week</small></h2><div id="opbouw"></div></section>
+  </div>
   <div class="rij2">
     <section class="kaart"><h2>Trechter <small>aanmeldingen laatste 8 weken</small></h2><div id="trechter"></div></section>
     <section class="kaart"><h2>Waar ze vandaan komen <small>12 weken</small></h2><div id="kanalen"></div></section>
@@ -47,7 +53,9 @@
       </details>
     </section>
   </div>
-  <section class="kaart" style="margin-bottom:12px"><h2>Volgende groeistap <small>uit je eigen cijfers</small></h2><div id="stappen"></div></section>
+  <section class="kaart" style="margin-bottom:12px"><h2>Volgende groeistappen <small>Claude voert ze uit, jij kunt nee zeggen</small></h2><div id="stappen"></div>
+    <p class="muted">Maandag pak ik deze op. Mail of berichten naar mensen, prijzen en geld uitgeven vragen eerst je akkoord.</p>
+    <h3>Geplande A/B-tests</h3><div class="lijst" id="gepland"></div></section>
   <section class="kaart"><h2>Markt <small>concurrenten en succesverhalen</small></h2><div class="radar" id="radar"></div></section>
 </div>
 
@@ -93,6 +101,47 @@ function toonKpis(d) {
     kpi('Betalende klanten', r.betalers, { lopend: true, extra: `<div class="muted">${veilig(plannen)}</div>` }) +
     kpi('Omzet per maand (MRR)', r.mrr, { geld: true, lopend: true, titel: 'Oude weken zijn een schatting' }) +
     kpi('Actieve klanten', r.actief, { extra: '<div class="muted">laatste volle week</div>', titel: 'Op minstens 2 dagen zelf geplaatst of verwijderd, of een verkoop automatisch verwerkt' });
+}
+
+// ── Ontwikkeling met wijzigingen erin ──────────────────────────────────────
+const O_NAMEN = { winst: 'Winst', mrr: 'MRR', betalers: 'Betalers', aanmeldingen: 'Aanmeldingen', actief: 'Actief', geactiveerd_pct: 'Geactiveerd %', bezoek: 'Bezoek', reactie_pct: 'Mailreactie %' };
+let O_KEUZE = 'aanmeldingen', WIJZIGINGEN = [];
+function toonOntwikkeling() {
+  if (!D) return;
+  const reeks = (D.reeksen[O_KEUZE] || []).slice(0, -1), weken = D.weken.slice(0, -1);   // de lopende week is nog niet vol
+  el('o-keuze').innerHTML = Object.entries(O_NAMEN).map(([k, n]) => `<button type="button" class="pil ${k === O_KEUZE ? 'aan' : ''}" data-o="${k}">${n}</button>`).join('');
+  const x = (i) => (i / Math.max(1, weken.length - 1) * 100);
+  const binnen = WIJZIGINGEN.map((w) => ({ ...w, i: weken.findIndex((m, i) => w.datum >= m && (!weken[i + 1] || w.datum < weken[i + 1])) }))
+    .filter((w) => w.i >= 0 && w.datum >= weken[0]).sort((a, b) => a.datum.localeCompare(b.datum));
+  const waarden = reeks.filter((v) => v != null);
+  const max = Math.max(...waarden, 0), min = Math.min(...waarden, 0);
+  const punten = reeks.map((v, i) => v == null ? null : `${x(i).toFixed(1)},${(96 - (v - min) / (max - min || 1) * 92).toFixed(1)}`).filter(Boolean);
+  const streep = [...new Set(binnen.map((w) => w.i))].map((i) => `<line x1="${x(i)}" x2="${x(i)}" y1="0" y2="100" stroke="var(--warn)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`).join('');
+  el('o-grafiek').innerHTML = waarden.length < 2 ? '<div class="leeg">Nog te weinig weken met cijfers.</div>'
+    : `<div class="o-as"><span>hoogste ${nl(max, Number.isInteger(max) ? 0 : 1)}</span><span>laatste volle week ${nl(reeks[reeks.length - 1], 1).replace(/,0$/, '')}</span></div>
+      <div class="o-vlak"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="${O_NAMEN[O_KEUZE]} per week">${streep}<polyline points="${punten.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>
+      <div class="o-as"><span>${weken[0].split('-').reverse().slice(0, 2).join('-')}</span><span>${weken[weken.length - 1].split('-').reverse().slice(0, 2).join('-')}</span></div>
+      <div class="o-lijst">${binnen.map((w) => `<div><span class="chip let">${w.datum.split('-').reverse().slice(0, 2).join('-')}</span> ${veilig(w.titel)}</div>`).join('') || '<div class="muted">Geen wijzigingen in deze periode.</div>'}</div>
+      <p class="muted">Een streepje laat zien wanneer, niet dat het daardoor kwam. Bewijs komt uit de A/B-tests.</p>`;
+}
+el('o-keuze').onclick = (e) => { const b = e.target.closest('[data-o]'); if (b) { O_KEUZE = b.dataset.o; toonOntwikkeling(); } };
+
+function toonBehoud(d) {
+  const rijen = d.behoud || [];
+  const cel = (c) => c ? `<b>${Math.round(c.actief / c.van * 100)}%</b> · ${c.betaalt == null ? '—' : Math.round(c.betaalt / c.van * 100) + '%'}<br><span class="muted">${c.actief} en ${c.betaalt ?? '—'} van ${c.van}</span>` : '<span class="muted">nog niet</span>';
+  el('behoud').innerHTML = rijen.length ? `<table><tr><th>Gestart</th><th class="n">week 1</th><th class="n">week 4</th><th class="n">week 8</th></tr>${rijen.map((r) => `<tr><td>${new Date(r.maand + '-01').toLocaleDateString('nl-NL', { month: 'short' })}<br><span class="muted">${r.aanmeldingen} nieuw</span></td>${['1', '4', '8'].map((w) => `<td class="n">${cel(r.weken[w])}</td>`).join('')}</tr>`).join('')}</table>`
+    : '<div class="leeg">Nog geen aanmeldingen om te volgen.</div>';
+}
+function toonOpbouw(d) {
+  const rijen = (d.mrr_opbouw || []).slice(-8);
+  if (!rijen.length) { el('opbouw').innerHTML = '<div class="leeg">Geen Stripe-cijfers.</div>'; return; }
+  const som = (k) => rijen.reduce((s, r) => s + (r[k] || 0), 0);
+  const max = Math.max(1, ...rijen.map((r) => Math.max(r.nieuw + (r.upgrade || 0), r.weg + (r.downgrade || 0))));
+  const gemeten = rijen.some((r) => r.upgrade != null);
+  el('opbouw').innerHTML = `<div class="opbouw">${rijen.map((r) => { const t = `week van ${r.week.split('-').reverse().join('-')}: nieuw ${euro(r.nieuw)}, weg ${euro(r.weg)}${r.upgrade != null ? `, upgrade ${euro(r.upgrade)}, downgrade ${euro(r.downgrade)}` : ''}`;
+    return `<div title="${t}"><span class="erbij"><i class="up" style="height:${(r.upgrade || 0) / max * 100}%"></i><i class="nw" style="height:${r.nieuw / max * 100}%"></i></span><span class="eraf"><i class="wg" style="height:${r.weg / max * 100}%"></i><i class="dn" style="height:${(r.downgrade || 0) / max * 100}%"></i></span></div>`; }).join('')}</div>
+    <p>8 weken: <span class="op">+${euro(som('nieuw'))} nieuw</span> · <span class="neer">−${euro(som('weg'))} vertrokken</span>${gemeten ? ` · +${euro(som('upgrade'))} upgrade · −${euro(som('downgrade'))} downgrade` : ''}</p>
+    ${gemeten ? '' : '<p class="muted">Upgrades en downgrades worden vanaf nu gemeten en verschijnen na twee weken.</p>'}`;
 }
 
 function toonTrechter(d) {
@@ -152,8 +201,15 @@ function toonExperimenten(lijst, metrieken) {
 function toonStappen(lijst) {
   el('stappen').innerHTML = lijst.length ? '<div class="radar">' + lijst.map((s) => `<div class="tegel"><b>${veilig(s.kop)}</b> <span class="chip">${s.sterkte === 'sterk' ? 'sterk bewijs' : 'richting'}</span>
     <div class="les">${veilig(s.stap)}</div><div class="muted">${veilig(s.bewijs)}</div>
-    <div class="item" style="border:0;padding:6px 0 0"><button data-id="${veilig(s.id)}" data-status="gedaan">Gedaan</button><button data-id="${veilig(s.id)}" data-status="negeren">Negeren</button></div></div>`).join('') + '</div>'
+    <div class="item" style="border:0;padding:6px 0 0"><button data-id="${veilig(s.id)}" data-status="negeren">Niet doen</button></div></div>`).join('') + '</div>'
     : '<div class="leeg">Verschijnt na de eerste volledige berekening.</div>';
+}
+
+async function toonGepland() {
+  try {
+    const d = await vraag('/api/beheer/tests');
+    el('gepland').innerHTML = d.tests.filter((t) => t.status === 'gepland').map((t) => `<div class="item"><div class="kop"><span><b>${veilig(t.titel)}</b><br><span class="muted">${veilig(t.waarom)}</span></span><span class="chip">${veilig(t.start)}</span></div></div>`).join('') || '<div class="leeg">Niets gepland.</div>';
+  } catch (e) { el('gepland').innerHTML = '<div class="leeg">Niet geladen.</div>'; }
 }
 
 function toonRadar(lijst) {
@@ -178,6 +234,7 @@ async function laad(ververs) {
       el('melding').innerHTML = stuk.length ? `<div class="kaart"><span class="chip let">let op</span> Niet bereikbaar: ${stuk.map(veilig).join(', ')}. Die cijfers tonen —.</div>` : '';
       toonKpis(D); toonTrechter(D); toonKanalen(D); toonKlanten(D);
       toonExperimenten(a.experimenten || [], a.metrieken || {});
+      WIJZIGINGEN = a.experimenten || []; toonOntwikkeling(); toonBehoud(D); toonOpbouw(D);
       toonStappen(a.stappen || []);
       const min = Math.round((Date.now() - new Date(D.tijd)) / 60000);
       el('vers').textContent = `bijgewerkt ${min < 1 ? 'zojuist' : min < 90 ? min + ' min geleden' : Math.round(min / 60) + ' uur geleden'}${a.bezig ? ' · ververst' : ''}`;
@@ -209,7 +266,7 @@ el('exp-form').onsubmit = async (e) => {
 function start() {
   el('inlog').style.display = 'none'; el('scherm').hidden = false;
   el('exp-datum').value = new Date().toISOString().slice(0, 10);
-  laad(); live();
+  laad(); live(); toonGepland();
 }
 setInterval(live, 30000);
 if (TOKEN) start(); else toonInlog();

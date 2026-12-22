@@ -126,3 +126,21 @@ mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: in
 .les { margin: 10px 0 0; color: var(--muted); }
 .voorstel { margin-top: 12px; border: 2px solid var(--warn); border-radius: 12px; padding: 12px; }
 .voorstel summary { cursor: pointer; padding: 6px 0; }
+
+/* ontwikkeling, behoud, MRR-opbouw */
+#o-grafiek svg { display: block; width: 100%; height: 190px; }
+.o-vlak { margin: 4px 0; }
+.o-as { display: flex; justify-content: space-between; color: var(--muted); font-size: 11.5px; }
+.o-lijst { display: grid; gap: 4px; margin-top: 10px; font-size: 13.5px; }
+#behoud table { width: 100%; }
+#behoud td { vertical-align: top; }
+.opbouw { display: flex; gap: 6px; height: 130px; }
+.opbouw > div { flex: 1; display: grid; grid-template-rows: 1fr 1fr; }
+.opbouw span { display: flex; flex-direction: column; }
+.opbouw .erbij { justify-content: flex-end; border-bottom: 1px solid var(--line); }
+.opbouw i { display: block; }
+.opbouw .nw { background: var(--money); }
+.opbouw .up { background: color-mix(in srgb, var(--money) 45%, transparent); }
+.opbouw .wg { background: var(--down); }
+.opbouw .dn { background: color-mix(in srgb, var(--down) 45%, transparent); }
+#scherm > section.kaart { margin-bottom: 12px; }

@@ -937,6 +937,18 @@ def _groei_bewaren(groei: dict | None) -> None:
     """De laatste stand van het groeischerm, zodat het na een uitrol meteen iets toont."""
     if not groei:
         return
+    stand = groei.pop("mrr_stand_nu", None)    # per klant; hoort niet in het antwoord aan de browser
+    if stand is not None:
+        try:
+            db = get_admin_db()
+            # Eerst lezen: lukt dat niet, dan schrijven we niet, anders is de geschiedenis weg.
+            rijen = execute_with_retry(db.table("leadgen_opslag").select("inhoud").eq("naam", "mrr_standen")).data or []
+            standen = rijen[0]["inhoud"] if rijen else {}
+            vandaag = _nu().date()
+            standen[(vandaag - timedelta(days=vandaag.weekday())).isoformat()] = stand
+            db.table("leadgen_opslag").upsert({"naam": "mrr_standen", "inhoud": standen}, on_conflict="naam").execute()
+        except Exception as e:  # noqa: BLE001
+            logger.warning("MRR-stand niet bewaard: %s", e)
     try:
         get_admin_db().table("leadgen_opslag").upsert(
             {"naam": "groei_cache", "inhoud": groei}, on_conflict="naam").execute()

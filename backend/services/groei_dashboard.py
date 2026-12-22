@@ -161,8 +161,80 @@ def per_plan(subs: list[dict] | None) -> list[dict] | None:
     return [{"plan": p, "klanten": tel[p][0], "mrr": round(tel[p][1], 2)} for p in PLANNEN.values() if p in tel]
 
 
+def behoud(gebruikers: list[dict], jobs: list[dict], subs: list[dict] | None, eerste: dict | None,
+           klant_van_user: dict, venster_start: float, nu: float) -> list[dict]:
+    """Per aanmeldmaand: hoeveel zijn in week 1, 4 en 8 nog actief, en betalen er dan nog.
+    Alleen wie die week al helemaal achter de rug heeft telt mee. Actief is dezelfde regel als
+    bovenaan het scherm. Aanmeldingen van vóór het venster van de klussen tellen niet."""
+    klussen: dict[str, list[tuple[float, bool]]] = defaultdict(list)
+    for j in jobs or []:
+        ts = ts_van(j.get("done_at"))
+        if ts and j.get("user_id") and j.get("action") in ("create", "delete"):
+            klussen[j["user_id"]].append((ts, j.get("action") == "delete" and j.get("reden") == "elders_verkocht"))
+    maanden: dict[str, list[dict]] = defaultdict(list)
+    for u in gebruikers:
+        t = u.get("aangemeld")
+        if t and t >= venster_start:
+            maanden[datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m")].append(u)
+    uit = []
+    for maand, groep in sorted(maanden.items())[-4:]:
+        rij = {"maand": maand, "aanmeldingen": len(groep), "weken": {}}
+        for w in (1, 4, 8):
+            rijp = [u for u in groep if u["aangemeld"] + w * 7 * 86400 <= nu]
+            actief = betaalt = 0
+            for u in rijp:
+                begin, eind = u["aangemeld"] + (w - 1) * 7 * 86400, u["aangemeld"] + w * 7 * 86400
+                eigen = [(t, v) for t, v in klussen.get(u["id"], []) if begin <= t < eind]
+                actief += any(v for _, v in eigen) or len({int(t // 86400) for t, v in eigen if not v}) >= ACTIEF_DAGEN
+                klant = klant_van_user.get(u["id"])
+                if subs is not None and eerste is not None and klant:
+                    betaalt += any(s.get("klant") == klant and telt_mee_op(s, eerste, eind) for s in subs)
+            rij["weken"][str(w)] = ({"van": len(rijp), "actief": actief,
+                                     "betaalt": betaalt if subs is not None else None}
+                                    if rijp and jobs is not None else None)
+        uit.append(rij)
+    return uit
+
+
+def mrr_nu(subs: list[dict]) -> dict[str, int]:
+    """Maandbedrag (cent) per Stripe-klant die nu actief is."""
+    uit: dict[str, int] = defaultdict(int)
+    for s in subs or []:
+        if s.get("status") == "active" and s.get("klant"):
+            uit[s["klant"]] += s.get("maand_cent") or 0
+    return dict(uit)
+
+
+def mrr_opbouw(subs: list[dict], eerste: dict, maandagen: list[date], standen: dict, nu: float) -> list[dict]:
+    """Per week: MRR erbij (nieuwe klanten), eraf (vertrokken), en het verschil bij blijvers.
+    Upgrades en downgrades zijn niet uit Stripe terug te halen; die komen uit de weekstanden
+    die we zelf bewaren, en zijn None zolang er geen twee opeenvolgende standen zijn."""
+    def op(moment):
+        uit: dict[str, int] = defaultdict(int)
+        for s in subs:
+            if s.get("klant") and telt_mee_op(s, eerste, moment):
+                uit[s["klant"]] += s.get("maand_cent") or 0
+        return uit
+    uit = []
+    for i, m in enumerate(maandagen):
+        begin = grens_ts(m)
+        voor, na = op(begin - 1), op(min(begin + 7 * 86400 - 1, nu))
+        oud = standen.get((m - timedelta(days=7)).isoformat())
+        nieuw_st = standen.get(m.isoformat())
+        meer = minder = None
+        if oud is not None and nieuw_st is not None:
+            verschil = [nieuw_st[k] - oud[k] for k in oud.keys() & nieuw_st.keys()]
+            meer = round(sum(v for v in verschil if v > 0) / 100, 2)
+            minder = round(-sum(v for v in verschil if v < 0) / 100, 2)
+        uit.append({"week": m.isoformat(),
+                    "nieuw": round(sum(na[k] for k in na.keys() - voor.keys()) / 100, 2),
+                    "weg": round(sum(voor[k] for k in voor.keys() - na.keys()) / 100, 2),
+                    "upgrade": meer, "downgrade": minder})
+    return uit
+
+
 def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, verwijzingen,
-         door_mail, tabel, bezoek_per_dag) -> dict:
+         door_mail, tabel, bezoek_per_dag, mrr_standen=None) -> dict:
     """Alles wat het groeischerm nodig heeft. Onbekende bronnen blijven None, nooit 0."""
     inst = lees("groei_instellingen.json", {})
     nu = datetime.now(timezone.utc).timestamp()
@@ -200,7 +272,15 @@ def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, ve
                         for i in range(n)],
     }
     nu_8 = nu - 56 * 86400
+    stand_nu = mrr_nu(subs) if subs is not None else None
+    standen = dict(mrr_standen or {})
+    if stand_nu is not None:
+        standen[maandagen[-1].isoformat()] = stand_nu
     return {
+        "behoud": behoud(gebruikers, jobs, subs, eerste, klant_van_user or {}, grens_ts(maandagen[0]), nu),
+        "mrr_opbouw": (mrr_opbouw(subs, eerste, maandagen, standen, nu)
+                       if subs is not None and eerste is not None else None),
+        "mrr_stand_nu": stand_nu,
         "tijd": datetime.now(timezone.utc).isoformat(),
         "weken": [m.isoformat() for m in maandagen],
         "reeksen": reeksen,

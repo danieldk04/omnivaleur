@@ -92,3 +92,28 @@ def test_middleware_zet_cookie_alleen_op_openbare_paginas():
     assert herkomst.COOKIE not in c.get("/app").headers.get("set-cookie", "")
     assert herkomst.COOKIE in c.get("/", headers={"referer": "https://google.com/"}).headers["set-cookie"]
     assert "set-cookie" not in c.get("/").headers   # de eerste herkomst blijft staan
+
+
+def test_behoud_telt_alleen_rijpe_weken():
+    start = ts(date(2026, 11, 2))
+    dag = 86400
+    gebruikers = [{"id": "u", "aangemeld": start}]
+    jobs = [{"user_id": "u", "action": "create", "done_at": datetime.fromtimestamp(start + d * dag, timezone.utc).isoformat()}
+            for d in (1, 2)]
+    uit = gd.behoud(gebruikers, jobs, [{"klant": "k", "status": "active", "ended_at": None, "maand_cent": 999}],
+                    {"k": start + 8 * dag}, {"u": "k"}, start - dag, start + 30 * dag)[0]
+    assert uit["weken"]["1"] == {"van": 1, "actief": 1, "betaalt": 0}
+    assert uit["weken"]["4"] == {"van": 1, "actief": 0, "betaalt": 1}
+    assert uit["weken"]["8"] is None
+
+
+def test_mrr_opbouw():
+    maandagen = [date(2026, 11, 2), date(2026, 11, 9)]
+    subs = [{"klant": "oud", "ended_at": ts(date(2026, 11, 10)), "maand_cent": 1999},
+            {"klant": "nieuw", "ended_at": None, "maand_cent": 999},
+            {"klant": "blijft", "ended_at": None, "maand_cent": 2999}]
+    eerste = {"oud": ts(date(2026, 10, 1)), "blijft": ts(date(2026, 10, 1)), "nieuw": ts(date(2026, 11, 11))}
+    standen = {"2026-11-02": {"blijft": 1999}, "2026-11-09": {"blijft": 2999}}
+    w1, w2 = gd.mrr_opbouw(subs, eerste, maandagen, standen, ts(date(2026, 11, 20)))
+    assert (w1["nieuw"], w1["weg"], w1["upgrade"]) == (0, 0, None)
+    assert (w2["nieuw"], w2["weg"], w2["upgrade"], w2["downgrade"]) == (9.99, 19.99, 10.0, 0)

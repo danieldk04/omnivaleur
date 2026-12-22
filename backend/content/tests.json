@@ -85,5 +85,56 @@
       "naam": "B: vaste blokstijl",
       "wat": "De eerdere reeks met steeds dezelfde één-regel-vorm."
     }
+  },
+  {
+    "id": "gepland-mail2",
+    "soort": "Koude mail",
+    "titel": "Mail 2: andere vraag",
+    "status": "gepland",
+    "start": "begin januari",
+    "vraag": "Krijgt een vraag over verkopen meer antwoord dan de vraag over tijd?",
+    "waarom": "Mail 2 kreeg 6,4% antwoord. Start pas na de meting van de draad-wijziging van 21-12, anders meten we twee dingen tegelijk.",
+    "a": {
+      "naam": "A: huidige mail 2",
+      "wat": "Vraagt hoeveel tijd het overzetten per week kost."
+    },
+    "b": {
+      "naam": "B: nieuwe vraag",
+      "wat": "Vraagt wat er al te lang te koop staat."
+    }
+  },
+  {
+    "id": "gepland-seo-bundle",
+    "soort": "SEO",
+    "titel": "Titel van ‘How to Make a Bundle on Vinted’",
+    "status": "gepland",
+    "start": "13-02-2027",
+    "vraag": "Levert een scherpere titel meer klikken op?",
+    "waarom": "13.273 keer getoond, 13 klikken, terwijl rond 38 normaal is op die plek. De pagina is pas aangepast en mag vanaf 13-02 weer.",
+    "a": {
+      "naam": "A: huidige titel",
+      "wat": "How to Make a Bundle on Vinted (Buyers & Sellers, 2026)"
+    },
+    "b": {
+      "naam": "B: nieuwe titel",
+      "wat": "Wordt geschreven uit de meest gezochte vragen, met het jaar 2027."
+    }
+  },
+  {
+    "id": "gepland-social-haak",
+    "soort": "Social",
+    "titel": "Openingszin: getal of vraag",
+    "status": "gepland",
+    "start": "na week 53",
+    "vraag": "Stoppen mensen eerder bij een bedrag of bij een vraag?",
+    "waarom": "Korte Nederlandse video's deden het veel beter; dit is de volgende variabele. Na week 53, zodat er één test tegelijk loopt.",
+    "a": {
+      "naam": "A: getal",
+      "wat": "Begint met een bedrag of aantal minuten."
+    },
+    "b": {
+      "naam": "B: vraag",
+      "wat": "Begint met een vraag aan de verkoper."
+    }
   }
 ]

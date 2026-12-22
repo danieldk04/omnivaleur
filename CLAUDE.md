@@ -268,6 +268,12 @@ dagelijkse routines en voor wat je in de mailbox leest: klantantwoorden met een 
 bezwaar tellen mee. De lijst moet kloppen met de werkelijkheid: staat er "Gepland" bij iets
 wat al live staat, dan is dat een fout van jou. Daniel hoeft er nooit om te vragen.
 
+## Elke groeiwijziging op het scherm vastleggen (Daniel, 22-12-2026)
+
+Zet je iets live dat een cijfer hoort te bewegen (koude mail, landingspagina, prijs, proefperiode, aanmelden, onboarding,
+social-vorm), voeg dan in dezelfde beurt een regel toe aan `backend/content/experimenten.json` (`datum`, `titel` in gewone
+taal, `metriek` uit `EXPERIMENT_METRIEKEN`). Dat zijn de streepjes op de grafiek van `/beheer`. Kleine reparaties niet.
+
 ## Escaleren naar Daniel: één belletje, hartslag voor routines (Daniel, 01-12-2026)
 
 Daniel wil gebeld worden als een routine vastloopt of zijn hulp nodig is, ook als zijn Mac dicht is, maar nooit

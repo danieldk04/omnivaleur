@@ -1551,7 +1551,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
             maandagen=maandagen, gebruikers=gebruikers, items=items, jobs=jobs, subs=subs, eerste=eerste,
             klant_van_user=klant_van_user, verwijzingen=verwijzingen,
             door_mail=set(mailonderzoek["door_mail"]) if mailonderzoek else set(),
-            tabel=tabel_voor_groei, bezoek_per_dag=bezoek)
+            tabel=tabel_voor_groei, bezoek_per_dag=bezoek, mrr_standen=_leadgen("mrr_standen"))
         groei["kanalen"] = kn
         groei["verkeer"] = ga
         groei["bronnen_stuk"] = sorted(k for k, v in bronnen.items() if not v.get("ok"))

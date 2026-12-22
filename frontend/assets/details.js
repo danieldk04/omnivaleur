@@ -104,14 +104,16 @@ const SECTIES = {
   async tests(doel) {
     const d = await vraag('/api/beheer/tests');
     const mailDefs = d.tests.filter((t) => t.id.startsWith('mail-'));
-    doel.innerHTML = '<h3>Koude mail</h3><div id="t-mail"></div><h3>Social en overig</h3><div id="t-rest"></div><h3>Website en Google</h3><div id="t-seo"></div><h3>Voor en na</h3><div id="t-voorna"></div><h3>Wat we geleerd hebben</h3><div id="t-lessen"></div>';
+    doel.innerHTML = '<h3>Koude mail</h3><div id="t-mail"></div><h3>Social en overig</h3><div id="t-rest"></div><h3>Gepland</h3><div id="t-gepland"></div><h3>Website en Google</h3><div id="t-seo"></div><h3>Voor en na</h3><div id="t-voorna"></div><h3>Wat we geleerd hebben</h3><div id="t-lessen"></div>';
     doel.onclick = klikTest;
     const lessen = d.tests.filter((t) => t.les).map((t) => [t.les, t.status || '', t.soort])
       .concat(d.tests.flatMap((t) => (t.lessen_rondes || []).map((l) => [l, 'bewezen', t.soort])));
     const toonLessen = () => { el('t-lessen').innerHTML = lessen.map(([les, sterkte, soort]) => `<div class="item"><div class="kop"><span>${veilig(les)}</span><span class="chip">${veilig(soort)}${sterkte ? ' · ' + veilig(sterkte) : ''}</span></div></div>`).join('') || leeg('Nog geen lessen.'); };
     const teken = (m) => { el('t-mail').innerHTML = mailDefs.map((def) => testKaart(def.id, mailTest(def, m && m.find((x) => x.id === def.id)))).join(''); };
     teken(null); toonLessen();
-    el('t-rest').innerHTML = d.tests.filter((t) => !t.id.startsWith('mail-')).map((t) => testKaart(t.id, { ...t, armen: [t.a, t.b] })).join('');
+    const kaart = (t) => testKaart(t.id, { ...t, armen: [t.a, t.b], les: t.les || t.waarom, sinds: t.sinds });
+    el('t-rest').innerHTML = d.tests.filter((t) => !t.id.startsWith('mail-') && t.status !== 'gepland').map(kaart).join('');
+    el('t-gepland').innerHTML = d.tests.filter((t) => t.status === 'gepland').map((t) => kaart({ ...t, status: 'start ' + t.start })).join('') || leeg('Niets gepland.');
     for (const id of ['t-seo', 't-voorna']) el(id).innerHTML = leeg('Laden…');
     // Elk blok vult zichzelf zodra het binnen is, zodat het trage mailblok niets ophoudt.
     week().then((w) => {

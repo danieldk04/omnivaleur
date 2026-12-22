@@ -81,11 +81,21 @@ klantmail gaat via deze ronde, anders krijgt een klant dubbele post.
 Verstuurd (aan wie, waarover, één regel), klaargezet voor Daniel (WhatsApp en mail, volledig), nog open met
 reden, en wat niet gelezen kon worden. Actiepunten alleen wat alleen Daniel kan. Niets? "Niets, klaar."
 
-## Maandag: uitdager voor de koude-mailtest (Daniel, 22-12-2026)
-Draai `python3 scripts/mail_test_stand.py`. Heeft `mail-opening` een `winnaar` en staat er in
-`backend/content/tests.json` nog geen open voorstel, schrijf dan onder die test `voorstel`:
-`{"nr": <vorige + 1>, "kant": "<verliezer a of b>", "naam": "A: ...", "wat": "...", "mails": [mail 1 en 2 zoals bij de kanten],
-"uitslag": "<winnaar en cijfers in gewone taal>"}`. Precies één ding anders dan de winnaar (alleen onderwerp, alleen
-openingsalinea of alleen slotvraag), stijl uit docs/schrijfstijl-daniel.md, geen verzonnen cijfers of namen, en lees eerst
-alle `les`-velden zodat je geen beantwoorde vraag herhaalt. Daniel keurt goed op `/beheer/details#tests` en zet de tekst
-zelf in de tab Mailteksten; verander die tab nooit zonder zijn akkoord. Commit en merge tests.json.
+## Maandag: groeistappen uitvoeren en tests plannen (Daniel, 22-12-2026)
+Daniel: "Dat je dat ook zelf gaat implementeren, want dat hoef ik niet te doen." Draai `python3 scripts/groei_stand.py`.
+
+1. **Groeistappen uitvoeren.** Voer elke open stap zelf uit als het kan zonder akkoord: website- en landingspaginatekst,
+   SEO, onboarding in het product, reparaties, de opzet van een social-test, de keuze van nieuwe leads. Test, zet live,
+   voeg een regel toe aan `backend/content/experimenten.json` en zet de stap op gedaan
+   (`week_dashboard.log_status_zetten(id, "gedaan")`). "Niet doen" van Daniel is definitief.
+2. **Wel eerst akkoord:** mail of berichten naar mensen (ook nieuwe mailtekst), prijzen en voorwaarden, geld uitgeven,
+   iets verwijderen. Zet die als voorstel klaar en meld het gebundeld met `escaleren.py melden`.
+3. **Tests plannen.** Houd in `backend/content/tests.json` minstens één geplande test per kanaal met `status: "gepland"`,
+   `start`, `waarom` (het cijfer waarop hij rust), `a` en `b`. Eén lopende test per kanaal; start de volgende pas als de
+   vorige beoordeeld is (`status`, `les`). Lees eerst alle `les`-velden.
+4. **Uitdager koude mail.** Heeft `mail-opening` een `winnaar` en is er geen open voorstel, schrijf dan onder die test
+   `voorstel`: `{"nr": <vorige + 1>, "kant": "<verliezer a of b>", "naam": "...", "wat": "...", "mails": [mail 1 en 2 zoals
+   bij de kanten], "uitslag": "<winnaar en cijfers>"}`. Precies één ding anders dan de winnaar, stijl uit
+   docs/schrijfstijl-daniel.md, geen verzonnen cijfers of namen. Daniel keurt goed op `/beheer/details#tests` en zet de
+   tekst zelf in de tab Mailteksten.
+5. Commit en merge, en zet in het eindrapport in twee regels wat je uitvoerde en wat er gepland staat.

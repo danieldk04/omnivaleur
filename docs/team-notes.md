@@ -21841,3 +21841,8 @@ Concept WhatsApp aan Toon:
 - Winnaar pas bij minstens 300 gelote leads per kant én 14 dagen, geteld op warme antwoorden.
 - De routine (maandag, klantronde) schrijft de uitdager in `backend/content/tests.json` onder `voorstel`; precies één ding anders.
 - Daniel klikt op `/beheer/details#tests` Akkoord, zet de tekst zelf in de tab Mailteksten en klikt "Staat erin". Dan begint de nieuwe ronde. Niets gaat vanzelf de deur uit.
+
+## 22-12-2026: behoud, wijzigingen op de grafiek en MRR-opbouw op /beheer (Claude, Daniel: "Bouw alle drie")
+- Behoud per aanmeldmaand (week 1, 4, 8: actief en betalend), alleen aanmeldingen binnen de laatste 12 weken.
+- Upgrades en downgrades zijn niet uit Stripe terug te halen; vanaf nu bewaart `leadgen_opslag/mrr_standen` een stand per week (alleen als het scherm die week geopend is).
+- Daniel (22-12, later): groeistappen voert Claude zelf uit (maandag, klantronde); geplande A/B-tests staan op het scherm. Berichten naar mensen, prijzen, geld uitgeven en verwijderen vragen eerst zijn akkoord.
