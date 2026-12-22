@@ -777,5 +777,79 @@
   "tags": "#reselling #vinted #ebay #resellertips #pricing #sidehustle",
   "yt_title": "It sold in 4 minutes. That's bad.",
   "hypothese": "FEIT/mythe-vorm met ABSURD-hook en ander pijnpunt (prijs), 25-35 s. Claim 'snel verkocht = te laag geprijsd' is een bekende vuistregel, geen bewijs: in rapport als claim."
+ },
+ "rules1": {
+  "title": "Night 1 of 7: The Stock Room Rules",
+  "pain": "geen",
+  "form": "REGELS_SERIE",
+  "hook": "INZET",
+  "cta": "volgen",
+  "lines": [
+   "[serious] Night one of seven. A reseller left you his stock room, and seven rules.",
+   "Rule one. Do not count the parcels. They know.",
+   "Rule two. Never answer a buyer after three AM.",
+   "[gasp] At exactly three AM, your phone buzzes. Is this still available?",
+   "[whispers] You are alone. Nothing has sold in this room since October.",
+   "You reply. [sighs] You always reply.",
+   "[shocked] Sold. And the shelf behind you is empty. Where did the parcels go?",
+   "Night two is tomorrow. Follow, if you dare."
+  ],
+  "music": "tense",
+  "promo": 0,
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "caption": "Night 1 of 7. The stock room has rules. Follow for night 2.",
+  "tags": "#storytime #animation #reseller #vinted #horror #nightshift",
+  "yt_title": "Night 1 of 7: the stock room rules",
+  "hypothese": "Kopie van de REGELS-serie (oddhourtales 216K likes, you.have.72hours): nacht-nummer, regel, cliffhanger, reeks. 2D stickstijl. Test: nieuwe wereld + reeks + CTA volgen."
+ },
+ "dilemma": {
+  "title": "Sell Or Tell?",
+  "pain": "prijs",
+  "form": "DILEMMA",
+  "hook": "INZET",
+  "cta": "reageren",
+  "lines": [
+   "[curious] You find a signed football shirt in a three pound charity bag.",
+   "A stranger messages you. Is that a real one? I will give you twenty.",
+   "[serious] Say it is worth four hundred.",
+   "He says he has wanted it his whole life.",
+   "[sighs] And he is a student. And he is nice. Annoyingly nice.",
+   "You can take the twenty. Nobody will ever know.",
+   "The shirt is in one hand. The twenty pounds is on your screen.",
+   "[whispers] He is typing again.",
+   "[excited] Or you list it properly, everywhere, and let the right buyer find it.",
+   "[curious] Sell, or tell? Comment your answer."
+  ],
+  "music": "acoustic",
+  "promo": 0,
+  "voice_id": "pNInz6obpgDQGcFmaJgB",
+  "caption": "Found a signed shirt in a 3 pound bag. He offers 20. Sell or tell? 👇",
+  "tags": "#whatwouldyoudo #dilemma #reseller #thrifting #storytime #animation",
+  "yt_title": "Sell or tell? The 3 pound shirt",
+  "hypothese": "Kopie van de 'What would you do?'-vorm (Stick Motion 196K likes, 6K reacties) en Dayscent 'SELL or TELL?': dilemma, vraag als laatste beeld. Test: reageren-CTA, meet reacties."
+ },
+ "whydouble": {
+  "title": "Why Resellers Keep Selling Things Twice",
+  "pain": "dubbel verkocht",
+  "form": "WHY_UITLEG",
+  "hook": "VRAAG",
+  "cta": "proef",
+  "lines": [
+   "[curious] Why do resellers keep selling the same item twice?",
+   "It is not bad luck. It is maths.",
+   "You list a jacket on three apps. Each app thinks it is the only one.",
+   "Two buyers pay within the hour. Both are right.",
+   "[sighs] And you have one jacket.",
+   "So one buyer gets a cancellation, and an apology you do not mean.",
+   "[excited] The fix is boring. When one sells, it disappears everywhere else, straight away.",
+   "That is all Omnivaleur does. Try it free for seven days. Link in bio."
+  ],
+  "music": "lofi",
+  "promo": 2,
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "caption": "Why do resellers sell the same item twice? It is maths, not bad luck. Free for 7 days, link in bio.",
+  "tags": "#reselling #vinted #ebay #resellertips #crosslisting #sidehustle",
+  "yt_title": "Why resellers sell the same item twice",
+  "hypothese": "Kopie van 'Why X keep Y' (Ricks Clips 377K likes): nieuwsgierigheidsvraag, uitleg, product pas in de laatste regel. Test: WHY-vorm in 2D, ander pijnpunt-framing."
  }
 }
