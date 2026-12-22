@@ -92,5 +92,7 @@ Nederlands: op "marktplaats verkopen tips" haalde maar een lange video veel weer
 - vidIQ, 500 doorgebroken video's (juli 2026): gezicht in 69% van alle en 80% van de top 50, contrast 56% en 46%; 28% geen tekst, 24% één tot drie woorden; overdreven gezicht maar 5%. Samenhang, geen bewijs van oorzaak.
 - Eigen telling, 26 best bekeken Vinted-video's op YouTube: bijna altijd een groot gezicht, het woord Vinted groot in beeld en een telefoon, scherm of geld als bewijs. Onze eerste twee hadden niets daarvan.
 - Dus: één groot gezicht (mag getekend zijn), Vinted leesbaar, hooguit vier of vijf woorden, één beeld van het probleem. Bekijk hem altijd op telefoonformaat naast de concurrenten. Geen verzonnen bedragen of cijfers als resultaat.
+- Loopt sinds 22-12-2026: video A, A/B-test "alleen thumbnail", A1 tegen A2 (uitslag binnen 2 weken). Studio kan ook titels testen, of titel en thumbnail samen: test er steeds één tegelijk. Video B: B3 tegen B1 en B2 starten na 27-12.
 - YouTube Studio test drie thumbnails tegen elkaar ("Test & compare", alleen op de computer, niet bij privé-video's) en kiest op kijktijd. Bij weinig vertoningen komt er geen winnaar.
-- Opties A1-A3 en B1-B3 met bouwscript: `scripts/video/long/thumbs/`. Daniel koos op 22-12-2026 A1 (video A) en B3 (video B); de rest is testmateriaal. Een nieuw plaatje op de site krijgt een nieuwe bestandsnaam, anders toont de browser het oude.
+- **Nooit Daniels eigen gezicht of foto in een thumbnail of video** (Daniel, 22-12-2026).
+- Opties A1, A2 en B1-B3 met bouwscript: `scripts/video/long/thumbs/`. Daniel koos op 22-12-2026 A1 (video A) en B3 (video B); de rest is testmateriaal. Een nieuw plaatje op de site krijgt een nieuwe bestandsnaam, anders toont de browser het oude.

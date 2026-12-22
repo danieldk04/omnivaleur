@@ -27,10 +27,6 @@ T['A1']=f'''<div class="t" style="background:radial-gradient(circle at 70% 45%,#
 T['A2']=f'''<div class="t" style="background:#0d1020"><div style="left:0;top:-6px;width:1290px;display:grid;grid-template-columns:repeat(7,183px);filter:grayscale(.6) brightness(.42)">{muur}</div>
 <img class="w" src="src/cut_028.png" style="left:735px;top:105px;width:480px"><svg style="left:660px;top:18px" width="620" height="690" viewBox="0 0 620 690"><path d="M330 28C120 20 26 190 34 360C42 560 190 668 340 656C520 640 598 480 586 320C574 130 440 6 250 48" fill="none" stroke="#ff2e3f" stroke-width="20" stroke-linecap="round"/></svg>
 <div class="k" style="left:44px;top:120px;font-size:158px">BURIED<br>ON</div><div class="y" style="left:38px;top:432px;font-size:158px;transform:rotate(-3deg)">VINTED</div></div>'''
-T['A3']=f'''<div class="t" style="background:linear-gradient(115deg,#1436c4 0 52%,#ffd23f 52.2%)">
-<img class="w" src="src/cut_founder-daniel.png" style="right:-10px;bottom:-6px;width:800px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35)) contrast(1.05) saturate(1.08)">
-<div class="k" style="left:44px;top:46px;font-size:300px">15</div><div class="k" style="left:50px;top:330px;font-size:104px">THINGS</div>
-<div style="left:46px;top:462px;background:#fff;color:#1436c4;border-radius:14px;padding:10px 24px 20px;font-size:92px;transform:rotate(-3deg)">VINTED<br>CHECKS</div></div>'''
 def rand(n):
     import math
     return ''.join(f'<svg style="position:absolute;left:{x}px;top:{y}px;transform:rotate({r}deg)" width="250" viewBox="0 20 400 380" opacity=".9">{jas(blij,c,d)}</svg>' for x,y,r,c,d in n)
@@ -60,7 +56,7 @@ from PIL import Image,ImageDraw,ImageFont
 f=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',30)
 W=Image.new('RGB',(1310,60+3*420),'white');d=ImageDraw.Draw(W)
 for c,t in ((0,'Video A (gefilmd, staat online)'),(1,'Video B (animatie, 27 december)')): d.text((c*660+10,12),t,fill='#0c1430',font=f)
-for i,k in enumerate(['A1','B1','A2','B2','A3','B3']):
+for i,k in enumerate(['A1','B1','A2','B2','B3']):
     x,y=i%2*660+5,60+i//2*420; W.paste(Image.open(f'{H}/{k}.png').convert('RGB').resize((640,360),Image.LANCZOS),(x,y)); d.text((x+4,y+366),k,fill='#0c1430',font=f)
 W.save(H+'/thumbnail-opties.png')
 import json
@@ -69,7 +65,7 @@ N=Image.open(H+'/niche.png')
 rij=[(0,0),(2,0),(4,1),(1,2),(1,4),(2,4)]
 F=Image.new('RGB',(4*250,3*146),'white')
 van=[N.crop((c*328,q*205,c*328+320,q*205+180)) for c,q in rij]
-on=[Image.open(f'{H}/{k}.png').convert('RGB') for k in ['A1','B1','A2','B2','A3','B3']]
-mix=[on[0],van[0],on[1],van[1],van[2],on[2],van[3],on[3],on[4],van[4],on[5],van[5]]
+on=[Image.open(f'{H}/{k}.png').convert('RGB') for k in ['A1','B1','A2','B2','B3']]
+mix=[on[0],van[0],on[1],van[1],van[2],on[2],van[3],on[3],on[4],van[4],van[5]]
 for i,m in enumerate(mix): F.paste(m.resize((246,138)),(i%4*250,i//4*146))
 F.save(H+'/naast-concurrenten.png')
