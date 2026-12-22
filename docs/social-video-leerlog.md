@@ -211,3 +211,4 @@ Ingepland 18 t/m 24-12 om 16:00 op Instagram, Pinterest, Threads, Bluesky, YouTu
 
 ## 22-12-2026 EN week 53
 Vijf blokverhalen, allemaal promo 0 tot 1, hook-types om en om, stemmen callum/dex om en om. Hypothese: herkenbare verkopersmomenten (still available, verkeerd adres) leveren meer gedeeld dan seizoensverhalen. Meten: gedeeld per 1000 weergaven na 31-12. Backtest nog te dun.
+Extra 22-12 (variatie): drie reseller3d-video's (commentator/lijst/mythe, stemmen will/sarah/josh, 30-43 s). Test per video: vorm en stem (commentary), vorm en CTA delen (signs), hook ABSURD en pijnpunt prijs (fourminutes). Claim 'sold in minutes = te laag geprijsd' is vuistregel, niet bewezen. TikTok-tags met miljarden weergaven: #vintedtips #vintedseller #vintedhaul #vintedfinds.

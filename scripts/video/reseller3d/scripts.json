@@ -704,5 +704,78 @@
   "tags": "#vinted #marktplaats #2dehands #reseller #tweedehands #bijverdienen #crosslisten",
   "yt_title": "Twee kopers, één paar laarzen 😬",
   "hypothese": "Herhaling van de sterkste Instagram-video (dubbel verkocht, 219 weergaven) in 15 s."
+ },
+ "commentary": {
+  "title": "Commentator Follows A Listing Night",
+  "pain": "uren",
+  "form": "SKIT_COMMENTATOR",
+  "hook": "GETAL",
+  "cta": "proef",
+  "lines": [
+   "[excited] We are live! Seven pm, and Sam has thirty one items to list tonight!",
+   "Photo one. Photo two. A bold choice of flash, Sam.",
+   "He is typing the title now. And the title is just: jacket.",
+   "Ten minutes in, one item listed. The crowd is restless.",
+   "[sighs] Now he does it all again on the second app. And the third.",
+   "[gasp] Half past eleven, and four items are listed.",
+   "[excited] But wait! Sam has opened Omnivaleur. One photo, every app at once!",
+   "[excited] And he is in the park, with a free evening. Incredible scenes.",
+   "Try Omnivaleur free for seven days. Link in bio."
+  ],
+  "music": "funk",
+  "promo": 1,
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "caption": "Live commentary of a listing night. Thirty one items, one very bold flash. Try it free for 7 days, link in bio.",
+  "tags": "#reseller #vinted #ebay #funny #sidehustle #relatable",
+  "yt_title": "Sports commentator follows a reseller listing night",
+  "hypothese": "Andere vorm (commentator, geen dialoog), andere stem, GETAL-hook, 30-40 s. Test of een stem-vorm buiten het regel-verhaal ook gedeeld wordt."
+ },
+ "signs": {
+  "title": "Three Signs You Are A Reseller",
+  "pain": "overzicht",
+  "form": "LIJST",
+  "hook": "VRAAG",
+  "cta": "delen",
+  "lines": [
+   "[curious] Three signs you are secretly a reseller.",
+   "One. You look at a stranger's coat and think, that is a forty pound coat.",
+   "[laughs] Two. Your bed has parcels in it. Your bed has a postal system.",
+   "Three. You said you would clear the room by Christmas. It is the twenty second of December.",
+   "[sighs] There is a fourth sign. You sold the same jumper twice.",
+   "[serious] The fourth one is the one that hurts.",
+   "[excited] Omnivaleur takes a sold item offline everywhere else, so that one stops happening.",
+   "Send this to a reseller who needs to see it."
+  ],
+  "music": "acoustic",
+  "promo": 1,
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "caption": "Three signs you are a reseller. The fourth one hurts. Send this to a reseller.",
+  "tags": "#reseller #vinted #ebay #relatable #thrifting #funny",
+  "yt_title": "3 signs you are a reseller",
+  "hypothese": "Lijstvorm, vrouwelijke stem, VRAAG-hook, CTA delen. Test of een lijst meer gedeeld wordt dan een verhaal met inzet."
+ },
+ "fourminutes": {
+  "title": "It Sold In Four Minutes",
+  "pain": "prijs",
+  "form": "FEIT_MYTHE",
+  "hook": "ABSURD",
+  "cta": "proef",
+  "lines": [
+   "[shocked] Your jacket sold in four minutes. That is not good news.",
+   "[serious] Four minutes usually means you priced it too low.",
+   "You wanted twenty pounds. You asked for twelve, to be safe.",
+   "[sighs] The buyer paid before you finished your tea.",
+   "Say it was worth thirty five. That is twenty three pounds, gone.",
+   "[curious] So here is the test. If it sells in minutes, you left money on the table.",
+   "[excited] Omnivaleur shows your margin before you list, so you start at a price that makes sense.",
+   "Try it free for seven days. Link in bio."
+  ],
+  "music": "lofi",
+  "promo": 2,
+  "voice_id": "IKne3meq5aSn9XLyUdCD",
+  "caption": "Sold in four minutes? You probably priced it too low. Margin check before you list, free for 7 days, link in bio.",
+  "tags": "#reselling #vinted #ebay #resellertips #pricing #sidehustle",
+  "yt_title": "It sold in 4 minutes. That's bad.",
+  "hypothese": "FEIT/mythe-vorm met ABSURD-hook en ander pijnpunt (prijs), 25-35 s. Claim 'snel verkocht = te laag geprijsd' is een bekende vuistregel, geen bewijs: in rapport als claim."
  }
 }

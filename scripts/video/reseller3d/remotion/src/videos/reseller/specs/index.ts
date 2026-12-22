@@ -23,11 +23,14 @@ import nlKringloop from "./nl-kringloop.json";
 import nlOphalen from "./nl-ophalen.json";
 import nlHonderddagen from "./nl-honderddagen.json";
 import nlLaarzen from "./nl-laarzen.json";
+import commentary from "./commentary.json";
+import signs from "./signs.json";
+import fourminutes from "./fourminutes.json";
 const mk = (j: any) => ({ spec: j.spec, words: j.words });
 export default {
   double: mk(double), price: mk(price), time: mk(time), shelf: mk(shelf),
   "nl-avond": mk(nlAvond), "nl-laatsteprijs": mk(nlLaatsteprijs), "nl-foto": mk(nlFoto), "nl-dubbel": mk(nlDubbel),
   "nl-prijs": mk(nlPrijs), "nl-overzicht": mk(nlOverzicht), "nl-uren": mk(nlUren),
   jacket: mk(jacket), lowball: mk(lowball), photo: mk(photo), typing: mk(typing), parcels: mk(parcels), ninety: mk(ninety), profit: mk(profit),
-  "nl-nogerbij": mk(nlNogerbij), "nl-maat": mk(nlMaat), "nl-tape": mk(nlTape), "nl-kringloop": mk(nlKringloop), "nl-ophalen": mk(nlOphalen), "nl-honderddagen": mk(nlHonderddagen), "nl-laarzen": mk(nlLaarzen),
+  "nl-nogerbij": mk(nlNogerbij), "nl-maat": mk(nlMaat), "nl-tape": mk(nlTape), "nl-kringloop": mk(nlKringloop), "nl-ophalen": mk(nlOphalen), "nl-honderddagen": mk(nlHonderddagen), "nl-laarzen": mk(nlLaarzen), commentary: mk(commentary), signs: mk(signs), fourminutes: mk(fourminutes),
 } as Record<string, { spec: any; words: any }>;

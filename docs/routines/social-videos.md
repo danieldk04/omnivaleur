@@ -48,6 +48,27 @@ gegenereerde beelden of gegenereerde "mens"-voice-over. Realistisch komt pas ter
   eBay en ponden of dollars, eindkaart "Omnivaleur. 7 days free." Geen verzonnen klanten of verdiensten als belofte.
 - **Plaatsen:** YouTube categorie 23, geen AI-label, verder de vaste instellingen. Metingen met `stijl` = `3d-blok`.
 
+### B2. Variatie en testen (Daniel, 22-12-2026; gaat voor B als ze botsen)
+Daniel: de eerste week met vijf blokvideo's was "eentonig": steeds dezelfde opzet (iemand met één regel, een telefoon, een
+slot dat terugslaat). Blijf dus niet bij één vorm of één animatiestijl.
+- **Per week minstens drie verschillende animatiewerelden of vormen.** De blokstijl (poly3d) is er één van, de reseller3d-wereld
+  (platte poppetjes, `scripts/video/reseller3d/`, andere stem, andere plekken) een tweede. Nieuwe poppetjes, nieuwe plekken en
+  nieuwe vormen (commentator, lijst, mythe, rechtszaal, kookshow, POV van een voorwerp, reeks) zijn welkom; bouw ze zelf.
+- **Het "één regel"-sjabloon hoogstens twee keer per week.** Daarnaast andere verhaalvormen, andere hooks (GETAL, VRAAG, FEIT,
+  RESULTAAT, ABSURD), andere pijnpunten (prijs, verzenden, foto's, overzicht) en andere CTA's (delen, volgen, proef).
+- **Elke week meerdere variabelen testen, één per video** ten opzichte van de winnende combinatie: vorm, hook, stem, lengte, pijnpunt,
+  CTA, wereld. Zet per video in het CSV welke variabele de test is. Alleen verschillen op één factor tellen als conclusie.
+- **Lengte op data:** 30 tot 45 s scoort het best, onder 30 s slecht (week 52). Blokverhalen van 55 tot 60 s zijn te lang tenzij het
+  verhaal het draagt; mik op 40 tot 45.
+- **Kijk elke run bij andere kanalen** hoe zij het doen (minstens 5 accounts of video's: vorm, tempo, hook, hoe de grap landt) en noteer de
+  vorm, niet de woorden. Bronnen die werken: Schedchie `lookup_platform_options` met `tiktok_trending` (query "reselling", "vinted")
+  en `tiktok_hashtags` (week 53: #vintedtips, #vintedseller, #vintedhaul en #vintedfinds hebben miljarden weergaven; gebruik ze op
+  TikTok), Google- en YouTube-suggesties, en de browser. De luistertools van Schedchie (`search_public_posts`, `watch_profile`) vragen
+  het Ultra-abonnement en doen het nu niet. Lukt TikTok of Instagram niet (CAPTCHA), schrijf dat in het onderzoeksbestand en pak een
+  andere bron; sla de stap nooit stil over.
+- **Drive:** de koppeling neemt hoogstens 7 MB per bestand, dus de mp4's kunnen daar niet door Claude in. Maak de weekmap aan
+  (`Social media video's Claude/Week WW`) en zet in het rapport een actiepunt dat Daniel de map `~/Downloads/omnivaleur-week-WW/` erin zet.
+
 ### C. Realistisch maken (nu niet in gebruik, zie B)
 Clips: `cd ~/freefield && npm run -s app -- video-t2v --set "prompt=..." --set duration=4 --set enhance=false --set "aspect=9:16 (Portrait Widescreen)" --set seed=N --out ~/Downloads/omnivaleur-ugc/clips/<naam>`
 (Freefield op Modal; 30 dollar gratis per maand, hoogstens 20 clips per run). Sluit elke prompt af met: "Vertical amateur iPhone video,
