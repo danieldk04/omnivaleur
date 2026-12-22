@@ -3,7 +3,7 @@ Leest voice/<naam>.wav, specs/<naam>.json (sfx-lijst en woorden), schrijft out/<
 import json, os, sys, wave, numpy as np
 from scipy.ndimage import uniform_filter1d
 SR = 44100; n = sys.argv[1]
-SH = os.path.expanduser('~/shorts-3d'); J = json.load(open(f'{SH}/src/videos/reseller/specs/{n}.json')); spec, words = J['spec'], J['words']
+SH = os.path.expanduser('~/shorts-3d'); _sp = f'{SH}/src/videos/reseller/specs/{n}.json'; _sp = _sp if os.path.exists(_sp) else f'{SH}/src/videos/stick/specs/{n}.json'; J = json.load(open(_sp)); spec, words = J['spec'], J['words']
 import subprocess
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{SH}/reseller-short/voice/{n}.wav', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
 voice = np.frombuffer(raw, dtype=np.float32).copy(); N = int(spec['total'] / 30 * SR); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]

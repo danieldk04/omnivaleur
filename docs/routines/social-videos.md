@@ -69,6 +69,25 @@ slot dat terugslaat). Blijf dus niet bij één vorm of één animatiestijl.
 - **Drive:** de koppeling neemt hoogstens 7 MB per bestand, dus de mp4's kunnen daar niet door Claude in. Maak de weekmap aan
   (`Social media video's Claude/Week WW`) en zet in het rapport een actiepunt dat Daniel de map `~/Downloads/omnivaleur-week-WW/` erin zet.
 
+### B3. Nieuwe stijl: 2D-stickfiguren, gekopieerd van wat viraal gaat (Daniel, 22-12-2026: "je mag best kopiëren")
+Onderzoek op Instagram (zie `docs/social-video-trends-onderzoek.md`, 22-12 later): de grootste storytime-animaties zijn 2D (stickfiguren, platte
+tekeningen) en winnen met **vorm en premisse**, niet met 3D. Daarom een tweede motor: `scripts/video/stick2d/` (`Stick.tsx` in Remotion,
+`stick_specs.py` voor de shotlijsten, compositie `S-<naam>`; tekst, stem en geluid via dezelfde `scripts.json`, `mkvoice3.py` en `audio3d.py`).
+Renderen duurt ongeveer 30 s per video (3D: 8 minuten): `COMPPREFIX=S bash scripts/video/reseller3d/render_all.sh <naam>`.
+Te kopiëren vormen (vorm, nooit woorden of verhaal van een ander), elke week minstens twee uit deze lijst:
+1. **REGELS-serie** ("Night 1 of 7. Rule 2: never answer a buyer after 3 AM"; oddhourtales 216K likes): dagnummer, regel, cliffhanger; maak er een reeks van.
+2. **Dilemma** ("What would you do?" / "SELL or TELL?"; Stick Motion 196K likes en 6K reacties): vraag als laatste beeld, CTA reageren; meet reacties.
+3. **Why X keep Y** (Ricks Clips 377K likes): nieuwsgierigheidsvraag, uitleg, product pas in de laatste regel.
+4. **Wat-als-premisse** in zin 1 ("A year in a coma, $10,000 in the bank..."; Stickfall 134K) en **getal-in-de-hook** ("He offered $85, then showed up with $40").
+5. **Reactie-woord als CTA** ("comment hoodie for access", supply.mp4 28K likes): alleen als Daniel het vervolg kan sturen.
+6. **Aflevering-reeks** ("Ep. 32 | Clearance Moves", Strange Shifts) en **Day 1 / This was Kevin**-voortgang.
+Concurrenten die al in de niche zitten (kijk elke run wat zij nieuw doen): SaleLinx ("Sold the same hoodie twice. Again."), Dayscent, Strange Shifts, Niko.
+Nieuwe poppetjes, decors en gebaren bouw je in `Stick.tsx`; je mag ook een derde motor bouwen als een vorm dat vraagt. Gebruik alle skills die helpen
+(`hook-master`, `viral-scout`, `visual-match`, `cartoon-3d-short`) en laat de hooks langs `four-failures-check` lopen voor je rendert.
+
+
+**TikTok in Chrome (Daniel, 22-12-2026: ja, elke run).** Naast Instagram bekijk je elke run TikTok in Daniels Chrome (`mcp__claude-in-chrome__*`, hij is ingelogd en geeft toestemming): zoek "reseller animation", "storytime animation", "vinted" en bekijk per zoekterm de bovenste 10 video's (volgers, likes, reacties, vorm, hook, lengte). Komt er een CAPTCHA, los die niet op: noteer het en ga door met Instagram. Leg de patronen vast in `docs/social-video-trends-onderzoek.md`, sluit je tabblad daarna en log nooit uit.
+
 ### C. Realistisch maken (nu niet in gebruik, zie B)
 Clips: `cd ~/freefield && npm run -s app -- video-t2v --set "prompt=..." --set duration=4 --set enhance=false --set "aspect=9:16 (Portrait Widescreen)" --set seed=N --out ~/Downloads/omnivaleur-ugc/clips/<naam>`
 (Freefield op Modal; 30 dollar gratis per maand, hoogstens 20 clips per run). Sluit elke prompt af met: "Vertical amateur iPhone video,

@@ -21824,3 +21824,5 @@ Concept WhatsApp aan Toon:
 - Herkomst wordt vanaf nu gemeten: eigen cookie `ov_bron` bij het eerste bezoek, bij aanmelden in user_metadata `herkomst` (`backend/services/herkomst.py`). Privacypagina aangevuld.
 - Elke groeiwijziging leggen we vast in `backend/content/experimenten.json`; concurrenten en succesverhalen via skill `marktradar` (maandag).
 - Daniel wil vooral groei: wat zegt de literatuur, wat werkt bij anderen, wat doen concurrenten.
+
+**22-12 (social EN, 2D-stijl, Daniel: "onderzoek wat werkt, kopieer de stijl"):** Instagram bekeken in Daniels Chrome (ingelogd). Nieuwe motor `scripts/video/stick2d/` (2D-stickfiguren, 30 s renderen) met drie video's naar virale vormen: `rules1` (REGELS-serie, 02-01), `dilemma` (SELL or TELL, 03-01), `whydouble` (WHY-uitleg, 04-01). Onderzoek en patronen in `docs/social-video-trends-onderzoek.md`, regels in routine B3. Alle drie Omnivaleur-accounts, 15:00 UTC.
