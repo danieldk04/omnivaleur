@@ -91,6 +91,8 @@ Onderzoek en bronnen: `docs/onderzoek-concurrentleads-20-12-2026.md`.
 
 **Uitvoering:** Claude in Chrome in Daniels ingelogde browser (zoals boven), niet via API of scripts: Reddit blokkeert scripts en wil een contract voor de API. Zoek via de zoekbalk van de site en Google Alerts-mails (`site:reddit.com "alternative to" vinted` met laatste 24 uur). Log elke reactie in `data/social/gedaan.jsonl` met veld `soort: alternatief`, en tel na 72 uur: reacties, upvotes, aanmeldingen. Na 4 weken (18-01-2027) het resultaat in het rapport zetten en met Daniel beslissen of het blijft.
 
+**Bijgewerkt 22-12-2026:** treffers uit Google Alerts lopen via de wachtrij en `docs/routines/gesprekken.md`; dat bestand gaat voor bij verschil (Reddit, X, Hacker News en Bluesky: alleen lezen).
+
 ## Uitvoering
 1. Lees `data/social/gedaan.jsonl` (bestaat het niet: maak het, het bestand blijft buiten git). Elke regel: datum, platform,
    url van de post, auteur, onze tekst. Reageer nooit twee keer op dezelfde post.

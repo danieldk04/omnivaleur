@@ -27,17 +27,8 @@ Stappen:
 
 7b. Marktradar voor het groeischerm (sinds 22-12-2026): volg de skill `.claude/skills/marktradar/SKILL.md`.
 
-8. Leadsignalen (sinds 21-12-2026): draai `python3 scripts/lead_signalen.py`. Bronnen: Serper (± €0,02) en de Google Alerts-RSS
-   in `~/.omnivaleur/google-alerts-feeds.txt` (regels `lead|URL` of `info|URL`; 7 alerts op het account Omnivaleur). Tools staan
-   in `scripts/lead_concurrenten.json`: `eu` (Europees of met Vinted/Marktplaats/Kleinanzeigen/Wallapop) geeft LEADS, `us`
-   (Amerikaans, geen directe concurrent) geeft alleen INFORMATIE. Het script meldt zelf één bericht aan Daniel (Telegram,
-   urgentie `vandaag`, via `escaleren.py melden`) met de aantallen. Daarna jij:
-   - **Leads** (`data/social/lead-signalen.md`, deel LEADS): per echte vraag of klacht van iemand uit NL/BE/Europa de lead-regel
-     in `facebook-reageren.md` (log `soort: alternatief`, concept voor Daniel in `laatste-rapport.txt`). Melding aan Daniel:
-     `escaleren.py melden --bron lead-signalen --sleutel lead-<url-hash> --urgentie vandaag --tekst "Lead: <vraag in een zin>, <url>" --vraag "Concept staat klaar, plaatsen?"`, hooguit 3 per week. Nooit DM of mail.
-   - **Informatie** (deel INFORMATIE, ook `data/concurrenten/inzichten.md`): haal er concrete wensen en klachten uit ("tool X mist
-     functie Y") en kijk of Omnivaleur dat al kan. Kan het: zet het als argument in de vs-pagina of social. Kan het niet: zoek in
-     de Te-bouwen-lijst (`scripts/te_bouwen.py lijst`), teller omhoog of nieuwe regel met status Overwegen en de bron in de opmerking.
-     Vat de week samen in `docs/concurrent-inzichten.md` (nieuwste bovenaan, 5 regels) en push.
-   - Kom je op het web een concurrent tegen die niet in `scripts/lead_concurrenten.json` staat: voeg hem toe (eu of us) en een
-     alert-feed als hij actief is. Meld in je rapport het aantal leads, het aantal NL/BE, en welke Te-bouwen-regels veranderden.
+8. Google Alerts: de treffers zelf werkt de sociale ronde dagelijks af (`docs/routines/gesprekken.md`, sinds 22-12-2026). Hier
+   alleen de week: draai `python3 scripts/lead_signalen.py stand --dagen 7`, zet de week in hooguit 5 regels bovenaan
+   `docs/concurrent-inzichten.md` (aantallen, terugkerende klachten, wat naar de Te-bouwen-lijst ging) en push. Staan er punten
+   langer dan 3 dagen open, dan draait de sociale ronde niet goed: zoek de oorzaak. Geen melding aan Daniel over leads.
+   Nieuwe concurrent gevonden: in `scripts/lead_concurrenten.json` (eu of us), met een alert als hij actief is.

@@ -69,15 +69,12 @@ Vinted/Marktplaats-tool vraagt, of klaagt over FLUF, Crosslee, Vendoo, Redrip of
 uit het blok ALTERNATIEF-VRAGEN in `social-reageren.md`, NL/BE eerst), dan:
 1. Log een regel in `data/social/gedaan.jsonl` met `soort: alternatief`, platform facebook, groep, posturl, auteur en een
    halve zin wat hij vroeg. Ook als je niet reageert.
-2. Reageer NIET zelf met de disclosure-zin: Facebook blijft concept-voor-Daniel. Schrijf het concept (echt antwoord eerst,
-   daarna "full disclosure, ik bouw zelf Omnivaleur") in `data/social/laatste-rapport.txt` onder kop "Lead-concepten".
+2. Reageer zelf volgens `docs/routines/gesprekken.md` (Daniel 22-12-2026: volledig autonoom, geen concepten meer): hooguit
+   1 leadreactie per dag, alleen in een bruikbare groep waarvan de regels het toestaan, met de zin over eigen belang.
 3. Nooit DM of vriendschapsverzoek (Telecommunicatiewet 11.7). Meet op 18-01-2027: aantal leads per week; onder 3 per week
    betekent dat betaalde Facebook-scrapers niet de moeite zijn (`docs/onderzoek-leadbronnen-21-12-2026.md`).
 
-Bronnen voor leads buiten de groepsbezoeken: `data/social/lead-signalen.md` (Serper plus optioneel Google Alerts-RSS, elke
-maandag ververst door `scripts/lead_signalen.py`). Google Alerts: Daniel maakt eenmalig alerts aan (bijv. "crosslee
-alternatief", "fluf vinted", "tool vinted marktplaats"), kiest bezorgen als RSS-feed en zet de feed-URL's, één per regel,
-in `~/.omnivaleur/google-alerts-feeds.txt`. Zonder dat bestand draait alleen Serper.
+Leads buiten de groepsbezoeken komen uit de wachtrij van `scripts/lead_signalen.py` (Google Alerts), zie `gesprekken.md`.
 
 ## Risico dat Daniel kent
 Facebook kan een account tijdelijk beperken of blokkeren voor automatisch gedrag, en het gaat om Daniels eigen profiel

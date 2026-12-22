@@ -21863,6 +21863,14 @@ Concept WhatsApp aan Toon:
 - Facturen van voor 01-01 blijven 19,99.
 - Open: NIEUWE_PLANNEN_AAN in Railway op 01-01-2027; mail aan de Plus-klant die na 20-11 begon (concept klaar, noemt 1 februari, dan moet de grens van 15-01 voor die klant ook naar 1 februari).
 
+## 22-12-2026: Google Alerts volledig autonoom (Claude, opdracht Daniel)
+- Daniel: "Ik wil daar eigenlijk zelf niet meer bezig zijn", dus forums, gesprekken en concurrenten zonder concepten of vragen aan hem. Dit vervangt voor leads de afspraak van 21-12 (Facebook-lead = concept voor Daniel).
+- Stand vooraf: 7 alerts, maar alleen op maandag gelezen en het bestand werd elke keer overschreven. De FLUF-alert stond op Nederlands en "beste resultaten". Klachten over Selleraider, Listelf en Flyp vielen door het filter weg.
+- Nu: 12 RSS-alerts, wachtrij zonder dubbelen of verlies, afgewerkt in elke sociale ronde (`docs/routines/gesprekken.md`). `scripts/lead_signalen.py` meldt niets meer via Telegram; Serper is optioneel (tegoed is op, hoeft niet bijgevuld).
+- Waar we reageren: Indie Hackers (met AI-vinkje), Facebookgroepen die het toestaan (1 leadreactie per dag) en Instagram zonder pitch. Alleen lezen: Reddit (account geblokkeerd), Hacker News (regels verbieden AI-tekst), Bluesky (bots alleen na een tag), X (Daniel zelf), en forums zonder account.
+- Threads kan via Schedchie officieel doorzocht en beantwoord worden, maar alleen op het Ultra-plan. Niet aangeschaft.
+- Beoordelen op 18-01-2027, samen met de alternatief-reacties.
+
 ## 22-12-2026: klachtenronde (Claude, opdracht Daniel)
 - Daniel wil constant nieuwe klanten zoeken op basis van klachten over concurrenten, op de betrouwbaarste kanalen en in zijn stijl. Gebouwd als dagelijkse ronde; Daniel plaatst de antwoorden zelf.
 - Alleen Europa: VK en VS bedient Omnivaleur niet, die zijn hooguit een productles.
