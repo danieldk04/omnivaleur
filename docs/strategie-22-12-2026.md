@@ -47,5 +47,15 @@ Kapot gevonden: `activatie_trechter.py` en `klantonderzoek.py` lopen vast op een
 - Instagram, met de hand bekeken: fluf.connect heeft 615 volgers, drie bekeken posts met of over FLUF hadden 0 reacties;
   ruit.es heeft 1.433 volgers, een bekeken post had 1 vraag en geen klacht. Er valt daar dus bijna niets te halen.
 - Koude DM's aan klagers: niet doen. Telecommunicatiewet 11.7, en Daniels Instagram was in augustus 2026 al geblokkeerd.
-- Voorstel, nog niet gebouwd: wekelijkse klachtenronde (YouTube in zes talen, Trustpilot lezen) met twee uitkomsten:
+- Gebouwd op 22-12, dagelijks in plaats van wekelijks (zie hieronder). Eerste voorstel was: wekelijkse klachtenronde (YouTube in zes talen, Trustpilot lezen) met twee uitkomsten:
   klachten naar docs/concurrent-inzichten.md en de te-bouwen-lijst, en openbare vragen als conceptantwoord voor Daniel.
+
+## Klachtenronde gebouwd (22-12, akkoord Daniel)
+- `scripts/klachtenradar.py`, `docs/routines/klachtenronde.md`, taak `omnivaleur-klachtenronde` (dagelijks 15:15). Daniel plaatst zelf.
+- Eerste ronde: 740 YouTube-reacties, 7 Bluesky-posts en 5 slechte App Store-reviews gelezen, daaruit 0 bruikbare Europese leads. Zoeken op Facebook
+  op "vinted geblokkeerd" gaf meteen verse NL/BE-posts, daaruit 2 goede leads. Een geblokkeerd Vinted-account is hier dus een betere
+  ingang dan een klacht over een tool.
+- Overstapaanbod (advertenties overzetten): Daniel vindt het weinig zinvol, niet opnieuw voorstellen.
+- VK en VS: geen leads, wel productlessen.
+- Kans: Crosslist neemt sinds najaar 2026 geen nieuwe Vinted-gebruikers meer aan (docs.crosslist.com, Vinted-faq).
+- Productles uit de reacties: na verkoop niet overal weggehaald, dubbele advertenties, en de wens dat de computer niet aan hoeft te staan.

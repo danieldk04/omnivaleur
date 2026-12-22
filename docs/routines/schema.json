@@ -104,6 +104,11 @@
       "max_minuten": 90
     },
     {
+      "id": "omnivaleur-klachtenronde",
+      "cron": "15 15 * * *",
+      "max_minuten": 60
+    },
+    {
       "id": "omnivaleur-social-dagbericht",
       "cron": "0 9 * * *",
       "max_minuten": 45
