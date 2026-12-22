@@ -1,0 +1,89 @@
+[
+  {
+    "id": "mail-opening",
+    "soort": "Koude mail",
+    "titel": "Opening van mail 1",
+    "vraag": "Wat opent beter: tijd besparen of meer kopers?",
+    "a": {
+      "naam": "A: tijd besparen",
+      "wat": "Alles in één keer op alle marktplaatsen in plaats van overtikken.",
+      "mails": [
+        {
+          "n": 1,
+          "onderwerp": "Vraagje over je Marktplaats-aanbod",
+          "tekst": "[aanhef],\n[openingszin]\nEven kort: ik heb Omnivaleur gebouwd, waarmee je alles in een keer op alle marketplaces zet in plaats van het handmatig over te tikken. Zelf verkoop ik ook tweedehands, 700+ reviews met Revaleur, dus ik weet precies hoeveel tijd dat kost. Inmiddels gebruiken 64 andere resellers het.\nDe eerste 7 dagen zijn gratis, en als het je geen tijd bespaart stop je gewoon weer.\nZal ik je een filmpje van een minuutje sturen? Dan zie je zo of het wat voor je is."
+        },
+        {
+          "n": 2,
+          "onderwerp": "Re: vraagje over je Marktplaats-aanbod",
+          "tekst": "[aanhef],\nNog even over mijn mailtje van vorige week, geen idee of het bij je langs is gekomen.\nWaar ik eigenlijk benieuwd naar ben: hoeveel tijd ben je per week kwijt aan het overzetten van je spullen naar andere platforms? Bij de meeste verkopers die ik spreek is dat een avond of twee.\nAls je wil stuur ik dat filmpje van een minuut, dan zie je zelf of het wat scheelt. Geen verplichtingen, gewoon even kijken."
+        }
+      ]
+    },
+    "b": {
+      "naam": "B: meer kopers",
+      "wat": "Nu alleen op Marktplaats; ook op Vinted en eBay is een grotere groep kopers.",
+      "mails": [
+        {
+          "n": 1,
+          "onderwerp": "je advertenties ook op Vinted en eBay?",
+          "tekst": "[aanhef],\n[openingszin]\nAlles staat nu alleen op Marktplaats. Diezelfde advertenties ook op Vinted, eBay en 2dehands zetten betekent een veel grotere groep kopers, en spullen die er sneller weg zijn. Daar heb ik Omnivaleur voor gebouwd: je zet een artikel klaar en het staat in een keer overal, in plaats van het overal apart over te tikken.\nZelf verkoop ik ook tweedehands, 700+ reviews met Revaleur. Inmiddels gebruiken 64 andere resellers het.\nDe eerste 7 dagen zijn gratis, en als het je niks oplevert stop je gewoon weer.\nZal ik je een filmpje van een minuutje sturen? Dan zie je zo of het wat voor je is."
+        },
+        {
+          "n": 2,
+          "onderwerp": "Re: je advertenties ook op Vinted en eBay?",
+          "tekst": "[aanhef],\nNog even over mijn mailtje van vorige week, geen idee of het is aangekomen.\nWaar ik benieuwd naar ben: staat je aanbod al ergens anders dan op Marktplaats? De meeste verkopers die ik spreek zitten op een platform terwijl hun spullen op Vinted of eBay net zo goed weg zouden gaan, vaak sneller.\nAls je wil stuur ik dat filmpje van een minuut, dan zie je zelf of het wat oplevert. Geen verplichtingen, gewoon even kijken."
+        }
+      ]
+    }
+  },
+  {
+    "id": "mail-vorm",
+    "soort": "Koude mail",
+    "titel": "Je of jullie",
+    "vraag": "Bedrijven die 'jullie' zouden krijgen: antwoorden ze vaker op 'je'?",
+    "a": {
+      "naam": "A: je",
+      "wat": "Dezelfde mail in de je-vorm, bijvoorbeeld: ‘Zal ik je een filmpje van een minuutje sturen?’"
+    },
+    "b": {
+      "naam": "B: jullie",
+      "wat": "Dezelfde mail in de jullie-vorm, bijvoorbeeld: ‘Zal ik jullie een filmpje van een minuutje sturen?’"
+    }
+  },
+  {
+    "id": "social-vorm-nl",
+    "soort": "Social",
+    "titel": "Korte Nederlandse video tegen lange 3D in het Engels",
+    "vraag": "Welke vorm haalt weergaven?",
+    "status": "vermoeden",
+    "sinds": "2026-12-01",
+    "a": {
+      "naam": "A: NL, ±20 s",
+      "wat": "Kort, met een ontstaansverhaal als haak.",
+      "cijfer": "1.432 weergaven (beste)"
+    },
+    "b": {
+      "naam": "B: EN 3D, 30-41 s",
+      "wat": "Lange 3D-verhalen in het Engels.",
+      "cijfer": "bijna 0 per video"
+    },
+    "les": "Kort en Nederlands lijkt veel beter. Nog maar een paar video's, dus geen bewijs."
+  },
+  {
+    "id": "social-een-variabele",
+    "soort": "Social",
+    "titel": "Eén variabele per video (week 53)",
+    "vraag": "Werkt een andere vorm beter: commentator, lijst of mythe?",
+    "status": "loopt",
+    "sinds": "2026-12-22",
+    "a": {
+      "naam": "A: nieuwe vormen",
+      "wat": "Commentator, lijst en mythe, geplaatst 29-12 tot 01-01."
+    },
+    "b": {
+      "naam": "B: vaste blokstijl",
+      "wat": "De eerdere reeks met steeds dezelfde één-regel-vorm."
+    }
+  }
+]

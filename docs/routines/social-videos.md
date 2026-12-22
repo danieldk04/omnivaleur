@@ -216,3 +216,10 @@ Bestandsnamen `omnivaleur-weekWW-<nr>-<naam>.mp4` plus `.txt`. Plan daarna alle 
 Vier blokken uit CLAUDE.md, op één scherm: wat vorige week werkte (aanmeldingen voorop, met het backtest-oordeel: telt het model of is het ruis), wat dat voor deze week
 verandert (welke video is test of replicatie), zekerheid, en acties die alleen hij kan (plaatsen, Schedchie-sleutel, een beslissing).
 Staat er niets open: "Niets, klaar."
+
+## Testoverzicht bijhouden (verplicht, Daniel 22-12-2026)
+`backend/content/tests.json` staat zichtbaar op `/beheer/details#tests`. Lees vóór je een nieuwe test bedenkt
+alle velden `les` en herhaal geen beantwoorde vraag. Na de meting: zet bij elke social-test `status`
+(`loopt`, `vermoeden`, `bewezen`, `niet bewezen`), per kant `cijfer` en onderaan `les` in gewone taal, en voeg
+de nieuwe test toe (één variabele, kant `a` en `b` met `naam` en `wat`). Pas "bewezen" bij genoeg video's.
+Geen namen of adressen van klanten in dit bestand.

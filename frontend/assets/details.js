@@ -30,7 +30,86 @@ function week() {
   return weekBelofte;
 }
 
+// ── Tests en lessen ─────────────────────────────────────────────────────────
+// Elke test is een kaart met A en B. Klik op een kant om te zien wat daar anders is.
+const KAARTEN = {};
+function testKaart(id, t) {
+  KAARTEN[id] = t;
+  return `<div class="test" data-test="${veilig(id)}"><div class="kop"><div><b>${veilig(t.titel)}</b><br><span class="muted">${veilig(t.soort)}${t.sinds ? ' · sinds ' + veilig(t.sinds.split('-').reverse().join('-')) : ''} · ${veilig(t.vraag || '')}</span></div><span class="chip ${t.kleur || ''}">${veilig(t.status)}</span></div>
+    <div class="armen">${t.armen.map((a, i) => `<button type="button" class="arm ${a.wint ? 'wint' : ''}" data-arm="${i}" aria-expanded="false"><span>${veilig(a.naam)}</span><b>${veilig(a.cijfer || '—')}</b><small>${veilig(a.onder || '')}</small></button>`).join('')}</div>
+    <div class="verschil" hidden></div>${t.les ? `<p class="les">${veilig(t.les)}</p>` : ''}</div>`;
+}
+function mailTest(def, m) {
+  const armen = ['a', 'b'].map((k) => ({ ...def[k], wint: m && m.winnaar === k,
+    cijfer: m && m[k].reactie_pct !== null ? nl(m[k].reactie_pct, 1) + '% antwoord' : '—',
+    onder: m ? `${nl(m[k].reacties)} van ${nl(m[k].benaderd)} · ${nl(m[k].aangemeld)} aangemeld` : 'cijfers laden…' }));
+  const genoeg = m && m.a.benaderd >= 30 && m.b.benaderd >= 30;
+  return { titel: def.titel, soort: def.soort, vraag: def.vraag, sinds: m && m.sinds, armen,
+    status: !m ? 'laden' : m.winnaar ? 'winnaar: ' + m.winnaar.toUpperCase() : genoeg ? 'nog geen verschil' : 'te vroeg', kleur: m && m.winnaar ? 'goed' : '',
+    les: !m ? '' : m.winnaar ? `${m.winnaar.toUpperCase()} krijgt aantoonbaar meer antwoord. Volgende stap: de verliezer vervangen door een nieuwe variant.`
+      : m.nodig_per_groep ? `Nog niet zeker. Bij dit verschil zijn ongeveer ${nl(m.nodig_per_groep)} leads per kant nodig.` : 'Nog niet genoeg verschil om iets te zeggen.' };
+}
+// Alinea's die aan de andere kant niet voorkomen krijgen een markering.
+function verschilHtml(arm, ander) {
+  if (!arm.mails) return `<p>${veilig(arm.wat)}</p>`;
+  const stukken = (s) => String(s || '').split(/\n+/).filter(Boolean);
+  const merk = (s, anders) => anders ? `<mark>${veilig(s)}</mark>` : veilig(s);
+  return `<p>${veilig(arm.wat)}</p>` + arm.mails.map((m) => {
+    const o = (ander.mails || []).find((x) => x.n === m.n) || {}, oud = new Set(stukken(o.tekst));
+    return `<h3>Mail ${m.n}: ${merk(m.onderwerp, m.onderwerp !== o.onderwerp)}</h3><div class="brief">${stukken(m.tekst).map((s) => `<p>${merk(s, !oud.has(s))}</p>`).join('')}</div>`;
+  }).join('') + '<p class="muted">Gemarkeerd is wat aan de andere kant anders is. Dit is de versie uit de code; in de tab Mailteksten kan de tekst later aangepast zijn.</p>';
+}
+function seoTest(w) {
+  const dagen = Object.keys(w.metingen || {}).map(Number).sort((x, y) => y - x), m = dagen.length ? w.metingen[dagen[0]] : null;
+  const lijst = (s) => (s || []).map((x) => veilig(x.replace(/-/g, ' '))).join('<br>');
+  const titels = (w.paginas || []).map((p) => `<p><span class="muted">Oud:</span> ${veilig(p.oud)}<br><span class="muted">Nieuw:</span> <mark>${veilig(p.nieuw)}</mark></p>`).join('');
+  return { titel: `Google: ${w.soort} van ${w.slugs.length} pagina’s`, soort: 'SEO', vraag: w.reden, sinds: w.datum,
+    status: m ? m.oordeel : 'loopt', kleur: m && m.oordeel === 'werkt' ? 'goed' : m && m.oordeel === 'werkt averechts' ? 'slecht' : '',
+    les: m && m.kans !== undefined ? `Na ${dagen[0]} dagen: ${m.kans}% kans dat het helpt.` : w.volgende_meting ? 'Eerste meting vanaf ' + w.volgende_meting.split('-').reverse().join('-') + '.' : '',
+    armen: [{ naam: 'A: gewijzigd', cijfer: m && m.klikken_test ? `${m.klikken_test[0]} → ${m.klikken_test[1]} klikken` : w.slugs.length + ' pagina’s', html: titels + `<p>${lijst(w.slugs)}</p>` },
+      { naam: 'B: niet gewijzigd', cijfer: m && m.klikken_controle ? `${m.klikken_controle[0]} → ${m.klikken_controle[1]} klikken` : (w.controle || []).length + ((w.controle || []).length === 1 ? ' pagina' : ' pagina’s'), html: `<p>Geloot als vergelijking, bewust niets aan veranderd:</p><p>${lijst(w.controle)}</p>` }] };
+}
+function klikTest(e) {
+  const knop = e.target.closest('button.arm'); if (!knop) return;
+  const kaart = knop.closest('.test'), t = KAARTEN[kaart.dataset.test], i = +knop.dataset.arm, vak = kaart.querySelector('.verschil');
+  const open = knop.getAttribute('aria-expanded') === 'true';
+  kaart.querySelectorAll('button.arm').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  vak.hidden = open;
+  if (open) return;
+  knop.setAttribute('aria-expanded', 'true');
+  vak.innerHTML = t.armen[i].html || verschilHtml(t.armen[i], t.armen[1 - i] || {});
+}
+
 const SECTIES = {
+  async tests(doel) {
+    const d = await vraag('/api/beheer/tests');
+    const mailDefs = d.tests.filter((t) => t.id.startsWith('mail-'));
+    doel.innerHTML = '<h3>Koude mail</h3><div id="t-mail"></div><h3>Social en overig</h3><div id="t-rest"></div><h3>Website en Google</h3><div id="t-seo"></div><h3>Voor en na</h3><div id="t-voorna"></div><h3>Wat we geleerd hebben</h3><div id="t-lessen"></div>';
+    doel.onclick = klikTest;
+    const lessen = d.tests.filter((t) => t.les).map((t) => [t.les, t.status || '', t.soort]);
+    const toonLessen = () => { el('t-lessen').innerHTML = lessen.map(([les, sterkte, soort]) => `<div class="item"><div class="kop"><span>${veilig(les)}</span><span class="chip">${veilig(soort)}${sterkte ? ' · ' + veilig(sterkte) : ''}</span></div></div>`).join('') || leeg('Nog geen lessen.'); };
+    const teken = (m) => { el('t-mail').innerHTML = mailDefs.map((def) => testKaart(def.id, mailTest(def, m && m.find((x) => x.id === def.id)))).join(''); };
+    teken(null); toonLessen();
+    el('t-rest').innerHTML = d.tests.filter((t) => !t.id.startsWith('mail-')).map((t) => testKaart(t.id, { ...t, armen: [t.a, t.b] })).join('');
+    for (const id of ['t-seo', 't-voorna']) el(id).innerHTML = leeg('Laden…');
+    // Elk blok vult zichzelf zodra het binnen is, zodat het trage mailblok niets ophoudt.
+    week().then((w) => {
+      const m = (w.onderzoek && w.onderzoek.mail && w.onderzoek.mail.tests) || [];
+      teken(m);
+      mailDefs.forEach((def) => { const x = m.find((y) => y.id === def.id); if (x && x.winnaar) lessen.unshift([`${def.titel}: ${def[x.winnaar].naam} wint.`, 'bewezen', 'Koude mail']); });
+      toonLessen();
+    }).catch((e) => { el('t-mail').innerHTML = leeg('Mailcijfers niet geladen: ' + e.message); });
+    vraag('/api/beheer/seo').then((s) => {
+      const proeven = s.wijzigingen.filter((w) => w.opzet === 'test' && w.datum);
+      el('t-seo').innerHTML = proeven.map((w) => testKaart('seo-' + w.id, seoTest(w))).join('') || leeg('Geen lopende proef.');
+      (s.lessen || []).filter((l) => l.gemeten).forEach((l) => lessen.push([`${l.soort}: ${l.doen}`, l.stand, 'SEO']));
+      toonLessen();
+    }).catch((e) => { el('t-seo').innerHTML = leeg('Niet geladen: ' + e.message); });
+    vraag('/api/beheer/groei-scherm').then((g) => {
+      el('t-voorna').innerHTML = (g.experimenten || []).map((x) => { const f = x.effect || {}; return `<div class="item"><div class="kop"><span><b>${veilig(x.titel)}</b><br><span class="muted">${veilig(x.metriek_naam)} · voor ${nl(f.voor, 1)} → na ${nl(f.na, 1)}</span></span><span class="chip ${f.status === 'beter' ? 'goed' : f.status === 'slechter' ? 'slecht' : ''}">${veilig(f.status || '')}</span></div></div>`; }).join('') || leeg('Nog niets vastgelegd.');
+    }).catch((e) => { el('t-voorna').innerHTML = leeg('Niet geladen: ' + e.message); });
+  },
+
   async creators(doel) {
     const d = await vraag('/api/referrals/admin/overzicht'), t = d.totaal, g = d.gebruikers || {};
     doel.innerHTML = tegels([[nl(t.klikken), 'kliks op creatorlinks'], [nl(t.aanmeldingen), 'aanmeldingen'], [nl(t.betalend), 'betalend'], ['€ ' + t.commissie_eur, 'commissie te betalen'], [t.cac_eur ? '€ ' + t.cac_eur : '—', 'kosten per betaler']])
@@ -185,7 +264,7 @@ async function open_(s) {
 }
 function start() {
   el('inlog').style.display = 'none'; el('scherm').hidden = false;
-  const h = location.hash.slice(1), doel = el(SECTIES[h] ? h : OUD[h] || 'creators');
+  const h = location.hash.slice(1), doel = el(SECTIES[h] ? h : OUD[h] || 'tests');
   document.querySelectorAll('details.sectie').forEach((s) => s.addEventListener('toggle', () => open_(s)));
   doel.open = true; open_(doel);
   if (h) doel.scrollIntoView();

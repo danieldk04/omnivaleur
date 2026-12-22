@@ -1609,6 +1609,14 @@ def _voor_jou(signalen: dict, escalaties: list, starter: dict, probleem: str) ->
     return lijst
 
 
+@router.get("/tests")
+def tests_overzicht(user=Depends(get_current_user_full)):
+    """De vaste beschrijving van elke test (wat is A, wat is B, wat leerden we)."""
+    _eigenaar(user)
+    from backend.services.groei_dashboard import lees
+    return {"tests": lees("tests.json", [])}
+
+
 @router.get("/seo")
 async def seo_kennis_scherm(vers: bool = False, user=Depends(get_current_user_full)):
     """Wat de SEO-proeven tot nu toe geleerd hebben (19-12-2026)."""

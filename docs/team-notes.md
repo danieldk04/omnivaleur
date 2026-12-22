@@ -21830,3 +21830,9 @@ Concept WhatsApp aan Toon:
 ## 22-12-2026: detailpagina in dezelfde stijl (Claude, cloudsessie, verzoek Daniel)
 - "Alle details" (`/beheer/details`) is nu `frontend/details.html`: zelfde stijl en eisen als het groeischerm, geen tabbladen, zes inklapbare blokken die pas laden bij openen. Gedeelde opmaak en inloggen in `frontend/assets/groei.css` en `groei.js`.
 - Het oude scherm staat ongelinkt op `/beheer/oud` als vangnet. Niet overgenomen: de bewegende kaart, de werkplaats (routines handelen die af), het inzichtenlog en de videopagina.
+
+## 22-12-2026: testoverzicht op /beheer/details#tests (Claude, cloudsessie, verzoek Daniel)
+- Daniel wil per A/B-test kunnen aanklikken wat het verschil is en doorlopend zien wat we testen en leren.
+- Vaste beschrijving en handmatige uitslagen: `backend/content/tests.json`. Koude mail en Google-proeven worden live berekend; de koude mail telt alleen gelote leads.
+- De getoonde mailteksten komen uit de code, niet uit de tab Mailteksten; past iemand die tab aan, werk dan ook tests.json bij.
+- Er wordt niets automatisch omgezet bij een winnaar: Daniel beslist.

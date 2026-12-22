@@ -899,8 +899,46 @@ def koude_mail_onderzoek(state: dict, reacties: list, pools: dict[str, list],
         "per_bron": [x for x in segment(lambda l, e: str((l or {}).get("bron") or "onbekend")
                                         .replace(" ronde 2", "").replace(" ronde 3", "").replace(" ronde 4", "")
                                         .replace(" ronde 5", "").replace(" 12-12", ""), 25)][:8],
+        "tests": mail_tests(state, lead, reageerde, warm, door_mail),
         "door_mail": sorted(door_mail),   # alleen intern gebruikt; bouw_week haalt dit uit het antwoord
     }
+
+
+def mail_tests(state: dict, lead: dict, reageerde: set, warm: set, door_mail: set) -> list[dict]:
+    """De lopende A/B-tests in de koude mail, met alleen leads waarbij echt geloot is:
+    anders telt wat vóór de test verstuurd is (of een winkel, altijd A) mee voor één kant."""
+    start: dict[str, float] = {}
+    for k, v in (state or {}).items():
+        t = [ts_van(m["op"]) for m in (v.get("verstuurd") or []) if isinstance(m, dict) and m.get("beurt") == "mail1" and m.get("op")]
+        if t:
+            start[k.lower()] = min(t)
+    stand = {k.lower(): v for k, v in (state or {}).items()}
+    b_sinds = min((t for e, t in start.items() if stand[e].get("variant") == "B"), default=None)
+
+    def arm(adressen):
+        n = len(adressen)
+        return {"benaderd": n, "reacties": len(adressen & reageerde), "warm": len(adressen & warm),
+                "aangemeld": len(adressen & door_mail),
+                "reactie_pct": round(100 * len(adressen & reageerde) / n, 1) if n else None}
+
+    def test(id_, a, b, sinds):
+        x, y = arm(a), arm(b)
+        toets = verschil_toets(x["reacties"], x["benaderd"], y["reacties"], y["benaderd"])
+        nodig = (nodig_per_groep(x["reacties"] / x["benaderd"], y["reacties"] / y["benaderd"])
+                 if x["benaderd"] and y["benaderd"] else None)
+        return {"id": id_, "a": x, "b": y, "nodig_per_groep": nodig,
+                "winnaar": ("a" if x["reactie_pct"] > y["reactie_pct"] else "b") if toets["betrouwbaar"] else None,
+                "sinds": datetime.fromtimestamp(sinds, timezone.utc).date().isoformat() if sinds else None}
+
+    geloot = {e for e, t in start.items() if b_sinds and t >= b_sinds
+              and (lead.get(e) or {}).get("platform") not in ("webshop", "winkel")}
+    vorm = {e for e in start if stand[e].get("vorm") and str((lead.get(e) or {}).get("je_jullie", "")).lower() == "jullie"}
+    return [
+        test("mail-opening", {e for e in geloot if stand[e].get("variant") == "A"},
+             {e for e in geloot if stand[e].get("variant") == "B"}, b_sinds),
+        test("mail-vorm", {e for e in vorm if stand[e]["vorm"] == "je"},
+             {e for e in vorm if stand[e]["vorm"] == "jullie"}, min((start[e] for e in vorm), default=None)),
+    ]
 
 
 def ideaal_profiel(klanten: list[dict]) -> dict | None:
