@@ -36,7 +36,7 @@ Onderwerp: account beperkt terwijl je niets fout deed. Geen introductie, geen me
 
 Check: lessenbank 6 (Vinted blokkeert soms ten onrechte, facebook-actueel). Geen eigen ervaring geclaimd.
 
-## 20-12-2026, cluster EIGEN GROEP (Engels) [KLAAR VOOR 20-12], EU Resellers: Vinted, eBay & Crosslisting Community
+## 20-12-2026, cluster EIGEN GROEP (Engels) [GEPLAATST 22-12], EU Resellers: Vinted, eBay & Crosslisting Community
 Onderwerp: vooringevulde velden. Geen introductie.
 
 > Check the fields a marketplace fills in for you. On Marktplaats the material on jewellery was already set to silver before anyone touched it, so gold pieces went online as silver.
