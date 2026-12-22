@@ -19,6 +19,7 @@ DRIE REGELS DIE HIER GELDEN
 """
 from __future__ import annotations
 
+import asyncio
 import difflib
 import logging
 import re
@@ -916,6 +917,18 @@ def _week_starten(weken: int) -> bool:
         _week["bezig"] = True
     threading.Thread(target=_week_bouwen, args=(weken,), daemon=True).start()
     return True
+
+
+async def week_dagelijks():
+    """Eén keer per dag rekenen, ook als niemand het scherm opent: anders ontbreken er weken
+    in de MRR-standen (upgrades en downgrades) en in het inzichtenlog. Alleen op de server."""
+    from backend.config import settings
+    if not settings.stripe_secret_key:
+        return
+    await asyncio.sleep(900)
+    while True:
+        _week_starten(12)
+        await asyncio.sleep(86400)
 
 
 @router.get("/week")

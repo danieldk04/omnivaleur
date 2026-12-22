@@ -46,8 +46,10 @@ async def lifespan(app: FastAPI):
     )
     start_scheduler()
     trimtaak = asyncio.create_task(trim_lus())
+    weektaak = asyncio.create_task(beheer.week_dagelijks())
     yield
     trimtaak.cancel()
+    weektaak.cancel()
     stop_scheduler()
 
 
