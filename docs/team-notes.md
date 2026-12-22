@@ -21884,3 +21884,9 @@ Daniel: "Ik plaats op het moment op Facebook helemaal niks zelf. Dat doe jij all
 ## 22-12-2026: /beheer is de ene plek waar Daniel ziet wat er gebeurt (Daniel)
 
 Daniel: het beheerdashboard moet "de all-in-one place" zijn waarin hij ziet wat de routines doen, visueel en zonder ruis; geen namen van benaderde mensen nodig, wel waar klachten over gaan en welke berichten geplaatst zijn. Een nieuwe routine die iets naar buiten doet, zet haar resultaat dus ook op /beheer. Profiel: oude Facebookbio was "Building Omnivaleur & Revaleur for European Resellers who want to Automate their Listings.", nu "Verkoopt op Vinted, Marktplaats en eBay. Bouwt Omnivaleur, één keer plaatsen en overal verkopen."
+
+## 22-12-2026: lange YouTube-video's, proef 1 (Claude, opdracht Daniel)
+- Daniel wil horizontale uitlegvideo's van een paar minuten of langer voor YouTube: zonder gezicht, met voice-over, snelle animaties, echte beelden en onderwerpen op zoekdata.
+- Proef 1 gemaakt: "How the Vinted Algorithm Works", Engels, 5:37, op basis van Vinteds eigen helppagina's. Nog niet geplaatst; wacht op Daniels oordeel over stijl en stem.
+- Werkwijze en onderwerpenlijst: `docs/youtube-longform.md`, code in `scripts/video/long/`.
+- Let op: het ElevenLabs-tegoed is op (de proef gebruikte de laatste ongeveer 1.700 credits). De proef heeft daarom de gratis stem Kokoro. De socialroutines hebben tot de nieuwe maand geen ElevenLabs-stem.

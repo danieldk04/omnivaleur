@@ -1,0 +1,41 @@
+# Lange YouTube-video's (horizontaal, sinds 22-12-2026)
+
+Opdracht Daniel: uitlegvideo's van een paar minuten of langer, 1920x1080, Engels, met voice-over en zonder gezicht. Echte beelden, veel beweging,
+geen AI-slop, onderwerpen op basis van zoekdata. Proef 1: `vinted-algorithm` (5:37). Nog niet geplaatst en nog niet door Daniel beoordeeld.
+
+## Stijl
+- De huisstijl van omnivaleur.com: kobalt, mint, inkt, papier, letter Clash Grotesk. Geen poppetjes en geen gegenereerde beelden. Een spijkerjas is de hoofdpersoon van begin tot eind.
+- Elke scène is een pure functie van de tijd. Beelden starten op het gesproken woord: `at('alinea', 'woord')`. Een andere stem of tekst vraagt dus geen handwerk aan de timing.
+- Elke bewering heeft een bron, of de video zegt dat het onze lezing is. Voorbeeldbedragen heten "example amounts", het dashboard "demo account".
+- Omnivaleur komt pas laat en kort (hier vanaf 4:43, ongeveer 13 seconden).
+
+## Maken (werkmap `~/shorts-3d`, code in `scripts/video/long/`)
+1. Script in `<naam>.json`: `lines` (alinea-id en tekst; een nieuw voorvoegsel is een nieuw hoofdstuk), `geluid`, `youtube`.
+2. `~/claude-animation-skills/kit/.venv/bin/python voice.py <naam>` (Kokoro, gratis) of `... <naam> elevenlabs` (ongeveer 5.400 credits per video van 5,5 minuut).
+   Het script print waar de spraakherkenning iets anders hoorde dan de tekst.
+3. `cap_ui.mjs` neemt de bewegende dashboard-demo op. Draai het in een map met `demo-dashboard.html`, `dash-sale.html` en `assets/`.
+4. Scènes: `remotion/a.tsx`, `b.tsx`, `c.tsx`, bouwstenen in `kit.tsx`. Werkkopie: `~/shorts-3d/src/videos/long/`.
+5. `node scripts/long.mjs bundle`, dan `stills <map> 0.333 t1,t2,...`. Bekijk minstens elke 3,5 seconde een beeld. Bij proef 1 vond dat zo'n twintig fouten (lege stukken, afgesneden tekst).
+   Eerst `cp -R public/long public-long/long`: de bundel gebruikt `public-long`.
+6. `audio.py <naam>`, `node scripts/long.mjs video out/long/<naam>.silent.mp4`, daarna samenvoegen met ffmpeg. `teksten.py <naam>` maakt ondertitels, beschrijving en hoofdstukken.
+
+## Valkuilen
+- Vinted toont een botcontrole aan een geautomatiseerde browser. Niet omzeilen: maak een eigen citaatkaart met de bron erbij.
+- Het ElevenLabs-tegoed (45.633 per maand) raakte op 22-12 leeg tijdens deze proef. De socialroutines gebruiken hetzelfde tegoed.
+- Ik kan de stem en de muziek niet beluisteren, alleen meten.
+
+## Onderwerpen, op vraag (YouTube Data API en Search Console, 22-12-2026)
+Vergelijk weergaven met abonnees: een klein kanaal met veel weergaven betekent dat het onderwerp trekt.
+
+| Volgorde | Onderwerp | Bewijs |
+|---|---|---|
+| 1 (proef) | How the Vinted algorithm works | 39.659 weergaven bij 4.100 abonnees, in 11 weken |
+| 2 | If I started on Vinted in 2027 | 109.089 weergaven bij 6.010 abonnees |
+| 3 | Selling tips I wish I knew sooner | 99.788 weergaven bij 3.860 abonnees, in 2 maanden |
+| 4 | How to make a bundle on Vinted | 13.273 vertoningen van ons artikel in Google, positie 9 |
+| 5 | Marktplaats in English | 6.794 vertoningen op "marktplaats english", positie 6 |
+| 6 | Is crosslisting worth it (eerlijk, met rekensom) | 68.185 weergaven op "Exposing the Truth About Cross-Listing Tools" (161.000 abonnees) |
+| 7 | How to price second-hand clothes | ons artikel: 1.601 vertoningen, positie 6 |
+| 8 | Omnivaleur-handleidingen (starten, eerste artikel, verkoop) | weinig zoekvraag; bedoeld voor klanten en de proefperiode |
+
+Nederlands: op "marktplaats verkopen tips" haalde maar een lange video veel weergaven (177.696), de rest bleef laag.

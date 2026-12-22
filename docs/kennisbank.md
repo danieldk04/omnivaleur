@@ -17,6 +17,42 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## project-youtube-longform
+
+*22-12-2026 — Lange horizontale YouTube-uitlegvideo's (sinds 22-12-2026); recept, stijl en wat nog op Daniels oordeel wacht*
+
+Daniel vroeg op 22-12-2026 om lange horizontale uitlegvideo's voor YouTube: zonder gezicht, met voice-over, snel, geen AI-slop, onderwerpen op zoekdata, ook Omnivaleur-tutorials. Proef 1 (Vinted-algoritme, Engels, 5:37) is gemaakt; zijn oordeel over stijl en stem volgt nog.
+
+**Why:** hij wil naast de korte social video's ook vindbare uitleg op YouTube.
+**How to apply:** volg `docs/youtube-longform.md`. Stuur tijdens lang werk uit jezelf een tussenstand en een kort fragment, zodat hij kan ingrijpen (zijn verzoek van 22-12). ElevenLabs-tegoed eerst nagaan: het is gedeeld met de socialroutines. Zie "reference-elevenlabs-sleutel" en "social-videos-animatie".
+
+---
+
+## feedback-facebook-volledig-autonoom
+
+*22-12-2026 — Daniel plaatst zelf niets op Facebook; reacties, groepsposts en YouTube-antwoorden plaats ik zelf, zonder concepten voor hem*
+
+Besluit 22-12-2026: Facebook en YouTube volledig zelf beheren. Geen concepten of plak-actiepunten meer, ook niet voor leads of dagposts. Facebook mag vaker dan 1 keer per dag.
+
+**Why:** hij doet er zelf niets mee; conceptberichten bleven liggen en leverden niets op.
+
+**How to apply:** plaatsen loopt via de sociale ronde (LaunchAgent), plafonds staan in docs/routines/klachtenronde.md. Alleen naar Daniel: waarschuwing of verlopen login, of iemand die een privégesprek wil. Zie "feedback-zelf-mailen-overtuigend".
+
+---
+
+## feedback-bewijs-en-beeld
+
+*19-12-2026 — "Daniel 19-12: wijzigingen alleen met aantoonbaar bewijs uit echte data (dan mag het zonder vragen); beheerschermen visueel met beeld en animatie, weinig tekst"*
+
+Voor SEO-wijzigingen: eerst aantoonbaar bewijs uit echte data, dan mag doorvoeren zonder te vragen; zonder bewijs niet wijzigen.
+Voor schermen in /beheer: overzichtelijk, weinig ruis, beelden en animaties boven tekst.
+
+**Why:** hij wil datagedreven ondernemen en in een oogopslag zien wat er geleerd is ("beelden zeggen altijd meer dan meer tekst").
+
+**How to apply:** noteer bij elke wijziging reden en cijfers (backend/content/seo_logboek.json); bouw beheerblokken als diagram, balk of meter en controleer ze in de browser.
+
+---
+
 ## mp-verlopen-blijft-actief
 
 *17-12-2026 — Verlopen Marktplaats-advertenties blijven bij ons op active staan; nacontrole 'weg' dan per pagina nakijken*
@@ -59,6 +95,21 @@ Realistische social video's met gegenereerde beelden en gegenereerde voice-over 
 **Why:** Daniel, 17-12-2026: "Het moet er gewoon altijd zoveel mogelijk menselijk lijken" en "optimaliseert voor optimale comedie".
 
 **How to apply:** Alleen animaties met een zichtbare grap tot er echt gefilmd materiaal is. Zie docs/routines/social-videos.md, deel B. Vervangt de mix uit "social-video-variatie" op dit punt.
+
+Later op 17-12: ook de dialoog-animaties (lamp, trui) "slaan nergens op". Wat hij wel zoekt: verteller in de je-vorm, escalatie over één avond, licht grof, alles zichtbaar, app in het verhaal, slot dat terugslaat. Voorbeeld: `scripts/video/poly3d/videos7.py`.
+Geen achtergrondmuziek in deze video's (17-12). Verteller in één take (`eentake` in build.py); beste premade stemmen Callum en Brian (sleutel kan geen bibliotheekstemmen lezen).
+
+---
+
+## feedback-eerst-hele-mailbox
+
+*17-12-2026 — Voor elke opvolgmail eerst alle contactmomenten uit de hele mailbox halen; concepten op basis van een paar berichten waren fout*
+
+Voor een opvolging naar een lead: eerst de hele mailbox (alle mappen) doorzoeken op adres, domein, bedrijfsnaam, persoonsnaam en telefoonnummer, plus de agenda. Pas concept of verzending als de geschiedenis compleet is (Daniel, 17-12-2026).
+
+**Why:** bij 9 concepten op basis van een beperkte zoekactie waren er meerdere fout of ongewenst: antwoorden kwamen van een ander adres (gmail, planet.nl), iemand had al nee gezegd, een ander had al herinneringen gehad.
+
+**How to apply:** lees per persoon de volledige draad, respecteer "nee" en "wij komen terug", controleer of beloofde functies echt in het dashboard zitten, en verstuur niets waarvan de geschiedenis gaten heeft (periode via Resend staat niet in Zoho). Zie "concept-altijd-in-chat".
 
 ---
 
