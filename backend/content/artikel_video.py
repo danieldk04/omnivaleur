@@ -1,0 +1,65 @@
+"""Uitlegvideo's van ons YouTube-kanaal bij de artikelen waar ze over gaan (Daniel, 22-12-2026).
+
+Per artikel de video's op volgorde van voorkeur; getoond wordt de eerste die al openbaar is.
+Zo verschijnt een ingeplande video vanzelf en ziet niemand "video niet beschikbaar".
+Nieuwe video: zet hem in VIDEOS en koppel hem hieronder aan de artikelen die hetzelfde uitleggen.
+"""
+from datetime import datetime, timezone
+
+SITE_URL = "https://omnivaleur.com"
+
+VIDEOS = {
+    "algoritme": {
+        "id": "Ve_EFmNLO7Y",
+        "titel": "How the Vinted Algorithm Works (From Vinted's Own Help Page)",
+        "beschrijving": "Vinted's help centre names fifteen parameters that decide which listings buyers see. "
+                        "This video goes through the ones that matter most, with one real jacket as the example.",
+        "beeld": "/assets/blog/video/vinted-algorithm.jpg",
+        "openbaar": datetime(2026, 12, 22, 18, 40, tzinfo=timezone.utc),
+        "duur": "PT7M8S",
+        "minuten": 7,
+    },
+    "weergaven": {
+        "id": "xrKj73uzkYM",
+        "titel": "How to Get More Views on Vinted: 6 Checks for Every Listing",
+        "beschrijving": "Six checks for any Vinted listing that hardly gets seen: the five fields, title and "
+                        "description, measurements, photos, hidden listings and price.",
+        "beeld": "/assets/blog/video/how-to-get-more-views-on-vinted.jpg",
+        # Ingepland in YouTube Studio op zo 27-12-2026 18:00 (Nederlandse tijd).
+        "openbaar": datetime(2026, 12, 27, 17, 0, tzinfo=timezone.utc),
+        "duur": "PT7M8S",
+        "minuten": 7,
+    },
+}
+
+# (taal, slug zoals in het adres) -> video's op volgorde van voorkeur
+ARTIKELEN = {
+    ("en", "how-to-get-more-views-on-vinted"): ("weergaven", "algoritme"),
+    ("nl", "hoe-krijg-je-meer-weergaven-op-vinted"): ("weergaven", "algoritme"),
+    ("en", "how-to-photograph-clothes-for-vinted"): ("weergaven", "algoritme"),
+    ("nl", "kleding-fotograferen-voor-vinted"): ("weergaven", "algoritme"),
+    ("en", "best-time-to-post-on-vinted"): ("algoritme",),
+    ("nl", "beste-tijd-om-te-plaatsen-op-vinted"): ("algoritme",),
+}
+
+
+def artikel_video(language: str, slug: str, nu: datetime | None = None) -> dict | None:
+    nu = nu or datetime.now(timezone.utc)
+    for sleutel in ARTIKELEN.get((language, slug), ()):
+        video = VIDEOS[sleutel]
+        if video["openbaar"] <= nu:
+            return {
+                **video,
+                "json_ld": {
+                    "@context": "https://schema.org",
+                    "@type": "VideoObject",
+                    "name": video["titel"],
+                    "description": video["beschrijving"],
+                    "thumbnailUrl": f"{SITE_URL}{video['beeld']}",
+                    "uploadDate": video["openbaar"].isoformat(),
+                    "duration": video["duur"],
+                    "embedUrl": f"https://www.youtube.com/embed/{video['id']}",
+                    "inLanguage": "en",
+                },
+            }
+    return None

@@ -31,6 +31,7 @@
 <script type="application/ld+json">{{ software_json_ld | tojson }}</script>
 <script type="application/ld+json">{{ article_json_ld | tojson }}</script>
 <script type="application/ld+json">{{ breadcrumb_json_ld | tojson }}</script>
+{% if video %}<script type="application/ld+json">{{ video.json_ld | tojson }}</script>{% endif %}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ5BVD3GCH"></script>
 <script>
@@ -45,6 +46,14 @@
 .hero.landing .landing-stappen { margin-top: var(--space-lg); display: grid; gap: var(--space-xs); padding-left: 1.2em; list-style: decimal; }
 .hero.landing .landing-klein { margin-top: var(--space-sm); font-size: var(--text-small); max-width: 52ch; }
 @media (max-width: 1000px) { .hero.landing .hero-shot { max-width: 640px; } }
+</style>{% endif %}
+{% if video %}<style>
+.artikel-video { margin: var(--space-lg) 0; }
+.artikel-video .av-speler { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--color-paper-2); }
+.artikel-video img, .artikel-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; object-fit: cover; }
+.artikel-video .av-knop { position: absolute; right: 16px; bottom: 16px; width: 72px; height: 72px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 12px rgb(0 0 0 / .25); }
+.artikel-video a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.artikel-video figcaption { margin-top: var(--space-sm); font-size: var(--text-small); }
 </style>{% endif %}
 </head>
 <body>
@@ -138,6 +147,41 @@
         {% endfor %}
       </ul>
     </div>
+    {% endif %}
+
+    {# De speler van YouTube laadt pas na een klik: sneller, en geen YouTube-cookies vooraf. #}
+    {% if video %}
+    <figure class="artikel-video">
+      <a class="av-speler" data-video="{{ video.id }}" href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank" rel="noopener" aria-label="{{ 'Video afspelen' if is_nl else 'Play video' }}: {{ video.titel }}">
+        <img src="{{ video.beeld }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="av-knop" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="#111"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      </a>
+      <figcaption><strong>{{ video.titel }}</strong><br>{% if is_nl %}Onze video van {{ video.minuten }} minuten, in het Engels met ondertiteling. Speelt af via YouTube.{% else %}Our {{ video.minuten }}-minute video, with subtitles. Plays via YouTube.{% endif %}</figcaption>
+    </figure>
+    <script>
+    document.querySelector('.av-speler').addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var id = this.dataset.video, f = document.createElement('iframe'), vak = document.createElement('div');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&enablejsapi=1';
+      f.title = {{ video.titel | tojson }};
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      // De ondertitels zitten al in het beeld; de YouTube-laag zou er dwars overheen staan.
+      f.addEventListener('load', function () {
+        [300, 1000, 2000, 4000].forEach(function (ms) {
+          setTimeout(function () {
+            f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), 'https://www.youtube-nocookie.com');
+          }, ms);
+        });
+      });
+      vak.className = 'av-speler';
+      vak.appendChild(f);
+      this.replaceWith(vak);
+      if (window.gtag) gtag('event', 'artikel_video', { video_id: id });
+    });
+    </script>
     {% endif %}
 
     <aside class="author-box">

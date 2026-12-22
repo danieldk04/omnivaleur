@@ -38,6 +38,12 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
   Vergelijk op gelijke leeftijd (eerste 7 en 28 dagen): percentage dat na 30 seconden nog kijkt, gemiddelde kijktijd, klikpercentage, aanmeldingen per campagne.
   Zoekwoord, titel, thumbnail en dag verschillen ook, dus het verschil is een aanwijzing en geen bewijs voor de stijl.
 
+### Op de website
+- Elke nieuwe lange video komt ook in de artikelen die hetzelfde uitleggen: `backend/content/artikel_video.py` (video, moment van openbaar worden, artikelen). Thumbnail als jpg in `frontend/assets/blog/video/`.
+- Een ingeplande video verschijnt vanzelf op het tijdstip `openbaar`; tot dan toont het artikel de volgende in de rij. Verschuif je de datum in Studio, pas hem hier ook aan.
+- YouTube laadt pas na een klik (snelheid en cookies). De YouTube-ondertitels gaan uit, omdat ze al in beeld staan. Afspelen telt in GA4 als `artikel_video`.
+- Bewust niet bij `relisting-vs-bumping-second-hand`: dat artikel zegt stellig dat opnieuw plaatsen de rangschikking reset, de video zegt dat Vinted dat nergens schrijft.
+
 ### Studio, wat eerder misging
 - Een geüploade .srt is eerst een concept: open Ondertiteling en klik op Klaar, anders ziet de kijker hem niet. Controle: de speler meldt dan een eigen `en`-spoor.
 - Eindscherm "Meest recente upload" pakt ook een ingeplande video en toont dan "niet beschikbaar". Kies een specifieke video. Vakken: 7:02:15 tot het eind (minimaal 5 seconden).
