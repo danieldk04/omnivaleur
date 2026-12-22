@@ -21806,3 +21806,5 @@ Concept WhatsApp aan Toon:
 - 2 onderwerpbeelden gepusht (83d6699d). WhatsApp niet gelezen: toegang geweigerd in geplande run.
 
 **22-12 (social EN week 53):** vijf blokvideo's (`en-cat`, `en-jumper`, `en-stillavail`, `en-wrong`, `en-nye`, `scripts/video/poly3d/videos10.py`) ingepland op de Omnivaleur-accounts voor 25, 26, 27, 28 en 31-12 (15:00 UTC). Niet 7 maar 5, geen andere vormen gemaakt. Facebook faalt al een week op "Bevestig je identiteit" (Daniel moet in de Facebook-app bevestigen). Bestanden in ~/Downloads/omnivaleur-week-53/; Drive-map niet bereikbaar op deze Mac.
+
+**22-12 (leadgen aanvullen):** wachtrij voor 101, na 101; script deed niets (genoeg leads). Koude-mailronde draaide laatste 24 uur (laatste schedule 21-12 22:25, daarna workflow_dispatch 22-12 07:28 loopt), geen gat.
