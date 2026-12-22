@@ -150,3 +150,31 @@ mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: in
 .o-tip { position: absolute; top: 4px; max-width: 220px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 12.5px; box-shadow: 0 6px 20px rgb(0 0 0 / .14); pointer-events: none; z-index: 2; }
 .o-tip b { font: 700 17px 'Bricolage Grotesque', sans-serif; }
 .o-lijn[hidden], .o-punt[hidden], .o-tip[hidden] { display: none; }
+
+/* gesprekken: klachten, geplaatste berichten en lessen */
+:root { --gs-fb: light-dark(#2f6fe4, #6ea0ff); --gs-yt: light-dark(#d23c3c, #ff8080); --gs-ig: light-dark(#b0359c, #e07fd0); --gs-ih: light-dark(#16806a, #45c4a8); }
+.gs-klacht { border-top: 1px solid var(--line); }
+.gs-klacht:first-of-type { border-top: 0; }
+.gs-klacht summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 24px; gap: 12px; align-items: center; margin: 0; padding: 9px 0; color: var(--ink); font-size: 14px; }
+.gs-klacht summary::-webkit-details-marker { display: none; }
+.gs-klacht summary b { text-align: right; font-variant-numeric: tabular-nums; }
+.gs-klacht .chip { font-style: normal; }
+.gs-klacht .spoor { height: 10px; }
+.gs-vb { padding: 0 0 8px; } .gs-vb p { margin: 0 0 6px; }
+.gs-bericht { padding: 11px 0; border-top: 1px solid var(--line); }
+.gs-bericht:first-child { border-top: 0; padding-top: 0; }
+.gs-bericht p { margin: 5px 0 7px; overflow-wrap: anywhere; }
+.gs-bericht a { color: var(--accent); font-size: 12.5px; margin-left: 8px; }
+.gs-wie { display: flex; flex-wrap: wrap; gap: 2px 8px; color: var(--muted); font-size: 12.5px; }
+.gs-wie b { color: var(--ink); } .gs-wie time { margin-left: auto; }
+.gs-wie i, .gs-legenda i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+#gs-recent .gs-bericht p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.gs-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.gs-pad div { position: relative; background: var(--soft); border-radius: 12px; padding: 10px 14px; color: var(--muted); font-size: 12.5px; }
+.gs-pad b { display: block; font: 700 26px 'Bricolage Grotesque', sans-serif; color: var(--ink); }
+.gs-pad div + div::before { content: "›"; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+.gs-dagen { display: flex; align-items: flex-end; gap: 5px; height: 122px; }
+.gs-dagen div { flex: 1; min-width: 0; text-align: center; font-size: 11.5px; } .gs-dagen em { font-style: normal; font-weight: 700; }
+.gs-dagen i { display: block; border-radius: 3px; margin-top: 2px; } .gs-dagen small { color: var(--muted); display: block; margin-top: 3px; }
+.gs-legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 600px) { .gs-pad { grid-template-columns: 1fr 1fr; } .gs-pad div + div::before { content: none; } .gs-klacht summary { grid-template-columns: minmax(0, 1.6fr) 1fr 20px; } }

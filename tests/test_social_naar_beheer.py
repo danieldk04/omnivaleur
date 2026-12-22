@@ -1,4 +1,4 @@
-"""Het tabblad Gesprekken op /beheer: geen namen, geen concepten, elke plaatsing een keer."""
+"""Gesprekken op /beheer: geen namen, geen concepten, elke plaatsing een keer."""
 import importlib
 import json
 
@@ -32,3 +32,14 @@ def test_klacht_vast_onderwerp_en_niet_dubbel(snb, capsys):
     snb.main(k + ["te_duur"])
     snb.main(k + ["te_duur"])
     assert [(x["onderwerp"], x["aantal"], x["over"]) for x in snb.klachten()] == [("Te duur", 1, ["Vendoo"])]
+
+
+def test_staat_op_het_scherm_dat_daniel_opent():
+    """/beheer toont groei.html; op 22-12 stond Gesprekken eerst in het oude, nergens gelinkte beheer.html."""
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    pagina = re.search(r'@app\.get\("/beheer"\).*?FRONTEND / "([\w.]+)"', (root / "backend/main.py").read_text(), re.S)[1]
+    html = (root / "frontend" / pagina).read_text()
+    assert 'id="gs-klachten"' in html and "/beheer/details#gesprekken" in html
+    assert 'id="gesprekken"' in (root / "frontend/details.html").read_text()

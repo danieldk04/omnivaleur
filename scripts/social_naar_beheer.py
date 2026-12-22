@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zet wat de sociale rondes doen en leren op /beheer, tabblad Gesprekken (Daniel, 22-12-2026).
+"""Zet wat de sociale rondes doen en leren op /beheer (twee kaarten) en /beheer/details#gesprekken (Daniel, 22-12-2026).
 
   python3.13 scripts/social_naar_beheer.py [--droog]     bouwt het overzicht en bewaart het in leadgen_opslag/social_log
   python3.13 scripts/social_naar_beheer.py klacht --onderwerp te_duur --over Vendoo --waar youtube --wat "..." [--datum JJJJ-MM-DD] [--url U]

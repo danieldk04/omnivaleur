@@ -545,29 +545,6 @@ body.wk-aan main { max-width: none; padding: 0; }
 
 /* ══ In één oogopslag (19-12-2026): elk tabblad begint hiermee, de rest is dicht ══ */
 .blik { max-width: 900px; margin: 0 auto 16px; }
-.gs-blok { margin-top: 14px; padding: 18px 20px; }
-.gs-pad { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; }
-.gs-stap { flex: 1; text-align: center; padding: 14px 6px; border-radius: 14px; background: color-mix(in srgb, var(--blauw) calc(6% + var(--i) * 5%), var(--kaart)); }
-.gs-stap b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; } .gs-stap span { font-size: 13px; color: var(--zacht); }
-.gs-pijl { flex: 0 0 auto; width: 9px; height: 9px; border: solid var(--zacht); border-width: 2px 2px 0 0; transform: rotate(45deg); margin: 0 4px 0 0; }
-.gs-klacht { border-top: 1px solid var(--rand); } .gs-klacht:first-child { border-top: 0; }
-.gs-klacht summary { display: grid; grid-template-columns: minmax(250px, 2fr) 3fr; gap: 14px; align-items: center; padding: 10px 0; cursor: pointer; list-style: none; }
-.gs-klacht summary::-webkit-details-marker { display: none; }
-.gs-kop { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 14.5px; }
-.gs-balk { display: flex; align-items: center; gap: 8px; } .gs-balk i { height: 16px; border-radius: 99px; background: var(--blauw); max-width: calc(100% - 30px); transform-origin: left; animation: seo-groei .8s cubic-bezier(.2,.8,.2,1) both; }
-.gs-balk em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
-.gs-voorbeelden { padding: 0 0 12px; font-size: 14px; } .gs-voorbeelden p { margin: 0 0 8px; }
-.gs-staven { display: flex; align-items: flex-end; gap: 6px; height: 126px; } .gs-staven > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; min-width: 0; }
-.gs-staven i { display: block; margin-top: 2px; border-radius: 4px; } .gs-staven em { font-style: normal; font-size: 12px; font-weight: 700; } .gs-staven span { font-size: 11.5px; color: var(--zacht); height: 18px; padding-top: 3px; }
-.gs-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px; }
-.gs-filters button { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--rand); background: var(--kaart); color: var(--tekst); border-radius: 99px; padding: 6px 13px; cursor: pointer; } .gs-filters button span { color: var(--zacht); font-weight: 500; }
-.gs-filters button.aan { background: var(--blauw); border-color: var(--blauw); color: #fff; } .gs-filters button.aan span { color: inherit; }
-.gs-bericht { border: 1px solid var(--rand); border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; }
-.gs-wie { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-size: 13px; color: var(--zacht); } .gs-wie b { color: var(--k); } .gs-bericht time { margin-left: auto; }
-.gs-bericht p { margin: 6px 0 10px; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; } .gs-bericht footer { display: flex; gap: 12px; align-items: center; font-size: 13px; } .gs-bericht a { color: var(--blauw); font-weight: 600; }
-.gs-lessen { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; } .gs-lessen > div { border-radius: 14px; padding: 12px 14px; font-size: 14.5px; background: #fdeeee; } .gs-lessen > div.goed { background: #e7f6ef; }
-.gs-lessen b { display: block; color: var(--rood); } .gs-lessen .goed b { color: var(--groen); } .gs-lessen span { display: block; }
-@media (max-width: 700px) { .gs-pad { display: grid; grid-template-columns: 1fr 1fr; } .gs-pijl { display: none; } .gs-klacht summary { grid-template-columns: 1fr; gap: 6px; } }
 .blik-zin { display: flex; gap: 14px; align-items: center; font-size: 27px; font-weight: 800; letter-spacing: -.6px; line-height: 1.25; margin: 6px 0 16px; color: var(--tekst); }
 .blik-zin i { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; background: var(--groen); animation: blik-adem 2.4s ease-in-out infinite; }
 .blik-zin.let i { background: #f59e0b; } .blik-zin.fout i { background: var(--rood); }
@@ -690,7 +667,6 @@ details.uitklap[open] > summary::after { transform: rotate(-135deg) translateY(-
     <button data-tab="groei">Groei</button>
     <button data-tab="week">Inzichten</button>
     <button data-tab="seo">SEO</button>
-    <button data-tab="gesprekken">Gesprekken</button>
     <button data-tab="systeem">Werkplaats</button>
   </nav>
 </header>
@@ -1023,17 +999,6 @@ details.uitklap[open] > summary::after { transform: rotate(-135deg) translateY(-
       </div>
     </details>
 
-  </section>
-
-  <!-- ─────────────────────────────── GESPREKKEN: wat de sociale rondes doen en leren (22-12-2026) -->
-  <section id="tab-gesprekken" hidden>
-    <div class="lv-blok gs-blok" id="gs-pad-blok"><h2>Van klacht naar klant</h2><div id="gs-pad"></div></div>
-    <div class="lv-blok gs-blok"><h2>Waar mensen over klagen</h2><div class="lv-klein" id="gs-klacht-uitleg"></div><div id="gs-klachten"></div></div>
-    <div class="lv-blok gs-blok"><h2>Wat ik geplaatst heb</h2>
-      <div id="gs-dagen" class="gs-dagen"></div>
-      <div id="gs-filters" class="gs-filters"></div>
-      <div id="gs-berichten"></div></div>
-    <div class="lv-blok gs-blok"><h2>Wat ik ervan leer</h2><div id="gs-lessen"></div></div>
   </section>
 
   <section id="tab-systeem" hidden>
@@ -2113,68 +2078,6 @@ async function haalSeo(vers) {
   catch (e) { el('seo-stand').textContent = 'Kon de SEO-kennis niet ophalen: ' + e.message; }
 }
 
-// ---------------------------------------------------------------- Gesprekken
-const GS_NAAM = { facebook: 'Facebook', youtube: 'YouTube', instagram: 'Instagram', indiehackers: 'Indie Hackers', bluesky: 'Bluesky', x: 'X', reddit: 'Reddit', appstore: 'App Store', forum: 'forum' };
-const GS_KLEUR = { facebook: '#1877f2', youtube: '#e11d48', instagram: '#c026d3', indiehackers: '#0f766e', bluesky: '#0ea5e9', x: '#334155' };
-const GS_SOORT = { klacht: 'antwoord op een klacht', reactie: 'gewone reactie', antwoord: 'gesprek voortgezet', post: 'eigen post' };
-let GS = null, GS_FILTER = 'klacht', GS_MEER = false;
-const gsNaam = (p) => GS_NAAM[p] || p;
-const gsDag = (iso) => { const d = Math.round((new Date(new Date().toDateString()) - new Date(iso + 'T00:00')) / 864e5); return d === 0 ? 'vandaag' : d === 1 ? 'gisteren' : seoDag(iso); };
-const gsUitkomst = (b) => b.wacht ? ['wacht op de beheerder', 'kans'] : b.zichtbaar === false ? ['niet zichtbaar', 'slecht'] : b.antwoorden ? [`${b.antwoorden} ${b.antwoorden === 1 ? 'antwoord' : 'antwoorden'}`, 'goed']
-  : b.likes ? [`${b.likes} ${b.likes === 1 ? 'like' : 'likes'}`, 'goed'] : b.gemeten ? ['geen reactie', ''] : ['nog niet gemeten', ''];
-
-function toonGesprekken(d) {
-  GS = d;
-  if (d.leeg) { blik('gesprekken', 'Nog niets doorgegeven', 'let', []); return; }
-  const alle = d.berichten, klacht = alle.filter(b => b.soort === 'klacht'), klagers = d.klachten.reduce((s, k) => s + k.aantal, 0);
-  const vandaag = alle.filter(b => gsDag(b.datum) === 'vandaag').length, week = alle.filter(b => (Date.now() - new Date(b.datum)) < 7 * 864e5).length;
-  const aan = d.aanmeldingen ? Object.values(d.aanmeldingen).reduce((s, n) => s + n, 0) : null;
-  const oud = (Date.now() - new Date(d.bijgewerkt)) / 36e5;
-  blik('gesprekken', oud > 30 ? `De rondes staan stil sinds ${geleden(d.bijgewerkt)}` : vandaag ? `Vandaag ${vandaag} ${vandaag === 1 ? 'bericht' : 'berichten'} geplaatst` : 'Vandaag nog niets geplaatst', oud > 30 ? 'fout' : vandaag ? '' : 'let',
-    [[week, 'berichten in 7 dagen'], [alle.reduce((s, b) => s + (b.antwoorden || 0), 0), 'antwoorden in 60 dagen'], [aan == null ? '—' : aan, 'aanmeldingen via social, sinds 22 dec']]);
-
-  const terug = klacht.filter(b => b.antwoorden).length;
-  const stappen = [[klagers, 'klachten gezien'], [klacht.length, 'mensen benaderd'], [Math.max(terug, d.antwoord_gekregen || 0), 'schreven terug'], [aan == null ? '—' : aan, 'meldden zich aan']];
-  el('gs-pad').innerHTML = `<div class="gs-pad">${stappen.map(([n, t], i) => `<div class="gs-stap" style="--i:${i}"><b>${n}</b><span>${t}</span></div>`).join('<i class="gs-pijl" aria-hidden="true"></i>')}</div>`
-    + (d.klaar_om_te_plaatsen ? `<div class="lv-klein">${d.klaar_om_te_plaatsen} ${d.klaar_om_te_plaatsen === 1 ? 'antwoord staat' : 'antwoorden staan'} klaar voor de volgende ronde</div>` : '');
-
-  const top = Math.max(1, ...d.klachten.map(k => k.aantal));
-  el('gs-klacht-uitleg').textContent = `Klachten sinds ${seoDag(d.klachten.flatMap(k => k.voorbeelden.map(v => v.datum)).sort()[0])}. Klik op een onderwerp voor voorbeelden.`;
-  el('gs-klachten').innerHTML = d.klachten.map((k, i) => `
-    <details class="gs-klacht"><summary><span class="gs-kop"><b>${veilig(k.onderwerp)}</b>${k.kan ? `<span class="seo-chip ${k.kan === 'ja' ? 'goed' : k.kan === 'nee' ? 'slecht' : 'kans'}">${{ ja: 'lossen wij op', deels: 'lossen wij deels op', nee: 'wij ook nog niet' }[k.kan]}</span>` : ''}</span>
-      <span class="gs-balk"><i style="width:${100 * k.aantal / top}%;animation-delay:${i * .06}s"></i><em>${k.aantal}</em></span></summary>
-      <div class="gs-voorbeelden">${k.wij ? `<p><b>${veilig(k.wij)}.</b></p>` : ''}${k.voorbeelden.map(v => `<p>${veilig(v.wat)}<span class="lv-klein"> ${veilig(v.over)} · ${veilig(gsNaam(v.waar))} · ${seoDag(v.datum)}</span></p>`).join('')}</div></details>`).join('')
-    || '<div class="lv-klein">Nog geen klachten genoteerd.</div>';
-
-  // Per dag een staafje, gestapeld per platform
-  const dagen = [...Array(14)].map((_, i) => { const x = new Date(); x.setDate(x.getDate() - 13 + i); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; });
-  const perDag = dagen.map(dag => alle.filter(b => b.datum === dag)), hoog = Math.max(1, ...perDag.map(r => r.length));
-  const soorten = Object.keys(GS_KLEUR).filter(p => perDag.some(r => r.some(b => b.platform === p)));
-  el('gs-dagen').innerHTML = `<div class="gs-staven" role="img" aria-label="Berichten per dag, laatste 14 dagen">${perDag.map((r, i) => `<div title="${gsDag(dagen[i])}: ${r.length}"><em>${r.length || ''}</em>${soorten.map(p => { const n = r.filter(b => b.platform === p).length; return n ? `<i style="height:${n / hoog * 84}px;background:${GS_KLEUR[p]}"></i>` : ''; }).join('')}<span>${i % 2 ? '' : new Date(dagen[i]).getDate()}</span></div>`).join('')}</div>
-    <div class="lv-legenda">${soorten.map(p => `<span><i style="background:${GS_KLEUR[p]}"></i>${gsNaam(p)}</span>`).join('')}</div>`;
-  gsBerichten();
-
-  const uitleg = (l) => ({ 'lengte': { kort: 'korte berichten, tot 20 woorden', middel: 'berichten van 21 tot 40 woorden', lang: 'berichten langer dan 40 woorden' }[l.waarde.split(' ')[0]], 'eindigt op vraag': l.waarde === 'ja' ? 'eindigen met een vraag' : 'zonder vraag eindigen', 'opent met korte reactie': l.waarde === 'ja' ? 'openen met een uitroep' : 'meteen ter zake komen', 'post leeftijd': 'post van ' + l.waarde + ' oud', 'facebookgroep': 'groep ' + l.waarde, 'cat': { V: 'onderwerp verkopen', S: 'onderwerp ondernemen', B: 'onderwerp software bouwen', antwoord: 'verder praten in een gesprek' }[l.waarde] || l.waarde }[l.kenmerk] || `${l.kenmerk}: ${l.waarde}`);
-  el('gs-lessen').innerHTML = d.lessen.length ? `<div class="gs-lessen">${d.lessen.map(l => `<div class="${l.goed ? 'goed' : 'slecht'}"><b>${l.goed ? 'Vaker' : 'Minder'}</b>${veilig(uitleg(l))}<span class="lv-klein">uit ${l.n} metingen</span></div>`).join('')}</div>` : '<div class="lv-klein">Nog te weinig metingen.</div>';
-}
-
-function gsBerichten() {
-  const alle = GS.berichten, tel = (f) => alle.filter(f).length;
-  const keuzes = [['klacht', 'Klachten', tel(b => b.soort === 'klacht')], ['alles', 'Alles', alle.length], ...Object.keys(GS_KLEUR).map(p => [p, gsNaam(p), tel(b => b.platform === p)])].filter(k => k[2]);
-  el('gs-filters').innerHTML = keuzes.map(([k, n, a]) => `<button type="button" class="${k === GS_FILTER ? 'aan' : ''}" aria-pressed="${k === GS_FILTER}" onclick="GS_FILTER='${k}';GS_MEER=false;gsBerichten()">${n} <span>${a}</span></button>`).join('');
-  const rijen = alle.filter(b => GS_FILTER === 'alles' || b.soort === GS_FILTER || b.platform === GS_FILTER), zien = GS_MEER ? rijen : rijen.slice(0, 8);
-  el('gs-berichten').innerHTML = zien.map(b => {
-    const [uitkomst, toon] = gsUitkomst(b), link = /^https:\/\//.test(b.url) ? b.url : '';
-    return `<article class="gs-bericht" style="--k:${GS_KLEUR[b.platform] || '#64748b'}"><div class="gs-wie"><b>${gsNaam(b.platform)}</b><span>${veilig([b.waar, GS_SOORT[b.soort]].filter(Boolean).join(' · '))}</span><time>${gsDag(b.datum)}${b.tijd ? ' ' + veilig(b.tijd) : ''}</time></div>
-      <p>${veilig(b.tekst)}</p><footer><span class="seo-chip ${toon}">${uitkomst}</span>${link ? `<a href="${veilig(link)}" target="_blank" rel="noopener noreferrer">Bekijk</a>` : ''}</footer></article>`;
-  }).join('') + (rijen.length > zien.length ? `<button type="button" class="seo-knop" onclick="GS_MEER=true;gsBerichten()">Toon alle ${rijen.length}</button>` : '');
-}
-
-async function haalGesprekken() {
-  try { toonGesprekken(await vraag('/api/beheer/gesprekken')); }
-  catch (e) { blik('gesprekken', 'Kon de gesprekken niet ophalen: ' + e.message, 'fout', []); }
-}
-
 // ---------------------------------------------------------------- in één oogopslag
 const BLIK = { proef: null, werk: null, seo: null };
 const naamVan = (email) => String(email || '').split('@')[0];
@@ -2248,7 +2151,7 @@ function tekenBlikken() {
 
 // Eerst de samenvatting, dan al het oude achter één knop. `houd` blijft zichtbaar.
 function inklappen() {
-  const houd = { klanten: (n) => n.querySelector && n.querySelector('#lv-klanten'), groei: (n) => n.querySelector && n.querySelector('#gr-omzet'), seo: (n) => n.querySelector && n.querySelector('#seo-kring'), gesprekken: () => true };
+  const houd = { klanten: (n) => n.querySelector && n.querySelector('#lv-klanten'), groei: (n) => n.querySelector && n.querySelector('#gr-omzet'), seo: (n) => n.querySelector && n.querySelector('#seo-kring') };
   for (const sectie of document.querySelectorAll('main > section')) {
     const tab = sectie.id.slice(4);
     const alles = document.createElement('details');
@@ -2260,7 +2163,7 @@ function inklappen() {
     kop.id = 'blik-' + tab;
     kop.innerHTML = '<div class="blik-zin let"><i></i><span>Cijfers ophalen…</span></div>';
     sectie.prepend(kop);
-    if (alles.children.length > 1) sectie.appendChild(alles);
+    sectie.appendChild(alles);
   }
   const na = (naam, bewaar) => { const oud = window[naam]; window[naam] = function (d) { if (bewaar) BLIK[bewaar] = d; const r = oud.apply(this, arguments); tekenBlikken(); return r; }; };
   na('toonKern'); na('toonWebsite'); na('toonWeek'); na('toonProef', 'proef'); na('toonWerkplaats', 'werk'); na('toonSeo', 'seo');
@@ -2277,7 +2180,7 @@ function start() {
     const knop = document.querySelector(`#tabs button[data-tab="${bewaard}"]`);
     if (knop) knop.click();
   }
-  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators(); haalVideo(); haalProef(); haalSeo(); haalGesprekken();
+  haalNu(); haalWeek(); haalKern(); haalGroei(); haalWebsite(); haalSocial(false); haalKlantenservice(); haalWerkplaats(); haalHistorie(); haalCreators(); haalVideo(); haalProef(); haalSeo();
   // Elke minuut de snelle cijfers, elk kwartier de Google-cijfers. Die laatste
   // hebben server-side toch tien minuten cache en dagquota.
   setInterval(haalKern, 60000);
@@ -2291,7 +2194,6 @@ function start() {
   setInterval(haalWerkplaats, 20000);
   setInterval(() => { if (!document.hidden) haalProef(); }, 120000);
   setInterval(haalGroei, 300000);
-  setInterval(() => { if (!document.hidden) haalGesprekken(); }, 300000);
   setInterval(haalHistorie, 300000);
   setInterval(haalWebsite, 900000);
   setInterval(() => { if (!document.hidden) haalVideo(); }, 900000);

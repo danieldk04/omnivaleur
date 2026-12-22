@@ -180,6 +180,8 @@ const SECTIES = {
     } catch (e) { el('seo').innerHTML = leeg('SEO-kennis niet op te halen: ' + e.message); }
   },
 
+  gesprekken: (doel) => gesprekkenDetails(doel),
+
   async social(doel, ververs) {
     doel.innerHTML = leeg(ververs ? 'Ophalen, dit duurt een halve minuut…' : 'Laden…');
     const d = await vraag('/api/beheer/social' + (ververs ? '?ververs=true' : ''));

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Groei — Omnivaleur</title>
-<link rel="stylesheet" href="/assets/groei.css?v=6">
+<link rel="stylesheet" href="/assets/groei.css?v=7">
 </head>
 <body>
 <form id="inlog">
@@ -39,6 +39,11 @@
     <section class="kaart"><h2>Waar ze vandaan komen <small>12 weken</small></h2><div id="kanalen"></div></section>
   </div>
   <div class="rij2">
+    <section class="kaart"><h2>Waar mensen over klagen <small>bij concurrenten en marktplaatsen</small></h2><div id="gs-klachten"></div></section>
+    <section class="kaart"><h2>Wat Claude plaatste <span id="gs-stand"></span></h2><div id="gs-recent"></div>
+      <p><a class="pil" href="/beheer/details#gesprekken">Alle berichten en lessen →</a></p></section>
+  </div>
+  <div class="rij2">
     <section class="kaart"><h2>Nieuwe klanten <small>14 dagen</small></h2><div class="lijst" id="klanten"></div></section>
     <section class="kaart"><h2>Wat we wijzigden, en het effect <small>4 weken voor en erna</small></h2>
       <div class="lijst" id="experimenten"></div>
@@ -64,6 +69,7 @@
 if (location.hash.length > 1) location.replace('/beheer/details' + location.hash);
 </script>
 <script src="/assets/groei.js?v=2"></script>
+<script src="/assets/gesprekken.js?v=1"></script>
 <script>
 let D = null, TIMER = null;
 function lijn(reeks, kleur) {
@@ -289,9 +295,10 @@ el('exp-form').onsubmit = async (e) => {
 function start() {
   el('inlog').style.display = 'none'; el('scherm').hidden = false;
   el('exp-datum').value = new Date().toISOString().slice(0, 10);
-  laad(); live(); toonGepland();
+  laad(); live(); toonGepland(); toonGesprekkenKort();
 }
 setInterval(live, 30000);
+setInterval(() => { if (!el('scherm').hidden && !document.hidden) toonGesprekkenKort(); }, 300000);
 if (TOKEN) start(); else toonInlog();
 </script>
 </body>
