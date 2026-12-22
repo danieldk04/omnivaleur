@@ -21846,3 +21846,7 @@ Concept WhatsApp aan Toon:
 - Behoud per aanmeldmaand (week 1, 4, 8: actief en betalend), alleen aanmeldingen binnen de laatste 12 weken.
 - Upgrades en downgrades zijn niet uit Stripe terug te halen; vanaf nu bewaart `leadgen_opslag/mrr_standen` een stand per week (alleen als het scherm die week geopend is).
 - Daniel (22-12, later): groeistappen voert Claude zelf uit (maandag, klantronde); geplande A/B-tests staan op het scherm. Berichten naar mensen, prijzen, geld uitgeven en verwijderen vragen eerst zijn akkoord.
+
+## 22-12-2026: strategie en klachten over concurrenten (Claude, vraag Daniel)
+- Onderzoek en cijfers: docs/strategie-22-12-2026.md. Daniel wil klachten onder posts van concurrenten verzamelen, meenemen in wat we bouwen en mensen benaderen als dat past.
+- Niets besloten of gebouwd. Advies aan Daniel: huidige klanten op 19,99 houden (wijkt af van zijn besluit van 09-11); wacht op antwoord.
