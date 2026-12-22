@@ -37,17 +37,28 @@ function testKaart(id, t) {
   KAARTEN[id] = t;
   return `<div class="test" data-test="${veilig(id)}"><div class="kop"><div><b>${veilig(t.titel)}</b><br><span class="muted">${veilig(t.soort)}${t.sinds ? ' · sinds ' + veilig(t.sinds.split('-').reverse().join('-')) : ''} · ${veilig(t.vraag || '')}</span></div><span class="chip ${t.kleur || ''}">${veilig(t.status)}</span></div>
     <div class="armen">${t.armen.map((a, i) => `<button type="button" class="arm ${a.wint ? 'wint' : ''}" data-arm="${i}" aria-expanded="false"><span>${veilig(a.naam)}</span><b>${veilig(a.cijfer || '—')}</b><small>${veilig(a.onder || '')}</small></button>`).join('')}</div>
-    <div class="verschil" hidden></div>${t.les ? `<p class="les">${veilig(t.les)}</p>` : ''}</div>`;
+    <div class="verschil" hidden></div>${t.les ? `<p class="les">${veilig(t.les)}</p>` : ''}${voorstelHtml(t)}</div>`;
+}
+// Een nieuwe uitdager: oud en nieuw naast elkaar, en niets gebeurt zonder akkoord.
+function voorstelHtml(t) {
+  const v = t.voorstel; if (!v) return '';
+  const oud = t.armen[v.kant === 'a' ? 0 : 1], winnaar = t.armen[v.kant === 'a' ? 1 : 0];
+  const knop = (status, tekst, klas) => `<button type="button" class="${klas}" data-besluit="${status}" data-id="${veilig(t.id)}">${tekst}</button>`;
+  return `<div class="voorstel"><b>${v.stand === 'akkoord' ? 'Goedgekeurd: zet deze tekst in de tab Mailteksten, rij ' + v.kant.toUpperCase() + '1 en ' + v.kant.toUpperCase() + '2' : 'Nieuwe uitdager voor kant ' + v.kant.toUpperCase() + ', wacht op jou'}</b>
+    <details><summary>Oud (gaat eruit): ${veilig(oud.naam)}</summary>${verschilHtml(oud, winnaar)}</details>
+    <details open><summary>Nieuw: ${veilig(v.naam)} (gemarkeerd: anders dan de winnaar)</summary>${verschilHtml(v, winnaar)}</details>
+    <div class="formrij">${v.stand === 'akkoord' ? knop('live', 'Staat erin, start de ronde', 'knop') : knop('akkoord', 'Akkoord', 'knop')}${knop('afgewezen', 'Niet doen', 'pil')}</div></div>`;
 }
 function mailTest(def, m) {
   const armen = ['a', 'b'].map((k) => ({ ...def[k], wint: m && m.winnaar === k,
-    cijfer: m && m[k].reactie_pct !== null ? nl(m[k].reactie_pct, 1) + '% antwoord' : '—',
-    onder: m ? `${nl(m[k].reacties)} van ${nl(m[k].benaderd)} · ${nl(m[k].aangemeld)} aangemeld` : 'cijfers laden…' }));
-  const genoeg = m && m.a.benaderd >= 30 && m.b.benaderd >= 30;
+    cijfer: m && m[k].warm_pct !== null ? nl(m[k].warm_pct, 1) + '% warm' : '—',
+    onder: m ? `${nl(m[k].warm)} warm van ${nl(m[k].benaderd)} · ${nl(m[k].reacties)} antwoorden · ${nl(m[k].aangemeld)} aangemeld` : 'cijfers laden…' }));
   return { titel: def.titel, soort: def.soort, vraag: def.vraag, sinds: m && m.sinds, armen,
-    status: !m ? 'laden' : m.winnaar ? 'winnaar: ' + m.winnaar.toUpperCase() : genoeg ? 'nog geen verschil' : 'te vroeg', kleur: m && m.winnaar ? 'goed' : '',
-    les: !m ? '' : m.winnaar ? `${m.winnaar.toUpperCase()} krijgt aantoonbaar meer antwoord. Volgende stap: de verliezer vervangen door een nieuwe variant.`
-      : m.nodig_per_groep ? `Nog niet zeker. Bij dit verschil zijn ongeveer ${nl(m.nodig_per_groep)} leads per kant nodig.` : 'Nog niet genoeg verschil om iets te zeggen.' };
+    status: !m ? 'laden' : m.winnaar ? 'winnaar: ' + m.winnaar.toUpperCase() : m.genoeg ? 'nog geen verschil' : 'loopt', kleur: m && m.winnaar ? 'goed' : '',
+    voorstel: def.voorstel, id: def.id, winnaar: m && m.winnaar,
+    les: !m ? '' : m.winnaar ? `${m.winnaar.toUpperCase()} krijgt aantoonbaar meer warme antwoorden.` + (def.voorstel || def.id !== 'mail-opening' ? '' : ' De nieuwe uitdager wordt bij de maandagronde geschreven.')
+      : !m.genoeg ? `Een winnaar kan pas bij ${nl(m.min_per_kant)} leads per kant en ${m.min_dagen} dagen (nu ${nl(Math.min(m.a.benaderd, m.b.benaderd))} en ${m.dagen}).`
+      : m.nodig_per_groep ? `Nog niet zeker. Bij dit verschil zijn ongeveer ${nl(m.nodig_per_groep)} leads per kant nodig.` : 'Geen verschil te zien.' };
 }
 // Alinea's die aan de andere kant niet voorkomen krijgen een markering.
 function verschilHtml(arm, ander) {
@@ -57,7 +68,7 @@ function verschilHtml(arm, ander) {
   return `<p>${veilig(arm.wat)}</p>` + arm.mails.map((m) => {
     const o = (ander.mails || []).find((x) => x.n === m.n) || {}, oud = new Set(stukken(o.tekst));
     return `<h3>Mail ${m.n}: ${merk(m.onderwerp, m.onderwerp !== o.onderwerp)}</h3><div class="brief">${stukken(m.tekst).map((s) => `<p>${merk(s, !oud.has(s))}</p>`).join('')}</div>`;
-  }).join('') + '<p class="muted">Gemarkeerd is wat aan de andere kant anders is. Dit is de versie uit de code; in de tab Mailteksten kan de tekst later aangepast zijn.</p>';
+  }).join('') + '<p class="muted">Gemarkeerd is wat aan de andere kant anders is. In de tab Mailteksten kan de tekst later aangepast zijn.</p>';
 }
 function seoTest(w) {
   const dagen = Object.keys(w.metingen || {}).map(Number).sort((x, y) => y - x), m = dagen.length ? w.metingen[dagen[0]] : null;
@@ -70,6 +81,15 @@ function seoTest(w) {
       { naam: 'B: niet gewijzigd', cijfer: m && m.klikken_controle ? `${m.klikken_controle[0]} → ${m.klikken_controle[1]} klikken` : (w.controle || []).length + ((w.controle || []).length === 1 ? ' pagina' : ' pagina’s'), html: `<p>Geloot als vergelijking, bewust niets aan veranderd:</p><p>${lijst(w.controle)}</p>` }] };
 }
 function klikTest(e) {
+  const b = e.target.closest('button[data-besluit]');
+  if (b) {
+    if (b.dataset.besluit === 'live' && !confirm('Staat de nieuwe tekst echt in de tab Mailteksten? Vanaf vandaag telt de nieuwe ronde.')) return;
+    b.disabled = true;
+    vraag('/api/beheer/test-besluit', { test: b.dataset.id, status: b.dataset.besluit })
+      .then(() => { weekBelofte = null; return SECTIES.tests(b.closest('.in')); })
+      .catch((err) => { b.disabled = false; alert('Niet opgeslagen: ' + err.message); });
+    return;
+  }
   const knop = e.target.closest('button.arm'); if (!knop) return;
   const kaart = knop.closest('.test'), t = KAARTEN[kaart.dataset.test], i = +knop.dataset.arm, vak = kaart.querySelector('.verschil');
   const open = knop.getAttribute('aria-expanded') === 'true';
@@ -86,7 +106,8 @@ const SECTIES = {
     const mailDefs = d.tests.filter((t) => t.id.startsWith('mail-'));
     doel.innerHTML = '<h3>Koude mail</h3><div id="t-mail"></div><h3>Social en overig</h3><div id="t-rest"></div><h3>Website en Google</h3><div id="t-seo"></div><h3>Voor en na</h3><div id="t-voorna"></div><h3>Wat we geleerd hebben</h3><div id="t-lessen"></div>';
     doel.onclick = klikTest;
-    const lessen = d.tests.filter((t) => t.les).map((t) => [t.les, t.status || '', t.soort]);
+    const lessen = d.tests.filter((t) => t.les).map((t) => [t.les, t.status || '', t.soort])
+      .concat(d.tests.flatMap((t) => (t.lessen_rondes || []).map((l) => [l, 'bewezen', t.soort])));
     const toonLessen = () => { el('t-lessen').innerHTML = lessen.map(([les, sterkte, soort]) => `<div class="item"><div class="kop"><span>${veilig(les)}</span><span class="chip">${veilig(soort)}${sterkte ? ' · ' + veilig(sterkte) : ''}</span></div></div>`).join('') || leeg('Nog geen lessen.'); };
     const teken = (m) => { el('t-mail').innerHTML = mailDefs.map((def) => testKaart(def.id, mailTest(def, m && m.find((x) => x.id === def.id)))).join(''); };
     teken(null); toonLessen();

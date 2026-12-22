@@ -22,6 +22,7 @@ import logging
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
+from backend.services import test_rondes
 from backend.services import herkomst
 
 logger = logging.getLogger(__name__)
@@ -806,7 +807,8 @@ def grootte_klasse(ads) -> str:
 
 
 def koude_mail_onderzoek(state: dict, reacties: list, pools: dict[str, list],
-                         aangemeld_ts: dict[str, float], betalend: set[str]) -> dict:
+                         aangemeld_ts: dict[str, float], betalend: set[str],
+                         rondes: dict[str, float] | None = None) -> dict:
     """De koude mail als trechter en als experiment: wat levert welke soort lead,
     bron en mailbeurt op. Een aanmelding telt alleen als de mail EERST kwam (wie zich
     al had aangemeld voor onze eerste mail, is niet door de mail gekomen)."""
@@ -899,12 +901,16 @@ def koude_mail_onderzoek(state: dict, reacties: list, pools: dict[str, list],
         "per_bron": [x for x in segment(lambda l, e: str((l or {}).get("bron") or "onbekend")
                                         .replace(" ronde 2", "").replace(" ronde 3", "").replace(" ronde 4", "")
                                         .replace(" ronde 5", "").replace(" 12-12", ""), 25)][:8],
-        "tests": mail_tests(state, lead, reageerde, warm, door_mail),
+        "tests": mail_tests(state, lead, reageerde, warm, door_mail, rondes),
         "door_mail": sorted(door_mail),   # alleen intern gebruikt; bouw_week haalt dit uit het antwoord
     }
 
 
-def mail_tests(state: dict, lead: dict, reageerde: set, warm: set, door_mail: set) -> list[dict]:
+TEST_MIN_PER_KANT, TEST_MIN_DAGEN = 300, 14
+
+
+def mail_tests(state: dict, lead: dict, reageerde: set, warm: set, door_mail: set,
+               rondes: dict[str, float] | None = None, nu: float | None = None) -> list[dict]:
     """De lopende A/B-tests in de koude mail, met alleen leads waarbij echt geloot is:
     anders telt wat vóór de test verstuurd is (of een winkel, altijd A) mee voor één kant."""
     start: dict[str, float] = {}
@@ -919,15 +925,24 @@ def mail_tests(state: dict, lead: dict, reageerde: set, warm: set, door_mail: se
         n = len(adressen)
         return {"benaderd": n, "reacties": len(adressen & reageerde), "warm": len(adressen & warm),
                 "aangemeld": len(adressen & door_mail),
-                "reactie_pct": round(100 * len(adressen & reageerde) / n, 1) if n else None}
+                "reactie_pct": round(100 * len(adressen & reageerde) / n, 1) if n else None,
+                "warm_pct": round(100 * len(adressen & warm) / n, 1) if n else None}
 
     def test(id_, a, b, sinds):
+        ronde = (rondes or {}).get(id_)
+        if ronde:    # nieuwe uitdager: alleen wat daarna verstuurd is
+            a, b = {e for e in a if start[e] >= ronde}, {e for e in b if start[e] >= ronde}
+            sinds = ronde
         x, y = arm(a), arm(b)
-        toets = verschil_toets(x["reacties"], x["benaderd"], y["reacties"], y["benaderd"])
-        nodig = (nodig_per_groep(x["reacties"] / x["benaderd"], y["reacties"] / y["benaderd"])
+        # Op warme antwoorden: een mail die vooral "nee bedankt" uitlokt mag niet winnen.
+        toets = verschil_toets(x["warm"], x["benaderd"], y["warm"], y["benaderd"])
+        nodig = (nodig_per_groep(x["warm"] / x["benaderd"], y["warm"] / y["benaderd"])
                  if x["benaderd"] and y["benaderd"] else None)
-        return {"id": id_, "a": x, "b": y, "nodig_per_groep": nodig,
-                "winnaar": ("a" if x["reactie_pct"] > y["reactie_pct"] else "b") if toets["betrouwbaar"] else None,
+        dagen = int(((nu or datetime.now(timezone.utc).timestamp()) - sinds) // 86400) if sinds else 0
+        genoeg = min(x["benaderd"], y["benaderd"]) >= TEST_MIN_PER_KANT and dagen >= TEST_MIN_DAGEN
+        return {"id": id_, "a": x, "b": y, "nodig_per_groep": nodig, "genoeg": genoeg, "dagen": dagen,
+                "min_per_kant": TEST_MIN_PER_KANT, "min_dagen": TEST_MIN_DAGEN,
+                "winnaar": ("a" if x["warm_pct"] > y["warm_pct"] else "b") if genoeg and toets["betrouwbaar"] else None,
                 "sinds": datetime.fromtimestamp(sinds, timezone.utc).date().isoformat() if sinds else None}
 
     geloot = {e for e, t in start.items() if b_sinds and t >= b_sinds
@@ -1473,7 +1488,8 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
             aangemeld_ts = {(u["email"] or "").lower(): u["aangemeld"] for u in gebruikers if u["email"] and u["aangemeld"]}
             betalend_mails = ({k["email"].lower() for k in profielen["klanten"] if k["groep"] == "Betalend"}
                               if profielen else set())
-            mailonderzoek = koude_mail_onderzoek(pl["state"], pl["reacties"], pl["pools"], aangemeld_ts, betalend_mails)
+            mailonderzoek = koude_mail_onderzoek(pl["state"], pl["reacties"], pl["pools"], aangemeld_ts, betalend_mails,
+                                                 test_rondes.ronde_sinds(_leadgen("test_besluiten")))
             mailonderzoek["wachtrij"] = wachtrij_uit_warme_leads(pl.get("warm"))
             mailonderzoek["patronen"] = patronen_uit_advies(pl.get("advies"))
         except Exception as e:  # noqa: BLE001

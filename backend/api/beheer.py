@@ -1613,8 +1613,27 @@ def _voor_jou(signalen: dict, escalaties: list, starter: dict, probleem: str) ->
 def tests_overzicht(user=Depends(get_current_user_full)):
     """De vaste beschrijving van elke test (wat is A, wat is B, wat leerden we)."""
     _eigenaar(user)
+    from backend.services import test_rondes
     from backend.services.groei_dashboard import lees
-    return {"tests": lees("tests.json", [])}
+    return {"tests": test_rondes.samenvoegen(lees("tests.json", []), _leadgen_lezen("test_besluiten"))}
+
+
+@router.post("/test-besluit")
+def test_besluit(body: dict, user=Depends(get_current_user_full)):
+    """Daniels akkoord (of nee) op een nieuwe uitdager, en daarna "staat erin"."""
+    _eigenaar(user)
+    from backend.services import test_rondes
+    from backend.services.groei_dashboard import lees
+    db = get_admin_db()
+    # Rechtstreeks lezen: een leesfout mag nooit als "nog geen besluiten" worden teruggeschreven.
+    rijen = execute_with_retry(db.table("leadgen_opslag").select("inhoud").eq("naam", "test_besluiten")).data or []
+    try:
+        lijst = test_rondes.besluit(rijen[0]["inhoud"] if rijen else [], lees("tests.json", []),
+                                    str(body.get("test")), str(body.get("status")), _nu().date().isoformat())
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Unknown status")
+    db.table("leadgen_opslag").upsert({"naam": "test_besluiten", "inhoud": lijst}, on_conflict="naam").execute()
+    return {"ok": True}
 
 
 @router.get("/seo")

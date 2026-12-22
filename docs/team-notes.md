@@ -21836,3 +21836,8 @@ Concept WhatsApp aan Toon:
 - Vaste beschrijving en handmatige uitslagen: `backend/content/tests.json`. Koude mail en Google-proeven worden live berekend; de koude mail telt alleen gelote leads.
 - De getoonde mailteksten komen uit de code, niet uit de tab Mailteksten; past iemand die tab aan, werk dan ook tests.json bij.
 - Er wordt niets automatisch omgezet bij een winnaar: Daniel beslist.
+
+## 22-12-2026: verliezende mailversie vervangen, half automatisch (Daniel: "Bouw dit voorstel")
+- Winnaar pas bij minstens 300 gelote leads per kant én 14 dagen, geteld op warme antwoorden.
+- De routine (maandag, klantronde) schrijft de uitdager in `backend/content/tests.json` onder `voorstel`; precies één ding anders.
+- Daniel klikt op `/beheer/details#tests` Akkoord, zet de tekst zelf in de tab Mailteksten en klikt "Staat erin". Dan begint de nieuwe ronde. Niets gaat vanzelf de deur uit.

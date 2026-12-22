@@ -80,3 +80,12 @@ klantmail gaat via deze ronde, anders krijgt een klant dubbele post.
 ## Rapport (één scherm, vier blokjes uit CLAUDE.md)
 Verstuurd (aan wie, waarover, één regel), klaargezet voor Daniel (WhatsApp en mail, volledig), nog open met
 reden, en wat niet gelezen kon worden. Actiepunten alleen wat alleen Daniel kan. Niets? "Niets, klaar."
+
+## Maandag: uitdager voor de koude-mailtest (Daniel, 22-12-2026)
+Draai `python3 scripts/mail_test_stand.py`. Heeft `mail-opening` een `winnaar` en staat er in
+`backend/content/tests.json` nog geen open voorstel, schrijf dan onder die test `voorstel`:
+`{"nr": <vorige + 1>, "kant": "<verliezer a of b>", "naam": "A: ...", "wat": "...", "mails": [mail 1 en 2 zoals bij de kanten],
+"uitslag": "<winnaar en cijfers in gewone taal>"}`. Precies één ding anders dan de winnaar (alleen onderwerp, alleen
+openingsalinea of alleen slotvraag), stijl uit docs/schrijfstijl-daniel.md, geen verzonnen cijfers of namen, en lees eerst
+alle `les`-velden zodat je geen beantwoorde vraag herhaalt. Daniel keurt goed op `/beheer/details#tests` en zet de tekst
+zelf in de tab Mailteksten; verander die tab nooit zonder zijn akkoord. Commit en merge tests.json.
