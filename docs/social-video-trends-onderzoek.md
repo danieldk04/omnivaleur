@@ -1,5 +1,9 @@
 # Trendonderzoek per run (nieuwste bovenaan)
 
+## 22-12-2026, EN (geplande run, week 53)
+Alleen Google- en YouTube-suggesties bekeken (vinted seller: fees, scams, "sent wrong item", "cancelled order"; ebay reseller: storage, day in the life; thrift flip). TikTok en Instagram niet bekeken in deze run. Backtest te dun (9 voorspelde video's, nodig 12): verdeeld over niveaus, geen conclusie.
+Hooks: "Is this still available?" (vraag die elke verkoper kent), verkeerd geadresseerd pakket, cadeau doorverkopen (Boxing Day), nieuwjaarsfeest met stockroom, kat in de kerstdozen. Overgeslagen: scams/oplichting (maakt kopers bang).
+
 ## 17-12-2026, EN (op verzoek van Daniel, ingekort)
 Niet gedaan: TikTok- en Instagram-zoekresultaten (CAPTCHA, Chrome niet verbonden); webzoeken gaf niets over shortvideotrends van nu. Gekozen op eigen resultaat en Daniels oordeel over de blokstijl.
 Eigen cijfers 14 dagen: YouTube 6.162 weergaven, gemiddeld 19 s en 57% bekeken (maand-dag en weergaven: 12-12 123; 12-12 1248; 12-10 1134; 12-09 1150; 12-05 858; 12-04 1238); Instagram bereik 1.882, 1 keer gedeeld.

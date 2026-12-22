@@ -208,3 +208,6 @@ Eerste video volgens `docs/social-video-renno-ontleding.md`: titel in de tweede 
 
 ## Week 52, 17-12-2026: eerste Engelse blokreeks
 Ingepland 18 t/m 24-12 om 16:00 op Instagram, Pinterest, Threads, Bluesky, YouTube en TikTok: vijf blokvideo's (videos9.py) plus button en sold-twice (op 15-12 al goedgekeurd). Hypothese: de blokstijl wordt langer bekeken dan de week-50-video's (YouTube 57%). Geleerd: korte uitroepen (NOTHING, lovely bike) komen soms verkeerd uit de stem, altijd transcriberen.
+
+## 22-12-2026 EN week 53
+Vijf blokverhalen, allemaal promo 0 tot 1, hook-types om en om, stemmen callum/dex om en om. Hypothese: herkenbare verkopersmomenten (still available, verkeerd adres) leveren meer gedeeld dan seizoensverhalen. Meten: gedeeld per 1000 weergaven na 31-12. Backtest nog te dun.

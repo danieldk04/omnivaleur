@@ -909,3 +909,4 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 **19-12, landingspagina's:** drie overstaproutes hebben bovenaan een landingsblok (NL en EN, `backend/content/landing_routes.py`). Proef; niet wijzigen tot de meting van 13-02-2027 (`docs/seo-leerlog.md`).
 
 **19-12:** vier SEO-skills in `.claude/skills/` (RomeoSEO, MIT). Kannibalisatiecheck gedaan, geen echt probleem; uitkomst in `docs/seo-leerlog.md`.
+- 22-12: social EN week 53, 5 blokvideo's ingepland 25 t/m 31-12; 2 vormen en TikTok/Instagram-onderzoek niet gedaan; Drive-upload open.

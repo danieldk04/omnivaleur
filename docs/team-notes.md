@@ -21804,3 +21804,5 @@ Concept WhatsApp aan Toon:
 - Onboarding: absbreimachines (81b5c291) kreeg de `bevestiging`-mail (e-mail nooit bevestigd). kianroche13: nog geen extensie, proef tot 23-12 20:40, geen nieuwe mail (20-12 al gemaild).
 - Klantfouten: 13 foutsoorten, 7 open beoordeeld als klant (betaalde rubriek Wonen overige bij 96e30080, verwijderopdrachten bij stille computers, eenmalige tab-fouten). Kenmerken schoon (72 plaatsingen). Goudlief 628: 122, hoogste m2460825436, geen nieuwe. 522-fouten van Supabase 21-12 13:47 eenmalig.
 - 2 onderwerpbeelden gepusht (83d6699d). WhatsApp niet gelezen: toegang geweigerd in geplande run.
+
+**22-12 (social EN week 53):** vijf blokvideo's (`en-cat`, `en-jumper`, `en-stillavail`, `en-wrong`, `en-nye`, `scripts/video/poly3d/videos10.py`) ingepland op de Omnivaleur-accounts voor 25, 26, 27, 28 en 31-12 (15:00 UTC). Niet 7 maar 5, geen andere vormen gemaakt. Facebook faalt al een week op "Bevestig je identiteit" (Daniel moet in de Facebook-app bevestigen). Bestanden in ~/Downloads/omnivaleur-week-53/; Drive-map niet bereikbaar op deze Mac.
