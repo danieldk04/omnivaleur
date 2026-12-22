@@ -14,7 +14,7 @@ VIDEOS = {
         "titel": "How the Vinted Algorithm Works (From Vinted's Own Help Page)",
         "beschrijving": "Vinted's help centre names fifteen parameters that decide which listings buyers see. "
                         "This video goes through the ones that matter most, with one real jacket as the example.",
-        "beeld": "/assets/blog/video/vinted-algorithm.jpg",
+        "beeld": "/assets/blog/video/vinted-algorithm-v2.jpg",
         "openbaar": datetime(2026, 12, 22, 18, 40, tzinfo=timezone.utc),
         "duur": "PT7M8S",
         "minuten": 7,
@@ -24,7 +24,7 @@ VIDEOS = {
         "titel": "How to Get More Views on Vinted: 6 Checks for Every Listing",
         "beschrijving": "Six checks for any Vinted listing that hardly gets seen: the five fields, title and "
                         "description, measurements, photos, hidden listings and price.",
-        "beeld": "/assets/blog/video/how-to-get-more-views-on-vinted.jpg",
+        "beeld": "/assets/blog/video/how-to-get-more-views-on-vinted-v2.jpg",
         # Ingepland in YouTube Studio op zo 27-12-2026 18:00 (Nederlandse tijd).
         "openbaar": datetime(2026, 12, 27, 17, 0, tzinfo=timezone.utc),
         "duur": "PT7M8S",
