@@ -1,4 +1,5 @@
 # Overdracht: lees dit als eerste
+Aangevuld 22-12-2026 (strategie, Daniels hoofdaccount): onderzoek naar klachten over concurrenten en eigen cijfers in docs/strategie-22-12-2026.md. Open: [Daniel] huidige klanten op 19,99 houden ja of nee, voor 01-01; [Daniel] Google-sleutel met YouTube Data API v3; [iedereen] activatie_trechter.py en klantonderzoek.py lopen vast op een time-out op import_candidates.
 Aangevuld 22-12-2026 (cloudsessie, /beheer): behoud, grafiek met wijzigingen, MRR-opbouw, tests met akkoordknop. Nieuw in de klantronde op maandag: groeistappen zelf uitvoeren (`scripts/groei_stand.py`). Nog niet gezien met echte data.
 Aangevuld 22-12-2026 (cloudsessie, detailpagina): `/beheer/details` is nu `frontend/details.html` in de stijl van het groeischerm; oud scherm op `/beheer/oud`. Niet gezien met echte data. Zie team-notes 22-12.
 Aangevuld 22-12-2026 (cloudsessie, groeischerm): `/beheer` is nu het groeischerm, oude tabbladen op `/beheer/details`, herkomst wordt gemeten. Niet gezien met echte data: eerste keer openen en MRR, bezoek en herkomst nakijken. Open: [iedereen] definitie 'actief' toetsen tegen wie blijft betalen. Zie team-notes 22-12.
