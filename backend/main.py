@@ -569,7 +569,11 @@ async def video_doorsturen(kort: str, request: Request, taken: BackgroundTasks):
     if not gevonden:
         return RedirectResponse("/?utm_source=youtube&utm_medium=video", status_code=307)
     campagne, doel = gevonden
-    if not re.search(r"bot|crawl|spider|slurp|preview|fetch|curl|python", request.headers.get("user-agent") or "bot", re.I):
+    # Linkcontroles doen zich voor als gewone browser: op 22-12-2026 stonden er na een uur 3 kliks bij 5 weergaven. Een echte klik stuurt
+    # altijd mee dat er een pagina wordt geopend.
+    h = request.headers
+    klik = h.get("sec-fetch-mode") == "navigate" and h.get("sec-fetch-dest") == "document" and not (h.get("purpose") or h.get("sec-purpose"))
+    if klik and not re.search(r"bot|crawl|spider|slurp|preview|headless", h.get("user-agent") or "bot", re.I):
         taken.add_task(_tel_videoklik, campagne)
     return RedirectResponse(doel, status_code=307)
 

@@ -96,9 +96,11 @@ def test_korte_videolink_telt_alleen_mensen(monkeypatch):
     geteld = []
     monkeypatch.setattr(main, "_tel_videoklik", geteld.append)
     c = TestClient(main.app)
-    r = c.get("/v/algorithm", headers={"user-agent": "Mozilla/5.0 (iPhone)"}, follow_redirects=False)
+    klik = {"sec-fetch-mode": "navigate", "sec-fetch-dest": "document"}
+    r = c.get("/v/algorithm", headers={"user-agent": "Mozilla/5.0 (iPhone)", **klik}, follow_redirects=False)
     assert r.status_code == 307 and "utm_campaign=yt-vinted-algorithm" in r.headers["location"]
-    c.get("/v/algorithm", headers={"user-agent": "Googlebot/2.1"}, follow_redirects=False)
+    c.get("/v/algorithm", headers={"user-agent": "Googlebot/2.1", **klik}, follow_redirects=False)
+    c.get("/v/algorithm", headers={"user-agent": "Mozilla/5.0 (Windows NT 10.0)"}, follow_redirects=False)      # linkcontrole
     assert c.get("/v/bestaat-niet", headers={"user-agent": "Mozilla"}, follow_redirects=False).status_code == 307
     assert geteld == ["yt-vinted-algorithm"]
 
