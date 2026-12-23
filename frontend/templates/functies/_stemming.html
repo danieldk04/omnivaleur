@@ -1,0 +1,27 @@
+<div class="stem" id="stem" data-taal="{{ taal }}">
+  <form class="stem-filter" role="search" onsubmit="return false">
+    <label>{{ 'Zoek' if nl else 'Search' }}<input type="search" id="stem-zoek" placeholder="{{ 'Naam van een site' if nl else 'Name of a site' }}" autocomplete="off"></label>
+    <label>{{ 'Land' if nl else 'Country' }}<select id="stem-land"><option value="">{{ 'Alle landen' if nl else 'All countries' }}</option>{% for c, n in landen %}<option value="{{ c }}">{{ n }}</option>{% endfor %}</select></label>
+    <label>{{ 'Soort' if nl else 'Type' }}<select id="stem-soort"><option value="">{{ 'Alles' if nl else 'All types' }}</option>{% for c, n in soorten %}<option value="{{ c }}">{{ n }}</option>{% endfor %}</select></label>
+  </form>
+  <p class="stem-melding" id="stem-melding" role="status" hidden></p>
+  <form class="stem-mail" id="stem-mail" hidden>
+    <p><b id="stem-mail-kop"></b> {{ 'Wil je een bericht als hij er is? Vul dan je e-mailadres in. Hoeft niet, je stem telt al.' if nl else 'Want a message when it is there? Leave your email address. No need to, your vote already counts.' }}</p>
+    <div><label class="sr" for="stem-email">{{ 'E-mailadres' if nl else 'Email address' }}</label><input type="email" id="stem-email" required autocomplete="email" placeholder="{{ 'jij@voorbeeld.nl' if nl else 'you@example.com' }}">
+    <input type="text" id="stem-website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+    <button class="btn btn-primary">{{ 'Stuur mij een bericht' if nl else 'Send me a message' }}</button>
+    <button type="button" class="btn btn-outline" id="stem-mail-dicht">{{ 'Nee, bedankt' if nl else 'No, thanks' }}</button></div>
+    <p class="stem-klein">{{ 'Alleen voor dit bericht. Meer in ons' if nl else 'Only for this message. More in our' }} <a href="{{ '/nl/privacy' if nl else '/privacy' }}">{{ 'privacybeleid' if nl else 'privacy policy' }}</a>.</p>
+  </form>
+  <ul class="stem-lijst" id="stem-lijst">
+    {%- for k in keuzes %}
+    <li data-key="{{ k.key }}" data-naam="{{ k.naam }}" data-landen="{{ k.landen|join(' ') }}" data-soort="{{ k.soort }}">
+      <div><strong>{{ k.naam }}</strong>{% if k.gepland %} <em>{{ 'Op de planning' if nl else 'On our list' }}</em>{% endif %}<span>{{ k.waar }} · {{ k.soortnaam }}</span></div>
+      <button type="button" class="stem-knop" aria-pressed="false" aria-label="{{ 'Stem op' if nl else 'Vote for' }} {{ k.naam }}"><span class="stem-tekst">{{ 'Stem' if nl else 'Vote' }}</span><b class="stem-aantal" hidden></b></button>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="stem-leeg" id="stem-leeg" hidden>{{ 'Niets gevonden. Mis je een site? Mail hem naar' if nl else 'Nothing found. Is a site missing? Email it to' }} <!--email_off--><a href="mailto:info@omnivaleur.com">info@omnivaleur.com</a><!--/email_off-->.</p>
+  <noscript><p>{{ 'Stemmen werkt alleen met JavaScript aan.' if nl else 'Voting needs JavaScript.' }}</p></noscript>
+</div>
+<script src="/assets/stemmen.js?v={{ js_v }}" defer></script>

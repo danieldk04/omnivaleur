@@ -1,0 +1,151 @@
+{#- Eén sjabloon voor /features, elke functiepagina en elke kanaalpagina. Gevuld door backend/api/functies.py. -#}
+{%- macro cel(c) -%}<span class="cel cel-{{ c.soort }}">{{ c.tekst }}</span>{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="{{ taal }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.titel }}</title>
+<meta name="description" content="{{ t.meta }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="en" href="{{ en_url }}">
+<link rel="alternate" hreflang="nl" href="{{ nl_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ en_url }}">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omnivaleur">
+<meta property="og:locale" content="{{ 'nl_NL' if nl else 'en_GB' }}">
+<meta property="og:title" content="{{ t.titel }}">
+<meta property="og:description" content="{{ t.meta }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="https://omnivaleur.com/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ5BVD3GCH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VJ5BVD3GCH', (function(){try{if(/[?&]intern=1/.test(location.search))localStorage.setItem('ov_intern','1');if(/[?&]intern=0/.test(location.search))localStorage.removeItem('ov_intern');return localStorage.getItem('ov_intern')==='1'?{traffic_type:'internal'}:{};}catch(e){return{};}})());
+</script>
+{% include "_site_chrome_style.html" %}
+</head>
+<body>
+{% include "_nav.html" %}
+{%- set reg = '/register?taal=nl' if nl else '/register' %}
+<main>
+<header class="page-head on-field">
+  <div class="wrap">
+    <nav class="kruimel" aria-label="{{ 'Kruimelpad' if nl else 'Breadcrumb' }}"><a href="{{ '/nl' if nl else '/' }}">Omnivaleur</a>
+      {%- if soort == 'functie' %} <span>›</span> <a href="{{ hub_pad }}">{{ 'Functies' if nl else 'Features' }}</a> <span>›</span> {{ t.naam }}
+      {%- elif soort == 'kanaal' %} <span>›</span> <a href="{{ mp_pad }}">{{ 'Marktplaatsen' if nl else 'Marketplaces' }}</a> <span>›</span> {{ kanaal.naam }}
+      {%- else %} <span>›</span> {{ 'Functies' if nl else 'Features' }}{% endif %}</nav>
+    <h1>{{ t.h1 }}</h1>
+    <p class="lede">{% if soort == 'hub' %}{{ 'Je artikel één keer invoeren, overal te koop, en weg zodra het verkocht is. Hieronder staat elke functie, met erbij wat wel en niet kan per marktplaats.' if nl else 'Enter an item once, sell it everywhere, and have it taken down when it is sold. Every feature is listed below, including what does and does not work per marketplace.' }}{% else %}{{ t.lede }}{% endif %}</p>
+    <div class="hero-cta">
+      <a href="{{ reg }}" class="btn btn-primary" data-cta="functie_boven">{{ 'Start 7 dagen gratis' if nl else 'Start 7-day free trial' }}</a>
+      {% if soort == 'kanaal' %}<a href="{{ mp_pad }}" class="btn btn-outline">{{ 'Alle marktplaatsen' if nl else 'All marketplaces' }}</a>{% elif soort == 'functie' %}<a href="{{ hub_pad }}" class="btn btn-outline">{{ 'Alle functies' if nl else 'All features' }}</a>{% endif %}
+    </div>
+  </div>
+</header>
+
+{% if soort == 'hub' %}
+{% for g in groepen %}
+<section class="band band-klein wrap">
+  <h2>{{ g.naam }}</h2>
+  <div class="fkaarten">
+    {%- for f in g.functies %}
+    <a class="fkaart" href="{{ f.pad }}"><strong>{{ f.naam }}</strong><span>{{ f.kort }}</span></a>
+    {%- endfor %}
+  </div>
+</section>
+{% endfor %}
+<section class="band on-tint" aria-labelledby="mx-kop">
+  <div class="wrap">
+    <h2 id="mx-kop">{{ 'Wat werkt waar?' if nl else 'What works where?' }}</h2>
+    <p class="section-lede">{{ 'Niet elke marktplaats laat hetzelfde toe. Dit is de stand van vandaag.' if nl else 'Not every marketplace allows the same things. This is where we stand today.' }}</p>
+    <div class="table-wrap mx-wrap" tabindex="0" role="region" aria-labelledby="mx-kop">
+      <table class="mx">
+        <thead><tr><td></td>{% for k in matrix.kanalen %}<th scope="col"><a href="{{ k.pad }}">{{ k.naam }}</a></th>{% endfor %}</tr></thead>
+        <tbody>{% for r in matrix.rijen %}<tr><th scope="row">{{ r.naam }}</th>{% for c in r.cellen %}<td>{{ cel(c) }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <p class="mx-noot">{{ 'Mis je een marktplaats?' if nl else 'Missing a marketplace?' }} <a href="{{ mp_pad }}#vote">{{ 'Stem mee over wat we als volgende toevoegen' if nl else 'Vote for the one we should add next' }}</a>.</p>
+  </div>
+</section>
+{% else %}
+
+<section class="band band-klein wrap">
+  <div class="{{ 'fblokken met-beeld' if beeld else 'fblokken' }}">
+    <div class="fblok-tekst">
+      {%- for kop, tekst in t.blokken %}
+      <h2 class="fkop">{{ kop }}</h2>
+      <p>{{ tekst }}</p>
+      {%- endfor %}
+    </div>
+    {% if beeld %}<figure class="fbeeld"><img src="/assets/site/app/{{ taal }}/{{ beeld.naam }}.webp" alt="{{ beeld.alt }}" width="{{ beeld.w }}" height="{{ beeld.h }}" loading="lazy"></figure>{% endif %}
+  </div>
+</section>
+
+{% set lijst = per_kanaal if soort == 'functie' else wat_werkt %}
+{% if lijst %}
+<section class="band band-klein on-tint" aria-labelledby="wk-kop">
+  <div class="wrap">
+    <h2 id="wk-kop">{% if soort == 'functie' %}{{ 'Hoe het werkt per marktplaats' if nl else 'How it works per marketplace' }}{% else %}{{ 'Wat werkt er op ' if nl else 'What works on ' }}{{ kanaal.naam }}?{% endif %}</h2>
+    <dl class="wk">
+      {%- for r in lijst %}
+      <div><dt>{% if r.logo %}<img src="/assets/logos/{{ r.logo }}" alt="" loading="lazy"><a href="{{ r.pad }}">{{ r.naam }}</a>{% else %}{{ r.naam }}{% endif %}</dt><dd>{{ cel(r) }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+{% endif %}
+
+<section class="band band-klein wrap">
+  <div class="duo">
+    {% if soort == 'functie' %}
+    <div><h2 class="fkop">{{ 'Zo begin je' if nl else 'How to start' }}</h2>
+      <ol class="steps">{% for kop, tekst in t.stappen %}<li><div><h3>{{ kop }}</h3><p>{{ tekst }}</p></div></li>{% endfor %}</ol></div>
+    {% else %}
+    <div><h2 class="fkop">{{ 'Dit heb je nodig' if nl else 'What you need' }}</h2>
+      <ul class="flijst">{% for x in t.nodig %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    {% endif %}
+    <div><h2 class="fkop">{{ 'Goed om te weten' if nl else 'Good to know' }}</h2>
+      <ul class="flijst">{% for x in t.let_op %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+
+<section class="band band-klein wrap" aria-labelledby="faq-kop">
+  <h2 id="faq-kop">{{ 'Veelgestelde vragen' if nl else 'Frequently asked questions' }}</h2>
+  <div class="faq-list">{% for q, a in t.faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+</section>
+
+<section class="band band-klein on-tint">
+  <div class="wrap">
+    <h2>{{ 'Past hierbij' if nl else 'Goes well with this' }}</h2>
+    <div class="fkaarten">{% for f in verwant %}<a class="fkaart" href="{{ f.pad }}"><strong>{{ f.naam }}</strong><span>{{ f.kort }}</span></a>{% endfor %}</div>
+    <p class="flinks"><b>{{ 'Lees verder:' if nl else 'Read on:' }}</b> {% for p, naam in lees %}<a href="{{ p }}">{{ naam }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    {% if andere %}<p class="flinks"><b>{{ 'Andere marktplaatsen:' if nl else 'Other marketplaces:' }}</b> {% for a in andere %}<a href="{{ a.pad }}">{{ a.naam }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="band on-field" aria-labelledby="slot-kop">
+  <div class="wrap close-band">
+    <div><h2 id="slot-kop">{{ 'Probeer het met je eigen artikelen' if nl else 'Try it with your own items' }}</h2>
+      <p>{{ '7 dagen gratis. Geen creditcard nodig.' if nl else '7 days free. No credit card needed.' }}</p></div>
+    <div class="close-act"><a href="{{ reg }}" class="btn btn-primary" data-cta="functie_onder">{{ 'Start gratis' if nl else 'Start free trial' }}</a></div>
+  </div>
+</section>
+</main>
+{% include "_footer.html" %}
+<script>
+  addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="/register"]'):null;
+    if(!a) return;
+    gtag('event','cta_click',{cta_location:a.getAttribute('data-cta')||'functie_menu'});
+    gtag('event','verkoper_intentie',{doel:'aanmelden'});
+  },{capture:true,passive:true});
+</script>
+</body>
+</html>

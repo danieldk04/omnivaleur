@@ -24,7 +24,29 @@ Naming: write "Omnivaleur" as one word with a capital O. It is a product name, n
 
 ## Product
 
-- [Marketplaces](https://omnivaleur.com/marketplaces): What Omnivaleur does on each supported marketplace
+- [Features](https://omnivaleur.com/features): All features, with a table of what works per marketplace
+- [Cross-listing](https://omnivaleur.com/features/cross-listing): Create an item once and tick where it should go.
+- [Import listings](https://omnivaleur.com/features/import-listings): Bring in what is already online, with photos, text and price.
+- [Automatic translation](https://omnivaleur.com/features/listing-translation): Dutch where buyers read Dutch, English where they do not.
+- [Category matching](https://omnivaleur.com/features/category-matching): You choose once, Omnivaleur finds the matching category per site.
+- [Vinted ready to post](https://omnivaleur.com/features/vinted-ready-to-post): Omnivaleur stays off Vinted, you copy and paste in a minute.
+- [Auto-delist when sold](https://omnivaleur.com/features/auto-delist-when-sold): One sale takes the item off your other channels.
+- [Auto-relist](https://omnivaleur.com/features/auto-relist): Marktplaats relisted after 27 days, 2dehands extended for free.
+- [Inventory](https://omnivaleur.com/features/inventory-management): What is live, what still has to go up, what is sold.
+- [Webshop sync](https://omnivaleur.com/features/webshop-sync): Shopify and WooCommerce linked to your marketplaces.
+- [Bulk actions](https://omnivaleur.com/features/bulk-editing): Publish, reprice or remove a whole selection.
+- [Messages and bids](https://omnivaleur.com/features/messages-and-bids): Unread messages and open bids counted in one place.
+- [Price per marketplace](https://omnivaleur.com/features/price-per-marketplace): A separate price per channel, and one change updates them all.
+- [Profit tracking](https://omnivaleur.com/features/profit-tracking): Revenue, profit and margin from your real sales.
+- [Stale stock](https://omnivaleur.com/features/stale-stock-price-drops): Items that stay behind, with a suggested new price.
+- [Marketplaces](https://omnivaleur.com/marketplaces): Supported marketplaces, and a public vote on which one to add next (no dates or guarantees)
+- [Marktplaats](https://omnivaleur.com/marketplaces/marktplaats): Sell on Marktplaats without doing every advert by hand
+- [2dehands](https://omnivaleur.com/marketplaces/2dehands): Reach Belgium: your items on 2dehands without retyping them
+- [Vinted](https://omnivaleur.com/marketplaces/vinted): Cross-list with Vinted, and choose how far you want to go
+- [eBay](https://omnivaleur.com/marketplaces/ebay): Put your items on eBay from the inventory you already have
+- [Shopify](https://omnivaleur.com/marketplaces/shopify): Your Shopify products on the marketplaces, with one stock
+- [WooCommerce](https://omnivaleur.com/marketplaces/woocommerce): Your WooCommerce shop linked to Marktplaats, Vinted and eBay
+- [Facebook Marketplace](https://omnivaleur.com/marketplaces/facebook-marketplace): Facebook Marketplace from your own inventory, as a beta
 - [Pricing](https://omnivaleur.com/#pricing): EUR 19.99 per month, 7-day free trial
 - [Start free trial](https://omnivaleur.com/register)
 - [Chrome extension](https://chromewebstore.google.com/detail/omnivaleur/gfaogapbhaacfbpdppdcmnkjndlphleh)

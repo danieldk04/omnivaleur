@@ -61,6 +61,7 @@
   <section class="kaart" style="margin-bottom:12px"><h2>Volgende groeistappen <small>Claude voert ze uit, jij kunt nee zeggen</small></h2><div id="stappen"></div>
     <p class="muted">Maandag pak ik deze op. Mail of berichten naar mensen, prijzen en geld uitgeven vragen eerst je akkoord.</p>
     <h3>Geplande A/B-tests</h3><div class="lijst" id="gepland"></div></section>
+  <section class="kaart" style="margin-bottom:12px"><h2>Welke marktplaats willen ze? <small>stemmen op /marketplaces, klanten eerst</small></h2><div id="stemmen"></div></section>
   <section class="kaart"><h2>Markt <small>concurrenten en succesverhalen</small></h2><div class="radar" id="radar"></div></section>
 </div>
 
@@ -241,6 +242,15 @@ async function toonGepland() {
   } catch (e) { el('gepland').innerHTML = '<div class="leeg">Niet geladen.</div>'; }
 }
 
+async function toonStemmen() {
+  try {
+    const d = await vraag('/api/beheer/stemmen');
+    const max = Math.max(1, ...d.rijen.map((r) => r.stemmen));
+    el('stemmen').innerHTML = d.rijen.length ? '<table><tr><th>Marktplaats</th><th class="n">Stemmen</th><th class="n">Klanten</th><th class="n">Wil bericht</th></tr>' +
+      d.rijen.slice(0, 10).map((r) => `<tr><td>${veilig(r.naam)}<div class="balk" style="width:${r.stemmen / max * 100}%"></div></td><td class="n">${nl(r.stemmen)}</td><td class="n">${nl(r.klanten)}</td><td class="n">${nl(r.mail)}</td></tr>`).join('') + '</table>' : '<div class="leeg">Nog geen stemmen.</div>';
+  } catch (e) { el('stemmen').innerHTML = '<div class="leeg">Niet geladen.</div>'; }
+}
+
 function toonRadar(lijst) {
   const nieuw = [...lijst].sort((a, b) => b.datum.localeCompare(a.datum)).slice(0, 6);
   el('radar').innerHTML = nieuw.length ? nieuw.map((r) => `<div class="tegel"><span class="chip ${r.soort === 'concurrent' ? 'let' : 'goed'}">${veilig(r.soort)}</span> <b>${veilig(r.bedrijf)}</b>
@@ -295,7 +305,7 @@ el('exp-form').onsubmit = async (e) => {
 function start() {
   el('inlog').style.display = 'none'; el('scherm').hidden = false;
   el('exp-datum').value = new Date().toISOString().slice(0, 10);
-  laad(); live(); toonGepland(); toonGesprekkenKort();
+  laad(); live(); toonGepland(); toonGesprekkenKort(); toonStemmen();
 }
 setInterval(live, 30000);
 setInterval(() => { if (!el('scherm').hidden && !document.hidden) toonGesprekkenKort(); }, 300000);

@@ -20,6 +20,7 @@
     <div class="footer-col">
       <h4>Platform</h4>
       <ul>
+        <li><a href="{{ '/nl/functies' if nl else '/features' }}">{{ 'Alle functies' if nl else 'All features' }}</a></li>
         <li><a href="{{ home }}#inside-the-app">{{ 'In de app' if nl else 'Inside the app' }}</a></li>
         <li><a href="{{ home }}#how-it-works">{{ 'Hoe het werkt' if nl else 'How it works' }}</a></li>
         <li><a href="{{ home }}#pricing">{{ 'Prijs' if nl else 'Pricing' }}</a></li>
@@ -45,12 +46,14 @@
     <div class="footer-col">
       <h4>{{ 'Marktplaatsen' if nl else 'Marketplaces' }}</h4>
       <ul>
-        <li><a href="{{ '/nl/marketplaces' if nl else '/marketplaces' }}">Marktplaats</a></li>
-        <li><a href="{{ '/nl/marketplaces' if nl else '/marketplaces' }}">2dehands</a></li>
-        <li><a href="{{ '/nl/marketplaces' if nl else '/marketplaces' }}">Vinted</a></li>
-        <li><a href="{{ '/nl/marketplaces' if nl else '/marketplaces' }}">eBay</a></li>
-        <li><a href="{{ '/nl/marketplaces' if nl else '/marketplaces' }}">Shopify</a></li>
-        <li><a href="{{ '/nl/marketplaces' if nl else '/marketplaces' }}">WooCommerce</a></li>
+        <li><a href="{{ '/nl' if nl }}/marketplaces/marktplaats">Marktplaats</a></li>
+        <li><a href="{{ '/nl' if nl }}/marketplaces/2dehands">2dehands</a></li>
+        <li><a href="{{ '/nl' if nl }}/marketplaces/vinted">Vinted</a></li>
+        <li><a href="{{ '/nl' if nl }}/marketplaces/ebay">eBay</a></li>
+        <li><a href="{{ '/nl' if nl }}/marketplaces/shopify">Shopify</a></li>
+        <li><a href="{{ '/nl' if nl }}/marketplaces/woocommerce">WooCommerce</a></li>
+        <li><a href="{{ '/nl' if nl }}/marketplaces/facebook-marketplace">Facebook Marketplace</a></li>
+        <li><a href="{{ '/nl/marketplaces' if nl else '/marketplaces' }}">{{ 'Alle marktplaatsen en stemmen' if nl else 'All marketplaces and voting' }}</a></li>
       </ul>
     </div>
   </div>

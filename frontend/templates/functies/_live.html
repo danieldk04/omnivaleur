@@ -1,0 +1,11 @@
+<div class="plat-group">
+  <h3>{{ 'Nu te gebruiken' if nl else 'Available now' }}</h3>
+  {%- for k in live %}
+  <div class="plat-row">
+    <div class="plat-name"><img src="/assets/logos/{{ k.logo }}" alt="" loading="lazy"><a href="{{ k.pad }}">{{ k.naam }}</a></div>
+    <p>{{ k.tekst }} <a href="{{ k.pad }}">{{ 'Zo werkt het' if nl else 'How it works' }}<span class="sr"> {{ 'op' if nl else 'on' }} {{ k.naam }}</span></a></p>
+    <p class="plat-reach">{{ k.waar }}</p>
+  </div>
+  {%- endfor %}
+</div>
+<p class="flinks"><a href="{{ functies_pad }}">{{ 'Bekijk alle functies per marktplaats' if nl else 'See every feature per marketplace' }}</a></p>

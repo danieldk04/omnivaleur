@@ -4,10 +4,10 @@
 {%- set nl = (taal or language or (page.language if page is defined and page else '')) == 'nl' -%}
 {%- set home = '/nl' if nl else '/' -%}
 {%- set links = [
+  ('/nl/functies' if nl else '/features', 'Functies' if nl else 'Features'),
   ('/nl/marketplaces' if nl else '/marketplaces', 'Marktplaatsen' if nl else 'Marketplaces'),
   ('/nl/tools' if nl else '/tools', 'Gratis tools' if nl else 'Free tools'),
   ('/nl/blog' if nl else '/blog', 'Blog'),
-  (home ~ '#inside-the-app', 'In de app' if nl else 'Inside the app'),
   (home ~ '#how-it-works', 'Hoe het werkt' if nl else 'How it works'),
   (home ~ '#pricing', 'Prijs' if nl else 'Pricing'),
 ] -%}

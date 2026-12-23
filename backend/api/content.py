@@ -25,6 +25,7 @@ from backend.content.branding import (  # noqa: F401  (her-geëxporteerd voor de
 )
 from backend.content.pipeline import run_pipeline, _software_json_ld
 from backend.database import get_db, naast_de_lus
+from backend import kanalen_data
 from backend.tools_data import TOOLS, sitemap_paden, tool_pad
 
 router = APIRouter(tags=["content"])
@@ -587,6 +588,7 @@ STATIC_SITEMAP_URLS = [
 
 
 STATIC_SITEMAP_URLS += sitemap_paden()
+STATIC_SITEMAP_URLS += kanalen_data.sitemap_paden()   # functie- en kanaalpagina's
 
 
 @router.get("/sitemap.xml")

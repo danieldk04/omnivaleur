@@ -1227,6 +1227,22 @@ def live(user=Depends(get_current_user_full)):
     return _in_cache("live", {**bouw(), "functies": (functies or {}).get("rijen")})
 
 
+@router.get("/stemmen")
+def stemmen(user=Depends(get_current_user_full)):
+    """Stand van de stemming op /marketplaces, klanten apart (die wegen zwaarder dan een bezoeker)."""
+    from backend.api.functies import _namen, tel_stemmen
+    from backend.kanalen_data import STEM_NAAM
+    _eigenaar(user)
+    mail: dict[str, int] = {}
+    for naam in _namen("stemmail:"):
+        k = naam.split(":")[1]
+        mail[k] = mail.get(k, 0) + 1
+    tel = tel_stemmen()
+    rijen = [{"naam": STEM_NAAM[k], "stemmen": v["totaal"], "klanten": v["klanten"], "mail": mail.get(k, 0)} for k, v in tel.items()]
+    rijen.sort(key=lambda r: (-r["klanten"], -r["stemmen"], r["naam"]))
+    return {"totaal": sum(r["stemmen"] for r in rijen), "rijen": rijen}
+
+
 @router.get("/videopagina")
 def videopagina_cijfers(dagen: int = 28, user=Depends(get_current_user_full)):
     """De videopagina (/mp) uit Analytics, tot en met vandaag. Tien minuten cache."""

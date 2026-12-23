@@ -146,6 +146,8 @@ app.include_router(verzending.router, prefix="/api")
 app.include_router(auth.router)
 app.include_router(billing.router)
 app.include_router(tools.router)
+from backend.api import functies  # noqa: E402
+app.include_router(functies.router)   # /features, /marketplaces en de stemming
 app.include_router(content.router)
 app.include_router(beheer.router)
 app.include_router(gebruik.router)
@@ -450,16 +452,6 @@ async def beheer_page():
     het staat vol klantgegevens en hoort niet in hetzelfde scherm te zitten dat
     ook gewone gebruikers openen."""
     return FileResponse(FRONTEND / "groei.html")
-
-
-@app.get("/marketplaces")
-async def marketplaces_page():
-    return met_site_chrome("marketplaces.html", "en", "/marketplaces", wissel="/nl/marketplaces")
-
-
-@app.get("/nl/marketplaces")
-async def marketplaces_page_nl():
-    return met_site_chrome("marketplaces.nl.html", "nl", "/nl/marketplaces", wissel="/marketplaces")
 
 
 @app.get("/nl/privacy")
