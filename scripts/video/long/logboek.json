@@ -52,6 +52,15 @@
      "reacties": 0,
      "aanmeldingen": 0,
      "kliks": 0
+    },
+    {
+     "datum": "2026-12-23",
+     "dagen": 1,
+     "weergaven": 12,
+     "likes": 0,
+     "reacties": 1,
+     "aanmeldingen": 0,
+     "kliks": 0
     }
    ],
    "soort": "vraag",
@@ -74,6 +83,65 @@
    "metingen": [],
    "soort": "vraag",
    "serie": "views"
+  },
+  {
+   "id": "KiwKmzV9ri4",
+   "titel": "Vinted Shipping: 5 Mistakes That Cancel Your Sale",
+   "zoekwoord": "vinted shipping",
+   "campagne": "yt-vinted-shipping",
+   "openbaar": "2026-12-29",
+   "varianten": {
+    "stijl": "animatie",
+    "opening": "antwoord",
+    "lengte": "5-7"
+   },
+   "akkoord": false,
+   "routine": true,
+   "klikideeen": [
+    {
+     "titel": "Vinted Shipping: 5 Mistakes That Cancel Your Sale",
+     "thumbnail": "C1: geschrokken gezicht, SOLD, THEN... CANCELLED",
+     "nut": "weten waardoor Vinted een verkoop annuleert en dat voorkomen",
+     "gekozen": true
+    },
+    {
+     "titel": "Vinted Shipping: Don't Send It Before You Check This",
+     "thumbnail": "C2: doos met rood kruis, DON'T SHIP YET",
+     "nut": "vijf controles voor je het pakket inlevert"
+    },
+    {
+     "titel": "Vinted Shipping: The Carrier That Covers Only $15",
+     "thumbnail": "C3: bezorgd gezicht, PARCEL LOST? max. $15",
+     "nut": "zien welke vervoerder je dekt; alleen voor de VS, dus smaller"
+    },
+    {
+     "titel": "Vinted Shipping Explained: Label to Payout in 5 Minutes",
+     "thumbnail": "tijdlijn van label naar geld",
+     "nut": "overzicht voor beginners; dit zeggen al zes van de tien titels, afgevallen"
+    },
+    {
+     "titel": "Vinted Parcel Size: The One Setting You Can't Undo",
+     "thumbnail": "slotje op Medium",
+     "nut": "maat goed kiezen; te smal voor het zoekwoord, afgevallen"
+    }
+   ],
+   "belofte": "Na deze video weet je welke vijf fouten je verkoop bij Vinted laten annuleren en hoe je ze voorkomt, met Vinteds eigen pagina's als bron.",
+   "shorts": [
+    {
+     "id": "gLTJSJfJgKc",
+     "titel": "Vinted Parcel Lost? The Carrier Decides What You Get Back",
+     "plan": "dag 2 na de lange video, 12:00"
+    },
+    {
+     "id": "OFqgdiBd36c",
+     "titel": "Vinted Shipping Deadline: Press This After Drop-Off",
+     "plan": "dag 6 na de lange video, 12:00"
+    }
+   ],
+   "tests": [],
+   "metingen": [],
+   "soort": "vraag",
+   "serie": "selling"
   }
  ],
  "onderwerpen": [
@@ -129,7 +197,7 @@
     "how-to-change-shipping-options-on-vinted"
    ],
    "hoek": "Pakketmaten, labels, wat de koper betaalt. Kleine kanalen halen hier tienduizenden weergaven.",
-   "kans": 83,
+   "kans": 81,
    "blog_vert": 5776,
    "serie": "selling",
    "naar": "/tools/profit-margin-calculator"

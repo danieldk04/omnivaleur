@@ -38,7 +38,7 @@ def test_pagina_toont_video_zonder_youtube_te_laden(monkeypatch):
         html = client.get(content._url_path(taal, "B", slug)).text
         assert html.count('class="av-speler" data-video=') == 1 and '"VideoObject"' in html
         assert "<iframe" not in html
-        assert ("in het Engels met ondertiteling" in html) == (taal == "nl")
+        assert ("met Nederlands geluid en ondertiteling" in html) == (taal == "nl")
     assert "artikel-video" not in client.get("/reseller-tools/lego-reselling-automation").text
 
 
@@ -56,6 +56,9 @@ def test_link_gaat_naar_de_volgende_stap_in_de_taal_van_de_bezoeker():
 def test_dashboard_toont_dezelfde_videos_en_nooit_te_vroeg():
     js = (Path(__file__).parent.parent / "frontend/onboarding.js").read_text()
     for v in av.VIDEOS.values():
+        if v["openbaar"] is None:      # wacht op akkoord: nergens tonen
+            assert v["id"] not in js and all(sleutel not in rij for sleutel, w in av.VIDEOS.items() if w is v for rij in av.ARTIKELEN.values())
+            continue
         assert v["id"] in js and v["beeld"].rsplit("/", 1)[1] in js
         if v["openbaar"] > datetime(2026, 12, 23, tzinfo=timezone.utc):
             assert v["openbaar"].strftime('vanaf: "%Y-%m-%dT%H:') in js.split(v["id"])[1][:160]

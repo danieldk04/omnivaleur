@@ -1,0 +1,432 @@
+1
+00:00:00,350 --> 00:00:02,549
+Voici comment fonctionne l'envoi sur Vinted.
+
+2
+00:00:02,549 --> 00:00:05,110
+L'acheteur paie l'envoi et choisit le transporteur.
+
+3
+00:00:05,110 --> 00:00:07,990
+Vous recevez une étiquette prépayée, vous la collez
+
+4
+00:00:07,990 --> 00:00:10,230
+et vous avez cinq jours ouvrés pour envoyer le
+colis.
+
+5
+00:00:10,230 --> 00:00:13,426
+C'est tout, jusqu'à ce qu'il y ait un problème.
+
+6
+00:00:13,727 --> 00:00:16,167
+En lisant les pages d'aide de Vinted,
+
+7
+00:00:16,167 --> 00:00:19,126
+on trouve cinq erreurs qui peuvent vous coûter la
+vente.
+
+8
+00:00:19,126 --> 00:00:22,946
+Vous pouvez toutes les éviter, dont deux avant même
+de vendre.
+
+9
+00:00:23,077 --> 00:00:25,678
+Notre exemple est cette doudoune orange,
+
+10
+00:00:25,678 --> 00:00:27,358
+vendue quarante dollars.
+
+11
+00:00:27,358 --> 00:00:28,524
+Envoyons-la à l'acheteur.
+
+12
+00:00:29,324 --> 00:00:33,363
+Erreur numéro un : choisir la taille en regardant
+l'article.
+
+13
+00:00:33,363 --> 00:00:36,804
+C'est le colis qui voyage, c'est donc lui qui doit
+passer.
+
+14
+00:00:36,804 --> 00:00:43,923
+À la mise en ligne, Vinted propose une taille et
+affiche les limites de chaque transporteur. Emballez
+donc d'abord la veste.
+
+15
+00:00:43,923 --> 00:00:48,649
+Mesurez ensuite le colis : longueur, largeur,
+hauteur. Et pesez-le.
+
+16
+00:00:49,069 --> 00:00:51,228
+Une doudoune montre pourquoi.
+
+17
+00:00:51,228 --> 00:00:53,709
+Posée à plat, elle semble demander un grand colis.
+
+18
+00:00:53,709 --> 00:00:57,548
+Pliée et sans air, elle peut tenir dans une taille
+en dessous.
+
+19
+00:00:57,548 --> 00:00:59,948
+Avec une paire de bottes, c'est l'inverse.
+
+20
+00:00:59,948 --> 00:01:02,725
+Les bottes sont petites, mais pas la boîte autour.
+
+21
+00:01:03,024 --> 00:01:10,584
+Faites-le avant la vente, car ensuite la taille est
+fixée. Certains transporteurs acceptent un colis
+plus grand sans supplément.
+
+22
+00:01:10,584 --> 00:01:13,305
+D'autres peuvent le refuser ou facturer un
+supplément.
+
+23
+00:01:13,305 --> 00:01:15,864
+Pour changer la taille, il faut annuler la commande
+
+24
+00:01:15,864 --> 00:01:16,626
+et recommencer.
+
+25
+00:01:17,466 --> 00:01:20,826
+Erreur numéro deux : un transporteur trop loin de
+chez vous.
+
+26
+00:01:20,826 --> 00:01:26,746
+L'acheteur choisit parmi les transporteurs que vous
+avez laissés activés. Si le point de dépôt est à une
+heure,
+
+27
+00:01:26,746 --> 00:01:28,426
+la veste doit quand même y aller.
+
+28
+00:01:28,766 --> 00:01:32,605
+Ouvrez donc les paramètres, puis la partie envoi,
+
+29
+00:01:32,605 --> 00:01:34,846
+et désactivez ce que vous ne pouvez vraiment pas
+utiliser.
+
+30
+00:01:34,846 --> 00:01:39,965
+Laissez le reste activé. Selon Vinted, plus
+d'options donnent plus de chances de vendre.
+
+31
+00:01:39,965 --> 00:01:43,305
+Certains boutons sont bloqués, car il doit toujours
+rester une option.
+
+32
+00:01:43,716 --> 00:01:46,917
+Un transporteur désactivé peut quand même apparaître
+
+33
+00:01:46,917 --> 00:01:49,477
+si c'est le seul qui dessert l'acheteur.
+
+34
+00:01:49,477 --> 00:01:52,921
+Dans ce cas, vous pouvez annuler sans évaluation
+négative.
+
+35
+00:01:53,921 --> 00:01:57,921
+Erreur numéro trois : envoyer sans l'étiquette de la
+commande.
+
+36
+00:01:57,921 --> 00:02:01,762
+Vos propres timbres, un transporteur moins cher,
+l'étiquette d'une autre vente.
+
+37
+00:02:01,762 --> 00:02:05,201
+Le colis arrivera peut-être, mais Vinted ne peut pas
+le suivre.
+
+38
+00:02:05,201 --> 00:02:10,074
+Sans suivi, la commande est annulée après cinq jours
+ouvrés et l'acheteur est remboursé.
+
+39
+00:02:10,495 --> 00:02:13,294
+Cela vaut aussi pour deux commandes du même
+acheteur.
+
+40
+00:02:13,294 --> 00:02:16,574
+Payées séparément ? Chaque commande a besoin de son
+étiquette.
+
+41
+00:02:16,574 --> 00:02:20,062
+Seul un lot acheté en une commande part avec une
+étiquette.
+
+42
+00:02:20,483 --> 00:02:26,002
+L'étiquette est dans la conversation avec l'acheteur
+et dans vos e-mails. Parfois, c'est une page à
+imprimer,
+
+43
+00:02:26,002 --> 00:02:28,002
+parfois un code sur votre téléphone.
+
+44
+00:02:28,002 --> 00:02:31,043
+Collez l'étiquette à plat sur le plus grand côté.
+
+45
+00:02:31,043 --> 00:02:34,087
+Fixez les bords et laissez le code-barres bien
+visible.
+
+46
+00:02:34,927 --> 00:02:38,448
+Erreur numéro quatre : un emballage que vous ne
+pouvez pas prouver.
+
+47
+00:02:38,448 --> 00:02:41,407
+Si l'article est abîmé à cause d'un mauvais
+emballage,
+
+48
+00:02:41,407 --> 00:02:44,439
+il n'y a pas d'indemnisation et Vinted peut annuler
+la commande.
+
+49
+00:02:44,860 --> 00:02:50,460
+Pour la veste, une enveloppe solide et bien ajustée
+suffit, avec un peu de rembourrage.
+
+50
+00:02:50,460 --> 00:02:53,180
+Les objets fragiles vont dans un carton solide,
+
+51
+00:02:53,180 --> 00:02:54,860
+avec du rembourrage de chaque côté.
+
+52
+00:02:54,860 --> 00:02:57,864
+La boîte d'origine ne compte pas comme carton
+extérieur.
+
+53
+00:02:58,283 --> 00:03:00,283
+Prenez ensuite trois photos.
+
+54
+00:03:00,283 --> 00:03:04,044
+L'article, le colis ouvert et le colis fermé.
+
+55
+00:03:04,044 --> 00:03:08,036
+Cela prend moins d'une minute, et c'est votre preuve
+si l'acheteur signale un dommage.
+
+56
+00:03:08,455 --> 00:03:16,056
+Et si un colis est perdu, le montant dépend du
+transporteur. Aux États-Unis, Vinted indique une
+limite de cent dollars
+
+57
+00:03:16,056 --> 00:03:20,455
+pour USPS et FedEx, mais quinze seulement pour
+SpeedX.
+
+58
+00:03:20,455 --> 00:03:22,135
+Notre veste en valait quarante.
+
+59
+00:03:22,135 --> 00:03:24,936
+Au Royaume-Uni, le maximum est de cinq cents livres.
+
+60
+00:03:24,936 --> 00:03:28,355
+Si vous vendez des articles plus chers, revoyez ces
+réglages.
+
+61
+00:03:29,003 --> 00:03:31,163
+Erreur numéro cinq : le temps.
+
+62
+00:03:31,163 --> 00:03:33,963
+Vous avez cinq jours ouvrés à partir de l'achat.
+
+63
+00:03:33,963 --> 00:03:36,515
+Les week-ends ne comptent pas, mais mieux vaut
+envoyer plus tôt.
+
+64
+00:03:36,936 --> 00:03:39,015
+Voici ce qu'on oublie facilement.
+
+65
+00:03:39,015 --> 00:03:42,135
+Le suivi peut mettre jusqu'à quarante-huit heures à
+s'afficher.
+
+66
+00:03:42,135 --> 00:03:48,376
+Si vous le déposez le dernier jour, Vinted risque de
+ne pas le voir à temps. Appuyez sur : je confirme
+avoir envoyé la commande,
+
+67
+00:03:48,376 --> 00:03:50,347
+et elle ne sera pas annulée à cause de ce retard.
+
+68
+00:03:50,766 --> 00:03:57,486
+Si vous n'y arrivez pas, demandez trois ou cinq
+jours ouvrés de plus. Cela ne compte que si
+l'acheteur accepte.
+
+69
+00:03:57,486 --> 00:04:00,606
+Et si vous partez, activez d'abord le mode vacances.
+
+70
+00:04:00,606 --> 00:04:02,385
+Vos annonces sont alors masquées.
+
+71
+00:04:03,306 --> 00:04:05,066
+Et quand êtes-vous payé ?
+
+72
+00:04:05,066 --> 00:04:11,066
+La commande est terminée quand l'acheteur confirme
+que tout est OK, ou deux jours après la livraison
+s'il ne dit rien.
+
+73
+00:04:11,066 --> 00:04:13,225
+Votre argent est alors disponible sous deux jours,
+
+74
+00:04:13,225 --> 00:04:14,586
+sans compter les week-ends.
+
+75
+00:04:14,586 --> 00:04:16,516
+D'ici là, gardez votre preuve d'envoi.
+
+76
+00:04:17,315 --> 00:04:23,675
+Il y a une autre façon de perdre une vente, et
+Vinted n'en parle pas. La veste était aussi en vente
+ailleurs
+
+77
+00:04:23,675 --> 00:04:25,355
+et s'y est vendue en premier.
+
+78
+00:04:25,355 --> 00:04:28,247
+Vous devez alors annuler, et un acheteur est déçu.
+
+79
+00:04:28,547 --> 00:04:30,507
+C'est pour ce problème que nous faisons un logiciel.
+
+80
+00:04:30,507 --> 00:04:34,026
+Avec Omnivaleur, vous mettez un article sur
+plusieurs plateformes,
+
+81
+00:04:34,026 --> 00:04:37,146
+et quand il se vend, les autres annonces sont
+retirées.
+
+82
+00:04:37,146 --> 00:04:40,161
+Le lien est ci-dessous, avec sept jours d'essai
+gratuit.
+
+83
+00:04:40,961 --> 00:04:42,682
+Voici toute la liste.
+
+84
+00:04:42,682 --> 00:04:46,161
+Avant la vente : un, mesurez le colis emballé.
+
+85
+00:04:46,161 --> 00:04:49,242
+Deux, désactivez les transporteurs trop éloignés.
+
+86
+00:04:49,242 --> 00:04:52,882
+Après la vente : trois, utilisez l'étiquette de la
+commande.
+
+87
+00:04:52,882 --> 00:04:56,041
+Quatre, emballez bien et prenez trois photos.
+
+88
+00:04:56,041 --> 00:04:58,682
+Cinq, envoyez-le sous cinq jours ouvrés
+
+89
+00:04:58,682 --> 00:05:01,028
+et confirmez l'envoi si le suivi tarde.
+
+90
+00:05:01,327 --> 00:05:03,367
+Et s'il faut quand même annuler une vente ?
+
+91
+00:05:03,367 --> 00:05:06,168
+Qui doit appuyer sur le bouton, et que devient
+l'argent ?
+
+92
+00:05:06,168 --> 00:05:08,887
+C'est la question de la prochaine vidéo de cette
+série.
+
+93
+00:05:08,887 --> 00:05:11,208
+Toutes les pages Vinted utilisées sont en lien ci-
+dessous,
+
+94
+00:05:11,208 --> 00:05:12,298
+à vous de vérifier.
+

@@ -49,7 +49,7 @@ elif eng == 'gemini':   # gratis sleutel; de stem leest de regieaanwijzing vaak 
                 c = c + 1 if v else 0
                 if c > best[0]: best = (c, j - c // 2)
             return max(0, lo) + best[1] / sr
-        cuts = [stil(al[0][1] - .9, al[0][1] + .12)]
+        st = max(al[0][1], hw[max(0, k)][1]); cuts = [stil(st - .9, st + .12)]   # wordt het eerste woord anders verstaan, dan staat al[0] op 0 en bleef de aanwijzing erin
         for i, t in g: n0 += len(t.split()); cuts.append(stil(al[n0 - 1][1], al[n0][1] + .15) if n0 < len(al) else len(x) / sr)
         for (i, t), c0, c1 in zip(g, cuts, cuts[1:]): y = x[int(c0 * sr):int(c1 * sr)]; nz = np.where(np.abs(y) > .01)[0]; sf.write(path(i, t), y[max(0, nz[0] - 900):nz[-1] + 2200], sr)
 else:

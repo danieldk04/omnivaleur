@@ -1,0 +1,521 @@
+{
+ "title": "How Vinted Shipping Works",
+ "voice": "Sadaltager",
+ "style": "Read this as the narrator of a calm, well-researched explainer video for adults who sell second-hand clothes. Sound like an experienced teacher who knows the subject: warm, measured, matter-of-fact, clear articulation, natural pauses, falling intonation at the end of statements. No hype, no suspense, no salesman tone.",
+ "take": [
+  [
+   "intro1",
+   "size1"
+  ],
+  [
+   "size2",
+   "carrier2"
+  ],
+  [
+   "carrier3",
+   "label3"
+  ],
+  [
+   "pack1",
+   "pack4"
+  ],
+  [
+   "time1",
+   "paid1"
+  ],
+  [
+   "sold1",
+   "recap2"
+  ]
+ ],
+ "source": "gelezen 23-12-2026: vinted.co.uk/help/753, 482, 51, 447, 243, 740, 65, 706, 1018, 235, 100 en vinted.com/help/1018, 1549, 979, 234",
+ "lines": [
+  [
+   "intro1",
+   "Vinted shipping works like this. The buyer pays for it, and picks the carrier. You get a prepaid label, you stick it on the parcel, and you have five business days to send it. That's all there is to it, until something goes wrong."
+  ],
+  [
+   "intro2",
+   "If you read through Vinted's own help pages, you find five mistakes that can cost you the sale. You can prevent every one of them, and two of them before anything is sold."
+  ],
+  [
+   "intro3",
+   "Our example is this orange puffer jacket, sold for forty dollars. Let's get it to the buyer."
+  ],
+  [
+   "size1",
+   "Mistake one is choosing the parcel size by looking at the item. What travels is the parcel, so that's what has to fit. When you list, Vinted suggests a size, and shows the exact limits of each carrier. So pack the jacket first. Then measure the parcel: length, width, height. And put it on a scale."
+  ],
+  [
+   "size2",
+   "A puffer jacket shows why. Lying flat, it looks like a large parcel. Folded, with the air pressed out, it may fit a size smaller. With a pair of boots, it goes the other way. The boots are small, but the box around them isn't."
+  ],
+  [
+   "size3",
+   "Get it right before it sells, because afterwards the size is fixed. Some carriers accept a bigger parcel at no extra cost. Others may refuse it, or charge extra. The only way to change the size is to cancel the order, and start again."
+  ],
+  [
+   "carrier1",
+   "Mistake two is offering a carrier you can't get to. The buyer chooses at checkout, from the carriers you've left switched on. If that drop-off point is an hour away, that's still where the jacket has to go."
+  ],
+  [
+   "carrier2",
+   "So open Settings, then Shipping, or Postage in the UK, and switch off what you really can't use. Leave the rest on. Vinted says that more options give you a better chance of a sale. Some switches are locked, because there always has to be one option left."
+  ],
+  [
+   "carrier3",
+   "A carrier you switched off can still turn up, if it's the only one that reaches the buyer. In that case, Vinted lets you cancel without negative feedback."
+  ],
+  [
+   "label1",
+   "Mistake three is sending it without the label from that order. Your own stamps, a cheaper carrier, a label from another sale. The parcel may well arrive, but Vinted can't follow it. With no tracking, the order is cancelled after five business days, and the buyer is refunded."
+  ],
+  [
+   "label2",
+   "This also goes for two orders from the same buyer. If they paid separately, each order needs its own label. Only a bundle, bought in one order, goes out on one label."
+  ],
+  [
+   "label3",
+   "You'll find the label in the conversation with the buyer, and in your email. Sometimes it's a page to print, sometimes a code on your phone. Stick a printed label flat on the largest side. Tape down the edges, and keep the barcode fully visible."
+  ],
+  [
+   "pack1",
+   "Mistake four is packing that you can't prove. If the item is damaged because it was packed badly, there's no compensation, and Vinted may cancel the order."
+  ],
+  [
+   "pack2",
+   "For the jacket, a strong mailer bag that fits snugly will do, with some padding inside. Fragile things need a sturdy cardboard box, with padding on every side. The product's original box doesn't count as the outer one."
+  ],
+  [
+   "pack3",
+   "Then take three photos. The item, the open parcel, and the closed parcel. It takes less than a minute, and it's your proof if the buyer reports damage."
+  ],
+  [
+   "pack4",
+   "And if a parcel gets lost, what you get back depends on the carrier. In the US, Vinted lists a limit of one hundred dollars for USPS and for FedEx, but only fifteen for SpeedX. Our jacket was forty. In the UK, the maximum is five hundred pounds. So if you sell more expensive things, look at those switches again."
+  ],
+  [
+   "time1",
+   "Mistake five is the clock. You have five business days, counted from the purchase. Weekends don't count, but it's better to send it sooner."
+  ],
+  [
+   "time2",
+   "Now the part that's easy to miss. Tracking can take up to forty-eight hours to show up. So if you drop it off on the last day, Vinted may not see it in time. Press, I confirm I've sent the order, and it won't be cancelled because of that delay."
+  ],
+  [
+   "time3",
+   "If you can't make it, you can ask for three or five extra business days. That only counts once the buyer says yes. And if you're going away, switch on vacation mode first. In the UK, it's called holiday mode."
+  ],
+  [
+   "paid1",
+   "So when do you get paid? The order is complete when the buyer presses, everything is OK, or two days after delivery if they say nothing. Your money is then available within two days, not counting weekends. Until then, keep your proof of shipping."
+  ],
+  [
+   "sold1",
+   "There's one more way to lose a sale, and it isn't on Vinted's list. The jacket was for sale somewhere else too, and it sold there first. Now you have to cancel, and one buyer is disappointed."
+  ],
+  [
+   "sold2",
+   "That's the problem we make software for. With Omnivaleur, you put one item on several marketplaces, and when it sells, the other listings are taken down. The link is below, and you can try it free for seven days."
+  ],
+  [
+   "recap1",
+   "So here's the whole list. Before it sells: one, measure the packed parcel. Two, switch off the carriers you can't reach. After it sells: three, use the label from that order. Four, pack it snugly, and take three photos. Five, send it within five business days, and press confirm if the tracking is late."
+  ],
+  [
+   "recap2",
+   "And if a sale does have to be cancelled? Who should press the button, and what happens to the money? That's the question for the next video in this series. Every Vinted page we used is linked below, so you can check it yourself."
+  ]
+ ],
+ "geluid": [
+  [
+   "intro1",
+   "pays",
+   0,
+   "pop"
+  ],
+  [
+   "intro1",
+   "prepaid",
+   0,
+   "pop"
+  ],
+  [
+   "intro1",
+   "five",
+   0,
+   "pop"
+  ],
+  [
+   "intro1",
+   "wrong",
+   0,
+   "thud"
+  ],
+  [
+   "intro2",
+   "five",
+   0,
+   "pop"
+  ],
+  [
+   "intro3",
+   "forty",
+   0,
+   "ding"
+  ],
+  [
+   "size1",
+   "travels",
+   0,
+   "pop"
+  ],
+  [
+   "size1",
+   "length",
+   0,
+   "tick"
+  ],
+  [
+   "size1",
+   "width",
+   0,
+   "tick"
+  ],
+  [
+   "size1",
+   "height",
+   0,
+   "tick"
+  ],
+  [
+   "size2",
+   "pressed",
+   0,
+   "whoosh"
+  ],
+  [
+   "size2",
+   "box",
+   0,
+   "pop"
+  ],
+  [
+   "size3",
+   "fixed",
+   0,
+   "thud"
+  ],
+  [
+   "size3",
+   "accept",
+   0,
+   "pop"
+  ],
+  [
+   "size3",
+   "refuse",
+   0,
+   "thud"
+  ],
+  [
+   "size3",
+   "charge",
+   0,
+   "pop"
+  ],
+  [
+   "carrier1",
+   "chooses",
+   0,
+   "tick"
+  ],
+  [
+   "carrier2",
+   "off",
+   0,
+   "tick"
+  ],
+  [
+   "carrier2",
+   "locked",
+   0,
+   "tick"
+  ],
+  [
+   "carrier3",
+   "cancel",
+   0,
+   "ding"
+  ],
+  [
+   "label1",
+   "stamps",
+   0,
+   "pop"
+  ],
+  [
+   "label1",
+   "cheaper",
+   0,
+   "pop"
+  ],
+  [
+   "label1",
+   "another",
+   0,
+   "pop"
+  ],
+  [
+   "label1",
+   "cancelled",
+   0,
+   "thud"
+  ],
+  [
+   "label2",
+   "each",
+   0,
+   "tick"
+  ],
+  [
+   "label3",
+   "print",
+   0,
+   "pop"
+  ],
+  [
+   "label3",
+   "code",
+   0,
+   "pop"
+  ],
+  [
+   "label3",
+   "tape",
+   0,
+   "tick"
+  ],
+  [
+   "pack1",
+   "damaged",
+   0,
+   "thud"
+  ],
+  [
+   "pack2",
+   "mailer",
+   0,
+   "whoosh"
+  ],
+  [
+   "pack3",
+   "item",
+   0,
+   "tick"
+  ],
+  [
+   "pack3",
+   "open",
+   0,
+   "tick"
+  ],
+  [
+   "pack3",
+   "closed",
+   0,
+   "tick"
+  ],
+  [
+   "pack3",
+   "proof",
+   0,
+   "ding"
+  ],
+  [
+   "pack4",
+   "fifteen",
+   0,
+   "thud"
+  ],
+  [
+   "pack4",
+   "switches",
+   0,
+   "tick"
+  ],
+  [
+   "time1",
+   "five",
+   0,
+   "pop"
+  ],
+  [
+   "time2",
+   "order",
+   0,
+   "tick"
+  ],
+  [
+   "time3",
+   "three",
+   0,
+   "pop"
+  ],
+  [
+   "time3",
+   "five",
+   0,
+   "pop"
+  ],
+  [
+   "time3",
+   "yes",
+   0,
+   "ding"
+  ],
+  [
+   "paid1",
+   "ok",
+   0,
+   "tick"
+  ],
+  [
+   "paid1",
+   "available",
+   0,
+   "ding"
+  ],
+  [
+   "sold1",
+   "first",
+   0,
+   "ding"
+  ],
+  [
+   "sold1",
+   "cancel",
+   0,
+   "thud"
+  ],
+  [
+   "sold2",
+   "free",
+   0,
+   "ding"
+  ],
+  [
+   "recap1",
+   "one",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "two",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "three",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "four",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "five",
+   0,
+   "ding"
+  ]
+ ],
+ "muziek": [
+  [
+   "intro1",
+   "size1",
+   "mixkit-282-lofi.mp3"
+  ],
+  [
+   "size1",
+   "label1",
+   "mixkit-480-chill.mp3"
+  ],
+  [
+   "label1",
+   "pack1",
+   "mixkit-135-lofi.mp3"
+  ],
+  [
+   "pack1",
+   "time1",
+   "mixkit-282-lofi.mp3"
+  ],
+  [
+   "time1",
+   "sold1",
+   "mixkit-480-chill.mp3"
+  ],
+  [
+   "sold1",
+   null,
+   "mixkit-135-lofi.mp3"
+  ]
+ ],
+ "youtube": {
+  "titel": "Vinted Shipping: 5 Mistakes That Cancel Your Sale",
+  "alternatieven": [
+   "Vinted Shipping Explained: Labels, Sizes and Deadlines",
+   "Vinted Shipping Label Mistakes That Cost You the Sale"
+  ],
+  "beschrijving": "",
+  "tags": "vinted shipping, how to ship on vinted, vinted shipping label, vinted parcel size, vinted package size, vinted order cancelled, vinted speedx, vinted for sellers, vinted shipping explained",
+  "hoofdstukken": [
+   [
+    "intro1",
+    "How Vinted shipping works"
+   ],
+   [
+    "size1",
+    "Mistake 1: the wrong parcel size"
+   ],
+   [
+    "carrier1",
+    "Mistake 2: carriers you can't reach"
+   ],
+   [
+    "label1",
+    "Mistake 3: not using the Vinted label"
+   ],
+   [
+    "pack1",
+    "Mistake 4: packing you can't prove"
+   ],
+   [
+    "pack4",
+    "Lost parcel: USPS, FedEx, SpeedX and UK limits"
+   ],
+   [
+    "time1",
+    "Mistake 5: the 5 business day deadline"
+   ],
+   [
+    "paid1",
+    "When you get paid on Vinted"
+   ],
+   [
+    "sold1",
+    "Sold twice on two marketplaces"
+   ],
+   [
+    "recap1",
+    "The full checklist"
+   ]
+  ]
+ }
+}

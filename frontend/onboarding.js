@@ -620,9 +620,9 @@
       youtube: "-0JlNQPHsxU", alleenNL: true },
     // Lange uitlegvideo's van ons kanaal. vanaf = het moment dat hij openbaar is; eerder toont YouTube "niet beschikbaar".
     { titel: "More views on Vinted: 6 checks for every listing", tekst: "For items that hardly get seen: fields, title, measurements, photos, hidden listings and price.",
-      youtube: "xrKj73uzkYM", taal: "EN", beeld: "how-to-get-more-views-on-vinted-v2.jpg", vanaf: "2026-12-27T17:05:00Z" },
+      youtube: "xrKj73uzkYM", taal: "EN", geluidNL: true, beeld: "how-to-get-more-views-on-vinted-v2.jpg", vanaf: "2026-12-27T17:05:00Z" },
     { titel: "How Vinted decides which items buyers see", tekst: "Based on Vinted's own help page, with one real jacket as the example. Also works out whether a bump is worth it.",
-      youtube: "Ve_EFmNLO7Y", taal: "EN", beeld: "vinted-algorithm-v2.jpg" },
+      youtube: "Ve_EFmNLO7Y", taal: "EN", geluidNL: true, beeld: "vinted-algorithm-v2.jpg" },
   ];
   const openbaar = (v) => !v.vanaf || Date.now() >= Date.parse(v.vanaf);
   // Bij stilstaande voorraad de video die daar het best bij past, op het moment dat iemand vastloopt.
@@ -631,7 +631,7 @@
     return v ? `<a href="https://www.youtube.com/watch?v=${v.youtube}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit">
       <img src="/assets/blog/video/${v.beeld}" alt="" width="128" height="72" loading="lazy" style="border-radius:8px;object-fit:cover;flex:none">
       <span><b style="display:block;font-size:13.5px;margin-bottom:2px">${esc(v.titel)}</b><span style="font-size:12.5px;color:var(--muted,#485363);line-height:1.5">${esc(v.tekst)}</span>
-      <span style="display:block;font-size:12.5px;font-weight:650;color:var(--blue,#0649c7);margin-top:3px">Watch the video (7 min, English, with subtitles)</span></span></a>` : "";
+      <span style="display:block;font-size:12.5px;font-weight:650;color:var(--blue,#0649c7);margin-top:3px">Watch the video (7 min, also with Dutch audio)</span></span></a>` : "";
   };
   OB.videoTaal = function (knop, taal, basis) {
     const kaart = knop.closest("[data-video]");
@@ -648,7 +648,7 @@
       if (v.youtube) {
         return `<div data-video><div style="position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0a1936"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&playsinline=1" title="${esc(v.titel)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px"><div style="font-weight:700;font-size:13.5px">${esc(v.titel)}</div>
-      <div style="display:flex;gap:4px" translate="no"><span class="ob-taal ob-taal-aan">${v.taal || "NL"}</span></div></div>
+      <div style="display:flex;gap:4px" translate="no"><span class="ob-taal ob-taal-aan">${v.taal || "NL"}</span>${v.geluidNL ? `<span class="ob-taal ob-taal-aan" translate="no">NL</span>` : ""}</div></div>
       <div style="font-size:12.5px;color:var(--muted,#485363);line-height:1.5">${esc(v.tekst)}</div></div>`;
       }
       const start = nl && v.talen.NL ? "NL" : "EN";

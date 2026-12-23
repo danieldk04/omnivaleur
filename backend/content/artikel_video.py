@@ -6,6 +6,8 @@ Nieuwe video: zet hem in VIDEOS en koppel hem hieronder aan de artikelen die het
 `kort` is de link in de YouTube-beschrijving: omnivaleur.com/v/<kort>. Die telt de klik (backend/main.py)
 en stuurt door met de meet-tags van `campagne`. `naar` is de logische volgende stap na die video, per taal: een gratis hulpmiddel
 of een vergelijking (Daniel, 23-12-2026). Zonder `naar` wordt het de homepage.
+`openbaar: None` betekent: wacht op akkoord van Daniel. De korte link werkt dan al, maar geen enkel artikel toont de video.
+`geluid_nl`: het Nederlandse geluidsspoor staat gepubliceerd in Studio.
 """
 from datetime import datetime, timezone
 
@@ -23,6 +25,7 @@ VIDEOS = {
                         "This video goes through the ones that matter most, with one real jacket as the example.",
         "beeld": "/assets/blog/video/vinted-algorithm-v2.jpg",
         "openbaar": datetime(2026, 12, 22, 18, 40, tzinfo=timezone.utc),
+        "geluid_nl": True,
         "duur": "PT7M8S",
         "minuten": 7,
     },
@@ -37,8 +40,24 @@ VIDEOS = {
         "beeld": "/assets/blog/video/how-to-get-more-views-on-vinted-v2.jpg",
         # Ingepland in YouTube Studio op zo 27-12-2026 18:00 (Nederlandse tijd).
         "openbaar": datetime(2026, 12, 27, 17, 0, tzinfo=timezone.utc),
+        "geluid_nl": True,
         "duur": "PT7M8S",
         "minuten": 7,
+    },
+    # Na akkoord: `openbaar` = 29-12-2026 17:00 UTC, koppelen aan de twee artikelen over verzendopties (eerst de nieuwe tekst, zie
+    # docs/overdracht.md) en in frontend/onboarding.js zetten.
+    "verzenden": {
+        "id": "KiwKmzV9ri4",
+        "kort": "shipping",
+        "campagne": "yt-vinted-shipping",
+        "naar": {"en": "/tools/profit-margin-calculator", "nl": "/nl/tools/winstmarge-berekenen"},
+        "titel": "Vinted Shipping: 5 Mistakes That Cancel Your Sale",
+        "beschrijving": "How Vinted shipping works and the five mistakes that can cancel a sale: parcel size, carriers, "
+                        "the label, packing and the deadline. Based on Vinted's own help pages.",
+        "beeld": "/assets/blog/video/vinted-shipping-mistakes.jpg",
+        "openbaar": None,
+        "duur": "PT5M18S",
+        "minuten": 5,
     },
 }
 
@@ -69,7 +88,7 @@ def artikel_video(language: str, slug: str, nu: datetime | None = None) -> dict 
     nu = nu or datetime.now(timezone.utc)
     for sleutel in ARTIKELEN.get((language, slug), ()):
         video = VIDEOS[sleutel]
-        if video["openbaar"] <= nu:
+        if video["openbaar"] and video["openbaar"] <= nu:
             return {
                 **video,
                 "json_ld": {

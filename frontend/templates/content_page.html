@@ -156,7 +156,7 @@
         <img src="{{ video.beeld }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
         <span class="av-knop" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="#111"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
       </a>
-      <figcaption><strong>{{ video.titel }}</strong><br>{% if is_nl %}Onze video van {{ video.minuten }} minuten, in het Engels met ondertiteling. Speelt af via YouTube.{% else %}Our {{ video.minuten }}-minute video, with subtitles. Plays via YouTube.{% endif %}</figcaption>
+      <figcaption><strong>{{ video.titel }}</strong><br>{% if is_nl %}Onze video van {{ video.minuten }} minuten, {{ "met Nederlands geluid en ondertiteling" if video.geluid_nl else "in het Engels met ondertiteling" }}. Speelt af via YouTube.{% else %}Our {{ video.minuten }}-minute video, with subtitles. Plays via YouTube.{% endif %}</figcaption>
     </figure>
     <script>
     document.querySelector('.av-speler').addEventListener('click', function (e) {
