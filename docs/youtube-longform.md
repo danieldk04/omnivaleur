@@ -49,6 +49,7 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 - De klikteller telt alleen een echte paginaklik. Linkcontroles tellen niet, en ook niet wie het dashboard al eens opende (de service worker verandert het verzoek): je eigen Chrome telt dus niet mee, test in een schone browser.
 
 ### Nagesproken geluid (23-12-2026)
+- Daniel keurde de Nederlandse stem goed (23-12-2026, Sadaltager via `gemini-3.8-flash-tts`): zo houden. Duits en Frans heeft hij niet beoordeeld.
 - `dub.py <naam> <nl|de|fr>`: zelfde stem, op de tijden van de Engelse video. Bij exitcode 0 past alles en is elke zin teruggehoord. Kortere spreektekst: `<naam>.dub.json`.
 - De stem leest de regieaanwijzing vaak hardop mee. Het script zoekt daarom de eerste echte woorden van elke alinea en knipt daar. Nooit een spoor plaatsen zonder die controle.
 - Gemini geeft een lang antwoord soms in twee delen: plak alle delen aan elkaar, anders lijkt het alsof er zinnen ontbreken.
