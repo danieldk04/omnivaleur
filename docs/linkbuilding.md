@@ -8,9 +8,9 @@ Regels: niet betalen voor links, geen linkruil, geen oude forumdraden volspammen
 
 | Waar | Adres | Waarom |
 |---|---|---|
-| European Alternatives | https://european-alternatives.eu/admin (account Daniel) | 23-12: geen passende categorie, en producten zonder categorie mogen niet worden ingestuurd. Voorstel "Cross-listing tools for online marketplaces" ingevuld, wacht op Daniels akkoord. Pas na goedkeuring en stemmen kan Omnivaleur erin |
-| SourceForge en Slashdot | https://sourceforge.net/software/vendors/new | 23-12: ingevuld (categorie Multi-Channel eCommerce), wacht op Daniels akkoord op de voorwaarden |
-| G2, Capterra, GetApp, Software Advice | https://www.g2.com/products/new | één aanmelding, vier sites. 23-12: ingevuld, wacht op Daniels akkoord. Capterra niet apart aanmelden |
+| European Alternatives | https://european-alternatives.eu/admin (account Daniel) | 23-12: geen passende categorie, en producten zonder categorie mogen niet worden ingestuurd. Voorstel "Cross-listing tools for online marketplaces" door Daniel verstuurd op 23-12. Pas na goedkeuring en stemmen kan Omnivaleur erin |
+| SourceForge en Slashdot | https://sourceforge.net/software/vendors/new | 23-12: advies NIET doen. Kost nu eenmalig $19 bij publicatie, en de gewone vermelding van Vendoo heeft geen link naar vendoo.co, wel advertenties en alternatieven |
+| G2, Capterra, GetApp, Software Advice | https://www.g2.com/products/new | één aanmelding, vier sites. 23-12: door Daniel verstuurd, G2 meldt "Profile Approved"; de andere drie worden nog gecontroleerd. Capterra niet apart aanmelden |
 | Product Hunt | https://www.producthunt.com | eenmalige lancering |
 
 Teksten om te plakken (Engels):
