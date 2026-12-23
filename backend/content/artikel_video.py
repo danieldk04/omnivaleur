@@ -44,7 +44,6 @@ VIDEOS = {
         "duur": "PT7M8S",
         "minuten": 7,
     },
-    # Nog niet aan de twee artikelen over verzendopties gekoppeld: die spreken de video tegen tot de nieuwe tekst live staat (docs/overdracht.md).
     "verzenden": {
         "id": "KiwKmzV9ri4",
         "kort": "shipping",
@@ -71,6 +70,8 @@ ARTIKELEN = {
     ("nl", "beste-tijd-om-te-plaatsen-op-vinted"): ("algoritme",),
     ("en", "relisting-vs-bumping-second-hand"): ("algoritme",),
     ("nl", "opnieuw-plaatsen-of-omhoogbellen"): ("algoritme",),
+    ("en", "how-to-change-shipping-options-on-vinted"): ("verzenden",),
+    ("nl", "verzendopties-wijzigen-op-vinted"): ("verzenden",),
 }
 
 

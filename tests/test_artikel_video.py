@@ -31,6 +31,9 @@ def test_pagina_toont_video_zonder_youtube_te_laden(monkeypatch):
         "quick_answer": "Kort", "body_html": "<h2>Deel</h2>", "featured_image_url": "/x.jpg", "faq": []})
     monkeypatch.setattr(content, "_related_pages", lambda page: [])
     monkeypatch.setattr(content, "_language_switch", lambda page: None)
+    # Ingeplande video's: kijk naar de pagina zoals die is zodra alles openbaar staat.
+    straks = max(v["openbaar"] for v in av.VIDEOS.values() if v["openbaar"])
+    monkeypatch.setattr(content, "artikel_video", lambda taal, slug: av.artikel_video(taal, slug, straks))
     app = FastAPI()
     app.include_router(content.router)
     client = TestClient(app)
@@ -38,7 +41,7 @@ def test_pagina_toont_video_zonder_youtube_te_laden(monkeypatch):
         html = client.get(content._url_path(taal, "B", slug)).text
         assert html.count('class="av-speler" data-video=') == 1 and '"VideoObject"' in html
         assert "<iframe" not in html
-        assert ("met Nederlands geluid en ondertiteling" in html) == (taal == "nl")
+        assert ("met Nederlands geluid en ondertiteling" in html) == (taal == "nl" and bool(av.artikel_video(taal, slug, straks).get("geluid_nl")))
     assert "artikel-video" not in client.get("/reseller-tools/lego-reselling-automation").text
 
 
