@@ -21939,3 +21939,9 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Analyse en cijfers staan alleen lokaal op Daniels Mac, want deze repo is openbaar. Advies: eerst warme leads omzetten met een persoonlijke voorraadpagina, sturen op aanmeldingen met 100+ artikelen. Daniel: de proef met de voorraadpagina mag gebouwd worden.
 - Hersteld: `grootte_klasse` telde niet-getelde webshops (ads=0) als "onder 100 advertenties". Eerdere uitspraken dat kleine leads niets opleveren leunden deels op die fout.
 - Repo privé: Daniel vindt het goed, maar nog niet gedaan. Gemeten over 5,9 dagen: 5.587 Actions-minuten, waarvan Leadmachine 5.126. Een gratis privérepo krijgt 2.000 per maand, dus koude mail, bronfoto's van klanten en blogs zouden stilvallen. Eerst Leadmachine korter maken of verhuizen.
+
+## 23-12-2026: proef met een eigen voorraadpagina (Claude, akkoord Daniel)
+- Een lead die op onze mail antwoordde krijgt door loting de video of een pagina met zijn eigen openbare advertenties, de prijs en een startknop. Alleen na een antwoord, nooit in mail 1. De pagina staat niet in Google en vervalt na 60 dagen.
+- Meetlat: accounts, en vooral accounts met 100+ artikelen. Pas oordelen bij 40 leads per groep; dat kan maanden duren.
+- Gevonden: `mail_reacties` noemt ook antwoorden als "we maken er geen gebruik van" warm. De warme aantallen en de winnaar van de mailtest zijn daardoor te gunstig. Nog niet hersteld.
+- Open: teksten op `/mp-video` over het Pro-plan en het aantal gebruikers bijwerken voor 01-01.

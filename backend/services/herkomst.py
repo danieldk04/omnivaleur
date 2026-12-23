@@ -64,7 +64,7 @@ def kanaal_van(herkomst: dict | None) -> str | None:
     medium = (herkomst.get("medium") or "").lower()
     ref = (herkomst.get("ref") or "").lower()
     pad = herkomst.get("pad") or ""
-    if "mail" in medium or "mail" in source or pad == "/mp":
+    if "mail" in medium or "mail" in source or pad == "/mp" or pad.startswith("/jouw/"):
         return "Koude mail"
     for tekst in (source, ref):
         if not tekst:

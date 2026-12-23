@@ -579,6 +579,27 @@ async def video_doorsturen(kort: str, request: Request, taken: BackgroundTasks):
     return RedirectResponse(doel, status_code=307, headers={"Vary": "Accept-Language", "Cache-Control": "no-store"})
 
 
+@app.get("/jouw/{code}", include_in_schema=False)
+def voorraad_pagina(code: str, request: Request, taken: BackgroundTasks):
+    """Persoonlijke voorraadpagina voor een lead die antwoordde. Onbekend of verlopen: de gewone video."""
+    from fastapi.responses import HTMLResponse
+    from backend.services import voorraadpagina as vp
+    try:
+        p = vp.lees(code)
+    except Exception as e:  # noqa: BLE001 - bij een storing krijgt de lead de video, geen foutmelding
+        logger.warning("Voorraadpagina niet gelezen: %s", type(e).__name__)
+        p = None
+    if not vp.geldig(p):
+        return RedirectResponse(KORTE_LINKS[content.MAIL_LINK["kort"]], status_code=307)
+    h = request.headers
+    if (h.get("sec-fetch-mode") == "navigate" and h.get("sec-fetch-dest") == "document"
+            and "intern" not in request.query_params
+            and not re.search(r"bot|crawl|spider|slurp|preview|headless", h.get("user-agent") or "bot", re.I)):
+        taken.add_task(vp.tel_bezoek, code)
+    basis = met_site_chrome("voorraad.html", "nl", "/jouw").body.decode("utf-8")
+    return HTMLResponse(vp.vul(basis, p), headers={"Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow"})
+
+
 @app.exception_handler(StarletteHTTPException)
 async def not_found_page(request: Request, exc: StarletteHTTPException):
     """Een dode link gaf kale JSON te zien: {"detail":"Not Found"}.

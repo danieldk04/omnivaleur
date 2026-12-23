@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jouw aanbod op meer plekken | Omnivaleur</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<link rel="icon" type="image/png" href="/logo.png">
+<!-- De persoonlijke code gaat niet naar Analytics: die ziet voor iedereen hetzelfde adres. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ5BVD3GCH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VJ5BVD3GCH', {page_location:'https://omnivaleur.com/jouw?utm_source=koude-mail&utm_medium=cold_email&utm_campaign=voorraadpagina', page_path:'/jouw', traffic_type:(function(){try{if(/[?&]intern=1/.test(location.search))localStorage.setItem('ov_intern','1');return localStorage.getItem('ov_intern')==='1'?'internal':undefined;}catch(e){return undefined;}})()});
+</script>
+<style>
+  .vr-lijst{list-style:none;padding:0;margin:var(--space-lg) 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .vr-lijst li{background:#fff;color:#14213d;border:1px solid rgba(20,33,61,.14);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .vr-lijst img{width:100%;height:180px;object-fit:cover;background:#eef1f5;display:block}
+  .vr-lijst div{padding:14px 16px 16px;display:grid;gap:4px}
+  .vr-lijst b{overflow-wrap:anywhere;line-height:1.3}
+  .vr-lijst small{font-size:.875rem;opacity:.75}
+  .vr-prijs{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin:var(--space-md) 0 0}
+</style>
+</head>
+<body class="sticky-pad">
+<!--site-nav-->
+<main>
+<section class="hero on-field">
+  <div class="wrap" style="padding-top:clamp(32px,6vw,72px)">
+    <p class="page-label">Gemaakt voor [[NAAM]]</p>
+    <h1 class="page-title" style="font-size:clamp(2.25rem,5vw,4.25rem)">Je hebt [[AANTAL]] advertenties op [[KANAAL]].<br>Zet ze ook op andere plekken.</h1>
+    <p class="lede" style="margin-top:var(--space-lg);max-width:56ch">Omnivaleur leest je advertenties in, met foto's, tekst en prijs. Jij kiest welke ook naar [[ANDERS]], Vinted, eBay of je eigen webshop gaan.</p>
+    <div class="hero-cta"><a href="/register" class="btn btn-primary" onclick="gtag('event','cta_click',{cta_location:'voorraad_hero'})">Lees mijn advertenties in</a></div>
+    <p class="hero-terms">7 dagen gratis. Geen creditcard nodig.</p>
+  </div>
+</section>
+<section class="band wrap" aria-labelledby="vb-kop">
+  <h2 id="vb-kop">Een paar van je eigen advertenties</h2>
+  <p class="section-lede">Deze hoef je niet opnieuw te maken. Na het inlezen vink je per artikel aan waar het nog meer mag staan.</p>
+  <ul class="vr-lijst">[[KAARTEN]]</ul>
+</section>
+<section class="band on-tint" aria-labelledby="tijd-kop">
+  <div class="wrap">
+    <h2 id="tijd-kop">Met de hand is dat ongeveer [[UREN]] uur werk</h2>
+    <p class="section-lede">Gerekend met [[MINUTEN]] minuten per advertentie, voor één extra kanaal. Wordt een artikel verkocht, dan haalt Omnivaleur het ook op je andere kanalen weg.</p>
+  </div>
+</section>
+<section class="band on-mint" aria-labelledby="stap-kop">
+  <div class="wrap">
+    <h2 id="stap-kop">Zo begin je</h2>
+    <ol class="steps steps-wide">
+      <li><div><h3>Maak een account</h3><p>Doe dit op een computer met Chrome en installeer de gratis extensie.</p></div></li>
+      <li><div><h3>Lees je advertenties in</h3><p>Je bestaande aanbod komt in je overzicht te staan.</p></div></li>
+      <li><div><h3>Kies je kanalen</h3><p>Begin met een paar artikelen en kijk hoe het bevalt.</p></div></li>
+    </ol>
+  </div>
+</section>
+<section class="band wrap" aria-labelledby="prijs-kop">
+  <h2 id="prijs-kop">Wat het kost</h2>
+  <p class="vr-prijs">[[PRIJS]] per maand</p>
+  <p class="section-lede">Dat is [[PLAN]], het plan dat bij [[AANTAL]] actieve artikelen past. Prijs exclusief btw, vanaf 1 januari 2027. De eerste 7 dagen zijn gratis en je kunt maandelijks opzeggen.</p>
+  <div class="faq-list">
+    <details><summary>Ik heb al een pakket bij [[KANAAL]].</summary><div>Dat kun je gewoon houden. Omnivaleur is er voor de verkoop op je andere kanalen naast [[KANAAL]].</div></details>
+    <details><summary>Moet alles meteen overal staan?</summary><div>Nee. Je kiest per artikel en per kanaal. Je kunt met een paar artikelen beginnen.</div></details>
+    <details><summary>Hoe komen jullie aan deze gegevens?</summary><div>Uit je openbare advertenties op [[KANAAL]], nadat je op mijn mail had gereageerd. Deze pagina staat niet in Google en verdwijnt na 60 dagen. Eerder weghalen? Mail <!--email_off--><a href="mailto:daniel@omnivaleur.nl">daniel@omnivaleur.nl</a><!--/email_off-->.</div></details>
+    <details><summary>Kan ik eerst zien hoe het werkt?</summary><div>Ja, <a href="/mp-video">bekijk de video van 1 minuut</a>.</div></details>
+  </div>
+</section>
+<section class="band on-field" aria-labelledby="slot-kop">
+  <div class="wrap close-band">
+    <div><h2 id="slot-kop">Probeer het met je eigen aanbod</h2><p>Loop je ergens tegenaan, mail me dan. Ik kijk met je mee. Daniel</p></div>
+    <div class="close-act"><a href="/register" class="btn btn-primary" onclick="gtag('event','cta_click',{cta_location:'voorraad_slot'})">Start gratis, 7 dagen</a></div>
+  </div>
+</section>
+</main>
+<!--site-footer-->
+</body>
+</html>

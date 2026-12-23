@@ -56,6 +56,11 @@ Hij kijkt ze niet meer na. Stijl: `docs/schrijfstijl-daniel.md` en `docs/mailsja
 - Draden van affiliate- en creator-outreach zijn van `omnivaleur-affiliate-outreach`: niet aanraken.
 - Uitschrijfverzoek ("stop"): controleer dat het adres op de blokkadelijst van de koude mail staat en noem het.
 
+**Lead die op de koude mail ja zegt (proef sinds 23-12-2026).** Draai eerst `python3.13 scripts/voorraadpagina.py maak <adres>`
+en gebruik sjabloon 1 of 1b uit `docs/mailsjablonen.md`, zoals het script loot. Kreeg de lead de video al, gebruik dan
+`--opvolging`. Lees altijd eerst de hele mailwisseling: de lijst "warm" bevat ook mensen die nee zeiden. Koude leads blijven
+concept. Zet op maandag `voorraadpagina.py stand` in het rapport; oordelen pas bij 40 leads per groep.
+
 ## WhatsApp: alleen klaarzetten, nooit versturen
 **Standaard (Daniel, 21-12-2026): altijd zelf openen, nooit vragen.** Je hebt de toestemming van Daniel permanent. Roep elke
 ronde als eerste WhatsApp-stap zelf `request_access` aan voor `net.whatsapp.WhatsApp` en ga door met lezen. Vraag Daniel
