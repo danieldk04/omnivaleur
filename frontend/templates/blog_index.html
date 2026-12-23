@@ -49,6 +49,10 @@
     </div>
   </header>
 
+  <section class="wrap gidsrij" aria-labelledby="gids-kop">
+    <h2 id="gids-kop" class="fkop">{{ 'Begin hier' if is_nl else 'Start here' }}</h2>
+    <div class="fkaarten">{% for g in gidsen %}<a class="fkaart" href="{{ g.pad }}"><strong>{{ g.naam }}</strong><span>{{ g.kort }}</span></a>{% endfor %}</div>
+  </section>
   <div class="wrap doc-band">
   <div class="cat-filters" role="tablist" aria-label="{{ 'Filter de gidsen op onderwerp' if is_nl else 'Filter guides by category' }}">
     <button type="button" class="cat-chip active" data-filter="all">{{ copy.filters.all }}</button>

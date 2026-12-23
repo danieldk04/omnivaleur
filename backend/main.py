@@ -148,6 +148,8 @@ app.include_router(billing.router)
 app.include_router(tools.router)
 from backend.api import functies  # noqa: E402
 app.include_router(functies.router)   # /features, /marketplaces en de stemming
+from backend.api import gidsen  # noqa: E402
+app.include_router(gidsen.router)   # /guides, /nl/gidsen en Over ons
 app.include_router(content.router)
 app.include_router(beheer.router)
 app.include_router(gebruik.router)

@@ -65,6 +65,8 @@ KANAAL_LINKS: list[dict] = [
 # toch al staan) zodat een kanaal erbij automatisch meeloopt; hij mag daar dus
 # nooit los van gaan leven. Een test bewaakt dat de statische homepage dezelfde
 # verzameling draagt.
+SITE_URL = "https://omnivaleur.com"
+
 WEBSTORE_URL = (
     "https://chromewebstore.google.com/detail/omnivaleur/"
     "gfaogapbhaacfbpdppdcmnkjndlphleh"
@@ -90,3 +92,17 @@ def merk_profielen() -> list[str]:
     if TRUSTPILOT_URL not in uniek:
         uniek.append(TRUSTPILOT_URL)
     return uniek
+
+
+# De schrijver van de gidsen en artikelen, met de pagina Over ons als adres (23-12-2026). Eerder wees de auteur
+# naar de homepage; een zoekmachine kon dus nergens lezen wie dat is. Revaleur is de winkel achter de ervaring.
+AUTEUR_ID = f"{SITE_URL}/about#daniel"
+
+
+def auteur_json_ld() -> dict:
+    return {
+        "@type": "Person", "@id": AUTEUR_ID, "name": "Daniel de Koning", "jobTitle": "Founder, Omnivaleur",
+        "url": f"{SITE_URL}/about", "worksFor": {"@id": f"{SITE_URL}/#organization"},
+        "affiliation": {"@type": "OnlineStore", "@id": "https://revaleur.com/#organization", "name": "Revaleur", "url": "https://revaleur.com/"},
+        "knowsAbout": ["cross-listing", "reselling", "Marktplaats", "2dehands", "Vinted", "eBay", "Shopify", "WooCommerce"],
+    }

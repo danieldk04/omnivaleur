@@ -79,8 +79,8 @@ FUNCTIES = [
             "let_op": ["Je computer moet aanstaan met Chrome open terwijl er advertenties op Marktplaats, 2dehands of Vinted worden geplaatst.", "Sommige rubrieken op Marktplaats en 2dehands kosten geld na de eerste paar advertenties. Omnivaleur stopt voor de betaalknop en betaalt nooit voor je.", "Vinted staat externe tools niet toe in zijn voorwaarden. Je kunt kiezen voor plaatsklaar: dan zet je het artikel zelf op Vinted."],
             "faq": [("Wat is crosslisten?", "Hetzelfde artikel tegelijk op meer dan één marktplaats aanbieden. Meer kopers zien het, en na een verkoop haal je het van de andere sites af."), ("Heb ik op elke marktplaats een account nodig?", "Ja. Je verkoopt onder je eigen naam en met je eigen beoordelingen. Omnivaleur werkt met de accounts die je al hebt."), ("Kan ik crosslisten vanaf mijn telefoon?", "Je artikelen beheren kan op je telefoon. Plaatsen op Marktplaats, 2dehands en Vinted gaat via Chrome op een computer.")],
         },
-        "lees": [("/crosslisting/vinted-to-marktplaats-crosslisting", "From Vinted to Marktplaats"), ("/crosslisting/marktplaats-to-2dehands-crosslisting", "From Marktplaats to 2dehands")],
-        "lees_nl": [("/nl/crosslisten/vinted-naar-marktplaats-crosslisting", "Van Vinted naar Marktplaats"), ("/nl/crosslisten/marktplaats-naar-2dehands-crosslisting", "Van Marktplaats naar 2dehands")],
+        "lees": [("/guides/what-is-cross-listing", "What is cross-listing?"), ("/guides/best-cross-listing-apps", "Cross-listing apps compared"), ("/crosslisting/vinted-to-marktplaats-crosslisting", "From Vinted to Marktplaats"), ("/crosslisting/marktplaats-to-2dehands-crosslisting", "From Marktplaats to 2dehands")],
+        "lees_nl": [("/nl/gidsen/wat-is-crosslisten", "Wat is crosslisting?"), ("/nl/gidsen/beste-crosslisting-apps", "Crosslisting-apps vergeleken"), ("/nl/crosslisten/vinted-naar-marktplaats-crosslisting", "Van Vinted naar Marktplaats"), ("/nl/crosslisten/marktplaats-naar-2dehands-crosslisting", "Van Marktplaats naar 2dehands")],
     },
     {
         "key": "importeren", "groep": "plaatsen", "beeld": "import", "rij": "importeren",

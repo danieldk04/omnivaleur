@@ -566,7 +566,8 @@ def toestemming_sjabloon(taal):
             f'<button class="knop" id="tk-ja">{esc(ja)}</button><button class="knop rand" id="tk-nee">{esc(nee)}</button></div></div></template>')
 
 
-ORGANISATIE = {"@context": "https://schema.org", "@type": "Organization", "name": "Revaleur", "url": DOMEIN + "/",
+ORGANISATIE = {"@context": "https://schema.org", "@type": "Organization", "@id": "https://revaleur.com/#organization", "name": "Revaleur", "url": DOMEIN + "/",
+               "brand": {"@type": "Brand", "name": "Omnivaleur", "url": "https://omnivaleur.com/"},
                "logo": LOGO_OG, "email": MAIL, "sameAs": ["https://www.instagram.com/revaleurshop/", "https://www.youtube.com/@revaleur",
                                                          "https://www.tiktok.com/@revaleurvestige", "https://nl.pinterest.com/Revaleur/"]}
 
@@ -1141,6 +1142,7 @@ def missiepagina(taal, cat):
                                              "Wat begon als een persoonlijke frustratie werd een missie: vintage kopen net zo betrouwbaar en gemakkelijk maken als nieuw kopen."]),
                    ("Waar we naartoe gaan", ["Revaleur groeit uit tot meer dan een webshop: misschien een showroom, een capsulelijn of een contentstudio. Altijd met duidelijkheid, vertrouwen en tijdloze stijl als basis.",
                                             "Want tweedehands hoeft niet tweederangs te zijn. Het betekent slimmere keuzes, echte impact en mode die blijft."])]
+        zelf = ("Ook van ons: Omnivaleur", "Elk stuk van Revaleur staat op meer dan één plek. Om dat bij te houden bouwde ik mijn eigen programma. Dat heet nu ", "Omnivaleur", " en andere tweedehandsverkopers gebruiken het ook, voor Marktplaats, 2dehands, Vinted en eBay.", "https://omnivaleur.com/nl/over-ons")
         werk = [("Opgemeten", "Elk stuk meet ik met de hand op: borstbreedte, lengte en mouwlengte, in centimeters op de foto's."),
                 ("Beoordeeld", "Elk stuk krijgt een eerlijke staat: nieuw met labels, zeer goed of goed. Gebreken staan op de foto's."),
                 ("Gecontroleerd", "Ik controleer labels, stiksels en details op echtheid. 100% authentiek of 200% van je geld terug."),
@@ -1154,6 +1156,7 @@ def missiepagina(taal, cat):
                                           "What started as a personal frustration became a mission: to make buying vintage feel as reliable and effortless as buying new."]),
                    ("Where we are going", ["Revaleur is growing into more than a webshop: perhaps a showroom, a capsule line or a content studio. Always rooted in clarity, trust and timeless style.",
                                           "Because secondhand shouldn't mean second-rate. It should mean smarter choices, real impact and fashion that lasts."])]
+        zelf = ("Also ours: Omnivaleur", "Every Revaleur piece is for sale in more than one place. To keep track of that I built my own software. It is now called ", "Omnivaleur", " and other second-hand sellers use it too, for Marktplaats, 2dehands, Vinted and eBay.", "https://omnivaleur.com/about")
         werk = [("Measured", "I measure every piece by hand: chest width, length and sleeve length, in centimetres in the photos."),
                 ("Graded", "Every piece gets an honest condition: new with tags, very good or good. Flaws are shown in the photos."),
                 ("Checked", "I check labels, stitching and details for authenticity. 100% authentic or 200% of your money back."),
@@ -1166,6 +1169,7 @@ def missiepagina(taal, cat):
             f'<h1>{esc(kop_)}</h1><p>{esc(intro)}</p></div></div></section>'
             f'<section class="sectie"><div class="wrap missie-grid"><div>'
             + "".join(f'<h2>{esc(k)}</h2>' + "".join(f'<p>{esc(x)}</p>' for x in ps) for k, ps in blokken)
+            + f'<h2>{esc(zelf[0])}</h2><p>{esc(zelf[1])}<a href="{zelf[4]}">{esc(zelf[2])}</a>{esc(zelf[3])}</p>'
             + f'</div><figure class="citaat">{f"<img src=\"{foto}\" alt=\"Daniel\">" if foto else ""}<blockquote>{esc(citaat)}</blockquote><figcaption>{esc(rol)}</figcaption></figure></div></section>'
             f'<section class="sectie zacht"><div class="wrap"><div class="sectie-kop"><h2>{esc(hoe)}</h2></div><div class="stappen vier">'
             + "".join(f'<div class="stap"><span class="nr">{i + 1}</span><h3>{esc(k)}</h3><p>{esc(v)}</p></div>' for i, (k, v) in enumerate(werk))

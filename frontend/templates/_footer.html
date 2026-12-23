@@ -34,12 +34,21 @@
     <div class="footer-col">
       <h4>{{ 'Bedrijf' if nl else 'Company' }}</h4>
       <ul>
+        <li><a href="{{ '/nl/over-ons' if nl else '/about' }}">{{ 'Over ons' if nl else 'About us' }}</a></li>
         <li><a href="{{ '/nl/terms' if nl else '/terms' }}">{{ 'Algemene voorwaarden' if nl else 'Terms of Service' }}</a></li>
         <li><a href="{{ '/nl/affiliate' if nl else '/affiliate' }}">{{ 'Partnerprogramma' if nl else 'Partner programme' }}</a></li>
         <li><a href="{{ '/nl/privacy' if nl else '/privacy' }}">{{ 'Privacybeleid' if nl else 'Privacy Policy' }}</a></li>
         <li><!--email_off--><a href="mailto:info@omnivaleur.com">Contact</a><!--/email_off--></li>
         <li><a href="{{ '/nl/tools' if nl else '/tools' }}">{{ 'Gratis tools' if nl else 'Free tools' }}</a></li>
         <li><a href="/ai-info"{% if nl %} hreflang="en"{% endif %}>{{ 'Voor AI-assistenten' if nl else 'For AI assistants' }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ 'Gidsen' if nl else 'Guides' }}</h4>
+      <ul>
+        {% for g in menu(nl)[3].gidsen %}<li><a href="{{ g.pad }}">{{ g.naam }}</a></li>
+        {% endfor %}
       </ul>
     </div>
 

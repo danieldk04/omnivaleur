@@ -57,3 +57,8 @@ Deze regels gaan voor op stap 4 en 5 hieronder waar ze verschillen. Daniel ziet 
 
 ## Wat deze routine bewust niet doet
 Geen nieuwe zoekwoorden zoeken (doet `keyword_planner.py`), geen social trends (doet de trendmotor), geen wijzigingen aan pagina's jonger dan 8 weken sinds de laatste wijziging.
+
+## Gidsen onderhouden (sinds 23-12-2026)
+De vijf gidsen en Over ons staan in `backend/gidsen_data.py`, niet in de database. Elke ronde: (1) meet de positie op crosslisting, marktplaats alternatief, vinted alternatief, vinted pro en beste crosslisting app;
+(2) lees één keer per kwartaal de prijzen en marktplaatsen uit `bronnen` na bij de bron, pas de tabel aan en zet `gewijzigd` op die gids (en GELEZEN als alles is nagelezen); (3) een nieuwe concurrent of gestopte Vinted-ondersteuning komt meteen in "beste apps", in beide talen.
+Bouw geen tweede pagina over hetzelfde woord: voeg toe aan de gids.

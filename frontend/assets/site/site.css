@@ -133,7 +133,7 @@ a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness
 .site-footer { --bg: var(--color-ink); --fg: var(--color-on-dark); --fg-2: var(--color-on-dark-2); --rule: var(--color-rule-ink); --link: var(--color-on-dark); --ring: var(--color-signal); background: var(--bg); color: var(--fg-2); font-size: var(--text-small); }
 .site-footer a { color: var(--color-on-dark); text-decoration: none; }
 .site-footer a:hover { color: var(--color-signal); }
-.site-footer .footer-main { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding: var(--space-3xl) var(--gutter) var(--space-2xl); display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+.site-footer .footer-main { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding: var(--space-3xl) var(--gutter) var(--space-2xl); display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr)); gap: var(--space-xl); }
 .site-footer .footer-logo { display: inline-flex; align-items: center; gap: var(--space-sm); font: 600 clamp(2rem, 3.4vw, 2.75rem)/1 var(--font-display); letter-spacing: -0.02em; }
 .site-footer .footer-logo img { width: 59px; height: 32px; }
 .site-footer .footer-brand p { margin-top: var(--space-md); max-width: 46ch; }
@@ -635,3 +635,44 @@ html:not(.js) .sale-btn, html:not(.js) .sale-reset, html:not(.js) .sale-col-act 
 @media (prefers-reduced-motion: reduce) { .mega, .mega *, .nav-pijl svg { transition: none !important; } }
 /* Smalle laptop: de vier pijltjes kosten ruimte; "Hoe het werkt" valt weg (staat op de homepage en in het telefoonmenu). */
 @media (min-width: 1121px) and (max-width: 1279px) { .site-nav .nav-links { gap: 20px; margin-left: 0; } .site-nav .nav-links > a[href$="#how-it-works"] { display: none; } }
+
+/* Gidsen (/guides, /nl/gidsen) en Over ons */
+.gmeta { margin-top: var(--space-md); font-size: var(--text-small); color: var(--fg-2); max-width: 68ch; }
+.gmeta a { color: inherit; }
+.page-head:has(.gmeta) h1 { font-size: clamp(2.25rem, 4.4vw, 4rem); max-width: 22ch; }
+.gids { display: grid; grid-template-columns: 240px minmax(0, 820px); gap: var(--space-2xl); align-items: start; }
+.ginhoud { position: sticky; top: 96px; font-size: var(--text-small); }
+.ginhoud strong { font-family: var(--font-display); }
+.ginhoud ol { list-style: none; margin: var(--space-sm) 0 0; padding: 0; border-left: 2px solid var(--color-rule); }
+.ginhoud a { display: block; padding: var(--space-2xs) 0 var(--space-2xs) var(--space-md); color: var(--color-muted); text-decoration: none; line-height: 1.35; }
+.ginhoud a:hover { color: var(--color-field); }
+.gantwoord { padding: var(--space-lg); border-radius: var(--radius); background: var(--color-paper-2); font-size: var(--text-lede); line-height: 1.5; }
+.gtekst section { margin-top: var(--space-xl); scroll-margin-top: 96px; }
+.gtekst section > p, .gtekst section > ul, .gtekst section > ol { margin-top: var(--space-sm); max-width: 70ch; }
+.gtekst section > ul, .gtekst section > ol { padding-left: 1.3em; }
+.gtekst section > ul { list-style: disc; }
+.gtekst section > ol { list-style: decimal; }
+.gtekst section > ul li, .gtekst section > ol li { margin-top: var(--space-xs); padding-left: var(--space-2xs); }
+.gtekst .faq-list { margin-top: var(--space-md); }
+.gtabel { margin-top: var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius); background: #fff; }
+.gtabel table:has(th:nth-child(4)) { min-width: 560px; }
+.gtabel table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+.gtabel th, .gtabel td { padding: var(--space-sm) var(--space-md); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-rule); }
+.gtabel tr:last-child > * { border-bottom: 0; }
+.gtabel thead th { background: var(--color-paper-2); }
+.gtabel tbody th { font-weight: 600; }
+.gnoot, .gbron { margin-top: var(--space-sm); font-size: var(--text-small); color: var(--color-muted); }
+.gbron { margin-top: var(--space-xl); }
+.gauteur { display: flex; gap: var(--space-md); align-items: center; margin-top: var(--space-lg); padding-block: var(--space-md); border-block: 1px solid var(--color-rule); }
+.gauteur img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.gcijfers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin: 0; }
+.gcijfers > div { padding-top: var(--space-md); border-top: 3px solid var(--color-field); }
+.gcijfers dt { font: 700 clamp(2.25rem, 4vw, 3.5rem)/1 var(--font-display); }
+.gcijfers dd { margin: var(--space-xs) 0 0; color: var(--color-muted); }
+.gidsrij { padding-top: var(--space-2xl); }
+.site-nav .nav-links .mega-gidsen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+.site-nav .nav-links .mega-gidsen a { padding: var(--space-2xs) var(--space-md); border: 1px solid var(--color-rule); border-radius: 999px; background: #fff; }
+.site-nav .nav-links .mega-gidsen a:hover { border-color: var(--color-field); color: var(--color-field); }
+@media (max-width: 1000px) { .gids { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .ginhoud { position: static; } }
+@media (max-width: 640px) { .gcijfers { grid-template-columns: minmax(0, 1fr); } .gtabel th, .gtabel td { padding: var(--space-sm); } }
+@media (min-width: 1100px) { .gidsrij .fkaarten { grid-template-columns: repeat(5, minmax(0, 1fr)); } .gidsrij .fkaart { padding: var(--space-md); } }

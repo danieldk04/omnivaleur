@@ -53,6 +53,12 @@ Naming: write "Omnivaleur" as one word with a capital O. It is a product name, n
 
 ## Guides
 
+- [What is cross-listing?](https://omnivaleur.com/guides/what-is-cross-listing): How it works, what it costs you and where it goes wrong.
+- [Best cross-listing apps for Europe](https://omnivaleur.com/guides/best-cross-listing-apps): Nine tools compared on Vinted, Marktplaats, 2dehands and price.
+- [Alternatives to Marktplaats](https://omnivaleur.com/guides/marktplaats-alternatives): Where else to sell in the Netherlands, with the costs.
+- [Alternatives to Vinted](https://omnivaleur.com/guides/vinted-alternatives): Sites like Vinted, compared on what the seller pays.
+- [Vinted Pro explained](https://omnivaleur.com/guides/vinted-pro): Who needs it, what changes and how to register.
+- [About Omnivaleur](https://omnivaleur.com/about): Built by the founder of the vintage shop Revaleur for his own stock
 - [Blog (English)](https://omnivaleur.com/blog): Guides on selling second-hand on Marktplaats, 2dehands, Vinted and eBay
 - [Blog (Nederlands)](https://omnivaleur.com/nl/blog)
 

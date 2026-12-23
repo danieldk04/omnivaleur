@@ -22,10 +22,11 @@ from backend.content.branding import (  # noqa: F401  (her-geëxporteerd voor de
     TRUSTPILOT_URL,
     WEBSTORE_URL,
     merk_profielen,
+    auteur_json_ld,
 )
 from backend.content.pipeline import run_pipeline, _software_json_ld
 from backend.database import get_db, naast_de_lus
-from backend import kanalen_data
+from backend import functies_data, gidsen_data, kanalen_data, tools_data
 from backend.menu_data import menu
 from backend.tools_data import TOOLS, sitemap_paden, tool_pad
 
@@ -152,6 +153,12 @@ def _language_switch(page: dict) -> dict | None:
 
     if page.get("translation_of"):
         source_region, source_pillar, source_slug = page["translation_of"].split(":")
+        # Samengevoegde Engelse pagina: de knop EN gaat meteen naar de pagina die bleef, maar hreflang niet
+        # (die hoort alleen tussen twee pagina's die elkaars vertaling zijn).
+        doel = SAMENGEVOEGD.get(source_pillar, {}).get(source_slug)
+        doel = doel.get("en") if isinstance(doel, dict) else doel
+        if doel:
+            return {"language": "en", "url": _url_path("en", source_pillar, doel), "omgeleid": True}
         return {"language": "en", "url": _url_path("en", source_pillar, source_slug)}
 
     own_intent = f"{page['region']}:{page['pillar']}:{page['slug']}"
@@ -350,14 +357,14 @@ def _render_page(request: Request, language: str, pillar: str, slug: str) -> HTM
 
     language_switch = _language_switch(page)
     hreflang_variants = [{"region": page.get("language", "en"), "url": canonical}]
-    if language_switch:
+    if language_switch and not language_switch.get("omgeleid"):
         hreflang_variants.append({"region": language_switch["language"], "url": f"{SITE_URL}{language_switch['url']}"})
 
     # x-default hoort naar de ENGELSE versie te wijzen, altijd. Voorheen zette
     # elke taalversie zichzelf als x-default, dus de NL- en de EN-pagina claimden
     # allebei de standaardversie te zijn — een tegenstrijdig signaal waar Google
     # er willekeurig één van kiest.
-    if page.get("translation_of") and language_switch:
+    if page.get("translation_of") and language_switch and not language_switch.get("omgeleid"):
         x_default = f"{SITE_URL}{language_switch['url']}"
     else:
         x_default = canonical
@@ -377,7 +384,9 @@ def _render_page(request: Request, language: str, pillar: str, slug: str) -> HTM
         ],
     }
 
-    article_json_ld = page.get("article_json_ld") or {}
+    article_json_ld = dict(page.get("article_json_ld") or {})
+    if article_json_ld:
+        article_json_ld["author"] = auteur_json_ld()  # opgeslagen kopieen wezen naar de homepage in plaats van Over ons
     og_image = page.get("featured_image_url") or article_json_ld.get("image") or f"{SITE_URL}/logo.png"
 
     return templates.TemplateResponse(
@@ -553,6 +562,7 @@ def _render_blog_index(request: Request, language: str = "en") -> HTMLResponse:
             "x_default": f"{SITE_URL}{BLOG_INDEX_PATHS['en']}",
             "language_switch": {"language": other, "url": BLOG_INDEX_PATHS[other]},
             "copy": BLOG_INDEX_COPY[language],
+            "gidsen": [{"pad": gidsen_data.gids_pad(g, language), **g[language]} for g in gidsen_data.GIDSEN],
             "item_list_json_ld": item_list_json_ld,
             "org_json_ld": merk_json_ld(),
             "merk_links": MERK_LINKS,
@@ -592,6 +602,11 @@ STATIC_SITEMAP_URLS = [
 
 STATIC_SITEMAP_URLS += sitemap_paden()
 STATIC_SITEMAP_URLS += kanalen_data.sitemap_paden()   # functie- en kanaalpagina's
+STATIC_SITEMAP_URLS += gidsen_data.sitemap_paden()
+# Datum van de laatste echte wijziging, voor de vaste pagina's waarvan we die bijhouden.
+LASTMOD = {p: tools_data.GEWIJZIGD for p, _, _ in sitemap_paden()}
+LASTMOD |= {p: functies_data.GEWIJZIGD for p, _, _ in kanalen_data.sitemap_paden()}
+LASTMOD |= {p: gidsen_data.GELEZEN for p, _, _ in gidsen_data.sitemap_paden()}
 
 
 @router.get("/sitemap.xml")
@@ -599,7 +614,7 @@ def content_sitemap():
     db = get_db()
     rows = db.table("content_pages").select("language,pillar,slug,updated_at").eq("status", "published").execute().data or []
     urls = [
-        f"<url><loc>{SITE_URL}{path}</loc><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
+        f"<url><loc>{SITE_URL}{path}</loc>{f"<lastmod>{LASTMOD[path]}</lastmod>" if path in LASTMOD else ""}<changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
         for path, freq, prio in STATIC_SITEMAP_URLS
     ]
     for r in rows:
@@ -692,7 +707,7 @@ def merk_json_ld() -> dict:
             "Omnivaleur cross-lists second-hand items to Marktplaats, 2dehands, "
             "Vinted, eBay, Shopify and WooCommerce from one dashboard, each in the right language."
         ),
-        "email": "info@revaleur.com",
+        "email": "info@omnivaleur.com",
         "vatID": "NL004117227B97",
         "address": {
             "@type": "PostalAddress",

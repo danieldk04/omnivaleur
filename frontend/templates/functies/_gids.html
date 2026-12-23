@@ -1,0 +1,95 @@
+{#- De gidsen en Over ons. Gevuld door backend/api/gidsen.py; kop en staart gelijk aan _pagina.html. -#}
+<!DOCTYPE html>
+<html lang="{{ taal }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.titel }}</title>
+<meta name="description" content="{{ t.meta }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="en" href="{{ en_url }}">
+<link rel="alternate" hreflang="nl" href="{{ nl_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ en_url }}">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:type" content="{{ 'article' if soort == 'gids' else 'website' }}">
+<meta property="og:site_name" content="Omnivaleur">
+<meta property="og:locale" content="{{ 'nl_NL' if nl else 'en_GB' }}">
+<meta property="og:title" content="{{ t.titel }}">
+<meta property="og:description" content="{{ t.meta }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="https://omnivaleur.com/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ5BVD3GCH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VJ5BVD3GCH', (function(){try{if(/[?&]intern=1/.test(location.search))localStorage.setItem('ov_intern','1');if(/[?&]intern=0/.test(location.search))localStorage.removeItem('ov_intern');return localStorage.getItem('ov_intern')==='1'?{traffic_type:'internal'}:{};}catch(e){return{};}})());
+</script>
+{% include "_site_chrome_style.html" %}
+</head>
+<body>
+{% include "_nav.html" %}
+{%- set reg = '/register?taal=nl' if nl else '/register' %}
+<main>
+{% if soort == 'gids' %}
+<header class="page-head on-field">
+  <div class="wrap">
+    <nav class="kruimel" aria-label="{{ 'Kruimelpad' if nl else 'Breadcrumb' }}"><a href="{{ '/nl' if nl else '/' }}">Omnivaleur</a> <span>›</span> <a href="{{ blog_pad }}">Blog</a> <span>›</span> {{ t.naam }}</nav>
+    <h1>{{ t.h1 }}</h1>
+    <p class="gmeta">{{ 'Door' if nl else 'By' }} <a href="{{ over_pad }}" rel="author">Daniel</a>, {{ 'oprichter van Omnivaleur en Revaleur' if nl else 'founder of Omnivaleur and Revaleur' }}. {{ 'Bijgewerkt op' if nl else 'Updated' }} {{ datum }}. {{ minuten }} {{ 'minuten lezen' if nl else 'min read' }}.</p>
+  </div>
+</header>
+<article class="band band-klein wrap gids">
+  <aside class="ginhoud" aria-label="{{ 'Inhoud' if nl else 'Contents' }}">
+    <strong>{{ 'In deze gids' if nl else 'In this guide' }}</strong>
+    <ol>{% for id, kop, _ in t.delen %}<li><a href="#{{ id }}">{{ kop }}</a></li>{% endfor %}<li><a href="#faq">{{ 'Veelgestelde vragen' if nl else 'Frequently asked questions' }}</a></li></ol>
+  </aside>
+  <div class="gtekst">
+    <p class="gantwoord">{{ t.antwoord }}</p>
+    {%- for id, kop, inhoud in t.delen %}
+    <section id="{{ id }}"><h2 class="fkop">{{ kop }}</h2>{{ inhoud|safe }}</section>
+    {%- endfor %}
+    <section id="faq"><h2 class="fkop">{{ 'Veelgestelde vragen' if nl else 'Frequently asked questions' }}</h2>
+      <div class="faq-list">{% for q, a in t.faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div></section>
+    <p class="gbron"><b>{{ 'Bronnen:' if nl else 'Sources:' }}</b> {% for naam, url in bronnen %}<a href="{{ url }}" rel="noopener nofollow" target="_blank">{{ naam }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. {{ 'Gelezen in december 2026.' if nl else 'Read in December 2026.' }}</p>
+    <aside class="gauteur"><img src="/assets/blog/author-daniel.webp" alt="" width="64" height="64" loading="lazy"><p><b>Daniel</b> {{ 'verkoopt zelf tweedehands met Revaleur (4,9 uit 790 reviews op Vinted) en bouwde Omnivaleur voor zijn eigen voorraad.' if nl else 'sells second-hand himself with Revaleur (4.9 from 790 reviews on Vinted) and built Omnivaleur for his own stock.' }} <a href="{{ over_pad }}">{{ 'Meer over ons' if nl else 'More about us' }}</a></p></aside>
+    <p class="flinks"><b>{{ 'Lees verder:' if nl else 'Read on:' }}</b> {% for p, naam in t.lees %}<a href="{{ p }}">{{ naam }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  </div>
+</article>
+{% else %}
+<header class="page-head on-field">
+  <div class="wrap">
+    <nav class="kruimel" aria-label="{{ 'Kruimelpad' if nl else 'Breadcrumb' }}"><a href="{{ '/nl' if nl else '/' }}">Omnivaleur</a> <span>›</span> {{ t.naam }}</nav>
+    <h1>{{ t.h1 }}</h1>
+    <p class="lede">{{ t.lede }}</p>
+  </div>
+</header>
+<section class="band band-klein wrap">
+  <dl class="gcijfers">{% for getal, uitleg in t.cijfers %}<div><dt>{{ getal }}</dt><dd>{{ uitleg }}</dd></div>{% endfor %}</dl>
+  <p class="gnoot">{{ t.cijfernoot }}</p>
+  <div class="gtekst gover">{% for kop, inhoud in t.delen %}<section><h2 class="fkop">{{ kop }}</h2>{{ inhoud|safe }}</section>{% endfor %}
+    <section><h2 class="fkop">{{ t.bedrijf }}</h2><p>Revaleur, Kleine Melanen 5, 4614 RG Bergen op Zoom. KvK 86792423, {{ 'btw' if nl else 'VAT' }} NL004117227B97.<br><!--email_off--><a href="mailto:info@omnivaleur.com">info@omnivaleur.com</a><!--/email_off--></p></section></div>
+</section>
+{% endif %}
+
+<section class="band on-field" aria-labelledby="slot-kop">
+  <div class="wrap close-band">
+    <div><h2 id="slot-kop">{{ 'Probeer het met je eigen artikelen' if nl else 'Try it with your own items' }}</h2>
+      <p>{{ '7 dagen gratis. Geen creditcard nodig.' if nl else '7 days free. No credit card needed.' }}</p></div>
+    <div class="close-act"><a href="{{ reg }}" class="btn btn-primary" data-cta="gids_onder">{{ 'Start gratis' if nl else 'Start free trial' }}</a></div>
+  </div>
+</section>
+</main>
+{% include "_footer.html" %}
+<script>
+  addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="/register"]'):null;
+    if(!a) return;
+    gtag('event','cta_click',{cta_location:a.getAttribute('data-cta')||'gids_menu'});
+    gtag('event','verkoper_intentie',{doel:'aanmelden'});
+  },{capture:true,passive:true});
+</script>
+</body>
+</html>

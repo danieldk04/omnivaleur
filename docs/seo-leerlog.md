@@ -116,3 +116,25 @@ Indexering aangevraagd op 20-12 voor 8 van de 9 testpagina's. how-many-listings-
 - Nog aanvragen, in deze volgorde: /nl/marketplaces, /nl/functies, /nl/marketplaces/vinted, /marketplaces/marktplaats, daarna de overige functiepagina's (sla over wat Google al zelf heeft opgenomen).
 - Bing: 46 adressen via IndexNow ingestuurd en in Bing Webmaster Tools als ontvangen gezien; sitemap zonder fouten, laatst gelezen 20-12 (295 adressen, dus nog zonder de nieuwe). Bing meldt te weinig links vanaf sterke sites.
 - 23-12 later op de dag: uitklapmenu in de kopregel, elke pagina linkt nu naar alle functies, kanalen en tools.
+
+## 23-12-2026: waarom concurrenten boven ons staan (gemeten), en wat we eraan deden
+Gemeten: Google in NL, BE en VK (22 zoekopdrachten, niet ingelogd op locatie), Google Keyword Planner, eigen Search Console over 3 maanden, Bing Webmaster Tools (links).
+
+| Zoekwoord (volume per maand) | Wie bovenaan stond | Wij | Oorzaak |
+|---|---|---|---|
+| crosslisten, vinted marktplaats koppelen (NL, klein) | wij | 1 | pagina bestaat |
+| crosslisting (NL 50, BE 140) | crosslist.com, ruit.es (blog "wat is crosslisting"), vendoo, relistly | nergens | geen uitlegpagina |
+| cross listing vinted (VK 40) | crosslist, reddit, resaleos, aistetic, relistly | nergens | geen vergelijking |
+| marktplaats alternatief (NL 480) | marktplaats-alternatief.nl, reddit, blogs uit 2017 en 2019 | nergens | geen pagina, zwakke concurrentie |
+| vinted alternatives (VK 480) | reddit, listingmonster, kleine blogs | nergens | geen pagina |
+| vinted pro (NL 720, BE 590, VK 2.900) | Vinted, daarna kleine winkels | nergens | geen pagina |
+| cross listing (VK 3.600, VS 8.100), cross listing app (VK 320) | vendoo, crosslist, zipsale | nergens | links en merk: crosslist 607 verwijzende domeinen, ruit 110, wij 4 |
+| marktplaats zakelijk, marktplaats api | Marktplaats zelf | nergens | niet te winnen, overgeslagen |
+
+- Links zijn NIET de verklaring voor de kleinere woorden: relistly.io heeft 5 verwijzende domeinen en staat toch op pagina 1, met een vergelijking van ongeveer 1.200 woorden. Voor "cross listing" zelf zijn links het wel.
+- Onderscheid: Crosslist bedient volgens de eigen prijspagina geen EU-gebruikers en geeft nieuwe klanten geen Vinted (blog, bijgewerkt 29-10-2026), Vendoo noemt Vinted niet, Zipsale is voor het VK, Ruit heeft geen Marktplaats. Geen gevonden vergelijking behandelde Marktplaats en 2dehands.
+- Gedaan: vijf gidsen EN en NL (backend/gidsen_data.py), Over ons (/about, /nl/over-ons) met auteur in de schema's van alle artikelen, gids-links in menu, voettekst, blogindex en onder elk route- en vergelijkingsartikel, lastmod voor de vaste pagina's, twee hreflangs naar samengevoegde pagina's weg, link van revaleur.com/pages/our-mission.
+- Niet gebouwd: "Marktplaats koppelen aan webshop" (bestaat als /nl/functies/webshop-koppelen, zou zichzelf beconcurreren) en "vinted bot".
+- Technische doorlichting: 343 van 343 pagina's 200, geen trager dan 1 s, geen dubbele titels, canonicals goed.
+- Titels van de gidsen niet wijzigen voor 17-02-2027. Eerste oordeel 28 dagen na opname door Google; vergelijk met de kolom "Wij" hierboven.
+- Google-indexering nog aan te vragen, VOOR de lijst hierboven: /nl/gidsen/beste-crosslisting-apps, /guides/best-cross-listing-apps, /nl/gidsen/wat-is-crosslisten, /guides/what-is-cross-listing, /nl/gidsen/marktplaats-alternatieven, /nl/gidsen/vinted-pro-zakelijk-verkopen, /nl/gidsen/vinted-alternatieven, /guides/vinted-alternatives, /guides/vinted-pro, /about.

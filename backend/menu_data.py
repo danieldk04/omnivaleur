@@ -6,6 +6,7 @@ tool staat vanzelf in het menu (wel een icoon toevoegen bij ICONEN, tests/test_m
 from functools import lru_cache
 
 from backend.functies_data import FUNCTIES, GROEPEN, KANAAL_LOGO, KANAAL_NAAM, KANALEN, functie_pad
+from backend.gidsen_data import GIDSEN, gids_pad
 from backend.kanalen_data import KANAAL_KORT, kanaal_pad
 from backend.tools_data import GROEP_NAAM, TOOLS, tool_pad
 from backend.tools_data import GROEPEN as TOOLGROEPEN
@@ -64,6 +65,7 @@ def menu(nl: bool) -> list[dict]:
                    # Rekenvoorbeeld: 45 - 15 - 5 = 25.
                    "som": [(k("Sold for", "Verkocht voor"), "€ 45"), (k("Bought for", "Ingekocht voor"), "- € 15"), (k("Shipping", "Verzending"), "- € 5"), (k("Left over", "Over"), "€ 25")]}},
         {"id": "blog", "pad": voor + "/blog", "label": "Blog", "alles": k("All articles", "Alle artikelen"),
+         "gidsen": [{"pad": gids_pad(g, taal), "naam": g[taal]["naam"]} for g in GIDSEN],
          "artikelen": [{"pad": p, "naam": n, "beeld": f"/assets/site/menu/{b}.webp"} for p, n, b in BLOG[taal]],
          "kaart": {"kleur": "on-field", "kop": k("Learn to sell more", "Leer meer verkopen"), "tekst": k("Guides on Vinted, Marktplaats, 2dehands and eBay, written for resellers.", "Gidsen over Vinted, Marktplaats, 2dehands en eBay, voor verkopers."),
                    "knop": k("Read all articles", "Lees alle artikelen"), "pad": voor + "/blog"}},

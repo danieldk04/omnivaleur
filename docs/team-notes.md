@@ -21967,3 +21967,8 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - De stemlijst bevat alleen sites die op 23-12 echt bestonden. Kapaza, Vide Dressing en Momox stonden op onze oude lijst maar kunnen niet (doorgestuurd, weg, koopt zelf in). Bol en Amazon staan er bewust niet in.
 - eBay: de site beloofde 17 landen, we plaatsen op ebay.nl. Rechtgezet op /marketplaces.
 - Werkafspraak voor deze pagina's: alleen beschrijven wat voor elke klant werkt, met de grenzen erbij. `tests/test_functiepaginas.py` bewaakt opbouw, links en de stemming.
+
+## 23-12-2026: vijf gidsen, Over ons en een link vanaf Revaleur (opdracht Daniel: uitzoeken waarom concurrenten ranken en het toepassen)
+- Uitslag en metingen: docs/seo-leerlog.md, zelfde datum. Kort: voor de kleinere woorden ontbrak de pagina, voor "cross listing" ontbreken links.
+- Over ons vertelt dat Omnivaleur begon als programma voor de eigen voorraad van Revaleur (4,9 uit 790 Vinted-reviews). Verandert dat cijfer, pas dan gidsen_data.OVER en `_gids.html` aan.
+- revaleur.com linkt op de missiepagina naar Omnivaleur. Bewust niet in de voettekst van de winkel: kopers hebben er niets aan.

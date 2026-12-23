@@ -39,6 +39,9 @@
               {%- for x in m.artikelen or [] %}
               <a class="mega-art" href="{{ x.pad }}"><img data-src="{{ x.beeld }}" alt="" width="520" height="273"><b>{{ x.naam }}</b></a>
               {%- endfor %}
+              {%- if m.gidsen %}
+              <div class="mega-gidsen"><b>{{ 'Begin hier' if nl else 'Start here' }}</b>{% for x in m.gidsen %}<a href="{{ x.pad }}">{{ x.naam }}</a>{% endfor %}</div>
+              {%- endif %}
               <a class="mega-alles{% if m.logos %} mega-tegel{% endif %}" href="{{ m.pad }}">{{ m.alles }} <span aria-hidden="true">→</span></a>
             </div>
             <a class="mega-kaart {{ m.kaart.kleur }}" href="{{ m.kaart.pad }}"><strong>{{ m.kaart.kop }}</strong><span>{{ m.kaart.tekst }}</span>

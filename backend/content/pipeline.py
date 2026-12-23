@@ -13,6 +13,7 @@ import re
 from datetime import datetime, timezone
 
 from backend.content.generator import generate_page_content, needs_dutch_translation, translate_to_dutch, inject_article_screenshots
+from backend.content.branding import auteur_json_ld
 from backend.content.hero import generate_hero
 from backend.content.web_images import inject_platform_images
 from backend.content.infographics import inject_infographics
@@ -237,13 +238,7 @@ def _save_page_row(
         "headline": generated["h1"],
         "description": generated["meta_description"],
         "image": featured_image_url or f"{SITE_URL}/logo.png",
-        "author": {
-            "@type": "Person",
-            "name": "Daniel de Koning",
-            "jobTitle": "Founder, Omnivaleur",
-            "url": SITE_URL,
-            "knowsAbout": ["cross-listing", "reselling", "Marktplaats", "Vinted", "eBay", "Etsy", "Shopify", "WooCommerce"],
-        },
+        "author": auteur_json_ld(),
         "publisher": {
             "@type": "Organization",
             # Vast id + sameAs: hiermee is de uitgever van elk artikel dezelfde
