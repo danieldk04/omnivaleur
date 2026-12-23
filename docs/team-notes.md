@@ -21934,3 +21934,8 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Los hiervan rood op main: `tests/test_video_opvolging.py::test_alles_in_orde_de_stoplijst_gaat_mee_naar_de_wachtrij` (nep-wachtrij in de test neemt een argument te weinig).
 
 **23-12 (leadgen aanvullen):** wachtrij voor 87, na 87; script deed niets (genoeg leads). Koude-mailronde draaide de laatste 24 uur (5 geslaagde runs, workflow_dispatch 23-12 07:59 UTC loopt), geen gat.
+
+## 23-12-2026: volgende groeistap (Claude, vraag Daniel)
+- Analyse en cijfers staan alleen lokaal op Daniels Mac, want deze repo is openbaar. Advies: eerst warme leads omzetten met een persoonlijke voorraadpagina, sturen op aanmeldingen met 100+ artikelen. Daniel: de proef met de voorraadpagina mag gebouwd worden.
+- Hersteld: `grootte_klasse` telde niet-getelde webshops (ads=0) als "onder 100 advertenties". Eerdere uitspraken dat kleine leads niets opleveren leunden deels op die fout.
+- Repo privé: Daniel vindt het goed, maar nog niet gedaan. Gemeten over 5,9 dagen: 5.587 Actions-minuten, waarvan Leadmachine 5.126. Een gratis privérepo krijgt 2.000 per maand, dus koude mail, bronfoto's van klanten en blogs zouden stilvallen. Eerst Leadmachine korter maken of verhuizen.

@@ -803,6 +803,8 @@ def grootte_klasse(ads) -> str:
         a = int(ads)
     except (TypeError, ValueError):
         return "onbekend"
+    if a <= 0:  # webshops en kaartleads krijgen ads=0 mee: niet geteld, dus niet "klein"
+        return "onbekend"
     return "onder 100" if a < 100 else "100-499" if a < 500 else "500-1999" if a < 2000 else "2000+"
 
 

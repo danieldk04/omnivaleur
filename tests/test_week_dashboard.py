@@ -232,3 +232,11 @@ def test_mrr_lopende_week_telt_alles_wat_stripe_actief_noemt():
     eerste = {"k1": nu - 40 * 86400}          # k2 heeft nog geen betaalde factuur
     reeks = W.mrr_per_week(subs, eerste, W.weekreeks(3))
     assert reeks[-1] == pytest.approx(39.98, abs=0.05)  # beide abonnementen tellen mee
+
+
+def test_niet_getelde_voorraad_is_onbekend_en_niet_klein():
+    """23-12-2026: webshopleads krijgen ads=0 mee (niet geteld) en telden als kleine lead."""
+    from backend.services.week_dashboard import grootte_klasse
+    assert grootte_klasse(0) == grootte_klasse("0") == grootte_klasse(None) == "onbekend"
+    assert grootte_klasse(12) == "onder 100"
+    assert grootte_klasse(700) == "500-1999"
