@@ -37,16 +37,13 @@ def test_plan_past_bij_aantal():
     assert [vp.plan_voor(n)[0] for n in (250, 251, 1500, 1501)] == ["Pro", "Plus", "Plus", "Ultra"]
 
 
-def test_loting_is_vast_en_ongeveer_half_om_half():
-    assert vp.groep("A@b.nl ") == vp.groep("a@b.nl")
-    n = sum(vp.groep(f"lead{i}@voorbeeld.nl") == "voorraad" for i in range(2000))
-    assert 900 < n < 1100
-
-
 def test_pagina_toont_aantal_en_schermt_html_af(monkeypatch):
-    c, geteld = _client(monkeypatch, _pagina(naam="<script>x</script>"))
+    c, geteld = _client(monkeypatch, _pagina(naam="<script>x</script>", voornaam="Jan", rubrieken=[["Stoelen", 9]], voorbeelden=[
+        {"titel": "</script><b>kwaad", "cent": 2550, "foto": "https://images.marktplaats.com/a.jpg"}]))
     r = c.get("/jouw/abcdefghijkl", headers=NAV)
     assert r.status_code == 200 and "1.412 advertenties" in r.text and "€ 25,50" in r.text and "Plus" in r.text
+    assert "Jan, zet" in r.text and "<b>9</b> Stoelen" in r.text and "</script><b>kwaad" not in r.text
+    assert r.text.count('class="pp-ad"') == 4 and "2 cent per artikel" in r.text
     assert "<script>x" not in r.text and "[[" not in r.text
     assert "noindex" in r.headers["x-robots-tag"] and geteld == ["abcdefghijkl"]
 
@@ -76,3 +73,21 @@ def test_aanmelding_via_pagina_telt_als_koude_mail():
 def test_prijzen_gelijk_aan_de_openbare_prijslijst():
     nl = (Path(__file__).parent.parent / "frontend/nl.html").read_text(encoding="utf-8").replace(" ", "")
     assert all(prijs.replace(" ", "") in nl for _, _, prijs in vp.PLANNEN)
+
+
+def test_rubrieken_grootste_eerst_zonder_hoofdrubriek():
+    f = [{"type": "CategoryTreeFacet", "categories": [{"label": "Muziek", "parentId": None, "histogramCount": 99},
+          {"label": "Bas | Gitaar", "parentId": 1, "histogramCount": 2}, {"label": "Effecten", "parentId": 1, "histogramCount": 5}]}]
+    assert vp.rubrieken({"facets": f}) == [["Effecten", 5], ["Bas: Gitaar", 2]] and vp.rubrieken({}) == []
+
+
+def test_youtube_krijgt_een_verwijzer():
+    """Zonder verwijzer toont YouTube fout 153 in plaats van de video."""
+    t = (Path(__file__).parent.parent / "frontend/voorraad.html").read_text(encoding="utf-8")
+    assert 'referrerpolicy="strict-origin"' in t
+
+
+def test_bieden_staat_alleen_op_het_eigen_kanaal():
+    """Op Vinted en eBay kies je zelf een prijs; daar 'Bieden' tonen klopt niet."""
+    uit = vp.vul("[[MARKT]]", _pagina(voorbeelden=[{"titel": "Game", "cent": None, "foto": "https://images.marktplaats.com/a.jpg"}]))
+    assert uit.count(">Bieden<") == 1 and uit.count("Jij kiest de prijs") == 3

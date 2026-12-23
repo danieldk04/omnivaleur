@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jouw aanbod op meer plekken | Omnivaleur</title>
+<title>Gemaakt voor [[NAAM]] | Omnivaleur</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="same-origin">
 <link rel="icon" type="image/png" href="/logo.png">
@@ -13,69 +13,225 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-VJ5BVD3GCH', {page_location:'https://omnivaleur.com/jouw?utm_source=koude-mail&utm_medium=cold_email&utm_campaign=voorraadpagina', page_path:'/jouw', traffic_type:(function(){try{if(/[?&]intern=1/.test(location.search))localStorage.setItem('ov_intern','1');return localStorage.getItem('ov_intern')==='1'?'internal':undefined;}catch(e){return undefined;}})()});
+  gtag('config', 'G-VJ5BVD3GCH', {page_title:'Persoonlijke pagina', page_location:'https://omnivaleur.com/jouw?utm_source=koude-mail&utm_medium=cold_email&utm_campaign=voorraadpagina', page_path:'/jouw', traffic_type:(function(){try{if(/[?&]intern=1/.test(location.search))localStorage.setItem('ov_intern','1');return localStorage.getItem('ov_intern')==='1'?'internal':undefined;}catch(e){return undefined;}})()});
 </script>
 <style>
-  .vr-lijst{list-style:none;padding:0;margin:var(--space-lg) 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-  .vr-lijst li{background:#fff;color:#14213d;border:1px solid rgba(20,33,61,.14);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .vr-lijst img{width:100%;height:180px;object-fit:cover;background:#eef1f5;display:block}
-  .vr-lijst div{padding:14px 16px 16px;display:grid;gap:4px}
-  .vr-lijst b{overflow-wrap:anywhere;line-height:1.3}
-  .vr-lijst small{font-size:.875rem;opacity:.75}
-  .vr-prijs{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin:var(--space-md) 0 0}
+  .pp-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-2xl);align-items:center;padding-top:clamp(var(--space-xl),5vw,64px)}
+  .pp-hero h1{font-size:clamp(2.25rem,min(10vw,4vw + 4px),4.1rem);max-width:none}
+  .pp-chips{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-lg)}
+  .pp-chips li{border:1px solid var(--rule);border-radius:99px;padding:5px 14px;font-size:var(--text-small)}
+  .pp-chips b{font-weight:700}
+
+  .pp-app{background:#fff;color:var(--color-ink);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px oklch(22% .06 262 / .38);--fg:var(--color-ink);--fg-2:var(--color-muted)}
+  .pp-app-kop{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--color-rule);font-weight:600}
+  .pp-app-kop img{width:30px;height:16px}
+  .pp-app-kop span{margin-left:auto;font-weight:400;font-size:.875rem;color:var(--color-muted)}
+  .pp-rij{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 18px;border-bottom:1px solid var(--color-rule)}
+  .pp-foto{background:var(--color-paper-2);object-fit:cover;display:block}
+  .pp-rij .pp-foto{width:48px;height:48px;border-radius:8px}
+  .pp-rij b{display:block;font-size:.9375rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pp-rij small{font-size:.875rem;color:var(--color-muted)}
+  .pp-kan{display:flex;gap:7px}
+  .pp-kan i{position:relative;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--color-paper-2);transition:background .3s}
+  .pp-kan img{width:22px;height:22px;object-fit:contain;filter:grayscale(1);opacity:.35;transition:filter .3s,opacity .3s}
+  .pp-kan i::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:var(--color-ok);color:#fff;font:700 10px/16px var(--font-body);text-align:center;transform:scale(0);transition:transform .35s var(--ease-out)}
+  .pp-kan i.aan{background:var(--color-signal)}
+  .pp-kan i.aan img{filter:none;opacity:1}
+  .pp-kan i.aan::after{transform:scale(1)}
+  .pp-voet{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);padding:16px 18px;background:var(--color-paper-2)}
+  .pp-voet p{font-size:.9375rem;line-height:1.3}
+  .pp-tel{display:block;font:600 2rem/1 var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .pp-voet .btn{--btn-bg:var(--color-field);--btn-bg-h:var(--color-field-deep);--btn-fg:#fff;--ring:var(--color-field);white-space:nowrap}
+  .pp-bij{margin-top:var(--space-sm);font-size:var(--text-small)}
+
+  .pp-kies{display:flex;gap:12px;margin-top:var(--space-xl);overflow-x:auto;padding:4px 4px 10px;scrollbar-width:thin}
+  .pp-kies button{flex:0 0 84px;height:84px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#fff;outline:3px solid transparent;outline-offset:-3px;opacity:.72;position:relative}
+  .pp-kies button::after{content:"";position:absolute;inset:0;border-radius:12px;border:3px solid transparent}
+  .pp-kies button[aria-pressed=true]{opacity:1}
+  .pp-kies button[aria-pressed=true]::after{border-color:var(--color-field)}
+  .pp-kies button:focus-visible{outline-color:var(--color-ink);outline-offset:2px}
+  .pp-kies .pp-foto{width:84px;height:84px}
+  .pp-markt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:var(--space-md)}
+  .pp-ad{background:#fff;border:1px solid var(--color-rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .35s,transform .35s var(--ease-out),border-color .35s}
+  .pp-ad header{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:600}
+  .pp-ad header img{width:22px;height:22px;object-fit:contain}
+  .pp-ad .pp-beeld{position:relative}
+  .pp-ad .pp-foto{width:100%;aspect-ratio:4/3}
+  .pp-stempel{position:absolute;inset:auto 12px 12px auto;padding:5px 12px;border-radius:99px;background:var(--color-signal);color:var(--color-ink);font-weight:700;font-size:.875rem}
+  .pp-ad .pp-tekst{padding:14px;display:grid;gap:4px;flex:1;align-content:start}
+  .pp-ad b{line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+  .pp-ad .btn{margin:0 14px 14px;min-height:44px;padding:8px;font-size:var(--text-small)}
+  .pp-ad.verkocht{border-color:var(--color-ok);transform:translateY(-6px)}
+  .pp-ad.verkocht .pp-stempel{background:var(--color-ok);color:#fff}
+  .pp-ad.weg{opacity:.5}
+  .pp-ad.weg .pp-foto{filter:grayscale(1)}
+  .pp-ad.weg .pp-stempel{background:var(--color-ink);color:#fff}
+  .pp-ad.weg b{text-decoration:line-through}
+  .pp-uitslag{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-lg);margin-top:var(--space-sm);min-height:48px;font-size:var(--text-lede);font-weight:600}
+
+  .pp-reken{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:center}
+  .pp-uren{font:600 clamp(4.5rem,12vw,9.5rem)/.9 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .pp-uren small{font-size:.32em;letter-spacing:-.02em}
+  .pp-schuif{display:grid;gap:var(--space-xs);margin-top:var(--space-xl);max-width:440px}
+  .pp-schuif label{display:flex;justify-content:space-between;font-weight:600}
+  .pp-schuif input{width:100%;height:32px;accent-color:var(--color-ink)}
+
+  #verkoop{padding-block:clamp(48px,6vw,80px)}
+  .pp-prijs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-2xl);align-items:start}
+  .pp-prijs .faq-list{margin-top:0}
+  .pp-bedrag{font:600 clamp(2.75rem,6vw,4.5rem)/1 var(--font-display);letter-spacing:-.03em;margin-top:var(--space-lg)}
+  .pp-bedrag small{font-size:.36em;letter-spacing:0}
+  .pp-per{display:inline-block;margin-top:var(--space-md);padding:7px 14px;border-radius:99px;background:var(--color-signal);font-weight:600}
+  @media (max-width:1000px){.pp-hero,.pp-reken,.pp-prijs{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}.pp-markt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:520px){
+    .pp-rij{padding:9px 12px;gap:10px;grid-template-columns:42px minmax(0,1fr) auto}.pp-rij .pp-foto{width:42px;height:42px}
+    .pp-kan{gap:5px}.pp-kan i{width:28px;height:28px;border-radius:7px}.pp-kan img{width:18px;height:18px}
+    .pp-rij:nth-of-type(n+6){display:none}.pp-markt{gap:10px}.pp-ad header{padding:9px 10px;font-size:.9375rem}.pp-ad .pp-tekst{padding:10px}.pp-ad .btn{margin:0 10px 10px}
+    .pp-voet{padding:14px 12px}.pp-chips li:nth-child(3),.pp-hero .hero-cta .btn-outline{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.pp-app *,.pp-ad{transition:none!important}}
 </style>
 </head>
 <body class="sticky-pad">
 <!--site-nav-->
 <main>
 <section class="hero on-field">
-  <div class="wrap" style="padding-top:clamp(32px,6vw,72px)">
-    <p class="page-label">Gemaakt voor [[NAAM]]</p>
-    <h1 class="page-title" style="font-size:clamp(2.25rem,5vw,4.25rem)">Je hebt [[AANTAL]] advertenties op [[KANAAL]].<br>Zet ze ook op andere plekken.</h1>
-    <p class="lede" style="margin-top:var(--space-lg);max-width:56ch">Omnivaleur leest je advertenties in, met foto's, tekst en prijs. Jij kiest welke ook naar [[ANDERS]], Vinted, eBay of je eigen webshop gaan.</p>
-    <div class="hero-cta"><a href="/register" class="btn btn-primary" onclick="gtag('event','cta_click',{cta_location:'voorraad_hero'})">Lees mijn advertenties in</a></div>
-    <p class="hero-terms">7 dagen gratis. Geen creditcard nodig.</p>
+  <div class="wrap pp-hero">
+    <div>
+      <p class="page-label">Gemaakt voor [[NAAM]]</p>
+      <h1>[[KOP]]</h1>
+      <p class="lede" style="margin-top:var(--space-lg)">Je hebt [[AANTAL]] advertenties op [[KANAAL]]. Dit zijn er een paar, zoals ze in jouw Omnivaleur komen te staan.</p>
+      [[CHIPS]]
+      <div class="hero-cta"><a href="/register" class="btn btn-primary" onclick="gtag('event','cta_click',{cta_location:'voorraad_hero'})">Lees mijn advertenties in</a><a href="#verkoop" class="btn btn-outline">Probeer het uit</a></div>
+      <p class="hero-terms">7 dagen gratis. Geen creditcard nodig.</p>
+    </div>
+    <div>
+      <div class="pp-app" id="pp-app">
+        <div class="pp-app-kop"><img src="/assets/site/mark.png" alt="">Items<span>[[AANTAL]] artikelen</span></div>
+        [[RIJEN]]
+        <div class="pp-voet"><p role="status"><span class="pp-tel" id="pp-tel">[[AANTAL]]</span><span id="pp-tel-bij">advertenties op 1 kanaal</span></p><button type="button" class="btn btn-primary" id="pp-plaats">Zet alles overal</button></div>
+      </div>
+      <p class="pp-bij">Voorbeeld met je eigen advertenties. Er is niets geplaatst.</p>
+    </div>
   </div>
 </section>
-<section class="band wrap" aria-labelledby="vb-kop">
-  <h2 id="vb-kop">Een paar van je eigen advertenties</h2>
-  <p class="section-lede">Deze hoef je niet opnieuw te maken. Na het inlezen vink je per artikel aan waar het nog meer mag staan.</p>
-  <ul class="vr-lijst">[[KAARTEN]]</ul>
-</section>
-<section class="band on-tint" aria-labelledby="tijd-kop">
+
+<section class="band on-tint" id="verkoop" aria-labelledby="verkoop-kop">
   <div class="wrap">
-    <h2 id="tijd-kop">Met de hand is dat ongeveer [[UREN]] uur werk</h2>
-    <p class="section-lede">Gerekend met [[MINUTEN]] minuten per advertentie, voor één extra kanaal. Wordt een artikel verkocht, dan haalt Omnivaleur het ook op je andere kanalen weg.</p>
+    <h2 id="verkoop-kop">Verkoop er eens één</h2>
+    <p class="section-lede">Kies een artikel van jezelf en druk bij een kanaal op verkocht. Kijk wat er met de andere drie gebeurt.</p>
+    <div class="pp-kies" role="group" aria-label="Kies een artikel">[[KEUZES]]</div>
+    <div class="pp-uitslag"><p id="pp-uitslag" role="status">Je artikel staat nu op vier plekken.</p><button type="button" class="btn btn-outline" id="pp-opnieuw" hidden>Zet terug</button></div>
+    <div class="pp-markt" id="pp-markt">[[MARKT]]</div>
+    <p class="small" style="margin-top:var(--space-sm);max-width:76ch">In het echt ziet Omnivaleur een verkoop op eBay binnen enkele minuten. Op de andere kanalen gebeurt dat via vaste controles, zolang Chrome openstaat.</p>
   </div>
 </section>
-<section class="band on-mint" aria-labelledby="stap-kop">
-  <div class="wrap">
-    <h2 id="stap-kop">Zo begin je</h2>
-    <ol class="steps steps-wide">
-      <li><div><h3>Maak een account</h3><p>Doe dit op een computer met Chrome en installeer de gratis extensie.</p></div></li>
-      <li><div><h3>Lees je advertenties in</h3><p>Je bestaande aanbod komt in je overzicht te staan.</p></div></li>
-      <li><div><h3>Kies je kanalen</h3><p>Begin met een paar artikelen en kijk hoe het bevalt.</p></div></li>
-    </ol>
+
+<section class="band wrap" aria-labelledby="video-kop">
+  <div class="video-hero">
+    <div>
+      <h2 id="video-kop">En dit is de video waar je om vroeg</h2>
+      <p class="section-lede">Je ziet het echte programma: advertenties inlezen, kanalen kiezen en plaatsen.</p>
+      <ol class="steps">
+        <li><div><h3>Maak een account</h3><p>Op een computer met Chrome, met de gratis extensie.</p></div></li>
+        <li><div><h3>Lees je advertenties in</h3><p>Foto's, tekst en prijs komen mee. Je typt niets over.</p></div></li>
+        <li><div><h3>Kies per artikel waar het heen mag</h3><p>Begin met een paar en kijk hoe het bevalt.</p></div></li>
+      </ol>
+    </div>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/ymDeS37aBW4?rel=0&playsinline=1" referrerpolicy="strict-origin" title="Video: Marktplaats-aanbod overal tegelijk" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
   </div>
 </section>
+
+<section class="band on-mint" aria-labelledby="tijd-kop">
+  <div class="wrap pp-reken">
+    <div>
+      <h2 id="tijd-kop">Zoveel tikwerk is het met de hand</h2>
+      <div class="pp-schuif"><label for="pp-min"><span>Minuten per advertentie</span><output id="pp-min-uit" for="pp-min">[[MINUTEN]]</output></label><input type="range" id="pp-min" min="1" max="15" value="[[MINUTEN]]"></div>
+      <p style="margin-top:var(--space-md);max-width:46ch">[[AANTAL]] artikelen op drie extra kanalen. Met Omnivaleur selecteer je ze in één keer. Het plaatsen loopt daarna door terwijl jij iets anders doet, zolang Chrome openstaat.</p>
+    </div>
+    <div aria-live="polite"><p class="pp-uren"><span id="pp-uren">[[UREN]]</span> <small>uur</small></p><p class="section-lede" id="pp-dagen">[[DAGEN]]</p></div>
+  </div>
+</section>
+
 <section class="band wrap" aria-labelledby="prijs-kop">
-  <h2 id="prijs-kop">Wat het kost</h2>
-  <p class="vr-prijs">[[PRIJS]] per maand</p>
-  <p class="section-lede">Dat is [[PLAN]], het plan dat bij [[AANTAL]] actieve artikelen past. Prijs exclusief btw, vanaf 1 januari 2027. De eerste 7 dagen zijn gratis en je kunt maandelijks opzeggen.</p>
-  <div class="faq-list">
-    <details><summary>Ik heb al een pakket bij [[KANAAL]].</summary><div>Dat kun je gewoon houden. Omnivaleur is er voor de verkoop op je andere kanalen naast [[KANAAL]].</div></details>
-    <details><summary>Moet alles meteen overal staan?</summary><div>Nee. Je kiest per artikel en per kanaal. Je kunt met een paar artikelen beginnen.</div></details>
-    <details><summary>Hoe komen jullie aan deze gegevens?</summary><div>Uit je openbare advertenties op [[KANAAL]], nadat je op mijn mail had gereageerd. Deze pagina staat niet in Google en verdwijnt na 60 dagen. Eerder weghalen? Mail <!--email_off--><a href="mailto:daniel@omnivaleur.nl">daniel@omnivaleur.nl</a><!--/email_off-->.</div></details>
-    <details><summary>Kan ik eerst zien hoe het werkt?</summary><div>Ja, <a href="/mp-video">bekijk de video van 1 minuut</a>.</div></details>
+  <div class="pp-prijs">
+    <div>
+      <h2 id="prijs-kop">Wat het jou kost</h2>
+      <p class="pp-bedrag">[[PRIJS]] <small>per maand</small></p>
+      <p class="pp-per">[[PERSTUK]] per artikel per maand</p>
+      <p class="section-lede">Dat is [[PLAN]], het plan dat bij [[AANTAL]] actieve artikelen past. Exclusief btw, prijs vanaf 1 januari 2027. De eerste 7 dagen zijn gratis en je kunt maandelijks opzeggen.</p>
+    </div>
+    <div class="faq-list">
+      <details><summary>Ik heb al een pakket bij [[KANAAL]].</summary><div>Dat kun je gewoon houden. Omnivaleur is er voor de verkoop op je andere kanalen naast [[KANAAL]].</div></details>
+      <details><summary>Moet alles meteen overal staan?</summary><div>Nee. Je kiest per artikel en per kanaal. Niet elk artikel past op elk kanaal, dus je kunt met een paar beginnen.</div></details>
+      <details><summary>Ik heb ook een eigen webshop.</summary><div>Shopify en WooCommerce kun je ook koppelen.</div></details>
+      <details><summary>Hoe komen jullie aan deze gegevens?</summary><div>Uit je openbare advertenties op [[KANAAL]], nadat je op mijn mail had gereageerd. Deze pagina staat niet in Google en verdwijnt na 60 dagen. Eerder weghalen? Mail <!--email_off--><a href="mailto:daniel@omnivaleur.nl">daniel@omnivaleur.nl</a><!--/email_off-->.</div></details>
+    </div>
   </div>
 </section>
+
 <section class="band on-field" aria-labelledby="slot-kop">
   <div class="wrap close-band">
-    <div><h2 id="slot-kop">Probeer het met je eigen aanbod</h2><p>Loop je ergens tegenaan, mail me dan. Ik kijk met je mee. Daniel</p></div>
+    <div><h2 id="slot-kop">[[SLOT]]</h2><p style="max-width:52ch">Ik verkoop zelf ook tweedehands, met 700+ reviews bij Revaleur. Loop je ergens tegenaan, mail me dan. Ik kijk met je mee. Daniel</p></div>
     <div class="close-act"><a href="/register" class="btn btn-primary" onclick="gtag('event','cta_click',{cta_location:'voorraad_slot'})">Start gratis, 7 dagen</a></div>
   </div>
 </section>
 </main>
 <!--site-footer-->
+<div class="sticky-cta" id="sticky"><span>7 dagen gratis, geen creditcard</span><a href="/register" class="btn btn-primary" style="min-height:44px" onclick="gtag('event','cta_click',{cta_location:'voorraad_sticky'})">Start gratis</a></div>
+
+<script type="application/json" id="pp-data">[[DATA]]</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('pp-data').textContent), $ = function (i) { return document.getElementById(i); };
+  var rustig = matchMedia('(prefers-reduced-motion: reduce)').matches, klok = [];
+  function getal(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function meet(naam, extra) { try { gtag('event', naam, extra || {}); } catch (e) {} }
+  // Verkochte artikelen verliezen hun foto: dan een rustig vlak in plaats van een gebroken plaatje.
+  document.addEventListener('error', function (e) { if (e.target.classList && e.target.classList.contains('pp-foto')) { e.target.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; } }, true);
+
+  // 1. Het dashboard: van één kanaal naar vier.
+  var knop = $('pp-plaats'), lampjes = [].slice.call(document.querySelectorAll('#pp-app .pp-kan i:not(.eigen)'));
+  function toon(deel) { $('pp-tel').textContent = getal(D.aantal * (1 + 3 * deel)); }
+  function klaar() { toon(1); $('pp-tel-bij').textContent = 'advertenties op 4 kanalen'; knop.textContent = 'Nog een keer'; knop.disabled = false; }
+  function speel() {
+    klok.forEach(clearTimeout); klok = []; knop.disabled = true;
+    lampjes.forEach(function (l) { l.classList.remove('aan'); }); toon(0); $('pp-tel-bij').textContent = 'advertenties op 1 kanaal';
+    if (rustig) { lampjes.forEach(function (l) { l.classList.add('aan'); }); return klaar(); }
+    lampjes.forEach(function (l, i) { klok.push(setTimeout(function () { l.classList.add('aan'); toon((i + 1) / lampjes.length); if (i === lampjes.length - 1) klaar(); }, 500 + i * 110)); });
+  }
+  knop.addEventListener('click', function () { meet('voorraad_plaats'); speel(); });
+  // Pas beginnen als het dashboard in beeld is: op een telefoon staat het onder de tekst.
+  if (rustig || !('IntersectionObserver' in window)) speel();
+  else { var kijk = new IntersectionObserver(function (r) { if (r[0].isIntersecting) { kijk.disconnect(); speel(); } }, { threshold: .5 }); kijk.observe($('pp-app')); }
+
+  // 2. De proefverkoop met een eigen artikel.
+  var ads = [].slice.call(document.querySelectorAll('.pp-ad')), keuzes = [].slice.call(document.querySelectorAll('.pp-kies button'));
+  function terug() {
+    ads.forEach(function (a) { a.classList.remove('weg', 'verkocht'); a.querySelector('.pp-stempel').textContent = 'Online'; a.querySelector('button').disabled = false; });
+    $('pp-uitslag').textContent = 'Je artikel staat nu op vier plekken.'; $('pp-opnieuw').hidden = true;
+  }
+  keuzes.forEach(function (k, n) { k.addEventListener('click', function () {
+    keuzes.forEach(function (x) { x.setAttribute('aria-pressed', x === k); });
+    ads.forEach(function (a) { var v = D.items[n]; a.querySelector('.pp-foto').src = v.foto; a.querySelector('b').textContent = v.titel; a.querySelector('.pp-vraag').textContent = a.dataset.eigen || v.prijs !== 'Bieden' ? v.prijs : 'Jij kiest de prijs'; });
+    terug();
+  }); });
+  ads.forEach(function (a) { a.querySelector('button').addEventListener('click', function () {
+    ads.forEach(function (x) { var hier = x === a; x.classList.add(hier ? 'verkocht' : 'weg'); x.querySelector('.pp-stempel').textContent = hier ? 'Verkocht' : 'Weggehaald'; x.querySelector('button').disabled = true; });
+    $('pp-uitslag').textContent = 'Verkocht op ' + a.dataset.kanaal + '. De andere drie zijn weg, dus je verkoopt niets dubbel.'; $('pp-opnieuw').hidden = false;
+    meet('voorraad_proefverkoop', { kanaal: a.dataset.kanaal });
+  }); });
+  $('pp-opnieuw').addEventListener('click', terug);
+
+  // 3. De tijdrekening.
+  $('pp-min').addEventListener('input', function () {
+    var uur = Math.max(1, Math.round(D.aantal * 3 * this.value / 60)), dag = Math.round(uur / 8);
+    $('pp-min-uit').textContent = this.value; $('pp-uren').textContent = getal(uur);
+    $('pp-dagen').textContent = dag < 2 ? 'Ongeveer een werkdag.' : 'Dat zijn ongeveer ' + getal(dag) + ' werkdagen van 8 uur.';
+  });
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (r) { $('sticky').classList.toggle('show', !r[0].isIntersecting); }).observe(document.querySelector('.pp-hero .hero-cta'));
+})();
+</script>
 </body>
 </html>

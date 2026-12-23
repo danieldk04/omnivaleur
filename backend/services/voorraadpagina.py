@@ -1,13 +1,13 @@
-"""Persoonlijke voorraadpagina voor een lead die op onze mail antwoordde (Daniel, 23-12-2026).
+"""Persoonlijke pagina voor een lead die op onze mail antwoordde (Daniel, 23-12-2026).
 
-Proef tegen de algemene video: wie wordt vaker klant? De pagina (/jouw/<code>) toont alleen
-wat de verkoper zelf openbaar op Marktplaats of 2dehands heeft staan. Alleen maken voor wie
-zelf antwoordde. De code is willekeurig, de pagina staat niet in Google en vervalt na 60 dagen.
+Wie om de video vraagt krijgt altijd deze pagina (/jouw/<code>): een werkend voorbeeld met zijn eigen
+advertenties, plus de video. Hij toont alleen wat de verkoper zelf openbaar op Marktplaats of 2dehands
+heeft staan. De code is willekeurig, de pagina staat niet in Google en vervalt na 60 dagen.
 """
 from __future__ import annotations
 
-import hashlib
 import html
+import json
 import re
 import secrets
 from datetime import datetime, timedelta, timezone
@@ -21,12 +21,6 @@ KANAALNAAM = {"marktplaats": "Marktplaats", "2dehands": "2dehands"}
 FOTO_HOSTS = ("marktplaats.com", "marktplaats.nl", "2dehands.be", "2dehands.com", "2ememain.be")
 # Openbare prijzen vanaf 01-01-2027 (frontend/nl.html). Light is voor particulieren en hoort hier niet.
 PLANNEN = ((250, "Pro", "€ 19,99"), (1500, "Plus", "€ 29,99"), (None, "Ultra", "€ 49,00"))
-
-
-def groep(email: str) -> str:
-    """Vaste loting per adres: dezelfde lead valt altijd in dezelfde groep."""
-    h = hashlib.sha256(("voorraadproef-1:" + email.strip().lower()).encode()).digest()
-    return "voorraad" if h[0] % 2 == 0 else "video"
 
 
 def plan_voor(aantal: int) -> tuple[str, str]:
@@ -63,9 +57,18 @@ def uit_zoekantwoord(data: dict, verkoper_id: int) -> tuple[int, list[dict]]:
     return int(data.get("totalResultCount") or 0), voorbeelden[:AANTAL_VOORBEELDEN]
 
 
-def nieuwe_pagina(naam: str, kanaal: str, aantal: int, voorbeelden: list[dict]) -> tuple[str, dict]:
+def rubrieken(data: dict) -> list[list]:
+    """De drie grootste rubrieken van deze verkoper met het aantal advertenties, zoals Marktplaats ze telt."""
+    uit = [[str(c["label"]).replace(" | ", ": ")[:40], int(c["histogramCount"])] for f in data.get("facets") or []
+           if f.get("type") == "CategoryTreeFacet" for c in f.get("categories") or []
+           if c.get("parentId") and c.get("label") and c.get("histogramCount")]
+    return sorted(uit, key=lambda x: -x[1])[:3]
+
+
+def nieuwe_pagina(naam: str, kanaal: str, aantal: int, voorbeelden: list[dict], voornaam: str = "",
+                  rubrieken: list | None = None) -> tuple[str, dict]:
     return secrets.token_urlsafe(12), {
-        "naam": naam[:80], "kanaal": kanaal, "aantal": aantal, "voorbeelden": voorbeelden,
+        "naam": naam[:80], "voornaam": voornaam.strip()[:30], "rubrieken": rubrieken or [], "kanaal": kanaal, "aantal": aantal, "voorbeelden": voorbeelden,
         "gemaakt": datetime.now(timezone.utc).isoformat(), "bezoeken": 0}
 
 
@@ -85,18 +88,47 @@ def _prijs(cent: int | None) -> str:
     return "Bieden" if cent is None else f"€ {_getal(cent // 100)},{cent % 100:02d}"
 
 
+def _per_stuk(aantal: int, prijs: str) -> str:
+    cent = float(prijs.removeprefix("€ ").replace(",", ".")) * 100 / max(1, aantal)
+    return "Minder dan 1 cent" if cent < 1 else f"Ongeveer {round(cent)} cent"
+
+
+def _dagen(uren: int) -> str:
+    dag = int(uren / 8 + 0.5)
+    return "Ongeveer een werkdag." if dag < 2 else f"Dat zijn ongeveer {_getal(dag)} werkdagen van 8 uur."
+
+
 def vul(sjabloon: str, p: dict) -> str:
     """Alles van buiten gaat door html.escape: titels en namen schrijft de verkoper zelf."""
-    n, kanaal = int(p["aantal"]), KANAALNAAM.get(p["kanaal"], "Marktplaats")
-    anders = "Marktplaats" if p["kanaal"] == "2dehands" else "2dehands"
+    n, bron = int(p["aantal"]), p["kanaal"] if p["kanaal"] in KANAALNAAM else "marktplaats"
+    e = lambda t: html.escape(str(t), quote=True)  # noqa: E731
+    kanalen = [bron, "marktplaats" if bron == "2dehands" else "2dehands", "vinted", "ebay"]
+    namen = {**KANAALNAAM, "vinted": "Vinted", "ebay": "eBay"}
+    items = [{"titel": v["titel"], "prijs": _prijs(v["cent"]), "foto": v["foto"]} for v in p.get("voorbeelden") or []]
+    foto = lambda v, extra="": f'<img class="pp-foto" src="{e(v["foto"])}" alt="" referrerpolicy="no-referrer"{extra}>'  # noqa: E731
+    icoon = lambda k: f'<img src="/assets/site/kanaal-{k}.webp" alt="{namen[k]}">'  # noqa: E731
+    lampjes = "".join(f'<i class="{"aan eigen" if k == bron else ""}" title="{namen[k]}">{icoon(k)}</i>' for k in kanalen)
+    rijen = "".join(f'<div class="pp-rij">{foto(v)}<div><b>{e(v["titel"])}</b><small>{v["prijs"]}</small></div>'
+                    f'<div class="pp-kan">{lampjes}</div></div>' for v in items)
+    keuzes = "".join(f'<button type="button" aria-pressed="{"false" if i else "true"}" aria-label="{e(v["titel"])}">{foto(v)}</button>'
+                     for i, v in enumerate(items))
+    markt = "".join(f'<article class="pp-ad" data-kanaal="{namen[k]}"{" data-eigen=1" if k == bron else ""}><header>{icoon(k)}{namen[k]}</header><div class="pp-beeld">{foto(items[0])}'
+                    f'<span class="pp-stempel">Online</span></div><div class="pp-tekst"><b>{e(items[0]["titel"])}</b><span class="pp-vraag">'
+                    f'{items[0]["prijs"] if k == bron or items[0]["prijs"] != "Bieden" else "Jij kiest de prijs"}</span></div><button type="button" class="btn btn-outline">Hier verkocht</button></article>'
+                    for k in kanalen) if items else ""
+    chips = "".join(f"<li><b>{_getal(int(a))}</b> {e(r)}</li>" for r, a in p.get("rubrieken") or [])
     plan, prijs = plan_voor(n)
-    kaarten = "".join(
-        f'<li><img src="{html.escape(v["foto"], quote=True)}" alt="" loading="lazy" referrerpolicy="no-referrer">'
-        f'<div><b>{html.escape(v["titel"])}</b><span>{_prijs(v["cent"])}</span>'
-        f'<small>Staat op {kanaal}</small></div></li>' for v in p.get("voorbeelden") or [])
-    waarden = {"NAAM": html.escape(p.get("naam") or "je winkel"), "AANTAL": _getal(n), "KANAAL": kanaal, "ANDERS": anders,
-               "KAARTEN": kaarten, "PLAN": plan, "PRIJS": prijs, "MINUTEN": str(MINUTEN_PER_ADVERTENTIE),
-               "UREN": _getal(max(1, round(n * MINUTEN_PER_ADVERTENTIE / 60)))}
+    uren = max(1, int(n * 3 * MINUTEN_PER_ADVERTENTIE / 60 + 0.5))
+    voornaam, naam = e(p.get("voornaam") or ""), e(p.get("naam") or "je winkel")
+    waarden = {
+        "NAAM": naam, "AANTAL": _getal(n), "KANAAL": namen[bron], "RIJEN": rijen, "KEUZES": keuzes, "MARKT": markt,
+        "KOP": f"{voornaam}, zet {naam} op vier plekken tegelijk." if voornaam else f"Zet {naam} op vier plekken tegelijk.",
+        "SLOT": f"{voornaam}, probeer het met je eigen aanbod" if voornaam else "Probeer het met je eigen aanbod",
+        "CHIPS": f'<ul class="pp-chips" aria-label="Je grootste rubrieken">{chips}</ul>' if chips else "",
+        "PLAN": plan, "PRIJS": prijs, "PERSTUK": _per_stuk(n, prijs), "MINUTEN": str(MINUTEN_PER_ADVERTENTIE),
+        "UREN": _getal(uren), "DAGEN": _dagen(uren),
+        # In een script-blok telt html.escape niet; zonder < kan een titel het blok niet sluiten.
+        "DATA": json.dumps({"aantal": n, "items": items}, ensure_ascii=False).replace("<", "\\u003c")}
     return re.sub(r"\[\[([A-Z]+)\]\]", lambda m: waarden[m.group(1)], sjabloon)
 
 

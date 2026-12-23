@@ -21951,3 +21951,8 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - `/v/algorithm` gaat naar de winstmarge-rekenhulp, `/v/views` naar de advertentietekst-generator, Nederlandse bezoekers naar de Nederlandse versie. Per onderwerp staat `naar` en `serie` in `logboek.json`.
 - Dashboard: Stale stock en Help tonen de uitlegvideo's (B vanaf 27-12 vanzelf). Onboardingmail mag er één noemen, de sociale ronde zet elke nieuwe video één keer in EU Resellers.
 - Routine: klikpoort vóór het script (test faalt zonder vijf ideeën) en eigen proeven gaan voor. Punt 1 (proef met 20 eigen artikelen, bumps op eigen kosten) wacht op Daniel.
+
+## 23-12-2026: persoonlijke pagina is de standaard, geen loting (besluit Daniel)
+- "Ik wil ten alle tijde mensen die vragen om de video een persoonlijke landingspagina sturen." De proef tegen de video is dus gestopt voordat er iemand in zat.
+- Nieuwe opzet: dashboard met hun eigen artikelen dat van een naar vier kanalen gaat, een proefverkoop met een eigen artikel, de video, tijdrekening met schuif en prijs per artikel. Overal staat erbij dat het een voorbeeld is en dat er niets geplaatst is.
+- Techniek: de YouTube-speler heeft een verwijzer nodig (anders fout 153); we sturen alleen de domeinnaam, nooit de persoonlijke code.

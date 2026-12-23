@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Proef: persoonlijke voorraadpagina tegen de algemene video (Daniel, 23-12-2026).
+"""Persoonlijke pagina voor wie om de video vraagt (Daniel, 23-12-2026: altijd deze, niet de losse video).
 
-  maak ADRES [--opvolging]   loot de lead en geeft de link voor de mail (verstuurt niets)
-  stand                      aantallen per groep, zonder adressen
-  weg ADRES                  haalt de pagina van deze lead weg
+  maak ADRES [--voornaam X] [--naam X]   maakt de pagina en geeft de link voor de mail (verstuurt niets)
+  ververs ADRES [--voornaam X] [--naam X]  haalt de advertenties opnieuw op, de link blijft gelijk
+  stand                                  aantallen, zonder adressen
+  weg ADRES                              haalt de pagina van deze lead weg
 
-Alleen voor leads die zelf antwoordden. --opvolging: de lead kreeg de video al, dus die telt niet mee in de loting.
+Alleen voor leads die zelf antwoordden. Geeft het script geen link, stuur dan de video (sjabloon 1).
 """
 import argparse
 import asyncio
@@ -34,11 +35,12 @@ async def _haal(verkoper: int, kanaal: str) -> dict:
         return await m._json(c, m.ZOEK_PER_PLATFORM[kanaal][0], {"sellerIds[]": verkoper, "limit": 30, "offset": 0})
 
 
-def maak(adres: str, opvolging: bool = False) -> dict:
+def maak(adres: str, voornaam: str = "", winkel: str = "", ververs: bool = False) -> dict:
     adres = adres.strip().lower()
     proef = wd._leadgen(PROEF) or {}
-    if adres in proef:
-        return proef[adres]
+    oud = proef.get(adres) or {}
+    if oud.get("code") and not ververs:
+        return oud
     reacties = [r for r in wd._leadgen("mail_reacties") or [] if str(r.get("adres", "")).lower() == adres]
     if not reacties:
         return {"groep": "geen", "reden": "heeft niet zelf geantwoord"}
@@ -52,19 +54,18 @@ def maak(adres: str, opvolging: bool = False) -> dict:
             break
     if not lead or not lead.get("seller_id"):
         return {"groep": "geen", "reden": "geen verkopersnummer, stuur de video"}
-    aantal, voorbeelden = vp.uit_zoekantwoord(asyncio.run(_haal(lead["seller_id"], kanaal)), lead["seller_id"])
+    data = asyncio.run(_haal(lead["seller_id"], kanaal))
+    aantal, voorbeelden = vp.uit_zoekantwoord(data, lead["seller_id"])
     if aantal < vp.MIN_ADVERTENTIES or len(voorbeelden) < 3:
         return {"groep": "geen", "reden": f"te weinig om te tonen ({aantal} advertenties), stuur de video"}
-    # Pas na deze keuring loten: anders verschillen de groepen al voor de proef begint.
-    uit = {"groep": "opvolging" if opvolging else vp.groep(adres), "aantal": aantal,
-           "op": datetime.now(timezone.utc).isoformat()}
-    if uit["groep"] != "video":
-        naam = lead.get("handelsnaam") or lead.get("name") or lead.get("full_name") or ""
-        code, pagina = vp.nieuwe_pagina(naam, kanaal, aantal, voorbeelden)
-        vp.bewaar(code, pagina)
-        uit.update(code=code, link=f"{SITE}/jouw/{code}")
-    else:
-        uit["link"] = f"{SITE}/mp"
+    vorige = (vp.lees(oud["code"]) or {}) if oud.get("code") else {}
+    naam = winkel or vorige.get("naam") or lead.get("handelsnaam") or lead.get("name") or lead.get("full_name") or ""
+    code, pagina = vp.nieuwe_pagina(naam, kanaal, aantal, voorbeelden, voornaam or vorige.get("voornaam") or "",
+                                    vp.rubrieken(data))
+    code = oud.get("code") or code
+    vp.bewaar(code, {**vorige, **pagina, "bezoeken": vorige.get("bezoeken") or 0})
+    uit = {"groep": oud.get("groep") or "pagina", "aantal": aantal, "op": oud.get("op") or datetime.now(timezone.utc).isoformat(),
+           "code": code, "link": f"{SITE}/jouw/{code}"}
     proef[adres] = uit
     _bewaar_proef(proef)
     return uit
@@ -98,10 +99,13 @@ def weg(adres: str) -> str:
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest="wat", required=True)
-    m = s.add_parser("maak")
-    m.add_argument("adres")
-    m.add_argument("--opvolging", action="store_true")
+    for wat in ("maak", "ververs"):
+        m = s.add_parser(wat)
+        m.add_argument("adres")
+        m.add_argument("--voornaam", default="", help="zoals de lead zijn mail ondertekent")
+        m.add_argument("--naam", default="", help="winkelnaam, als die in de leadlijst niet klopt")
     s.add_parser("stand")
     s.add_parser("weg").add_argument("adres")
     x = a.parse_args()
-    print(maak(x.adres, x.opvolging) if x.wat == "maak" else stand() if x.wat == "stand" else weg(x.adres))
+    print(maak(x.adres, x.voornaam, x.naam, x.wat == "ververs") if x.wat in ("maak", "ververs")
+          else stand() if x.wat == "stand" else weg(x.adres))

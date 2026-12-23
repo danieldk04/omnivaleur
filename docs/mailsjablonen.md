@@ -40,15 +40,16 @@ Gebruik altijd de korte link `/mp`, niet `/mp-video` (de lange telt in Analytics
 link. Is de klant een bedrijf, schrijf dan "jullie". Heeft de klant een bezwaar genoemd, begin dan met een zin die dat
 erkent ("Dat snap ik helemaal :)") in plaats van "Dank voor je reactie!". Zin erbij als je wilt: "Volledig vrijblijvend natuurlijk."
 
-## 1b. Voorraadpagina (proef sinds 23-12-2026, alleen via het script)
+## 1b. Persoonlijke pagina (standaard sinds 23-12-2026)
 
-Vraagt een lead met een Marktplaats- of 2dehands-aanbod om de video of meer uitleg, draai dan eerst
-`python3.13 scripts/voorraadpagina.py maak <adres>`. `video` of `geen`: stuur sjabloon 1. `voorraad`: stuur dit met de link:
+Vraagt iemand om de video of meer uitleg, stuur dan altijd zijn persoonlijke pagina; de video staat daar ook op (Daniel,
+23-12-2026). Maak hem met `python3.13 scripts/voorraadpagina.py maak <adres> --voornaam <Voornaam> --naam "<Winkelnaam>"`.
+Lees eerst de mailwisseling en controleer de winkelnaam. Geeft het script geen link, dan pas sjabloon 1.
 
 ```
 Hi <Voornaam>,
 
-Dank voor je reactie! Ik heb een pagina voor je gemaakt met een paar van je eigen advertenties. Daar zie je hoe Omnivaleur voor jouw aanbod werkt en wat het kost: <link> .
+Dank voor je reactie! Ik heb een pagina voor je gemaakt met een paar van je eigen advertenties. Daar zie je hoe Omnivaleur voor jouw aanbod werkt, en de video staat er ook op: <link> .
 
 De eerste 7 dagen zijn gratis. Ik ben benieuwd wat je ervan vindt!
 
@@ -57,8 +58,7 @@ Groetjes,
 Daniel
 ```
 
-Wissel de groep nooit zelf om, dan is de proef niets meer waard. Dit sjabloon staat bewust niet in Zoho of de Google Doc:
-de link is per persoon anders.
+Dit sjabloon staat bewust niet in Zoho of de Google Doc: de link is per persoon anders.
 
 ## 2. Vraag om meer uitleg (geen video nodig)
 

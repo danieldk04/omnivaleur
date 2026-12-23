@@ -87,22 +87,6 @@
     }
   },
   {
-    "id": "mail-voorraadpagina",
-    "soort": "Koude mail",
-    "titel": "Eigen voorraadpagina of de video",
-    "status": "loopt",
-    "sinds": "2026-12-23",
-    "vraag": "Wordt een geïnteresseerde verkoper vaker klant als hij zijn eigen advertenties ziet in plaats van de algemene video?",
-    "a": {
-      "naam": "A: video",
-      "wat": "De bestaande videomail met omnivaleur.com/mp."
-    },
-    "b": {
-      "naam": "B: eigen voorraadpagina",
-      "wat": "Een persoonlijke pagina met hun aantal advertenties, zes eigen voorbeelden, de prijs en een startknop."
-    }
-  },
-  {
     "id": "gepland-mail2",
     "soort": "Koude mail",
     "titel": "Mail 2: andere vraag",
