@@ -43,19 +43,23 @@ def _foto(l: dict) -> str | None:
 
 
 def uit_zoekantwoord(data: dict, verkoper_id: int) -> tuple[int, list[dict]]:
-    """Totaal en voorbeelden, alleen van deze verkoper en alleen met foto en vraagprijs."""
+    """Totaal en voorbeelden, alleen van deze verkoper en met foto.
+    Bieden mag ook (23-12-2026: een verkoper met 266 advertenties had alleen biedadvertenties); een prijs gaat voor."""
     voorbeelden, gezien = [], set()
     for l in data.get("listings") or []:
         if str((l.get("sellerInformation") or {}).get("sellerId")) != str(verkoper_id):
             continue
         prijs = l.get("priceInfo") or {}
         cent, titel, foto = prijs.get("priceCents"), " ".join(html.unescape(l.get("title") or "").split()), _foto(l)
-        if prijs.get("priceType") not in ("FIXED", "MIN_BID") or not isinstance(cent, int) or cent <= 1:
+        if prijs.get("priceType") == "FAST_BID":
+            cent = None
+        elif prijs.get("priceType") not in ("FIXED", "MIN_BID") or not isinstance(cent, int) or cent <= 1:
             continue
         if not titel or not foto or titel.lower() in gezien:
             continue
         gezien.add(titel.lower())
         voorbeelden.append({"titel": titel[:80], "cent": cent, "foto": foto})
+    voorbeelden.sort(key=lambda v: v["cent"] is None)
     return int(data.get("totalResultCount") or 0), voorbeelden[:AANTAL_VOORBEELDEN]
 
 
@@ -77,6 +81,10 @@ def _getal(n: int) -> str:
     return f"{n:,}".replace(",", ".")
 
 
+def _prijs(cent: int | None) -> str:
+    return "Bieden" if cent is None else f"€ {_getal(cent // 100)},{cent % 100:02d}"
+
+
 def vul(sjabloon: str, p: dict) -> str:
     """Alles van buiten gaat door html.escape: titels en namen schrijft de verkoper zelf."""
     n, kanaal = int(p["aantal"]), KANAALNAAM.get(p["kanaal"], "Marktplaats")
@@ -84,7 +92,7 @@ def vul(sjabloon: str, p: dict) -> str:
     plan, prijs = plan_voor(n)
     kaarten = "".join(
         f'<li><img src="{html.escape(v["foto"], quote=True)}" alt="" loading="lazy" referrerpolicy="no-referrer">'
-        f'<div><b>{html.escape(v["titel"])}</b><span>€ {_getal(v["cent"] // 100)},{v["cent"] % 100:02d}</span>'
+        f'<div><b>{html.escape(v["titel"])}</b><span>{_prijs(v["cent"])}</span>'
         f'<small>Staat op {kanaal}</small></div></li>' for v in p.get("voorbeelden") or [])
     waarden = {"NAAM": html.escape(p.get("naam") or "je winkel"), "AANTAL": _getal(n), "KANAAL": kanaal, "ANDERS": anders,
                "KAARTEN": kaarten, "PLAN": plan, "PRIJS": prijs, "MINUTEN": str(MINUTEN_PER_ADVERTENTIE),

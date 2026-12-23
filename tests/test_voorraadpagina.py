@@ -26,10 +26,11 @@ def _client(monkeypatch, pagina):
     return TestClient(main.app, follow_redirects=False), geteld
 
 
-def test_alleen_eigen_advertenties_met_prijs_en_foto():
-    rijen = [_l(), _l(), _l("Van een ander", sid=8), _l("Bieden", cent=0, soort="FAST_BID"), _l("Vreemde foto", foto="https://evil.example/a.jpg")]
+def test_alleen_eigen_advertenties_met_foto_prijs_eerst():
+    rijen = [_l("Kan", cent=0, soort="FAST_BID"), _l(), _l(), _l("Van een ander", sid=8), _l("Gereserveerd", cent=0, soort="RESERVED"), _l("Vreemde foto", foto="https://evil.example/a.jpg")]
     n, vb = vp.uit_zoekantwoord({"totalResultCount": 40, "listings": rijen}, 7)
-    assert n == 40 and [v["titel"] for v in vb] == ["Stoel"]
+    assert n == 40 and [v["titel"] for v in vb] == ["Stoel", "Kan"]
+    assert [vp._prijs(v["cent"]) for v in vb] == ["€ 25,50", "Bieden"]
 
 
 def test_plan_past_bij_aantal():
