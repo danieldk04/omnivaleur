@@ -21960,3 +21960,10 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 ## 23-12-2026: eerste twee persoonlijke pagina's verstuurd (akkoord Daniel)
 - Twee leads die de video al kregen, hebben een opvolgmail met hun eigen pagina. Niet nog eens mailen voor ze reageren; bekijken via `scripts/voorraadpagina.py stand`.
 - Dit is voortaan de vaste werkwijze voor wie om de video vraagt (Daniel). Versturen blijft met zijn akkoord. `klant_mail.py` weigert opvolgmails op een al beantwoord bericht, dat is bewust.
+
+## 23-12-2026: functiepagina's, kanaalpagina's en stemmen op de volgende marktplaats (opdracht Daniel)
+- Daniel zag Ruit.es met een functiepagina bovenaan en wilde uitbreiden. Zijn keuzes: minstens 20 sterke pagina's en die blijven bijhouden; Engels en Nederlands; iedereen mag stemmen met e-mail vrijwillig; "de meeste stemmen gaan omhoog op onze lijst", zonder datum of garantie.
+- Elke stem is een eigen rij in `leadgen_opslag` (`stem:<kanaal>:b-<nummer>` of `k-<account>` voor klanten). E-mail staat los (`stemmail:`) en pas na de bevestigingslink. Onder drie stemmen toont de site geen getal. Op /beheer staan klanten bovenaan: hun stem weegt zwaarder.
+- De stemlijst bevat alleen sites die op 23-12 echt bestonden. Kapaza, Vide Dressing en Momox stonden op onze oude lijst maar kunnen niet (doorgestuurd, weg, koopt zelf in). Bol en Amazon staan er bewust niet in.
+- eBay: de site beloofde 17 landen, we plaatsen op ebay.nl. Rechtgezet op /marketplaces.
+- Werkafspraak voor deze pagina's: alleen beschrijven wat voor elke klant werkt, met de grenzen erbij. `tests/test_functiepaginas.py` bewaakt opbouw, links en de stemming.

@@ -6,7 +6,7 @@ Doel: meetbaar meer klikken uit Google zonder Google te storen. Rustig en lang m
 - Een pagina krijgt hoogstens één titel- of omschrijvingswijziging per 8 weken. Zie het leerlog voor de datum van de laatste wijziging.
 - Beoordeel altijd met 28-dagenvensters uit Search Console (CTR en positie), nooit met losse dagen. Vergelijk met het venster ervoor.
 - Maximaal 3 pagina's wijzigen per ronde. Geen massale herschrijving.
-- Geen nieuwe artikelen toevoegen en niets publiceren. Dat doet de bestaande dagelijkse blogmachine.
+- Geen nieuwe artikelen toevoegen en niets publiceren. Dat doet de bestaande dagelijkse blogmachine. Uitzondering: functie- en kanaalpagina's, zie stap 6c.
 - Titel in de taal van de pagina. Klanttekst blijft tweetalig volgens CLAUDE.md. Geen streepje als leesteken.
 
 ## Zelflerend logboek (Daniel, 19-12-2026: "een echt zelflerend systeem", "moet echt aantoonbaar bewijs voor zijn")
@@ -45,6 +45,13 @@ Deze regels gaan voor op stap 4 en 5 hieronder waar ze verschillen. Daniel ziet 
    - Bouwen: per ronde hoogstens één nieuwe tool of download, alleen als het onderwerp minstens 100 vertoningen in 90 dagen heeft en de uitkomst te controleren is met officiële bronnen of eigen rekenregels. Kan dat niet (tarieven die nergens publiek staan), dan niet bouwen en dat in de sheet zetten. Volg de werkwijze uit team-notes 28-10 ("Gratis tools-hub"): regel in `tools_data.py`, twee tekstbestanden, script, `frontend/llms.txt`, tweetalig via `i18n_extract.py`, `tests/test_tools_hub.py` groen, in Chrome zelf doorlopen, live controleren. Status in de sheet op Klaar met de datum. Een nieuwe tool krijgt een bericht bovenaan de updatelog (`#view-nieuw`, CLAUDE.md).
    - Verbeteren: de tool met de meeste vertoningen maar de laagste betrokkenheid of het minste gebruik krijgt één verbetering in deze ronde: antwoord vooraan, een ontbrekende vraag uit Search Console in de FAQ, of wat de top 5 voor zijn zoekwoord heeft en wij niet (dezelfde aanpak als stap 4b). De titel valt onder de 8-wekenregel hierboven.
    - Weghalen: een tool met 0 klikken uit Google en minder dan 10 weergaven in 8 weken stel je in het rapport voor om weg te halen. Nooit zelf verwijderen.
+6c. Functie- en kanaalpagina's en de stemming (Daniel, 23-12-2026: "houdt dit in de toekomst constant bij indien nodig om ervoor te zorgen dat we constant hoger ranken"). 14 functies en 7 kanalen, NL en EN, plus /marketplaces. Inhoud in `backend/functies_data.py` en `backend/kanalen_data.py`.
+   - Indexering: controleer in Search Console (URL-inspectie) welke van deze pagina's nog niet geïndexeerd zijn en vraag ze aan, hooguit 10 per dag. Meld alle nieuwe en gewijzigde adressen ook bij Bing via IndexNow (`backend/services/indexnow.py`, `submit_url`). De stand staat in `docs/seo-leerlog.md`, kopje "Functie- en kanaalpagina's".
+   - Meten op dag 28 en 56 na 23-12: vertoningen, klikken en positie per pagina, in dezelfde tabel. Eerste oordeel vanaf 20-01-2027. Titels vallen onder de 8-wekenregel.
+   - Klopt het nog? Kijk in `git log` of een kanaal of functie is veranderd (nieuw kanaal, extensie, plannen) en pas tekst en `FUNCTIE_MATRIX` aan. Een pagina die iets belooft wat niet meer werkt gaat voor op alles.
+   - Uitbreiden: hoogstens twee nieuwe pagina's per ronde, alleen voor een functie die echt voor elke klant werkt, en alleen als er zoekvraag is (`scripts/seo_data.py volume`) of als Search Console vertoningen laat zien voor dat onderwerp. Geen pagina's voor marktplaatsen die we niet ondersteunen.
+   - Samenvoegen: 0 vertoningen na 90 dagen, dan in het rapport voorstellen, niet zelf weghalen.
+   - Stemming: lees de stand op /beheer (blok "Welke marktplaats willen ze?") en zet de top 3 met klantstemmen in de te-bouwen-sheet bij de regel "Stemming". Gaat een kanaal live: uit `STEMLIJST` halen, kanaalpagina maken, en Daniel vragen of het bericht naar de mensen met `stemmail:<kanaal>:` weg mag.
 7. Eens per kwartaal (eerste ronde van januari, april, juli, oktober): pagina's met 0 vertoningen en 0 klikken over 90 dagen voorstellen om samen te voegen of door te verwijzen, zoals op 25-09-2026. Alleen voorstellen in het rapport, niets verwijderen zonder Daniel.
 8. Werk `docs/seo-leerlog.md` (ook het kopje Tools), de te-bouwen-sheet en `docs/team-notes.md` bij, commit en push, rapporteer in de vier blokjes van CLAUDE.md.
 

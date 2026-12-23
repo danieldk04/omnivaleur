@@ -106,3 +106,13 @@ Indexering aangevraagd op 20-12 voor 8 van de 9 testpagina's. how-many-listings-
 - De gids over de beste plaatstijd (EN en NL) van 19-12 was op 21-12 om 07:00 overschreven door de wekelijkse AI-ronde. Teruggezet; die ronde slaat nu pagina's uit het SEO-logboek en alles jonger dan 56 dagen over. De meting van 2026-12-19-herschrijven mist voor deze gids dus 21 en 22 december.
 - Oude versies en script: docs/bijlagen-buiten-git/artikelen-22-12/.
 - Indexering aangevraagd op 22-12 voor alle zes de pagina's. Search Console toonde voor de overschreven gids 52% minder vertoningen dan normaal.
+
+## Functie- en kanaalpagina's (live 23-12-2026, commit aee6ac58)
+44 nieuwe pagina's: /features en /nl/functies, 14 functies en 7 kanalen in twee talen. Aanleiding: Ruit.es heeft 49 functiepagina's en een marktplaatsoverzicht met stemmen, wij hadden er nul. Niet wijzigen aan titels voor 17-02-2027.
+- Ook gewijzigd: /marketplaces en /nl/marketplaces. Oude titels "Marketplaces | Omnivaleur" en "Marktplaatsen | Omnivaleur", nu "Second-Hand Marketplaces in Europe, by Country" en "Tweedehands websites in Nederland en Europa op een rij". Nulmeting: 737 vertoningen, 3 klikken, positie 17,4 (28 dagen tot 18-12, was 7,8 de periode ervoor).
+- Volume per maand (Google): NL "tweedehands websites" 170, "sites zoals marktplaats" 40, "cross listing vinted" 10; GB "cross listing" 3.600, "selling sites" 2.400, "cross listing app" 320, "cross listing vinted" 40.
+- Nulmeting indexering 23-12: 278 geïndexeerd, 97 niet, waarvan 20 door keuze van Google.
+- Google, indexering aangevraagd op 23-12 (daarna dagquotum op): /features, /features/cross-listing, /nl/functies/crosslisten, /marketplaces, /marketplaces/vinted, /nl/marketplaces/marktplaats.
+- Nog aanvragen, in deze volgorde: /nl/marketplaces, /nl/functies, /nl/marketplaces/vinted, /marketplaces/marktplaats, daarna de overige functiepagina's (sla over wat Google al zelf heeft opgenomen).
+- Bing: 46 adressen via IndexNow ingestuurd en in Bing Webmaster Tools als ontvangen gezien; sitemap zonder fouten, laatst gelezen 20-12 (295 adressen, dus nog zonder de nieuwe). Bing meldt te weinig links vanaf sterke sites.
+- 23-12 later op de dag: uitklapmenu in de kopregel, elke pagina linkt nu naar alle functies, kanalen en tools.
