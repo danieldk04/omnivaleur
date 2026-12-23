@@ -34,6 +34,17 @@ Meet het gekozen onderwerp opnieuw als de meting ouder is dan 14 dagen: `python3
 Chrome openen en `--lijst` gebruiken (uitleg bovenin het script). Een kans onder 45 sla je over, behalve bij een handleiding.
 Elke vierde video is vanzelf een vergelijking of handleiding.
 
+## 2b. Klikpoort: eerst titel en thumbnail, dan pas de video (Daniel, 23-12-2026)
+Schrijf voor er één regel script is vijf ideeën: titel (max 60 tekens, zoekwoord vooraan), wat er op de thumbnail staat en in één zin wat de kijker eraan heeft.
+Leg ze naast de tien video's die nu op dat zoekwoord staan. Het beste idee gaat door als alle vier waar zijn:
+- het belooft iets wat geen van die tien zo zegt (een uitkomst, een rekensom, een fout die geld kost), niet alleen "uitleg over";
+- de video kan het binnen de eerste minuut laten zien, met een bron of een eigen proef;
+- je begrijpt het op telefoonformaat in één oogopslag;
+- een verkoper heeft er vandaag iets aan.
+Haalt geen idee het, neem dan het volgende onderwerp uit de rij en noteer de reden. Zet de vijf in `klikideeen` en de gekozen zin in `belofte` in `logboek.json`
+(een test faalt zonder). De twee beste verliezers bewaar je voor de titel- en thumbnailtest.
+**Eigen proeven gaan voor.** Staat er een afgeronde proef van Daniel klaar (bijvoorbeeld 20 artikelen met en zonder bump), dan is dat de volgende video, ongeacht de rang.
+
 ## 3. Maken
 - Kijk eerst naar de drie best bekeken video's op dat zoekwoord: wat beantwoorden ze, wat ontbreekt. Neem de vraag over, nooit de woorden.
 - Elke bewering heeft een bron die je vandaag opende (bij voorkeur de hulppagina van het platform), in de beschrijving. Prijzen van concurrenten op de dag zelf
@@ -42,6 +53,7 @@ Elke vierde video is vanzelf een vergelijking of handleiding.
 - Nieuw verhaal, nieuwe beelden, nieuwe hoofdpersoon per video. Hergebruik bouwstenen (`kit2.tsx`), niet hele scènes.
 - Titelvormen die bij kleine kanalen ver boven hun abonnees uitkwamen: een getal met uitkomst, beginnersgids met jaartal, "wat ik eerder had willen weten", fouten en
   waarschuwingen. Neem de vorm, nooit de woorden, en verzin nooit een eigen resultaat ("I sold 45 items") dat er niet is.
+- Serie: `logboek.py volgende` noemt de serie en de video waar deze op volgt. De laatste twintig seconden zeggen welke vraag de volgende video beantwoordt, zonder een datum.
 - Drie thumbnails: één groot gezicht (stock of getekend), het platform leesbaar, hooguit vijf woorden. Bekijk ze op telefoonformaat naast de concurrenten.
 
 ## 4. Poort (alles ja, anders repareren)
@@ -54,9 +66,13 @@ Elke vierde video is vanzelf een vergelijking of handleiding.
 1. Upload via Schedchie (`create_upload_slot`, `curl -T`, `confirm_upload`, `schedule_post` met thumbnail als `cover`) op kanaal Omnivaleur, als `unlisted`.
 2. Studio: ondertitels (.srt, daarna op Klaar), tags, eindscherm met een vaste video, hoofdstukken, hashtags.
    Tweede alinea van de beschrijving is de link `https://omnivaleur.com/v/<kort>`. Voeg `kort` en `campagne` (`yt-<onderwerp>`, hooguit 40 tekens) eerst toe in
-   `backend/content/artikel_video.py` en controleer dat de link live doorstuurt. Bij een vergelijking of handleiding wijst `naar` naar die pagina.
+   `backend/content/artikel_video.py` en controleer dat de link live doorstuurt. `naar` is de volgende stap uit het onderwerp (een gratis
+   hulpmiddel of een vergelijking, nooit zomaar de homepage), per taal. De zin voor de link zegt wat de kijker daar kan, daarna pas een regel over Omnivaleur met `/register`.
 3. **Nederlands, Duits en Frans** (Studio, Talen): ondertitels, titel (max 60 tekens) en beschrijving. Vertaal zelf, in hele zinnen, in een `.vertaling.tsv`;
    `vertaal_srt.py` zet de tijden erbij en stopt als er een regel mist. De titel vooraan het zoekwoord in die taal. Zeg in de beschrijving dat de stem Engels is.
+   **Nagesproken versie** in dezelfde drie talen: `~/claude-animation-skills/kit/.venv/bin/python scripts/video/long/dub.py <naam> <nl|de|fr>` (na de .srt's). Exitcode 0 betekent:
+   past op de beelden en elke zin is teruggehoord. Te lang: kortere spreektekst in `<naam>.dub.json`. Upload in Studio, Talen, kolom Audio. Drie talen kosten ongeveer
+   negen aanvragen en `gemini-3.8-flash-tts` mag er tien per dag: is de limiet op, doe de rest de volgende dag. Laat "Engels gesproken" weg uit de beschrijving zodra het geluid erop staat.
 4. **Twee Shorts** uit de sterkste stukken: elk te begrijpen zonder de video, 20 tot 35 seconden, opnieuw opgebouwd in 1080x1920 (`remotion/short.tsx`), nooit een
    uitsnede van het liggende beeld. Upload als `private`, koppel in Studio bij "Gerelateerde video" de lange video, plan daarna in om 12:00 op dag 2 en dag 6 na de
    lange video (16:00 is van de dagelijkse Shorts). De Shorts gaan alleen online als de lange video openbaar is.
@@ -72,6 +88,12 @@ Elke vierde video is vanzelf een vergelijking of handleiding.
    Zet in de beschrijving van de video de link naar het artikel.
 3. Escalatiepunt afhandelen met `escaleren.py afhandelen yt-akkoord-<video-id> "ingepland op ..."`.
 4. Vraagt Daniel een wijziging: voer hem uit, zet de les in `docs/youtube-longform.md` en vraag opnieuw akkoord.
+
+5. **Eerste kijkers van onszelf**, zodra hij openbaar is: (a) `VIDEOS` in `frontend/onboarding.js` als hij gaat over iets waar klanten vastlopen (met `vanaf`, `beeld`, tekst ook in `nl.json`); het
+   scherm Stale stock toont de bovenste. (b) De sociale ronde zet hem één keer in Daniels eigen groep EU Resellers. (c) De onboardingmail mag hem noemen als hij het probleem van die klant beantwoordt.
+   Vraag nooit om likes of abonneren en ruil geen weergaven.
+6. **Serie:** in Studio in de playlist van de serie (maak hem bij de eerste video, zet het id in `series` in `logboek.json`), eindscherm op de vorige video uit de serie, en
+   bij die vorige video het eindscherm op deze.
 
 ## 7. Testen na het plaatsen
 - Dag 0 of 1 na openbaar: Studio, Experimenten, A/B-test, "Alleen thumbnail", met de drie thumbnails. Uitslag binnen twee weken.

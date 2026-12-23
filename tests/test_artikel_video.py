@@ -40,3 +40,22 @@ def test_pagina_toont_video_zonder_youtube_te_laden(monkeypatch):
         assert "<iframe" not in html
         assert ("in het Engels met ondertiteling" in html) == (taal == "nl")
     assert "artikel-video" not in client.get("/reseller-tools/lego-reselling-automation").text
+
+
+def test_link_gaat_naar_de_volgende_stap_in_de_taal_van_de_bezoeker():
+    from backend.tools_data import TOOLS, tool_pad
+    paden = {tool_pad(t, taal) for t in TOOLS for taal in ("en", "nl")}
+    for v in av.VIDEOS.values():
+        for taal in ("en", "nl"):
+            campagne, doel = av.video_link(v["kort"], taal)
+            assert campagne == v["campagne"] and doel.split("?")[0] in paden and f"utm_campaign={campagne}" in doel
+    assert av.video_link("algorithm", "nl")[1].startswith("/nl/tools/")
+    assert av.video_link("bestaat-niet") is None
+
+
+def test_dashboard_toont_dezelfde_videos_en_nooit_te_vroeg():
+    js = (Path(__file__).parent.parent / "frontend/onboarding.js").read_text()
+    for v in av.VIDEOS.values():
+        assert v["id"] in js and v["beeld"].rsplit("/", 1)[1] in js
+        if v["openbaar"] > datetime(2026, 12, 23, tzinfo=timezone.utc):
+            assert v["openbaar"].strftime('vanaf: "%Y-%m-%dT%H:') in js.split(v["id"])[1][:160]

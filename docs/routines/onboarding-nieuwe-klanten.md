@@ -253,6 +253,9 @@ Wat er gestuurd wordt hangt af van stap 3.0:
   `! MAILTJE_NIET_VERSTUURD`, schrijf dan geen tweede mailtje: zet het bewaarde mailtje
   opnieuw onder de actiepunten, bijgewerkt waar de stand veranderde, met erbij "nog niet
   verstuurd sinds <datum>". Staat er "verstuurd", dan sluit je daar later op aan.
+- Vraagt de klant waarom iets niet verkoopt, of staat zijn voorraad er wel maar krijgt hij weinig weergaven (Daniel, 23-12-2026): dan mag er één zin
+  met de passende uitlegvideo in, met de YouTube-link los (`VIDEOS` in `backend/content/artikel_video.py`, alleen als hij al openbaar is). Zeg erbij dat hij Engels
+  is met ondertitels. Hooguit één video per klant, nooit in plaats van het antwoord, en niet bij een klant met een storing.
 - De server stuurt zelf één herinnering aan wie liet scannen en na 24 uur nog niets
   importeerde (sinds 29-09-2026). Staat bij de klant "automatische importherinnering"
   met een datum, herhaal die boodschap dan niet.

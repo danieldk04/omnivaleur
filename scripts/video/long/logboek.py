@@ -151,6 +151,11 @@ def rang(t: dict) -> float:
     return round(t.get("kans", 40) + 8 * math.log10(1 + t.get("blog_vert", 0)) + 5 * math.log10(1 + t["gb"] + t["us"]) + t.get("bij", 0), 1)
 
 
+def vorige_in_serie(d: dict, serie: str) -> dict | None:
+    """De nieuwste video uit dezelfde serie: daar wijst het eindscherm van de nieuwe video naar, en andersom."""
+    return next((x for x in reversed(d["videos"]) if x.get("serie") == serie), None)
+
+
 def kies_onderwerp(d: dict) -> tuple[dict | None, list[dict]]:
     """Hoogste rang, maar elke vierde video is geen zoekvraag: Daniel wil ook vergelijkingen en handleidingen (22-12-2026)."""
     gedaan = {x["zoekwoord"] for x in d["videos"]}
@@ -221,6 +226,10 @@ def main() -> None:
             print(f"{rang(t):>6}  {t['soort']:<12} {t['zoekwoord']}")
         keus, test = volgende_varianten(d)
         print("onderwerp:", json.dumps(keuze, ensure_ascii=False) if keuze else "LEEG: vul de lijst aan")
+        if keuze:
+            v = vorige_in_serie(d, keuze["serie"])
+            print("serie:", d["series"][keuze["serie"]]["naam"], "| eindscherm en vastgezette reactie naar:", f"{v['id']} ({v['titel']})" if v else "de playlist, dit is de eerste")
+            print("volgende stap voor de kijker:", keuze.get("naar", "/"))
         print("nog in de rij:", len(rij))
         print("varianten:", keus, "| getest:", test)
         print("openbaar op:", volgende_plek(d, vandaag), "18:00")

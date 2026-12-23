@@ -110,3 +110,26 @@ def test_site_en_logboek_gebruiken_dezelfde_campagne():
     log = {x["id"]: x["campagne"] for x in json.loads(lb.BESTAND.read_text())["videos"]}
     assert all(log[v["id"]] == v["campagne"] for v in VIDEOS.values())
     assert len({v["kort"] for v in VIDEOS.values()}) == len(VIDEOS)
+
+
+def test_elk_onderwerp_heeft_een_serie_en_een_bestaande_volgende_stap():
+    from backend.tools_data import TOOLS
+    d = json.loads(lb.BESTAND.read_text())
+    tools = {"/tools/" + t["slug"]["en"] for t in TOOLS}
+    for x in d["videos"] + d["onderwerpen"]:
+        assert x["serie"] in d["series"], x.get("zoekwoord")
+    for t in d["onderwerpen"]:
+        assert t["naar"] in tools | {"/", "/register"} or t["naar"].startswith("/vs/"), t["naar"]
+
+
+def test_routinevideo_had_eerst_een_klikidee():
+    """Daniel, 23-12-2026: eerst titel en thumbnail, dan pas de video. Zonder vijf vergeleken ideeën komt hij niet in het logboek."""
+    for x in json.loads(lb.BESTAND.read_text())["videos"]:
+        if x.get("routine"):
+            assert len(x["klikideeen"]) >= 5 and x["belofte"]
+
+
+def test_eindscherm_wijst_naar_de_nieuwste_uit_dezelfde_serie():
+    d = {"videos": [{"id": "1", "serie": "a"}, {"id": "2", "serie": "a"}, {"id": "3", "serie": "b"}]}
+    assert lb.vorige_in_serie(d, "a")["id"] == "2"
+    assert lb.vorige_in_serie(d, "c") is None

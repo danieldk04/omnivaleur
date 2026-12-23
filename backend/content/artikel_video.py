@@ -4,7 +4,8 @@ Per artikel de video's op volgorde van voorkeur; getoond wordt de eerste die al 
 Zo verschijnt een ingeplande video vanzelf en ziet niemand "video niet beschikbaar".
 Nieuwe video: zet hem in VIDEOS en koppel hem hieronder aan de artikelen die hetzelfde uitleggen.
 `kort` is de link in de YouTube-beschrijving: omnivaleur.com/v/<kort>. Die telt de klik (backend/main.py)
-en stuurt door met de meet-tags van `campagne`; met `naar` kan dat een andere pagina dan de homepage zijn.
+en stuurt door met de meet-tags van `campagne`. `naar` is de logische volgende stap na die video, per taal: een gratis hulpmiddel
+of een vergelijking (Daniel, 23-12-2026). Zonder `naar` wordt het de homepage.
 """
 from datetime import datetime, timezone
 
@@ -15,6 +16,8 @@ VIDEOS = {
         "id": "Ve_EFmNLO7Y",
         "kort": "algorithm",
         "campagne": "yt-vinted-algorithm",
+        # De video laat uitrekenen of een bump loont; de rekenhulp doet precies dat.
+        "naar": {"en": "/tools/profit-margin-calculator", "nl": "/nl/tools/winstmarge-berekenen"},
         "titel": "How the Vinted Algorithm Works (From Vinted's Own Help Page)",
         "beschrijving": "Vinted's help centre names fifteen parameters that decide which listings buyers see. "
                         "This video goes through the ones that matter most, with one real jacket as the example.",
@@ -27,6 +30,7 @@ VIDEOS = {
         "id": "xrKj73uzkYM",
         "kort": "views",
         "campagne": "yt-vinted-views",
+        "naar": {"en": "/tools/listing-description-generator", "nl": "/nl/tools/advertentietekst-generator"},
         "titel": "How to Get More Views on Vinted: 6 Checks for Every Listing",
         "beschrijving": "Six checks for any Vinted listing that hardly gets seen: the five fields, title and "
                         "description, measurements, photos, hidden listings and price.",
@@ -51,11 +55,13 @@ ARTIKELEN = {
 }
 
 
-def video_link(kort: str) -> tuple[str, str] | None:
+def video_link(kort: str, taal: str = "en") -> tuple[str, str] | None:
     """(campagne, doel met meet-tags) van een korte videolink, of None als hij niet bestaat."""
     for v in VIDEOS.values():
         if v["kort"] == kort:
-            return v["campagne"], f"{v.get('naar', '/')}?utm_source=youtube&utm_medium=video&utm_campaign={v['campagne']}"
+            naar = v.get("naar") or {}
+            pad = naar.get(taal) or naar.get("en") or "/"
+            return v["campagne"], f"{pad}?utm_source=youtube&utm_medium=video&utm_campaign={v['campagne']}"
     return None
 
 

@@ -565,7 +565,8 @@ def _tel_videoklik(campagne: str) -> None:
 async def video_doorsturen(kort: str, request: Request, taken: BackgroundTasks):
     """Link in de beschrijving van een lange YouTube-video. Tellen gebeurt na het doorsturen, dus de bezoeker wacht nooit."""
     from backend.content.artikel_video import video_link
-    gevonden = video_link(kort)
+    taal = "nl" if (request.headers.get("accept-language") or "").lower().startswith("nl") else "en"
+    gevonden = video_link(kort, taal)
     if not gevonden:
         return RedirectResponse("/?utm_source=youtube&utm_medium=video", status_code=307)
     campagne, doel = gevonden
@@ -575,7 +576,7 @@ async def video_doorsturen(kort: str, request: Request, taken: BackgroundTasks):
     klik = h.get("sec-fetch-mode") == "navigate" and h.get("sec-fetch-dest") == "document" and not (h.get("purpose") or h.get("sec-purpose"))
     if klik and not re.search(r"bot|crawl|spider|slurp|preview|headless", h.get("user-agent") or "bot", re.I):
         taken.add_task(_tel_videoklik, campagne)
-    return RedirectResponse(doel, status_code=307)
+    return RedirectResponse(doel, status_code=307, headers={"Vary": "Accept-Language", "Cache-Control": "no-store"})
 
 
 @app.exception_handler(StarletteHTTPException)
