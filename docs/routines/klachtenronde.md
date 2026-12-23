@@ -25,7 +25,8 @@ jij. Volledig autonoom", ook YouTube, ook onder tutorials van concurrenten, en "
 3. **Facebook, alleen lezen**, in Daniels Chrome (Claude in Chrome, nieuw tabblad, na afloop sluiten). Hooguit 4 zoekopdrachten in
    deze taak (de sociale ronde zoekt zelf 2 keer per ronde naar verse blokkades), rustig achter elkaar, via de gewone zoekbalk met filter "Recente berichten". Korte termen werken, zinnen niet:
    `vinted geblokkeerd`, `vinted pro geblokkeerd`, `vinted commerciele verkoop`, `vinted beperking`, `crosslee`, `fluf vinted`,
-   `vinted gesperrt`, `vinted compte bloqué`. Wissel af. Open de post, lees ook de reacties: de beste lead stond op 22-12 in de
+   `vinted gesperrt`, `vinted compte bloqué`. Wissel af. Gemeten 23-12: `vinted commerciele verkoop` gaf de beste posts; `crosslee` gaf
+   alleen een hondentrimsalon en `vinted gesperrt` alleen Amerikaanse posts, dus die twee hooguit eens per twee weken. Open de post, lees ook de reacties: de beste lead stond op 22-12 in de
    reacties. Bij een melding, controle of inlogscherm: stoppen, `escaleren.py melden --sleutel login-facebook`, niet opnieuw proberen.
 4. Web: 2 zoekopdrachten met WebSearch, afwisselend per land (forums, tweakers, mydealz, community.ebay.de, forocoches). Serper heeft geen
    tegoed meer; dat hoeft niet bijgevuld te worden zolang deze stap draait.
