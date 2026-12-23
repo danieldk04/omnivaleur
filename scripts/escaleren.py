@@ -736,6 +736,13 @@ def verwerk_bericht(upd: dict, cfg: dict, http=None, start=start_sessie) -> str:
         open_ = [p for p in _lees("wachtrij.json", []) if p["status"] != "opgelost"]
         stuur(cfg, "Niets open." if not open_ else "\n".join(f"- {p['status']}: {p['tekst']}" for p in open_)[:3500], http)
         return "status"
+    # Een los /woord is een commando en nooit een antwoord: "/beheer" werd op 23-12 als besluit bij 13 punten geboekt.
+    if tekst.startswith("/") and len(tekst.split()) == 1:
+        if tekst.lower() == "/beheer":
+            stuur(cfg, "Het groeischerm: https://omnivaleur.com/beheer", http)
+            return "beheer"
+        stuur(cfg, "Dat commando ken ik niet. Wel: /status (wat staat er open), /log (wat is er gedaan) en /beheer (link naar het groeischerm).", http)
+        return "onbekend commando"
     antw_op = (m.get("reply_to_message") or {}).get("message_id")
     # Antwoord op het social-dagbericht ("gedaan"): alleen vastleggen, geen sessie (Daniel, 03-12-2026).
     try:

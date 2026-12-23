@@ -202,6 +202,17 @@ def test_antwoord_op_bericht_start_sessie_en_sluit_punten(tg):
     assert tg._lees("wachtrij.json", [])[0]["status"] == "beantwoord"
 
 
+@pytest.mark.parametrize("commando,verwacht", [("/beheer", "omnivaleur.com/beheer"), ("/onzin", "ken ik niet")])
+def test_commando_is_nooit_een_antwoord_op_open_punten(tg, commando, verwacht):
+    tg.melden("r", "k", "nu", "x", moment=MIDDAG - timedelta(minutes=20))
+    tg.tik(moment=MIDDAG, http=TgNep())
+    sessies, nep = [], TgNep()
+    upd = {"message": {"chat": {"id": 42}, "text": commando, "reply_to_message": {"message_id": 7}}}
+    tg.verwerk_bericht(upd, tg.config(), http=nep, start=lambda o, i=None: sessies.append(o) or True)
+    assert not sessies and verwacht in nep.verstuurd[0]["text"]
+    assert tg._lees("wachtrij.json", [])[0]["status"] == "gebeld"
+
+
 def test_vreemde_afzender_wordt_genegeerd(tg):
     sessies = []
     upd = {"message": {"chat": {"id": 999}, "text": "!verwijder alles"}}

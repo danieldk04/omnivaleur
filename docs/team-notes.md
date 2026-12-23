@@ -21912,3 +21912,10 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Onderwerpen op haalbaarheid voor een klein kanaal, daarna pas op zoekvolume (`kansen.py`, `rang()`). Eerlijker meten: opening op 30 seconden, lengte op seconden, stijl op percentage. Kliks tellen via `omnivaleur.com/v/<kort>`.
 - Elke lange video krijgt ondertitels, titel en beschrijving in NL, DE en FR (stem blijft Engels), een vastgezette reactie en twee eigen Shorts met een koppeling naar de lange video. Video A en B zijn hierop al bijgewerkt.
 - Tegen Daniel gezegd dat succes niet te garanderen is. Na 6 video's beslissen of drie per week de kwaliteit aankan.
+
+## 23-12-2026: Telegram-bot boekte "/beheer" als antwoord op 13 punten (Claude)
+- Daniel typte `/beheer` in Telegram. De bot kende dat niet en zette het als besluit bij alle 13 openstaande punten. Gerepareerd: `/beheer` geeft de link naar het groeischerm, een onbekend los `/woord` geeft uitleg en telt nooit als antwoord (scripts/escaleren.py, 2 nieuwe proeven).
+- "/beheer" is dus nergens als toestemming gebruikt: niets bij klanten verwijderd of geplaatst.
+- Bewaking Deco & Stones had een einddatum van 17-12, maar de waakhond bleef hem als achterstallig melden (314x). In `docs/routines/schema.json` op aan=false; de geplande taak zelf zet zich volgens zijn opdracht uit als hij nog eens start (niet gecontroleerd).
+- Gemeten: revaleur.com staat bij Porkbun; verkochte ring van Mieneke m2476770004 is weg (410).
+- Nog open en opnieuw gemeld: gelekt token van de kwartaalcheck-bot werkt nog (getMe 200) en staat nog in telegram.env; push-403 van het tweede account; Google Drive draait niet op de Mac; dubbele ring van Mieneke (m2477775250 en m2477781108 allebei online), weghalen wacht op akkoord.

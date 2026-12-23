@@ -13,6 +13,7 @@
     },
   {
    "id": "omnivaleur-bewaking-deco-stones",
+   "aan": false,
    "cron": "0 14,19 * * *",
    "max_minuten": 30
   },
