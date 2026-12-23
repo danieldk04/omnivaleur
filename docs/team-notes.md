@@ -21919,3 +21919,9 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Bewaking Deco & Stones had een einddatum van 17-12, maar de waakhond bleef hem als achterstallig melden (314x). In `docs/routines/schema.json` op aan=false; de geplande taak zelf zet zich volgens zijn opdracht uit als hij nog eens start (niet gecontroleerd).
 - Gemeten: revaleur.com staat bij Porkbun; verkochte ring van Mieneke m2476770004 is weg (410).
 - Nog open en opnieuw gemeld: gelekt token van de kwartaalcheck-bot werkt nog (getMe 200) en staat nog in telegram.env; push-403 van het tweede account; Google Drive draait niet op de Mac; dubbele ring van Mieneke (m2477775250 en m2477781108 allebei online), weghalen wacht op akkoord.
+
+## 23-12-2026: twee chargebacks van albinmooi1009, abonnement direct gestopt (Claude, opdracht Daniel)
+- Gemeten in Stripe: november en december (elk € 24,19, SEPA, MD06) zijn op 22-12 teruggeboekt, plus 2 x € 15 kosten: € 78,38 af. Verweer kan niet bij SEPA binnen 8 weken.
+- Aanloop: laatste opdracht in de app 29-09, daarna nog drie keer betaald zonder gebruik; opgezegd 21-12 (reden "anders", geen toelichting), een dag later teruggeboekt. Geen mail van de klant gevonden.
+- Abonnement op verzoek van Daniel per direct beëindigd, zonder verrekening. Nagemeten: Stripe en onze database staan op canceled.
+- De webhook in `backend/api/billing.py` verwerkt geen `charge.dispute`-gebeurtenissen: een chargeback verandert niets aan de toegang en geeft vanuit de app geen melding.
