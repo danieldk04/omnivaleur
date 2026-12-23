@@ -384,36 +384,65 @@ GIDSEN = [
 
 # Over ons. Feiten: revaleur.com/pages/our-mission (790 reviews, 4,9 op Vinted, sinds augustus 2024) en docs/team-notes.md
 # (Omnivaleur is ooit gebouwd om de eigen voorraad van Revaleur te crosslisten).
-OVER = {
-    "en": {
-        "pad": "/about", "naam": "About us", "titel": "About Omnivaleur: Built by a Second-Hand Seller",
-        "meta": "Omnivaleur was built by Daniel, founder of the vintage shop Revaleur, to put his own stock on several marketplaces. Who we are and how we work.",
-        "h1": "Built by someone who sells second-hand himself",
-        "lede": "I'm Daniel. I run Revaleur, a shop for vintage designer clothing in Bergen op Zoom. I built Omnivaleur because I was placing the same items by hand on one site after another.",
-        "delen": [
-            ("How it started", "<p>I started <a href=\"https://revaleur.com/pages/our-mission\">Revaleur</a> in August 2024. I measure, check and photograph every piece myself. I sell on Vinted, Marktplaats, 2dehands and in my own webshop.</p><p>One piece in four places means the same title, the same measurements and the same price four times over. And when it sells, it has to go offline in the other three. The well-known American tools do not support Marktplaats and 2dehands. So I built a tool for my own stock first. That became Omnivaleur.</p>"),
-            ("Why that matters to you", "<p>Because I sell on the same sites, I run into the same things you do: a category that costs money, an advert that expires after 28 days, a parcel to Belgium that costs more. New parts of Omnivaleur are tried out on Revaleur's own stock and accounts.</p>"),
-            ("How we work", "<ul><li><b>We say what does not work.</b> Our <a href=\"/features#mx-kop\">feature table</a> also shows a No.</li><li><b>We check facts at the source.</b> Fees and rules in our guides come from the marketplace itself, with the date we read them.</li><li><b>You help decide what comes next.</b> Anyone can <a href=\"/marketplaces#vote\">vote for the next marketplace</a>, without an account.</li><li><b>You talk to the people who build it.</b> Email us in Dutch or English.</li></ul>"),
-        ],
-        "cijfers": [("2024", "start of Revaleur, in August"), ("4.9", "average on Vinted, from 790 reviews of Revaleur"), ("7", "marketplaces and shop systems connected")],
-        "cijfernoot": "Vinted reviews of Revaleur, read in December 2026.",
-        "bedrijf": "Omnivaleur is part of Revaleur",
-    },
-    "nl": {
-        "pad": "/nl/over-ons", "naam": "Over ons", "titel": "Over Omnivaleur: gemaakt door een verkoper",
-        "meta": "Omnivaleur is gemaakt door Daniel, oprichter van de vintagewinkel Revaleur, om zijn eigen voorraad op meerdere marktplaatsen te zetten. Wie we zijn en hoe we werken.",
-        "h1": "Gemaakt door iemand die zelf tweedehands verkoopt",
-        "lede": "Ik ben Daniel. Ik heb Revaleur, een winkel in vintage merkkleding in Bergen op Zoom. Omnivaleur bouwde ik omdat ik dezelfde artikelen met de hand op de ene na de andere site zette.",
-        "delen": [
-            ("Hoe het begon", "<p>In augustus 2024 begon ik met <a href=\"https://revaleur.com/nl/pages/our-mission\">Revaleur</a>. Elk stuk meet, controleer en fotografeer ik zelf. Ik verkoop op Vinted, Marktplaats, 2dehands en in mijn eigen webshop.</p><p>Eén stuk op vier plekken betekent vier keer dezelfde titel, dezelfde maten en dezelfde prijs. En is het verkocht, dan moet het op de andere drie weg. De bekende Amerikaanse tools ondersteunen Marktplaats en 2dehands niet. Daarom bouwde ik een tool voor mijn eigen voorraad. Dat werd Omnivaleur.</p>"),
-            ("Wat jij daaraan hebt", "<p>Ik verkoop op dezelfde sites en loop dus tegen dezelfde dingen aan als jij: een rubriek die geld kost, een advertentie die na 28 dagen verloopt, een pakket naar België dat duurder is. Nieuwe onderdelen van Omnivaleur proberen we uit op de eigen voorraad en accounts van Revaleur.</p>"),
-            ("Zo werken we", "<ul><li><b>We zeggen ook wat niet kan.</b> In onze <a href=\"/nl/functies#mx-kop\">functietabel</a> staat ook weleens Nee.</li><li><b>We controleren feiten bij de bron.</b> Kosten en regels in onze gidsen komen van de marktplaats zelf, met de datum waarop we het lazen.</li><li><b>Jij beslist mee over wat er komt.</b> Iedereen kan <a href=\"/nl/marketplaces#vote\">stemmen op de volgende marktplaats</a>, zonder account.</li><li><b>Je praat met de mensen die het bouwen.</b> Mail ons in het Nederlands of Engels.</li></ul>"),
-        ],
-        "cijfers": [("2024", "begin van Revaleur, in augustus"), ("4,9", "gemiddeld op Vinted, uit 790 reviews van Revaleur"), ("7", "marktplaatsen en webshops gekoppeld")],
-        "cijfernoot": "Vinted-reviews van Revaleur, gelezen in december 2026.",
-        "bedrijf": "Omnivaleur is onderdeel van Revaleur",
-    },
-}
+OVER = {'en': {'pad': '/about',
+        'naam': 'About us',
+        'titel': 'About Omnivaleur: Built by a Second-Hand Seller',
+        'meta': 'Omnivaleur was built by Daniel, founder of the vintage shop Revaleur, to put his own stock on several marketplaces. Who we are and how we work.',
+        'h1': 'Built by someone who sells second-hand himself',
+        'lede': "I'm Daniel. I run Revaleur, a shop for vintage designer clothing in Bergen op Zoom. I built Omnivaleur because I was placing the same items by hand on one site "
+                'after another.',
+        'cijfers': [('2024', 'start of Revaleur, in August'), ('4.9', 'average on Vinted, from 790 reviews of Revaleur'), ('7', 'marketplaces and shop systems connected')],
+        'cijfernoot': 'Vinted reviews of Revaleur, read in December 2026.',
+        'bedrijf': 'Omnivaleur is part of Revaleur',
+        'begin': ('How it started',
+                  '<p>I started <a href="https://revaleur.com/pages/our-mission">Revaleur</a> in August 2024. I measure, check and photograph every piece myself. I sell on '
+                  'Vinted, Marktplaats, 2dehands and in my own webshop.</p><p>One piece in four places means the same title, the same measurements and the same price four times '
+                  'over. And when it sells, it has to go offline in the other three. The well-known American tools do not support Marktplaats and 2dehands. So I built a tool for '
+                  'my own stock first. That became Omnivaleur.</p>'),
+        'jij': ('Why that matters to you',
+                'Because I sell on the same sites, I run into the same things you do: a category that costs money, an advert that expires after 28 days, a parcel to Belgium that '
+                'costs more.',
+                "New parts of Omnivaleur are tried out on Revaleur's own stock and accounts."),
+        'werk': ('How we work',
+                 [('We say what does not work', 'Our <a href="/features#mx-kop">feature table</a> also shows a No.'),
+                  ('We check facts at the source', 'Fees and rules in our guides come from the marketplace itself, with the date we read them.'),
+                  ('You help decide what comes next', 'Anyone can <a href="/marketplaces#vote">vote for the next marketplace</a>, without an account.'),
+                  ('You talk to the people who build it', 'Email us in Dutch or English.')]),
+        'stuk': {'alt': 'Light grey Profuomo half-zip from the Revaleur shop',
+                 'verkocht': 'Sold',
+                 'weg': 'Taken offline',
+                 'bijschrift': 'Example with a Revaleur piece: sold in one place, gone from the other three.',
+                 'plekken': [('vinted.png', 'Vinted', True), ('marktplaats.png', 'Marktplaats', False), ('2dehands.png', '2dehands', False), ('', 'Own webshop', False)]}},
+ 'nl': {'pad': '/nl/over-ons',
+        'naam': 'Over ons',
+        'titel': 'Over Omnivaleur: gemaakt door een verkoper',
+        'meta': 'Omnivaleur is gemaakt door Daniel, oprichter van de vintagewinkel Revaleur, om zijn eigen voorraad op meerdere marktplaatsen te zetten. Wie we zijn en hoe we '
+                'werken.',
+        'h1': 'Gemaakt door iemand die zelf tweedehands verkoopt',
+        'lede': 'Ik ben Daniel. Ik heb Revaleur, een winkel in vintage merkkleding in Bergen op Zoom. Omnivaleur bouwde ik omdat ik dezelfde artikelen met de hand op de ene na de '
+                'andere site zette.',
+        'cijfers': [('2024', 'begin van Revaleur, in augustus'), ('4,9', 'gemiddeld op Vinted, uit 790 reviews van Revaleur'), ('7', 'marktplaatsen en webshops gekoppeld')],
+        'cijfernoot': 'Vinted-reviews van Revaleur, gelezen in december 2026.',
+        'bedrijf': 'Omnivaleur is onderdeel van Revaleur',
+        'begin': ('Hoe het begon',
+                  '<p>In augustus 2024 begon ik met <a href="https://revaleur.com/nl/pages/our-mission">Revaleur</a>. Elk stuk meet, controleer en fotografeer ik zelf. Ik verkoop '
+                  'op Vinted, Marktplaats, 2dehands en in mijn eigen webshop.</p><p>Eén stuk op vier plekken betekent vier keer dezelfde titel, dezelfde maten en dezelfde prijs. '
+                  'En is het verkocht, dan moet het op de andere drie weg. De bekende Amerikaanse tools ondersteunen Marktplaats en 2dehands niet. Daarom bouwde ik een tool voor '
+                  'mijn eigen voorraad. Dat werd Omnivaleur.</p>'),
+        'jij': ('Wat jij daaraan hebt',
+                'Ik verkoop op dezelfde sites en loop dus tegen dezelfde dingen aan als jij: een rubriek die geld kost, een advertentie die na 28 dagen verloopt, een pakket naar '
+                'België dat duurder is.',
+                'Nieuwe onderdelen van Omnivaleur proberen we uit op de eigen voorraad en accounts van Revaleur.'),
+        'werk': ('Zo werken we',
+                 [('We zeggen ook wat niet kan', 'In onze <a href="/nl/functies#mx-kop">functietabel</a> staat ook weleens Nee.'),
+                  ('We controleren feiten bij de bron', 'Kosten en regels in onze gidsen komen van de marktplaats zelf, met de datum waarop we het lazen.'),
+                  ('Jij beslist mee over wat er komt', 'Iedereen kan <a href="/nl/marketplaces#vote">stemmen op de volgende marktplaats</a>, zonder account.'),
+                  ('Je praat met de mensen die het bouwen', 'Mail ons in het Nederlands of Engels.')]),
+        'stuk': {'alt': 'Lichtgrijze halfzip van Profuomo uit de winkel van Revaleur',
+                 'verkocht': 'Verkocht',
+                 'weg': 'Offline gehaald',
+                 'bijschrift': 'Voorbeeld met een stuk van Revaleur: verkocht op één plek, weg op de andere drie.',
+                 'plekken': [('vinted.png', 'Vinted', True), ('marktplaats.png', 'Marktplaats', False), ('2dehands.png', '2dehands', False), ('', 'Eigen webshop', False)]}}}
 
 
 def gids_pad(g: dict, taal: str) -> str:

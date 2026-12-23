@@ -52,7 +52,7 @@ def _over(taal: str) -> str:
     grafiek = [{"@type": "AboutPage", "name": t["h1"], "url": SITE + t["pad"], "inLanguage": taal, "description": t["meta"], "about": ORG, "mainEntity": {"@id": AUTEUR_ID}},
                auteur_json_ld(), {k: v for k, v in merk_json_ld().items() if k != "@context"},
                _kruimels(("Omnivaleur", "/nl" if nl else "/"), (t["naam"], t["pad"]))]
-    return _render({"soort": "over"}, t, taal, t["pad"], OVER["en" if nl else "nl"]["pad"], grafiek)
+    return _render({"soort": "over", "stuk_maat": (900, 900)}, t, taal, t["pad"], OVER["en" if nl else "nl"]["pad"], grafiek)
 
 
 @router.get("/guides/{slug}", include_in_schema=False)

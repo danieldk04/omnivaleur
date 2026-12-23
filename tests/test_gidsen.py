@@ -42,7 +42,7 @@ def test_beide_talen_hebben_dezelfde_opbouw():
         for taal in ("en", "nl"):
             ankers = [d[0] for d in g[taal]["delen"]]
             assert len(set(ankers)) == len(ankers) and len(g[taal]["lees"]) >= 3
-    assert len(OVER["en"]["delen"]) == len(OVER["nl"]["delen"])
+    assert set(OVER["en"]) == set(OVER["nl"]) and len(OVER["en"]["werk"][1]) == len(OVER["nl"]["werk"][1]) == 4
 
 
 def test_teksten_zonder_lange_streepjes_en_in_de_juiste_taal():

@@ -60,17 +60,45 @@
 </article>
 {% else %}
 <header class="page-head on-field">
-  <div class="wrap">
-    <nav class="kruimel" aria-label="{{ 'Kruimelpad' if nl else 'Breadcrumb' }}"><a href="{{ '/nl' if nl else '/' }}">Omnivaleur</a> <span>›</span> {{ t.naam }}</nav>
-    <h1>{{ t.h1 }}</h1>
-    <p class="lede">{{ t.lede }}</p>
+  <div class="wrap overkop">
+    <div>
+      <nav class="kruimel" aria-label="{{ 'Kruimelpad' if nl else 'Breadcrumb' }}"><a href="{{ '/nl' if nl else '/' }}">Omnivaleur</a> <span>›</span> {{ t.naam }}</nav>
+      <h1>{{ t.h1 }}</h1>
+      <p class="lede">{{ t.lede }}</p>
+    </div>
+    <img src="/assets/site/daniel.webp" alt="{{ 'Daniel, oprichter van Omnivaleur en Revaleur' if nl else 'Daniel, founder of Omnivaleur and Revaleur' }}" width="640" height="640" fetchpriority="high">
   </div>
 </header>
-<section class="band band-klein wrap">
+<section class="band band-klein wrap" aria-label="{{ 'In cijfers' if nl else 'In numbers' }}">
   <dl class="gcijfers">{% for getal, uitleg in t.cijfers %}<div><dt>{{ getal }}</dt><dd>{{ uitleg }}</dd></div>{% endfor %}</dl>
   <p class="gnoot">{{ t.cijfernoot }}</p>
-  <div class="gtekst gover">{% for kop, inhoud in t.delen %}<section><h2 class="fkop">{{ kop }}</h2>{{ inhoud|safe }}</section>{% endfor %}
-    <section><h2 class="fkop">{{ t.bedrijf }}</h2><p>Revaleur, Kleine Melanen 5, 4614 RG Bergen op Zoom. KvK 86792423, {{ 'btw' if nl else 'VAT' }} NL004117227B97.<br><!--email_off--><a href="mailto:info@omnivaleur.com">info@omnivaleur.com</a><!--/email_off--></p></section></div>
+</section>
+<section class="band on-tint" aria-labelledby="over-begin">
+  <div class="wrap over-duo">
+    <div class="over-tekst"><h2 id="over-begin">{{ t.begin[0] }}</h2>{{ t.begin[1]|safe }}</div>
+    <figure class="over-stuk">
+      <div class="over-kaart">
+        <img src="/assets/site/revaleur-stuk.webp" alt="{{ t.stuk.alt }}" width="{{ stuk_maat[0] }}" height="{{ stuk_maat[1] }}" loading="lazy">
+        <ul>{% for logo, naam, verkocht in t.stuk.plekken %}
+          <li{% if verkocht %} class="verkocht"{% endif %}><span>{% if logo %}<img src="/assets/logos/{{ logo }}" alt="{{ naam if naam != 'Vinted' }}" loading="lazy">{% if naam == 'Vinted' %}Vinted{% endif %}{% else %}{{ naam }}{% endif %}</span><b>{{ t.stuk.verkocht if verkocht else t.stuk.weg }}</b></li>{% endfor %}
+        </ul>
+      </div>
+      <figcaption>{{ t.stuk.bijschrift }}</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="band on-mint" aria-labelledby="over-jij">
+  <div class="wrap over-jij"><h2 id="over-jij">{{ t.jij[0] }}</h2><div><p class="over-groot">{{ t.jij[1] }}</p><p>{{ t.jij[2] }}</p></div></div>
+</section>
+<section class="band wrap over-werk" aria-labelledby="over-werk">
+  <h2 id="over-werk">{{ t.werk[0] }}</h2>
+  <ul>{% for kop, tekst in t.werk[1] %}<li><h3>{{ kop }}</h3><p>{{ tekst|safe }}</p></li>{% endfor %}</ul>
+</section>
+<section class="band band-klein on-tint" aria-labelledby="over-bedrijf">
+  <div class="wrap over-bedrijf"><h2 id="over-bedrijf">{{ t.bedrijf }}</h2>
+    <dl><div><dt>{{ 'Adres' if nl else 'Address' }}</dt><dd>Revaleur, Kleine Melanen 5<br>4614 RG Bergen op Zoom</dd></div>
+      <div><dt>{{ 'Bedrijfsgegevens' if nl else 'Company details' }}</dt><dd>KvK 86792423<br>{{ 'Btw' if nl else 'VAT' }} NL004117227B97</dd></div>
+      <div><dt>{{ 'Contact' }}</dt><dd><!--email_off--><a href="mailto:info@omnivaleur.com">info@omnivaleur.com</a><!--/email_off--></dd></div></dl></div>
 </section>
 {% endif %}
 

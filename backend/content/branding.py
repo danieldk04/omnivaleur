@@ -102,7 +102,7 @@ AUTEUR_ID = f"{SITE_URL}/about#daniel"
 def auteur_json_ld() -> dict:
     return {
         "@type": "Person", "@id": AUTEUR_ID, "name": "Daniel de Koning", "jobTitle": "Founder, Omnivaleur",
-        "url": f"{SITE_URL}/about", "worksFor": {"@id": f"{SITE_URL}/#organization"},
+        "url": f"{SITE_URL}/about", "image": f"{SITE_URL}/assets/site/daniel.webp", "worksFor": {"@id": f"{SITE_URL}/#organization"},
         "affiliation": {"@type": "OnlineStore", "@id": "https://revaleur.com/#organization", "name": "Revaleur", "url": "https://revaleur.com/"},
         "knowsAbout": ["cross-listing", "reselling", "Marktplaats", "2dehands", "Vinted", "eBay", "Shopify", "WooCommerce"],
     }
