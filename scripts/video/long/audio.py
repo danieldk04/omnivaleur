@@ -1,9 +1,9 @@
-"""audio.py <naam>: muziek (echte Mixkit-nummers), zachte effecten op het woord, stem erboven. Schrijft ~/shorts-3d/public/long/<naam>-mix.wav, -14 LUFS."""
+"""audio.py <naam> [stem.wav uit.wav]: muziek (echte Mixkit-nummers), zachte effecten op het woord, stem erboven. Schrijft ~/shorts-3d/public/long/<naam>-mix.wav, -14 LUFS."""
 import json, os, sys, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 from scipy.ndimage import uniform_filter1d
 n = sys.argv[1]; SH = os.path.expanduser('~/shorts-3d'); SR = 48000; here = os.path.dirname(os.path.abspath(__file__))
-J = json.load(open(f'{SH}/src/videos/long/{n}.json')); CFG = json.load(open(f'{here}/{n}.json')); cue = CFG['geluid']; voice, _ = sf.read(f'{SH}/public/long/{n}.wav', dtype='float32'); N = len(voice); rng = np.random.default_rng(4)
+J = json.load(open(f'{SH}/src/videos/long/{n}.json')); CFG = json.load(open(f'{here}/{n}.json')); cue = CFG['geluid']; voice, _ = sf.read(sys.argv[2] if len(sys.argv) > 3 else f'{SH}/public/long/{n}.wav', dtype='float32'); N = len(voice); rng = np.random.default_rng(4)
 seg = {s['id']: s for s in J['segs']}; norm = lambda w: ''.join(c for c in w.lower() if c.isalnum())
 def at(i, w, k=0): return [x['s'] for x in J['words'] if x['l'] == i and norm(x['w']) == w][k]
 T = lambda d: np.arange(int(d * SR)) / SR; f = lambda x, a, b: sosfilt(butter(2, [a, b], 'band', fs=SR, output='sos'), x)
@@ -29,6 +29,6 @@ for s in J['segs']: sp[int((s['s'] - .1) * SR):int((s['e'] + .1) * SR)] = 1
 bed *= (1.35 - .6 * uniform_filter1d(sp, int(.4 * SR)))[:, None]
 if 'hook1' in seg: ns, ne = at('hook1', 'nothing') - .25, seg['hook1']['e'] + .1; hush = np.ones(N, np.float32); hush[int(ns * SR):int(ne * SR)] = .1; bed *= uniform_filter1d(hush, int(.12 * SR))[:, None]   # muziek valt weg op 'nothing'
 v = sosfilt(butter(2, 75, 'high', fs=SR, output='sos'), voice)[:, None]; mix = v + bed + fx[:N]; db = lambda x: 20 * np.log10(np.sqrt(np.mean(x[sp > 0] ** 2)) + 1e-9)
-print('stem', round(db(v), 1), 'muziek', round(db(bed), 1), 'effecten', round(db(fx[:N]), 1)); raw = f'{SH}/public/long/{n}-raw.wav'; out = f'{SH}/public/long/{n}-mix.wav'; sf.write(raw, mix * .7, SR)
+print('stem', round(db(v), 1), 'muziek', round(db(bed), 1), 'effecten', round(db(fx[:N]), 1)); raw = (sys.argv[3] if len(sys.argv) > 3 else f'{SH}/public/long/{n}') + '-raw.wav'; out = sys.argv[3] if len(sys.argv) > 3 else f'{SH}/public/long/{n}-mix.wav'; sf.write(raw, mix * .7, SR)
 e = subprocess.run(['ffmpeg', '-nostats', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; q = json.loads(e[e.rindex('{'):e.rindex('}') + 1])
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']}", '-ar', '48000', out], check=True); os.remove(raw); print(out)

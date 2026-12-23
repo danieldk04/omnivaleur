@@ -48,6 +48,13 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 
 - De klikteller telt alleen een echte paginaklik. Linkcontroles tellen niet, en ook niet wie het dashboard al eens opende (de service worker verandert het verzoek): je eigen Chrome telt dus niet mee, test in een schone browser.
 
+### Nagesproken geluid (23-12-2026)
+- `dub.py <naam> <nl|de|fr>`: zelfde stem, op de tijden van de Engelse video. Bij exitcode 0 past alles en is elke zin teruggehoord. Kortere spreektekst: `<naam>.dub.json`.
+- De stem leest de regieaanwijzing vaak hardop mee. Het script zoekt daarom de eerste echte woorden van elke alinea en knipt daar. Nooit een spoor plaatsen zonder die controle.
+- Gemini geeft een lang antwoord soms in twee delen: plak alle delen aan elkaar, anders lijkt het alsof er zinnen ontbreken.
+- Studio, Talen, klik op de taalnaam: beschrijving en Audio staan in één venster. Bestand kiezen, Publiceren, daarna Updaten. Het verwerken duurt even ("Verwerken 95%").
+- A en B delen script en tijden, dus dezelfde drie bestanden staan bij allebei.
+
 ### Talen en Shorts (22-12-2026)
 - Studio, Talen, Taal toevoegen: eerst titel en beschrijving, dan "Handmatige ondertiteling", Bestand uploaden, Met timing. Na Publiceren staat er "1 gepubliceerd".
   De bestandskiezer opent een venster van de Mac: vang `HTMLInputElement.prototype.click` op en vul het invoerveld met `file_upload`.

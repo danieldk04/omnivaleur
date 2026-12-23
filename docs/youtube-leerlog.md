@@ -2,6 +2,12 @@
 
 Cijfers per video en per test staan in `scripts/video/long/logboek.json`; hier alleen de lessen. Routine: `docs/routines/youtube-lang.md`.
 
+## 23-12-2026: vijf verbeteringen, nog zonder uitslag
+- Nagesproken geluid in NL, DE en FR bij A en B. Kijk over vier weken in Studio (Inzichten, Doelgroep, audiotrack) of andere talen echt kijktijd geven; YouTube noemt ruim 25% bij kanalen die dit deden.
+- De link gaat niet meer naar de homepage maar naar een gratis hulpmiddel dat bij de video past. Vergelijk kliks per 100 weergaven en aanmeldingen; de homepageperiode duurde maar één dag, dus dat is geen eerlijke nulmeting.
+- Klikpoort (vijf ideeën voor er een script is), series met playlist, en de video in het dashboard en de eigen groep.
+- Grootste open kans: eigen proeven met echte advertenties, zoals 10 met en 10 zonder bump. Wacht op Daniels keuze van artikelen en budget.
+
 ## 22-12-2026: meting en onderwerpkeuze verbeterd
 - Grootste zoekwoord is niet het beste: "how to sell on vinted" heeft de meeste zoekvraag maar 8 van de 10 titels beantwoorden hem al. Bij "vinted shipping" zijn alle tien de best
   gevonden kanalen klein. Daarom sorteert de rij nu op kans.

@@ -21945,3 +21945,9 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Meetlat: accounts, en vooral accounts met 100+ artikelen. Pas oordelen bij 40 leads per groep; dat kan maanden duren.
 - Gevonden: `mail_reacties` noemt ook antwoorden als "we maken er geen gebruik van" warm. De warme aantallen en de winnaar van de mailtest zijn daardoor te gunstig. Nog niet hersteld.
 - Open: teksten op `/mp-video` over het Pro-plan en het aantal gebruikers bijwerken voor 01-01.
+
+## 23-12-2026: lange YouTube-video's, punten 2 t/m 6 verwerkt (Daniel: "Ja, verwerk ze")
+- Video A en B hebben Nederlands, Duits en Frans geluid (`scripts/video/long/dub.py`), beschrijvingen aangepast, playlist "Get your Vinted items seen".
+- `/v/algorithm` gaat naar de winstmarge-rekenhulp, `/v/views` naar de advertentietekst-generator, Nederlandse bezoekers naar de Nederlandse versie. Per onderwerp staat `naar` en `serie` in `logboek.json`.
+- Dashboard: Stale stock en Help tonen de uitlegvideo's (B vanaf 27-12 vanzelf). Onboardingmail mag er één noemen, de sociale ronde zet elke nieuwe video één keer in EU Resellers.
+- Routine: klikpoort vóór het script (test faalt zonder vijf ideeën) en eigen proeven gaan voor. Punt 1 (proef met 20 eigen artikelen, bumps op eigen kosten) wacht op Daniel.
