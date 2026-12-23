@@ -2,6 +2,14 @@
 
 Cijfers per video en per test staan in `scripts/video/long/logboek.json`; hier alleen de lessen. Routine: `docs/routines/youtube-lang.md`.
 
+## 23-12-2026 (avond): eerste routinevideo, "Vinted Shipping: 5 Mistakes That Cancel Your Sale"
+- Getest: opening met het antwoord (A en B begonnen met het probleem). Stijl en lengte gelijk aan B, onderwerp verschilt wel. Wacht op akkoord, plek di 29-12 18:00.
+- Kans opnieuw gemeten: 81, alle tien de gevonden video's van kanalen onder 10.000 abonnees. Zes van de tien titels zijn "uitleg"; geen enkele zegt dat je de verkoop kwijtraakt.
+- Vragen in de reacties bij de concurrenten waren het script: kan de maat nog anders na de verkoop, moet ik de vervoerder gebruiken die de koper kiest, doos of zak, wanneer krijg ik geld.
+- Sterkste vondst: Vinted noemt voor SpeedX hooguit $15 vergoeding, voor USPS en FedEx $100. In Nederland: DPD 520 euro, Mondial Relay 25, DHL 20 (vinted.nl/help/1018). Idee voor een Nederlandse Short of artikel.
+- Stand A na 1 dag: 12 weergaven, 0 kliks. Geen kijktijd beschikbaar (YouTube loopt tot 20-12). Geen uitslag van de thumbnailtest.
+- Nagesproken geluid bij A en B staat in NL, DE en FR op Gepubliceerd.
+
 ## 23-12-2026: vijf verbeteringen, nog zonder uitslag
 - Nagesproken geluid in NL, DE en FR bij A en B. Kijk over vier weken in Studio (Inzichten, Doelgroep, audiotrack) of andere talen echt kijktijd geven; YouTube noemt ruim 25% bij kanalen die dit deden.
 - De link gaat niet meer naar de homepage maar naar een gratis hulpmiddel dat bij de video past. Vergelijk kliks per 100 weergaven en aanmeldingen; de homepageperiode duurde maar één dag, dus dat is geen eerlijke nulmeting.

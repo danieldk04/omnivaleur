@@ -56,6 +56,16 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 - Studio, Talen, klik op de taalnaam: beschrijving en Audio staan in één venster. Bestand kiezen, Publiceren, daarna Updaten. Het verwerken duurt even ("Verwerken 95%").
 - A en B delen script en tijden, dus dezelfde drie bestanden staan bij allebei.
 
+### Nieuwe video zonder oude mee te slepen (23-12-2026)
+- Elke video een eigen scènebestand met eigen woordtijden (voorbeeld `remotion/ship.tsx`), eigen ingang en eigen kleine bestandenmap. Bundelen duurt dan 5 seconden, een hele render ongeveer 3,5 minuut:
+  `BUNDEL=remotion-tmp/ship-bundle INGANG=src/videos/long/index-c.ts PUBLIEK=public-ship COMP=VC node scripts/long.mjs bundle|stills|video`.
+- `zIndex` in een scène blijft zichtbaar in het volgende beeld als dat in dezelfde scène met een veeg binnenkomt. Gebruik de tekenvolgorde, niet `zIndex`. Bouwstenen met `zIndex: -1` krijgen `isolation: isolate`.
+- Kaarten die pas op hun woord verschijnen laten het beeld seconden leeg: zet ze meteen gedimd neer en laat ze oplichten.
+- `voice.py`: werd het eerste woord anders verstaan ("vintage"), dan bleef de regieaanwijzing in alinea 1 staan. Hersteld. Kijk altijd of alinea 1 niet veel langer duurt dan de tekst.
+- Wacht de video op akkoord, zet hem dan in `artikel_video.py` met `openbaar: None`: de korte link werkt, geen artikel of dashboard toont hem.
+- Vinteds hulppagina's hebben dichtgeklapte stukken: klik alle knoppen in het artikel open voor je leest. Bedragen verschillen per land (.com, .co.uk, .nl).
+- Studio, ondertitelbestand: vang de klik op het bestandsveld op, maar verander het id van dat veld niet, anders gebeurt er na het kiezen niets.
+
 ### Talen en Shorts (22-12-2026)
 - Studio, Talen, Taal toevoegen: eerst titel en beschrijving, dan "Handmatige ondertiteling", Bestand uploaden, Met timing. Na Publiceren staat er "1 gepubliceerd".
   De bestandskiezer opent een venster van de Mac: vang `HTMLInputElement.prototype.click` op en vul het invoerveld met `file_upload`.
