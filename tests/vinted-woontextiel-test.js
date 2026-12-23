@@ -69,6 +69,9 @@ function maatKiezer(bron) {
     ["antiek kleden en textiel", "Vintage brocante tafelkleed antiek bloemen pa", "Home > Textiles > Table linen > Tablecloths"],
     ["wonen wanddecoraties", "Leuk wandkleed met franjes 147/77 cm", "Home > Textiles > Tapestries"],
     ["wonen wanddecoraties", "Rode Handgeweven Kelim - Wandkleed / Tafellop", "Home > Textiles > Tapestries"],
+    // 23-12-2026, platformcontrole: "Wall decor" is als blad alleen een kinderrubriek.
+    ["wonen wanddecoraties", "Houten wandpaneel met bloemen", "Home > Home accessories > Wall decor > Wall hangings"],
+    ["wonen wanddecoraties", "Muursticker wereldkaart", "Home > Home accessories > Wall decor > Wall stickers & decals"],
     // Keukenrubrieken (17-11-2026, Esther): vaste paden uit Vinteds eigen boom.
     ["wonen servies", "Vintage kop en schotel bijenmotief", "Home > Tableware > Drinkware > Cups & mugs"],
     ["wonen servies", "Retro dinerservies 12 personen", "Home > Tableware > Dinnerware > Dinner sets"],

@@ -21972,3 +21972,11 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Uitslag en metingen: docs/seo-leerlog.md, zelfde datum. Kort: voor de kleinere woorden ontbrak de pagina, voor "cross listing" ontbreken links.
 - Over ons vertelt dat Omnivaleur begon als programma voor de eigen voorraad van Revaleur (4,9 uit 790 Vinted-reviews). Verandert dat cijfer, pas dan gidsen_data.OVER en `_gids.html` aan.
 - revaleur.com linkt op de missiepagina naar Omnivaleur. Bewust niet in de voettekst van de winkel: kopers hebben er niets aan.
+
+## 23-12-2026: platformcontrole, Vinted zette zijn eigen kleur en wij namen die over (Claude, routine)
+- Gemeten op het echte formulier: 0,3 s na de rubriek vult Vinted de kleur zelf uit de foto. `fillColourVinted` zag "veld niet leeg" en meldde ok. Een roze jas kreeg Blauw, blauwe schoentjes Wit.
+- Klanten geraakt: 24 openbare advertenties van 11-12 t/m 22-12 bekeken, 1 weg, bij 13 van de 23 wijkt de kleur af van de opgegeven kleur (96e30080 8x, 8f91a370 3x, 19deaa3a 2x). Soms scheelt het een tint of een extra kleur. Niet uitgesloten dat een verkoper zelf iets wijzigde. Begin niet bekend, in elk geval sinds 11-12. Niets aan klantdata gewijzigd.
+- Tweede fout: "wonen wanddecoraties" zonder herkend soort ging via het zoekvak naar Kids, want "Wall decor" is alleen daar een blad. Nu vast onder Home > Home accessories > Wall decor.
+- Gerepareerd in extensie 1.0.457, voor en na getest (`tests/vinted-voorgevulde-kleur-test.js`, `tests/vinted-woontextiel-test.js`) en op het echte formulier: alle 7 proeven de goede kleur. De server kan dit niet opvangen: het werkt pas als 1.0.457 in de Web Store staat.
+- Routine aangescherpt: voortaan de echte veldwaarde lezen, "ok" is geen bewijs.
+- Marktplaats en 2dehands (videokaarten, vintage computers, webcams): geen afwijking. Marktplaats vult bustype en geheugen bij videokaarten zelf in; daar hebben wij geen gegevens voor. Niets geplaatst.

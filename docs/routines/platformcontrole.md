@@ -41,6 +41,11 @@ Let op: Marktplaats noemt velden in data-testid en gaf op 21-10 de beschrijvings
 (DescriptionEditor); 14-10 en 23-10 ook vertaalde vensters. Lees bij elke run ook de rubriekboom-ids uit
 `tests/fixtures/marktplaats_nieuwe_takken_24-09-2026.json` na op drie willekeurige rubrieken.
 
+**"ok" is geen bewijs, lees de veldwaarde (23-12-2026).** Vinted vult kleur en rubriek zelf uit de foto's. De stap
+meldde "ok" terwijl er Blauw stond bij een roze jas; dat ging minstens sinds 11-12 mis en zes controles zagen het niet.
+Lees daarom na elke proef de echte waarden: `input[name=category|brand|size|condition|color|price]`, vergelijk ze met de
+payload en zet de kleur als `colour_waarde` in de uitslag. Geef in elke proef een andere kleur dan de proeffoto (blauw/wit).
+
 ## Rustig draaien: één tabblad, één proef tegelijk (Daniel, 25-10-2026)
 
 Nooit meerdere tabbladen tegelijk openen en nooit proeven parallel draaien. Het ziet er voor Vinted uit als

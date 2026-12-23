@@ -3667,6 +3667,11 @@
     // Antiek textiel zonder herkend soort (een zadeltas) had geen pad en het zoekwoord
     // "antique textile" bestaat niet op Vinted: altijd "Kies een subcategorie" (Toon).
     if (!hit && cat === "antiek kleden en textiel") return ["Home", "Textiles", "Tapestries"];
+    // Een blad dat "Wall decor" heet bestaat op Vinted alleen onder Kids, dus het
+    // zoekvak zette elke gewone wanddecoratie bij kinderspullen (platformcontrole 23-12-2026).
+    if (!hit && cat === "wonen wanddecoraties") {
+      return ["Home", "Home accessories", "Wall decor", /sticker|decal/.test(t) ? "Wall stickers & decals" : "Wall hangings"];
+    }
     return hit ? hit[1] : null;
   }
 
@@ -4849,8 +4854,18 @@
     // een gekozen kleur en meldde de stap "gelukt" zonder ook maar iets te doen.
     const isSet = () => alGezet() || kleurOpties().some(colourOptionChecked);
 
+    // VINTED VULT DE KLEUR ZELF IN (platformcontrole 23-12-2026). Direct na de
+    // rubriek zet Vinted een kleur die het uit de foto raadt. Hier stond "veld
+    // niet leeg = al goed", dus een roze jas ging als Blauw online en de stap
+    // meldde ok. Een gevuld veld telt daarom niet meer als bewijs: we openen de
+    // lijst, halen Vinteds gok weg en zetten de kleur van de verkoper.
+    const sleutel = (el) => { const l = colourOptionLabel(el); return l.code || l.text; };
+    const isGekozen = (colour) => {
+      const el = findColourOption(colour, kleurOpties());
+      return !!el && colourOptionChecked(el);
+    };
+
     for (let attempt = 0; attempt < 2; attempt++) {
-      if (alGezet()) return true;   // already set
       // The brand/size panel that ran just before us can still be open. While it
       // is, our first click merely dismisses it and never reaches the colour
       // trigger — which is exactly how colour kept ending up empty while every
@@ -4868,9 +4883,33 @@
       const zichtbaar = kleurOpties().map((e) => colourOptionLabel(e).text).filter(Boolean);
       clog(`Vinted kleur: paneel open, ${zichtbaar.length} opties, bv. ${zichtbaar.slice(0, 8).join(" / ")}`);
 
+      const gewenst = new Set(colours.map((c) => findColourOption(c, kleurOpties()))
+        .filter(Boolean).map(sleutel));
+      const vreemd = () => kleurOpties().filter((el) => colourOptionChecked(el) && !gewenst.has(sleutel(el)));
+      const vooraf = alGezet() || vreemd().length > 0;
+      if (vooraf && !gewenst.size) {
+        // Onze kleur bestaat hier niet: Vinteds gok is dan beter dan een leeg veld.
+        clog("Vinted kleur: eigen kleur staat niet in de lijst, Vinted hield " + trigger.value);
+        if (outside) { realClickEl(outside); await sleep(400); }
+        return alGezet();
+      }
+      // Elke kleur telt mee voor het maximum van twee, dus eerst weghalen.
+      for (let n = 0; n < 4 && vreemd().length; n++) {
+        const el = vreemd()[0];
+        const welke = sleutel(el);
+        clog("Vinted kleur: door Vinted zelf ingevuld en weggehaald: " + welke);
+        el.scrollIntoView({ block: "center" });
+        await sleep(250);
+        const vak = el.querySelector('input[type="checkbox"], input[type="radio"]');
+        if (vak) vak.click(); else humanClickEl(el);
+        await waitUntil(() => !vreemd().some((e) => sleutel(e) === welke), 1500);
+      }
+
       let geklikt = false;
       let nietInLijst = "";
       for (const colour of colours) {
+        // Staat hij al aan, dan zou een klik hem juist weer uitzetten.
+        if (isGekozen(colour)) { geklikt = true; continue; }
         const opts = kleurOpties();
         const opt = findColourOption(colour, opts);
         if (!opt) {
@@ -4881,7 +4920,14 @@
         }
         opt.scrollIntoView({ block: "center" });
         await sleep(250);
-        if (await clickColourOption(opt, isSet)) geklikt = true;
+        // Was het veld al gevuld, dan zegt "niet leeg" niets over onze klik.
+        if (await clickColourOption(opt, vooraf ? () => isGekozen(colour) : isSet)) geklikt = true;
+      }
+      if (vooraf && (vreemd().length || !colours.some(isGekozen))) {
+        kleurDiagnose = "Vinted kept its own colour (" + trigger.value + ")";
+        clog("Vinted kleur: " + kleurDiagnose);
+        if (outside) { realClickEl(outside); await sleep(400); }
+        continue;
       }
 
       // Het kleurveld toont zijn waarde bij sommige vormen pas als het paneel
@@ -4912,6 +4958,10 @@
     // Alles op deze route mislukt: probeer nog de generieke kenmerk-invuller,
     // die de lijstvorm langs een andere weg aanklikt. Beter één extra poging dan
     // een zoekertje dat blijft hangen op "Fill in colour to continue".
+    if (alGezet()) {
+      clog("Vinted kleur: niet gelukt, het veld houdt " + trigger.value);
+      return false;
+    }
     clog("Vinted kleur: laatste poging via de generieke invuller");
     await fillAttributeVinted(["colour"], colours[0]);
     await sleep(500);
