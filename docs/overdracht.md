@@ -922,3 +922,7 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 **19-12:** vier SEO-skills in `.claude/skills/` (RomeoSEO, MIT). Kannibalisatiecheck gedaan, geen echt probleem; uitkomst in `docs/seo-leerlog.md`.
 - 22-12: social EN week 53, 5 blokvideo's ingepland 25 t/m 31-12; 2 vormen en TikTok/Instagram-onderzoek niet gedaan; Drive-upload open.
+
+## 23-12-2026 (ochtend): Telegram-punten opgeschoond
+- Een los `/woord` in Telegram telt niet meer als antwoord op open punten; `/beheer` geeft de link (dd532865, draait op de Mac). Van de 13 punten zijn er 9 gesloten en 4 opnieuw gemeld. Details in team-notes 23-12.
+- Open: [Daniel] token kwartaalcheck-bot intrekken (werkt nog); [Daniel] GitHub-schrijfrechten tweede account; [Daniel] Google Drive-app openen op de Mac; [Daniel] akkoord om dubbele ring m2477775250 (Mieneke, 2dehands) te verwijderen.
