@@ -930,3 +930,8 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 ## 23-12-2026: chargebacks albinmooi1009
 - Twee SEPA-terugboekingen (€ 78,38 incl. kosten) na drie maanden betalen zonder gebruik; abonnement direct gestopt. Details in team-notes 23-12. Voorstel aan Daniel: betalende klanten zonder gebruik signaleren; nog niet gebouwd.
 - Later die dag gebouwd: seintje bij stille betalende klanten en bij chargebacks (`backend/services/betaalsignalen.py`). Details in team-notes 23-12.
+
+## 23-12-2026 (klantronde ochtend)
+- Beantwoord: zwarteschijf@planet.nl (eBay-kosten en videolink). Geen antwoord nodig bij Boekshare, Basta Nijmegen, Jeremy Schenning (geen interesse) en Papa's Plectrums (opgelost). WhatsApp: toegang geweigerd door het programma in de geplande run.
+- Open (Mac/iedereen): Goudlief (5aae4954) extensie sinds 21-12 20:03 niet gezien, 73 plaatsingen en 74 verwijderingen wachten, 1 delete claimed sinds 21-12 (3cddb27c); nog 113 accessoires in rubriek 628 (basis 115, wacht op verversing zodra de extensie weer draait). Oorzaak extensiestilstand is klant-eigen of onbewezen; niets gewijzigd.
+- Nieuwe klant 81b5c291: geen onboardingmail, 44-uursgrens (Daniel mailde het adres al).
