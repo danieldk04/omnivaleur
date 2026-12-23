@@ -21925,3 +21925,10 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Aanloop: laatste opdracht in de app 29-09, daarna nog drie keer betaald zonder gebruik; opgezegd 21-12 (reden "anders", geen toelichting), een dag later teruggeboekt. Geen mail van de klant gevonden.
 - Abonnement op verzoek van Daniel per direct beëindigd, zonder verrekening. Nagemeten: Stripe en onze database staan op canceled.
 - De webhook in `backend/api/billing.py` verwerkt geen `charge.dispute`-gebeurtenissen: een chargeback verandert niets aan de toegang en geeft vanuit de app geen melding.
+
+## 23-12-2026: twee seintjes over betalende klanten (Claude, akkoord Daniel)
+- `backend/services/betaalsignalen.py`, mailt alleen Daniel. Dagelijks 09:20: betalende klanten zonder gebruik in 30 dagen (inlog, opdracht, artikel, advertentie of verkoop; scan en extend tellen niet, want die plant de server zelf). Elk uur: nieuwe chargebacks, met bedrag, kosten, verweertermijn en of het abonnement nog loopt.
+- Chargebacks worden bij Stripe opgevraagd en niet via de webhook: die laat maar vijf soorten gebeurtenissen toe. Er is niets aan de Stripe-instellingen gewijzigd.
+- Een keer per stille periode of chargeback, onthouden in `leadgen_opslag` (`betaalsignaal_stil`, `betaalsignaal_chargeback`). Een storing telt nooit als stilte.
+- Proefdraai op echte data: 14 actieve abonnementen, 0 stil. Getest met stripe 10.12.0 (server) en 15.3.0.
+- Los hiervan rood op main: `tests/test_video_opvolging.py::test_alles_in_orde_de_stoplijst_gaat_mee_naar_de_wachtrij` (nep-wachtrij in de test neemt een argument te weinig).

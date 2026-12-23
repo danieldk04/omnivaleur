@@ -929,3 +929,4 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 
 ## 23-12-2026: chargebacks albinmooi1009
 - Twee SEPA-terugboekingen (€ 78,38 incl. kosten) na drie maanden betalen zonder gebruik; abonnement direct gestopt. Details in team-notes 23-12. Voorstel aan Daniel: betalende klanten zonder gebruik signaleren; nog niet gebouwd.
+- Later die dag gebouwd: seintje bij stille betalende klanten en bij chargebacks (`backend/services/betaalsignalen.py`). Details in team-notes 23-12.

@@ -267,6 +267,27 @@ def start_scheduler():
         id="stil_na_aanmelding",
         replace_existing=True,
     )
+    # Twee seintjes aan Daniel (23-12-2026): betalende klanten die 30 dagen niets doen,
+    # en nieuwe chargebacks bij Stripe. De klant krijgt hier zelf niets van.
+    from backend.services.betaalsignalen import meld_chargebacks, meld_stille_betalers
+    _scheduler.add_job(
+        _off_the_request_loop(meld_stille_betalers),
+        "cron",
+        hour=9,
+        minute=20,
+        timezone="Europe/Amsterdam",
+        id="stille_betalers",
+        replace_existing=True,
+        max_instances=1,
+    )
+    _scheduler.add_job(
+        _off_the_request_loop(meld_chargebacks),
+        "interval",
+        hours=1,
+        id="chargebacks",
+        replace_existing=True,
+        max_instances=1,
+    )
     # Werk dat halverwege bleef steken weer vlot trekken. Elke zes uur is vaak
     # genoeg: een advertentie die tussen verwijderen en terugplaatsen hangt is
     # weg bij het platform, dus dat mag geen dagen duren.
