@@ -21980,3 +21980,8 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Gerepareerd in extensie 1.0.457, voor en na getest (`tests/vinted-voorgevulde-kleur-test.js`, `tests/vinted-woontextiel-test.js`) en op het echte formulier: alle 7 proeven de goede kleur. De server kan dit niet opvangen: het werkt pas als 1.0.457 in de Web Store staat.
 - Routine aangescherpt: voortaan de echte veldwaarde lezen, "ok" is geen bewijs.
 - Marktplaats en 2dehands (videokaarten, vintage computers, webcams): geen afwijking. Marktplaats vult bustype en geheugen bij videokaarten zelf in; daar hebben wij geen gegevens voor. Niets geplaatst.
+
+## 23-12-2026: videoroutine twee dagen per week en zelflerend (besluit Daniel)
+- "Ik wil in 1/2 dagen per week 3-5 long form high quality videos schedulen": taak `omnivaleur-youtube-lang` draait nu ma en vr, 2 video's per run. Plaatsing di, do, za en zo 18:00.
+- "Kijken naar concurrenten, blijven testen, niet vast blijven haken in één concept": `concurrenten.py` meet 51 kanalen, ideeën met bron staan in `logboek.json`, ongeveer de helft van de video's is een proef. Eén goede uitslag wordt herhaald, twee is een regel.
+- Akkoord voor de eerste routinevideo (KiwKmzV9ri4). De eerste 6 blijven op akkoord wachten.

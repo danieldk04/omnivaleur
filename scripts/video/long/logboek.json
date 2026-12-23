@@ -95,7 +95,7 @@
     "opening": "antwoord",
     "lengte": "5-7"
    },
-   "akkoord": false,
+   "akkoord": true,
    "routine": true,
    "klikideeen": [
     {
@@ -214,7 +214,8 @@
    "kans": 66,
    "blog_vert": 2884,
    "serie": "selling",
-   "naar": "/tools/inventory-profit-spreadsheet"
+   "naar": "/tools/inventory-profit-spreadsheet",
+   "bij": 5
   },
   {
    "zoekwoord": "what sells best on vinted",
@@ -426,6 +427,63 @@
    "kans": 41,
    "serie": "selling",
    "naar": "/"
+  }
+ ],
+ "ideeen": [
+  {
+   "id": "i1",
+   "idee": "Wat wij eerder hadden willen weten: 5 lessen uit onze eigen winkel, met per les een klein waargebeurd verhaal (geen verzonnen verkoper)",
+   "soort": "verhaal",
+   "bron": "5vqpxTVyXKQ",
+   "bewijs": "100.586 weergaven, 87 keer het midden van dat kanaal, 2 maanden",
+   "verwacht": "meer klikken dan uitleg met een zoekwoord",
+   "op": "2026-12-23"
+  },
+  {
+   "id": "i2",
+   "idee": "Lijst van artikelen die het snelst verkopen, alleen uit onze eigen verkoopcijfers",
+   "soort": "onderwerp",
+   "bron": "n2YFQT-D1ik",
+   "bewijs": "6.591 weergaven, 35 keer het midden; ook 10 VHS tapes 178.471 (CbYjnctK3rY)",
+   "verwacht": "trekt kijkers buiten de zoekopdracht",
+   "op": "2026-12-23"
+  },
+  {
+   "id": "i3",
+   "idee": "Dezelfde jas op twee marktplaatsen, als wedstrijd met een score tot het eind",
+   "soort": "vorm",
+   "bron": "24o6zyDWsfs",
+   "bewijs": "Vinted vs eBay: 4.332 weergaven, 57 keer het midden, 13 dagen",
+   "verwacht": "langer kijken omdat de uitslag aan het eind komt",
+   "op": "2026-12-23"
+  },
+  {
+   "id": "i4",
+   "idee": "Heel korte handleiding voor een ding, 3 tot 4 minuten, geen inleiding",
+   "soort": "lengte",
+   "bron": "rblRjB38n_k",
+   "bewijs": "bundels 30.879 (95 keer), geld opnemen 26.903 (83 keer), zelfde kanaal",
+   "verwacht": "hoger percentage bekeken en meer verkeer uit zoeken",
+   "op": "2026-12-23"
+  },
+  {
+   "id": "i5",
+   "idee": "Titel met gevaar: wat je account kan kosten",
+   "soort": "titel",
+   "bron": "AksPade-wo4",
+   "bewijs": "8 mistakes that could get you BANNED: 24.780, 21 keer; I got banned: 31 keer (gxvbUPvAS88)",
+   "verwacht": "hoger klikpercentage dan een neutrale titel",
+   "op": "2026-12-23"
+  },
+  {
+   "id": "i6",
+   "idee": "Dagboek van een echte proef: elke dag een week lang, en dit gebeurde er",
+   "soort": "verhaal",
+   "bron": "Qp-N0-O3SGM",
+   "bewijs": "28.456 weergaven, 21,5 keer; 45 items in 5 weken 52.200, 73 keer (s-d56gVkkqQ)",
+   "verwacht": "meeste weergaven van alles, omdat niemand het kan namaken",
+   "op": "2026-12-23",
+   "wacht": "echte proef van Daniel: 20 artikelen en een klein bumpbudget"
   }
  ]
 }

@@ -2,6 +2,12 @@
 
 Cijfers per video en per test staan in `scripts/video/long/logboek.json`; hier alleen de lessen. Routine: `docs/routines/youtube-lang.md`.
 
+## 23-12-2026 (avond): wat bij concurrenten ver boven hun normaal uitkomt (51 kanalen, laatste 50 uploads per kanaal)
+- Echt meegemaakt: "I Listed on Vinted Every Day for a Week" 21 keer het midden, "45 Items in 5 Weeks" 73 keer. Dit kunnen wij pas met een echte proef van Daniel.
+- "5 tips I wish I knew sooner" 87 keer (100.586 weergaven). Waarschuwing met gevolg ("could get you BANNED") 21 keer. Vergelijking Vinted en eBay 57 keer.
+- Korte handleiding voor één ding (4 tot 6 minuten) 83 tot 95 keer, op één kanaal. Kan ook aan dat kanaal liggen.
+- Zwak punt: alleen uitschieters, dus niet hoe vaak dezelfde vorm mislukte. Daarom proberen we ze zelf: zes ideeën in `logboek.py ideeen`, om en om met gewone video's.
+
 ## 23-12-2026 (avond): eerste routinevideo, "Vinted Shipping: 5 Mistakes That Cancel Your Sale"
 - Getest: opening met het antwoord (A en B begonnen met het probleem). Stijl en lengte gelijk aan B, onderwerp verschilt wel. Wacht op akkoord, plek di 29-12 18:00.
 - Kans opnieuw gemeten: 81, alle tien de gevonden video's van kanalen onder 10.000 abonnees. Zes van de tien titels zijn "uitleg"; geen enkele zegt dat je de verkoop kwijtraakt.

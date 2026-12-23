@@ -623,6 +623,8 @@
       youtube: "xrKj73uzkYM", taal: "EN", geluidNL: true, beeld: "how-to-get-more-views-on-vinted-v2.jpg", vanaf: "2026-12-27T17:05:00Z" },
     { titel: "How Vinted decides which items buyers see", tekst: "Based on Vinted's own help page, with one real jacket as the example. Also works out whether a bump is worth it.",
       youtube: "Ve_EFmNLO7Y", taal: "EN", geluidNL: true, beeld: "vinted-algorithm-v2.jpg" },
+    { titel: "Shipping on Vinted: 5 mistakes that cancel your sale", tekst: "Parcel size, carriers, the label, packing and the deadline, based on Vinted's own help pages.",
+      youtube: "KiwKmzV9ri4", taal: "EN", beeld: "vinted-shipping-mistakes.jpg", vanaf: "2026-12-29T17:05:00Z" },
   ];
   const openbaar = (v) => !v.vanaf || Date.now() >= Date.parse(v.vanaf);
   // Bij stilstaande voorraad de video die daar het best bij past, op het moment dat iemand vastloopt.

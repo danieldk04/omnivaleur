@@ -44,8 +44,7 @@ VIDEOS = {
         "duur": "PT7M8S",
         "minuten": 7,
     },
-    # Na akkoord: `openbaar` = 29-12-2026 17:00 UTC, koppelen aan de twee artikelen over verzendopties (eerst de nieuwe tekst, zie
-    # docs/overdracht.md) en in frontend/onboarding.js zetten.
+    # Nog niet aan de twee artikelen over verzendopties gekoppeld: die spreken de video tegen tot de nieuwe tekst live staat (docs/overdracht.md).
     "verzenden": {
         "id": "KiwKmzV9ri4",
         "kort": "shipping",
@@ -55,7 +54,8 @@ VIDEOS = {
         "beschrijving": "How Vinted shipping works and the five mistakes that can cancel a sale: parcel size, carriers, "
                         "the label, packing and the deadline. Based on Vinted's own help pages.",
         "beeld": "/assets/blog/video/vinted-shipping-mistakes.jpg",
-        "openbaar": None,
+        # Ingepland in YouTube Studio op di 29-12-2026 18:00 (Nederlandse tijd), akkoord Daniel 23-12.
+        "openbaar": datetime(2026, 12, 29, 17, 0, tzinfo=timezone.utc),
         "duur": "PT5M18S",
         "minuten": 5,
     },

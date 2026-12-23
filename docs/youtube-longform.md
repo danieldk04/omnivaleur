@@ -1,6 +1,6 @@
 # Lange YouTube-video's (horizontaal, sinds 22-12-2026)
 
-Vaste routine: `docs/routines/youtube-lang.md` (ma, wo, vr 17:30). Dit bestand is het recept.
+Vaste routine: `docs/routines/youtube-lang.md` (ma en vr 17:30). Dit bestand is het recept.
 
 Opdracht Daniel: uitlegvideo's van een paar minuten of langer, 1920x1080, Engels, met voice-over en zonder gezicht. Echte beelden, veel beweging,
 geen AI-slop, onderwerpen op basis van zoekdata. Eerste twee video's: 22-12-2026, zie "Geplaatst".

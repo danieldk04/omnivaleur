@@ -52,7 +52,7 @@ def test_volgende_video_verandert_precies_een_ding():
 def test_plek_is_vrij_en_minstens_drie_dagen_vooruit():
     d = {"videos": [{"openbaar": "2026-12-31"}]}
     plek = date.fromisoformat(lb.volgende_plek(d, date(2026, 12, 28)))
-    assert plek == date(2027, 1, 3)
+    assert plek == date(2027, 1, 2)
 
 
 def test_daniel_keurt_de_eerste_zes_van_de_routine_goed():
@@ -133,3 +133,40 @@ def test_eindscherm_wijst_naar_de_nieuwste_uit_dezelfde_serie():
     d = {"videos": [{"id": "1", "serie": "a"}, {"id": "2", "serie": "a"}, {"id": "3", "serie": "b"}]}
     assert lb.vorige_in_serie(d, "a")["id"] == "2"
     assert lb.vorige_in_serie(d, "c") is None
+
+
+def _proef(weergaven, eigen, pct=40):
+    d = {"videos": [_video(i, "animatie", 40, w) for i, w in enumerate(weergaven)], "ideeen": [{"id": "i1", "soort": "vorm", "idee": "x"}, {"id": "i2", "soort": "titel", "idee": "y"}]}
+    d["videos"] += [_video(20 + i, "animatie", pct, w, idee="i1", routine=True) for i, w in enumerate(eigen)]
+    return d
+
+
+def test_een_goede_proef_is_nog_geen_regel():
+    o = lambda *a, **k: lb.oordeel(_proef(*a, **k), {"id": "i1"})[0]
+    assert o([100, 100, 100], []) == "open"
+    assert o([100, 100], [900]) == "loopt"
+    assert o([100, 100, 100], [300]) == "herhalen"
+    assert o([100, 100, 100], [300, 200]) == "regel"
+    assert o([100, 100, 100], [300, 90]) == "af"
+    assert o([100, 100, 100], [40]) == "af"
+    assert o([100, 100, 100], [900], pct=15) == "af"      # veel klikken maar niemand kijkt
+
+
+def test_om_en_om_een_proef_en_nooit_twee_keer_dezelfde_soort():
+    d = _proef([100, 100, 100], [300])
+    assert lb.kies_idee(d) is None                         # net een proef gehad
+    d["videos"].append(_video(30, "animatie", 40, 100, routine=True))
+    assert lb.kies_idee(d)["id"] == "i2"
+    d["ideeen"][1]["wacht"] = "cijfers van Daniel"
+    assert lb.kies_idee(d) is None
+
+
+def test_uitschieter_is_ten_opzichte_van_het_eigen_kanaal():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts/video/long"))
+    import concurrenten as c
+    v = lambda w, sec=300, dagen=30: {"weergaven": w, "sec": sec, "dagen": dagen, "titel": "t"}
+    assert [x["keer"] for x in c.uitschieters([v(100)] * 9 + [v(1000)])] == [10.0]
+    assert c.uitschieters([v(5)] * 9 + [v(1000)]) == []            # te klein kanaal
+    assert c.uitschieters([v(100)] * 9 + [v(9000, sec=40)]) == []  # Shorts tellen niet mee
+    assert c.seconden("PT1H2M3S") == 3723

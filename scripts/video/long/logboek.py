@@ -4,7 +4,9 @@
   logboek.py meet                         weergaven, likes en aanmeldingen van elke openbare video ophalen
   logboek.py cijfers <video-id> --kijk_pct 41 --kijk_s 175 --pct30 68 --ctr 4.2 --vertoningen 900
   logboek.py advies                       wat werkt, eerlijk over te weinig gegevens
-  logboek.py volgende                     volgend onderwerp, varianten, plek in de week en of Daniel moet goedkeuren
+  logboek.py volgende                     volgend onderwerp, varianten of proefidee, plek in de week en of Daniel moet goedkeuren
+  logboek.py idee "wat we proberen" --soort vorm --bron <video-id of klant> --bewijs "wat het daar deed" --verwacht "wat we hopen"
+  logboek.py ideeen                       alle ideeën met hun oordeel
 """
 import argparse
 import json
@@ -25,11 +27,13 @@ FACTOREN = {"stijl": ("gefilmd", "animatie"), "opening": ("probleem", "antwoord"
 # Elke factor op het cijfer dat hij echt beïnvloedt. Een langere video verliest altijd op percentage, dus lengte telt in seconden;
 # een opening beoordeel je op wie er na 30 seconden nog is.
 MAAT = {"stijl": "kijk_pct", "opening": "pct30", "lengte": "kijk_s"}
+SOORTEN = ("vorm", "titel", "thumbnail", "opening", "onderwerp", "verhaal", "lengte")   # wat een proefidee verandert
 MIN_PER_VARIANT = 4      # minder video's per kant: geen conclusie
 MIN_WEERGAVEN = 50       # onder dit aantal zegt een kijktijdpercentage niets
 MIN_VERSCHIL = 0.15      # kleiner verschil dan 15% noemen we gelijk
 GOEDKEUREN_TOT = 6       # Daniel, 22-12-2026: de eerste twee weken keurt hij goed
-PLEKKEN = (1, 3, 6)      # dinsdag, donderdag, zondag, 18:00
+PLEKKEN = (1, 3, 5, 6)   # dinsdag, donderdag, zaterdag, zondag, 18:00 (Daniel, 23-12-2026: 3 tot 5 per week)
+BETER, SLECHTER = 1.5, 0.7   # een proef slaat aan boven 1,5 keer het midden van de andere video's, en valt af onder 0,7 keer
 
 
 def lees() -> dict:
@@ -120,6 +124,49 @@ def volgende_plek(d: dict, vandaag: date) -> str:
     return dag.isoformat()
 
 
+def oordeel(d: dict, idee: dict, dagen: int = 7) -> tuple[str, str]:
+    """Wat een proefidee opleverde, tegen het midden van de andere video's op dezelfde leeftijd. Weergaven tellen (daar gaat een nieuw concept over);
+    kijktijd mag niet duidelijk slechter zijn. Eén goede uitslag is een aanwijzing: dan volgt een tweede proef. Pas twee keer goed is een regel."""
+    def punt(x):
+        m = bij_leeftijd(x, dagen, "weergaven")
+        return (x, m) if m else None
+    eigen = [p for x in d["videos"] if x.get("idee") == idee["id"] and (p := punt(x))]
+    rest = [p for x in d["videos"] if x.get("idee") != idee["id"] and (p := punt(x))]
+    if not any(x.get("idee") == idee["id"] for x in d["videos"]):
+        return "open", "nog niet geprobeerd"
+    if not eigen:
+        return "loopt", f"wacht op cijfers van dag {dagen}"
+    if len(rest) < 3:
+        return "loopt", "nog geen 3 andere video's om mee te vergelijken"
+    midden = max(statistics.median(m["weergaven"] for _, m in rest), 1)
+    keer = [round(m["weergaven"] / midden, 1) for _, m in eigen]
+    pct = [m["kijk_pct"] for _, m in eigen if m.get("kijk_pct") is not None]
+    pct_rest = [m["kijk_pct"] for _, m in rest if m.get("kijk_pct") is not None]
+    slecht_gekeken = bool(pct and pct_rest) and statistics.median(pct) < 0.7 * statistics.median(pct_rest)
+    goed = sum(k >= BETER for k in keer) if not slecht_gekeken else 0
+    uitleg = f"{keer} keer het midden van {round(midden)} weergaven" + (", maar veel korter bekeken" if slecht_gekeken else "")
+    if goed >= 2:
+        return "regel", uitleg
+    if len(keer) >= 2:
+        return "af", uitleg
+    if goed:
+        return "herhalen", uitleg
+    return ("af", uitleg) if slecht_gekeken or keer[0] < SLECHTER else ("herhalen", uitleg + " (onduidelijk)")
+
+
+def kies_idee(d: dict) -> dict | None:
+    """Om en om: na een gewone video een proef, na een proef een gewone. Eerst wat een tweede keer moet, dan een open idee van een andere
+    soort dan de vorige proef, zodat we niet in één concept blijven hangen. Een idee met `wacht` heeft eerst iets van Daniel nodig."""
+    routine = [x for x in d["videos"] if x.get("routine")]
+    if not routine or routine[-1].get("idee"):
+        return None
+    vorige = next((x["idee"] for x in reversed(routine) if x.get("idee")), None)
+    soort = next((i["soort"] for i in d.get("ideeen", []) if i["id"] == vorige), None)
+    stand = [(i, oordeel(d, i)[0]) for i in d.get("ideeen", []) if not i.get("wacht")]
+    nog = [i for i, s in stand if s == "herhalen" and i["id"] != vorige] or [i for i, s in stand if s == "open"]
+    return next((i for i in nog if i["soort"] != soort), nog[0] if nog else None)
+
+
 def moet_goedkeuren(d: dict) -> bool:
     return sum(bool(x.get("routine")) and bool(x.get("akkoord")) for x in d["videos"]) < GOEDKEUREN_TOT
 
@@ -200,12 +247,17 @@ def meet(d: dict, vandaag: date) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="wat", required=True)
-    for n in ("meet", "advies", "volgende"):
+    for n in ("meet", "advies", "volgende", "ideeen"):
         s.add_parser(n)
     c = s.add_parser("cijfers")
     c.add_argument("id")
     for k in ("kijk_pct", "kijk_s", "pct30", "ctr", "vertoningen"):
         c.add_argument("--" + k, type=float)
+    n = s.add_parser("idee")
+    n.add_argument("tekst")
+    n.add_argument("--soort", required=True, choices=SOORTEN)
+    for k in ("bron", "bewijs", "verwacht"):
+        n.add_argument("--" + k, required=True)
     o = p.parse_args()
     d, vandaag = lees(), datetime.now(timezone.utc).date()
     if o.wat == "meet":
@@ -217,6 +269,15 @@ def main() -> None:
         m |= {k: v for k, v in vars(o).items() if k not in ("wat", "id") and v is not None}
         schrijf(d)
         print("opgeslagen:", m)
+    elif o.wat == "idee":
+        rij = d.setdefault("ideeen", [])
+        rij.append({"id": f"i{len(rij) + 1}", "idee": o.tekst, "soort": o.soort, "bron": o.bron, "bewijs": o.bewijs, "verwacht": o.verwacht, "op": vandaag.isoformat()})
+        schrijf(d)
+        print("opgeslagen als", rij[-1]["id"])
+    elif o.wat == "ideeen":
+        for i in d.get("ideeen", []):
+            s_, u = oordeel(d, i)
+            print(f"{i['id']:>4} {s_:<9} {i['soort']:<9} {i['idee']} | {u}" + (f" | WACHT: {i['wacht']}" if i.get("wacht") else ""))
     elif o.wat == "advies":
         for f, r in advies(d).items():
             print(f"{f}: {r['winnaar'] or 'nog geen winnaar'} ({r['reden']})  {r['varianten']}")
@@ -225,6 +286,15 @@ def main() -> None:
         for t in rij[:6]:
             print(f"{rang(t):>6}  {t['soort']:<12} {t['zoekwoord']}")
         keus, test = volgende_varianten(d)
+        idee = kies_idee(d)
+        if idee:      # het idee is dan het ene ding dat verandert
+            adv = advies(d)
+            keus = {f: adv[f]["winnaar"] or d["videos"][-1]["varianten"].get(f, v[0]) for f, v in FACTOREN.items()}
+            test = f"idee {idee['id']} ({idee['soort']}): {idee['idee']} | bewijs: {idee['bewijs']} ({idee['bron']}) | verwacht: {idee['verwacht']}"
+        elif any(x.get("routine") and x.get("idee") for x in d["videos"][-1:]):
+            pass
+        elif not any(not i.get("wacht") and oordeel(d, i)[0] in ("open", "herhalen") for i in d.get("ideeen", [])):
+            print("LET OP: geen open ideeën meer, haal er minstens drie uit concurrenten.py meet")
         print("onderwerp:", json.dumps(keuze, ensure_ascii=False) if keuze else "LEEG: vul de lijst aan")
         if keuze:
             v = vorige_in_serie(d, keuze["serie"])

@@ -1,7 +1,7 @@
-# Lange YouTube-video's: drie per week, zelflerend (maandag, woensdag, vrijdag 17:30)
+# Lange YouTube-video's: 3 tot 5 per week, zelflerend (maandag en vrijdag 17:30)
 
 Opdracht Daniel, 22-12-2026: "een routine met 3 kwaliteitsvideo's per week, zoveel mogelijk A/B-testen om steeds meer een zelflerend systeem op te
-bouwen, ondersteunend aan de blogs, plaatsend via Schedchie, 1000% geoptimaliseerd voor SEO". Elke run maakt één video. Kwaliteit gaat voor aantal:
+bouwen, ondersteunend aan de blogs, plaatsend via Schedchie, 1000% geoptimaliseerd voor SEO". Sinds 23-12-2026 (Daniel): twee dagen per week, 2 video's per run, 3 tot 5 per week. Kwaliteit gaat voor aantal:
 haalt een video de poort niet, dan komt hij niet online en zeg je dat eerlijk.
 
 **Zijn keuzes (22-12-2026):** de eerste 6 video's (twee weken) keurt hij goed, daarna plaats je zelf. Alles Engels. Onderwerpen: vragen van verkopers,
@@ -20,6 +20,23 @@ Lees eerst [docs/youtube-longform.md](../youtube-longform.md): stijl, stem, bouw
 5. Lopende tests in Studio ("Testrapport bekijken"): is er een uitslag, zet hem in `tests` in `logboek.json`. Geen winnaar is ook een uitslag.
    Zet het deel na 30 seconden er altijd bij (`--pct30`): zonder dat cijfer krijgt "opening" nooit een winnaar.
 6. `logboek.py advies` (stijl telt op percentage bekeken, opening op wie er na 30 seconden nog is, lengte op bekeken seconden) en schrijf op vrijdag één les bovenaan `docs/youtube-leerlog.md`: datum, cijfers, wat je anders doet, hoe zeker dat is.
+
+## 1b. Afkijken bij anderen (elke run; Daniel, 23-12-2026)
+"Dat je ook gaat kijken naar concurrenten, hoe zij views behalen. Dat je niet vast blijft haken in één concept, maar blijft testen."
+1. `python3.13 scripts/video/long/concurrenten.py meet`: welke lange video's komen minstens 3 keer boven het normaal van hun eigen kanaal uit (`concurrenten.json`). Nieuwe
+   kanalen uit de zoekresultaten: `concurrenten.py voeg <video-id>`.
+2. Bekijk van de 3 beste die je nog niet kende de titel, de thumbnail, de eerste 30 seconden en de 10 populairste reacties. Vraag je af waarom juist deze: vorm, gevaar, echt resultaat,
+   lengte, onderwerp. Kijk ook wat bij klanten van ons aansloeg (klantmail, Shorts, EU Resellers).
+3. Leg per run minstens één nieuw idee vast: `logboek.py idee "..." --soort .. --bron .. --bewijs .. --verwacht ..`. Zonder bron en getal is het geen idee maar een gok; een gok mag ook, noem
+   hem dan zo in `--bewijs`. Er staan altijd minstens 3 open ideeën van verschillende soorten.
+4. `logboek.py ideeen` geeft het oordeel op dag 7: `herhalen` (sloeg aan of onduidelijk, nog een keer), `regel` (twee keer goed: schrijf hem in `docs/youtube-longform.md`), `af`.
+   Een uitschieter bij een ander is een aanwijzing, geen bewijs: hun kanaal heeft een ander publiek. Wat bij ons gebeurt telt.
+Neem het patroon over, nooit de woorden, beelden of een resultaat dat wij niet hebben. Een ik-verhaal mag alleen als het echt gebeurd is.
+
+**Om en om.** `logboek.py volgende` geeft na elke gewone video een proefvideo met één idee. Bij een proef blijft de rest gelijk, dus het idee is het enige wat verandert. Bij een gewone video wisselt één
+kleine variabele (stijl, opening of lengte). Thumbnail en titel test je daarna nog in Studio. Zet bij een proefvideo `idee: "<id>"` in `logboek.json`. Draai `volgende` opnieuw nadat je de eerste
+video van de run in het logboek hebt gezet, dan klopt de tweede.
+**Proefidee dat niet bij het onderwerp past:** kies het hoogste onderwerp waar het wel bij past en noteer dat.
 
 ## 2. Kiezen
 `logboek.py volgende` geeft het onderwerp, de varianten, wat er getest wordt en de datum. Houd je eraan: er verandert één ding tegelijk, anders leer je niets.
@@ -99,7 +116,8 @@ Haalt geen idee het, neem dan het volgende onderwerp uit de rij en noteer de red
 - Dag 0 of 1 na openbaar: Studio, Experimenten, A/B-test, "Alleen thumbnail", met de drie thumbnails. Uitslag binnen twee weken.
 - Daarna pas "Alleen titel", met twee titels waarin het zoekwoord vooraan staat. Nooit titel en thumbnail tegelijk, want dan weet je niet wat hielp.
 - Zodra hij openbaar is: een reactie van het kanaal met een echte vraag aan de kijker en de link naar het artikel, en die vastzetten. Beloof niet dat iemand antwoord krijgt.
-- Na 6 routinevideo's: haalt de mediaan de vorige zes niet, of lukt de poort steeds nipt, stel Daniel dan voor om naar twee per week te gaan.
+- Na 6 routinevideo's: haalt de mediaan de vorige zes niet, of lukt de poort steeds nipt, maak dan minder video's en meld Daniel dat.
+- Drie proeven op rij `af`: zoek ideeën bij andere soorten kanalen (geld besparen, rommelmarkt, klussen) in plaats van meer van hetzelfde.
 - Indexering aanvragen in Search Console voor de artikelen die een video kregen (hoogstens 10 per dag, samen met de SEO-ronde).
 - Dezelfde les uit drie tests of meer: schrijf hem als regel in `docs/youtube-longform.md`. Eén uitslag is een aanwijzing.
 
