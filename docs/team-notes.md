@@ -21932,3 +21932,5 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Een keer per stille periode of chargeback, onthouden in `leadgen_opslag` (`betaalsignaal_stil`, `betaalsignaal_chargeback`). Een storing telt nooit als stilte.
 - Proefdraai op echte data: 14 actieve abonnementen, 0 stil. Getest met stripe 10.12.0 (server) en 15.3.0.
 - Los hiervan rood op main: `tests/test_video_opvolging.py::test_alles_in_orde_de_stoplijst_gaat_mee_naar_de_wachtrij` (nep-wachtrij in de test neemt een argument te weinig).
+
+**23-12 (leadgen aanvullen):** wachtrij voor 87, na 87; script deed niets (genoeg leads). Koude-mailronde draaide de laatste 24 uur (5 geslaagde runs, workflow_dispatch 23-12 07:59 UTC loopt), geen gat.
