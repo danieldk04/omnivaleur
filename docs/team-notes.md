@@ -21956,3 +21956,7 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - "Ik wil ten alle tijde mensen die vragen om de video een persoonlijke landingspagina sturen." De proef tegen de video is dus gestopt voordat er iemand in zat.
 - Nieuwe opzet: dashboard met hun eigen artikelen dat van een naar vier kanalen gaat, een proefverkoop met een eigen artikel, de video, tijdrekening met schuif en prijs per artikel. Overal staat erbij dat het een voorbeeld is en dat er niets geplaatst is.
 - Techniek: de YouTube-speler heeft een verwijzer nodig (anders fout 153); we sturen alleen de domeinnaam, nooit de persoonlijke code.
+
+## 23-12-2026: eerste twee persoonlijke pagina's verstuurd (akkoord Daniel)
+- Twee leads die de video al kregen, hebben een opvolgmail met hun eigen pagina. Niet nog eens mailen voor ze reageren; bekijken via `scripts/voorraadpagina.py stand`.
+- Dit is voortaan de vaste werkwijze voor wie om de video vraagt (Daniel). Versturen blijft met zijn akkoord. `klant_mail.py` weigert opvolgmails op een al beantwoord bericht, dat is bewust.
