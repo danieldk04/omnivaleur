@@ -127,9 +127,14 @@ def test_sitemap_menu_footer_en_llms_kennen_elke_tool():
             assert tool_pad(t, taal) in paden and tool_pad(t, taal) in in_sitemap
         assert f"https://omnivaleur.com{tool_pad(t, 'en')}" in llms, f"llms.txt mist {t['key']}"
     assert "https://omnivaleur.com/tools" in llms
-    nav = (REPO / "frontend" / "templates" / "_nav.html").read_text(encoding="utf-8")
+    # Sinds 23-12-2026 komt het menu uit backend/menu_data.py: kijk naar wat er echt op de pagina staat.
+    from backend.api.content import templates
+    for taal in TALEN:
+        nav = templates.env.get_template("_nav.html").render(taal=taal, pad="")
+        assert all(f'href="{tool_pad(t, taal)}"' in nav for t in TOOLS)
+        assert f'href="{"/nl" if taal == "nl" else ""}/tools"' in nav
     footer = (REPO / "frontend" / "templates" / "_footer.html").read_text(encoding="utf-8")
-    assert "/nl/tools' if nl else '/tools'" in nav and "/nl/tools' if nl else '/tools'" in footer
+    assert "/nl/tools' if nl else '/tools'" in footer
 
 
 def test_oude_kostenrekenaaradressen_sturen_door_en_onbekende_slug_is_404():

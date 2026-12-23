@@ -4,10 +4,6 @@
 {%- set nl = (taal or language or (page.language if page is defined and page else '')) == 'nl' -%}
 {%- set home = '/nl' if nl else '/' -%}
 {%- set links = [
-  ('/nl/functies' if nl else '/features', 'Functies' if nl else 'Features'),
-  ('/nl/marketplaces' if nl else '/marketplaces', 'Marktplaatsen' if nl else 'Marketplaces'),
-  ('/nl/tools' if nl else '/tools', 'Gratis tools' if nl else 'Free tools'),
-  ('/nl/blog' if nl else '/blog', 'Blog'),
   (home ~ '#how-it-works', 'Hoe het werkt' if nl else 'How it works'),
   (home ~ '#pricing', 'Prijs' if nl else 'Pricing'),
 ] -%}
@@ -24,6 +20,35 @@
   <label for="nav-toggle" class="nav-hamburger" aria-hidden="true"><span></span><span></span><span></span></label>
   <div class="nav-panel">
     <div class="nav-links">
+      {#- De uitklapmenu's: inhoud in backend/menu_data.py, gedrag in frontend/assets/nav.js. Zonder JavaScript is het een gewone link. #}
+      {%- for m in menu(nl) %}
+      <div class="nav-item{% if pad and pad.startswith(m.pad) %} active{% endif %}">
+        <a class="nav-top" href="{{ m.pad }}">{{ m.label }}</a>
+        <button type="button" class="nav-pijl" aria-expanded="false" aria-controls="mega-{{ m.id }}" aria-label="{{ 'Menu ' if nl else 'Menu ' }}{{ m.label }}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.500 4.500 3.500 3.500 3.500-3.500"/></svg></button>
+        <div class="mega" id="mega-{{ m.id }}">
+          <div class="mega-in">
+            <div class="mega-lijst mega-{{ m.id }}">
+              {%- for g in m.groepen or [] %}
+              <div class="mega-groep"><p>{{ g.naam }}</p>
+                {%- for x in g['items'] %}<a href="{{ x.pad }}"><span class="mega-icoon" aria-hidden="true">{% if x.icoon %}<svg viewBox="0 0 24 24">{{ x.icoon|safe }}</svg>{% else %}{{ x.teken }}{% endif %}</span>{{ x.naam }}</a>{% endfor %}
+              </div>
+              {%- endfor %}
+              {%- for x in m.logos or [] %}
+              <a class="mega-logo" href="{{ x.pad }}"><img data-src="/assets/logos/{{ x.logo }}" alt="" width="76" height="26"><b>{{ x.naam }}{% if x.beta %} <i>{{ 'bèta' if nl else 'beta' }}</i>{% endif %}</b><span>{{ x.waar }}</span></a>
+              {%- endfor %}
+              {%- for x in m.artikelen or [] %}
+              <a class="mega-art" href="{{ x.pad }}"><img data-src="{{ x.beeld }}" alt="" width="520" height="273"><b>{{ x.naam }}</b></a>
+              {%- endfor %}
+              <a class="mega-alles{% if m.logos %} mega-tegel{% endif %}" href="{{ m.pad }}">{{ m.alles }} <span aria-hidden="true">→</span></a>
+            </div>
+            <a class="mega-kaart {{ m.kaart.kleur }}" href="{{ m.kaart.pad }}"><strong>{{ m.kaart.kop }}</strong><span>{{ m.kaart.tekst }}</span>
+              {%- if m.kaart.logos %}<span class="mk-logos" aria-hidden="true">{% for l in m.kaart.logos %}<img data-src="/assets/logos/{{ l }}" alt="" width="26" height="26">{% endfor %}</span>{% endif %}
+              {%- if m.kaart.pillen %}<span class="mk-pillen" aria-hidden="true">{% for l in m.kaart.pillen %}<i>+ {{ l }}</i>{% endfor %}</span>{% endif %}
+              {%- if m.kaart.som %}<span class="mk-som" aria-hidden="true">{% for a, b in m.kaart.som %}<i><span>{{ a }}</span><span>{{ b }}</span></i>{% endfor %}</span>{% endif %}<em>{{ m.kaart.knop }} <span aria-hidden="true">→</span></em></a>
+          </div>
+        </div>
+      </div>
+      {%- endfor %}
       {%- for href, label in links %}
       <a href="{{ href }}"{% if pad and href == pad %} class="active"{% endif %}>{{ label }}</a>
       {%- endfor %}
@@ -35,3 +60,4 @@
     </div>
   </div>
 </nav>
+<script src="/assets/nav.js?v={{ nav_v }}" defer></script>

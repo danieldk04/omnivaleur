@@ -26,6 +26,7 @@ from backend.content.branding import (  # noqa: F401  (her-geëxporteerd voor de
 from backend.content.pipeline import run_pipeline, _software_json_ld
 from backend.database import get_db, naast_de_lus
 from backend import kanalen_data
+from backend.menu_data import menu
 from backend.tools_data import TOOLS, sitemap_paden, tool_pad
 
 router = APIRouter(tags=["content"])
@@ -43,6 +44,8 @@ def _require_admin(x_admin_secret: str | None) -> None:
 
 
 templates = Jinja2Templates(directory=str(Path(__file__).parent.parent.parent / "frontend" / "templates"))
+templates.env.globals["menu"] = menu                     # uitklapmenu's in _nav.html
+templates.env.globals["nav_v"] = int((Path(__file__).parent.parent.parent / "frontend" / "assets" / "nav.js").stat().st_mtime)
 
 import re as _re
 
