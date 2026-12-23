@@ -17,7 +17,7 @@ Gelezen in Daniels ingelogde Chrome op 20-11-2026 (Over-pagina's van de groepen)
 | Ambitieuze ondernemers (176560601997189) | 27,1 d. | NL | Geen regels gezien | S-lessen, zonder merk |
 | Beginnende ondernemers (ondernemerscommunity) | 10,0 d. | NL | Geen regels gezien | S-lessen, zonder merk |
 | Ebay Resellers & Thrifters Group (313740000070684) | 165,3 d. | EN | "No promotions or spam": geen zelfpromotie en geen links naar winkels of eigen advertenties | V-lessen in het Engels, zonder merk, zonder link |
-| Reseller Community: Tips & BOLOs (2356868454775088) | 37,3 d. | EN | Geen regels gezien | V-lessen in het Engels, eerst voorzichtig testen |
+| Reseller Community: Tips & BOLOs (2356868454775088) | 37,3 d. | EN | Geen regels gezien | V-lessen in het Engels. Getest 23-12: eigen post staat direct live, zonder goedkeuring |
 | Content Creators Nederland (1078646594559211) | 462 | NL | Zelfpromotie mag in balans, maar gaat over content creators | Past niet bij onze lessen |
 
 ## Eigen groep

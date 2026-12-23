@@ -3,6 +3,17 @@
 Sinds 22-12-2026 plaatst de sociale ronde de posts zelf (Daniel: "Ik plaats op Facebook helemaal niks zelf"): 2 per dag, elk in 1 groep; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Een zin die niet uit de repo te bewijzen is, gaat eruit; er gaan geen Check-vragen meer naar Daniel.
 
+## 23-12-2026, cluster RESELLERS (EN) [GEPLAATST 23-12 in Reseller Community: Tips & BOLOs, direct zichtbaar]
+Onderwerp: foto van je pakje bij het afhaalpunt. Geen introductie, geen merknaam, geen link.
+
+> Take a photo of your parcel at the drop-off point before you walk away. Takes two seconds, and the one time a buyer asks where it is you'll be very happy you have it haha
+>
+> I keep hearing from other sellers here in Europe about parcels that ended up at the wrong pickup point. Then it's your word against a tracking page.
+>
+> Do you photograph your drop-offs, or do you just keep the receipt?
+
+Bron: lessenbank 4 (Daniels eigen reactie over Mondial Relay). Geen eigen verlies geclaimd.
+
 ## 22-12-2026, cluster ONDERNEMERS (NL) [GEPLAATST 22-12 in Startende Ondernemers, wacht op beheerder], Startende Ondernemers, Ambitieuze Ondernemers
 Onderwerp: iets met de hand doen zolang het klein is. Geen introductie, geen merknaam, geen link.
 
