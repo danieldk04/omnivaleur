@@ -28,8 +28,13 @@ elif eng == 'gemini':   # gratis sleutel; de stem leest de regieaanwijzing vaak 
         f = f"{T}/take-{g[0][0]}-{h(S['voice'] + S['style'] + ''.join(t for _, t in g))}.wav"
         if os.path.exists(f): return f
         body = json.dumps({"contents": [{"parts": [{"text": S['style'] + "\n\n" + "\n\n".join(t for _, t in g)}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": S['voice']}}}}}).encode()
-        try: d = json.load(urllib.request.urlopen(urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent', data=body, headers={'x-goog-api-key': key, 'content-type': 'application/json'}), timeout=280))
-        except urllib.error.HTTPError as e: print(g[0][0], e.code, (lambda q: re.findall(r'"quotaId": "([^"]+)|retryDelay": "([^"]+)', q) or q[:300])(e.read().decode())); return None
+        d = None
+        for m in ('gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'):   # daglimiet op: zelfde stem, lichter model met een eigen limiet
+            try: d = json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=body, headers={'x-goog-api-key': key, 'content-type': 'application/json'}), timeout=280)); break
+            except urllib.error.HTTPError as e:
+                fout = e.read().decode(); print(g[0][0], m, e.code, (lambda q: re.findall(r'"quotaId": "([^"]+)|retryDelay": "([^"]+)', q) or q[:300])(fout))
+                if 'PerDay' not in fout: return None
+        if d is None: return None
         q = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data']); open(f, 'wb').write(q) if q[:4] == b'RIFF' else sf.write(f, np.frombuffer(q, '<i2'), 24000); return f
     G = [S['lines'][ids.index(a):ids.index(b) + 1] for a, b in S['take']]; G = [g for g in G if not all(os.path.exists(path(*l)) for l in g)]
     with ThreadPoolExecutor(3) as ex: F = list(ex.map(raw, G))
