@@ -3,6 +3,20 @@
 Sinds 22-12-2026 plaatst de sociale ronde de posts zelf (Daniel: "Ik plaats op Facebook helemaal niks zelf"): 2 per dag, elk in 1 groep; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Een zin die niet uit de repo te bewijzen is, gaat eruit; er gaan geen Check-vragen meer naar Daniel.
 
+## 23-12-2026, EIGEN GROEP (EN) [GEPLAATST 23-12 in EU Resellers, direct zichtbaar, AI-label aan]
+Onderwerp: lange video over het Vinted-algoritme (Ve_EFmNLO7Y). Telt als post van de dag voor deze groep, hooguit 1 video per week.
+
+> Vinted has a help page where they just tell you what decides who sees your listing, and filters come first. So if a jacket is in the wrong category, someone filtering on jackets never sees it, no matter how good your price is.
+>
+> We had a Polo Sport fleece jacket in our own stock list as a jumper haha. Easy to miss when you do a lot of items in one go.
+>
+> I went through the whole page in a video, it ends with a checklist of 6 things to look at when a listing gets no views
+> https://www.youtube.com/watch?v=Ve_EFmNLO7Y
+>
+> Which field do you get wrong or skip the most?
+
+Bron: script van de video (vinted-algorithm-v2.json). AI-label aan omdat de stem in de video met AI is gemaakt.
+
 ## 23-12-2026, cluster RESELLERS (EN) [GEPLAATST 23-12 in Reseller Community: Tips & BOLOs, direct zichtbaar]
 Onderwerp: foto van je pakje bij het afhaalpunt. Geen introductie, geen merknaam, geen link.
 
