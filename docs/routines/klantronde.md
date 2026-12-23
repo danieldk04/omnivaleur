@@ -58,6 +58,7 @@ Hij kijkt ze niet meer na. Stijl: `docs/schrijfstijl-daniel.md` en `docs/mailsja
 
 **Lead die om de video vraagt (Daniel, 23-12-2026): altijd een persoonlijke pagina.** Draai
 `python3.13 scripts/voorraadpagina.py maak <adres> --voornaam <Voornaam>` en gebruik sjabloon 1b uit `docs/mailsjablonen.md`.
+Zijn eigen vragen gaan mee met `--vraag "vraag => antwoord"`.
 Alleen als het script geen link geeft sjabloon 1. Lees altijd eerst de hele mailwisseling: de lijst "warm" bevat ook mensen
 die nee zeiden. Koude leads blijven concept. Zet op maandag `voorraadpagina.py stand` in het rapport.
 

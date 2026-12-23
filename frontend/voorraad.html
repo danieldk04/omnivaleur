@@ -51,22 +51,57 @@
   .pp-kies button[aria-pressed=true]::after{border-color:var(--color-field)}
   .pp-kies button:focus-visible{outline-color:var(--color-ink);outline-offset:2px}
   .pp-kies .pp-foto{width:84px;height:84px}
-  .pp-markt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:var(--space-md)}
-  .pp-ad{background:#fff;border:1px solid var(--color-rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .35s,transform .35s var(--ease-out),border-color .35s}
-  .pp-ad header{display:flex;align-items:center;gap:8px;padding:10px 14px;font-weight:600}
-  .pp-ad header img{width:22px;height:22px;object-fit:contain}
-  .pp-ad .pp-beeld{position:relative}
-  .pp-ad .pp-foto{width:100%;aspect-ratio:4/3}
-  .pp-stempel{position:absolute;inset:auto 12px 12px auto;padding:5px 12px;border-radius:99px;background:var(--color-signal);color:var(--color-ink);font-weight:700;font-size:.875rem}
-  .pp-ad .pp-tekst{padding:14px;display:grid;gap:4px;flex:1;align-content:start}
-  .pp-ad b{line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
-  .pp-ad .btn{margin:0 14px 14px;min-height:44px;padding:8px;font-size:var(--text-small)}
-  .pp-ad.verkocht{border-color:var(--color-ok);transform:translateY(-6px)}
-  .pp-ad.verkocht .pp-stempel{background:var(--color-ok);color:#fff}
-  .pp-ad.weg{opacity:.5}
-  .pp-ad.weg .pp-foto{filter:grayscale(1)}
-  .pp-ad.weg .pp-stempel{background:var(--color-ink);color:#fff}
-  .pp-ad.weg b{text-decoration:line-through}
+  .pp-markt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:var(--space-md)}
+  .pp-standen{display:none}
+  /* Voorbeeldadvertenties: elk platform in zijn eigen opbouw en kleuren. Onze eigen knop staat er altijd buiten. */
+  .pa{--k:#116db4;--tk:#2d3c4d;--f:Roboto,"Helvetica Neue",Arial,sans-serif;--h:var(--f);--r:8px;container-type:inline-size;display:flex;flex-direction:column}
+  .pa-scherm{position:relative;flex:1;background:#fff;color:var(--tk);border-radius:12px;overflow:hidden;font:400 13px/1.45 var(--f);box-shadow:0 1px 2px oklch(22% .06 262 / .12),0 14px 34px oklch(22% .06 262 / .13);transition:opacity .35s,box-shadow .35s}
+  .pa-kop{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #e3e5e8}
+  .pa-kop img{height:18px;width:auto}.pa-kop .zoek{flex:1;height:26px;border-radius:6px;background:#f1f3f4}
+  .pa-kop .plaats{padding:5px 11px;border-radius:6px;background:var(--k);color:#fff;font-weight:600;font-size:12px;white-space:nowrap}
+  .pa .kruim{padding:9px 16px 0;color:var(--k);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pa .lijf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;padding:12px 16px}
+  .pa .pp-foto{width:100%;height:100%;object-fit:cover}
+  .pa .groot{position:relative;aspect-ratio:4/3;background:#efefef;overflow:hidden}.pa .groot .pp-foto{object-fit:contain}
+  .pa .telt{position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:5px;background:#3c3c3ccc;color:#fff;font-size:11px}
+  .pa .duim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.pa .duim .pp-foto{aspect-ratio:4/3;height:auto;border-radius:3px}
+  .pa .duim .aan{outline:2px solid var(--k);outline-offset:-2px}
+  .pa .rechts{display:flex;flex-direction:column;gap:7px;align-items:stretch;min-width:0}
+  .pa h3{font:400 17px/1.3 var(--h);letter-spacing:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .pa .prijs{font:400 23px/1.2 var(--h)}
+  .pa .acties{color:var(--k);font-size:12px;padding-bottom:7px;border-bottom:1px solid #e3e5e8}.pa .acties span{margin-left:12px}
+  .pa .lbl{align-self:start;padding:3px 9px;border-radius:7px;background:#f1f1f0;font-size:12px}
+  .pa .wie{display:flex;align-items:center;gap:8px;min-width:0;margin-block:2px}.pa .wie b{font-weight:500;color:var(--k);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pa .wie i{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font:600 12px/1 var(--f)}
+  .pa .k{display:block;flex:1;padding:7px 8px;border:1px solid var(--k);border-radius:var(--r);color:var(--k);font-weight:500;text-align:center;max-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pa .k.vol{background:var(--k);color:#fff}
+  .pa .k-rij{display:flex;gap:7px}.pa .veld{flex:1;padding:7px 9px;border:1px solid #b9bfc6;border-radius:var(--r)}
+  .pa .onder{padding:0 16px 16px}.pa .onder h4{font:400 15px/1.4 var(--h);margin-bottom:3px}.pa .onder small{display:block}.pa .onder p{overflow-wrap:anywhere}
+  .pa-marktplaats{--h:"Bree Serif","Rockwell","Roboto Slab",Georgia,serif}.pa-marktplaats .pa-scherm{border-top:4px solid #eda566}
+  .pa-tweede{--k:#0838a0;--tk:#001836;--h:"Nunito Sans","Avenir Next",var(--f)}.pa-tweede .pa-scherm{border-top:4px solid #00285a}
+  .pa-tweede h3,.pa-tweede .prijs,.pa-tweede .onder h4{font-weight:600}.pa-tweede .plaats,.pa-tweede .k.vol{background:#fb0;border-color:#fb0;color:#00285a}
+  .pa-vinted{--k:#007782;--tk:#15191a;--r:6px;--f:Inter,"Helvetica Neue",Arial,sans-serif}
+  .vinted-woord{font:italic 700 21px/1 "Snell Roundhand","Brush Script MT",Georgia,serif;color:#007782;letter-spacing:-.01em}
+  .pa-vinted .lijf{padding-bottom:16px}.pa-vinted h3{font-size:15px;font-weight:500}.pa-vinted .prijs{font-size:14px;color:#5a6363}.pa-vinted .teal{color:var(--k);margin-top:-6px}.pa-vinted .grijs{color:#5a6363;margin-top:-5px}
+  .pa-vinted .kader{border:1px solid #e3e8e8;border-radius:5px;padding:12px;gap:8px}
+  .pa-vinted dl{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;padding-block:8px;border-block:1px solid #e3e8e8}.pa-vinted dt{color:#5a6363}.pa-vinted dd{margin:0}
+  .pa-vinted .oms{color:#4d5657;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .pa-vinted .mozaiek{display:grid;gap:3px;grid-template:repeat(3,minmax(0,1fr))/2fr 1fr;border-radius:5px;overflow:hidden;min-height:300px;position:relative}
+  .pa-vinted .mozaiek .pp-foto{position:absolute;inset:0;position:static;min-height:0}.pa-vinted .mozaiek .pp-foto:first-child{grid-row:1/-1}
+  .pa-vinted .mozaiek.n1{grid-template:1fr/1fr}.pa-vinted .mozaiek.n2{grid-template:1fr/1fr 1fr}.pa-vinted .mozaiek.n3{grid-template:1fr 1fr/2fr 1fr}
+  .pa-ebay{--k:#0968f6;--tk:#191919;--r:99px;--f:"Market Sans",Arial,sans-serif}.pa-ebay .pa-kop img{height:24px}
+  .pa-ebay .zoek{border:1.5px solid #191919;border-radius:99px;background:#fff}.pa-ebay .plaats{border-radius:99px;padding:6px 16px}
+  .pa-ebay .lijf{padding-bottom:16px}.pa-ebay h3{font-weight:700}.pa-ebay .prijs{font-weight:700}.pa-ebay .wie{padding-bottom:9px;border-bottom:1px solid #e5e5e5}.pa-ebay .wie b{color:#191919;text-decoration:underline}
+  .pa-ebay .wie i{background:#e5e5e5;color:#191919}.pa-ebay .ebay-links{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start}
+  .pa-ebay .duim{grid-template-columns:1fr;margin:0}.pa-ebay .duim .pp-foto{aspect-ratio:1;border-radius:7px}.pa-ebay .duim .aan{outline-color:#191919}.pa-ebay .groot{border-radius:14px;aspect-ratio:1}
+  .pp-stempel{position:absolute;left:26px;top:96px;padding:6px 14px;border-radius:99px;background:var(--color-signal);color:var(--color-ink);font:700 .875rem/1.3 var(--font-body);box-shadow:0 3px 12px oklch(22% .06 262 / .25)}
+  .pa-vinted .pp-stempel{top:70px}.pa-ebay .pp-stempel{left:80px;top:78px}
+  .btn[hidden]{display:none}
+  .pa-knop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 0;font-size:var(--text-small);font-weight:600}
+  .pa-knop .btn{min-height:44px;padding:8px 18px;font-size:var(--text-small)}
+  .pa.verkocht .pa-scherm{box-shadow:0 0 0 3px var(--color-ok),0 14px 34px oklch(22% .06 262 / .2)}.pa.verkocht .pp-stempel{background:var(--color-ok);color:#fff}
+  .pa.weg .pa-scherm>:not(.pp-stempel){opacity:.28;filter:grayscale(1);transition:opacity .35s,filter .35s}.pa.weg .pp-stempel{background:var(--color-ink);color:#fff}
+  @container (max-width:430px){.pa .lijf{grid-template-columns:minmax(0,1fr)}.pa-vinted .mozaiek{min-height:0;aspect-ratio:1}.pa .oms{display:none}.pa-kop .plaats{display:none}}
   .pp-uitslag{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-lg);margin-top:var(--space-sm);min-height:48px;font-size:var(--text-lede);font-weight:600}
 
   .pp-reken{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:center}
@@ -78,18 +113,28 @@
 
   #verkoop{padding-block:clamp(48px,6vw,80px)}
   .pp-prijs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-2xl);align-items:start}
-  .pp-prijs .faq-list{margin-top:0}
+  .pp-incl{border-top:3px solid var(--color-field);padding-top:var(--space-lg)}.pp-incl li{padding:11px 0 11px 30px;border-bottom:1px solid var(--rule);position:relative}.pp-incl ul{margin-top:var(--space-sm)}.pp-incl li::before{content:"✓";position:absolute;left:4px;color:var(--color-ok);font-weight:700}
   .pp-bedrag{font:600 clamp(2.75rem,6vw,4.5rem)/1 var(--font-display);letter-spacing:-.03em;margin-top:var(--space-lg)}
   .pp-bedrag small{font-size:.36em;letter-spacing:0}
   .pp-per{display:inline-block;margin-top:var(--space-md);padding:7px 14px;border-radius:99px;background:var(--color-signal);font-weight:600}
-  @media (max-width:1000px){.pp-hero,.pp-reken,.pp-prijs{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}.pp-markt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:1000px){.pp-hero,.pp-reken,.pp-prijs{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}}
   @media (max-width:520px){
     .pp-rij{padding:9px 12px;gap:10px;grid-template-columns:42px minmax(0,1fr) auto}.pp-rij .pp-foto{width:42px;height:42px}
     .pp-kan{gap:5px}.pp-kan i{width:28px;height:28px;border-radius:7px}.pp-kan img{width:18px;height:18px}
-    .pp-rij:nth-of-type(n+6){display:none}.pp-markt{gap:10px}.pp-ad header{padding:9px 10px;font-size:.9375rem}.pp-ad .pp-tekst{padding:10px}.pp-ad .btn{margin:0 10px 10px}
+    .pp-rij:nth-of-type(n+6){display:none}
     .pp-voet{padding:14px 12px}.pp-chips li:nth-child(3),.pp-hero .hero-cta .btn-outline{display:none}
   }
-  @media (prefers-reduced-motion:reduce){.pp-app *,.pp-ad{transition:none!important}}
+  @media (max-width:760px){
+    .pp-markt{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gutter));padding:4px var(--gutter) 14px;align-items:stretch;scrollbar-width:none}
+    .pp-markt .pa{flex:0 0 86%;scroll-snap-align:center}
+    .pp-standen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:var(--space-md)}
+    .pp-standen button{display:grid;justify-items:center;gap:4px;padding:9px 2px;border:1.5px solid var(--color-rule);border-radius:10px;background:#fff;color:var(--color-ink);font:600 .75rem/1.2 var(--font-body)}
+    .pp-standen img{width:24px;height:24px;object-fit:contain}.pp-standen .verkocht{border-color:var(--color-ok);background:var(--color-signal)}.pp-standen .weg{opacity:.55}
+  }
+  .faq-list.pp-vragen{max-width:none;columns:2;column-gap:var(--space-2xl);margin-top:var(--space-xl)}.pp-vragen details{break-inside:avoid}
+  .pp-vragen summary{overflow-wrap:anywhere}
+  @media (max-width:860px){.faq-list.pp-vragen{columns:1}}
+  @media (prefers-reduced-motion:reduce){.pp-app *,.pa *{transition:none!important}}
 </style>
 </head>
 <body class="sticky-pad">
@@ -118,12 +163,14 @@
 
 <section class="band on-tint" id="verkoop" aria-labelledby="verkoop-kop">
   <div class="wrap">
-    <h2 id="verkoop-kop">Verkoop er eens één</h2>
-    <p class="section-lede">Kies een artikel van jezelf en druk bij een kanaal op verkocht. Kijk wat er met de andere drie gebeurt.</p>
+    <h2 id="verkoop-kop">Zo staat je advertentie op vier plekken</h2>
+    <p class="section-lede">Kies een artikel van jezelf. Verkoop het daarna op één plek en kijk wat er met de andere drie gebeurt.</p>
     <div class="pp-kies" role="group" aria-label="Kies een artikel">[[KEUZES]]</div>
     <div class="pp-uitslag"><p id="pp-uitslag" role="status">Je artikel staat nu op vier plekken.</p><button type="button" class="btn btn-outline" id="pp-opnieuw" hidden>Zet terug</button></div>
+    <div class="pp-standen" id="pp-standen" role="group" aria-label="Spring naar een kanaal">[[STANDEN]]</div>
     <div class="pp-markt" id="pp-markt">[[MARKT]]</div>
-    <p class="small" style="margin-top:var(--space-sm);max-width:76ch">In het echt ziet Omnivaleur een verkoop op eBay binnen enkele minuten. Op de andere kanalen gebeurt dat via vaste controles, zolang Chrome openstaat.</p>
+    [[SJABLONEN]]
+    <p class="small" style="margin-top:var(--space-lg);max-width:76ch">Dit zijn voorbeelden met je eigen foto's en tekst. Er is niets geplaatst en de platforms kunnen hun indeling aanpassen. In het echt ziet Omnivaleur een verkoop op eBay meestal binnen een uur. Op de andere kanalen gebeurt dat via vaste controles, zolang Chrome openstaat.</p>
   </div>
 </section>
 
@@ -161,12 +208,18 @@
       <p class="pp-per">[[PERSTUK]] per artikel per maand</p>
       <p class="section-lede">Dat is [[PLAN]], het plan dat bij [[AANTAL]] actieve artikelen past. Exclusief btw, prijs vanaf 1 januari 2027. De eerste 7 dagen zijn gratis en je kunt maandelijks opzeggen.</p>
     </div>
-    <div class="faq-list">
-      <details><summary>Ik heb al een pakket bij [[KANAAL]].</summary><div>Dat kun je gewoon houden. Omnivaleur is er voor de verkoop op je andere kanalen naast [[KANAAL]].</div></details>
-      <details><summary>Moet alles meteen overal staan?</summary><div>Nee. Je kiest per artikel en per kanaal. Niet elk artikel past op elk kanaal, dus je kunt met een paar beginnen.</div></details>
-      <details><summary>Ik heb ook een eigen webshop.</summary><div>Shopify en WooCommerce kun je ook koppelen.</div></details>
+    <div class="pp-incl"><h3>Daar zit alles in</h3><ul><li>Je advertenties inlezen vanaf [[KANAAL]]</li><li>Plaatsen op [[ANDERS]], Vinted en eBay</li><li>Shopify, WooCommerce en Facebook Marketplace (beta)</li><li>Verkocht is overal weg</li><li>Een vast bedrag, geen deel van je verkopen</li></ul></div>
+  </div>
+</section>
+
+<section class="band on-tint" aria-labelledby="vragen-kop">
+  <div class="wrap">
+    <h2 id="vragen-kop">[[VRAGENKOP]]</h2>
+    <p class="section-lede">Beantwoord voor [[NAAM]], met [[AANTAL]] advertenties op [[KANAAL]].</p>
+    <div class="faq-list pp-vragen">[[VRAGEN]]
       <details><summary>Hoe komen jullie aan deze gegevens?</summary><div>Uit je openbare advertenties op [[KANAAL]], nadat je op mijn mail had gereageerd. Deze pagina staat niet in Google en verdwijnt na 60 dagen. Eerder weghalen? Mail <!--email_off--><a href="mailto:daniel@omnivaleur.nl">daniel@omnivaleur.nl</a><!--/email_off-->.</div></details>
     </div>
+    <p style="margin-top:var(--space-xl)">Staat je vraag er niet bij? <!--email_off--><a href="mailto:daniel@omnivaleur.nl">Mail me</a><!--/email_off-->, je krijgt antwoord van mij persoonlijk.</p>
   </div>
 </section>
 
@@ -205,22 +258,23 @@
   if (rustig || !('IntersectionObserver' in window)) speel();
   else { var kijk = new IntersectionObserver(function (r) { if (r[0].isIntersecting) { kijk.disconnect(); speel(); } }, { threshold: .5 }); kijk.observe($('pp-app')); }
 
-  // 2. De proefverkoop met een eigen artikel.
-  var ads = [].slice.call(document.querySelectorAll('.pp-ad')), keuzes = [].slice.call(document.querySelectorAll('.pp-kies button'));
-  function terug() {
-    ads.forEach(function (a) { a.classList.remove('weg', 'verkocht'); a.querySelector('.pp-stempel').textContent = 'Online'; a.querySelector('button').disabled = false; });
-    $('pp-uitslag').textContent = 'Je artikel staat nu op vier plekken.'; $('pp-opnieuw').hidden = true;
-  }
+  // 2. De voorbeeldadvertenties en de proefverkoop.
+  var markt = $('pp-markt'), platen = [].slice.call(document.querySelectorAll('.pp-plaat')), standen = [].slice.call(document.querySelectorAll('#pp-standen button'));
+  var keuzes = [].slice.call(document.querySelectorAll('.pp-kies button'));
+  function ads() { return [].slice.call(markt.querySelectorAll('.pa')); }
+  function zet(i, a, klasse, tekst) { [a, standen[i]].forEach(function (x) { x.classList.remove('weg', 'verkocht'); if (klasse) x.classList.add(klasse); }); a.querySelector('.pp-stempel').textContent = tekst; standen[i].querySelector('span').textContent = tekst === 'Weggehaald' ? 'Weg' : tekst; a.querySelector('button').disabled = !!klasse; }
+  function terug() { ads().forEach(function (a, i) { zet(i, a, '', 'Online'); }); $('pp-uitslag').textContent = 'Je artikel staat nu op vier plekken.'; $('pp-opnieuw').hidden = true; }
   keuzes.forEach(function (k, n) { k.addEventListener('click', function () {
     keuzes.forEach(function (x) { x.setAttribute('aria-pressed', x === k); });
-    ads.forEach(function (a) { var v = D.items[n]; a.querySelector('.pp-foto').src = v.foto; a.querySelector('b').textContent = v.titel; a.querySelector('.pp-vraag').textContent = a.dataset.eigen || v.prijs !== 'Bieden' ? v.prijs : 'Jij kiest de prijs'; });
-    terug();
+    markt.replaceChildren(platen[n].content.cloneNode(true)); terug(); meet('voorraad_artikel');
   }); });
-  ads.forEach(function (a) { a.querySelector('button').addEventListener('click', function () {
-    ads.forEach(function (x) { var hier = x === a; x.classList.add(hier ? 'verkocht' : 'weg'); x.querySelector('.pp-stempel').textContent = hier ? 'Verkocht' : 'Weggehaald'; x.querySelector('button').disabled = true; });
+  markt.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var a = b.closest('.pa');
+    ads().forEach(function (x, i) { zet(i, x, x === a ? 'verkocht' : 'weg', x === a ? 'Verkocht' : 'Weggehaald'); });
     $('pp-uitslag').textContent = 'Verkocht op ' + a.dataset.kanaal + '. De andere drie zijn weg, dus je verkoopt niets dubbel.'; $('pp-opnieuw').hidden = false;
     meet('voorraad_proefverkoop', { kanaal: a.dataset.kanaal });
-  }); });
+  });
+  standen.forEach(function (b, i) { b.addEventListener('click', function () { var a = ads()[i]; markt.scrollTo({ left: a.offsetLeft - (markt.clientWidth - a.offsetWidth) / 2, behavior: rustig ? 'auto' : 'smooth' }); }); });
   $('pp-opnieuw').addEventListener('click', terug);
 
   // 3. De tijdrekening.

@@ -44,7 +44,8 @@ erkent ("Dat snap ik helemaal :)") in plaats van "Dank voor je reactie!". Zin er
 
 Vraagt iemand om de video of meer uitleg, stuur dan altijd zijn persoonlijke pagina; de video staat daar ook op (Daniel,
 23-12-2026). Maak hem met `python3.13 scripts/voorraadpagina.py maak <adres> --voornaam <Voornaam> --naam "<Winkelnaam>"`.
-Lees eerst de mailwisseling en controleer de winkelnaam. Geeft het script geen link, dan pas sjabloon 1.
+Lees eerst de mailwisseling en controleer de winkelnaam. Stelde de lead zelf een vraag, zet die dan bovenaan de
+pagina met `--vraag "vraag => antwoord"` (mag vaker); antwoord volgens `docs/klantenservice-brein.md`, nooit gokken. Geeft het script geen link, dan pas sjabloon 1.
 
 ```
 Hi <Voornaam>,

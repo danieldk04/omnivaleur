@@ -35,7 +35,7 @@ async def _haal(verkoper: int, kanaal: str) -> dict:
         return await m._json(c, m.ZOEK_PER_PLATFORM[kanaal][0], {"sellerIds[]": verkoper, "limit": 30, "offset": 0})
 
 
-def maak(adres: str, voornaam: str = "", winkel: str = "", ververs: bool = False) -> dict:
+def maak(adres: str, voornaam: str = "", winkel: str = "", ververs: bool = False, vragen: list | None = None) -> dict:
     adres = adres.strip().lower()
     proef = wd._leadgen(PROEF) or {}
     oud = proef.get(adres) or {}
@@ -61,7 +61,10 @@ def maak(adres: str, voornaam: str = "", winkel: str = "", ververs: bool = False
     vorige = (vp.lees(oud["code"]) or {}) if oud.get("code") else {}
     naam = winkel or vorige.get("naam") or lead.get("handelsnaam") or lead.get("name") or lead.get("full_name") or ""
     code, pagina = vp.nieuwe_pagina(naam, kanaal, aantal, voorbeelden, voornaam or vorige.get("voornaam") or "",
-                                    vp.rubrieken(data))
+                                    vp.rubrieken(data), vp.over_verkoper(data, voorbeelden))
+    pagina["website"] = str(lead.get("website") or "").removeprefix("https://").removeprefix("http://").removeprefix("www.").rstrip("/")[:60]
+    pagina["shopsysteem"] = lead.get("shopsysteem") or ""
+    pagina["eigen_vragen"] = [[x.strip() for x in v.split("=>", 1)] for v in vragen or [] if "=>" in v] or vorige.get("eigen_vragen") or []
     code = oud.get("code") or code
     vp.bewaar(code, {**vorige, **pagina, "bezoeken": vorige.get("bezoeken") or 0})
     uit = {"groep": oud.get("groep") or "pagina", "aantal": aantal, "op": oud.get("op") or datetime.now(timezone.utc).isoformat(),
@@ -104,8 +107,9 @@ if __name__ == "__main__":
         m.add_argument("adres")
         m.add_argument("--voornaam", default="", help="zoals de lead zijn mail ondertekent")
         m.add_argument("--naam", default="", help="winkelnaam, als die in de leadlijst niet klopt")
+        m.add_argument("--vraag", action="append", help='wat de lead zelf vroeg, komt bovenaan: "vraag => antwoord"')
     s.add_parser("stand")
     s.add_parser("weg").add_argument("adres")
     x = a.parse_args()
-    print(maak(x.adres, x.voornaam, x.naam, x.wat == "ververs") if x.wat in ("maak", "ververs")
+    print(maak(x.adres, x.voornaam, x.naam, x.wat == "ververs", x.vraag) if x.wat in ("maak", "ververs")
           else stand() if x.wat == "stand" else weg(x.adres))

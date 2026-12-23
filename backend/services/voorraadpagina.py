@@ -12,6 +12,8 @@ import re
 import secrets
 from datetime import datetime, timedelta, timezone
 
+from backend.services import voorraad_advertenties as va, voorraad_vragen as vv
+
 DAGEN_GELDIG = 60
 MIN_ADVERTENTIES = 20
 AANTAL_VOORBEELDEN = 6
@@ -27,13 +29,27 @@ def plan_voor(aantal: int) -> tuple[str, str]:
     return next((naam, prijs) for grens, naam, prijs in PLANNEN if grens is None or aantal <= grens)
 
 
-def _foto(l: dict) -> str | None:
+def _fotos(l: dict) -> list[str]:
     from urllib.parse import urlparse
-    url = ((l.get("pictures") or [{}])[0] or {}).get("largeUrl") or (l.get("imageUrls") or [""])[0] or ""
-    url = "https:" + url if url.startswith("//") else url
-    host = (urlparse(url).hostname or "").lower()
-    ok = url.startswith("https://") and any(host == h or host.endswith("." + h) for h in FOTO_HOSTS)
-    return url if ok else None
+    uit = []
+    for url in [(f or {}).get("largeUrl") for f in l.get("pictures") or []] or l.get("imageUrls") or []:
+        url = "https:" + url if (url or "").startswith("//") else url or ""
+        host = (urlparse(url).hostname or "").lower()
+        if url.startswith("https://") and any(host == h or host.endswith("." + h) for h in FOTO_HOSTS):
+            uit.append(url)
+    return uit[:4]
+
+
+def _tekst(l: dict, lengte: int = 150) -> str:
+    """Begin van hun eigen omschrijving, afgekapt op een heel woord (Marktplaats knipt zelf midden in een woord)."""
+    t = " ".join(html.unescape(l.get("description") or "").split())
+    if len(t) < lengte and t[-1:] in ".!?":
+        return t
+    return (t[:lengte].rsplit(" ", 1)[0].rstrip(" .,;:-") + "…") if t else ""
+
+
+def _kenmerk(l: dict, sleutel: str) -> str:
+    return next((str(a.get("value") or "")[:40] for a in l.get("attributes") or [] if a.get("key") == sleutel), "")
 
 
 def uit_zoekantwoord(data: dict, verkoper_id: int) -> tuple[int, list[dict]]:
@@ -44,7 +60,7 @@ def uit_zoekantwoord(data: dict, verkoper_id: int) -> tuple[int, list[dict]]:
         if str((l.get("sellerInformation") or {}).get("sellerId")) != str(verkoper_id):
             continue
         prijs = l.get("priceInfo") or {}
-        cent, titel, foto = prijs.get("priceCents"), " ".join(html.unescape(l.get("title") or "").split()), _foto(l)
+        cent, titel, foto = prijs.get("priceCents"), " ".join(html.unescape(l.get("title") or "").split()), _fotos(l)
         if prijs.get("priceType") == "FAST_BID":
             cent = None
         elif prijs.get("priceType") not in ("FIXED", "MIN_BID") or not isinstance(cent, int) or cent <= 1:
@@ -52,7 +68,8 @@ def uit_zoekantwoord(data: dict, verkoper_id: int) -> tuple[int, list[dict]]:
         if not titel or not foto or titel.lower() in gezien:
             continue
         gezien.add(titel.lower())
-        voorbeelden.append({"titel": titel[:80], "cent": cent, "foto": foto})
+        voorbeelden.append({"titel": titel[:80], "cent": cent, "foto": foto[0], "fotos": foto, "tekst": _tekst(l),
+                            "staat": _kenmerk(l, "condition"), "levering": _kenmerk(l, "delivery")})
     voorbeelden.sort(key=lambda v: v["cent"] is None)
     return int(data.get("totalResultCount") or 0), voorbeelden[:AANTAL_VOORBEELDEN]
 
@@ -65,9 +82,24 @@ def rubrieken(data: dict) -> list[list]:
     return sorted(uit, key=lambda x: -x[1])[:3]
 
 
+def over_verkoper(data: dict, voorbeelden: list[dict]) -> dict:
+    """Wat de vragen persoonlijk maakt: hoofdrubriek, werkt hij met Bieden, hoe levert hij, welke naam staat er."""
+    cats = [c for f in data.get("facets") or [] if f.get("type") == "CategoryTreeFacet" for c in f.get("categories") or []]
+    som: dict = {}
+    for c in cats:
+        if c.get("parentId"):
+            som[c["parentId"]] = som.get(c["parentId"], 0) + int(c.get("histogramCount") or 0)
+    top = max(som, key=som.get) if som else None
+    rijen = data.get("listings") or []
+    bod = sum((x.get("priceInfo") or {}).get("priceType") == "FAST_BID" for x in rijen)
+    return {"hoofdrubriek": next((str(c["label"])[:50] for c in cats if c.get("id") == top and c.get("label")), ""),
+            "bieden": bool(rijen) and bod * 2 >= len(rijen), "levering": voorbeelden[0]["levering"] if voorbeelden else "",
+            "verkoper": str(((rijen or [{}])[0].get("sellerInformation") or {}).get("sellerName") or "")[:40]}
+
+
 def nieuwe_pagina(naam: str, kanaal: str, aantal: int, voorbeelden: list[dict], voornaam: str = "",
-                  rubrieken: list | None = None) -> tuple[str, dict]:
-    return secrets.token_urlsafe(12), {
+                  rubrieken: list | None = None, over: dict | None = None) -> tuple[str, dict]:
+    return secrets.token_urlsafe(12), {**(over or {}),
         "naam": naam[:80], "voornaam": voornaam.strip()[:30], "rubrieken": rubrieken or [], "kanaal": kanaal, "aantal": aantal, "voorbeelden": voorbeelden,
         "gemaakt": datetime.now(timezone.utc).isoformat(), "bezoeken": 0}
 
@@ -112,23 +144,29 @@ def vul(sjabloon: str, p: dict) -> str:
                     f'<div class="pp-kan">{lampjes}</div></div>' for v in items)
     keuzes = "".join(f'<button type="button" aria-pressed="{"false" if i else "true"}" aria-label="{e(v["titel"])}">{foto(v)}</button>'
                      for i, v in enumerate(items))
-    markt = "".join(f'<article class="pp-ad" data-kanaal="{namen[k]}"{" data-eigen=1" if k == bron else ""}><header>{icoon(k)}{namen[k]}</header><div class="pp-beeld">{foto(items[0])}'
-                    f'<span class="pp-stempel">Online</span></div><div class="pp-tekst"><b>{e(items[0]["titel"])}</b><span class="pp-vraag">'
-                    f'{items[0]["prijs"] if k == bron or items[0]["prijs"] != "Bieden" else "Jij kiest de prijs"}</span></div><button type="button" class="btn btn-outline">Hier verkocht</button></article>'
-                    for k in kanalen) if items else ""
+    winkel = p.get("verkoper") or p.get("naam") or "Jouw winkel"
+    vol = [{"fotos": [v["foto"]], "tekst": "", "staat": "", "levering": "", **v, "prijs": _prijs(v["cent"])} for v in p.get("voorbeelden") or []]
+    # Per artikel een kant-en-klaar <template>: de foto's laden pas als iemand dat artikel kiest.
+    platen = ["".join(va.advertentie(k, v, winkel, p.get("hoofdrubriek") or "") for k in kanalen) for v in vol]
+    markt = platen[0] if platen else ""
+    sjablonen = "".join(f'<template class="pp-plaat">{x}</template>' for x in platen)
+    standen = "".join(f'<button type="button" data-naar="{i}">{icoon(k)}<span>Online</span></button>' for i, k in enumerate(kanalen))
     chips = "".join(f"<li><b>{_getal(int(a))}</b> {e(r)}</li>" for r, a in p.get("rubrieken") or [])
     plan, prijs = plan_voor(n)
     uren = max(1, int(n * 3 * MINUTEN_PER_ADVERTENTIE / 60 + 0.5))
     voornaam, naam = e(p.get("voornaam") or ""), e(p.get("naam") or "je winkel")
     waarden = {
-        "NAAM": naam, "AANTAL": _getal(n), "KANAAL": namen[bron], "RIJEN": rijen, "KEUZES": keuzes, "MARKT": markt,
+        "NAAM": naam, "AANTAL": _getal(n), "KANAAL": namen[bron], "ANDERS": namen[kanalen[1]], "RIJEN": rijen, "KEUZES": keuzes, "MARKT": markt,
         "KOP": f"{voornaam}, zet {naam} op vier plekken tegelijk." if voornaam else f"Zet {naam} op vier plekken tegelijk.",
         "SLOT": f"{voornaam}, probeer het met je eigen aanbod" if voornaam else "Probeer het met je eigen aanbod",
         "CHIPS": f'<ul class="pp-chips" aria-label="Je grootste rubrieken">{chips}</ul>' if chips else "",
+        "SJABLONEN": sjablonen, "STANDEN": standen,
+        "VRAGENKOP": f"{voornaam}, dit wil je vast nog weten" if voornaam else "Dit wil je vast nog weten",
+        "VRAGEN": "".join(f"<details{' open' if i < 2 else ''}><summary>{e(v)}</summary><div>{e(a)}</div></details>" for i, (v, a) in
+                          enumerate(vv.vragen(p, bron, plan, prijs, _per_stuk(n, prijs)))),
         "PLAN": plan, "PRIJS": prijs, "PERSTUK": _per_stuk(n, prijs), "MINUTEN": str(MINUTEN_PER_ADVERTENTIE),
         "UREN": _getal(uren), "DAGEN": _dagen(uren),
-        # In een script-blok telt html.escape niet; zonder < kan een titel het blok niet sluiten.
-        "DATA": json.dumps({"aantal": n, "items": items}, ensure_ascii=False).replace("<", "\\u003c")}
+        "DATA": json.dumps({"aantal": n})}
     return re.sub(r"\[\[([A-Z]+)\]\]", lambda m: waarden[m.group(1)], sjabloon)
 
 
