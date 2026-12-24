@@ -7,6 +7,11 @@ Daniel over de zes video's van week 53: "opzich prima, maar humor nog steeds nie
 verschilden, de grap niet. Alle zes: een gewoon iemand of ding heeft pech, de ander is onredelijk, het wordt steeds groter, en het slot is zuur of herhaalt zin 1.
 "Doe je ook tien?" is in twee van de zes het slot. De hoofdfiguur doet zelf bijna nooit iets doms: hij is slachtoffer, en slachtoffers zijn minder grappig dan daders.
 
+**Wat Daniel afwees (24-12):** Goeie doos, Mijn vader dingt overal af, De trui van je schoonmoeder, De retourafdeling. **Wat hij eerder top vond (17-12):** de eend als kerstcadeau en ome Henk
+met zijn aanhanger. Onze lezing, nog niet door hem bevestigd: hij lacht om KLEIN en droog. Een gewone plek (schuur, keukentafel, pakketpunt), iemand die betrapt wordt en slecht liegt, een
+gek precies voorwerp ("zijn eigen gebit van reserve"), en om de paar seconden een zin die zelf al grappig is. Niet: koningen, rampen, wereldvrede, steeds groter. Toets elk script hardop
+zonder beeld: is het dan niet grappig, dan redt de animatie het niet.
+
 **Regel 1: kies eerst de motor van de grap, dan pas vorm en decor.** Per week gebruikt elke video een andere motor. Schrijf hem in het script (`motor`).
 | Motor | Waarom je lacht | Al gebruikt |
 |---|---|---|
