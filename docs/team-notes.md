@@ -21985,3 +21985,6 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - "Ik wil in 1/2 dagen per week 3-5 long form high quality videos schedulen": taak `omnivaleur-youtube-lang` draait nu ma en vr, 2 video's per run. Plaatsing di, do, za en zo 18:00.
 - "Kijken naar concurrenten, blijven testen, niet vast blijven haken in één concept": `concurrenten.py` meet 51 kanalen, ideeën met bron staan in `logboek.json`, ongeveer de helft van de video's is een proef. Eén goede uitslag wordt herhaald, twee is een regel.
 - Akkoord voor de eerste routinevideo (KiwKmzV9ri4). De eerste 6 blijven op akkoord wachten.
+
+## 24-12-2026: klantronde (Claude, geplande taak, Daniels hoofdaccount)
+- Eén vraag van een lead beantwoord (sjsaudio: kan Omnivaleur van Marktplaats importeren en elders plaatsen: ja, via Import, zakelijk account via de Admarkt-schakelaar). Zeven nee-antwoorden, geen reactie nodig. Onboardingmail aan een nieuw account zonder extensie. WhatsApp niet gelezen: toegang kan in een geplande run niet worden goedgekeurd. Klantfouten: kenmerkencontrole schoon (192 plaatsingen, 6 klanten), 3 open foutsoorten zijn klant-eigen (extensie sinds 01-12 niet gezien, advertentie niet in overzicht).
