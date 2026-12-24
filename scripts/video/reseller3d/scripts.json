@@ -978,7 +978,8 @@
   "hypothese": "Rustiger tempo: hogere kijktijd dan de blokvideo's?",
   "taal": "nl",
   "stem": "Achird",
-  "product": "geen"
+  "product": "geen",
+  "motor": "onredelijke-ander"
  },
  "nl-bank": {
   "pain": "afhalen",
@@ -1010,7 +1011,8 @@
   "hypothese": "Werkt wachten beter dan afdingen?",
   "taal": "nl",
   "stem": "Achird",
-  "product": "geen"
+  "product": "geen",
+  "motor": "onredelijke-ander"
  },
  "nl-mok": {
   "pain": "verzenden",
@@ -1042,7 +1044,8 @@
   "hypothese": "Escalatie met voorwerpen: meer kijktijd dan dialoog?",
   "taal": "nl",
   "stem": "Achird",
-  "product": "geen"
+  "product": "geen",
+  "motor": "onredelijke-ander"
  },
  "nl-natuur": {
   "taal": "nl",
@@ -1074,7 +1077,8 @@
   "promo": 1,
   "product": "subtiel",
   "music": "geen",
-  "hypothese": "Andere vorm (natuurdocumentaire), product alleen als gereedschap in beeld: evenveel kijktijd?"
+  "hypothese": "Andere vorm (natuurdocumentaire), product alleen als gereedschap in beeld: evenveel kijktijd?",
+  "motor": "verkeerd-genre"
  },
  "nl-trui": {
   "taal": "nl",
@@ -1106,7 +1110,8 @@
   "promo": 0,
   "product": "geen",
   "music": "geen",
-  "hypothese": "Een voorwerp als verteller, warm in plaats van boos: meer gedeeld?"
+  "hypothese": "Een voorwerp als verteller, warm in plaats van boos: meer gedeeld?",
+  "motor": "pech-van-een-ding"
  },
  "nl-mama": {
   "taal": "nl",
@@ -1136,6 +1141,7 @@
   "promo": 1,
   "product": "subtiel",
   "music": "geen",
-  "hypothese": "Weekdagen als opbouw en familie als onderwerp: meer gedeeld?"
+  "hypothese": "Weekdagen als opbouw en familie als onderwerp: meer gedeeld?",
+  "motor": "te-kalm"
  }
 }

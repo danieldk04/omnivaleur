@@ -2,6 +2,34 @@
 
 Basis voor elke video die we maken, in elke stijl. Gebaseerd op het letterlijk uitschrijven en ontleden van 11 reels van semigenius, agentcinder, canwebuildthis en buzzirat (transcripten en tempo in `docs/social-video-trends-onderzoek.md`). Daniels oordeel over onze reeks 2: "zwak, AI-achtig, het eindigt vreemd, geen logische verhaallijn."
 
+## 24-12-2026: waarom het steeds op hetzelfde neerkomt (gaat voor de rest van deze gids)
+Daniel over de zes video's van week 53: "opzich prima, maar humor nog steeds niet ideaal. Het komt de hele tijd wel een beetje op hetzelfde neer." Klopt. Vorm, stem en decor
+verschilden, de grap niet. Alle zes: een gewoon iemand of ding heeft pech, de ander is onredelijk, het wordt steeds groter, en het slot is zuur of herhaalt zin 1.
+"Doe je ook tien?" is in twee van de zes het slot. De hoofdfiguur doet zelf bijna nooit iets doms: hij is slachtoffer, en slachtoffers zijn minder grappig dan daders.
+
+**Regel 1: kies eerst de motor van de grap, dan pas vorm en decor.** Per week gebruikt elke video een andere motor. Schrijf hem in het script (`motor`).
+| Motor | Waarom je lacht | Al gebruikt |
+|---|---|---|
+| De ander is onredelijk en het escaleert | herkenning, ergernis | kast, bank, mok. Hoogstens 1 per twee weken |
+| Gek trekje wordt een talent | iemands gênante gewoonte redt de wereld | nog niet |
+| Leugen die je moet volhouden | je ziet hem dieper zakken | nog niet |
+| Verkeerd genre, bloedserieus | gewone dingen als misdaadfilm of natuurfilm | natuur |
+| Iemand reageert veel te kalm | het contrast tussen toon en ramp | mama |
+| Letterlijk opvatten | een zin wordt te precies uitgevoerd | nog niet |
+| De hoofdfiguur is zelf de schuldige, en ziet het niet | wij weten het eerder dan hij | nog niet |
+| Twee figuren die allebei gelijk denken te hebben | dialoog, tempo, onderbreken | nog niet |
+
+**Regel 2: de hoofdfiguur kiest zelf iets doms** en is er trots op. Niet: hem overkomt iets.
+**Regel 3: wissel het slot.** Niet twee weken achter elkaar een herhaling van zin 1. Ook goed: een klein, stil slot na iets groots; de hoofdfiguur wint om de verkeerde reden; een nieuw feit
+dat alles daarvoor verandert.
+**Regel 4: minstens een stap die niemand ziet aankomen.** Test: lees zin 1 tot 5 en raad zin 6. Klopt je gok, herschrijf zin 6.
+**Regel 5: eerst op papier.** Schrijf 10 ideeën van een zin, werk er 4 uit in `docs/social-video-grappen.md`, schrap wat je zelf niet aan een vriend zou sturen, bouw de rest. Een sterk
+script in een simpel decor wint van een zwak script in tien decors.
+
+**Wat we maten (24-12):** 40 video's van semigenius, waarvan 12 uitgeschreven. De meest doorgestuurde (3 tot 4,3% van de kijkers) openen met een lichamelijk of gênant trekje van iemand die je
+kent: kraakknieën, lachen als een zeehond, versnellen als iemand je inhaalt. Trekje van een persoon: mediaan 2,0% doorgestuurd (32 video's), situatie of ding: 1,7% (8 video's). Kans op toeval
+13%, zelf ingedeeld en een maker, dus een aanwijzing en geen bewijs. Wij testen het: elke week minstens een video die opent met een trekje, en vergelijk "gedeeld per weergave" per motor.
+
 ## Waarom onze eerste zes video's niet grappig waren
 - De beats volgden elkaar niet logisch op. Droger, rechtbank, raam, postkantoor, maan: elke stap was een nieuw willekeurig idee, geen gevolg van de vorige. Kijkers haken af op willekeur, niet op absurditeit.
 - Geen inzet. Niemand wilde iets en er stond niets op het spel.

@@ -12,6 +12,11 @@ Over de stijl van "Vaste prijs": "Ik ben hier wel fan van, maar zorg er wel voor
 4. **Verhaal:** herkenbaar in zin 1, elke stap volgt uit de vorige, het slot keert zin 1 om en krijgt twee seconden stilte. 22 tot 40 s. Zie `docs/social-video-humor-gids.md`.
 5. **Rustig spreektempo:** 2,8 tot 3,5 woorden per seconde (`stem.py` toont het). Daniel vond 4 "heel snel". Dus `TEMPO=1.0`, bij een gehaaste opname 0,90 tot 0,95, langste stilte 0,34 s.
 
+**De grap (verplicht, vóór alles)**: Daniel, 24-12: de humor is "nog steeds niet helemaal hoe het moet zijn" en "komt de hele tijd op hetzelfde neer". Volg "24-12-2026" bovenaan
+`docs/social-video-humor-gids.md`: elke video in een week een andere motor, de hoofdfiguur doet zelf iets doms, het slot wisselt, en alles eerst op papier in `docs/social-video-grappen.md`.
+Bouw eerst de ideeën die Daniel daar goedkeurde. Heeft hij niets gezegd, kies dan zelf en ga door. Zet `motor` in `scripts.json` en in de kolom `format` van het meetbestand (bijvoorbeeld
+`DOCU/verkeerd-genre`), en meet per motor hoe vaak een video gedeeld wordt per weergave.
+
 **Variatie (verplicht)**: elke video in een week verschilt van de vorige op minstens drie van deze vijf. Zet verschillende vormen na elkaar in de planning.
 | Vertelvorm | Hoofdfiguur | Wereld | Stem (Gemini) | Toon |
 |---|---|---|---|---|

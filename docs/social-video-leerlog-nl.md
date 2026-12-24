@@ -3,6 +3,10 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## 24-12-2026 (einde middag): Daniel over de zes video's
+"Opzich prima, maar humor nog steeds niet ideaal, het komt de hele tijd wel een beetje op hetzelfde neer." Ze mogen geplaatst worden. Oorzaak: vorm verschilde, de grap niet (slachtoffer,
+onredelijke ander, steeds groter, zuur slot). Humorgids en routine aangepast, vier ideeën met een andere motor in `docs/social-video-grappen.md`.
+
 ## 24-12-2026 (namiddag): zes verhalen ingepland, vier vormen, rustigere stem
 Daniel: stem "heel snel", stijl goed ("ik ben hier wel fan van"), wel variatie en af en toe heel subtiel Omnivaleur. De 15 oude video's (12 EN, 3 NL) zijn verwijderd uit Schedchie.
 NL 18:00: Vaste prijs (25-12), Ik ben een trui (26-12), De reseller in het wild (27-12), Ik ben er om acht uur (28-12), Mijn moeder heeft Marktplaats ontdekt (29-12), Wel goed inpakken (30-12).
