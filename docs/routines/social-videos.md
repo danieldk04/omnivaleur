@@ -1,12 +1,16 @@
 # Social video's maken en bijsturen (wekelijks, dinsdag)
 
-## STOP: geen poppetjes met AI-stem meer (Daniel, 24-12-2026; gaat voor alles hieronder, EN en NL)
-Daniel over de zeven video's van 24-12 (blok, stickfiguren, chat, tekst): "dit zijn allemaal videos die erkend worden als AI slop". Maak en plan geen nieuwe
-tekenfilms of AI-vertellers, ook niet in een andere stijl of met een andere stem. Wel:
-1. **Echt materiaal van Daniel** (handen, spullen, kasten, dozen, app op de telefoon), hard gesneden, kleine tekst, muziek, geen stem: `scripts/video/echt/montage.py`.
-   Zijn gezicht niet in beeld, adreslabels onleesbaar, alleen feiten die kloppen. Is er geen nieuw materiaal, maak dan minder video's en vraag om opnames.
-2. **Stille productanimatie met het echte scherm** (vorm van NetSold), alleen als die er echt verzorgd uitziet.
-Bewijs en cijfers: `docs/social-video-trends-onderzoek.md`, 24-12 (later). Nooit een verzonnen verhaal "gebaseerd op een waar verhaal" noemen.
+## Werkwijze sinds 24-12-2026 (gaat voor alles hieronder, EN en NL)
+Daniel, 24-12: de blok-, stick-, chat- en tekstvideo's van die dag zijn "AI slop". Zijn eigen opnames (Revaleur, magazijn) ook niet gebruiken. AI en animatie
+mogen wel, getekend en realistisch, "die andere brands gebruiken om viral te gaan". Dus:
+1. **Liever een goede video dan zeven matige.** Minder per week mag. Niet meer maken met `poly3d`, `stick2d` of de kamer uit `reseller3d`.
+2. **Alles wat gezegd wordt is te zien**, op het moment dat het gezegd wordt. Een fohn die nooit in beeld komt was de kern van het probleem.
+3. **Elke wending een andere plek**, elke 1 tot 1,5 s een nieuw shot. Handen pakken dingen echt vast. Geen twee shots met dezelfde houding.
+4. **Verhaal:** herkenbare ergernis in zin 1, elke stap volgt uit de vorige, het slot keert zin 1 om. 25 tot 35 s, stiltes eruit. Humorgids: `docs/social-video-humor-gids.md`.
+5. **Voorbeeld en basis:** `scripts/video/kast/` ("Vaste prijs"): `kit.ts` (figuur met armen en benen die reiken), `wereld.ts` (plekken en shots op woordtijden),
+   `proef.sh` (kleine versie met contactbladen, 15 s), `maak.sh` (eindversie, 30 s). Nieuw verhaal = nieuwe map met eigen plekken. Eigen figuren en grappen, nooit die van een ander.
+6. **Leg de contactbladen naast een topvideo** van semigenius (doorsnee 647.300 weergaven) voor je iets laat zien. Daniel ziet elke nieuwe stijl eerst, dan pas inplannen.
+Bewijs en cijfers: `docs/social-video-trends-onderzoek.md`, 24-12. Nooit een verzonnen verhaal "gebaseerd op een waar verhaal" noemen.
 
 ## Werkwijze sinds 13-12-2026 (gaat voor alles hieronder; geldt voor EN en NL)
 

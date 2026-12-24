@@ -138,20 +138,20 @@
     }
   },
   {
-    "id": "social-echt-of-animatie",
+    "id": "social-uitgewerkte-animatie",
     "soort": "Social",
-    "titel": "Echt gefilmd of getekend",
+    "titel": "Simpele of uitgewerkte animatie",
     "status": "gepland",
-    "start": "zodra de eerste echte video's staan",
-    "vraag": "Houden echte opnames kijkers langer vast dan getekende poppetjes met een verteller?",
-    "waarom": "Bij andere apps en verkopers doen echte opnames het veel beter dan tekenfilms. Dat willen we op ons eigen kanaal zien.",
+    "start": "zodra de eerste uitgewerkte video staat",
+    "vraag": "Kijken mensen langer als elk woord te zien is en elke wending een nieuwe plek heeft?",
+    "waarom": "Zo werken de animaties die bij andere makers honderdduizenden keren bekeken worden. Onze oude video's bleven in een kamer.",
     "a": {
-      "naam": "A: poppetjes",
-      "wat": "Getekend verhaal met computerstem, tot en met december."
+      "naam": "A: simpel",
+      "wat": "Eén kamer, pratende poppetjes, 35 tot 73 seconden."
     },
     "b": {
-      "naam": "B: echt",
-      "wat": "Eigen opnames van spullen, magazijn en app, zonder stem."
+      "naam": "B: uitgewerkt",
+      "wat": "Twaalf plekken in 30 seconden, alles wat gezegd wordt is te zien."
     }
   }
 ]

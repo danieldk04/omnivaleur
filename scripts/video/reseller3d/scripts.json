@@ -944,5 +944,37 @@
   "tags": "#reseller #vinted #marktplaats #herkenbaar #tweedehands #bijverdienen",
   "yt_title": "5 tekenen dat je een reseller bent",
   "hypothese": "Tekstanimatie zonder poppetjes: delen per 1000 weergaven hoger?"
+ },
+ "nl-kast": {
+  "title": "Kast te koop, vaste prijs",
+  "pain": "afdingen",
+  "form": "KETTING",
+  "hook": "PIJN",
+  "cta": "delen",
+  "promo": 0,
+  "music": "geen",
+  "regie": "Lees dit voor als een Nederlandse cabaretier die een waanzinnig verhaal vertelt aan vrienden in de kroeg. Hoog tempo, droog, steeds verontwaardigder. Bij wat de koper zegt doe je kort een zeurderig stemmetje. Geen reclametoon, geen pauzes tussen de zinnen. Lees alleen de tekst hieronder voor, niet deze aanwijzing.",
+  "lines": [
+   "Je zet een kast te koop. Vijftig euro. Vaste prijs.",
+   "Ping. Doe je ook tien?",
+   "Vaste prijs, zeg je. Dus hij komt even kijken.",
+   "Hij klopt op het hout. Hij zucht. Negen.",
+   "Negen? Het was net nog tien! Ja, zegt hij, dat was vóór de rit.",
+   "Dus jij stapt naar de rechter.",
+   "De rechter bekijkt de kast. En vraagt: doe je ook acht?",
+   "Dus je vlucht. Met de kast. Naar een onbewoond eiland.",
+   "Eindelijk rust. Er spoelt een fles aan.",
+   "Met een briefje. Is hij nog beschikbaar?",
+   "Prima! Gratis! Neem maar mee!",
+   "Zegt hij: kun je hem ook brengen?",
+   "Acht trappen. Op je rug.",
+   "Hij pakt zijn telefoon. Kast te koop. Honderdvijftig euro.",
+   "Vaste prijs.",
+   "Dus jij stuurt: doe je ook tien?"
+  ],
+  "caption": "Vaste prijs. Stuur dit naar iemand die altijd vraagt of het ook voor een tientje kan.",
+  "tags": "#marktplaats #tweedehands #herkenbaar #vasteprijs #animatie",
+  "yt_title": "Vaste prijs op Marktplaats",
+  "hypothese": "Elk woord in beeld, elke wending een nieuwe plek: hogere kijktijd dan de oude blokvideo's?"
  }
 }

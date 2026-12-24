@@ -22016,3 +22016,4 @@ Daniel: "ik wil er voor altijd vanuit kunnen gaan dat dit scherm alles dekt en b
 Nieuw: grafiek vanaf de eerste week, wat er aankomt (prijsstappen, opzeggingen, incasso's onderweg, terugboekingen), echt overgehouden per maand, waarom klanten gingen, en twaalf eerdere wijzigingen op de tijdlijn.
 Zelfcontrole: betalingen en saldo tegen Stripe, betalende klanten tegen de eigen database, oude weken tegen de vorige berekening, en of alle meters doorlopen. Een SEPA-factuur die openstaat op een actief abonnement is meestal een incasso die nog loopt, geen wanbetaling.
 Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor de meting, kosten van voor oktober) is niet terug te halen.
+- 24-12-2026 (correctie): de regel hierboven klopt niet helemaal. Animatie en AI mogen wel, op het niveau van makers die viraal gaan; Daniels eigen opnames juist niet. Zie `docs/routines/social-videos.md`.

@@ -16,8 +16,11 @@ van ResellerMethods, maar dat getal hoorde bij Stickfall; ResellerMethods stond 
 | SaleLinx (concurrent, tekenfilm met verteller) | 618 | 3.964 | precies onze stijl van de laatste weken |
 | Vendoo / List Perfectly / Nifty | 402 / 162 / 77 | | reclame en tips |
 Niet meegeteld: Marktplaats (0,1 tot 0,5% likes bij de toppers, lijkt betaald bereik).
-**Conclusie:** echt spul, echte handen en het echte scherm, bijna altijd zonder verteller. Tekenfilm met verteller haalt in deze niche weinig. Dit is samenhang, geen
+**Conclusie:** bij apps in deze niche winnen echt spul en het echte scherm. Tekenfilm haalt hier weinig, maar buiten de niche juist heel veel als hij goed gemaakt is (zie onder). Dit is samenhang, geen
 bewijs: accounts verschillen ook in volgers, land en merkkleding. Enquetes (Animoto, Sprout, Fractl) wijzen dezelfde kant op, maar zijn van leveranciers.
+**Animatie die wel werkt:** semigenius (40 video's): doorsnee 647.300, beste 2,8 mln, 7 tot 21% likes; stickfallstories 101.050, beste 5,5 mln. Naast elkaar gelegd met onze
+blokvideo's: zij tonen elk woord en wisselen ongeveer elke seconde van plek (schaar, winkel, Japan, tank, bom, aliens in 30 s); wij hielden 45 s een kamer en een houding aan
+en lieten de voorwerpen uit het verhaal niet zien. Dit zijn makers, geen merken; van merken met animatie vonden we alleen NetSold met goede eigen cijfers.
 **@omnivaleur op TikTok:** tot en met 28-07-2026 10:03 haalden video's meestal 230 tot 735 weergaven, vanaf 28-07 16:03 0 tot 3, ongeveer 60 video's lang. Dat is een
 beperking op het account, geen inhoudsprobleem; de oorzaak staat niet vast (accountstatus in de TikTok-app nakijken). TikTok-tests op dit account zeggen dus niets.
 

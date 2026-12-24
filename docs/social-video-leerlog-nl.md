@@ -3,9 +3,9 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
-## 24-12-2026 (later): zeven animaties afgekeurd als AI-slop, twee video's van echt materiaal gemaakt
-De drie blokvideo's en vier andere vormen (regels, dilemma, chat, tekst) met Gemini-stem zijn door Daniel afgekeurd en niet ingepland. Nieuw, ook nog niet ingepland:
-`hoodies` (10,5 s) en `magazijn` (14,2 s) uit Daniels eigen opnames, zonder stem (`scripts/video/echt/montage.py`). Wacht op zijn oordeel.
+## 24-12-2026 (later): zeven animaties afgekeurd, eigen opnames ook niet, nieuwe basis gebouwd
+Daniel keurde de blok-, stick-, chat- en tekstvideo's af (AI-slop) en wil ook geen video's van zijn eigen opnames. Wel animatie op het niveau van makers die viraal gaan.
+Nieuw: "Vaste prijs" (29,7 s, 27 shots, 12 plekken, stem Gemini Achird, `scripts/video/kast/`). Nog niet ingepland, wacht op zijn oordeel. Niets hiervan is beluisterd.
 
 ## 24-12-2026: run afgebroken, ElevenLabs-tegoed op (55 credits, nodig ongeveer 6.000)
 Geen video's gemaakt voor 27-12 t/m 02-01. De NL-posts staan alleen tot en met 26-12 ingepland, dus vanaf 27-12 is het kanaal leeg tot dit is opgelost.
