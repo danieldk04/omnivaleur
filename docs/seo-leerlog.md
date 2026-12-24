@@ -139,3 +139,25 @@ Gemeten: Google in NL, BE en VK (22 zoekopdrachten, niet ingelogd op locatie), G
 - Titels van de gidsen niet wijzigen voor 17-02-2027. Eerste oordeel 28 dagen na opname door Google; vergelijk met de kolom "Wij" hierboven.
 - Google-indexering nog aan te vragen, VOOR de lijst hierboven: /nl/gidsen/beste-crosslisting-apps, /guides/best-cross-listing-apps, /nl/gidsen/wat-is-crosslisten, /guides/what-is-cross-listing, /nl/gidsen/marktplaats-alternatieven, /nl/gidsen/vinted-pro-zakelijk-verkopen, /nl/gidsen/vinted-alternatieven, /guides/vinted-alternatives, /guides/vinted-pro, /about.
 - 23-12 11:00: live en nagemeten (commit 13a692f5, 355 adressen in de sitemap, alle interne links goed). Bing: 14 adressen ingestuurd. Google: quotum van die dag op, niets van deze lijst aangevraagd. Eenmalige taken op Daniels Mac op 24-12 en 26-12 (11:15) werken de lijst af en zetten hier per adres de uitkomst bij.
+
+### Indexering bij Google, uitkomst 24-12-2026 (URL-inspectie, beide lijsten hierboven helemaal nagelopen)
+Zes aangevraagd, geen quotummelding gezien. De rest stond al in Google en is overgeslagen.
+
+| Adres | Stand op 24-12 | Uitkomst 24-12 |
+|---|---|---|
+| /nl/gidsen/beste-crosslisting-apps | gevonden, niet geïndexeerd | aangevraagd |
+| /nl/gidsen/wat-is-crosslisten | gevonden, niet geïndexeerd | aangevraagd |
+| /nl/functies/automatisch-herplaatsen | gecrawld 24-12, niet geïndexeerd | aangevraagd |
+| /nl/functies/webshop-koppelen | gecrawld 23-12, niet geïndexeerd | aangevraagd |
+| /nl/functies/berichten-en-biedingen | gecrawld 23-12, niet geïndexeerd | aangevraagd |
+| /nl/functies/winst-en-omzet | gecrawld 24-12, niet geïndexeerd | aangevraagd |
+| /guides/best-cross-listing-apps, /guides/what-is-cross-listing, /guides/vinted-alternatives, /guides/vinted-pro | geïndexeerd | overgeslagen |
+| /nl/gidsen/marktplaats-alternatieven, /nl/gidsen/vinted-pro-zakelijk-verkopen, /nl/gidsen/vinted-alternatieven, /about | geïndexeerd | overgeslagen |
+| /nl/marketplaces | geïndexeerd, maar laatste crawl 14-12 (dus van voor de wijziging van 23-12) | overgeslagen |
+| /nl/functies, en /nl/functies/: advertenties-importeren, automatisch-vertalen, juiste-rubriek, vinted-plaatsklaar, automatisch-verwijderen-na-verkoop, voorraadbeheer, bulk-bewerken, prijs-per-marktplaats, prijs-verlagen-oude-voorraad | geïndexeerd | overgeslagen |
+| /nl/marketplaces/: vinted, 2dehands, ebay, shopify, woocommerce, facebook-marketplace | geïndexeerd | overgeslagen |
+| /features/: import-listings, listing-translation, category-matching, vinted-ready-to-post, auto-delist-when-sold, auto-relist, inventory-management, webshop-sync, bulk-editing, messages-and-bids, price-per-marketplace, profit-tracking, stale-stock-price-drops | geïndexeerd | overgeslagen |
+| /marketplaces/: marktplaats, 2dehands, ebay, shopify, woocommerce, facebook-marketplace | geïndexeerd | overgeslagen |
+
+- De zes van 23-12 (/features, /features/cross-listing, /nl/functies/crosslisten, /marketplaces, /marketplaces/vinted, /nl/marketplaces/marktplaats) zijn niet opnieuw bekeken: die waren al aangevraagd.
+- Voor de ronde van 26-12: vraag /nl/over-ons aan (stond op geen lijst, "URL is onbekend bij Google") en /nl/marketplaces opnieuw (Google kent de nieuwe titel nog niet). Kijk daarna of de zes aangevraagde adressen erin staan; niet nog eens aanvragen, dat verandert de wachtrij niet.
