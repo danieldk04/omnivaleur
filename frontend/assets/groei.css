@@ -183,3 +183,4 @@ mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: in
 
 /* maandtabel met zes kolommen: op een telefoon kleiner, zodat niets buiten beeld valt */
 @media (max-width: 520px) { .geld { font-size: 12.5px; } .geld th { font-size: 10.5px; } .geld td, .geld th { padding-right: 3px; } .geld .muted { display: none; } }
+.tussen { margin: 16px 0 4px; font-size: 13px; }

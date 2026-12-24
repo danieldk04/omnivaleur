@@ -90,7 +90,7 @@ def _controle(**x):
                  facturen=[{"amount_paid": 2419}], open_facturen=[], boekingen=[{"type": "payment", "amount": 2419, "net": 2350}], saldo=2350,
                  abo_rijen=[{"status": "active", "stripe_customer_id": "k", "stripe_subscription_id": "s"}], aantal_accounts=3, eigen=1,
                  inst={"kosten_peildatum": "2026-12-01"}, bezoek={"2026-12-23": 4}, social={"bijgewerkt": "2026-12-24T08:00:00Z"},
-                 jobs=[{"done_at": "2026-12-24T09:00:00+00:00"}], nu=nu)
+                 jobs=[{"done_at": "2026-12-24T09:00:00+00:00"}], extensie=set(), nu=nu)
     return {c["naam"]: c["ok"] for c in bc.controles(**{**basis, **x})}
 
 
@@ -114,3 +114,10 @@ def test_mail_pas_na_zes_uur_en_maar_een_keer():
     st, m = bc.te_melden(st, fout, nu + timedelta(hours=9))
     assert not m
     assert bc.te_melden(st, [{"naam": "Saldo", "ok": True, "uitleg": ""}], nu)[0] == {}
+
+
+def test_controle_wie_plaatste_heeft_de_extensie():
+    werk = [{"done_at": "2026-12-24T09:00:00+00:00", "user_id": "a", "action": "create", "platform": "vinted"}]
+    assert _controle(jobs=werk, extensie={"a"})["Extensiemeting"] is True
+    assert _controle(jobs=werk, extensie=set())["Extensiemeting"] is False
+    assert _controle(jobs=werk, extensie=None)["Extensiemeting"] is None

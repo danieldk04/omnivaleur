@@ -120,6 +120,26 @@ def trechter(gebruikers: list[dict], artikelen7: Counter, eerste: dict | None, k
     return stappen
 
 
+def strandt(gebruikers: list[dict], artikelen7: Counter, extensie: set | None, apparaat_oud: dict | None,
+            van: float, tot: float) -> dict | None:
+    """Waar aanmeldingen blijven steken voor ze 30 artikelen hebben, en of ze zich op een
+    telefoon aanmeldden: daar kan de extensie niet op (24-12-2026). De vier stappen tellen
+    samen op tot het aantal aanmeldingen."""
+    if extensie is None:
+        return None
+    uit = {"geen_extensie": 0, "niets": 0, "klein": 0, "groot": 0,
+           "apparaat": {a: {"n": 0, "extensie": 0} for a in ("telefoon", "computer", "onbekend")}}
+    for u in gebruikers:
+        if not (u.get("aangemeld") and van <= u["aangemeld"] < tot):
+            continue
+        n, heeft = artikelen7.get(u["id"], 0), u["id"] in extensie
+        uit["groot" if n >= GEACTIVEERD_ARTIKELEN else "klein" if n else "niets" if heeft else "geen_extensie"] += 1
+        a = uit["apparaat"].get(u.get("apparaat") or (apparaat_oud or {}).get(u["id"])) or uit["apparaat"]["onbekend"]
+        a["n"] += 1
+        a["extensie"] += heeft
+    return uit
+
+
 def nieuwe_klanten(gebruikers: list[dict], items: list[dict], jobs: list[dict], eerste: dict | None,
                    klant_van_user: dict, door_mail: set, verwijzingen: dict, nu: float,
                    dagen: int = 14) -> list[dict]:
@@ -255,7 +275,8 @@ def bezoek_per_week(bezoek: dict[float, int] | None, maandagen: list[date]) -> l
 
 
 def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, verwijzingen,
-         door_mail, tabel, bezoek_per_dag, mrr_standen=None, act_oud=None, geld=None) -> dict:
+         door_mail, tabel, bezoek_per_dag, mrr_standen=None, act_oud=None, geld=None,
+         extensie=None, apparaat_oud=None) -> dict:
     """Alles wat het groeischerm nodig heeft. Onbekende bronnen blijven None, nooit 0."""
     inst = lees("groei_instellingen.json", {})
     nu = datetime.now(timezone.utc).timestamp()
@@ -315,6 +336,8 @@ def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, ve
             "eerder": trechter(gebruikers, artikelen7, eerste, klant_van_user, subs, bezoek,
                                nu_8 - 56 * 86400, nu_8, nu),
         },
+        "strandt": {"nu": strandt(gebruikers, artikelen7, extensie, apparaat_oud, nu_8, nu),
+                    "eerder": strandt(gebruikers, artikelen7, extensie, apparaat_oud, nu_8 - 56 * 86400, nu_8)},
         "klanten": nieuwe_klanten(gebruikers, items, jobs or [], eerste, klant_van_user,
                                   door_mail, verwijzingen, nu),
         "plannen": per_plan(subs),

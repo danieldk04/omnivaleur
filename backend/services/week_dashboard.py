@@ -418,7 +418,8 @@ def _gebruikers() -> list[dict]:
             meta = getattr(u, "user_metadata", None) or {}
             uit.append({"id": u.id, "email": u.email, "aangemeld": ts_van(str(u.created_at)),
                         "bevestigd": bool(getattr(u, "email_confirmed_at", None)),
-                        "bron": meta.get("signup_bron"), "herkomst": meta.get("herkomst")})
+                        "bron": meta.get("signup_bron"), "herkomst": meta.get("herkomst"),
+                        "apparaat": meta.get("apparaat")})
         if len(lijst) < 1000:
             break
         pagina += 1
@@ -1499,6 +1500,10 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
     klant_van_user: dict[str, str] = {}
     verwijzingen: dict[str, dict] = {}
     codes: dict[str, dict] = {}
+    extensie: set[str] | None = None
+
+    def _extensie():
+        return {r["user_id"] for r in _pagineer(lambda: _db().table("extension_heartbeat").select("user_id").order("user_id"))}
 
     def _koppelingen():
         for r in _pagineer(lambda: _db().table("subscriptions").select("user_id,stripe_customer_id").order("user_id")):
@@ -1509,6 +1514,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
         for r in _db().table("referral_codes").select("code,creator_name,platform,kind").execute().data or []:
             codes[r["code"]] = r
     bron("Koppelingen en creatorcodes", _koppelingen)
+    extensie = bron("Extensie van klanten", _extensie)
 
     # -- Supabase: jobs en listings (zwaarste stuk) -------------------------
     jobs, creates, verkocht = zonder_eigen(f_jobs.result()), zonder_eigen(f_creates.result()), f_verkocht.result()
@@ -1667,7 +1673,8 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
             klant_van_user=klant_van_user, verwijzingen=verwijzingen,
             door_mail=set(mailonderzoek["door_mail"]) if mailonderzoek else set(),
             tabel=tabel_voor_groei, bezoek_per_dag=bezoek, mrr_standen=_leadgen("mrr_standen"),
-            act_oud=_leadgen("groei_activiteit"), geld=geld)
+            act_oud=_leadgen("groei_activiteit"), geld=geld, extensie=extensie,
+            apparaat_oud=_leadgen("aanmeld_apparaat"))
         groei["kanalen"] = kn
         groei["verkeer"] = ga
         groei["bronnen_stuk"] = sorted(k for k, v in bronnen.items() if not v.get("ok"))
@@ -1675,7 +1682,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
             groei=groei, vorige=_leadgen("groei_cache"), subs=subs, facturen=f_fact.result() if f_fact else None,
             open_facturen=g.get("open"), boekingen=g.get("boekingen"), saldo=f_saldo.result() if f_saldo else None,
             abo_rijen=abo_rijen, aantal_accounts=alle_accounts, eigen=len(eigen), inst=inst, bezoek=bezoek,
-            social=_leadgen("social_log"), jobs=jobs, nu=nu_ts)
+            social=_leadgen("social_log"), jobs=jobs, nu=nu_ts, extensie=extensie)
     except Exception as e:  # noqa: BLE001
         logger.warning("Groeischerm mislukt: %s", e)
         bronnen["Groeischerm"] = {"ok": False, "reden": f"{type(e).__name__}: {str(e)[:120]}"}

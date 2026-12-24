@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 
 OPSLAG = "beheer_controle"
 WACHT = timedelta(hours=6)      # een hapering van een bron is geen fout; pas daarna mailen
+EXTENSIE_SINDS = "2026-07-26"   # daarvoor legden we niet vast of de extensie draaide
 VERS = timedelta(hours=30)      # de server rekent minstens eens per dag
 
 
@@ -28,7 +29,8 @@ def _eur(cent: float) -> str:
 
 
 def controles(*, groei: dict, vorige: dict | None, subs, facturen, open_facturen, boekingen, saldo,
-              abo_rijen, aantal_accounts: int, eigen: int, inst: dict, bezoek, social, jobs, nu: float) -> list[dict]:
+              abo_rijen, aantal_accounts: int, eigen: int, inst: dict, bezoek, social, jobs, nu: float,
+              extensie: set | None = None) -> list[dict]:
     """ok=True klopt, False klopt niet, None kon niet gecontroleerd worden."""
     uit = []
     r = groei["reeksen"]
@@ -69,6 +71,15 @@ def controles(*, groei: dict, vorige: dict | None, subs, facturen, open_facturen
     geteld = sum(x or 0 for x in r["aanmeldingen"])
     uit.append(_uit("Aanmeldingen", geteld + eigen == aantal_accounts,
                     f"{geteld} in de grafiek plus {eigen} eigen accounts, {aantal_accounts} accounts in totaal."))
+
+    # 3b. De extensiemeting tegen het werk zelf: wie iets op een marktplaats plaatste, had de extensie.
+    if extensie is None or jobs is None:
+        uit.append(_uit("Extensiemeting", None, "Extensie of klussen niet te lezen."))
+    else:
+        werkers = {j["user_id"] for j in jobs if j.get("action") == "create" and j.get("platform") in ("marktplaats", "2dehands", "vinted")
+                   and str(j.get("done_at")) >= EXTENSIE_SINDS}
+        mist = len(werkers - extensie)
+        uit.append(_uit("Extensiemeting", not mist, f"{len(werkers)} klanten plaatsten iets, bij {mist} ontbreekt de extensie."))
 
     # 4. De geschiedenis mag niet ongemerkt veranderen.
     if vorige and vorige.get("rekenwijze") == groei.get("rekenwijze"):

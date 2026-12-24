@@ -32,6 +32,9 @@ class AuthRequest(BaseModel):
     # Antwoord op "Waar hoorde je van ons?" (optioneel). Alleen waarden uit
     # BRON_ANTWOORDEN worden bewaard, zodat de lijst schoon blijft.
     bron: str | None = None
+    # Telefoon of computer (24-12-2026): wie zich op een telefoon aanmeldt kan daar de
+    # extensie niet installeren, en 14 van de 20 kwamen nooit op een computer aan.
+    apparaat: str | None = None
 
 
 BRON_ANTWOORDEN = {
@@ -75,6 +78,8 @@ async def register(body: AuthRequest, request: Request = None):
     db = get_db()
     code = _code_voor_aanmelding(body)
     meta = {"signup_bron": body.bron} if body.bron in BRON_ANTWOORDEN else {}
+    if body.apparaat in ("telefoon", "computer"):
+        meta["apparaat"] = body.apparaat
     gemeten = herkomst.uit_cookie(request.cookies.get(herkomst.COOKIE)) if request is not None else None
     if gemeten:
         meta["herkomst"] = gemeten

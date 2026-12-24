@@ -22017,3 +22017,11 @@ Nieuw: grafiek vanaf de eerste week, wat er aankomt (prijsstappen, opzeggingen, 
 Zelfcontrole: betalingen en saldo tegen Stripe, betalende klanten tegen de eigen database, oude weken tegen de vorige berekening, en of alle meters doorlopen. Een SEPA-factuur die openstaat op een actief abonnement is meestal een incasso die nog loopt, geen wanbetaling.
 Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor de meting, kosten van voor oktober) is niet terug te halen.
 - 24-12-2026 (correctie): de regel hierboven klopt niet helemaal. Animatie en AI mogen wel, op het niveau van makers die viraal gaan; Daniels eigen opnames juist niet. Zie `docs/routines/social-videos.md`.
+
+## 24-12-2026: waarom minder nieuwe klanten 30 artikelen halen (Claude, vraag Daniel)
+- Gemeten per account, aanmeldingen laatste 8 weken tegen de 8 weken ervoor: 30+ artikelen 5 van 31 tegen 15 van 36. Extensie bij bevestigde accounts 16 van 28 tegen 23 van 33 (verschil kan toeval zijn).
+- Oorzaak 1, kleinere verkopers: wie begint, leest nog steeds alles in, maar 8 van de 13 met voorraad hebben gewoon minder dan 30 advertenties staan (ervoor 3 van 18). Het inlezen lekt niet. Niemand met minder dan 30 artikelen betaalt nu.
+- Oorzaak 2, telefoon (geldt al langer, niet de reden van de daling): uur van aanmelden uit GA4 gekoppeld aan de accounts, sinds 03-09. Computer: 30 van 39 kregen de extensie. Telefoon: 6 van 20 (Fisher p = 0,0007), laatste 8 weken 2 van 11. De aanmeldpagina noemde nergens een computer. De automatische mail na een uur (sinds 16-11) redt de meesten niet: 2 van 8 kregen de extensie.
+- Gebouwd: melding op de aanmeldpagina op een telefoon (vooraf en na het aanmelden), `apparaat` in de gebruikersgegevens, privacytekst aangevuld, blok "Waar ze blijven steken" in de trechter op /beheer met controle "Extensiemeting". Oude aanmelders: `leadgen_opslag/aanmeld_apparaat` (59 id's, afgeleid uit GA4).
+- Nameten rond 21-01-2027: aandeel telefoonaanmelders met extensie (was 6 van 20), en of er niet minder aanmeldingen op de telefoon komen.
+- Besluit Daniel: de facturen van voor 03-10-2026 zonder btw waren een test. Niets mee doen, niet meer als actiepunt noemen.

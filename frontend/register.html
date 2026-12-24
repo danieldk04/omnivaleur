@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/i18n.js?v=603036c8cd"></script>
+<script src="/i18n.js?v=ddbc414b1f"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create account — Omnivaleur</title>
 <meta name="description" content="Start your 7-day free trial of Omnivaleur. No credit card required. Publish to Marktplaats, 2dehands, Vinted, eBay, Shopify and WooCommerce at once.">
@@ -53,8 +53,16 @@
     <div>You start with a 14-day free trial. Your first month is 50% off (on Pro, &euro;10.00 instead of &euro;19.99 excl. VAT). It is applied automatically when you upgrade, no code to type.</div>
   </div>
 
+  <!-- Alleen op een telefoon of tablet (24-12-2026): 14 van de 20 mensen die zich daar
+       aanmeldden kwamen nooit op een computer aan, en niets op deze pagina zei dat dat moest. -->
+  <div id="op-telefoon" class="note-ok" style="display:none">
+    <b>You need a computer with Chrome for the setup</b>
+    <div>Create your account here on your phone. After that you continue on your computer, where Omnivaleur places your adverts. It takes a few minutes.</div>
+  </div>
+
   <div id="error" class="error"></div>
   <div id="success" class="success">Account created!<br>Check your email to confirm your account.
+    <p id="verder-op-computer" style="display:none;margin:10px 0 0"><b>Next step: open that email on your computer, in Chrome.</b></p>
     <p style="margin:10px 0 0;font-size:13px">Can't find it? Look in your spam or junk folder, and in other tabs such as Promotions, Updates or Social. It can take a few minutes.</p>
     <p style="margin:10px 0 0;font-size:13px"><a href="#" id="resend-link" style="text-decoration:underline">Send the email again</a> <span id="resend-note"></span></p>
   </div>
@@ -135,6 +143,12 @@ async function leesAntwoord(res) {
   }
 }
 
+// Aanraakscherm zonder muis: daar bestaat de Chrome-extensie niet.
+function opTelefoon() {
+  try { return matchMedia('(hover: none) and (pointer: coarse)').matches; } catch (e) { return false; }
+}
+if (opTelefoon()) ['op-telefoon', 'verder-op-computer'].forEach(function (id) { document.getElementById(id).style.display = 'block'; });
+
 async function doRegister(e) {
   e.preventDefault();
   const email = document.getElementById('email').value.trim();
@@ -170,7 +184,8 @@ async function doRegister(e) {
         ref: (window.omnivaleurRef && window.omnivaleurRef()) || null,
         // Zelf ingetikte partnercode; de server negeert hem als er een ref is.
         partnercode: document.getElementById('partnercode').value.trim() || null,
-        bron: document.getElementById('bron').value || null
+        bron: document.getElementById('bron').value || null,
+        apparaat: opTelefoon() ? 'telefoon' : 'computer'
       })
     });
     const data = await leesAntwoord(res);
@@ -192,6 +207,7 @@ async function doRegister(e) {
       }
     } catch (e) { /* tracking mag nooit de registratie blokkeren */ }
     document.getElementById('form').style.display = 'none';
+    document.getElementById('op-telefoon').style.display = 'none';
     document.getElementById('success').style.display = 'block';
     // Wie de mail niet vindt (spam, andere tab) kan hem hier opnieuw laten sturen.
     var rl = document.getElementById('resend-link');

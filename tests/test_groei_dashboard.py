@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -151,3 +152,26 @@ def test_mrr_opbouw():
     w1, w2 = gd.mrr_opbouw(subs, eerste, maandagen, standen, ts(date(2026, 11, 20)))
     assert (w1["nieuw"], w1["weg"], w1["upgrade"]) == (0, 0, 0)
     assert (w2["nieuw"], w2["weg"], w2["upgrade"], w2["downgrade"]) == (9.99, 19.99, 10.0, 0)
+
+
+def test_strandt_telt_op_tot_aanmeldingen_en_splitst_apparaat():
+    u = [{"id": i, "aangemeld": 100, "apparaat": a} for i, a in
+         (("a", "telefoon"), ("b", "computer"), ("c", None), ("d", None), ("e", "computer"))] + [{"id": "z", "aangemeld": 999}]
+    s = gd.strandt(u, Counter({"b": 30, "c": 29}), {"b", "c", "e"}, {"c": "telefoon"}, 0, 500)
+    assert [s[k] for k in ("geen_extensie", "niets", "klein", "groot")] == [2, 1, 1, 1]
+    assert s["apparaat"] == {"telefoon": {"n": 2, "extensie": 1}, "computer": {"n": 2, "extensie": 2}, "onbekend": {"n": 1, "extensie": 0}}
+    assert gd.strandt(u, Counter(), None, {}, 0, 500) is None   # niet te lezen is onbekend, geen nul
+
+
+def test_aanmelding_bewaart_alleen_een_bekend_apparaat(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace as N
+    from backend.api import auth
+    gezien = []
+    client = N(auth=N(sign_up=lambda d: gezien.append(d["options"].get("data")) or N(user=N(id="1"))))
+    monkeypatch.setattr(auth, "verse_auth_client", lambda: client)
+    monkeypatch.setattr(auth, "get_db", lambda: None)
+    monkeypatch.setattr(auth, "registreer_verwijzing", lambda *a: None)
+    for waarde in ("telefoon", "<script>", None):
+        asyncio.run(auth.register(auth.AuthRequest(email="a@b.nl", password="x", apparaat=waarde)))
+    assert gezien == [{"apparaat": "telefoon"}, None, None]

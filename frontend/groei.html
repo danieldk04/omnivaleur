@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Groei — Omnivaleur</title>
-<link rel="stylesheet" href="/assets/groei.css?v=8">
+<link rel="stylesheet" href="/assets/groei.css?v=9">
 </head>
 <body>
 <form id="inlog">
@@ -243,7 +243,20 @@ function toonTrechter(d) {
     return `<div class="tr ${k === lek ? 'lek' : ''}"><span>${naam}${k === lek ? '<br><span class="chip let">grootste lek</span>' : ''}</span>
       <div class="spoor">${!nu[k] ? '' : `<i style="width:${Math.sqrt(nu[k]) / max * 100}%"></i>`}</div>
       <span class="w">${nl(nu[k])}${k === 'blijft' && nu.blijft_basis ? ` van ${nu.blijft_basis}` : ''}<br><small>${sub}</small></span></div>`;
-  }).join('') + (nu.blijft_basis === 0 ? '<div class="muted">"Blijft" vult zich zodra betalers 30 dagen klant zijn.</div>' : '');
+  }).join('') + (nu.blijft_basis === 0 ? '<div class="muted">"Blijft" vult zich zodra betalers 30 dagen klant zijn.</div>' : '') + strandt(d.strandt);
+}
+
+// Waar aanmeldingen blijven steken voor ze 30 artikelen hebben (nu tegen de 8 weken ervoor).
+function strandt(s) {
+  if (!s || !s.nu) return '';
+  const { nu, eerder } = s, stappen = [['geen_extensie', 'Nooit extensie'], ['niets', 'Niets ingelezen'], ['klein', '1 tot 29 artikelen'], ['groot', '30+ artikelen']];
+  const som = (t) => stappen.reduce((x, [k]) => x + t[k], 0), n = som(nu), m = eerder ? som(eerder) : 0;
+  if (!n) return '';
+  const app = (naam, a) => a.n ? `${naam}: <b>${a.extensie} van ${a.n}</b> met extensie` : '';
+  return `<h3 class="tussen">Waar ze blijven steken</h3>` + stappen.map(([k, naam]) => `<div class="tr"><span>${naam}</span>
+      <div class="spoor">${nu[k] ? `<i style="width:${nu[k] / n * 100}%"></i>` : ''}</div>
+      <span class="w">${nu[k]}<br><small>${nl(nu[k] / n * 100, 0)}%${m ? ` (was ${nl(eerder[k] / m * 100, 0)}%)` : ''}</small></span></div>`).join('') +
+    `<div class="muted">${[app('Aangemeld op telefoon', nu.apparaat.telefoon), app('op computer', nu.apparaat.computer)].filter(Boolean).join(' · ')}</div>`;
 }
 
 function toonKanalen(d) {
