@@ -80,6 +80,13 @@ def test_effect_trekt_geen_conclusie_uit_kleine_groepen():
     assert (uit["voor"], uit["na"], uit["status"]) == (1, 1, "te weinig data")
 
 
+def test_bezoek_van_voor_de_meting_is_onbekend():
+    weken = [date(2026, 6, 29), date(2026, 7, 6), date(2026, 7, 13), date(2026, 7, 20)]
+    dag = datetime(2026, 7, 15, tzinfo=timezone.utc).timestamp()
+    assert gd.bezoek_per_week({dag: 80}, weken) == [None, None, 80, 0]
+    assert gd.bezoek_per_week(None, weken) == [None] * 4
+
+
 def test_plan_volgt_de_lijstprijs_niet_de_korting():
     subs = [{"status": "active", "maand_cent": 2999, "lijst_cent": 4900}, {"status": "active", "maand_cent": 825.6, "lijst_cent": 9900}]
     assert [p["plan"] for p in gd.per_plan(subs)] == ["Light", "Ultra"]

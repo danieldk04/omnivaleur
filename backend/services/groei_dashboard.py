@@ -245,6 +245,15 @@ def mrr_opbouw(subs: list[dict], eerste: dict, maandagen: list[date], standen: d
     return uit
 
 
+def bezoek_per_week(bezoek: dict[float, int] | None, maandagen: list[date]) -> list[int | None]:
+    """Weken van voor de eerste meting zijn onbekend, niet nul."""
+    if not bezoek:
+        return [None] * len(maandagen)
+    eerste = min(bezoek)
+    return [None if grens_ts(m) + 7 * 86400 <= eerste else
+            sum(v for ts, v in bezoek.items() if week_van(ts, maandagen) == i) for i, m in enumerate(maandagen)]
+
+
 def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, verwijzingen,
          door_mail, tabel, bezoek_per_dag, mrr_standen=None, act_oud=None, geld=None) -> dict:
     """Alles wat het groeischerm nodig heeft. Onbekende bronnen blijven None, nooit 0."""
@@ -282,8 +291,7 @@ def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, ve
         "actief": actief_per_week(act, maandagen) if act is not None else [None] * n,
         "groot": groot,
         "geactiveerd_pct": geactiveerd,
-        "bezoek": ([sum(v for ts, v in bezoek.items() if week_van(ts, maandagen) == i) for i in range(n)]
-                   if bezoek is not None else [None] * n),
+        "bezoek": bezoek_per_week(bezoek, maandagen),
         **{k: tabel.get(k) or [None] * n for k in ("reactie_pct", "plaatsingen", "verkopen", "leads", "google_klikken")},
     }
     nu_8 = nu - 56 * 86400
