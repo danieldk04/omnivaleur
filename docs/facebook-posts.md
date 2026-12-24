@@ -28,7 +28,7 @@ Onderwerp: foto van je pakje bij het afhaalpunt. Geen introductie, geen merknaam
 
 Bron: lessenbank 4 (Daniels eigen reactie over Mondial Relay). Geen eigen verlies geclaimd.
 
-## 22-12-2026, cluster ONDERNEMERS (NL) [GEPLAATST 22-12 in Startende Ondernemers, wacht op beheerder], Startende Ondernemers, Ambitieuze Ondernemers
+## 22-12-2026, cluster ONDERNEMERS (NL) [22-12 in Startende Ondernemers, AFGEWEZEN door beheerder, gezien 24-12], Startende Ondernemers, Ambitieuze Ondernemers
 Onderwerp: iets met de hand doen zolang het klein is. Geen introductie, geen merknaam, geen link.
 
 > Ik heb een partnerprogramma voor mijn software en het uitbetalen doe ik gewoon met de hand. Per partner maak ik een overzichtje en dat gaat mee met de betaling.

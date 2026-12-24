@@ -62,6 +62,7 @@ Niets verzinnen: een cijfer staat hier alleen als het gemeten is, met datum en b
 
 | Datum | Van | Idee of vraag | Wat we ermee kunnen | Status |
 |---|---|---|---|---|
+| 24-12-2026 | Alex Chiotis (IH, dag 176) | Vraag: hebben al veel mensen om een partnerpagina gevraagd? | Beantwoord 24-12: voor zover bekend geen partners, alleen een paar mensen onder de posts | Beantwoord |
 | 22-12-2026 | Alex Chiotis (IH, dag 176) | Toezegging: bijhouden welke partners om een eigen partnerpagina vragen, zodat ze het horen als die er is | Beantwoord 22-12: nog geen lijst, noteer het bij de uitbetalingen | Open |
 | 18-12-2026 | Alex Chiotis (IH, dag 176) | Vraag: mailen jullie de specificatie bij uitbetaling of kunnen partners hem ergens openen? | Beantwoord 18-12: meegestuurd bij uitbetaling (script per partner), geen partnerlogin nog | Beantwoord |
 | 12-12-2026 | Alex Chiotis (IH, dag 176) | Vraag: worden partners uitbetaald voor of na het sluiten van de terugbetaaltermijn? | Beantwoord 12-12: meestal erna (uitbetaalbaar 60 dagen na betaling, incasso tot 8 weken terug te draaien), latere terugbetaling verrekenen met de volgende uitbetaling | Beantwoord |
