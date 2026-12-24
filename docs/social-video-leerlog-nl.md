@@ -3,6 +3,10 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## 24-12-2026 (avond, later): ik-vorm met eigen beelden, "te lui om te typen"
+Op verzoek van Daniel, naar zijn eigen eerdere video (48 s, 4,4 woorden per seconde, presteerde matig). Nieuw: 41 s, 2,9 woorden per seconde, zelfspot in plaats van aanprijzing, product pas na 27 s, beelden die
+elk woord tonen. Wacht op zijn oordeel, niet ingepland.
+
 ## 24-12-2026 (avond): Daniel kiest twee grappen, schuur en oma
 Van negen grappen op papier koos hij er twee: allebei een gesprek met een slechte leugenaar. Gebouwd in `scripts/video/kast/` (`schuur.ts`, `oma.ts`); de echte stemmen volgen op 25-12 omdat het
 dagtegoed op was (eenmalige taak `omnivaleur-schuur-en-oma-afmaken`), daarna ingepland op 31-12 en 1-1.

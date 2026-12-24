@@ -1,0 +1,63 @@
+"""montage.py <map>: video in de ik-vorm met Daniels eigen beelden en stem (24-12-2026, vorm van "Tijd om tijd te besparen").
+De map (blijft buiten git) bevat script.json (lines, haak, shots), stem/NN.wav (gekozen opname per zin) en beeld/. Schrijft uit.mp4."""
+import json, os, subprocess as sp, sys, wave, numpy as np
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image, ImageDraw, ImageFont
+os.chdir(os.path.expanduser(sys.argv[1])); S = json.load(open('script.json')); SR = 48000; W, H = 1080, 1920; F = '/System/Library/Fonts/HelveticaNeue.ttc'; os.makedirs('tmp', exist_ok=True)
+def run(*a): sp.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', *a], check=True)
+def lees(p, tempo): return np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', p, '-af', f'atempo={tempo}', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+# stem: stilte aan begin en eind eraf, gelijk volume, vaste adempauze
+T = S.get('tempo', 1.0); P = S.get('pauzes', {}); t = .15; at = []; uit = [np.zeros(int(.15 * SR), np.float32)]
+for i, l in enumerate(S['lines']):
+    x = lees(f'stem/{i:02d}.wav', T); h = SR // 100; r = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)); k = r > .08 * np.percentile(r, 95); j = 0; keep = np.ones(len(r), bool)
+    while j < len(r):   # stiltes binnen de zin langer dan 0,3 s inkorten, begin en eind weg
+        e = j
+        while e < len(r) and k[e] == k[j]: e += 1
+        if not k[j]:
+            if j == 0: keep[:max(0, e - 4)] = False
+            elif e == len(r): keep[j + 9:] = False
+            elif e - j > 30: keep[j + 15:e - 15] = False
+        j = e
+    x = x[:len(r) * h].reshape(-1, h)[keep].ravel().copy(); x *= .11 / np.sqrt((x[np.abs(x) > .01] ** 2).mean()); n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+    p = P.get(str(i), .28); at.append((t, t + len(x) / SR)); uit += [x, np.zeros(int(p * SR), np.float32)]; t += len(x) / SR + p
+tot = t + S.get('uitloop', .9); y = np.concatenate(uit + [np.zeros(int((tot - t) * SR) + SR, np.float32)])[:int(tot * SR)]
+with wave.open('tmp/stem.wav', 'wb') as o: o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
+nw = sum(len(l.split()) for l in S['lines']); print('duur', round(tot, 1), 's,', round(nw / (at[-1][1] - .15), 2), 'woorden per seconde')
+# shots: [zin, deel van de zin 0..1, bestand, start, opties]; een shot loopt tot het volgende
+sh = S['shots']; st = [0.0 if j == 0 else at[s[0]][0] - .06 + s[1] * (at[s[0]][1] - at[s[0]][0]) for j, s in enumerate(sh)] + [tot]
+def shot(j):
+    _, _, f, ss, o = (sh[j] + [{}])[:5]; a, b = round(st[j] * 30), round(st[j + 1] * 30); v = o.get('v', 1); hdr = 'smpte2084' in sp.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer', '-of', 'csv=p=0', f'beeld/{f}'], capture_output=True, text=True).stdout or 'arib' in sp.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_transfer', '-of', 'csv=p=0', f'beeld/{f}'], capture_output=True, text=True).stdout
+    z = o.get('z', 1.0); y0 = o.get('y', .5); vf = f'setpts=(PTS-STARTPTS)/{v},fps=30,scale={int(W * z) // 2 * 2}:{int(H * z) // 2 * 2}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-ow)/2:(ih-oh)*{y0}'
+    if o.get('licht'): vf += f",eq=brightness={o['licht']}:contrast=1.06:saturation=1.08"
+    if o.get('scherm'): vf = f'setpts=(PTS-STARTPTS)/{v},fps=30,crop=iw:ih*0.93:0:ih*0.05,scale=-2:1230,pad={W}:{H}:(ow-iw)/2:130:color=0x101014'
+    run('-ss', str(ss), '-i', f'beeld/{f}', '-frames:v', str(b - a), '-an', '-vf', vf + ',tpad=stop_mode=clone:stop_duration=4,setsar=1,format=yuv420p', '-r', '30', '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', f'tmp/s{j:02d}.mp4')
+with ThreadPoolExecutor(3) as e: list(e.map(shot, range(len(sh))))
+# ondertitels: klein, wit, in stukken van hooguit zes woorden; haak als balk zoals op TikTok
+def png(regels, pad, y, px, balk=False):
+    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); f = ImageFont.truetype(F, px, index=1)
+    for r in regels:
+        w = d.textlength(r, font=f)
+        if balk: d.rectangle((0, y - 14, W, y + px + 22), fill=(20, 20, 20, 170))
+        d.text(((W - w) / 2, y), r, font=f, fill='white', stroke_width=0 if balk else 3, stroke_fill=(0, 0, 0, 190)); y += int(px * 1.28)
+    im.save(pad)
+caps = []
+for i, l in enumerate(S['ondertitels'] if 'ondertitels' in S else S['lines']):
+    w = l.split(); st2 = []; cur = []
+    for q in w:
+        cur.append(q)
+        if q[-1] in '.?!' or len(cur) >= 6 or (q[-1] == ',' and len(cur) >= 3): st2.append(cur); cur = []
+    if cur: st2.append(cur)
+    L = [sum(len(q) + 1 for q in c) + (3 if c[-1][-1] in '.?!' else 0) for c in st2]; a, b = at[i]; acc = 0
+    for c, n in zip(st2, L): caps.append((a + (b - a) * acc / sum(L), a + (b - a) * (acc + n) / sum(L), ' '.join(c).rstrip('.,').lower())); acc += n
+inp = []; [inp.extend(['-i', f'tmp/s{j:02d}.mp4']) for j in range(len(sh))]; n = len(sh); fc = ''.join(f'[{j}:v]' for j in range(n)) + f'concat=n={n}:v=1:a=0[v0];'; v = 'v0'
+for q, (a, b, s) in enumerate(caps):
+    r = [s]; w = s.split()
+    if len(s) > 27: m = min(range(1, len(w)), key=lambda k: abs(len(' '.join(w[:k])) - len(s) / 2)); r = [' '.join(w[:m]), ' '.join(w[m:])]
+    png(r, f'tmp/c{q:02d}.png', 1400, 58); inp += ['-i', f'tmp/c{q:02d}.png']; fc += f"[{v}][{n + q}:v]overlay=enable='between(t,{a:.3f},{b:.3f})'[w{q}];"; v = f'w{q}'
+k = n + len(caps); png([S['haak']], 'tmp/haak.png', 430, 50, True); inp += ['-i', 'tmp/haak.png']; fc += f"[{v}][{k}:v]overlay=enable='lt(t,{S.get('haak_tot', 5)})'[h];"; v = 'h'; k += 1
+for q, (i, u, s, y) in enumerate(S.get('labels', [])):   # groot label op een zin
+    png([s], f'tmp/l{q}.png', y, 92); inp += ['-i', f'tmp/l{q}.png']; a = at[i][0] + u * (at[i][1] - at[i][0]); fc += f"[{v}][{k}:v]overlay=enable='between(t,{a:.3f},{at[i][1] + .15:.3f})'[x{q}];"; v = f'x{q}'; k += 1
+inp += ['-i', 'tmp/stem.wav']; mz = S.get('muziek'); af = f'[{k}:a]acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120[a0];'
+if mz: inp += ['-ss', str(S.get('muziek_start', 0)), '-i', os.path.expanduser(mz)]; af += f'[{k + 1}:a]volume={S.get("muziek_vol", .07)},afade=t=out:st={tot - 1.2:.2f}:d=1.2[m];[a0][m]amix=inputs=2:duration=first:normalize=0[a1];'
+af += f"[{'a1' if mz else 'a0'}]loudnorm=I=-14.5:TP=-1.5[a]"
+run(*inp, '-filter_complex', fc + af, '-map', f'[{v}]', '-map', '[a]', '-t', f'{tot:.3f}', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', 'uit.mp4')
