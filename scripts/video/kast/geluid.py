@@ -121,5 +121,6 @@ def oma():
     zet(t0 + 1.45, slurp(), .26)
 {'kast': kast, 'bank': bank, 'mok': mok, 'natuur': natuur, 'trui': trui, 'mama': mama, 'schuur': schuur, 'oma': oma}[NM]()
 rms = lambda q: 20 * np.log10(np.sqrt((q[np.abs(st) > .02] ** 2).mean()) + 1e-9); print('stem', round(rms(st), 1), 'effecten onder de stem', round(rms(fx), 1))
-m = st + fx; m /= max(1, np.abs(m).max() / .97)
+m = (0 if os.environ.get('ZONDERSTEM') else st) + fx * (2.2 if os.environ.get('ZONDERSTEM') else 1);   # ZONDERSTEM=1: preview met alleen effecten
+m = np.asarray(m, np.float32); m /= max(1, np.abs(m).max() / .97)
 with wave.open(f'{H}/out/k/mix-{NM}.wav', 'wb') as o: o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((m * 32767).astype('<i2').tobytes())
