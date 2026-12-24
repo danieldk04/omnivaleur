@@ -3,6 +3,13 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## 24-12-2026 (namiddag): zes verhalen ingepland, vier vormen, rustigere stem
+Daniel: stem "heel snel", stijl goed ("ik ben hier wel fan van"), wel variatie en af en toe heel subtiel Omnivaleur. De 15 oude video's (12 EN, 3 NL) zijn verwijderd uit Schedchie.
+NL 18:00: Vaste prijs (25-12), Ik ben een trui (26-12), De reseller in het wild (27-12), Ik ben er om acht uur (28-12), Mijn moeder heeft Marktplaats ontdekt (29-12), Wel goed inpakken (30-12).
+Tempo van ruim 4 naar 3,0 tot 3,55 woorden per seconde. Omnivaleur alleen in beeld bij natuur (laptop) en mama (tablet); de eindkaarten zijn weg.
+Te vergelijken: vertelvorm (je-verhaal, voorwerp, docu, weekdagen) op percentage bekeken en gedeeld. Let op: stem en vorm veranderen samen, dus dit wijst een richting en bewijst niets.
+Fout hersteld: wenkbrauwen stonden in alle video's omgekeerd (bezorgd leek boos).
+
 ## 24-12-2026 (middag): stijl "Vaste prijs" goedgekeurd, drie verhalen ingepland
 Daniel: "Ja, hierop door". Ingepland op de NL-groep, 18:00: Vaste prijs (27-12, afdingen), Ik ben er om acht uur (28-12, niet komen opdagen), Wel goed inpakken, hè? (29-12, verzenden).
 Zelfde stijl, stem en slot; alleen de ergernis en de lengte (29,7 / 21,6 / 21,6 s) verschillen. Te meten: percentage bekeken en gedeeld, tegen de blokvideo's van week 51 en 52.

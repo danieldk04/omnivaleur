@@ -1,22 +1,41 @@
 # Social video's maken en bijsturen (wekelijks, dinsdag)
 
 ## Werkwijze sinds 24-12-2026 (gaat voor alles hieronder, EN en NL)
-Daniel, 24-12: de blok-, stick-, chat- en tekstvideo's van die dag zijn "AI slop". Zijn eigen opnames (Revaleur, magazijn) ook niet gebruiken. AI en animatie
-mogen wel, getekend en realistisch, "die andere brands gebruiken om viral te gaan". Dus:
-1. **Liever een goede video dan zeven matige.** Minder per week mag. Niet meer maken met `poly3d`, `stick2d` of de kamer uit `reseller3d`.
-2. **Alles wat gezegd wordt is te zien**, op het moment dat het gezegd wordt. Een fohn die nooit in beeld komt was de kern van het probleem.
-3. **Elke wending een andere plek**, elke 1 tot 1,5 s een nieuw shot. Handen pakken dingen echt vast. Geen twee shots met dezelfde houding.
-4. **Verhaal:** herkenbare ergernis in zin 1, elke stap volgt uit de vorige, het slot keert zin 1 om. 25 tot 35 s, stiltes eruit. Humorgids: `docs/social-video-humor-gids.md`.
-5. **Voorbeeld en basis:** `scripts/video/kast/`. Daniel keurde deze stijl goed op 24-12 ("hierop door"). `kit.ts` (figuur met reikende armen en benen), `basis.ts` (decorstukken,
-   licht, camera, `zet` voor voorwerpen, `shot` op woordtijden), en per verhaal een klasse: `wereld.ts` (Vaste prijs), `bank.ts`, `mok.ts`. Nieuw verhaal maken:
-   tekst als `nl-<naam>` in `reseller3d/scripts.json` -> `mkvoice_gemini.py nl-<naam> Achird` (weigert een stem met Engels accent) -> `stem.py <naam>` (stiltes eruit) ->
-   nieuwe klasse, aanmelden in `Kast.tsx` en geluiden in `geluid.py` -> `proef.sh <naam>` (15 s, contactbladen) -> `maak.sh <naam> <bestand>`.
-   Goede grappen zitten in het verschil tussen wat gezegd wordt en wat je ziet ("ben onderweg" terwijl hij in bad ligt). Laat figuren niet buiten beeld vallen en zet
-   bordjes boven de ondertitel (die staat op 69% van de hoogte).
-6. **Leg de contactbladen naast een topvideo** van semigenius (doorsnee 647.300 weergaven) voor je iets laat zien. Daniel ziet elke nieuwe STIJL eerst; verhalen in een goedgekeurde stijl plan je zelf in op lege dagen.
+Daniel, 24-12: de blok-, stick-, chat- en tekstvideo's zijn "AI slop" en zijn uit de planning gehaald. Zijn eigen opnames (Revaleur, magazijn) ook niet gebruiken.
+Over de stijl van "Vaste prijs": "Ik ben hier wel fan van, maar zorg er wel voor dat je variatie blijft inbouwen", "af en toe ook heel subtiel omnivaleur erin", en
+"verwerk dit in de routine dat ik het in deze stijl wil".
+
+**De stijl (vast)**
+1. 3 tot 5 per week, liever een goede dan zeven matige. Alleen de pijplijn `scripts/video/kast/`. Niet meer: `poly3d`, `stick2d`, de kamer uit `reseller3d`.
+2. **Alles wat gezegd wordt is te zien**, op het moment dat het gezegd wordt. De beste grappen zitten in het verschil: hij zegt "ben onderweg" en ligt in bad.
+3. **Elke wending een andere plek**, elke 1 tot 2 s een nieuw shot. Handen pakken dingen echt vast. Geen twee shots met dezelfde houding.
+4. **Verhaal:** herkenbaar in zin 1, elke stap volgt uit de vorige, het slot keert zin 1 om en krijgt twee seconden stilte. 22 tot 40 s. Zie `docs/social-video-humor-gids.md`.
+5. **Rustig spreektempo:** 2,8 tot 3,5 woorden per seconde (`stem.py` toont het). Daniel vond 4 "heel snel". Dus `TEMPO=1.0`, bij een gehaaste opname 0,90 tot 0,95, langste stilte 0,34 s.
+
+**Variatie (verplicht)**: elke video in een week verschilt van de vorige op minstens drie van deze vijf. Zet verschillende vormen na elkaar in de planning.
+| Vertelvorm | Hoofdfiguur | Wereld | Stem (Gemini) | Toon |
+|---|---|---|---|---|
+| je-verhaal (kast, bank, mok) | verkoper tegen Henk | straat, zee, rechtbank | Achird | verontwaardigd |
+| natuurdocumentaire (natuur) | "de reseller" als dier | oerwoud met kledingrekken | Algenib | fluisterend |
+| voorwerp vertelt zelf (trui) | een trui met een gezicht | park, akker, sneeuw, lucht | Puck | warm, zielig |
+| weekdagen, kind vertelt (mama) | moeder en vader | huis dat leger wordt | Fenrir | doodkalm |
+Hoogstens een je-verhaal met Henk op elke drie video's. Bedenk elke week minstens een NIEUWE vorm en zet hem in deze tabel. Nog niet gebruikt: sportcommentaar, sprookje,
+rampenfilm, rechtszaak, kookprogramma, quiz, detective, handleiding, nieuwsuitzending, brief aan een koper, dagboek van een kat, twee concurrenten.
+Hergebruik figuren als running gag (Henk mag even langskomen), nooit een heel verhaal.
+
+**Omnivaleur: af en toe en heel subtiel.** Hoogstens 1 op de 3 video's. Alleen in beeld, klein en als onderdeel van de grap (het scherm van het slimme exemplaar, de tablet van
+mama), nooit in de gesproken tekst, geen eindkaart, geen aanbieding. Voorbeelden: `natuur.ts` en `mama.ts`. De rest heeft geen product.
+
+**Maken**
+- `kit.ts` (figuren; `brow` + is bezorgd, - is boos), `basis.ts` (decorstukken, licht, camera, `zet` voor voorwerpen, `shot` op woordtijden), per verhaal een klasse.
+- Tekst als `nl-<naam>` in `reseller3d/scripts.json` (met `stem` en een eigen `regie`) -> `mkvoice_gemini.py nl-<naam>` (weigert een verkeerd accent; `HERGEBRUIK=1` geeft een
+  ander tempo zonder tegoed) -> `stem.py <naam>` -> klasse, aanmelden in `Kast.tsx`, geluiden in `geluid.py` -> `proef.sh <naam>` -> `maak.sh` of `alles.sh`.
+- Nakijken: alle contactbladen. Niemand half buiten beeld, bordjes en prijzen boven de ondertitel (69% van de hoogte), wenkbrauwen passen bij de emotie. Nooit iemand met een
+  donkere huid als "dier" of als dader neerzetten. Schrijf de stem terug met faster-whisper en kijk of de zinnen kloppen.
+- Hoogstens twee renders tegelijk, met drie bleef er een hangen. Daniel ziet elke nieuwe STIJL eerst; verhalen in deze stijl plan je zelf in op lege dagen.
 Bewijs en cijfers: `docs/social-video-trends-onderzoek.md`, 24-12. Nooit een verzonnen verhaal "gebaseerd op een waar verhaal" noemen.
 
-## Werkwijze sinds 13-12-2026 (gaat voor alles hieronder; geldt voor EN en NL)
+## Werkwijze sinds 13-12-2026 (deel A, het vooronderzoek, geldt nog; de mix en de blokstijl in deel B zijn VERVALLEN op 24-12-2026)
 
 Daniel, 13-12: "nu is het concept constant hetzelfde. Meer kijken naar virale hooks, beter vooronderzoek op TikTok-trends,
 Google Trends en Instagram, afwisselen tussen de beste geanimeerde video's en realistische content, en de beste content publiceren."
@@ -35,7 +54,7 @@ Regio NL/BE voor de Nederlandse lijn, Engels (US/UK) voor de Engelse. Noteer de 
 5. Trendblogs (WebSearch) alleen als aanwijzing: ze zijn algemeen en vaak onnauwkeurig.
 Neem de vorm van een hook over, nooit de woorden of het verhaal van een ander. Geen verzonnen bedragen, verdiensten of klanten.
 
-### B. De mix van 7 per week (EN en NL)
+### B. VERVALLEN op 24-12-2026: de mix van 7 per week (EN en NL)
 Alle 7 zijn geanimeerd (Daniel, 17-12: twee video's met AI-beelden en AI-stem afgekeurd, "heel erg AI-achtig"). Geen
 gegenereerde beelden of gegenereerde "mens"-voice-over. Realistisch komt pas terug met echt door een mens gefilmde beelden.
 - **Minstens 3 van de 7 in de blokstijl** (hieronder), in beide talen, elke week. Daniel, 17-12: "deze zijn top" en "zorg er
@@ -45,7 +64,7 @@ gegenereerde beelden of gegenereerde "mens"-voice-over. Realistisch komt pas ter
 - Elke video is een grap met een verhaal: kleine herkenbare aanleiding, elke beat erger, slot roept het begin terug. De grap
   is in beeld te zien, niet alleen gezegd. Klaar gerenderde, nooit geplaatste video's gaan eerst (niet de afgekeurde).
 
-#### De blokstijl (goedgekeurd 17-12; inplannen mag zonder vooraf tonen)
+#### VERVALLEN: de blokstijl (goedgekeurd 17-12, afgekeurd 24-12)
 - **Opzet:** één verteller die "je" / "you" zegt, geen dialoogjes. Eén avond met een inzet en een strenge tegenspeler met
   "één regel", elke zin erger, absurde concrete dingen, tijdstippen, een slechte leugen, het product midden in het verhaal,
   een slot dat terugslaat. Licht grof mag ("teringhandel", "fucking"). Elke video een nieuw verhaal; niets overnemen van
@@ -203,7 +222,7 @@ klikpercentage, aanmeldingen per campagne), zet de cijfers daar neer en voer de 
 6. Lange termijn: kijk maand-op-maand en op seizoen (terugkerende pieken, plaatstijd, lengte, een vermoeide reeks, een dood niveau) en meld wat beter kan onder
    "Wat beter kan", ook als niemand erom vroeg.
 
-## Stap 4: 7 video's klaarzetten (alle geanimeerd, minstens 3 in de blokstijl, zie Werkwijze)
+## Stap 4: de video's klaarzetten (aantal en stijl: zie Werkwijze sinds 24-12-2026)
 Bron van de keuze: het advies onderaan `docs/social-video-trends.md`. Verdeel de zeven ongeveer half winnaars en half tests, plus de replicatie. Volg de testweek uit `docs/social-30-dagenplan.md` (deel 3): per week verandert er één ding, en de verdeling handmatig/Schedchie en kort/lang staat daar. Het eerste draaien (weinig data)
 is alles proberen: een video per pijnpunt (dubbel verkocht, uren kwijt aan plaatsen, overzicht kwijt, te laag of te hoog geprijsd) met wisselende vorm, hook en CTA.
 - **Pijnpunten** en echte productfeiten: `docs/klantenservice-brein.md` en het dashboard (`frontend/app.html`). Verzin geen resultaten, getuigenissen of statistieken; een som

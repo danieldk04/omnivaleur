@@ -20,7 +20,7 @@ export const Captions: React.FC<{ words: W[] }> = ({ words }) => {
   if (!c) return null;
   return (
     <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 1330, pointerEvents: "none" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 26px", maxWidth: 960, fontFamily: "'Arial Black', 'Helvetica Neue', Arial, sans-serif", fontWeight: 900, fontSize: 84, lineHeight: 1.05, textTransform: "uppercase", textAlign: "center" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 26px", maxWidth: 960, fontFamily: "'Arial Black', 'Helvetica Neue', Arial, sans-serif", fontWeight: 900, fontSize: Math.min(84, 1130 / Math.max(...c.map((w) => w.w.length))), lineHeight: 1.05, textTransform: "uppercase", textAlign: "center" }}>
         {c.map((w, i) => {
           const on = t >= w.s - 0.02 && t < w.e + 0.04, past = t >= w.e + 0.04;
           const pop = on ? 1 + 0.12 * Math.max(0, 1 - (t - w.s) * 8) : 1;

@@ -36,7 +36,7 @@ class Limb { // twee botten met gewricht
   }
 }
 export type Pose = { pos?: P3; ry?: number; lean?: number; roll?: number; hip?: number; head?: P3; hl?: P3; hr?: P3; fl?: P3; fr?: P3; world?: boolean; brow?: number; browY?: number; look?: [number, number]; open?: number; smile?: number; lid?: number; squash?: number };
-export type PO = { skin: string; shirt: string; pants: string; hair: string; shoe?: string; vest?: boolean; jurk?: string; kind: "jij" | "koper" | "rechter"; s?: number };
+export type PO = { skin: string; shirt: string; pants: string; hair: string; shoe?: string; vest?: boolean; jurk?: string; pet?: boolean; bril?: boolean; haar?: "knot" | "lang" | "staart"; kind: "jij" | "koper" | "rechter" | "vrouw"; s?: number };
 export class Mens {
   g = new THREE.Group(); up = new THREE.Group(); hd = new THREE.Group(); L: Limb[]; hands: THREE.Object3D[]; feet: THREE.Object3D[]; ey: THREE.Object3D[] = []; pu: THREE.Object3D[] = []; lids: THREE.Object3D[] = []; br: THREE.Object3D[] = []; mo: THREE.Mesh; tong: THREE.Mesh; sm: THREE.Mesh; smG = ""; bel = 0;
   constructor(public o: PO) {
@@ -57,8 +57,11 @@ export class Mens {
     }
     this.mo = sph(0.075, "#4a1420", [0, 0.165, 0.262], [1, 1, 0.3]); this.tong = sph(0.045, "#e0606c", [0, 0.13, 0.275], [1, 0.6, 0.3]); this.sm = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(V(), V(0.1)), 8, 0.013, 8), mat("#4a1420")); hd.add(this.mo, this.tong, this.sm);
     if (o.kind === "jij") { const k = sh(new THREE.Mesh(new THREE.SphereGeometry(0.318, 32, 20, 0, 6.29, 0, 1.25), mat(o.hair))); k.position.set(0, 0.37, -0.03); k.rotation.x = -0.46; hd.add(k); [[-0.12, 0.66, 0.1, 0.4], [0.02, 0.7, 0.1, 0.1], [0.15, 0.66, 0.08, -0.35]].forEach(([x, y, z, r]) => { const c = cone(0.075, 0.2, o.hair, [x, y, z]); c.rotation.set(0.5, 0, r); hd.add(c); }); }
+    if (o.kind === "vrouw") { const k = sh(new THREE.Mesh(new THREE.SphereGeometry(0.325, 32, 20, 0, 6.29, 0, 1.3), mat(o.hair))); k.position.set(0, 0.37, -0.03); k.rotation.x = -0.42; hd.add(k, sph(0.3, o.hair, [0, 0.36, -0.09], [1.06, 1.08, 0.9]));
+      if (o.haar === "knot") hd.add(sph(0.15, o.hair, [0, 0.76, -0.1]), cyl(0.012, 0.012, 0.42, "#e8b04a", [0, 0.77, -0.08], [0, 0, 1.2])); if (o.haar === "lang") for (const x of [-1, 1]) hd.add(sph(0.13, o.hair, [x * 0.27, 0.12, -0.06], [0.75, 2.0, 0.9])); if (o.haar === "staart") for (const x of [-1, 1]) hd.add(sph(0.1, o.hair, [x * 0.4, 0.4, -0.06], [1, 1.5, 0.9]), sph(0.045, "#e2483a", [x * 0.32, 0.5, -0.05])); }
+    if (o.bril) for (const x of [-1, 1]) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.013, 10, 28), mat("#2b2a33")); t.position.set(x * 0.118, 0.4, 0.305); hd.add(t); if (x > 0) hd.add(cyl(0.011, 0.011, 0.05, "#2b2a33", [0, 0.41, 0.315], [0, 0, Math.PI / 2])); }
     if (o.kind === "koper") { // pet, snor, bodywarmer
-      const vp = prof.filter((q) => q.y > 0.05 && q.y < 0.5); const pet = sh(new THREE.Mesh(new THREE.SphereGeometry(0.322, 32, 16, 0, 6.29, 0, 1.3), mat("#d9402f"))); pet.position.set(0, 0.46, -0.015); hd.add(pet); hd.add(box(0.4, 0.035, 0.26, "#b83022", [0, 0.585, 0.35], [0.1, 0, 0], 0.017));
+      const vp = prof.filter((q) => q.y > 0.05 && q.y < 0.5); const pet = sh(new THREE.Mesh(new THREE.SphereGeometry(0.322, 32, 16, 0, 6.29, 0, 1.3), mat("#d9402f"))); pet.position.set(0, 0.46, -0.015); if (o.pet !== false) hd.add(pet, box(0.4, 0.035, 0.26, "#b83022", [0, 0.585, 0.35], [0.1, 0, 0], 0.017));
       for (const s of [-1, 1]) { const c = sph(0.085, o.hair, [s * 0.075, 0.222, 0.29], [1.25, 0.5, 0.5]); c.rotation.z = -s * 0.35; hd.add(c); }
       const vest = sh(new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(vp.map((q) => new THREE.Vector2(q.x + 0.016, q.y))).getPoints(24), 40, 0.42, Math.PI * 2 - 0.84), mat("#5b6b3a", 0.8, { side: THREE.DoubleSide }))); vest.scale.z = 0.84; if (o.vest !== false) up.add(vest);
     }
@@ -77,7 +80,7 @@ export class Mens {
       const f = V(...feet[i]); this.L[2 + i].set(V(s * 0.12, hip, 0), f.clone().add(V(0, 0.1, 0)), 0.4, 0.38, V(s * 0.12, 0, 1)); this.feet[i].position.copy(f);
     });
     this.pu.forEach((p) => p.position.set((q.look?.[0] || 0) * 0.035, (q.look?.[1] || 0) * 0.04, 0.034)); const lid = q.lid ?? 0.12; this.lids.forEach((l) => { l.rotation.x = lerp(-1.62, 0.32, lid); });
-    this.br.forEach((b, i) => { const s = i ? 1 : -1; b.rotation.z = s * (q.brow || 0); b.position.y = 0.532 + (q.browY || 0) * 0.03; });
+    this.br.forEach((b, i) => { const s = i ? 1 : -1; b.rotation.z = -s * (q.brow || 0); b.position.y = 0.532 + Math.min(1.1, q.browY || 0) * 0.03; });
     const op = q.open || 0; this.mo.visible = this.tong.visible = op > 0.06; this.mo.scale.set(0.75 + op * 0.35, 0.15 + op * 1.0, 0.35); this.tong.scale.set(1, op * 0.6, 0.35); this.tong.position.y = 0.165 - op * 0.045; this.sm.visible = op <= 0.06;
     const k = (q.smile || 0).toFixed(2); if (k !== this.smG) { this.smG = k; const c = +k * 0.055, w = 0.085; const pts = [-1, -0.5, 0, 0.5, 1].map((x) => V(x * w, 0.165 + (x * x - 0.5) * c * 1.3, 0.277 - x * x * 0.012)); this.sm.geometry.dispose(); this.sm.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.013, 8); }
   }

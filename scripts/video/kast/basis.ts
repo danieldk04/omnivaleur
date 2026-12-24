@@ -37,6 +37,10 @@ export const palm = () => { const g = new THREE.Group(); let x = 0; for (let i =
 
 export const water = () => { const w = new THREE.Mesh(new THREE.PlaneGeometry(90, 90, 130, 130), new THREE.MeshStandardMaterial({ color: "#2fa3c4", roughness: 0.35, flatShading: true })); w.rotation.x = -Math.PI / 2; w.receiveShadow = true; return w; };
 
+export const kaart = (w: number, h: number, draw: (c: CanvasRenderingContext2D, W: number, H: number) => void, dik = 0.02) => grp(box(w, h, dik, "#fffdf5", undefined, undefined, 0.012), vlak(w - 0.01, h - 0.01, (c, W, H) => { rr(c, 0, 0, W, H, 40, "#fffdf5"); draw(c, W, H); }, [0, 0, dik / 2 + 0.02], undefined, false));
+export const vink = (c: CanvasRenderingContext2D, x: number, y: number, r: number) => { c.fillStyle = "#35b36b"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = r * 0.3; c.lineCap = "round"; c.beginPath(); c.moveTo(x - r * 0.45, y); c.lineTo(x - r * 0.1, y + r * 0.36); c.lineTo(x + r * 0.5, y - r * 0.36); c.stroke(); };
+export const sites = ["Vinted", "Marktplaats", "2dehands", "eBay"], siteKleur = ["#0d8f8a", "#e8843a", "#2b5fb0", "#c8363f"];
+
 export class Basis {
   scene = new THREE.Scene(); sets: Record<string, THREE.Group> = {}; o: Record<string, THREE.Object3D> = {}; mensen: Mens[] = []; los: string[] = ["telh"]; jij!: Mens; zon: THREE.DirectionalLight; hemi: THREE.HemisphereLight; shots: { t: number; set: string; run: (l: number, u: number) => void }[] = []; cam!: THREE.PerspectiveCamera; T = 0;
   constructor(public tijd: Tijd) {

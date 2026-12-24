@@ -1,10 +1,8 @@
 # Social video's NL maken en inplannen (wekelijks, donderdag)
 
-**24-12-2026: lees eerst "Werkwijze sinds 24-12-2026" bovenaan `social-videos.md`; die gaat voor. Minder dan 7 per week mag.**
-
-**Sinds 13-12-2026:** volg eerst "Werkwijze sinds 13-12-2026" bovenaan `social-videos.md` (vooronderzoek op TikTok, Google en
-Instagram voor NL/BE, alle 7 geanimeerd, minstens 3 in de blokstijl uit Werkwijze B). Run donderdag, maar plan alleen dagen die nog
-leeg zijn (kijk met `list_posts`). TikTok NL gaat via Schedchie (uitslag 12-12).
+**Sinds 24-12-2026:** volg "Werkwijze sinds 24-12-2026" bovenaan `social-videos.md`; die gaat voor alles hier: stijl van `scripts/video/kast/`, 3 tot 5 per week, verplichte
+variatie, rustige stem, Omnivaleur hoogstens 1 op de 3 en alleen subtiel in beeld. Run donderdag, plan alleen dagen die nog leeg zijn (kijk met `list_posts`). TikTok NL gaat via
+Schedchie (uitslag 12-12). De NL-video's hoeven niet in het Engels (Daniel, 24-12). Waar hieronder een andere stijl of 7 per week staat, is dat vervallen.
 
 Opdracht van Daniel, 26-11-2026, herzien op 03-12-2026: **"precies hetzelfde als de Engelse routine, met dezelfde nieuwste regels en skills."**
 De NL-lijn volgt daarom `docs/routines/social-videos.md` VOLLEDIG: dezelfde stijl (platte poppetjes in de 3D-reseller-wereld, skill

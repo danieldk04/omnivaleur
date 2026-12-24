@@ -22025,3 +22025,4 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 - Gebouwd: melding op de aanmeldpagina op een telefoon (vooraf en na het aanmelden), `apparaat` in de gebruikersgegevens, privacytekst aangevuld, blok "Waar ze blijven steken" in de trechter op /beheer met controle "Extensiemeting". Oude aanmelders: `leadgen_opslag/aanmeld_apparaat` (59 id's, afgeleid uit GA4).
 - Nameten rond 21-01-2027: aandeel telefoonaanmelders met extensie (was 6 van 20), en of er niet minder aanmeldingen op de telefoon komen.
 - Besluit Daniel: de facturen van voor 03-10-2026 zonder btw waren een test. Niets mee doen, niet meer als actiepunt noemen.
+- 24-12-2026 (namiddag): social video's EN en NL voortaan in de stijl van "Vaste prijs", 3 tot 5 per week, elke video een andere vertelvorm, stem en wereld, Omnivaleur hoogstens 1 op de 3 en alleen klein in beeld. Blokstijl vervallen. NL-video's hoeven niet in het Engels (Daniel).
