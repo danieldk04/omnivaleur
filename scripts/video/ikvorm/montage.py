@@ -8,7 +8,11 @@ def run(*a): sp.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', *a], check=True)
 def lees(p, tempo): return np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', p, '-af', f'atempo={tempo}', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
 # stem: stilte aan begin en eind eraf, gelijk volume, vaste adempauze
 T = S.get('tempo', 1.0); P = S.get('pauzes', {}); t = .15; at = []; uit = [np.zeros(int(.15 * SR), np.float32)]
-for i, l in enumerate(S['lines']):
+woorden = None
+if S.get('heel'):   # een doorlopende opname (Gemini) met tijden uit lijn.py: adem en pauzes blijven zoals ze zijn
+    J = json.load(open(S['heel'][:-4] + '.json')); x = lees(S['heel'], T).copy(); x *= .11 / np.sqrt((x[np.abs(x) > .01] ** 2).mean()); o0 = max(0, J['at'][0][0] / T - .1); x = x[int(o0 * SR):]; V = .08
+    at = [(V + a / T - o0, V + b / T - o0) for a, b in J['at']]; woorden = [[w, *(None, None)] if t_ is None else [w, V + t_[0] / T - o0, V + t_[1] / T - o0] for w, t_ in J['words']]; uit = [np.zeros(int(V * SR), np.float32), x]; t = at[-1][1] + .1
+for i, l in enumerate([] if S.get('heel') else S['lines']):
     x = lees(f'stem/{i:02d}.wav', T); h = SR // 100; r = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)); k = r > .08 * np.percentile(r, 95); j = 0; keep = np.ones(len(r), bool)
     while j < len(r):   # stiltes binnen de zin langer dan 0,3 s inkorten, begin en eind weg
         e = j
@@ -40,16 +44,22 @@ def png(regels, pad, y, px, balk=False, kleur='white'):
         if balk: d.rectangle((0, y - 14, W, y + px + 22), fill=(20, 20, 20, 170))
         d.text(((W - w) / 2, y), r, font=f, fill=kleur, stroke_width=0 if balk else (3 if px < 80 else 9), stroke_fill=(0, 0, 0, 190 if px < 80 else 255)); y += int(px * 1.28)
     im.save(pad)
-caps = []
+caps = []; wn = 0
 for i, l in enumerate(S['ondertitels'] if 'ondertitels' in S else S['lines']):
     w = l.split(); st2 = []; cur = []; gr = i in S.get('groot', [])   # groot: roepende zinnen, weinig woorden tegelijk
     for q in w:
         cur.append(q)
         if q[-1] in '.?!' or len(cur) >= (3 if gr else 6) or (gr and q[-1] == ',') or (q[-1] == ',' and len(cur) >= 3): st2.append(cur); cur = []
     if cur: st2.append(cur)
+    if woorden and len(w) == len(S['lines'][i].split()):   # ondertitels op de echte woordtijden
+        ks = 0
+        for c in st2: g = [z for z in woorden[wn + ks:wn + ks + len(c)] if z[1] is not None]; ks += len(c); g and caps.append((g[0][1] - .04, g[-1][2] + .12, ' '.join(c).rstrip('.,').upper() if gr else ' '.join(c).rstrip('.,').lower(), gr))
+        wn += len(w); continue
+    wn += len(S['lines'][i].split())
     L = [sum(len(q) + 1 for q in c) + (3 if c[-1][-1] in '.?!' else 0) for c in st2]; a, b = at[i]; acc = 0
     for c, n in zip(st2, L): caps.append((a + (b - a) * acc / sum(L), a + (b - a) * (acc + n) / sum(L), ' '.join(c).rstrip('.,').upper() if gr else ' '.join(c).rstrip('.,').lower(), gr)); acc += n
 inp = []; [inp.extend(['-i', f'tmp/s{j:02d}.mp4']) for j in range(len(sh))]; n = len(sh); fc = ''.join(f'[{j}:v]' for j in range(n)) + f'concat=n={n}:v=1:a=0[v0];'; v = 'v0'
+caps = [(a, min(b, caps[q + 1][0]) if q + 1 < len(caps) else b, s, gr) for q, (a, b, s, gr) in enumerate(caps)]   # nooit twee ondertitels tegelijk
 for q, (a, b, s, gr) in enumerate(caps):
     r = [s]; w = s.split()
     if len(s) > (13 if gr else 27) and len(w) > 1: m = min(range(1, len(w)), key=lambda k: abs(len(' '.join(w[:k])) - len(s) / 2)); r = [' '.join(w[:m]), ' '.join(w[m:])]

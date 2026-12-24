@@ -10,7 +10,7 @@
   "En verkoop ik iets op Vinted? Hup! Weg van Marktplaats! Helemaal vanzelf!",
   "Het heet Omnivaleur. Echt, typ nooit meer iets over!"
  ],
- "tempo": 1.0,
+ "tempo": 1.12,
  "pauzes": {
   "0": 0.12,
   "1": 0.16,
@@ -21,7 +21,7 @@
   "6": 0.16,
   "7": 0.3
  },
- "uitloop": 1.0,
+ "uitloop": 0.9,
  "haak_tot": 0,
  "groot": [
   0,
@@ -416,5 +416,6 @@
    "ding",
    0.6
   ]
- ]
+ ],
+ "heel": "../v3/a25.wav"
 }

@@ -91,3 +91,5 @@ Open: lengte 33 tot 45 s ligt boven de 15 tot 25 s uit de routine (EN is ook ~35
 ## Start, 26-11-2026
 Daniel startte een NL-lijn: eigen Schedchie-subaccount "Omnivaleur NL", alleen Instagram, TikTok en YouTube, plaatsing elke donderdag.
 Nog geen NL-data en geen NL-voorbeeldaccounts bekeken. Eerste run: donderdag 03-12-2026.
+
+- 24-12-2026: video in ik-vorm "Nee, nee, nee" (eigen beelden) klaar in twee stemopnames, wacht op keuze van Daniel, niet ingepland. Daniel wil hiervoor een gewone Nederlandse stem, geen kloon van zijn eigen stem. Werkwijze in docs/routines/social-videos.md.

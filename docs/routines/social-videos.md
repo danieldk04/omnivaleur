@@ -35,6 +35,9 @@ duidelijkste opname, `montage.py` monteert; `voorbeeld-script.json` toont de opz
 nooit "toen kwam ik Omnivaleur tegen". Geen gezicht, geen leesbare adreslabels. Eerste versie afgekeurd (24-12): "niet menselijk genoeg", "meer enthousiasme, uitbundigheid, vooral uitdrukking in de hook". Les: gebruik als stemvoorbeeld zijn ECHTE stem
 (`~/tts-lokaal/tijd/ref-echt.wav`, uit de Video Pitch van 10-08-2026), nooit de oude kloon, die lag vijf halve tonen te hoog. Schrijf spreektaal met uitroepen ("Nee joh!", "Hup!"), begin met een
 emotie en niet met een uitleg, `exaggeration` 0,8 tot 1,3. Neem elke zin twee keer op en de haak drie keer, en laat Daniel de haak kiezen.
+**Stem sinds 24-12-2026 (Daniel: "gebruik gewoon normale nederlandse stem ipv mijn stem"):** geen kloon van zijn stem meer, wel een gewone Nederlandse Gemini-stem (Achird). Neem de hele tekst in één
+opname op met `scripts/video/ikvorm/gemini_heel.py`, haal de woordtijden op met `lijn.py` en zet `"heel": "<opname.wav>"` in het script. Modellen met een eigen gratis limiet:
+`gemini-2.5-flash-preview-tts` en `gemini-3.1-flash-tts-preview`.
 
 **Omnivaleur: af en toe en heel subtiel.** Hoogstens 1 op de 3 video's. Alleen in beeld, klein en als onderdeel van de grap (het scherm van het slimme exemplaar, de tablet van
 mama), nooit in de gesproken tekst, geen eindkaart, geen aanbieding. Voorbeelden: `natuur.ts` en `mama.ts`. De rest heeft geen product.
