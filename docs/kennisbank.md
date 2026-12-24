@@ -17,11 +17,76 @@ Bijwerken: `python3 scripts/export_kennisbank.py` en het resultaat committen.
 
 ---
 
+## ga4-bots-tel-engaged
+
+*24-12-2026 — GA4-bezoek van omnivaleur.com zit vol bots; vergelijk conversie alleen op engagedSessions en per landingspagina*
+
+Op 24-12-2026 leek het bezoek verdubbeld en het aandeel aanmeldingen gehalveerd na de nieuwe site. Het waren bots (Direct uit VS, Brazilië, Indonesië, 0 tot 3 s) en Engelse bloglezers die zich nooit aanmelden. Op bezoeken die echt keken was home en /nl gelijk: 7,3% en 7,0%.
+
+**Why:** ik meldde Daniel eerst een "tweede lek" dat er niet was.
+**How to apply:** noem een daling in aanmelding per bezoek pas na uitsplitsing op kanaal, land en landingspagina met `engagedSessions`. Zie "feedback-bewijs-en-beeld".
+
+---
+
+## feedback-humor-niet-steeds-hetzelfde
+
+*24-12-2026 — 24-12-2026 - animatiestijl goed, humor nog niet; steeds dezelfde grap (slachtoffer, onredelijke ander, escalatie). Eerst de motor van de grap kiezen*
+
+Daniel over zes video's in de goedgekeurde stijl: "opzich prima, maar humor nog steeds niet ideaal, het komt de hele tijd wel een beetje op hetzelfde neer."
+
+**Why:** andere vorm, stem en decor verbergen niet dat de grap zelf dezelfde is.
+
+**How to apply:** docs/social-video-humor-gids.md (bovenaan) en docs/social-video-grappen.md: per video een andere motor, hoofdfiguur doet zelf iets doms, eerst op papier. Zie "feedback-geen-poppetjes-ai-stem", "feedback-video-menselijk-en-komisch".
+
+---
+
+## feedback-geen-poppetjes-ai-stem
+
+*24-12-2026 — 24-12-2026 - simpele poppetjesvideo's zijn AI-slop, eigen opnames ook niet; wel uitgewerkte animatie of AI zoals virale makers*
+
+Daniel keurde op 24-12-2026 zeven simpele animaties af ("AI slop") en daarna ook een montage van zijn eigen Revaleur-opnames ("gebruik deze beelden niet"). AI en animatie mogen, getekend en realistisch, zoals andere merken en makers viraal gaan.
+
+**Why:** onze video's hielden een kamer en houding aan en lieten de voorwerpen niet zien. Ook ergerde hem oppervlakkig onderzoek.
+
+**How to apply:** "Werkwijze sinds 24-12-2026" in docs/routines/social-videos.md; basis `scripts/video/kast/`. Liever een goede dan zeven matige. Meten per account en topvideo's echt bekijken. Zie "feedback-geen-cartoonvideos", "feedback-geen-eigen-gezicht".
+
+**Goedgekeurd 24-12-2026:** de stijl van "Vaste prijs" ("Ja, hierop door"): elk woord in beeld, elke wending een nieuwe plek, 20 tot 30 s.
+
+**Aanvulling 24-12-2026:** stem niet te snel (2,8 tot 3,5 woorden per seconde), altijd variatie inbouwen (vorm, figuur, wereld, stem), Omnivaleur af en toe en heel subtiel in beeld, geen eindkaart. NL-video's niet vertalen naar het Engels.
+
+---
+
+## feedback-video-zelflerend-testen
+
+*23-12-2026 — 23-12-2026 - lange video's 1-2 dagen per week, 3-5 stuks; concurrenten bestuderen, steeds nieuwe concepten en kleine variabelen testen*
+
+Daniel wil in 1 tot 2 dagen per week 3 tot 5 lange kwaliteitsvideo's inplannen, en een systeem dat leert: kijken hoe concurrenten views halen en viral gaan, ideeën uitproberen ("dit zou misschien kunnen werken"), A/B-testen en kleine variabelen testen.
+**Why:** hij wil niet in één concept vast blijven haken; wat bij een concurrent of klant werkte is de volgende proef.
+**How to apply:** routine draait ma en vr, 2 per run; `scripts/video/long/concurrenten.py` en `logboek.py ideeen`; om en om gewone video en proef. Zie "project-youtube-longform" en "feedback-geen-cartoonvideos".
+
+---
+
+## feedback-altijd-persoonlijke-pagina
+
+*23-12-2026 — Vaste werkwijze voor wie om de video vraagt, altijd een persoonlijke pagina (/jouw/<code>) met eigen advertenties per platform en vragen op maat*
+
+Daniel, 23-12-2026: wie om de video vraagt krijgt ten alle tijde een persoonlijke landingspagina, en "sla op dat je dit voortaan altijd op deze manier doet" (gezegd bij het versturen van de eerste twee, na goedkeuring van het ontwerp).
+
+**Why:** de lead moet meteen aan zijn eigen spullen zien wat Omnivaleur doet; de eerste versie vond hij te basic.
+**How to apply:**
+1. Hele mailwisseling lezen (zie "feedback-eerst-hele-mailbox"); nee-zeggers overslaan.
+2. `python3.13 scripts/voorraadpagina.py maak <adres> --voornaam X --naam "Winkel"`, eigen vragen van de lead met `--vraag "vraag => antwoord"` (feiten uit klantenservice-brein.md).
+3. De pagina zelf bekijken, mail volgens sjabloon 1b, volledig in de chat tonen (zie "feedback-concept-altijd-in-chat").
+4. Versturen na zijn akkoord, als antwoord in dezelfde mailwisseling. Alleen als er geen pagina te maken is: de losse video.
+Ontwerp dat hij wil: advertenties zoals het platform ze echt toont, hyperpersoonlijke vragen, geen generieke mock-ups.
+
+---
+
 ## project-youtube-longform
 
-*22-12-2026 — Lange horizontale YouTube-uitlegvideo's (sinds 22-12-2026); recept, stijl en wat nog op Daniels oordeel wacht*
+*22-12-2026 — Lange horizontale YouTube-uitlegvideo's (sinds 22-12-2026); recept, stijl en wat er geplaatst is*
 
-Daniel vroeg op 22-12-2026 om lange horizontale uitlegvideo's voor YouTube: zonder gezicht, met voice-over, snel, geen AI-slop, onderwerpen op zoekdata, ook Omnivaleur-tutorials. Proef 1 (Vinted-algoritme, Engels, 5:37) is gemaakt; zijn oordeel over stijl en stem volgt nog.
+Daniel vroeg op 22-12-2026 om lange horizontale uitlegvideo's voor YouTube: zonder gezicht, met voice-over, snel, geen AI-slop, onderwerpen op zoekdata, ook Omnivaleur-tutorials. Proef 1 (Vinted-algoritme, Engels, 5:37) is gemaakt. Oordeel: goed, maar altijd ondertitels in beeld, informatiever, menselijker beeld, en een uitlegstem met gezag in plaats van spanning (spanning hoort bij shorts). Stem gekozen: Gemini Sadaltager. Daarna vroeg hij twee volledige versies om te vergelijken: A gefilmd met echte productfoto's, B animatie; snelheid behouden, informatief en aantrekkelijk samen. Hij vond beide "echt top" en liet ze allebei plaatsen: A openbaar op 22-12, B ingepland op 27-12 18:00; de cijfers beslissen welke stijl blijft.
 
 **Why:** hij wil naast de korte social video's ook vindbare uitleg op YouTube.
 **How to apply:** volg `docs/youtube-longform.md`. Stuur tijdens lang werk uit jezelf een tussenstand en een kort fragment, zodat hij kan ingrijpen (zijn verzoek van 22-12). ElevenLabs-tegoed eerst nagaan: het is gedeeld met de socialroutines. Zie "reference-elevenlabs-sleutel" en "social-videos-animatie".
@@ -37,6 +102,16 @@ Besluit 22-12-2026: Facebook en YouTube volledig zelf beheren. Geen concepten of
 **Why:** hij doet er zelf niets mee; conceptberichten bleven liggen en leverden niets op.
 
 **How to apply:** plaatsen loopt via de sociale ronde (LaunchAgent), plafonds staan in docs/routines/klachtenronde.md. Alleen naar Daniel: waarschuwing of verlopen login, of iemand die een privégesprek wil. Zie "feedback-zelf-mailen-overtuigend".
+
+---
+
+## feedback-geen-eigen-gezicht
+
+*22-12-2026 — Daniel wil zijn eigen gezicht of foto niet in thumbnails of video's*
+
+Daniel, 22-12-2026: "inderdaad niet mijn eigen gezicht erop" (YouTube-thumbnails).
+**Why:** eigen voorkeur, uitgesproken bij de thumbnailopties.
+**How to apply:** gebruik stockgezichten of getekende gezichten; ook nooit als testvariant. Zie "project-youtube-longform".
 
 ---
 
