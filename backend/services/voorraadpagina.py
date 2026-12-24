@@ -11,6 +11,8 @@ import json
 import re
 import secrets
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
 
 from backend.services import voorraad_advertenties as va, voorraad_vragen as vv
 
@@ -52,8 +54,25 @@ def _kenmerk(l: dict, sleutel: str) -> str:
     return next((str(a.get("value") or "")[:40] for a in l.get("attributes") or [] if a.get("key") == sleutel), "")
 
 
-def uit_zoekantwoord(data: dict, verkoper_id: int) -> tuple[int, list[dict]]:
+# Wel een plek op Vinted, maar geen artikel dat een verkoper daar herkent (24-12-2026: een hygienebox voor het toilet).
+GEEN_VOORBEELD = ("klussen ", "witgoed onderdelen")
+
+
+@lru_cache(maxsize=1)
+def rubrieken_voor_vinted() -> frozenset[int]:
+    """Marktplaats-rubrieknummers die Omnivaleur ook op Vinted kan plaatsen, uit de tabellen van de extensie zelf.
+    Een voorbeeld op de pagina staat op alle vier de kanalen, en Vinted is het strengst (Daniel, 24-12-2026)."""
+    from backend.services.platformregels import NIET_OP_VINTED
+    ext = Path(__file__).resolve().parents[2] / "extension"
+    nummers = re.findall(r'"([^"\n]+)":\s*\{\s*cat1:\s*\d+,\s*cat3:\s*(\d+)', (ext / "background.js").read_text(encoding="utf-8"))
+    op_vinted = set(re.findall(r'^\s*"([^"\n]+)":\s*\[', (ext / "content/vinted.js").read_text(encoding="utf-8"), re.M))
+    return frozenset(int(nr) for naam, nr in nummers
+                     if naam in op_vinted and naam not in NIET_OP_VINTED and not naam.startswith(GEEN_VOORBEELD))
+
+
+def uit_zoekantwoord(data: dict, verkoper_id: int, zonder: list[str] | tuple = ()) -> tuple[int, list[dict]]:
     """Totaal en voorbeelden, alleen van deze verkoper en met foto.
+    Alleen uit rubrieken die ook op Vinted kunnen, en niet wat in `zonder` staat (deel van de titel).
     Bieden mag ook (23-12-2026: een verkoper met 266 advertenties had alleen biedadvertenties); een prijs gaat voor."""
     voorbeelden, gezien = [], set()
     for l in data.get("listings") or []:
@@ -66,6 +85,8 @@ def uit_zoekantwoord(data: dict, verkoper_id: int) -> tuple[int, list[dict]]:
         elif prijs.get("priceType") not in ("FIXED", "MIN_BID") or not isinstance(cent, int) or cent <= 1:
             continue
         if not titel or not foto or titel.lower() in gezien:
+            continue
+        if l.get("categoryId") not in rubrieken_voor_vinted() or any(z.lower() in titel.lower() for z in zonder):
             continue
         gezien.add(titel.lower())
         voorbeelden.append({"titel": titel[:80], "cent": cent, "foto": foto[0], "fotos": foto, "tekst": _tekst(l),

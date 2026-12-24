@@ -8,9 +8,9 @@ from backend.services import herkomst, voorraadpagina as vp
 NAV = {"sec-fetch-mode": "navigate", "sec-fetch-dest": "document", "user-agent": "Mozilla/5.0 Chrome/140"}
 
 
-def _l(titel="Stoel", sid=7, cent=2550, soort="FIXED", foto="//images.marktplaats.com/a.jpg"):
+def _l(titel="Stoel", sid=7, cent=2550, soort="FIXED", foto="//images.marktplaats.com/a.jpg", cat=22):
     return {"title": titel, "sellerInformation": {"sellerId": sid}, "priceInfo": {"priceCents": cent, "priceType": soort},
-            "imageUrls": [foto]}
+            "imageUrls": [foto], "categoryId": cat}
 
 
 def _pagina(**kw):
@@ -31,6 +31,15 @@ def test_alleen_eigen_advertenties_met_foto_prijs_eerst():
     n, vb = vp.uit_zoekantwoord({"totalResultCount": 40, "listings": rijen}, 7)
     assert n == 40 and [v["titel"] for v in vb] == ["Stoel", "Kan"]
     assert [vp._prijs(v["cent"]) for v in vb] == ["€ 25,50", "Bieden"]
+
+
+def test_voorbeelden_alleen_uit_rubrieken_die_ook_op_vinted_kunnen():
+    nummers = vp.rubrieken_voor_vinted()
+    assert len(nummers) > 500  # leest de tabellen van de extensie; verandert de opmaak daar, dan valt dit om
+    assert {22, 744, 1655, 1400} <= nummers  # ringen, effectpedalen, Nintendo DS, fotostudio
+    assert not {266, 256, 1398, 2752} & nummers  # sanitair, verzenddozen, elektronicaonderdelen, modelbouwvliegtuigen
+    rijen = [_l("Hygienebox", cat=266), _l("Ring"), _l("Zonder rubriek", cat=None), _l("Volvo 760")]
+    assert [v["titel"] for v in vp.uit_zoekantwoord({"listings": rijen}, 7, ["volvo"])[1]] == ["Ring"]
 
 
 def test_plan_past_bij_aantal():
