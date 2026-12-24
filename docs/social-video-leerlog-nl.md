@@ -3,6 +3,12 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## 24-12-2026: run afgebroken, ElevenLabs-tegoed op (55 credits, nodig ongeveer 6.000)
+Geen video's gemaakt voor 27-12 t/m 02-01. De NL-posts staan alleen tot en met 26-12 ingepland, dus vanaf 27-12 is het kanaal leeg tot dit is opgelost.
+Gedaan: onderzoek (`docs/social-video-trends-onderzoek.md`), meting van YouTube NL (zie onderzoek: korter dan 40 s wint, 73 s verliest) en drie nieuwe NL-blokverhalen geschreven en geregistreerd: `scripts/video/poly3d/videos11.py` (nl-kerstboom, nl-video, nl-oudnieuw). Ze zijn nog niet gebouwd (de stem faalde bij `build.py` met 401 quota_exceeded).
+Geen noodstem gebruikt: de Gemini-stem is alleen voor lange video's goedgekeurd, een Nederlandse Kokoro-stem bestaat niet, en ik kan niet horen of een andere stem werkt.
+Plan zodra er tegoed is: `build.py` en `render.sh` voor de drie blokken (callum, dex, callum), daarna stick2d (regels, dilemma) en een reseller3d-video, zelfde week, plaatsen 18:00 op de dan nog lege dagen.
+
 ## 17-12-2026: feedback Daniel op week 51
 Drie 3D-animaties goed bevonden. Twee realistische POV-video's (checken, kerstavond) afgekeurd: beeld en stem klinken AI, verhaal random.
 Vervangen door twee animaties zonder product: lamp (vijf euro, "Kun je dat bewijzen?") en trui (tante Ria koopt haar eigen trui terug).

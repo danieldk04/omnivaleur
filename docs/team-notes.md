@@ -21988,3 +21988,5 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 
 ## 24-12-2026: klantronde (Claude, geplande taak, Daniels hoofdaccount)
 - Eén vraag van een lead beantwoord (sjsaudio: kan Omnivaleur van Marktplaats importeren en elders plaatsen: ja, via Import, zakelijk account via de Admarkt-schakelaar). Zeven nee-antwoorden, geen reactie nodig. Onboardingmail aan een nieuw account zonder extensie. WhatsApp niet gelezen: toegang kan in een geplande run niet worden goedgekeurd. Klantfouten: kenmerkencontrole schoon (192 plaatsingen, 6 klanten), 3 open foutsoorten zijn klant-eigen (extensie sinds 01-12 niet gezien, advertentie niet in overzicht).
+
+- 24-12-2026 (NL-socialroutine): ElevenLabs-tegoed op, geen NL-video's gemaakt voor 27-12 t/m 02-01. Scripts voor drie blokvideo's staan klaar (`videos11.py`). Geen noodstem gebruikt, bewust. Escalatie `elevenlabs-tegoed-op` gemeld.

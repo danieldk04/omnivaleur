@@ -1,5 +1,11 @@
 # Trendonderzoek per run (nieuwste bovenaan)
 
+## 24-12-2026, NL (geplande run, voor 27-12 t/m 02-01)
+Niet gelukt: TikTok-zoeken in de ingebouwde browser eist inloggen (geen resultaten), Claude in Chrome was niet verbonden, dus ook geen Instagram. WebSearch gaf alleen algemene lijsten (december: couple montage, advent, Elf on the Shelf; TikTok Shop is sinds juni in NL en BE), niets over reselling.
+Wel gezien: TikTok-zoekterm-suggesties via Schedchie rond "vinted": verkoop tips, verkopen, inpakken, babykleding, merken tips, drop, business. Google NL: vinted verkopen (belastingdienst, tips, naar frankrijk), marktplaats verkopen (betaalverzoek, belastingdienst), vinted pakketje (niet opgehaald, kwijt, inpakken, inleveren). YouTube NL: kringloop shoplog en vlog, vinted pakketjes inpakken.
+Eigen cijfers (YouTube NL, 30 dagen): 13.038 weergaven, 90,8% gemiddeld bekeken, 11 abonnees. NL 8.403 en BE 2.173 van de kijkers; leeftijd vooral 25 tot 44. Beste: "Hij komt de bank vanavond halen" (35 s, 1.620 weergaven, 26 s kijktijd), Negen pakketjes nul tape (20 s, 1.187), kringloopwinst (22 s, 774). De 73 s blokvideo (schoonouders) deed 249: te lang. Blok van 36 tot 39 s: 737 tot 765.
+Hooks hieruit: een koper die absurde extra's vraagt (video, tomaat), de kerstboom die verkeerd vervoerd wordt, oud en nieuw alles weg voor middernacht, dilemma verkopen of vertellen, regels-serie. Overgeslagen: belastingdienst-vragen (juridisch, geen grap) en oplichting (maakt kopers bang).
+
 ## 22-12-2026 (later), EN: Instagram in Daniels Chrome (ingelogd), zoeken op "reseller animation" en "storytime animation"
 Cijfers komen uit de postpagina's (likes/reacties; weergaven zijn niet te zien). Alleen de vorm wordt overgenomen.
 **Wat viraal gaat (storytime animation):**

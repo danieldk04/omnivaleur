@@ -219,3 +219,6 @@ VIDEOS.update(videos9.VIDEOS)
 
 import videos10
 VIDEOS.update(videos10.VIDEOS)
+
+import videos11
+VIDEOS.update(videos11.VIDEOS)
