@@ -205,7 +205,7 @@
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             ${tel ? `<button class="pt-groot" id="pt-link-knop" onclick="OBPoort.mailLink()">Email me the link</button>` : ""}
             <button class="pt-licht" onclick="OBPoort.kopieer()">Copy link</button>
-          </div></div>${beeldChrome("Chrome on your computer")}`;
+          </div>${tel ? herinnerHtml() : ""}</div>${beeldChrome("Chrome on your computer")}`;
     }
     const inloggen = r.sub === "inloggen";
     return `<div>
@@ -279,6 +279,38 @@
     }
     P.tik();
   };
+  // Wie zich op de telefoon aanmeldt zit zelden naast zijn computer (24-12-2026: 6 van
+  // de 20 kregen de extensie, op een computer 78%). Daarom kiest hij zelf wanneer de
+  // link komt. Na 19:00 is er geen "vanavond" meer.
+  const HERINNER_SLEUTEL = "ob_herinner_computer";
+  function herinnerHtml() {
+    let op = 0; try { op = Date.parse(opslag.lees(HERINNER_SLEUTEL) || "") || 0; } catch (e) { op = 0; }
+    if (op > Date.now()) {
+      const vandaag = new Date(op).toDateString() === new Date().toDateString();
+      return `<p style="margin:16px 0 0;font-weight:650" role="status">${vandaag
+        ? "Done. You get the link tonight at 19:30." : "Done. You get the link tomorrow at 10:00."}</p>`;
+    }
+    return `<p style="margin:16px 0 8px">Not at your computer now? Pick when you want the link:</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            ${new Date().getHours() < 19 ? `<button class="pt-licht" onclick="OBPoort.herinner(this,'vanavond')">Tonight at 19:30</button>` : ""}
+            <button class="pt-licht" onclick="OBPoort.herinner(this,'morgen')">Tomorrow at 10:00</button>
+          </div>`;
+  }
+  P.herinner = async function (knop, moment) {
+    const toast = g("showToast");
+    if (knop) knop.disabled = true;
+    try {
+      const res = await g("apiFetch")(`${g("API")}/api/account/herinner-computer`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ moment }) });
+      if (!res.ok) throw new Error("http " + res.status);
+      opslag.zet(HERINNER_SLEUTEL, (await res.json()).op);
+      P.tik();
+    } catch (e) {
+      if (knop) knop.disabled = false;
+      if (typeof toast === "function") toast("That did not work. Use Copy link instead.");
+    }
+  };
+
   P.mailLink = async function () {
     const knop = document.getElementById("pt-link-knop");
     const t = g("showToast");

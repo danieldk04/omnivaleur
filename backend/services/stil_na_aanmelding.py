@@ -23,6 +23,8 @@ import logging
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+from backend.services import computer_herinnering
+
 logger = logging.getLogger(__name__)
 
 OPSLAG = "stil_na_aanmelding"
@@ -155,8 +157,15 @@ async def mail_wie_stil_zit(now: datetime | None = None) -> int:
     al = _lees_opslag(opslag_db)
     if al is None:
         return 0
+    try:   # wie zelf een moment koos voor de link naar zijn computer, krijgt die en niet ook deze
+        gekozen = computer_herinnering.lees(opslag_db)
+    except Exception as e:  # noqa: BLE001
+        logger.error(f"Stilstandmail: gekozen momenten niet te lezen ({e}); niemand gemaild.")
+        return 0
     verstuurd = 0
     for uid, gezien in wie_krijgt_hem(get_db(), now, al):
+        if uid in gekozen:
+            continue
         try:
             gebruiker = get_admin_db().auth.admin.get_user_by_id(uid)
             adres = gebruiker.user.email if gebruiker and gebruiker.user else None

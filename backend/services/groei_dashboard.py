@@ -18,7 +18,7 @@ from backend.services.week_dashboard import grens_ts, kanaal_naam, telt_mee_op, 
 
 # Ophogen als een cijfer bewust anders berekend wordt; anders meldt de zelfcontrole dat de
 # geschiedenis veranderd is.
-REKENWIJZE = 2
+REKENWIJZE = 3
 CONTENT = Path(__file__).resolve().parent.parent / "content"
 ACTIEF_DAGEN = 2       # zelf iets gedaan op minstens zoveel dagen in de week
 GROOT_ARTIKELEN = 100  # wie er zoveel inleest, betaalt meestal (14 van 25, daaronder 3 van 81; 23-12-2026)
@@ -233,7 +233,7 @@ def bezoek_per_week(bezoek: dict[float, int] | None, maandagen: list[date]) -> l
 
 
 def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, verwijzingen,
-         door_mail, tabel, bezoek_per_dag, mrr_standen=None, act_oud=None, geld=None,
+         door_mail, tabel, bezoek_per_dag, bezoek_site=None, mrr_standen=None, act_oud=None, geld=None,
          extensie=None, apparaat_oud=None) -> dict:
     """Alles wat het groeischerm nodig heeft. Onbekende bronnen blijven None, nooit 0."""
     inst = lees("groei_instellingen.json", {})
@@ -242,12 +242,12 @@ def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, ve
     gebruikers, items = gebruikers or [], items or []
     artikelen7 = artikelen_binnen_7_dagen(gebruikers, items)
     act = activiteit(act_oud, jobs) if jobs is not None else None
-    bezoek = None
-    if bezoek_per_dag:
-        bezoek = {datetime.fromisoformat(d).replace(tzinfo=timezone.utc).timestamp(): v
-                  for d, v in ((f"{k[:4]}-{k[4:6]}-{k[6:]}" if len(k) == 8 else k, v)
-                               for k, v in bezoek_per_dag.items())}
 
+    def per_dag(d):
+        return {datetime.fromisoformat(f"{k[:4]}-{k[4:6]}-{k[6:]}" if len(k) == 8 else k).replace(tzinfo=timezone.utc).timestamp(): v
+                for k, v in d.items()} if d else None
+
+    bezoek = per_dag(bezoek_per_dag)
     stand_nu = mrr_nu(subs) if subs is not None else None
     betalers, mrr = [None] * n, [None] * n
     if subs is not None and eerste is not None:
@@ -290,7 +290,7 @@ def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, ve
         "kosten_peildatum": inst.get("kosten_peildatum"),
         "trechter": trechter_tijd.bouw(
             gebruikers=gebruikers, artikelen7=artikelen7, extensie=extensie, eerste=eerste if subs is not None else None,
-            klant_van_user=klant_van_user, bezoek=bezoek, apparaat_oud=apparaat_oud,
+            klant_van_user=klant_van_user, bezoek=per_dag(bezoek_site), apparaat_oud=apparaat_oud,
             lijst=lees("experimenten.json", []), nu=nu),
         "klanten": nieuwe_klanten(gebruikers, items, jobs or [], eerste, klant_van_user,
                                   door_mail, verwijzingen, nu),

@@ -267,6 +267,15 @@ def start_scheduler():
         id="stil_na_aanmelding",
         replace_existing=True,
     )
+    # De link naar de computer op het moment dat de klant zelf koos (24-12-2026).
+    from backend.services.computer_herinnering import verstuur as computer_link_versturen
+    _scheduler.add_job(
+        _off_the_request_loop(computer_link_versturen),
+        "interval",
+        minutes=10,
+        id="computer_herinnering",
+        replace_existing=True,
+    )
     # Twee seintjes aan Daniel (23-12-2026): betalende klanten die 30 dagen niets doen,
     # en nieuwe chargebacks bij Stripe. De klant krijgt hier zelf niets van.
     from backend.services.betaalsignalen import meld_chargebacks, meld_stille_betalers

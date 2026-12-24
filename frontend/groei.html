@@ -248,7 +248,7 @@ function toonTrechter(d) {
       const uitleg = p == null ? (x[k] ? 'nog niemand had genoeg tijd, of we maten dit nog niet' : 'niet gemeten') : k === 'aanmelding' ? `${x[k][0]} aanmeldingen op ${x[k][1]} bezoeken` : `${x[k][0]} van ${x[k][1]} aanmelders`;
       return cel(x, p == null ? 0 : k === 'aanmelding' ? p / maxA * 100 : p, tTekst(x[k]), p == null ? '' : k === 'aanmelding' ? x.aanmeldingen : `${x[k][0]}<em> van </em>${van}`, x.lopend || van < 10, uitleg);
     }).join(''), k === t.lek)).join('') + `</div>
-    <p class="muted">Vanaf de extensie is het percentage van alle aanmelders, binnen 7 dagen (betalen binnen 30). Lichte balken: maand loopt nog, of minder dan 10 mensen.${app ? ` Extensie aan, laatste 8 weken: ${app}.` : ''}</p>
+    <p class="muted">Bezoek telt alleen mensen die echt keken, zonder bots en zonder lezers van losse blogartikelen. Vanaf de extensie is het percentage van alle aanmelders, binnen 7 dagen (betalen binnen 30). Lichte balken: maand loopt nog, of minder dan 10 mensen.${app ? ` Extensie aan, laatste 8 weken: ${app}.` : ''}</p>
     <h3 class="tussen">Wat deed elke belangrijke wijziging?</h3>
     <div class="t-lijst">${W.slice().reverse().map((w) => `<div class="t-wijz" id="tw-${w.nr}"><span class="t-nr">${w.nr}</span><div><b>${veilig(w.titel)}</b><div class="muted">${dm(w.datum)}${w.ook.length ? ` · tegelijk met ${w.ook.join(' en ')}, dus niet los te zien` : ''}</div></div>
       <div class="t-eff"><span class="muted">${T_STAP[w.stap]}</span><br>${tTekst(w.voor)} → ${w.na && w.na[1] && w.status !== 'te vroeg' ? tTekst(w.na) : '…'}</div><span class="chip ${T_KLEUR[w.status] || ''}">${w.status}</span></div>`).join('')}</div>

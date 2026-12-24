@@ -182,16 +182,24 @@ _NIET_DE_SITE = ("/app", "/login", "/beheer", "/admin", "/ebay-callback", "/shop
 _MACHINES = ("CN", "SG")   # botverkeer, gemeten 12-12-2026
 
 
-def bezoek_per_dag(start: str, end: str) -> dict[str, int]:
-    """Bezoeken aan de openbare site per dag, zonder klanten die inloggen en zonder bots."""
+def bezoek_per_dag(start: str, end: str, zonder_blog: bool = False) -> dict[str, int]:
+    """Bezoeken aan de openbare site per dag, zonder klanten die inloggen en zonder bots.
+
+    Telt alleen bezoeken waarbij echt gekeken is (GA4 "engaged": 10 seconden, twee pagina's of
+    een belangrijke klik). Gemeten 24-12-2026: van de 2.262 bezoeken in acht weken waren er honderden
+    een bot uit Amerika, Brazilië of Indonesië die er 1 seconde was; het bezoek leek te verdubbelen en
+    het aandeel dat zich aanmeldt te halveren. `zonder_blog` laat ook de lezers van losse artikelen
+    weg: van de ruim 200 echte lezers in veertien weken meldde zich niemand aan."""
     out: dict[str, int] = {}
-    for r in _run(dimensions=["date", "landingPage", "countryId"], metrics=["sessions"],
+    for r in _run(dimensions=["date", "landingPage", "countryId"], metrics=["engagedSessions"],
                   start=start, end=end, limit=100000):
         d, pad = str(r.get("date") or ""), str(r.get("landingPage") or "(not set)")
         if len(d) != 8 or not d.isdigit() or r.get("countryId") in _MACHINES or pad.startswith(_NIET_DE_SITE):
             continue
+        if zonder_blog and pad.startswith(("/reseller-tools/", "/nl/reseller-tools/")):
+            continue
         dag = f"{d[:4]}-{d[4:6]}-{d[6:]}"
-        out[dag] = out.get(dag, 0) + int(r.get("sessions") or 0)
+        out[dag] = out.get(dag, 0) + int(r.get("engagedSessions") or 0)
     return out
 
 

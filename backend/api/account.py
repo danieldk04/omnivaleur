@@ -23,6 +23,7 @@ import asyncio
 import json
 import logging
 from datetime import datetime, timezone
+from typing import Literal
 
 import stripe
 from fastapi import APIRouter, Depends, HTTPException
@@ -312,6 +313,25 @@ async def link_naar_computer(user=Depends(get_current_user_full)):
         _LINK_MAILS.get(user.id, []).clear()
         raise HTTPException(status_code=502, detail="The email could not be sent right now. Use Copy link instead.")
     return {"ok": True}
+
+
+class ComputerMoment(BaseModel):
+    moment: Literal["vanavond", "morgen"]
+
+
+@router.post("/herinner-computer")
+async def herinner_computer(body: ComputerMoment, user=Depends(get_current_user_full)):
+    """Op de telefoon aangemeld: de klant kiest zelf wanneer hij de link wil krijgen."""
+    from backend.database import get_admin_db
+    from backend.services import computer_herinnering
+    if not user.email:
+        raise HTTPException(status_code=400, detail="No email address on this account")
+    try:
+        op = await asyncio.to_thread(computer_herinnering.zet, get_admin_db(), user.id, body.moment)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("computerherinnering niet bewaard voor %s: %s", user.id, e)
+        raise HTTPException(status_code=502, detail="The email could not be sent right now. Use Copy link instead.")
+    return {"ok": True, "op": op.isoformat()}
 
 
 class HulpVraag(BaseModel):

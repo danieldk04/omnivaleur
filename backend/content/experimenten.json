@@ -28,5 +28,6 @@
   {"datum": "2026-12-23", "titel": "42 nieuwe functie- en kanaalpagina's, en stemmen op de volgende marktplaats", "metriek": "bezoek", "trechter": "aanmelding"},
   {"datum": "2026-12-23", "titel": "Vijf gidsen (crosslisting, beste apps, alternatieven, Vinted Pro) en Over ons-pagina", "metriek": "bezoek"},
   {"datum": "2026-12-24", "titel": "Aanmelden op de telefoon: vooraf zeggen dat je verder gaat op een computer", "metriek": "geactiveerd_pct", "trechter": "extensie"},
+  {"datum": "2026-12-24", "titel": "Op de telefoon aangemeld: zelf kiezen wanneer de link naar de computer komt", "metriek": "geactiveerd_pct", "trechter": "extensie"},
   {"datum": "2026-12-29", "titel": "Uitlegvideo over Vinted-verzending, met twee Shorts", "metriek": "bezoek"}
 ]

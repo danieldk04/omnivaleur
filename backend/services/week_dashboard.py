@@ -1657,8 +1657,8 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
             "verkopen": _tel_per_week(verkopen, alle_weken) if advertenties is not None and items is not None else None,
             "google_klikken": google_klikken(alle_weken),
         }
-        bezoek = (ga4.bezoek_per_dag(alle_weken[0].isoformat(), date.today().isoformat())
-                  if ga is not None else None)
+        bezoek, bezoek_site = ((ga4.bezoek_per_dag(alle_weken[0].isoformat(), date.today().isoformat(), zonder_blog=z)
+                                if ga is not None else None) for z in (False, True))
         inst = groei_dashboard.lees("groei_instellingen.json", {})
         g = {k: f.result() for k, f in f_geld.items()}
         geld = None
@@ -1672,7 +1672,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
             maandagen=alle_weken, gebruikers=gebruikers, items=items, jobs=jobs, subs=subs, eerste=eerste,
             klant_van_user=klant_van_user, verwijzingen=verwijzingen,
             door_mail=set(mailonderzoek["door_mail"]) if mailonderzoek else set(),
-            tabel=tabel_voor_groei, bezoek_per_dag=bezoek, mrr_standen=_leadgen("mrr_standen"),
+            tabel=tabel_voor_groei, bezoek_per_dag=bezoek, bezoek_site=bezoek_site, mrr_standen=_leadgen("mrr_standen"),
             act_oud=_leadgen("groei_activiteit"), geld=geld, extensie=extensie,
             apparaat_oud=_leadgen("aanmeld_apparaat"))
         groei["kanalen"] = kn
