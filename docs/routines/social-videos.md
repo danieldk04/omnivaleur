@@ -32,7 +32,9 @@ Hergebruik figuren als running gag (Henk mag even langskomen), nooit een heel ve
 **Tweede lijn, alleen als Daniel erom vraagt: ik-vorm met eigen beelden en stem.** Daniel, 24-12: een video zoals zijn "Tijd om tijd te besparen", met andere beelden en een ander script, "let op de
 snelheid". Hiervoor mogen zijn Drive-beelden wél (map Social Media / B Roll). Code: `scripts/video/ikvorm/` (`stem.py` maakt de stem lokaal met Chatterbox in `~/tts-lokaal`, `kies.py` kiest per zin de
 duidelijkste opname, `montage.py` monteert; `voorbeeld-script.json` toont de opzet). De stem lijkt op die van Daniel en is alleen voor zijn eigen video's. Zijn verhaal moet waar zijn: hij is de maker, dus
-nooit "toen kwam ik Omnivaleur tegen". Geen gezicht, geen leesbare adreslabels. Nog niet door hem beoordeeld.
+nooit "toen kwam ik Omnivaleur tegen". Geen gezicht, geen leesbare adreslabels. Eerste versie afgekeurd (24-12): "niet menselijk genoeg", "meer enthousiasme, uitbundigheid, vooral uitdrukking in de hook". Les: gebruik als stemvoorbeeld zijn ECHTE stem
+(`~/tts-lokaal/tijd/ref-echt.wav`, uit de Video Pitch van 10-08-2026), nooit de oude kloon, die lag vijf halve tonen te hoog. Schrijf spreektaal met uitroepen ("Nee joh!", "Hup!"), begin met een
+emotie en niet met een uitleg, `exaggeration` 0,8 tot 1,3. Neem elke zin twee keer op en de haak drie keer, en laat Daniel de haak kiezen.
 
 **Omnivaleur: af en toe en heel subtiel.** Hoogstens 1 op de 3 video's. Alleen in beeld, klein en als onderdeel van de grap (het scherm van het slimme exemplaar, de tablet van
 mama), nooit in de gesproken tekst, geen eindkaart, geen aanbieding. Voorbeelden: `natuur.ts` en `mama.ts`. De rest heeft geen product.

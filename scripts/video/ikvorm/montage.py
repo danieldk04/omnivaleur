@@ -33,31 +33,37 @@ def shot(j):
     run('-ss', str(ss), '-i', f'beeld/{f}', '-frames:v', str(b - a), '-an', '-vf', vf + ',tpad=stop_mode=clone:stop_duration=4,setsar=1,format=yuv420p', '-r', '30', '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', f'tmp/s{j:02d}.mp4')
 with ThreadPoolExecutor(3) as e: list(e.map(shot, range(len(sh))))
 # ondertitels: klein, wit, in stukken van hooguit zes woorden; haak als balk zoals op TikTok
-def png(regels, pad, y, px, balk=False):
-    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); f = ImageFont.truetype(F, px, index=1)
+def png(regels, pad, y, px, balk=False, kleur='white'):
+    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); f = ImageFont.truetype(F, px, index=1 if px < 80 else 9)
     for r in regels:
         w = d.textlength(r, font=f)
         if balk: d.rectangle((0, y - 14, W, y + px + 22), fill=(20, 20, 20, 170))
-        d.text(((W - w) / 2, y), r, font=f, fill='white', stroke_width=0 if balk else 3, stroke_fill=(0, 0, 0, 190)); y += int(px * 1.28)
+        d.text(((W - w) / 2, y), r, font=f, fill=kleur, stroke_width=0 if balk else (3 if px < 80 else 9), stroke_fill=(0, 0, 0, 190 if px < 80 else 255)); y += int(px * 1.28)
     im.save(pad)
 caps = []
 for i, l in enumerate(S['ondertitels'] if 'ondertitels' in S else S['lines']):
-    w = l.split(); st2 = []; cur = []
+    w = l.split(); st2 = []; cur = []; gr = i in S.get('groot', [])   # groot: roepende zinnen, weinig woorden tegelijk
     for q in w:
         cur.append(q)
-        if q[-1] in '.?!' or len(cur) >= 6 or (q[-1] == ',' and len(cur) >= 3): st2.append(cur); cur = []
+        if q[-1] in '.?!' or len(cur) >= (3 if gr else 6) or (gr and q[-1] == ',') or (q[-1] == ',' and len(cur) >= 3): st2.append(cur); cur = []
     if cur: st2.append(cur)
     L = [sum(len(q) + 1 for q in c) + (3 if c[-1][-1] in '.?!' else 0) for c in st2]; a, b = at[i]; acc = 0
-    for c, n in zip(st2, L): caps.append((a + (b - a) * acc / sum(L), a + (b - a) * (acc + n) / sum(L), ' '.join(c).rstrip('.,').lower())); acc += n
+    for c, n in zip(st2, L): caps.append((a + (b - a) * acc / sum(L), a + (b - a) * (acc + n) / sum(L), ' '.join(c).rstrip('.,').upper() if gr else ' '.join(c).rstrip('.,').lower(), gr)); acc += n
 inp = []; [inp.extend(['-i', f'tmp/s{j:02d}.mp4']) for j in range(len(sh))]; n = len(sh); fc = ''.join(f'[{j}:v]' for j in range(n)) + f'concat=n={n}:v=1:a=0[v0];'; v = 'v0'
-for q, (a, b, s) in enumerate(caps):
+for q, (a, b, s, gr) in enumerate(caps):
     r = [s]; w = s.split()
-    if len(s) > 27: m = min(range(1, len(w)), key=lambda k: abs(len(' '.join(w[:k])) - len(s) / 2)); r = [' '.join(w[:m]), ' '.join(w[m:])]
-    png(r, f'tmp/c{q:02d}.png', 1400, 58); inp += ['-i', f'tmp/c{q:02d}.png']; fc += f"[{v}][{n + q}:v]overlay=enable='between(t,{a:.3f},{b:.3f})'[w{q}];"; v = f'w{q}'
-k = n + len(caps); png([S['haak']], 'tmp/haak.png', 430, 50, True); inp += ['-i', 'tmp/haak.png']; fc += f"[{v}][{k}:v]overlay=enable='lt(t,{S.get('haak_tot', 5)})'[h];"; v = 'h'; k += 1
+    if len(s) > (13 if gr else 27) and len(w) > 1: m = min(range(1, len(w)), key=lambda k: abs(len(' '.join(w[:k])) - len(s) / 2)); r = [' '.join(w[:m]), ' '.join(w[m:])]
+    png(r, f'tmp/c{q:02d}.png', 1010 if gr else 1400, 128 if gr and max(map(len, r)) < 11 else (104 if gr else 60), kleur='#ffd23f' if gr and s.endswith('!') else 'white'); inp += ['-i', f'tmp/c{q:02d}.png']; fc += f"[{v}][{n + q}:v]overlay=enable='between(t,{a:.3f},{b:.3f})'[w{q}];"; v = f'w{q}'
+k = n + len(caps); png([S.get('haak', '')], 'tmp/haak.png', 430, 50, bool(S.get('haak'))); inp += ['-i', 'tmp/haak.png']; fc += f"[{v}][{k}:v]overlay=enable='lt(t,{S.get('haak_tot', 5)})'[h];"; v = 'h'; k += 1
 for q, (i, u, s, y) in enumerate(S.get('labels', [])):   # groot label op een zin
     png([s], f'tmp/l{q}.png', y, 92); inp += ['-i', f'tmp/l{q}.png']; a = at[i][0] + u * (at[i][1] - at[i][0]); fc += f"[{v}][{k}:v]overlay=enable='between(t,{a:.3f},{at[i][1] + .15:.3f})'[x{q}];"; v = f'x{q}'; k += 1
+fx = np.zeros(len(y), np.float32); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'poly3d'))
+if S.get('geluid'):   # [zin, deel, naam uit poly3d SFX, sterkte]
+    from build import SFX
+    for i, u, nm, g in S['geluid']: f_, vol = SFX[nm]; z = np.asarray(f_(), np.float32) * vol * g * .5; p0 = int((at[i][0] + u * (at[i][1] - at[i][0])) * SR); z = z[:max(0, len(fx) - p0)]; fx[p0:p0 + len(z)] += z
+with wave.open('tmp/fx.wav', 'wb') as o: o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(fx, -1, 1) * 32767).astype('<i2').tobytes())
 inp += ['-i', 'tmp/stem.wav']; mz = S.get('muziek'); af = f'[{k}:a]acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120[a0];'
 if mz: inp += ['-ss', str(S.get('muziek_start', 0)), '-i', os.path.expanduser(mz)]; af += f'[{k + 1}:a]volume={S.get("muziek_vol", .07)},afade=t=out:st={tot - 1.2:.2f}:d=1.2[m];[a0][m]amix=inputs=2:duration=first:normalize=0[a1];'
-af += f"[{'a1' if mz else 'a0'}]loudnorm=I=-14.5:TP=-1.5[a]"
+kx = k + (2 if mz else 1); inp += ['-i', 'tmp/fx.wav']; af += f"[{'a1' if mz else 'a0'}][{kx}:a]amix=inputs=2:duration=first:normalize=0[a2];"
+af += f"[a2]loudnorm=I=-14.5:TP=-1.5[a]"
 run(*inp, '-filter_complex', fc + af, '-map', f'[{v}]', '-map', '[a]', '-t', f'{tot:.3f}', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', 'uit.mp4')

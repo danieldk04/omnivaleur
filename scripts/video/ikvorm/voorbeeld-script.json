@@ -1,79 +1,129 @@
 {
  "lines": [
-  "Ik verkoop kleding. En eerlijk? Het verkopen is niet het werk.",
-  "Dozen openmaken is leuk. Foto's maken, prima.",
-  "Maar dan. Titel. Maat. Merk. Omschrijving. Op Vinted.",
-  "En dan precies hetzelfde op Marktplaats.",
-  "En dan nog een keer op tweedehands.",
-  "Met één trui gaat dat wel. Ik had er driehonderdvierenveertig.",
-  "Dus toen deed ik iets wat eigenlijk nergens op slaat.",
-  "Ik heb er zelf een programma voor gebouwd.",
-  "Dat kostte me meer tijd dan gewoon typen.",
-  "Maar nu typ ik alles één keer, en staat het overal.",
-  "En verkoop ik iets op Vinted? Dan gaat het vanzelf van Marktplaats af.",
-  "Het heet Omnivaleur. Dan hoef jij het tenminste niet meer te bouwen."
+  "Nee! Nee, nee, nee! Ik ga dit écht niet nog een keer overtypen!",
+  "Kijk nou! Driehonderdvierenveertig stuks!",
+  "Titel, maat, merk, de hele mikmak! Eerst op Vinted. Klaar? Nee joh! Nu Marktplaats!",
+  "En daarna nóg een keer op tweedehands! Wie heeft dit bedacht?",
+  "Dus weet je wat ik heb gedaan? Ik heb er gewoon zelf iets voor gebouwd!",
+  "Ja, dat kostte me veel meer tijd dan typen. Maar goed!",
+  "Want moet je kijken! Eén keer invullen, en het staat overal!",
+  "En verkoop ik iets op Vinted? Hup! Weg van Marktplaats! Helemaal vanzelf!",
+  "Het heet Omnivaleur. Echt, typ nooit meer iets over!"
  ],
- "haak": "ik was te lui om te typen",
- "haak_tot": 4.6,
- "tempo": 1.1,
+ "tempo": 1.0,
  "pauzes": {
-  "0": 0.22,
-  "1": 0.3,
+  "0": 0.12,
+  "1": 0.16,
+  "2": 0.1,
+  "3": 0.32,
   "4": 0.3,
-  "5": 0.35,
-  "6": 0.3,
-  "7": 0.28,
-  "8": 0.45,
-  "10": 0.3
+  "5": 0.3,
+  "6": 0.16,
+  "7": 0.3
  },
- "uitloop": 1.3,
- "muziek": "~/shorts-3d/reseller-short/music/mixkit-135-lofi.mp3",
- "muziek_start": 6,
- "muziek_vol": 0.05,
+ "uitloop": 1.0,
+ "haak_tot": 0,
+ "groot": [
+  0,
+  1,
+  3
+ ],
+ "muziek": "~/shorts-3d/reseller-short/music/mixkit-872-funk.mp3",
+ "muziek_start": 8,
+ "muziek_vol": 0.07,
  "ondertitels": [
-  "Ik verkoop kleding. En eerlijk? Het verkopen is niet het werk.",
-  "Dozen openmaken is leuk. Foto's maken, prima.",
-  "Maar dan. Titel. Maat. Merk. Omschrijving. Op Vinted.",
-  "En dan precies hetzelfde op Marktplaats.",
-  "En dan nog een keer op 2dehands.",
-  "Met één trui gaat dat wel. Ik had er 344.",
-  "Dus toen deed ik iets wat eigenlijk nergens op slaat.",
-  "Ik heb er zelf een programma voor gebouwd.",
-  "Dat kostte me meer tijd dan gewoon typen.",
-  "Maar nu typ ik alles één keer, en staat het overal.",
-  "En verkoop ik iets op Vinted? Dan gaat het vanzelf van Marktplaats af.",
-  "Het heet Omnivaleur. Dan hoef jij het tenminste niet meer te bouwen."
+  "Nee! Nee, nee, nee! Ik ga dit écht niet nog een keer overtypen!",
+  "Kijk nou! 344 stuks!",
+  "Titel, maat, merk, de hele mikmak! Eerst op Vinted. Klaar? Nee joh! Nu Marktplaats!",
+  "En daarna nog een keer op 2dehands! Wie heeft dit bedacht?",
+  "Dus weet je wat ik heb gedaan? Ik heb er gewoon zelf iets voor gebouwd!",
+  "Ja, dat kostte me veel meer tijd dan typen. Maar goed!",
+  "Want moet je kijken! Eén keer invullen, en het staat overal!",
+  "En verkoop ik iets op Vinted? Hup! Weg van Marktplaats! Helemaal vanzelf!",
+  "Het heet Omnivaleur. Echt, typ nooit meer iets over!"
  ],
  "shots": [
   [
    0,
    0,
-   "IMG_3135.MOV",
-   3.0,
+   "IMG_9506.MOV",
+   16.9,
+   {
+    "v": 1.2
+   }
+  ],
+  [
+   0,
+   0.15,
+   "IMG_4263.MOV",
+   29,
    {}
+  ],
+  [
+   0,
+   0.23,
+   "IMG_4263.MOV",
+   29.3,
+   {
+    "z": 1.35
+   }
+  ],
+  [
+   0,
+   0.31,
+   "IMG_4263.MOV",
+   29.6,
+   {
+    "z": 1.8
+   }
   ],
   [
    0,
    0.42,
-   "IMG_2482.MOV",
-   0.2,
-   {}
+   "IMG_2773.MOV",
+   36,
+   {
+    "v": 3
+   }
   ],
   [
-   1,
    0,
-   "IMG_4620.MOV",
-   11.6,
+   0.72,
+   "IMG_2773.MOV",
+   60,
    {
-    "v": 1.3
+    "v": 3,
+    "z": 1.5,
+    "y": 0.75
    }
   ],
   [
    1,
-   0.55,
-   "IMG_9506.MOV",
-   17.3,
-   {}
+   0,
+   "IMG_3135.MOV",
+   2.6,
+   {
+    "v": 1.8
+   }
+  ],
+  [
+   1,
+   0.36,
+   "IMG_4413.MOV",
+   7.6,
+   {
+    "v": 1.6,
+    "licht": 0.06
+   }
+  ],
+  [
+   1,
+   0.72,
+   "IMG_2482.MOV",
+   0.2,
+   {
+    "v": 1.6
+   }
   ],
   [
    2,
@@ -84,116 +134,123 @@
   ],
   [
    2,
-   0.34,
+   0.09,
    "IMG_9506.MOV",
    12.3,
    {}
   ],
   [
    2,
-   0.47,
+   0.18,
    "IMG_9506.MOV",
    2.2,
    {}
   ],
   [
    2,
-   0.6,
+   0.27,
    "IMG_4263.MOV",
    34,
-   {}
+   {
+    "v": 2
+   }
   ],
   [
    2,
-   0.82,
+   0.44,
    "IMG_8037.MOV",
    3,
-   {}
+   {
+    "v": 1.5
+   }
+  ],
+  [
+   2,
+   0.62,
+   "IMG_2773.MOV",
+   40,
+   {
+    "v": 2,
+    "z": 1.3
+   }
+  ],
+  [
+   2,
+   0.78,
+   "IMG_4263.MOV",
+   29,
+   {
+    "v": 3
+   }
   ],
   [
    3,
    0,
-   "IMG_4263.MOV",
-   29,
+   "IMG_9506.MOV",
+   12.3,
    {
-    "v": 2
+    "v": 3
+   }
+  ],
+  [
+   3,
+   0.15,
+   "IMG_9506.MOV",
+   2.2,
+   {
+    "v": 3
    }
   ],
   [
    3,
    0.3,
-   "IMG_9506.MOV",
-   12.3,
-   {
-    "v": 2
-   }
-  ],
-  [
-   3,
-   0.5,
-   "IMG_9506.MOV",
-   2.2,
-   {
-    "v": 2
-   }
-  ],
-  [
-   3,
-   0.7,
    "IMG_4263.MOV",
    34,
    {
-    "v": 2
+    "v": 4
+   }
+  ],
+  [
+   3,
+   0.52,
+   "IMG_4414.MOV",
+   3.75,
+   {
+    "licht": 0.05
    }
   ],
   [
    4,
    0,
-   "IMG_4263.MOV",
-   29,
+   "IMG_4620.MOV",
+   11.6,
    {
-    "v": 3
-   }
-  ],
-  [
-   4,
-   0.25,
-   "IMG_9506.MOV",
-   12.3,
-   {
-    "v": 3
+    "v": 1.4
    }
   ],
   [
    4,
    0.45,
-   "IMG_9506.MOV",
-   2.2,
+   "IMG_2773.MOV",
+   36,
    {
-    "v": 3
-   }
-  ],
-  [
-   4,
-   0.65,
-   "IMG_4263.MOV",
-   34,
-   {
-    "v": 3
+    "v": 1.3
    }
   ],
   [
    5,
    0,
-   "IMG_4263.MOV",
-   9.5,
-   {}
+   "IMG_2773.MOV",
+   70,
+   {
+    "v": 6
+   }
   ],
   [
    5,
-   0.5,
-   "IMG_4413.MOV",
-   7.4,
+   0.72,
+   "IMG_4414.MOV",
+   2.9,
    {
     "licht": 0.05
    }
@@ -201,78 +258,163 @@
   [
    6,
    0,
-   "IMG_4414.MOV",
-   1.6,
+   "IMG_4055.MOV",
+   0.3,
+   {}
+  ],
+  [
+   6,
+   0.36,
+   "scherm.MP4",
+   4.9,
    {
-    "licht": 0.05
+    "scherm": 1,
+    "v": 1.2
    }
   ],
   [
    7,
    0,
-   "IMG_2773.MOV",
-   36,
+   "IMG_3334.MOV",
+   7.6,
    {
-    "v": 1.2
+    "v": 1.3
    }
   ],
   [
-   8,
-   0,
-   "IMG_2773.MOV",
-   70,
-   {
-    "v": 3
-   }
-  ],
-  [
-   8,
-   0.62,
-   "IMG_4414.MOV",
-   3.95,
-   {
-    "licht": 0.04
-   }
-  ],
-  [
-   9,
-   0,
+   7,
+   0.4,
    "scherm.MP4",
-   4.9,
+   6.4,
    {
     "scherm": 1
    }
   ],
   [
-   10,
-   0,
-   "IMG_3334.MOV",
-   7.6,
-   {}
-  ],
-  [
-   10,
-   0.45,
-   "scherm.MP4",
-   6.4,
-   {
-    "scherm": 1,
-    "v": 0.9
-   }
-  ],
-  [
-   11,
+   8,
    0,
    "IMG_4055.MOV",
-   1.6,
+   2.6,
    {}
   ],
   [
-   11,
-   0.4,
+   8,
+   0.42,
    "leeg.MP4",
    2.6,
-   {}
+   {
+    "v": 1.3
+   }
+  ]
+ ],
+ "geluid": [
+  [
+   0,
+   0,
+   "whoosh",
+   1.0
+  ],
+  [
+   0,
+   0.15,
+   "pop",
+   0.8
+  ],
+  [
+   0,
+   0.23,
+   "pop",
+   0.9
+  ],
+  [
+   0,
+   0.31,
+   "thud",
+   1.0
+  ],
+  [
+   1,
+   0,
+   "whoosh",
+   0.8
+  ],
+  [
+   1,
+   0.4,
+   "ding",
+   0.6
+  ],
+  [
+   2,
+   0,
+   "tick",
+   1.2
+  ],
+  [
+   2,
+   0.09,
+   "tick",
+   1.2
+  ],
+  [
+   2,
+   0.18,
+   "tick",
+   1.2
+  ],
+  [
+   2,
+   0.62,
+   "sting",
+   0.5
+  ],
+  [
+   3,
+   0.52,
+   "boing",
+   0.6
+  ],
+  [
+   4,
+   0.45,
+   "tada",
+   0.5
+  ],
+  [
+   5,
+   0.72,
+   "rimshot",
+   0.6
+  ],
+  [
+   6,
+   0.36,
+   "pop",
+   0.8
+  ],
+  [
+   6,
+   0.6,
+   "pop",
+   0.8
+  ],
+  [
+   7,
+   0.36,
+   "whoosh",
+   0.9
+  ],
+  [
+   7,
+   0.5,
+   "cash",
+   0.5
+  ],
+  [
+   8,
+   0,
+   "ding",
+   0.6
   ]
  ]
 }
