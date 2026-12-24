@@ -22001,3 +22001,5 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - `rubrieken_voor_vinted()` leest de rubriekentabellen van de extensie zelf (een nieuwe Vinted-rubriek telt dus vanzelf mee). Minder dan drie passende artikelen: geen pagina, stuur de video. Een artikel blijvend weren: `voorraadpagina.py ververs <adres> --zonder "deel van de titel"`.
 - Bekijk elke pagina voor het versturen met `?intern` achter de link: een rubriek kan kloppen en het artikel toch een raar voorbeeld zijn (kerstspullen na de kerst, onderdelen).
 - Modelauto's hebben een plek op Vinted en kan Omnivaleur plaatsen, dus ze mogen op de pagina (akkoord Daniel); alleen één voorbeeld dat op een echte auto leek is weggehaald.
+
+- 24-12-2026 (later): Daniel: poppetjes met AI-stem zijn AI-slop, stoppen. Meting bij 30 accounts wijst op echte opnames zonder verteller. Regel staat bovenaan `docs/routines/social-videos.md`; geldt voor EN en NL.

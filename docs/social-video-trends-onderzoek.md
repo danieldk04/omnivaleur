@@ -1,5 +1,26 @@
 # Trendonderzoek per run (nieuwste bovenaan)
 
+## 24-12-2026 (later): gemeten bij 30 accounts, 16 video's bekeken (Daniel: "dit is AI slop")
+Methode: laatste 50 tot 60 TikToks per account met yt-dlp, mediaan per account, uitschieters tegen de eigen mediaan, likes en bewaard om betaald bereik te
+herkennen, daarna 16 toppers en flops zelf bekeken en uitgeschreven. Een eerdere notitie van vandaag is verwijderd: daar stond 472,7K bij "Based on a true story"
+van ResellerMethods, maar dat getal hoorde bij Stickfall; ResellerMethods stond op 20.
+
+| Account | Mediaan | Beste | Wat het is |
+|---|---|---|---|
+| NetSold (kleine reseller-app, 14 video's) | 32.950 | 150.800 (10,9% likes, 6.697 bewaard) | strakke stille productanimatie met het echte scherm, geen stem |
+| FlipFast (app) | 4.963 | 647.400 (17.400 bewaard) | ruwe telefoonopname: echt shirt op de vloer, app, resultaat; korte tekst, muziek |
+| Lance Flow (extensie) | 521 | 141.800 | laptop met de hand gefilmd, geen stem; hun nette animatie met verteller: 267 |
+| Vendly (app) | 794 | 66.500 | echte trui, app, resultaat |
+| jacobharvey_ (reseller) | 108.700 | 23,6 mln | gefilmde werkdag met tijden in beeld, niemand praat |
+| frankie_hutchings (reseller) | 4.842 | 237.700 | zelfde vorm |
+| SaleLinx (concurrent, tekenfilm met verteller) | 618 | 3.964 | precies onze stijl van de laatste weken |
+| Vendoo / List Perfectly / Nifty | 402 / 162 / 77 | | reclame en tips |
+Niet meegeteld: Marktplaats (0,1 tot 0,5% likes bij de toppers, lijkt betaald bereik).
+**Conclusie:** echt spul, echte handen en het echte scherm, bijna altijd zonder verteller. Tekenfilm met verteller haalt in deze niche weinig. Dit is samenhang, geen
+bewijs: accounts verschillen ook in volgers, land en merkkleding. Enquetes (Animoto, Sprout, Fractl) wijzen dezelfde kant op, maar zijn van leveranciers.
+**@omnivaleur op TikTok:** tot en met 28-07-2026 10:03 haalden video's meestal 230 tot 735 weergaven, vanaf 28-07 16:03 0 tot 3, ongeveer 60 video's lang. Dat is een
+beperking op het account, geen inhoudsprobleem; de oorzaak staat niet vast (accountstatus in de TikTok-app nakijken). TikTok-tests op dit account zeggen dus niets.
+
 ## 24-12-2026, NL (geplande run, voor 27-12 t/m 02-01)
 Niet gelukt: TikTok-zoeken in de ingebouwde browser eist inloggen (geen resultaten), Claude in Chrome was niet verbonden, dus ook geen Instagram. WebSearch gaf alleen algemene lijsten (december: couple montage, advent, Elf on the Shelf; TikTok Shop is sinds juni in NL en BE), niets over reselling.
 Wel gezien: TikTok-zoekterm-suggesties via Schedchie rond "vinted": verkoop tips, verkopen, inpakken, babykleding, merken tips, drop, business. Google NL: vinted verkopen (belastingdienst, tips, naar frankrijk), marktplaats verkopen (betaalverzoek, belastingdienst), vinted pakketje (niet opgehaald, kwijt, inpakken, inleveren). YouTube NL: kringloop shoplog en vlog, vinted pakketjes inpakken.
@@ -7,11 +28,6 @@ Eigen cijfers (YouTube NL, 30 dagen): 13.038 weergaven, 90,8% gemiddeld bekeken,
 Hooks hieruit: een koper die absurde extra's vraagt (video, tomaat), de kerstboom die verkeerd vervoerd wordt, oud en nieuw alles weg voor middernacht, dilemma verkopen of vertellen, regels-serie. Overgeslagen: belastingdienst-vragen (juridisch, geen grap) en oplichting (maakt kopers bang).
 
 **Webonderzoek naar animatievormen (24-12-2026, na vraag van Daniel):** drie zoekopdrachten (retentie per vorm, Shorts-formaten, faceless-formaten). Uitkomst: geen enkele onafhankelijke bron vergelijkt animatievormen. Alleen verkopersblogs (Virvid, Opus, Revid, Postiz, FluxNote) en algemene retentiecijfers (3 s vasthouden 60 tot 70% is goed; 21 tot 34 s als zoete plek). Terugkerende vormen: verhaal met onthulling, afteltelling, snelle feiten, mythe tegen waarheid, voor en na, Reddit-achtige POV, voorwerp-POV, animatie met woord-voor-woord ondertitels. vidIQ (448.413 kanalen): meer video's en vroeg posten voorspelt meer dan de vorm. Conclusie: wat werkt voor ons moeten we zelf meten, daarom de test "zeven vormen" in `backend/content/tests.json` (`social-formaatsweep`).
-
-**TikTok in Daniels Chrome (24-12-2026, ingelogd, na zijn toestemming om zijn pc te gebruiken):** zoeken op "vinted animatie" en "storytime animation reseller", cijfers uit de zoekpagina (likes bij "Meest geliket", datum, maker).
-- Niche "vinted": bijna alleen AI-tool-demo's en promo's (Vendly, Relist, "VINTED RESELLING with AI"), plus motion-designconcepten. Echte animatieverhalen zijn zeldzaam: het Franse "Vinted acheteur menteur" (13,5K likes, Les Bons Tuyaux) en een Franse animatie over een kwijt pakket (Fox, 4,3K weergaven). Vinted zelf haalt 95,8K likes met een merkfilmpje ("Everyone's got just a little bit of clutter"). Weinig concurrentie met verhalen in het Nederlands.
-- Bredere reseller-niche: Ahmet Karakaya, korte sketches met vaste personages (Tom), 319K en 394K likes; ResellerMethods "BASED ON A TRUE STORY" pov 472,7K likes; Stickfall (stickman, "Follow for part 2!") 472,7K likes. Patronen: vaste personages die terugkomen, "gebaseerd op een waar verhaal", cliffhanger met deel 2, stickfiguren. Dat zijn vormen, geen woorden, die we overnemen.
-- YouTube-zoeken via yt-dlp gaf alleen oude reclames (Marktplaats, Maxim, 2009 tot 2021): niet bruikbaar, niet verder gebruikt.
 
 ## 22-12-2026 (later), EN: Instagram in Daniels Chrome (ingelogd), zoeken op "reseller animation" en "storytime animation"
 Cijfers komen uit de postpagina's (likes/reacties; weergaven zijn niet te zien). Alleen de vorm wordt overgenomen.

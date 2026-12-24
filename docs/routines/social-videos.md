@@ -1,5 +1,13 @@
 # Social video's maken en bijsturen (wekelijks, dinsdag)
 
+## STOP: geen poppetjes met AI-stem meer (Daniel, 24-12-2026; gaat voor alles hieronder, EN en NL)
+Daniel over de zeven video's van 24-12 (blok, stickfiguren, chat, tekst): "dit zijn allemaal videos die erkend worden als AI slop". Maak en plan geen nieuwe
+tekenfilms of AI-vertellers, ook niet in een andere stijl of met een andere stem. Wel:
+1. **Echt materiaal van Daniel** (handen, spullen, kasten, dozen, app op de telefoon), hard gesneden, kleine tekst, muziek, geen stem: `scripts/video/echt/montage.py`.
+   Zijn gezicht niet in beeld, adreslabels onleesbaar, alleen feiten die kloppen. Is er geen nieuw materiaal, maak dan minder video's en vraag om opnames.
+2. **Stille productanimatie met het echte scherm** (vorm van NetSold), alleen als die er echt verzorgd uitziet.
+Bewijs en cijfers: `docs/social-video-trends-onderzoek.md`, 24-12 (later). Nooit een verzonnen verhaal "gebaseerd op een waar verhaal" noemen.
+
 ## Werkwijze sinds 13-12-2026 (gaat voor alles hieronder; geldt voor EN en NL)
 
 Daniel, 13-12: "nu is het concept constant hetzelfde. Meer kijken naar virale hooks, beter vooronderzoek op TikTok-trends,
