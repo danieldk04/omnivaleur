@@ -8,6 +8,11 @@ Hooks hieruit: een koper die absurde extra's vraagt (video, tomaat), de kerstboo
 
 **Webonderzoek naar animatievormen (24-12-2026, na vraag van Daniel):** drie zoekopdrachten (retentie per vorm, Shorts-formaten, faceless-formaten). Uitkomst: geen enkele onafhankelijke bron vergelijkt animatievormen. Alleen verkopersblogs (Virvid, Opus, Revid, Postiz, FluxNote) en algemene retentiecijfers (3 s vasthouden 60 tot 70% is goed; 21 tot 34 s als zoete plek). Terugkerende vormen: verhaal met onthulling, afteltelling, snelle feiten, mythe tegen waarheid, voor en na, Reddit-achtige POV, voorwerp-POV, animatie met woord-voor-woord ondertitels. vidIQ (448.413 kanalen): meer video's en vroeg posten voorspelt meer dan de vorm. Conclusie: wat werkt voor ons moeten we zelf meten, daarom de test "zeven vormen" in `backend/content/tests.json` (`social-formaatsweep`).
 
+**TikTok in Daniels Chrome (24-12-2026, ingelogd, na zijn toestemming om zijn pc te gebruiken):** zoeken op "vinted animatie" en "storytime animation reseller", cijfers uit de zoekpagina (likes bij "Meest geliket", datum, maker).
+- Niche "vinted": bijna alleen AI-tool-demo's en promo's (Vendly, Relist, "VINTED RESELLING with AI"), plus motion-designconcepten. Echte animatieverhalen zijn zeldzaam: het Franse "Vinted acheteur menteur" (13,5K likes, Les Bons Tuyaux) en een Franse animatie over een kwijt pakket (Fox, 4,3K weergaven). Vinted zelf haalt 95,8K likes met een merkfilmpje ("Everyone's got just a little bit of clutter"). Weinig concurrentie met verhalen in het Nederlands.
+- Bredere reseller-niche: Ahmet Karakaya, korte sketches met vaste personages (Tom), 319K en 394K likes; ResellerMethods "BASED ON A TRUE STORY" pov 472,7K likes; Stickfall (stickman, "Follow for part 2!") 472,7K likes. Patronen: vaste personages die terugkomen, "gebaseerd op een waar verhaal", cliffhanger met deel 2, stickfiguren. Dat zijn vormen, geen woorden, die we overnemen.
+- YouTube-zoeken via yt-dlp gaf alleen oude reclames (Marktplaats, Maxim, 2009 tot 2021): niet bruikbaar, niet verder gebruikt.
+
 ## 22-12-2026 (later), EN: Instagram in Daniels Chrome (ingelogd), zoeken op "reseller animation" en "storytime animation"
 Cijfers komen uit de postpagina's (likes/reacties; weergaven zijn niet te zien). Alleen de vorm wordt overgenomen.
 **Wat viraal gaat (storytime animation):**
