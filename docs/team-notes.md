@@ -22000,4 +22000,4 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - "Maak dit soort pagina's alleen met items die op die marktplaatsen relevant zijn." De pagina pakte de eerste zes advertenties; zo stond er een hygiënebox voor het toilet bij Vinted.
 - `rubrieken_voor_vinted()` leest de rubriekentabellen van de extensie zelf (een nieuwe Vinted-rubriek telt dus vanzelf mee). Minder dan drie passende artikelen: geen pagina, stuur de video. Een artikel blijvend weren: `voorraadpagina.py ververs <adres> --zonder "deel van de titel"`.
 - Bekijk elke pagina voor het versturen met `?intern` achter de link: een rubriek kan kloppen en het artikel toch een raar voorbeeld zijn (kerstspullen na de kerst, onderdelen).
-- Modelauto's hebben een plek op Vinted en kan Omnivaleur plaatsen, maar Daniel haalde er een weg; de mail aan die lead wacht op zijn oordeel.
+- Modelauto's hebben een plek op Vinted en kan Omnivaleur plaatsen, dus ze mogen op de pagina (akkoord Daniel); alleen één voorbeeld dat op een echte auto leek is weggehaald.
