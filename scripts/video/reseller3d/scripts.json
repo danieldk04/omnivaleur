@@ -851,5 +851,98 @@
   "tags": "#reselling #vinted #ebay #resellertips #crosslisting #sidehustle",
   "yt_title": "Why resellers sell the same item twice",
   "hypothese": "Kopie van 'Why X keep Y' (Ricks Clips 377K likes): nieuwsgierigheidsvraag, uitleg, product pas in de laatste regel. Test: WHY-vorm in 2D, ander pijnpunt-framing."
+ },
+ "nl-regels1": {
+  "title": "Nacht 1 van 7: de regels van oom Kees",
+  "pain": "geen",
+  "form": "REGELS_SERIE",
+  "hook": "INZET",
+  "cta": "volgen",
+  "promo": 0,
+  "music": "tense",
+  "lines": [
+   "Nacht één van zeven. Oom Kees liet je zijn pakhuis na, en zeven regels.",
+   "Regel één. Tel de pakketjes niet. Ze weten dat je kijkt.",
+   "Regel twee. Neem na drie uur 's nachts geen ophaler meer aan.",
+   "Om drie uur precies trilt je telefoon. Is die jas nog te koop?",
+   "Je bent alleen. Hier is sinds oktober niks verkocht.",
+   "Je antwoordt. Je antwoordt altijd.",
+   "Verkocht. En de plank achter je is leeg. Waar zijn de pakketjes?",
+   "Nacht twee is morgen. Volg als je durft."
+  ],
+  "caption": "Nacht 1 van 7. Het pakhuis heeft regels. Volg voor nacht 2.",
+  "tags": "#storytime #animatie #vinted #marktplaats #reseller #horror",
+  "yt_title": "Nacht 1 van 7: de regels van oom Kees",
+  "hypothese": "Regels-serie met cliffhanger: houdt een serie kijkers vast tot het eind en leidt tot volgen?"
+ },
+ "nl-dilemma": {
+  "title": "Verkopen of vertellen?",
+  "pain": "prijs",
+  "form": "DILEMMA",
+  "hook": "INZET",
+  "cta": "reageren",
+  "promo": 0,
+  "music": "acoustic",
+  "lines": [
+   "Je vindt een Game Boy bij de kringloop voor vier euro.",
+   "In het vakje zit een spel, nog in de verpakking.",
+   "Een jongen stuurt: ik geef je dertig euro voor alles.",
+   "Je zoekt het op. Zo'n spel kan wel honderden euro's waard zijn.",
+   "Hij is student. Hij is aardig. Irritant aardig.",
+   "Je kunt gewoon ja zeggen. Niemand komt er ooit achter.",
+   "Hij typt al weer. Je duim hangt boven de knop.",
+   "Of je zet het goed online, overal tegelijk, en laat de juiste koper komen.",
+   "Verkopen, of vertellen? Zeg het in de reacties."
+  ],
+  "caption": "Game Boy voor 4 euro, spel nog in de verpakking, hij biedt 30. Verkopen of vertellen? 👇",
+  "tags": "#watzoujijdoen #dilemma #kringloop #vinted #marktplaats #storytime",
+  "yt_title": "Verkopen of vertellen? Game Boy van 4 euro",
+  "hypothese": "Dilemmavraag aan het eind: meer reacties dan een gewone grap?"
+ },
+ "nl-chat": {
+  "title": "De koper die niet kwam",
+  "pain": "ophalers",
+  "form": "CHATVERHAAL",
+  "hook": "INZET",
+  "cta": "volgen",
+  "promo": 0,
+  "music": "lofi",
+  "lines": [
+   "Gebaseerd op een waar verhaal. Een koper stuurt je een bericht.",
+   "Is hij nog beschikbaar?",
+   "Je zegt ja. Hij vraagt: kan hij morgen? Je zegt ja.",
+   "Hij schrijft: ik ben er om acht uur.",
+   "Acht uur. Niemand. Half negen. Niemand.",
+   "Negen uur. Hij stuurt: sorry, wie bent u?",
+   "Je schrijft: de verkoper van de bank. Hij schrijft: welke bank?",
+   "Je hebt negen keer ja gezegd tegen iemand die het helemaal niet was.",
+   "Volg voor deel twee. Er staat een verkeerde bank in zijn gang."
+  ],
+  "caption": "Gebaseerd op een waar verhaal. De koper kwam niet, of wel? Deel 2 volgt.",
+  "tags": "#marktplaats #2dehands #chatverhaal #storytime #herkenbaar #reseller",
+  "yt_title": "De koper die om acht uur zou komen",
+  "hypothese": "Chatverhaal (berichten in beeld): hogere kijktijd dan poppetjes?"
+ },
+ "nl-tekst": {
+  "title": "Vijf tekenen dat je een reseller bent",
+  "pain": "herkenning",
+  "form": "LIJST_TEKST",
+  "hook": "GETAL",
+  "cta": "delen",
+  "promo": 0,
+  "music": "funk",
+  "lines": [
+   "Vijf tekenen dat je een reseller bent. Het vierde doet pijn.",
+   "Eén. In de kringloop kijk je eerst naar de merkjes.",
+   "Twee. Je hebt een doos vol tape en nooit tape.",
+   "Drie. Je zegt: nog één pakketje. Het zijn er negen.",
+   "Vier. Je weet niet meer wat je online hebt staan. Niemand weet dat.",
+   "Vijf. Je hebt je bank gefotografeerd, om te kijken of hij past.",
+   "Stuur dit naar de reseller die jij kent."
+  ],
+  "caption": "Vijf tekenen dat je een reseller bent. Nummer vier doet pijn. Stuur dit naar die ene reseller.",
+  "tags": "#reseller #vinted #marktplaats #herkenbaar #tweedehands #bijverdienen",
+  "yt_title": "5 tekenen dat je een reseller bent",
+  "hypothese": "Tekstanimatie zonder poppetjes: delen per 1000 weergaven hoger?"
  }
 }

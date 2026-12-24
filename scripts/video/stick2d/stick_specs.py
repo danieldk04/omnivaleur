@@ -75,6 +75,67 @@ def whydouble():
     s.shot(BG, [hero(0.34, ex='smile', pose='point', talk=True)], [title(0.1, 'OMNIVALEUR.COM', 0.1, '#3fbf6a', '#fff', 0.9), title(s.tw(7, 'seven'), '7 DAYS FREE', 0.2, '#ffd23f')], 'room', (1.0, 1.1))
     s.write()
 
-ALL = {f.__name__: f for f in (rules1, dilemma, whydouble)}
+
+# ---- NL-reeks 24-12-2026 (vier vormen voor de test "zeven vormen"): regels, dilemma, chatverhaal, tekstanimatie ----
+def big(t, text, x=0.5, y=0.3, color='#fff', size=1.0): return dict(kind='big', text=text, x=x, y=y, t=t, color=color, size=size)
+def bubble(t, text, side, y): return dict(kind='bubble', text=text, sub=side, x=0.8 if side == 'l' else 0.2, y=y, t=t)
+
+def nl_regels1():
+    s = S('nl-regels1'); N, SH = '#1b2250', '#262c66'
+    s.shot(N, [hero(0.5, ex='neutral', talk=True, enter='pop')], [title(s.tw(0, 'Nacht'), 'NACHT 1 VAN 7', 0.1), title(s.tw(0, 'regels'), '7 REGELS', 0.2, '#e8553b', '#fff', 0.8)], 'night', (1.0, 1.12))
+    s.shot(SH, [hero(0.36, ex='scared', pose='stop', talk=True)], [title(0, 'REGEL 1', 0.1, '#e8553b', '#fff'), emoji(s.tw(1, 'pakketjes'), '📦', 0.82, 0.5, 1.2), emoji(s.tw(1, 'kijkt'), '👀', 0.82, 0.36, 0.9)], 'shelf', (1.0, 1.1))
+    s.shot(N, [hero(0.4, ex='neutral', pose='point', talk=True)], [title(0, 'REGEL 2', 0.1, '#e8553b', '#fff'), emoji(s.tw(2, 'drie'), '🌙', 0.84, 0.3, 1.0), num(s.tw(2, 'drie'), '3 UUR', 0.74, 0.5, '#ffd23f', 0.6)], 'night', (1.0, 1.1))
+    s.shot(N, [hero(0.5, ex='shock', pose='phone', hold='📱')], [card(s.tw(3, 'trilt'), 'Nieuw bericht', 'Is die jas nog te koop?', 0.5, 0.1)], 'night', (1.08, 1.2), shake=14, flash=True, sfx=[(0.1, 'ping')])
+    s.shot(SH, [hero(0.5, ex='scared', pose='idle', talk=True)], [emoji(0.2, '🕸️', 0.2, 0.12, 1.3), emoji(s.tw(4, 'oktober'), '🍂', 0.84, 0.5, 1.0)], 'shelf', (1.0, 1.15))
+    s.shot(N, [hero(0.5, ex='sad', pose='phone', hold='📱', talk=True)], [], 'night', (1.0, 1.15))
+    s.shot(SH, [hero(0.5, ex='shock', pose='shrug', talk=True)], [emoji(s.tw(6, 'Waar'), '❓', 0.5, 0.12, 1.6)], 'void', (1.0, 1.2), shake=10, sfx=[(0.1, 'thud')])
+    s.shot(N, [hero(0.5, ex='grin', pose='point', talk=True)], [title(s.tw(7, 'Volg'), 'NACHT 2 MORGEN', 0.1, '#ffd23f')], 'night', (1.0, 1.1))
+    s.write()
+
+def nl_dilemma():
+    s = S('nl-dilemma'); WARM, CALM, ALERT = '#ffd9a0', '#bfe3ff', '#ffb7b7'
+    s.shot(WARM, [hero(0.5, ex='smile', pose='hold', hold='🎮', talk=True, enter='pop')], [title(0.2, '€ 4 KRINGLOOP', 0.1, '#3fbf6a', '#fff')], 'room', (1.0, 1.1))
+    s.shot(WARM, [hero(0.5, ex='shock', pose='hold', hold='📼', talk=True)], [emoji(s.tw(1, 'verpakking'), '✨', 0.8, 0.3, 1.3)], 'room', (1.0, 1.15))
+    s.shot(WARM, [hero(0.34, ex='neutral', pose='phone', hold='📱'), buyer(0.74, ex='smile', pose='idle', talk=True, enter='slide')], [card(s.tw(2, 'stuurt'), 'Nieuw bericht', 'Dertig euro voor alles?', 0.5, 0.1)], 'room', (1.0, 1.1), sfx=[(0.2, 'ping')])
+    s.shot(CALM, [hero(0.5, ex='shock', pose='phone', hold='📱', talk=True)], [num(s.tw(3, 'honderden'), '€ 100+', 0.5, 0.22, '#fff', 0.8)], 'void', (1.05, 1.2), shake=10)
+    s.shot(CALM, [buyer(0.5, ex='smile', pose='cheer', talk=True)], [emoji(s.tw(4, 'aardig'), '🎓', 0.5, 0.12, 1.2)], 'void', (1.0, 1.15))
+    s.shot(ALERT, [hero(0.5, ex='scared', pose='shrug', talk=True)], [emoji(0.2, '🤫', 0.5, 0.1, 1.3)], 'room', (1.0, 1.15))
+    s.shot(ALERT, [buyer(0.5, ex='sad', pose='phone', hold='📱', talk=True)], [emoji(s.tw(6, 'typt'), '💬', 0.7, 0.3, 1.2)], 'void', (1.0, 1.2), shake=8)
+    s.shot(CALM, [hero(0.5, ex='smile', pose='hold', hold='🌍', talk=True)], [], 'void', (1.0, 1.1))
+    s.shot(WARM, [hero(0.3, ex='neutral', pose='point', talk=True)], [title(0.1, 'VERKOPEN', 0.09, '#3fbf6a', '#fff', 0.7), title(s.tw(8, 'vertellen'), 'OF VERTELLEN?', 0.2, '#e8553b', '#fff', 0.8)], 'room', (1.0, 1.1))
+    s.write()
+
+def nl_chat():
+    s = S('nl-chat'); BG = '#e9eef7'; msgs = []
+    def view(new, extra=()):
+        """de laatste vijf berichten, de oude staan er al, de nieuwe ploppen op hun woord"""
+        for m in new: msgs.append(m)
+        vis = msgs[-4:]; items = []
+        for k, (side, text, t) in enumerate(vis):
+            items.append(bubble(t if (side, text, t) in new else 0, text, side, 0.2 + k * 0.1))
+        return items + list(extra)
+    s.shot(BG, [], [title(0.2, 'GEBASEERD OP EEN WAAR VERHAAL', 0.1, '#e8553b', '#fff', 0.6), emoji(s.tw(0, 'koper'), '💬', 0.5, 0.5, 1.6)], 'chat', (1.0, 1.05))
+    s.shot(BG, [], view([('l', 'Is hij nog beschikbaar?', s.tw(1, 'Is'))]), 'chat', (1.0, 1.05), sfx=[(0.1, 'ping')])
+    s.shot(BG, [], view([('r', 'Ja', s.tw(2, 'zegt')), ('l', 'Kan hij morgen?', s.tw(2, 'kan')), ('r', 'Ja', s.tw(2, 'ja', 1.2))]), 'chat', (1.0, 1.05), sfx=[(0.1, 'ping')])
+    s.shot(BG, [], view([('l', 'Ik ben er om 8 uur', s.tw(3, 'schrijft'))]), 'chat', (1.0, 1.05), sfx=[(0.1, 'ping')])
+    s.shot(BG, [], view([], [big(s.tw(4, 'Acht'), '20:00', 0.5, 0.82, '#ffd23f', 0.8), big(s.tw(4, 'Niemand'), 'NIEMAND', 0.5, 0.92, '#fff', 0.7)]), 'chat', (1.0, 1.08), shake=6)
+    s.shot(BG, [], view([('l', 'Sorry, wie bent u?', s.tw(5, 'sorry'))]), 'chat', (1.0, 1.05), shake=10, flash=True, sfx=[(0.1, 'ping')])
+    s.shot(BG, [], view([('r', 'De verkoper van de bank', s.tw(6, 'schrijft')), ('l', 'Welke bank?', s.tw(6, 'welke'))]), 'chat', (1.0, 1.05), sfx=[(0.1, 'ping')])
+    s.shot('#ffd2d2', [], [big(s.tw(7, 'negen'), '9 x JA', 0.5, 0.4, '#fff', 1.4), emoji(s.tw(7, 'niet'), '🤦', 0.5, 0.65, 1.8)], 'void', (1.0, 1.2), shake=10)
+    s.shot(BG, [], [title(s.tw(8, 'Volg'), 'DEEL 2 MORGEN', 0.4, '#ffd23f'), emoji(s.tw(8, 'bank'), '🛋️', 0.5, 0.6, 1.6)], 'void', (1.0, 1.1))
+    s.write()
+
+def nl_tekst():
+    s = S('nl-tekst'); C = ['#ff6b6b', '#4d96ff', '#6bcb77', '#ffb703', '#9b5de5', '#ef476f', '#118ab2']
+    s.shot(C[0], [], [big(s.tw(0, 'Vijf'), '5', 0.5, 0.3, '#fff', 2.2), title(s.tw(0, 'reseller'), 'JE BENT EEN RESELLER', 0.55, '#ffd23f', '#1a1020', 0.9), emoji(s.tw(0, 'vierde'), '💔', 0.5, 0.78, 1.5)], 'void', (1.0, 1.1))
+    s.shot(C[1], [], [big(0.05, '1', 0.5, 0.25, '#fff', 2.4), title(s.tw(1, 'merkjes'), 'EERST DE MERKJES', 0.55, '#ffd23f'), emoji(s.tw(1, 'kringloop'), '🏷️', 0.5, 0.8, 1.6)], 'void', (1.0, 1.1))
+    s.shot(C[2], [], [big(0.05, '2', 0.5, 0.25, '#fff', 2.4), title(s.tw(2, 'tape'), 'VEEL TAPE, GEEN TAPE', 0.55, '#ffd23f', '#1a1020', 0.85), emoji(s.tw(2, 'nooit'), '📦', 0.5, 0.8, 1.6)], 'void', (1.0, 1.1))
+    s.shot(C[3], [], [big(0.05, '3', 0.5, 0.25, '#fff', 2.4), title(s.tw(3, 'pakketje'), 'NOG ÉÉN PAKKETJE', 0.55, '#1a1020', '#ffd23f'), num(s.tw(3, 'negen'), '9', 0.5, 0.8, '#fff', 1.2)], 'void', (1.0, 1.1))
+    s.shot(C[5], [], [big(0.05, '4', 0.5, 0.25, '#fff', 2.4), title(s.tw(4, 'online'), 'WAT STAAT ER ONLINE?', 0.55, '#ffd23f', '#1a1020', 0.85), emoji(s.tw(4, 'Niemand'), '❓', 0.5, 0.8, 1.8)], 'void', (1.0, 1.12), shake=8)
+    s.shot(C[4], [], [big(0.05, '5', 0.5, 0.25, '#fff', 2.4), title(s.tw(5, 'bank'), 'DE BANK PAST?', 0.55, '#ffd23f', '#1a1020', 0.9), emoji(s.tw(5, 'gefotografeerd'), '🛋️', 0.5, 0.8, 1.6)], 'void', (1.0, 1.1))
+    s.shot(C[6], [], [title(s.tw(6, 'Stuur'), 'STUUR DIT DOOR', 0.4, '#ffd23f'), emoji(s.tw(6, 'reseller'), '📲', 0.5, 0.65, 1.8)], 'void', (1.0, 1.1))
+    s.write()
+
+ALL = {f.__name__: f for f in (rules1, dilemma, whydouble, nl_regels1, nl_dilemma, nl_chat, nl_tekst)}
 if __name__ == '__main__':
     for n in sys.argv[1:] or list(ALL): ALL[n]()
