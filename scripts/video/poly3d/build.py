@@ -13,7 +13,57 @@ VOICES = {'jay': 'TxGEqnHWrfWFTfGW9XjX', 'dex': 'nPczCjzI2devNBz1zQrb', 'buyer1'
           'narr': 'JBFqnCBsd6RMkjVDRZzb', 'mail': 'iP95p4xoKVk53GoZ742B', 'mina': 'XrExE9yKIg1WjnnlVkGX', 'robot': 'iP95p4xoKVk53GoZ742B', 'goose': 'IKne3meq5aSn9XLyUdCD',
           'sarah': 'EXAVITQu4vr4xnSDxMaL', 'laura': 'FGY2WhTYpPnrIDTdsKH5', 'alice': 'Xb7hH8MSUJpSbSDYk0k2', 'lily': 'pFZP5JQG7iQjIQuC4Bku', 'daniel': 'onwK4e9ZLuTAKqWW03F9', 'bill': 'pqHfZKP75CvOlQylNhV4', 'callum': 'N2lVS1w4EtoT3dr4eOWO', 'river': 'SAz9YHcvj6GT2YYXdXww', 'will': 'bIHbv24MWmeRgasZH58o', 'eric': 'cjVigY5qzO86Huf0OWal', 'charlie': 'IKne3meq5aSn9XLyUdCD', 'adam': 'pNInz6obpgDQGcFmaJgB'}
 
+def tts_gemini(text, voice):
+    """Noodstem zonder ElevenLabs (24-12-2026): Gemini-stem + woordtijden met faster-whisper. Zelfde vorm als het ElevenLabs-antwoord."""
+    import re, wave, io, difflib
+    h = hashlib.sha1(('gem' + voice + text).encode()).hexdigest()[:16]; p = f'{VO}/{h}.json'
+    if os.path.exists(p): return json.load(open(p))
+    key = re.sub(r'^[A-Za-z_]*=', '', open(os.path.expanduser('~/.omnivaleur/gemini-gratis.txt')).read().strip())
+    schoon = re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', ' ', text)).strip()
+    stijl = ("Vertel dit in het Nederlands als een droge, snelle, grappige verteller die een anekdote aan een vriend vertelt. Natuurlijk, spreektaal, "
+             "kleine pauzes, geen reclametoon, steeds erger en sneller naarmate het verhaal escaleert. Lees alleen de tekst na de dubbele punt voor.\n\n")
+    body = json.dumps({"contents": [{"parts": [{"text": stijl + schoon}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}).encode()
+    d = None
+    for m in ('gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'):
+        try: d = json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=body, headers={'x-goog-api-key': key, 'content-type': 'application/json'}), timeout=280)); break
+        except urllib.error.HTTPError as e: print('gemini', m, e.code, e.read()[:200])
+    if d is None: raise SystemExit('Gemini-stem mislukt')
+    pcm = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+    buf = io.BytesIO()
+    with wave.open(buf, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+    tmp = f'{VO}/_g.wav'; open(tmp, 'wb').write(buf.getvalue())
+    from faster_whisper import WhisperModel
+    segs, _ = WhisperModel('small', compute_type='int8').transcribe(tmp, language='nl', word_timestamps=True, initial_prompt=schoon)
+    heard = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words if w.word.strip()]
+    nz = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+    sw = schoon.split(); a = [nz(x) for x in sw]; b = [nz(x[0]) for x in heard]
+    tm = [None] * len(sw)
+    for blk in difflib.SequenceMatcher(None, a, b, False).get_matching_blocks():
+        for k in range(blk.size): tm[blk.a + k] = (heard[blk.b + k][1], heard[blk.b + k][2])
+    print('gemini woorden herkend', sum(t is not None for t in tm), 'van', len(sw))
+    i = 0
+    while i < len(tm):   # ontbrekende woorden: gelijk verdelen tussen de buren
+        if tm[i] is None:
+            j = i
+            while j < len(tm) and tm[j] is None: j += 1
+            lo = tm[i - 1][1] if i else 0.0; hi = tm[j][0] if j < len(tm) else len(pcm) / 2 / 24000
+            for k in range(i, j): tm[k] = (lo + (hi - lo) * (k - i) / (j - i), lo + (hi - lo) * (k - i + 1) / (j - i))
+            i = j
+        else: i += 1
+    ch, st, en = [], [], []; wi = -1; intag = False; prev_space = True
+    for c in text:
+        if c == '[': intag = True
+        if intag or c.isspace(): ch.append(c); st.append(tm[min(wi + 1, len(tm) - 1)][0]); en.append(st[-1]); prev_space = True or c.isspace()
+        else:
+            if prev_space: wi += 1
+            prev_space = False; ch.append(c); st.append(tm[wi][0]); en.append(tm[wi][1])
+        if c == ']': intag = False
+        if c.isspace(): prev_space = True
+    r = {'audio_base64': base64.b64encode(buf.getvalue()).decode(), 'alignment': {'characters': ch, 'character_start_times_seconds': st, 'character_end_times_seconds': en}}
+    json.dump(r, open(p, 'w')); return r
+
 def tts(who, text, lang=None, stab=None):
+    if os.environ.get('GEMINI_VOICE'): return tts_gemini(text, os.environ['GEMINI_VOICE'])
     h = hashlib.sha1((VOICES[who] + text + (lang or '') + ('' if stab is None else str(stab))).encode()).hexdigest()[:16]; p = f'{VO}/{h}.json'
     if os.path.exists(p): return json.load(open(p))
     body = json.dumps({'text': text, 'model_id': 'eleven_v3', 'voice_settings': {'stability': .4 if stab is None else stab, 'similarity_boost': .75, 'style': .45, 'use_speaker_boost': True}, **({'language_code': lang} if lang else {})}).encode()

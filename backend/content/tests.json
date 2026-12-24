@@ -136,5 +136,22 @@
       "naam": "B: vraag",
       "wat": "Begint met een vraag aan de verkoper."
     }
+  },
+  {
+    "id": "social-formaatsweep",
+    "soort": "Social",
+    "titel": "Zeven animatievormen naast elkaar",
+    "status": "gepland",
+    "start": "na de eerste NL-reeks met Gemini-stem",
+    "vraag": "Welke animatievorm houdt kijkers het langst vast: blokverteller, 2D-stickfiguren, platte poppetjes, tekstanimatie, chatverhaal, voorwerp-POV of rekenanimatie?",
+    "waarom": "We gebruikten bijna alleen de blokstijl zonder te weten of die wint. Webonderzoek (24-12) vond geen betrouwbare cijfers per animatievorm, alleen verkopersblogs, dus alleen eigen metingen tellen.",
+    "a": {
+      "naam": "A: blokverteller (controle)",
+      "wat": "Huidige vorm, 35 tot 45 s."
+    },
+    "b": {
+      "naam": "B: andere vorm",
+      "wat": "Zelfde onderwerp en lengte, één andere vorm per video; meten op percentage bekeken, kijktijd en bewaard."
+    }
   }
 ]
