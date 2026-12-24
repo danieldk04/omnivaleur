@@ -100,7 +100,9 @@ def test_bouw_zonder_stripe_en_bezoek_toont_onbekend_niet_nul():
     uit = gd.bouw(maandagen=maandagen, gebruikers=[u], items=[], jobs=[], subs=None, eerste=None,
                   klant_van_user={}, verwijzingen={}, door_mail=set(), tabel={}, bezoek_per_dag=None)
     assert uit["reeksen"]["betalers"] == [None] * 3 and uit["reeksen"]["winst"] == [None] * 3
-    assert uit["trechter"]["nu"]["betaalt"] is None and uit["trechter"]["nu"]["bezoek"] is None
+    t = uit["trechter"]
+    assert t["nu"]["betaalt"] is None and t["nu"]["bezoek"] is None and t["nu"]["extensie"] is None and t["apparaat"] is None
+    assert t["maanden"][-1]["aanmeldingen"] == 1 and t["maanden"][-1]["artikelen"] == [0, 0]   # nog geen 7 dagen klant
     assert uit["klanten"][0]["bron"] == "Google (zoeken)" and uit["klanten"][0]["neigt"] == "twijfelt"
     assert uit["plannen"] is None
 
@@ -152,15 +154,6 @@ def test_mrr_opbouw():
     w1, w2 = gd.mrr_opbouw(subs, eerste, maandagen, standen, ts(date(2026, 11, 20)))
     assert (w1["nieuw"], w1["weg"], w1["upgrade"]) == (0, 0, 0)
     assert (w2["nieuw"], w2["weg"], w2["upgrade"], w2["downgrade"]) == (9.99, 19.99, 10.0, 0)
-
-
-def test_strandt_telt_op_tot_aanmeldingen_en_splitst_apparaat():
-    u = [{"id": i, "aangemeld": 100, "apparaat": a} for i, a in
-         (("a", "telefoon"), ("b", "computer"), ("c", None), ("d", None), ("e", "computer"))] + [{"id": "z", "aangemeld": 999}]
-    s = gd.strandt(u, Counter({"b": 30, "c": 29}), {"b", "c", "e"}, {"c": "telefoon"}, 0, 500)
-    assert [s[k] for k in ("geen_extensie", "niets", "klein", "groot")] == [2, 1, 1, 1]
-    assert s["apparaat"] == {"telefoon": {"n": 2, "extensie": 1}, "computer": {"n": 2, "extensie": 2}, "onbekend": {"n": 1, "extensie": 0}}
-    assert gd.strandt(u, Counter(), None, {}, 0, 500) is None   # niet te lezen is onbekend, geen nul
 
 
 def test_aanmelding_bewaart_alleen_een_bekend_apparaat(monkeypatch):

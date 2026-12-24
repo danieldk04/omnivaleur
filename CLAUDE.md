@@ -285,6 +285,8 @@ kostenpost, bron), zet het dan in dezelfde beurt op het scherm EN voeg een contr
 Zet je iets live dat een cijfer hoort te bewegen (koude mail, landingspagina, prijs, proefperiode, aanmelden, onboarding,
 social-vorm), voeg dan in dezelfde beurt een regel toe aan `backend/content/experimenten.json` (`datum`, `titel` in gewone
 taal, `metriek` uit `EXPERIMENT_METRIEKEN`). Dat zijn de streepjes op de grafiek van `/beheer`. Kleine reparaties niet.
+Moet de wijziging nieuwe klanten verder helpen, geef hem dan ook `"trechter"` met de ene stap die hij moet verbeteren:
+`aanmelding`, `extensie`, `artikelen`, `groot` (30+) of `betaalt`. Dan staat hij in "Trechter door de tijd" (Daniel, 24-12-2026).
 
 ## Escaleren naar Daniel: één belletje, hartslag voor routines (Daniel, 01-12-2026)
 

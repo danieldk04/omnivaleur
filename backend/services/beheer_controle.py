@@ -12,11 +12,12 @@ from __future__ import annotations
 import logging
 from datetime import date, datetime, timedelta, timezone
 
+from backend.services.trechter_tijd import EXTENSIE_SINDS
+
 logger = logging.getLogger(__name__)
 
 OPSLAG = "beheer_controle"
 WACHT = timedelta(hours=6)      # een hapering van een bron is geen fout; pas daarna mailen
-EXTENSIE_SINDS = "2026-07-26"   # daarvoor legden we niet vast of de extensie draaide
 VERS = timedelta(hours=30)      # de server rekent minstens eens per dag
 
 
@@ -71,6 +72,14 @@ def controles(*, groei: dict, vorige: dict | None, subs, facturen, open_facturen
     geteld = sum(x or 0 for x in r["aanmeldingen"])
     uit.append(_uit("Aanmeldingen", geteld + eigen == aantal_accounts,
                     f"{geteld} in de grafiek plus {eigen} eigen accounts, {aantal_accounts} accounts in totaal."))
+
+    # 3a. De trechter per maand: niemand dubbel of kwijt, en een latere stap is nooit groter dan de vorige.
+    maanden = groei["trechter"]["maanden"]
+    in_maanden = sum(m["aanmeldingen"] for m in maanden)
+    krom = [m["maand"] for m in maanden if m["groot"][0] > m["artikelen"][0] or m["artikelen"][0] > m["aanmeldingen"]]
+    uit.append(_uit("Trechter per maand", in_maanden + eigen == aantal_accounts and not krom,
+                    f"{in_maanden} aanmeldingen verdeeld over {len(maanden)} maanden, plus {eigen} eigen accounts, {aantal_accounts} in totaal."
+                    + (f" Stappen kloppen niet in {', '.join(krom)}." if krom else "")))
 
     # 3b. De extensiemeting tegen het werk zelf: wie iets op een marktplaats plaatste, had de extensie.
     if extensie is None or jobs is None:

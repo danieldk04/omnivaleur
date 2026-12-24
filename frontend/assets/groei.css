@@ -153,6 +153,31 @@ mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: in
 .o-tip b { font: 700 17px 'Bricolage Grotesque', sans-serif; }
 .o-lijn[hidden], .o-punt[hidden], .o-tip[hidden] { display: none; }
 
+/* trechter door de tijd */
+.t-zin { margin: 0 0 14px; font-size: 15px; }
+.t-rij { display: grid; grid-template-columns: 210px repeat(var(--m), minmax(0, 1fr)); gap: 0 8px; align-items: end; padding: 10px 0; border-top: 1px solid var(--line); }
+.t-as { border: 0; padding: 0 0 4px; color: var(--muted); font-size: 12.5px; text-align: center; align-items: start; }
+.t-kop { align-self: center; text-align: left; } .t-kop > b, .t-kop > .muted { display: block; } .t-kop > .chip { margin-top: 3px; }
+.t-cel { text-align: center; font-variant-numeric: tabular-nums; }
+.t-cel b { font-size: 13.5px; } .t-cel em { font-style: normal; }
+.t-cel small { color: var(--muted); font-size: 11.5px; display: block; min-height: 16px; }
+.t-cel span { display: flex; align-items: flex-end; justify-content: center; height: 44px; border-bottom: 1px solid var(--line); }
+.t-cel i { display: block; width: min(100%, 44px); background: var(--accent); border-radius: 4px 4px 0 0; }
+.t-rij.lek i { background: var(--warn); }
+.t-cel.vaag i { opacity: .4; } .t-cel.vaag b { font-weight: 500; color: var(--ink2); }
+.t-wat > div:not(.t-kop) { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-self: center; }
+.t-wat button, .t-nr { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font: 700 12px 'Hanken Grotesk', sans-serif; }
+.t-wat button { cursor: pointer; } .t-wat button:hover { border-color: var(--accent); }
+.t-lijst { max-height: 400px; overflow-y: auto; }
+.t-wijz { display: grid; grid-template-columns: 30px minmax(0, 1fr) 170px 160px; gap: 12px; align-items: center; padding: 8px 6px; border-top: 1px solid var(--line); }
+.t-wijz:first-child { border-top: 0; } .t-wijz.aan { background: var(--soft); border-radius: 8px; }
+.t-wijz .chip { justify-self: end; } .t-eff { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .t-rij { grid-template-columns: repeat(var(--m), minmax(0, 1fr)); gap: 6px 4px; } .t-kop { grid-column: 1 / -1; } .t-as .t-kop { display: none; }
+  .t-kop > b, .t-kop > .muted { display: inline; margin-right: 6px; } .t-cel em { font-size: 0; } .t-cel em::after { content: "/"; font-size: 11.5px; }
+  .t-wijz { grid-template-columns: 30px minmax(0, 1fr) auto; } .t-wijz .chip { grid-column: 2 / -1; justify-self: start; } .t-wijz { row-gap: 4px; } .t-eff { font-size: 12.5px; text-align: right; }
+}
+
 /* gesprekken: klachten, geplaatste berichten en lessen */
 :root { --gs-fb: light-dark(#2f6fe4, #6ea0ff); --gs-yt: light-dark(#d23c3c, #ff8080); --gs-ig: light-dark(#b0359c, #e07fd0); --gs-ih: light-dark(#16806a, #45c4a8); }
 .gs-klacht { border-top: 1px solid var(--line); }

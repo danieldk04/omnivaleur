@@ -22026,3 +22026,9 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 - Nameten rond 21-01-2027: aandeel telefoonaanmelders met extensie (was 6 van 20), en of er niet minder aanmeldingen op de telefoon komen.
 - Besluit Daniel: de facturen van voor 03-10-2026 zonder btw waren een test. Niets mee doen, niet meer als actiepunt noemen.
 - 24-12-2026 (namiddag): social video's EN en NL voortaan in de stijl van "Vaste prijs", 3 tot 5 per week, elke video een andere vertelvorm, stem en wereld, Omnivaleur hoogstens 1 op de 3 en alleen klein in beeld. Blokstijl vervallen. NL-video's hoeven niet in het Engels (Daniel).
+
+## 24-12-2026: trechter door de tijd op /beheer (Claude, vraag Daniel)
+- Daniel wil het verloop van de trechter zien en wat onze wijzigingen ermee deden ("extreem belangrijk, want daar zit een groot lek"). Nieuw blok bovenaan, vervangt "Trechter" en "Waar ze blijven steken": per aanmeldmaand elke stap, met 14 genummerde wijzigingen en per wijziging vier weken ervoor tegen erna. Code: `backend/services/trechter_tijd.py`, proeven `tests/test_trechter_tijd.py`, controle "Trechter per maand".
+- Eerlijk vergelijken: iemand telt pas mee na 7 dagen (betalen 30) en alleen wat binnen die tijd gebeurde telt. Oordeel via Fishers toets, minstens tien mensen per kant. Wijzigingen aan dezelfde stap binnen vier weken van elkaar zijn niet los te beoordelen; dat staat erbij.
+- Wat het laat zien: grootste lek is de extensie (45 van de 100 aanmelders zetten hem nooit aan), en dat is sinds augustus niet aantoonbaar veranderd. Wel aantoonbaar: bezoek verdubbelde (1.091 naar ongeveer 2.200 per 8 weken), aanmeldingen niet (36 naar 31). Geen van onze twaalf oudere wijzigingen gaf een aantoonbaar verschil; met zo'n 18 aanmeldingen per vier weken valt alleen een heel groot verschil op.
+- Les: plan wijzigingen aan dezelfde trechterstap minstens vier weken uit elkaar, anders weten we nooit welke werkte.

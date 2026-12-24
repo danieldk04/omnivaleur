@@ -92,7 +92,7 @@ Daniel: "Dat je dat ook zelf gaat implementeren, want dat hoef ik niet te doen."
 
 1. **Groeistappen uitvoeren.** Voer elke open stap zelf uit als het kan zonder akkoord: website- en landingspaginatekst,
    SEO, onboarding in het product, reparaties, de opzet van een social-test, de keuze van nieuwe leads. Test, zet live,
-   voeg een regel toe aan `backend/content/experimenten.json` en zet de stap op gedaan
+   voeg een regel toe aan `backend/content/experimenten.json` (met `trechter`, zie CLAUDE.md, als hij nieuwe klanten verder moet helpen) en zet de stap op gedaan
    (`week_dashboard.log_status_zetten(id, "gedaan")`). "Niet doen" van Daniel is definitief.
 2. **Wel eerst akkoord:** mail of berichten naar mensen (ook nieuwe mailtekst), prijzen en voorwaarden, geld uitgeven,
    iets verwijderen. Zet die als voorstel klaar en meld het gebundeld met `escaleren.py melden`.

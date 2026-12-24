@@ -12,7 +12,8 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from backend.services import geld_historie
+from backend.services import geld_historie, trechter_tijd
+from backend.services.trechter_tijd import GEACTIVEERD_ARTIKELEN
 from backend.services.week_dashboard import grens_ts, kanaal_naam, telt_mee_op, ts_van, week_van
 
 # Ophogen als een cijfer bewust anders berekend wordt; anders meldt de zelfcontrole dat de
@@ -20,7 +21,6 @@ from backend.services.week_dashboard import grens_ts, kanaal_naam, telt_mee_op, 
 REKENWIJZE = 2
 CONTENT = Path(__file__).resolve().parent.parent / "content"
 ACTIEF_DAGEN = 2       # zelf iets gedaan op minstens zoveel dagen in de week
-GEACTIVEERD_ARTIKELEN = 30
 GROOT_ARTIKELEN = 100  # wie er zoveel inleest, betaalt meestal (14 van 25, daaronder 3 van 81; 23-12-2026)
 PLANNEN = {999: "Light", 1999: "Pro", 2999: "Plus", 4900: "Ultra"}
 EXPERIMENT_METRIEKEN = {
@@ -96,48 +96,6 @@ def mijlpaal(inst: dict, vandaag: date) -> dict | None:
         if date.fromisoformat(d["datum"]) >= vandaag:
             return d
     return (inst.get("doelen") or [None])[-1]
-
-
-def trechter(gebruikers: list[dict], artikelen7: Counter, eerste: dict | None, klant_van_user: dict,
-             subs: list[dict] | None, bezoek: dict[int, int] | None, van: float, tot: float, nu: float) -> dict:
-    """Alle aanmeldingen tussen `van` en `tot`, gevolgd tot nu."""
-    groep = [u for u in gebruikers if u.get("aangemeld") and van <= u["aangemeld"] < tot]
-    stappen = {"bezoek": None, "aanmelding": len(groep),
-               "geactiveerd": sum(1 for u in groep if artikelen7.get(u["id"], 0) >= GEACTIVEERD_ARTIKELEN),
-               "betaalt": None, "blijft": None, "blijft_basis": None}
-    if bezoek is not None:
-        stappen["bezoek"] = sum(v for ts, v in bezoek.items() if van <= ts < tot)
-    if eerste is not None and subs is not None:
-        betaald = [(klant_van_user.get(u["id"]), eerste.get(klant_van_user.get(u["id"]))) for u in groep]
-        betaald = [(k, t) for k, t in betaald if t]
-        stappen["betaalt"] = len(betaald)
-        stappen["betaalt_van_geactiveerd"] = sum(
-            1 for u in groep if artikelen7.get(u["id"], 0) >= GEACTIVEERD_ARTIKELEN and eerste.get(klant_van_user.get(u["id"])))
-        oud = [(k, t) for k, t in betaald if t <= nu - 30 * 86400]
-        stappen["blijft_basis"] = len(oud)
-        stappen["blijft"] = sum(1 for k, _ in oud
-                                if any(s["klant"] == k and telt_mee_op(s, eerste, nu) for s in subs))
-    return stappen
-
-
-def strandt(gebruikers: list[dict], artikelen7: Counter, extensie: set | None, apparaat_oud: dict | None,
-            van: float, tot: float) -> dict | None:
-    """Waar aanmeldingen blijven steken voor ze 30 artikelen hebben, en of ze zich op een
-    telefoon aanmeldden: daar kan de extensie niet op (24-12-2026). De vier stappen tellen
-    samen op tot het aantal aanmeldingen."""
-    if extensie is None:
-        return None
-    uit = {"geen_extensie": 0, "niets": 0, "klein": 0, "groot": 0,
-           "apparaat": {a: {"n": 0, "extensie": 0} for a in ("telefoon", "computer", "onbekend")}}
-    for u in gebruikers:
-        if not (u.get("aangemeld") and van <= u["aangemeld"] < tot):
-            continue
-        n, heeft = artikelen7.get(u["id"], 0), u["id"] in extensie
-        uit["groot" if n >= GEACTIVEERD_ARTIKELEN else "klein" if n else "niets" if heeft else "geen_extensie"] += 1
-        a = uit["apparaat"].get(u.get("apparaat") or (apparaat_oud or {}).get(u["id"])) or uit["apparaat"]["onbekend"]
-        a["n"] += 1
-        a["extensie"] += heeft
-    return uit
 
 
 def nieuwe_klanten(gebruikers: list[dict], items: list[dict], jobs: list[dict], eerste: dict | None,
@@ -315,7 +273,6 @@ def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, ve
         "bezoek": bezoek_per_week(bezoek, maandagen),
         **{k: tabel.get(k) or [None] * n for k in ("reactie_pct", "plaatsingen", "verkopen", "leads", "google_klikken")},
     }
-    nu_8 = nu - 56 * 86400
     return {
         "behoud": behoud(gebruikers, act, subs, eerste, klant_van_user or {}, grens_ts(maandagen[0]), nu),
         "mrr_opbouw": (mrr_opbouw(subs, eerste, maandagen, mrr_standen or {}, nu)
@@ -331,13 +288,10 @@ def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, ve
         "einddoel": inst.get("einddoel"),
         "kosten": geld_historie.kosten_op(inst, date.today()),
         "kosten_peildatum": inst.get("kosten_peildatum"),
-        "trechter": {
-            "nu": trechter(gebruikers, artikelen7, eerste, klant_van_user, subs, bezoek, nu_8, nu, nu),
-            "eerder": trechter(gebruikers, artikelen7, eerste, klant_van_user, subs, bezoek,
-                               nu_8 - 56 * 86400, nu_8, nu),
-        },
-        "strandt": {"nu": strandt(gebruikers, artikelen7, extensie, apparaat_oud, nu_8, nu),
-                    "eerder": strandt(gebruikers, artikelen7, extensie, apparaat_oud, nu_8 - 56 * 86400, nu_8)},
+        "trechter": trechter_tijd.bouw(
+            gebruikers=gebruikers, artikelen7=artikelen7, extensie=extensie, eerste=eerste if subs is not None else None,
+            klant_van_user=klant_van_user, bezoek=bezoek, apparaat_oud=apparaat_oud,
+            lijst=lees("experimenten.json", []), nu=nu),
         "klanten": nieuwe_klanten(gebruikers, items, jobs or [], eerste, klant_van_user,
                                   door_mail, verwijzingen, nu),
         "plannen": per_plan(subs),

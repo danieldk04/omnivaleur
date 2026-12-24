@@ -81,7 +81,8 @@ def test_afwijzing_is_niet_warm_maar_twijfel_blijft_staan():
 def _groei(mrr=(10, 10, 10, 10)):
     weken = ["2026-11-30", "2026-12-07", "2026-12-14", "2026-12-21"]
     return {"rekenwijze": 2, "weken": weken, "bronnen_stuk": [], "reeksen": {
-        "aanmeldingen": [1, 1, 0, 0], "betalers": [1] * 4, "mrr": list(mrr), "actief": [1] * 4, "google_klikken": [5, 5, None, None]}}
+        "aanmeldingen": [1, 1, 0, 0], "betalers": [1] * 4, "mrr": list(mrr), "actief": [1] * 4, "google_klikken": [5, 5, None, None]},
+        "trechter": {"maanden": [{"maand": "2026-12", "aanmeldingen": 2, "artikelen": [1, 2], "groot": [1, 2]}]}}
 
 
 def _controle(**x):
@@ -99,7 +100,9 @@ def test_zelfcontrole_slaat_alleen_aan_als_er_iets_mis_is():
     assert _controle(saldo=9999)["Saldo bij Stripe"] is False
     assert _controle(facturen=[{"amount_paid": 100}])["Betalingen"] is False
     assert _controle(abo_rijen=[])["Betalende klanten"] is False
-    assert _controle(aantal_accounts=9)["Aanmeldingen"] is False
+    assert _controle(aantal_accounts=9)["Aanmeldingen"] is False and _controle(aantal_accounts=9)["Trechter per maand"] is False
+    krom = _groei(); krom["trechter"]["maanden"][0]["groot"] = [2, 2]      # meer mensen met 30 artikelen dan met artikelen
+    assert _controle(groei=krom)["Trechter per maand"] is False
     assert _controle(groei=_groei((12, 10, 10, 10)))["Oude weken ongewijzigd"] is False
     assert _controle(boekingen=None)["Betalingen"] is None          # niet kunnen kijken is geen "klopt"
     assert _controle(bezoek={})["Bezoekmeting"] is False
