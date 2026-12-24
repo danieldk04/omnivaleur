@@ -288,6 +288,16 @@ def start_scheduler():
         replace_existing=True,
         max_instances=1,
     )
+    # Het beheerscherm controleert zichzelf; klopt iets zes uur lang niet, dan een mail aan Daniel.
+    from backend.services.beheer_controle import bewaak
+    _scheduler.add_job(
+        _off_the_request_loop(bewaak),
+        "interval",
+        hours=1,
+        id="beheer_controle",
+        replace_existing=True,
+        max_instances=1,
+    )
     # Werk dat halverwege bleef steken weer vlot trekken. Elke zes uur is vaak
     # genoeg: een advertentie die tussen verwijderen en terugplaatsen hangt is
     # weg bij het platform, dus dat mag geen dagen duren.

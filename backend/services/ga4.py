@@ -177,6 +177,24 @@ def sessions_by_day(start: str, end: str) -> dict[str, int]:
     return out
 
 
+# Schermen waar klanten inloggen of werken: dat zijn geen bezoekers van de site.
+_NIET_DE_SITE = ("/app", "/login", "/beheer", "/admin", "/ebay-callback", "/shopify-callback", "(not set)")
+_MACHINES = ("CN", "SG")   # botverkeer, gemeten 12-12-2026
+
+
+def bezoek_per_dag(start: str, end: str) -> dict[str, int]:
+    """Bezoeken aan de openbare site per dag, zonder klanten die inloggen en zonder bots."""
+    out: dict[str, int] = {}
+    for r in _run(dimensions=["date", "landingPage", "countryId"], metrics=["sessions"],
+                  start=start, end=end, limit=100000):
+        d, pad = str(r.get("date") or ""), str(r.get("landingPage") or "(not set)")
+        if len(d) != 8 or not d.isdigit() or r.get("countryId") in _MACHINES or pad.startswith(_NIET_DE_SITE):
+            continue
+        dag = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+        out[dag] = out.get(dag, 0) + int(r.get("sessions") or 0)
+    return out
+
+
 def by_day(start: str, end: str) -> dict[str, dict]:
     """Sessies, nieuwe bezoekers en conversies per dag als {'YYYY-MM-DD': {...}}:
     de lijnen in de dashboardgrafiek."""

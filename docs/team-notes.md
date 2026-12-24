@@ -22003,3 +22003,16 @@ Daniel wil 3 lange kwaliteitsvideo's per week, zoveel mogelijk A/B-testen zodat 
 - Modelauto's hebben een plek op Vinted en kan Omnivaleur plaatsen, dus ze mogen op de pagina (akkoord Daniel); alleen één voorbeeld dat op een echte auto leek is weggehaald.
 
 - 24-12-2026 (later): Daniel: poppetjes met AI-stem zijn AI-slop, stoppen. Meting bij 30 accounts wijst op echte opnames zonder verteller. Regel staat bovenaan `docs/routines/social-videos.md`; geldt voor EN en NL.
+
+## 24-12-2026: beheerscherm nagelopen, hersteld en zelfcontrolerend gemaakt (Claude, opdracht Daniel)
+
+Daniel: "ik wil er voor altijd vanuit kunnen gaan dat dit scherm alles dekt en betrouwbaar is". Gevonden en hersteld:
+- Winst trok 21% btw af van prijzen die al zonder btw zijn (Pro 19,99 exclusief; alleen Light is inclusief). Winst stond daardoor te laag.
+- Oude weken gebruikten de prijs van nu; op 1 januari was de hele geschiedenis versprongen. Omzet komt nu van de factuur van toen, blijvende korting telt mee, eenmalige niet.
+- Bezoek telde ingelogde klanten en bots mee, eigen accounts telden als aanmelding, tijden stonden in UTC, "warme" mailreacties bevatten afwijzingen (die worden nu bij het lezen herkend; de opgeslagen data is niet veranderd).
+- Mailreactie is nu per groep gemailde leads van die week, niet reacties gedeeld door alle mails van die week. Weken jonger dan de reactietijd zijn leeg.
+- "Grootste lek" en effect van wijzigingen trekken geen conclusie meer uit kleine groepen. Betalers worden beoordeeld op hoeveel er per week bij komen, want de stand loopt vanzelf op.
+- Kosten van voor oktober 2026 zijn onbekend en staan als streepje, niet als een aangenomen bedrag.
+Nieuw: grafiek vanaf de eerste week, wat er aankomt (prijsstappen, opzeggingen, incasso's onderweg, terugboekingen), echt overgehouden per maand, waarom klanten gingen, en twaalf eerdere wijzigingen op de tijdlijn.
+Zelfcontrole: betalingen en saldo tegen Stripe, betalende klanten tegen de eigen database, oude weken tegen de vorige berekening, en of alle meters doorlopen. Een SEPA-factuur die openstaat op een actief abonnement is meestal een incasso die nog loopt, geen wanbetaling.
+Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor de meting, kosten van voor oktober) is niet terug te halen.

@@ -19,11 +19,12 @@ REGELS
 from __future__ import annotations
 
 import logging
+import re
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
-from backend.services import test_rondes
-from backend.services import herkomst
+from backend.services import geld_historie, herkomst, mail_antwoorden, test_rondes
 
 logger = logging.getLogger(__name__)
 
@@ -83,21 +84,23 @@ def ts_van(waarde) -> float | None:
 # ---------------------------------------------------------------------------
 # Stripe: abonnementen en eerste betalingen
 # ---------------------------------------------------------------------------
-def maandbedrag_cent(sub: dict) -> float:
-    """Maandbedrag in centen zoals beheer._geld(): jaar / 12, maal quantity.
-    Gebruikt de HUIDIGE prijs van het abonnement en negeert kortingen."""
+def maandbedrag_cent(sub: dict, coupons: dict[str, dict] | None = None) -> float:
+    """Maandbedrag van NU in centen, zonder btw: jaar / 12, maal quantity, min blijvende
+    kortingen. Een korting op alleen de eerste maand telt niet mee."""
     totaal = 0.0
     for regel in (sub.get("items") or {}).get("data") or []:
         prijs = regel.get("price") or {}
-        bedrag = (prijs.get("unit_amount") or 0) * (regel.get("quantity") or 1)
+        bedrag = geld_historie.zonder_btw(prijs) * (regel.get("quantity") or 1)
         if (prijs.get("recurring") or {}).get("interval") == "year":
             bedrag = bedrag / 12
         totaal += bedrag
-    return totaal
+    return totaal - geld_historie.korting_cent(sub.get("discounts"), coupons or {}, totaal)
 
 
-def normaliseer_abonnementen(subs: list[dict]) -> list[dict]:
+def normaliseer_abonnementen(subs: list[dict], facturen: list[dict] | None = None,
+                             coupons: dict[str, dict] | None = None) -> list[dict]:
     uit = []
+    bedragen = geld_historie.bedragen_per_abo(facturen or [], coupons or {})
     for s in subs:
         det = s.get("cancellation_details") or {}
         uit.append({
@@ -108,7 +111,15 @@ def normaliseer_abonnementen(subs: list[dict]) -> list[dict]:
             "ended_at": s.get("ended_at"),
             "canceled_at": s.get("canceled_at"),
             "feedback": det.get("feedback"),
-            "maand_cent": maandbedrag_cent(s),
+            "opmerking": det.get("comment"),
+            "jaar": any(((r.get("price") or {}).get("recurring") or {}).get("interval") == "year"
+                        for r in (s.get("items") or {}).get("data") or []),
+            "stopt_op": s.get("cancel_at") if s.get("status") == "active" else None,
+            "maand_cent": maandbedrag_cent(s, coupons),
+            # De lijstprijs bepaalt het plan: een Ultra met korting naar 29,99 is geen Plus.
+            "lijst_cent": sum((r.get("price") or {}).get("unit_amount") or 0
+                              for r in (s.get("items") or {}).get("data") or []),
+            "bedragen": bedragen.get(s.get("id")) or [],
         })
     return uit
 
@@ -145,8 +156,8 @@ def telt_mee_op(sub: dict, eerste: dict[str, float], moment: float) -> bool:
 
 
 def mrr_per_week(subs: list[dict], eerste: dict[str, float], maandagen: list[date]) -> list[float]:
-    """MRR (euro) op het einde van elke week; de lopende week meet tot nu.
-    SCHATTING voor oude weken: huidige prijs, kortingen genegeerd."""
+    """MRR (euro, zonder btw) op het einde van elke week; de lopende week meet tot nu. Oude
+    weken gebruiken het bedrag van de laatste factuur van toen."""
     nu = datetime.now(timezone.utc).timestamp()
     uit = []
     for m in maandagen:
@@ -156,7 +167,7 @@ def mrr_per_week(subs: list[dict], eerste: dict[str, float], maandagen: list[dat
             # alles wat in Stripe nu "active" is. Anders liepen de twee uiteen.
             cent = sum(s["maand_cent"] for s in subs if s.get("status") == "active")
         else:
-            cent = sum(s["maand_cent"] for s in subs if telt_mee_op(s, eerste, eind))
+            cent = sum(geld_historie.bedrag_op(s, eind) for s in subs if telt_mee_op(s, eerste, eind))
         uit.append(round(cent / 100, 2))
     return uit
 
@@ -337,6 +348,15 @@ def _stripe_paginas(pad: str, params: dict, max_paginas: int = 40) -> list[dict]
     return uit
 
 
+def _stripe_saldo() -> int:
+    """Alles wat nu bij Stripe staat (cent, vrij plus onderweg): de tegenproef op de boekingen."""
+    import httpx
+    from backend.config import settings
+    r = httpx.get("https://api.stripe.com/v1/balance", auth=(settings.stripe_secret_key, ""), timeout=25.0)
+    r.raise_for_status()
+    return sum(x.get("amount") or 0 for k in ("available", "pending") for x in r.json().get(k) or [])
+
+
 def _db():
     from backend.database import get_admin_db
     return get_admin_db()
@@ -405,6 +425,15 @@ def _gebruikers() -> list[dict]:
     return uit
 
 
+def eigen_ids(gebruikers: list[dict]) -> set[str]:
+    """Accounts van Daniel, de tweede ontwikkelaar en onze proefaccounts: die tellen nergens mee.
+    De lijst met id's staat in leadgen_opslag/eigen_accounts, zonder mailadressen in de code."""
+    from backend.services.billing import is_owner_email
+    vast = set(_leadgen("eigen_accounts") or [])
+    return {u["id"] for u in gebruikers if u["id"] in vast or is_owner_email(u.get("email"))
+            or re.search(r"@(omnivaleur|revaleur)\.[a-z]+$", (u.get("email") or "").lower())}
+
+
 def _leadgen(naam: str):
     rijen = _db().table("leadgen_opslag").select("inhoud").eq("naam", naam).execute().data or []
     return rijen[0].get("inhoud") if rijen else None
@@ -419,6 +448,25 @@ def _tel_per_week(tijden: list, maandagen: list[date]) -> list[int]:
     return uit
 
 
+def reactie_per_cohort(state: dict, reacties: list, maandagen: list[date], nu: float | None = None) -> list:
+    """Per week: welk deel van de leads die toen mail 1 kregen, heeft ooit geantwoord. Antwoorden
+    delen door alle mails van die week klopte niet: mail 2 en 3 en inhaalrondes telden mee, en in
+    augustus kwam zo 84% uit de bus. Een week telt pas na tien dagen (dan zijn mail 2 en 3 weg)
+    en vanaf twintig leads; anders onbekend."""
+    nu = nu or datetime.now(timezone.utc).timestamp()
+    terug = {str(r.get("adres", "")).lower() for r in reacties or [] if isinstance(r, dict)}
+    tel = [[0, 0] for _ in maandagen]
+    for adres, v in (state or {}).items():
+        t = [ts_van(m["op"]) for m in (v.get("verstuurd") or [])
+             if isinstance(m, dict) and m.get("beurt") == "mail1" and m.get("op")]
+        i = week_van(min(t), maandagen) if t else None
+        if i is not None:
+            tel[i][0] += 1
+            tel[i][1] += adres.lower() in terug
+    return [round(100 * r / n, 1) if n >= 20 and grens_ts(m) + 17 * 86400 <= nu else None
+            for (n, r), m in zip(tel, maandagen)]
+
+
 def leads_en_mail(maandagen: list[date]) -> dict:
     """Leads (eerste mail per adres, en toegevoegd aan de pool) en de koude-mailtrechter."""
     state = _leadgen("mail_state") or {}
@@ -430,9 +478,10 @@ def leads_en_mail(maandagen: list[date]) -> dict:
         for m in mails:
             verstuurd.append(m["op"])
             per_beurt[m.get("beurt")].append(m["op"])
-    reacties = _leadgen("mail_reacties") or []
+    reacties = mail_antwoorden.herzien(_leadgen("mail_reacties"))
     extra = _leadgen("extra_leads") or []
     return {
+        "reactie_cohort": reactie_per_cohort(state, reacties, maandagen),
         "leads_benaderd": _tel_per_week(eerste, maandagen),
         "leads_toegevoegd": _tel_per_week([x.get("toegevoegd") for x in extra], maandagen),
         "mails_verstuurd": _tel_per_week(verstuurd, maandagen),
@@ -442,6 +491,14 @@ def leads_en_mail(maandagen: list[date]) -> dict:
                                if isinstance(r, dict) and r.get("soort") == "warm"], maandagen),
         "leads_totaal": len(eerste),
     }
+
+
+def google_klikken(maandagen: list[date]) -> list:
+    """Klikken uit Google per week, uit de bewaarde weektotalen van de SEO-ronde."""
+    from backend.services.groei_dashboard import lees
+    per = {date.fromisoformat(w["tot"]) - timedelta(days=6): w.get("klikken")
+           for w in lees("seo_historie.json", {}).get("weken") or []}
+    return [per.get(m) for m in maandagen]
 
 
 def support(maandagen: list[date]) -> dict:
@@ -474,6 +531,19 @@ KANAAL_NAMEN = {
 }
 
 
+def kanaal_naam(u: dict, door_mail) -> str | None:
+    """Waar een aanmelding vandaan komt, buiten de verwijscodes om. Eén regel voor het hele scherm.
+    Volgorde: wat de klant zelf koos, dan onze koude mail, dan de automatische meting."""
+    bron, gemeten = u.get("bron"), herkomst.kanaal_van(u.get("herkomst"))
+    if bron in KANAAL_NAMEN and bron != "email":
+        return KANAAL_NAMEN[bron]
+    if (u.get("email") or "").lower() in (door_mail or ()):
+        return "Koude mail"
+    if gemeten not in (None, "Direct"):
+        return gemeten
+    return KANAAL_NAMEN.get(bron) or gemeten
+
+
 def kanalen(gebruikers: list[dict], eerste_betaald: dict[str, float] | None,
             klant_van_user: dict[str, str], verwijzingen: dict[str, dict],
             codes: dict[str, dict], maandagen: list[date], door_mail: set[str] | None = None) -> dict:
@@ -499,17 +569,9 @@ def kanalen(gebruikers: list[dict], eerste_betaald: dict[str, float] | None,
             c["aanmeldingen"] += 1
         elif code:
             naam = "Vriend / klantcode"
-        elif u.get("bron") in KANAAL_NAMEN and u.get("bron") != "email":
-            naam = KANAAL_NAMEN[u["bron"]]
-        elif (u.get("email") or "").lower() in (door_mail or ()):
-            naam = "Koude mail"
-        elif herkomst.kanaal_van(u.get("herkomst")) not in (None, "Direct"):
-            naam = herkomst.kanaal_van(u.get("herkomst"))
-        elif u.get("bron") in KANAAL_NAMEN:
-            naam = KANAAL_NAMEN[u["bron"]]
-        elif u.get("herkomst"):
-            naam = "Direct"
         else:
+            naam = kanaal_naam(u, door_mail)
+        if naam is None:
             naam = "Geen opgave"
             zonder += 1
         r = rijen.setdefault(naam, {"kanaal": naam, "aanmeldingen": 0, "betalend": 0,
@@ -735,7 +797,7 @@ def _mediaan(xs):
     return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
 
 
-def verschil_toets(k1: int, n1: int, k2: int, n2: int) -> dict:
+def verschil_toets(k1: int, n1: int, k2: int, n2: int, grens: float = 1.96) -> dict:
     """Is het verschil tussen twee percentages (k1 van n1 tegen k2 van n2) meer dan toeval?
     Tweezijdige z-toets voor twee verhoudingen, grens 95%. Onder 30 per groep zeggen we
     niets: dan is elk verschil ruis."""
@@ -746,7 +808,7 @@ def verschil_toets(k1: int, n1: int, k2: int, n2: int) -> dict:
     if se == 0:
         return {"betrouwbaar": False, "reden": "geen spreiding"}
     z = (p1 - p2) / se
-    return {"betrouwbaar": abs(z) >= 1.96, "z": round(z, 2)}
+    return {"betrouwbaar": abs(z) >= grens, "z": round(z, 2)}
 
 
 def nodig_per_groep(p1: float, p2: float) -> int | None:
@@ -757,6 +819,11 @@ def nodig_per_groep(p1: float, p2: float) -> int | None:
 
 
 DAGEN_NL = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
+
+
+def tijdvak(blok: str) -> str:
+    """'10:00 tot 13:00' wordt 'tussen 10:00 en 13:00'; 'na 16:00' blijft staan."""
+    return blok if blok.startswith(("voor", "na")) else "tussen " + blok.replace(" tot ", " en ")
 
 
 def uur_blok(uur: int) -> str:
@@ -796,6 +863,10 @@ def wachtrij_uit_warme_leads(warm: dict | None) -> dict | None:
         "lijst": [{"naam": x.get("naam") or x.get("adres"), "adres": x.get("adres"), "status": x.get("status"),
                    "dagen_stil": x.get("dagen_stil")} for x in top],
     }
+
+
+# Mail 3 is toen herschreven; oordelen over de oude tekst heeft geen zin meer.
+MAIL3_HERSCHREVEN = "2026-12-17"
 
 
 def grootte_klasse(ads) -> str:
@@ -844,6 +915,10 @@ def koude_mail_onderzoek(state: dict, reacties: list, pools: dict[str, list],
         if isinstance(r, dict):
             rb[r.get("beurt")] += 1
             wb[r.get("beurt")] += r.get("soort") == "warm"
+    m3 = [m["op"] for v in (state or {}).values() for m in (v.get("verstuurd") or [])
+          if isinstance(m, dict) and m.get("beurt") == "mail3" and str(m.get("op") or "") >= MAIL3_HERSCHREVEN]
+    mail3_nieuw = {"verstuurd": len(m3), "reacties": sum(
+        1 for r in reacties or [] if isinstance(r, dict) and r.get("beurt") == "mail3" and str(r.get("op") or "") >= MAIL3_HERSCHREVEN)}
     for b, naam in (("mail1", "Mail 1"), ("mail2", "Mail 2 (na 2 dagen)"), ("mail3", "Mail 3 (na nog 4 dagen)")):
         v = verstuurd_per_beurt.get(b, 0)
         beurten.append({"beurt": naam, "verstuurd": v, "reacties": rb.get(b, 0), "warm": wb.get(b, 0),
@@ -879,8 +954,8 @@ def koude_mail_onderzoek(state: dict, reacties: list, pools: dict[str, list],
             eerste_mail1[k.lower()] = min(t1)
     variant_van = {k.lower(): v.get("variant") for k, v in (state or {}).items()}
 
-    def _dt(e):
-        return datetime.fromtimestamp(eerste_mail1[e], timezone.utc) if e in eerste_mail1 else None
+    def _dt(e):   # Nederlandse tijd: in UTC stond elk tijdvak een of twee uur te vroeg
+        return datetime.fromtimestamp(eerste_mail1[e], ZoneInfo("Europe/Amsterdam")) if e in eerste_mail1 else None
     grootte_volgorde = ["onder 100", "100-499", "500-1999", "2000+", "onbekend"]
     per_grootte = sorted(segment(lambda l, e: grootte_klasse((l or {}).get("ads"))),
                          key=lambda x: grootte_volgorde.index(x["segment"]))
@@ -889,6 +964,7 @@ def koude_mail_onderzoek(state: dict, reacties: list, pools: dict[str, list],
                      "warm": len(set(eerste) & warm), "aangemeld": len(door_mail), "betalend": len(door_mail_betalend)},
         "dagen_tot_aanmelding": round(_mediaan(dagen), 1) if dagen else None,
         "per_beurt": beurten,
+        "mail3_nieuw": mail3_nieuw,
         "per_grootte": per_grootte,
         "per_kanaal": segment(lambda l, e: (l or {}).get("platform") or "onbekend"),
         "per_toon": [x for x in segment(lambda l, e: (l or {}).get("je_jullie") or "onbekend") if x["segment"] != "onbekend"],
@@ -1058,6 +1134,9 @@ def inzichten(*, mail: dict | None, profiel: dict | None, klanten: list[dict] | 
                           "lang", "80/20", {"waarde": gp, "n": gb})
         beurten = {b["beurt"][:6]: b for b in mail["per_beurt"]}
         m1, m3 = beurten.get("Mail 1"), beurten.get("Mail 3")
+        if m3 and mail.get("mail3_nieuw") is not None:
+            n3 = mail["mail3_nieuw"]
+            m3 = {**m3, **n3, "reactie_pct": round(100 * n3["reacties"] / n3["verstuurd"], 1) if n3["verstuurd"] else None}
         if m1 and m3 and m3["verstuurd"] >= 200 and m1["reactie_pct"]:
             if m3["reactie_pct"] is not None and m3["reactie_pct"] < m1["reactie_pct"] / 4:
                 toevoegen("mail-3", "Mail 3 levert bijna niets op",
@@ -1096,7 +1175,7 @@ def inzichten(*, mail: dict | None, profiel: dict | None, klanten: list[dict] | 
                       "kort", None, {"waarde": hoog["reactie_pct"], "n": hoog["benaderd"]})
         hoog, laag = beste(mail.get("per_dag") or [], 80)
         if hoog and hoog["reactie_pct"] >= 1.5 * laag["reactie_pct"]:
-            t = verschil_toets(hoog["reacties"], hoog["benaderd"], laag["reacties"], laag["benaderd"])
+            t = verschil_toets(hoog["reacties"], hoog["benaderd"], laag["reacties"], laag["benaderd"], grens=2.8)
             toevoegen("verzenddag", f"Mail 1 op {hoog['segment']} krijgt het meeste antwoord",
                       f"{hoog['reactie_pct']}% reactie op {hoog['segment']}, {laag['reactie_pct']}% op {laag['segment']}.",
                       f"Plan de eerste mail liefst op {hoog['segment']}; mail niet op {laag['segment']}." if t["betrouwbaar"] else
@@ -1106,8 +1185,8 @@ def inzichten(*, mail: dict | None, profiel: dict | None, klanten: list[dict] | 
                       "kort", None, {"waarde": hoog["reactie_pct"], "n": hoog["benaderd"]})
         hoog, laag = beste(mail.get("per_uur") or [], 80)
         if hoog and hoog["reactie_pct"] >= 1.5 * laag["reactie_pct"]:
-            t = verschil_toets(hoog["reacties"], hoog["benaderd"], laag["reacties"], laag["benaderd"])
-            toevoegen("verzenduur", f"Mail 1 tussen {hoog['segment']} krijgt het meeste antwoord",
+            t = verschil_toets(hoog["reacties"], hoog["benaderd"], laag["reacties"], laag["benaderd"], grens=2.8)
+            toevoegen("verzenduur", f"Mail 1 {tijdvak(hoog['segment'])} krijgt het meeste antwoord",
                       f"{hoog['reactie_pct']}% reactie in dat blok, {laag['reactie_pct']}% bij {laag['segment']}.",
                       "Verstuur de eerste mail in dat tijdvak." if t["betrouwbaar"] else "Verstuur de eerste mail een paar weken in dat tijdvak en meet opnieuw.",
                       "sterk" if t["betrouwbaar"] else "richting",
@@ -1323,10 +1402,16 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
     # Alle trage bronnen starten we tegelijk; ze zijn onafhankelijk van elkaar.
     from backend.config import settings
     f_gebruikers = start("Aanmeldingen (Supabase)", _gebruikers)
-    f_abos = start("Abonnementen (Stripe)", lambda: _stripe_paginas("subscriptions", {"status": "all"})) \
+    f_abos = start("Abonnementen (Stripe)", lambda: _stripe_paginas("subscriptions", {"status": "all", "expand[]": "data.discounts"})) \
         if settings.stripe_secret_key else None
-    f_fact = start("Betalingen (Stripe)", lambda: _stripe_paginas("invoices", {"status": "paid"})) \
+    f_fact = start("Betalingen (Stripe)", lambda: _stripe_paginas("invoices", {"status": "paid", "expand[]": "data.discounts"})) \
         if settings.stripe_secret_key else None
+    f_geld = {k: start(f"{naam} (Stripe)", lambda pad=pad, p=p: _stripe_paginas(pad, p)) for k, naam, pad, p in (
+        ("coupons", "Kortingen", "coupons", {}), ("prijzen", "Prijzen", "prices", {}),
+        ("schemas", "Prijsstappen", "subscription_schedules", {}), ("open", "Open facturen", "invoices", {"status": "open"}),
+        ("geschillen", "Terugboekingen", "disputes", {}), ("boekingen", "Boekingen", "balance_transactions", {}))} \
+        if settings.stripe_secret_key else {}
+    f_saldo = start("Saldo (Stripe)", _stripe_saldo) if settings.stripe_secret_key else None
     sinds_iso = datetime.fromtimestamp(grens_ts(maandagen[0]), timezone.utc).isoformat()
     kolommen = ("id,user_id,item_id,platform,action,done_at,"
                 "vervangt:payload->>_vervangt_listing_id,reden:payload->>reden")
@@ -1363,7 +1448,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
     f_koude = start("Koude-mailadressen", _koude_mail_adressen)
 
     def _leadlijsten():
-        return {"state": _leadgen("mail_state") or {}, "reacties": _leadgen("mail_reacties") or [],
+        return {"state": _leadgen("mail_state") or {}, "reacties": mail_antwoorden.herzien(_leadgen("mail_reacties")),
                 "pools": {n: _leadgen(n) or [] for n in ("mp_leads", "2dh_leads", "leads", "extra_leads")},
                 "warm": _leadgen("warme_leads"), "advies": _leadgen("mail_advies")}
     f_pools = start("Leadlijsten", _leadlijsten)
@@ -1380,6 +1465,18 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
 
     # -- Supabase: aanmeldingen --------------------------------------------
     gebruikers = f_gebruikers.result()
+    eigen: set[str] = set()
+    alle_accounts = len(gebruikers or [])
+    if gebruikers:
+        eigen = bron("Eigen accounts", lambda: eigen_ids(gebruikers)) or set()
+        gebruikers = [u for u in gebruikers if u["id"] not in eigen]
+
+    def zonder_eigen(rijen):
+        return None if rijen is None else [r for r in rijen if r.get("user_id") not in eigen]
+    # Het groeischerm loopt vanaf de week van de eerste aanmelding; de rest houdt zijn venster.
+    begin = min((u["aangemeld"] for u in gebruikers or [] if u["aangemeld"]), default=nu_ts)
+    eerste_ma = maandag_van(datetime.fromtimestamp(begin, timezone.utc).date())
+    alle_weken = weekreeks(max(weken, min(260, (maandagen[-1] - eerste_ma).days // 7)))
     signups = _tel_per_week([u["aangemeld"] for u in gebruikers], maandagen) if gebruikers else [None] * n
     bevestigd = _tel_per_week([u["aangemeld"] for u in gebruikers if u["bevestigd"]], maandagen) if gebruikers else [None] * n
 
@@ -1388,7 +1485,8 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
     if settings.stripe_secret_key:
         ruw, fact = f_abos.result(), f_fact.result()
         if ruw is not None and fact is not None:
-            subs = normaliseer_abonnementen(ruw)
+            coupons = {c["id"]: c for c in f_geld["coupons"].result() or []}
+            subs = normaliseer_abonnementen(ruw, fact, coupons)
             eerste = eerste_betaling_per_klant(fact)
     else:
         bronnen["Abonnementen (Stripe)"] = {"ok": False, "reden": "Geen Stripe-sleutel in deze omgeving"}
@@ -1413,7 +1511,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
     bron("Koppelingen en creatorcodes", _koppelingen)
 
     # -- Supabase: jobs en listings (zwaarste stuk) -------------------------
-    jobs, creates, verkocht = f_jobs.result(), f_creates.result(), f_verkocht.result()
+    jobs, creates, verkocht = zonder_eigen(f_jobs.result()), zonder_eigen(f_creates.result()), f_verkocht.result()
     fg = functiegebruik(jobs, maandagen, creates or [], verkocht or []) if jobs is not None else None
     fweken = fg["weken"] if fg else None
     actief = [w["actief"] for w in fweken] if fweken else leeg
@@ -1445,7 +1543,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
     kaarten = [
         _kaart("signups", "Aanmeldingen", signups, goed="op", reden=reden("Aanmeldingen (Supabase)")),
         _kaart("nieuwe_betalers", "Nieuwe betalers", nieuwe_betalers, goed="op", drempel=1, reden=zonder_stripe),
-        _kaart("mrr", "MRR (einde week)", mrr, goed="op", eenheid="€", drempel=20, schatting=True, reden=zonder_stripe),
+        _kaart("mrr", "MRR (einde week)", mrr, goed="op", eenheid="€", drempel=20, reden=zonder_stripe),
         _kaart("churn", "Churn", churn_reeks, goed="neer", eenheid="%", drempel=1, decimalen=1, reden=zonder_stripe),
         _kaart("actief", "Actieve klanten", actief, goed="op", reden=reden("Werk van klanten (jobs)")),
         _kaart("leads", "Nieuwe leads benaderd", lm["leads_benaderd"] if lm else leeg, goed="op",
@@ -1458,8 +1556,8 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
 
     # klantprofielen
     profielen = None
-    abo_rijen = f_abo_rijen.result()
-    items, advertenties = f_items.result(), f_listings.result()
+    abo_rijen = zonder_eigen(f_abo_rijen.result())
+    items, advertenties = zonder_eigen(f_items.result()), f_listings.result()
     if abo_rijen is not None and gebruikers is not None and items is not None and advertenties is not None:
         from backend.api.beheer import _categoriegroep
         land_stripe: dict[str, str] = {}
@@ -1499,7 +1597,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
             bronnen["Koude-mailonderzoek"] = {"ok": False, "reden": f"{type(e).__name__}: {str(e)[:120]}"}
     kn = None
     if gebruikers:
-        kn = kanalen(gebruikers, eerste, klant_van_user, verwijzingen, codes, maandagen,
+        kn = kanalen(gebruikers, eerste, klant_van_user, verwijzingen, codes, alle_weken,
                      door_mail=set(mailonderzoek["door_mail"]) if mailonderzoek else None)
     if profielen:
         ideaal = ideaal_profiel(profielen["klanten"])
@@ -1540,23 +1638,44 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
         functies = {"weken": [{k: v for k, v in w.items() if not k.startswith("_")} for w in fweken],
                     "gemeten_sinds": fg["auto_delisten_gemeten_sinds"], "risico_klanten": risico}
 
-    tabel_voor_groei = {
-        "signups": signups, "mrr": mrr,
-        "mails": lm["mails_verstuurd"] if lm else [], "antwoorden": lm["antwoorden"] if lm else [],
-    }
     groei = None
     try:
-        from backend.services import ga4, groei_dashboard
-        bezoek = (ga4.sessions_by_day((date.today() - timedelta(days=113)).isoformat(), date.today().isoformat())
+        from backend.services import beheer_controle, ga4, groei_dashboard
+        mail_alle = bron("Koude mail per week", lambda: leads_en_mail(alle_weken)) or {}
+        van_klant = {i["id"] for i in items or []}
+        verkopen = [a["sold_at"] for a in advertenties or [] if a.get("sold_at") and a.get("item_id") in van_klant]
+        tabel_voor_groei = {
+            "signups": _tel_per_week([u["aangemeld"] for u in gebruikers], alle_weken) if gebruikers else None,
+            "reactie_pct": mail_alle.get("reactie_cohort"), "leads": mail_alle.get("leads_benaderd"),
+            "plaatsingen": _tel_per_week([c["done_at"] for c in creates], alle_weken) if creates is not None else None,
+            "verkopen": _tel_per_week(verkopen, alle_weken) if advertenties is not None and items is not None else None,
+            "google_klikken": google_klikken(alle_weken),
+        }
+        bezoek = (ga4.bezoek_per_dag(alle_weken[0].isoformat(), date.today().isoformat())
                   if ga is not None else None)
+        inst = groei_dashboard.lees("groei_instellingen.json", {})
+        g = {k: f.result() for k, f in f_geld.items()}
+        geld = None
+        if subs is not None and eerste is not None and g.get("boekingen") is not None:
+            prijzen = {p["id"]: p for p in g.get("prijzen") or []}
+            geld = {"maanden": geld_historie.per_maand(fact, g["boekingen"], inst, nu_ts),
+                    "komend": geld_historie.komend(subs, g.get("schemas") or [], prijzen, coupons, nu_ts),
+                    "vertrokken": geld_historie.vertrokken(subs, eerste, nu_ts),
+                    "open": geld_historie.open_posten(g.get("open"), g.get("geschillen"), subs, nu_ts)}
         groei = groei_dashboard.bouw(
-            maandagen=maandagen, gebruikers=gebruikers, items=items, jobs=jobs, subs=subs, eerste=eerste,
+            maandagen=alle_weken, gebruikers=gebruikers, items=items, jobs=jobs, subs=subs, eerste=eerste,
             klant_van_user=klant_van_user, verwijzingen=verwijzingen,
             door_mail=set(mailonderzoek["door_mail"]) if mailonderzoek else set(),
-            tabel=tabel_voor_groei, bezoek_per_dag=bezoek, mrr_standen=_leadgen("mrr_standen"))
+            tabel=tabel_voor_groei, bezoek_per_dag=bezoek, mrr_standen=_leadgen("mrr_standen"),
+            act_oud=_leadgen("groei_activiteit"), geld=geld)
         groei["kanalen"] = kn
         groei["verkeer"] = ga
         groei["bronnen_stuk"] = sorted(k for k, v in bronnen.items() if not v.get("ok"))
+        groei["controles"] = beheer_controle.controles(
+            groei=groei, vorige=_leadgen("groei_cache"), subs=subs, facturen=f_fact.result() if f_fact else None,
+            open_facturen=g.get("open"), boekingen=g.get("boekingen"), saldo=f_saldo.result() if f_saldo else None,
+            abo_rijen=abo_rijen, aantal_accounts=alle_accounts, eigen=len(eigen), inst=inst, bezoek=bezoek,
+            social=_leadgen("social_log"), jobs=jobs, nu=nu_ts)
     except Exception as e:  # noqa: BLE001
         logger.warning("Groeischerm mislukt: %s", e)
         bronnen["Groeischerm"] = {"ok": False, "reden": f"{type(e).__name__}: {str(e)[:120]}"}
@@ -1593,7 +1712,7 @@ def bouw_week(weken: int = WEKEN_STANDAARD, bewaar: bool = False) -> dict:
         "support_sinds": sp["sinds"] if sp else None,
         "bronnen": bronnen,
         "notities": [
-            "MRR van voorgaande weken is een schatting: de huidige prijs van elk abonnement, kortingen en prijswijzigingen genegeerd.",
+            "MRR is zonder btw. Voorgaande weken gebruiken het bedrag van de laatste factuur van toen.",
             "Een klant telt als betalend vanaf de eerste betaalde factuur met een bedrag boven nul; een proef of 100%-korting telt niet.",
             "Aanmeldingen tellen ook klanten in proef. Betalend staat er apart bij.",
             "Herkomst is wat klanten zelf opgaven of een creatorcode; wie niets invulde staat bij 'Geen opgave'. Er wordt niets verdeeld of geraden.",

@@ -21,7 +21,9 @@ h2 small { font: 500 12px 'Hanken Grotesk', sans-serif; color: var(--muted); let
 .pil { border: 1px solid var(--line); background: var(--card); color: var(--ink2); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12.5px; text-decoration: none; cursor: pointer; }
 .rechts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .stip { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--money); margin-right: 6px; }
-.stip.uit { background: var(--down); }
+.stip.uit { background: var(--down); } .stip.let { background: var(--warn); }
+button.pil { cursor: pointer; } #controle-lijst { margin-bottom: 12px; } #controle-lijst td:first-child { width: 92px; vertical-align: top; }
+.straks { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 12px; padding: 12px 18px; }
 .kaart { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
 .kpi .l { color: var(--muted); font-size: 12.5px; }
@@ -178,3 +180,6 @@ mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: in
 .gs-dagen i { display: block; border-radius: 3px; margin-top: 2px; } .gs-dagen small { color: var(--muted); display: block; margin-top: 3px; }
 .gs-legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
 @media (max-width: 600px) { .gs-pad { grid-template-columns: 1fr 1fr; } .gs-pad div + div::before { content: none; } .gs-klacht summary { grid-template-columns: minmax(0, 1.6fr) 1fr 20px; } }
+
+/* maandtabel met zes kolommen: op een telefoon kleiner, zodat niets buiten beeld valt */
+@media (max-width: 520px) { .geld { font-size: 12.5px; } .geld th { font-size: 10.5px; } .geld td, .geld th { padding-right: 3px; } .geld .muted { display: none; } }

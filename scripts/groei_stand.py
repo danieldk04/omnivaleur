@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from backend.services import test_rondes, week_dashboard as wd  # noqa: E402
+from backend.services import mail_antwoorden, test_rondes, week_dashboard as wd  # noqa: E402
 
 
 def main() -> None:
@@ -17,7 +17,7 @@ def main() -> None:
             e = str(x.get("email") or "").lower()
             if e:
                 lead.setdefault(e, x)
-    reacties = [r for r in wd._leadgen("mail_reacties") or [] if isinstance(r, dict)]
+    reacties = [r for r in mail_antwoorden.herzien(wd._leadgen("mail_reacties")) if isinstance(r, dict)]
     reageerde = {str(r.get("adres", "")).lower() for r in reacties}
     warm = {str(r.get("adres", "")).lower() for r in reacties if r.get("soort") == "warm"}
     stand = wd.mail_tests(wd._leadgen("mail_state") or {}, lead, reageerde, warm, set(),

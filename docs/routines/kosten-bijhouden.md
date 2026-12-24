@@ -79,3 +79,7 @@ Elke maand, bij de bunq-stap: tel de positieve betalingen van die opdrachtgever 
 
 Sinds 22-12-2026: zet het maandtotaal van Omnivaleur ook in `backend/content/groei_instellingen.json`
 (`kosten_per_maand` en `kosten_peildatum`) en push naar main; het groeischerm op /beheer rekent daarmee de winst uit.
+
+Sinds 24-12-2026: voeg in datzelfde bestand ook een regel toe aan `kosten_historie` (`vanaf` = de 1e van de maand, `bedrag`), en
+verander oude regels nooit: zo houdt elke maand haar eigen kosten. Is `kosten_peildatum` ouder dan 40 dagen, dan meldt het
+beheerscherm dat zelf.

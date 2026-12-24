@@ -270,6 +270,16 @@ dagelijkse routines en voor wat je in de mailbox leest: klantantwoorden met een 
 bezwaar tellen mee. De lijst moet kloppen met de werkelijkheid: staat er "Gepland" bij iets
 wat al live staat, dan is dat een fout van jou. Daniel hoeft er nooit om te vragen.
 
+## Het beheerscherm moet altijd kloppen en alles dekken (Daniel, 24-12-2026)
+
+Daniel stuurt op `/beheer` en gaat ervan uit dat het klopt. Komt er iets bij waar hij op stuurt (kanaal, routine, abonnement,
+kostenpost, bron), zet het dan in dezelfde beurt op het scherm EN voeg een controle tegen een tweede, onafhankelijke bron toe in
+`backend/services/beheer_controle.py`. De knop bovenaan toont die controles; na zes uur "klopt niet" krijgt Daniel een mail.
+- Cijfers uit het verleden komen uit wat er toen echt was (factuur, bewaarde stand), nooit uit de prijs of instelling van nu.
+- Bereken je iets bewust anders, hoog dan `REKENWIJZE` in `groei_dashboard.py` op, anders slaat de controle op oude weken aan.
+- Onbekend is `None` en toont een streepje, nooit 0. Minder dan tien klanten in een stap: geen conclusie trekken.
+- Eigen en proefaccounts staan als id in `leadgen_opslag/eigen_accounts`; nieuw proefaccount, dan daarbij zetten.
+
 ## Elke groeiwijziging op het scherm vastleggen (Daniel, 22-12-2026)
 
 Zet je iets live dat een cijfer hoort te bewegen (koude mail, landingspagina, prijs, proefperiode, aanmelden, onboarding,

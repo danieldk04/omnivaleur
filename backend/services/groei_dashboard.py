@@ -12,18 +12,28 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from backend.services import herkomst
-from backend.services.week_dashboard import grens_ts, telt_mee_op, ts_van, week_van
+from backend.services import geld_historie
+from backend.services.week_dashboard import grens_ts, kanaal_naam, telt_mee_op, ts_van, week_van
 
+# Ophogen als een cijfer bewust anders berekend wordt; anders meldt de zelfcontrole dat de
+# geschiedenis veranderd is.
+REKENWIJZE = 2
 CONTENT = Path(__file__).resolve().parent.parent / "content"
 ACTIEF_DAGEN = 2       # zelf iets gedaan op minstens zoveel dagen in de week
 GEACTIVEERD_ARTIKELEN = 30
+GROOT_ARTIKELEN = 100  # wie er zoveel inleest, betaalt meestal (14 van 25, daaronder 3 van 81; 23-12-2026)
 PLANNEN = {999: "Light", 1999: "Pro", 2999: "Plus", 4900: "Ultra"}
 EXPERIMENT_METRIEKEN = {
     "aanmeldingen": "Aanmeldingen per week", "geactiveerd_pct": "Geactiveerd (%)",
-    "betalers": "Betalers", "reactie_pct": "Reactie op koude mail (%)",
+    "betalers": "Betalers erbij per week", "reactie_pct": "Reactie op koude mail (%)",
     "bezoek": "Bezoek per week", "actief": "Actieve klanten",
+    "groot": "Aanmeldingen met 100+ artikelen", "google_klikken": "Klikken uit Google",
+    "plaatsingen": "Advertenties geplaatst", "verkopen": "Verkopen van klanten",
 }
+
+
+# Waar een percentage over gaat: nodig om te zien of een verschil toeval kan zijn.
+NOEMER = {"geactiveerd_pct": "aanmeldingen", "reactie_pct": "leads"}
 
 
 def lees(naam: str, standaard):
@@ -33,23 +43,32 @@ def lees(naam: str, standaard):
         return standaard
 
 
-def actief_per_week(jobs: list[dict], maandagen: list[date]) -> list[int]:
-    """Actief = in die week op minstens twee dagen zelf geplaatst of verwijderd, of een verkoop
-    automatisch verwerkt. Verlengen en verversen lopen vanzelf en tellen daarom niet."""
-    dagen = [defaultdict(set) for _ in maandagen]
-    verwerkt = [set() for _ in maandagen]
-    for j in jobs:
-        ts = ts_van(j.get("done_at"))
-        i = week_van(ts, maandagen)
-        uid = j.get("user_id")
-        if i is None or not uid or j.get("action") not in ("create", "delete"):
+def activiteit(oud: dict | None, jobs: list[dict] | None) -> dict:
+    """Per klant de dagen (sinds 1970) waarop hij zelf iets plaatste of weghaalde ("eigen") en
+    waarop een verkoop vanzelf is verwerkt ("verkocht"). Klein genoeg om voor altijd te bewaren:
+    zo blijft de geschiedenis staan, ook als oude klussen niet meer opgehaald worden. Verlengen
+    en verversen lopen vanzelf en tellen daarom niet."""
+    uit = {u: {k: set(d.get(k) or []) for k in ("eigen", "verkocht")} for u, d in (oud or {}).items()}
+    for j in jobs or []:
+        ts, uid = ts_van(j.get("done_at")), j.get("user_id")
+        if not ts or not uid or j.get("action") not in ("create", "delete"):
             continue
-        if j.get("action") == "delete" and j.get("reden") == "elders_verkocht":
-            verwerkt[i].add(uid)
-        else:
-            dagen[i][uid].add(int(ts // 86400))
-    return [len(verwerkt[i] | {u for u, d in dagen[i].items() if len(d) >= ACTIEF_DAGEN})
-            for i in range(len(maandagen))]
+        soort = "verkocht" if j["action"] == "delete" and j.get("reden") == "elders_verkocht" else "eigen"
+        uit.setdefault(uid, {"eigen": set(), "verkocht": set()})[soort].add(int(ts // 86400))
+    return {u: {k: sorted(d[k]) for k in d} for u, d in uit.items()}
+
+
+def _is_actief(dagen: dict | None, begin: int, eind: int) -> bool:
+    """Actief = op minstens twee dagen zelf bezig, of een verkoop automatisch verwerkt."""
+    if not dagen:
+        return False
+    return (any(begin <= d < eind for d in dagen["verkocht"])
+            or sum(begin <= d < eind for d in dagen["eigen"]) >= ACTIEF_DAGEN)
+
+
+def actief_per_week(act: dict, maandagen: list[date]) -> list[int]:
+    begin = [int(grens_ts(m) // 86400) for m in maandagen]
+    return [sum(_is_actief(d, b, b + 7) for d in act.values()) for b in begin]
 
 
 def artikelen_binnen_7_dagen(gebruikers: list[dict], items: list[dict]) -> Counter:
@@ -62,12 +81,14 @@ def artikelen_binnen_7_dagen(gebruikers: list[dict], items: list[dict]) -> Count
     return uit
 
 
-def winst_per_maand(mrr: float | None, betalers: int | None, inst: dict) -> float | None:
-    """Winst = omzet zonder btw, min Stripe-kosten, min vaste kosten (strategiedocument)."""
-    if mrr is None:
+def winst_per_maand(mrr: float | None, betalers: int | None, inst: dict, dag: date | None = None) -> float | None:
+    """Winst = omzet zonder btw, min Stripe-kosten, min vaste kosten. De MRR is al zonder btw
+    (Pro kost 19,99 exclusief); Stripe rekent zijn deel over het bedrag met btw."""
+    kosten = geld_historie.kosten_op(inst, dag or date.today())
+    if mrr is None or kosten is None:
         return None
-    stripe = mrr * inst.get("stripe_pct", 0.015) + (betalers or 0) * inst.get("stripe_vast", 0.25)
-    return round(mrr / (1 + inst.get("btw", 0.21)) - stripe - inst.get("kosten_per_maand", 0), 2)
+    stripe = mrr * (1 + inst.get("btw", 0.21)) * inst.get("stripe_pct", 0.014) + (betalers or 0) * inst.get("stripe_vast", 0.35)
+    return round(mrr - stripe - kosten, 2)
 
 
 def mijlpaal(inst: dict, vandaag: date) -> dict | None:
@@ -90,6 +111,8 @@ def trechter(gebruikers: list[dict], artikelen7: Counter, eerste: dict | None, k
         betaald = [(klant_van_user.get(u["id"]), eerste.get(klant_van_user.get(u["id"]))) for u in groep]
         betaald = [(k, t) for k, t in betaald if t]
         stappen["betaalt"] = len(betaald)
+        stappen["betaalt_van_geactiveerd"] = sum(
+            1 for u in groep if artikelen7.get(u["id"], 0) >= GEACTIVEERD_ARTIKELEN and eerste.get(klant_van_user.get(u["id"])))
         oud = [(k, t) for k, t in betaald if t <= nu - 30 * 86400]
         stappen["blijft_basis"] = len(oud)
         stappen["blijft"] = sum(1 for k, _ in oud
@@ -114,8 +137,7 @@ def nieuwe_klanten(gebruikers: list[dict], items: list[dict], jobs: list[dict], 
     uit = []
     for u in gebruikers:
         mail = (u.get("email") or "").lower()
-        if (not u.get("aangemeld") or u["aangemeld"] < nu - dagen * 86400
-                or mail.endswith(("@omnivaleur.com", "@omnivaleur.nl", "@revaleur.com"))):
+        if not u.get("aangemeld") or u["aangemeld"] < nu - dagen * 86400:
             continue
         uid = u["id"]
         betaalt = bool(eerste and eerste.get(klant_van_user.get(uid)))
@@ -131,14 +153,7 @@ def nieuwe_klanten(gebruikers: list[dict], items: list[dict], jobs: list[dict], 
             neigt, reden = "haakt af", ("nog niets ingelezen" if stap < 2 else f"{int(stil)} dagen stil")
         else:
             neigt, reden = "twijfelt", ("net binnen" if leeftijd <= 2 else "nog weinig gedaan")
-        if (verwijzingen.get(uid) or {}).get("code"):
-            bron = "Creator of vriend"
-        elif u.get("bron"):
-            bron = u["bron"].capitalize()
-        elif mail in door_mail:
-            bron = "Koude mail"
-        else:
-            bron = herkomst.kanaal_van(u.get("herkomst")) or "Onbekend"
+        bron = "Creator of vriend" if (verwijzingen.get(uid) or {}).get("code") else kanaal_naam(u, door_mail) or "Onbekend"
         uit.append({"email": u.get("email"), "stap": stap, "artikelen": n, "geplaatst": g,
                     "bron": bron, "eerste_pagina": (u.get("herkomst") or {}).get("pad"),
                     "neigt": neigt, "reden": reden, "dagen": int(leeftijd),
@@ -155,43 +170,39 @@ def per_plan(subs: list[dict] | None) -> list[dict] | None:
         if s.get("status") != "active":
             continue
         cent = s.get("maand_cent") or 0
-        naam = min(PLANNEN.items(), key=lambda p: abs(p[0] - cent))[1]
+        lijst = s.get("lijst_cent") or cent     # 99 en hoger per jaar: terug naar per maand
+        lijst = lijst / (10 if lijst >= 9900 else 1)
+        naam = min(PLANNEN.items(), key=lambda p: abs(p[0] - lijst))[1]
         tel[naam][0] += 1
         tel[naam][1] += cent / 100
     return [{"plan": p, "klanten": tel[p][0], "mrr": round(tel[p][1], 2)} for p in PLANNEN.values() if p in tel]
 
 
-def behoud(gebruikers: list[dict], jobs: list[dict], subs: list[dict] | None, eerste: dict | None,
+def behoud(gebruikers: list[dict], act: dict, subs: list[dict] | None, eerste: dict | None,
            klant_van_user: dict, venster_start: float, nu: float) -> list[dict]:
     """Per aanmeldmaand: hoeveel zijn in week 1, 4 en 8 nog actief, en betalen er dan nog.
     Alleen wie die week al helemaal achter de rug heeft telt mee. Actief is dezelfde regel als
-    bovenaan het scherm. Aanmeldingen van vóór het venster van de klussen tellen niet."""
-    klussen: dict[str, list[tuple[float, bool]]] = defaultdict(list)
-    for j in jobs or []:
-        ts = ts_van(j.get("done_at"))
-        if ts and j.get("user_id") and j.get("action") in ("create", "delete"):
-            klussen[j["user_id"]].append((ts, j.get("action") == "delete" and j.get("reden") == "elders_verkocht"))
+    bovenaan het scherm."""
     maanden: dict[str, list[dict]] = defaultdict(list)
     for u in gebruikers:
         t = u.get("aangemeld")
         if t and t >= venster_start:
             maanden[datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m")].append(u)
     uit = []
-    for maand, groep in sorted(maanden.items())[-4:]:
+    for maand, groep in sorted(maanden.items())[-12:]:
         rij = {"maand": maand, "aanmeldingen": len(groep), "weken": {}}
         for w in (1, 4, 8):
             rijp = [u for u in groep if u["aangemeld"] + w * 7 * 86400 <= nu]
             actief = betaalt = 0
             for u in rijp:
                 begin, eind = u["aangemeld"] + (w - 1) * 7 * 86400, u["aangemeld"] + w * 7 * 86400
-                eigen = [(t, v) for t, v in klussen.get(u["id"], []) if begin <= t < eind]
-                actief += any(v for _, v in eigen) or len({int(t // 86400) for t, v in eigen if not v}) >= ACTIEF_DAGEN
+                actief += _is_actief(act.get(u["id"]), int(begin // 86400), int(eind // 86400))
                 klant = klant_van_user.get(u["id"])
                 if subs is not None and eerste is not None and klant:
                     betaalt += any(s.get("klant") == klant and telt_mee_op(s, eerste, eind) for s in subs)
             rij["weken"][str(w)] = ({"van": len(rijp), "actief": actief,
                                      "betaalt": betaalt if subs is not None else None}
-                                    if rijp and jobs is not None else None)
+                                    if rijp and act is not None else None)
         uit.append(rij)
     return uit
 
@@ -205,88 +216,91 @@ def mrr_nu(subs: list[dict]) -> dict[str, int]:
     return dict(uit)
 
 
+def mrr_per_klant(subs: list[dict], eerste: dict, maandag: date, standen: dict, nu: float) -> dict[str, float]:
+    """Maandbedrag (cent) per klant aan het eind van die week. De lopende week is wat Stripe nu
+    actief noemt. Oudere weken: de stand die we toen bewaarden, anders de laatste factuur."""
+    eind = grens_ts(maandag) + 7 * 86400 - 1
+    if eind >= nu:
+        return mrr_nu(subs)
+    bewaard = standen.get(maandag.isoformat()) or {}
+    uit: dict[str, float] = defaultdict(float)
+    for s in subs:
+        if s.get("klant") and telt_mee_op(s, eerste, eind):
+            uit[s["klant"]] += geld_historie.bedrag_op(s, eind)
+    return {k: bewaard.get(k, v) for k, v in uit.items()}
+
+
 def mrr_opbouw(subs: list[dict], eerste: dict, maandagen: list[date], standen: dict, nu: float) -> list[dict]:
-    """Per week: MRR erbij (nieuwe klanten), eraf (vertrokken), en het verschil bij blijvers.
-    Upgrades en downgrades zijn niet uit Stripe terug te halen; die komen uit de weekstanden
-    die we zelf bewaren, en zijn None zolang er geen twee opeenvolgende standen zijn."""
-    def op(moment):
-        uit: dict[str, int] = defaultdict(int)
-        for s in subs:
-            if s.get("klant") and telt_mee_op(s, eerste, moment):
-                uit[s["klant"]] += s.get("maand_cent") or 0
-        return uit
+    """Per week: MRR erbij (nieuwe klanten), eraf (vertrokken), en het verschil bij blijvers."""
     uit = []
-    for i, m in enumerate(maandagen):
-        begin = grens_ts(m)
-        voor, na = op(begin - 1), op(min(begin + 7 * 86400 - 1, nu))
-        oud = standen.get((m - timedelta(days=7)).isoformat())
-        nieuw_st = standen.get(m.isoformat())
-        meer = minder = None
-        if oud is not None and nieuw_st is not None:
-            verschil = [nieuw_st[k] - oud[k] for k in oud.keys() & nieuw_st.keys()]
-            meer = round(sum(v for v in verschil if v > 0) / 100, 2)
-            minder = round(-sum(v for v in verschil if v < 0) / 100, 2)
-        uit.append({"week": m.isoformat(),
-                    "nieuw": round(sum(na[k] for k in na.keys() - voor.keys()) / 100, 2),
-                    "weg": round(sum(voor[k] for k in voor.keys() - na.keys()) / 100, 2),
-                    "upgrade": meer, "downgrade": minder})
+    voor = mrr_per_klant(subs, eerste, maandagen[0] - timedelta(days=7), standen, nu)
+    for m in maandagen:
+        na = mrr_per_klant(subs, eerste, m, standen, nu)
+        verschil = [na[k] - voor[k] for k in voor.keys() & na.keys()]
+        som = lambda xs: round(sum(xs) / 100, 2)   # noqa: E731
+        uit.append({"week": m.isoformat(), "nieuw": som(na[k] for k in na.keys() - voor.keys()),
+                    "weg": som(voor[k] for k in voor.keys() - na.keys()),
+                    "upgrade": som(v for v in verschil if v > 0), "downgrade": som(-v for v in verschil if v < 0)})
+        voor = na
     return uit
 
 
 def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, verwijzingen,
-         door_mail, tabel, bezoek_per_dag, mrr_standen=None) -> dict:
+         door_mail, tabel, bezoek_per_dag, mrr_standen=None, act_oud=None, geld=None) -> dict:
     """Alles wat het groeischerm nodig heeft. Onbekende bronnen blijven None, nooit 0."""
     inst = lees("groei_instellingen.json", {})
     nu = datetime.now(timezone.utc).timestamp()
     n = len(maandagen)
     gebruikers, items = gebruikers or [], items or []
     artikelen7 = artikelen_binnen_7_dagen(gebruikers, items)
+    act = activiteit(act_oud, jobs) if jobs is not None else None
     bezoek = None
     if bezoek_per_dag:
         bezoek = {datetime.fromisoformat(d).replace(tzinfo=timezone.utc).timestamp(): v
                   for d, v in ((f"{k[:4]}-{k[4:6]}-{k[6:]}" if len(k) == 8 else k, v)
                                for k, v in bezoek_per_dag.items())}
 
-    betalers = [None] * n
+    stand_nu = mrr_nu(subs) if subs is not None else None
+    betalers, mrr = [None] * n, [None] * n
     if subs is not None and eerste is not None:
-        betalers = [sum(1 for s in subs if telt_mee_op(s, eerste, grens_ts(m) + 7 * 86400 - 1))
-                    for m in maandagen[:-1]]
-        betalers.append(sum(1 for s in subs if s.get("status") == "active"))
-    mrr = tabel.get("mrr") or [None] * n
-    act = [None] * n
+        per_klant = [mrr_per_klant(subs, eerste, m, mrr_standen or {}, nu) for m in maandagen]
+        betalers = [len(p) for p in per_klant]
+        mrr = [round(sum(p.values()) / 100, 2) for p in per_klant]
+    geactiveerd = [None] * n
+    groot = [0] * n if items else [None] * n
     for i, m in enumerate(maandagen):
         groep = [u for u in gebruikers if week_van(u.get("aangemeld"), maandagen) == i]
+        if items:
+            groot[i] = sum(artikelen7.get(u["id"], 0) >= GROOT_ARTIKELEN for u in groep)
         if groep:
-            act[i] = round(100 * sum(artikelen7.get(u["id"], 0) >= GEACTIVEERD_ARTIKELEN for u in groep) / len(groep), 1)
-    mails, antw = tabel.get("mails") or [], tabel.get("antwoorden") or []
+            geactiveerd[i] = round(100 * sum(artikelen7.get(u["id"], 0) >= GEACTIVEERD_ARTIKELEN for u in groep) / len(groep), 1)
     reeksen = {
         "aanmeldingen": tabel.get("signups") or [None] * n,
         "betalers": betalers,
         "mrr": mrr,
-        "winst": [winst_per_maand(mrr[i], betalers[i], inst) for i in range(n)],
-        "actief": actief_per_week(jobs, maandagen) if jobs is not None else [None] * n,
-        "geactiveerd_pct": act,
+        "winst": [winst_per_maand(mrr[i], betalers[i], inst, m + timedelta(days=6)) for i, m in enumerate(maandagen)],
+        "actief": actief_per_week(act, maandagen) if act is not None else [None] * n,
+        "groot": groot,
+        "geactiveerd_pct": geactiveerd,
         "bezoek": ([sum(v for ts, v in bezoek.items() if week_van(ts, maandagen) == i) for i in range(n)]
                    if bezoek is not None else [None] * n),
-        "reactie_pct": [round(100 * antw[i] / mails[i], 1) if len(mails) == n and mails[i] else None
-                        for i in range(n)],
+        **{k: tabel.get(k) or [None] * n for k in ("reactie_pct", "plaatsingen", "verkopen", "leads", "google_klikken")},
     }
     nu_8 = nu - 56 * 86400
-    stand_nu = mrr_nu(subs) if subs is not None else None
-    standen = dict(mrr_standen or {})
-    if stand_nu is not None:
-        standen[maandagen[-1].isoformat()] = stand_nu
     return {
-        "behoud": behoud(gebruikers, jobs, subs, eerste, klant_van_user or {}, grens_ts(maandagen[0]), nu),
-        "mrr_opbouw": (mrr_opbouw(subs, eerste, maandagen, standen, nu)
+        "behoud": behoud(gebruikers, act, subs, eerste, klant_van_user or {}, grens_ts(maandagen[0]), nu),
+        "mrr_opbouw": (mrr_opbouw(subs, eerste, maandagen, mrr_standen or {}, nu)
                        if subs is not None and eerste is not None else None),
         "mrr_stand_nu": stand_nu,
+        "activiteit": act,
+        "geld": geld,
         "tijd": datetime.now(timezone.utc).isoformat(),
+        "rekenwijze": REKENWIJZE,
         "weken": [m.isoformat() for m in maandagen],
         "reeksen": reeksen,
         "doel": mijlpaal(inst, date.today()),
         "einddoel": inst.get("einddoel"),
-        "kosten": inst.get("kosten_per_maand"),
+        "kosten": geld_historie.kosten_op(inst, date.today()),
         "kosten_peildatum": inst.get("kosten_peildatum"),
         "trechter": {
             "nu": trechter(gebruikers, artikelen7, eerste, klant_van_user, subs, bezoek, nu_8, nu, nu),
@@ -299,29 +313,56 @@ def bouw(*, maandagen, gebruikers, items, jobs, subs, eerste, klant_van_user, ve
     }
 
 
+def _binnen_toeval(voor: list, na: list) -> bool:
+    """Kleine aantallen schommelen vanzelf: 4 of 6 aanmeldingen per week zegt nog niets."""
+    spreiding = (sum(voor) / len(voor) ** 2 + sum(na) / len(na) ** 2) ** 0.5
+    return abs(sum(na) / len(na) - sum(voor) / len(voor)) < 1.96 * spreiding
+
+
+def _pct_binnen_toeval(uit: dict, groep_voor: list, groep_na: list) -> bool:
+    a, b = sum(groep_voor), sum(groep_na)
+    p = (uit["voor"] * a + uit["na"] * b) / (a + b) / 100
+    return abs(uit["na"] - uit["voor"]) < 196 * (max(p * (1 - p), 0) * (1 / a + 1 / b)) ** 0.5
+
+
 def effect(exp: dict, weken: list[str], reeksen: dict) -> dict:
     """Gemiddelde van tot vier volle weken voor de wijziging tegen de volle weken erna."""
-    reeks = reeksen.get(exp.get("metriek")) or []
+    metriek = exp.get("metriek", "")
+    reeks = reeksen.get(metriek) or []
+    if metriek == "betalers":
+        # Een stand loopt vanzelf op; wat telt is hoeveel er per week bij kwam.
+        reeks = [None] + [None if a is None or b is None else b - a for a, b in zip(reeks, reeks[1:])]
+    noemer = reeksen.get(NOEMER.get(metriek, "")) or []
     try:
         dag = date.fromisoformat(exp["datum"])
     except (KeyError, ValueError):
         return {"status": "onbekend"}
+    if dag > date.today():
+        return {"status": "gepland", "voor": None, "na": None, "weken_na": 0}
     voor, na = [], []
     for i, w in enumerate(weken[:-1]):   # de lopende week telt niet mee
         start = date.fromisoformat(w)
         if i >= len(reeks) or reeks[i] is None:
             continue
+        punt = (reeks[i], noemer[i] if i < len(noemer) and noemer[i] else 0)
         if start + timedelta(days=6) < dag:
-            voor.append(reeks[i])
+            voor.append(punt)
         elif start > dag:
-            na.append(reeks[i])
-    voor = voor[-4:]
-    uit = {"voor": round(sum(voor) / len(voor), 1) if voor else None,
-           "na": round(sum(na) / len(na), 1) if na else None, "weken_na": len(na)}
-    if not voor or len(na) < 2:
+            na.append(punt)
+    voor, na = voor[-4:], na[:4]
+    (voor, groep_voor), (na, groep_na) = (([p for p, _ in x], [g for _, g in x]) for x in (voor, na))
+    # Percentages wegen mee naar de grootte van de week: 1 van 2 is geen 50 procent van alles.
+    gem = lambda x, g: sum(a * b for a, b in zip(x, g)) / sum(g) if noemer and sum(g) else sum(x) / len(x)   # noqa: E731
+    uit = {"voor": round(gem(voor, groep_voor), 1) if voor else None,
+           "na": round(gem(na, groep_na), 1) if na else None, "weken_na": len(na)}
+    if not voor and na:
+        uit["status"] = "geen cijfers van ervoor"
+    elif not voor or len(na) < 2:
         uit["status"] = "te vroeg"
-    elif not exp.get("metriek", "").endswith("_pct") and sum(voor) + sum(na) < 20:
+    elif noemer and min(sum(groep_voor), sum(groep_na)) < 10 or not metriek.endswith("_pct") and sum(map(abs, voor + na)) < 20:
         uit["status"] = "te weinig data"
+    elif _pct_binnen_toeval(uit, groep_voor, groep_na) if noemer else not metriek.endswith("_pct") and _binnen_toeval(voor, na):
+        uit["status"] = "geen duidelijk verschil"
     else:
         verschil = uit["na"] - uit["voor"]
         uit["status"] = "gelijk" if abs(verschil) < max(0.05 * abs(uit["voor"]), 0.1) else (
@@ -334,4 +375,4 @@ def experimenten(data: dict, extra: list[dict] | None) -> list[dict]:
     uit = [{**e, "metriek_naam": EXPERIMENT_METRIEKEN.get(e.get("metriek"), e.get("metriek")),
             "effect": effect(e, data.get("weken") or [], data.get("reeksen") or {})} for e in alles]
     uit.sort(key=lambda e: e.get("datum") or "", reverse=True)
-    return uit[:12]
+    return uit[:80]

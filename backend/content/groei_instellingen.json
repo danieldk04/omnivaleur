@@ -1,11 +1,25 @@
 {
-  "uitleg": "Kosten en doelen voor het groeischerm op /beheer. Bron: strategiedocument (Drive) en de sheet Kosten en doelen. De maandelijkse kostentaak werkt kosten_per_maand en kosten_peildatum bij.",
+  "uitleg": "Kosten en doelen voor het groeischerm op /beheer. Bron: strategiedocument (Drive) en de sheet Kosten en doelen. De maandelijkse kostentaak werkt kosten_per_maand en kosten_peildatum bij EN voegt een regel toe aan kosten_historie, zodat oude maanden hun eigen kosten houden. stripe_pct gaat over het bedrag met btw, gemeten op november 2026 (7,57 euro op 11 betalingen).",
   "kosten_per_maand": 97,
   "kosten_peildatum": "2026-12-01",
   "btw": 0.21,
-  "stripe_pct": 0.015,
-  "stripe_vast": 0.25,
+  "stripe_pct": 0.014,
+  "stripe_vast": 0.35,
   "einddoel": 4000,
+  "kosten_historie": [
+    {
+      "vanaf": "2026-10-01",
+      "bedrag": 62
+    },
+    {
+      "vanaf": "2026-11-01",
+      "bedrag": 84.38
+    },
+    {
+      "vanaf": "2026-12-01",
+      "bedrag": 97
+    }
+  ],
   "doelen": [
     {"datum": "2026-12-31", "winst": 500},
     {"datum": "2027-03-31", "winst": 1200},

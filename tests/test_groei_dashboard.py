@@ -39,12 +39,18 @@ def test_actief_telt_geen_automatische_verlenging():
             job("b", 0, "create"), job("b", 0, "create"),          # een dag: niet
             job("c", 0, "extend"), job("c", 3, "content_refresh"),  # automatisch: niet
             job("d", 1, "delete", reden="elders_verkocht")]        # verkoop verwerkt: actief
-    assert gd.actief_per_week(jobs, [ma]) == [2]
+    assert gd.actief_per_week(gd.activiteit({}, jobs), [ma]) == [2]
+    # samenvoegen met de bewaarde geschiedenis verandert niets en telt niets dubbel
+    assert gd.activiteit(gd.activiteit({}, jobs), jobs) == gd.activiteit({}, jobs)
 
 
 def test_winst_en_mijlpaal():
     inst = json.loads((CONTENT / "groei_instellingen.json").read_text())
-    assert gd.winst_per_maand(300, 15, inst) == round(300 / 1.21 - 4.5 - 3.75 - 97, 2)
+    # De MRR is al zonder btw: er gaat geen 21% meer af. Stripe rekent over het bedrag met btw.
+    dag = date(2026, 12, 24)
+    assert gd.winst_per_maand(300, 15, inst, dag) == round(300 - 300 * 1.21 * 0.014 - 15 * 0.35 - 97, 2)
+    assert gd.winst_per_maand(300, 15, inst, date(2026, 10, 5)) - gd.winst_per_maand(300, 15, inst, dag) == 35   # kosten van toen
+    assert gd.winst_per_maand(300, 15, inst, date(2026, 8, 5)) is None   # kosten toen onbekend
     assert gd.winst_per_maand(None, None, inst) is None
     assert gd.mijlpaal(inst, date(2027, 1, 1))["winst"] == 1200
 
@@ -56,6 +62,27 @@ def test_effect_is_voorzichtig():
     assert gd.effect(e, weken, reeksen)["status"] == "beter"
     assert gd.effect({**e, "metriek": "betalers"}, weken, reeksen)["status"] == "te weinig data"
     assert gd.effect({**e, "datum": "2026-12-14"}, weken, reeksen)["status"] == "te vroeg"
+    assert gd.effect({**e, "datum": "2999-01-01"}, weken, reeksen)["status"] == "gepland"
+    # 5 of 6 aanmeldingen per week is toeval, geen verbetering
+    r = {"aanmeldingen": [5, 5, 5, 5, 6, 6, 6, 0]}
+    assert gd.effect({**e, "metriek": "aanmeldingen"}, weken, r)["status"] == "geen duidelijk verschil"
+
+
+def test_effect_trekt_geen_conclusie_uit_kleine_groepen():
+    weken = [f"2026-{m:02}-{d:02}" for m, d in ((10, 5), (10, 12), (10, 19), (10, 26), (11, 9), (11, 16), (11, 23), (11, 30))]
+    e = {"metriek": "geactiveerd_pct", "datum": "2026-11-04"}
+    pct = {"geactiveerd_pct": [50, 50, 50, 50, 25, 25, 25, 25]}
+    assert gd.effect(e, weken, {**pct, "aanmeldingen": [2] * 8})["status"] == "te weinig data"
+    assert gd.effect(e, weken, {**pct, "aanmeldingen": [5] * 8})["status"] == "geen duidelijk verschil"
+    assert gd.effect(e, weken, {**pct, "aanmeldingen": [50] * 8})["status"] == "slechter"
+    # betalers lopen vanzelf op: elke week een erbij is geen verbetering door de wijziging
+    uit = gd.effect({**e, "metriek": "betalers"}, weken, {"betalers": [10, 11, 12, 13, 14, 15, 16, 17]})
+    assert (uit["voor"], uit["na"], uit["status"]) == (1, 1, "te weinig data")
+
+
+def test_plan_volgt_de_lijstprijs_niet_de_korting():
+    subs = [{"status": "active", "maand_cent": 2999, "lijst_cent": 4900}, {"status": "active", "maand_cent": 825.6, "lijst_cent": 9900}]
+    assert [p["plan"] for p in gd.per_plan(subs)] == ["Light", "Ultra"]
 
 
 def test_bouw_zonder_stripe_en_bezoek_toont_onbekend_niet_nul():
@@ -100,7 +127,7 @@ def test_behoud_telt_alleen_rijpe_weken():
     gebruikers = [{"id": "u", "aangemeld": start}]
     jobs = [{"user_id": "u", "action": "create", "done_at": datetime.fromtimestamp(start + d * dag, timezone.utc).isoformat()}
             for d in (1, 2)]
-    uit = gd.behoud(gebruikers, jobs, [{"klant": "k", "status": "active", "ended_at": None, "maand_cent": 999}],
+    uit = gd.behoud(gebruikers, gd.activiteit({}, jobs), [{"klant": "k", "status": "active", "ended_at": None, "maand_cent": 999}],
                     {"k": start + 8 * dag}, {"u": "k"}, start - dag, start + 30 * dag)[0]
     assert uit["weken"]["1"] == {"van": 1, "actief": 1, "betaalt": 0}
     assert uit["weken"]["4"] == {"van": 1, "actief": 0, "betaalt": 1}
@@ -115,5 +142,5 @@ def test_mrr_opbouw():
     eerste = {"oud": ts(date(2026, 10, 1)), "blijft": ts(date(2026, 10, 1)), "nieuw": ts(date(2026, 11, 11))}
     standen = {"2026-11-02": {"blijft": 1999}, "2026-11-09": {"blijft": 2999}}
     w1, w2 = gd.mrr_opbouw(subs, eerste, maandagen, standen, ts(date(2026, 11, 20)))
-    assert (w1["nieuw"], w1["weg"], w1["upgrade"]) == (0, 0, None)
+    assert (w1["nieuw"], w1["weg"], w1["upgrade"]) == (0, 0, 0)
     assert (w2["nieuw"], w2["weg"], w2["upgrade"], w2["downgrade"]) == (9.99, 19.99, 10.0, 0)

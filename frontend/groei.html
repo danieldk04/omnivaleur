@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Groei — Omnivaleur</title>
-<link rel="stylesheet" href="/assets/groei.css?v=7">
+<link rel="stylesheet" href="/assets/groei.css?v=8">
 </head>
 <body>
 <form id="inlog">
@@ -20,23 +20,30 @@
   <header>
     <h1>Groei</h1>
     <span class="muted" id="live"></span>
+    <button class="pil" id="controle" type="button" aria-expanded="false" aria-controls="controle-lijst" hidden></button>
     <div class="rechts">
       <span class="muted" id="vers"></span>
       <button class="pil" id="thema" type="button">Licht / donker</button>
       <a class="pil" href="/beheer/details">Alle details</a>
     </div>
   </header>
+  <div class="kaart" id="controle-lijst" hidden></div>
   <div id="melding"></div>
   <div class="kpis" id="kpis"></div>
-  <section class="kaart"><h2>Ontwikkeling <small>12 weken, streepjes zijn onze wijzigingen</small></h2>
-    <div class="filters" id="o-keuze"></div><div id="o-grafiek"></div></section>
+  <div id="straks"></div>
+  <section class="kaart"><h2>Ontwikkeling <small>per week, streepjes zijn onze wijzigingen</small></h2>
+    <div class="filters" id="o-periode"></div><div class="filters" id="o-keuze"></div><div id="o-grafiek"></div></section>
+  <div class="rij2">
+    <section class="kaart"><h2>Echt overgehouden <small>per maand, zonder btw</small></h2><div id="geld"></div></section>
+    <section class="kaart"><h2>Waarom klanten gingen <small>sinds het begin</small></h2><div class="lijst" id="vertrokken"></div></section>
+  </div>
   <div class="rij2">
     <section class="kaart"><h2>Behoud <small>per aanmeldmaand: nog actief · betaalt</small></h2><div id="behoud"></div></section>
     <section class="kaart"><h2>Waarom je omzet verandert <small>MRR per week</small></h2><div id="opbouw"></div></section>
   </div>
   <div class="rij2">
     <section class="kaart"><h2>Trechter <small>aanmeldingen laatste 8 weken</small></h2><div id="trechter"></div></section>
-    <section class="kaart"><h2>Waar ze vandaan komen <small>12 weken</small></h2><div id="kanalen"></div></section>
+    <section class="kaart"><h2>Waar ze vandaan komen <small>sinds het begin</small></h2><div id="kanalen"></div></section>
   </div>
   <div class="rij2">
     <section class="kaart"><h2>Waar mensen over klagen <small>bij concurrenten en marktplaatsen</small></h2><div id="gs-klachten"></div></section>
@@ -104,21 +111,25 @@ function toonKpis(d) {
     <div class="muted">doel ${euro(doel.winst)} op ${doel.datum.split('-').reverse().join('-')}${winst < doel.winst ? ', nog ' + euro(doel.winst - winst) : ', gehaald'}</div>` : '';
   const plannen = (d.plannen || []).map((p) => `${p.plan} ${p.klanten}`).join(' · ');
   el('kpis').innerHTML =
-    kpi('Winst per maand', r.winst, { geld: true, lopend: true, extra: balk, titel: `MRR zonder btw, min Stripe-kosten en ${euro(d.kosten)} vaste kosten (peildatum ${d.kosten_peildatum})` }) +
+    kpi('Winst per maand', r.winst, { geld: true, lopend: true, extra: balk, titel: `Omzet per maand zonder btw, min Stripe-kosten en ${euro(d.kosten)} vaste kosten (gemeten ${d.kosten_peildatum})` }) +
     kpi('Betalende klanten', r.betalers, { lopend: true, extra: `<div class="muted">${veilig(plannen)}</div>` }) +
-    kpi('Omzet per maand (MRR)', r.mrr, { geld: true, lopend: true, titel: 'Oude weken zijn een schatting' }) +
+    kpi('Omzet per maand (MRR)', r.mrr, { geld: true, lopend: true, titel: 'Zonder btw. Oude weken: het bedrag op de factuur van toen' }) +
     kpi('Actieve klanten', r.actief, { extra: '<div class="muted">laatste volle week</div>', titel: 'Op minstens 2 dagen zelf geplaatst of verwijderd, of een verkoop automatisch verwerkt' });
 }
 
 // ── Ontwikkeling met wijzigingen erin ──────────────────────────────────────
-const O_NAMEN = { winst: 'Winst', mrr: 'MRR', betalers: 'Betalers', aanmeldingen: 'Aanmeldingen', actief: 'Actief', geactiveerd_pct: 'Geactiveerd %', bezoek: 'Bezoek', reactie_pct: 'Mailreactie %' };
-let O_KEUZE = 'aanmeldingen', WIJZIGINGEN = [];
+const O_NAMEN = { winst: 'Winst', mrr: 'MRR', betalers: 'Betalers', aanmeldingen: 'Aanmeldingen', actief: 'Actief', geactiveerd_pct: 'Geactiveerd %', bezoek: 'Bezoek', reactie_pct: 'Mailreactie %', groot: '100+ artikelen', leads: 'Gemaild', google_klikken: 'Google-klikken', plaatsingen: 'Plaatsingen', verkopen: 'Verkopen' };
+const O_PERIODE = { 12: '12 weken', 0: 'Vanaf het begin' };
+let O_OPEN = false, O_KEUZE = 'aanmeldingen', O_WEKEN = 0, WIJZIGINGEN = [];
+// De gekozen weken, zonder de lopende (die is nog niet vol). ALLES = ook die erna, voor de grens.
+const oDeel = () => { const van = O_WEKEN ? Math.max(0, D.weken.length - 1 - O_WEKEN) : 0; return { reeks: (D.reeksen[O_KEUZE] || []).slice(van, -1), weken: D.weken.slice(van, -1), eind: D.weken[D.weken.length - 1] }; };
 function toonOntwikkeling() {
   if (!D) return;
-  const reeks = (D.reeksen[O_KEUZE] || []).slice(0, -1), weken = D.weken.slice(0, -1);   // de lopende week is nog niet vol
+  const { reeks, weken, eind } = oDeel();
+  el('o-periode').innerHTML = Object.entries(O_PERIODE).reverse().map(([k, n]) => `<button type="button" class="pil ${+k === O_WEKEN ? 'aan' : ''}" data-p="${k}">${n}</button>`).join('');
   el('o-keuze').innerHTML = Object.entries(O_NAMEN).map(([k, n]) => `<button type="button" class="pil ${k === O_KEUZE ? 'aan' : ''}" data-o="${k}">${n}</button>`).join('');
   const x = (i) => (i / Math.max(1, weken.length - 1) * 100);
-  const binnen = WIJZIGINGEN.map((w) => ({ ...w, i: weken.findIndex((m, i) => w.datum >= m && (!weken[i + 1] || w.datum < weken[i + 1])) }))
+  const binnen = WIJZIGINGEN.map((w) => ({ ...w, i: weken.findIndex((m, i) => w.datum >= m && w.datum < (weken[i + 1] || eind)) }))
     .filter((w) => w.i >= 0 && w.datum >= weken[0]).sort((a, b) => a.datum.localeCompare(b.datum));
   const waarden = reeks.filter((v) => v != null);
   const max = Math.max(...waarden, 0), min = Math.min(...waarden, 0);
@@ -128,13 +139,14 @@ function toonOntwikkeling() {
     : `<div class="o-as"><span>hoogste ${nl(max, Number.isInteger(max) ? 0 : 1)}</span><span>laatste volle week ${nl(reeks[reeks.length - 1], 1).replace(/,0$/, '')}</span></div>
       <div class="o-vlak"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="${O_NAMEN[O_KEUZE]} per week">${streep}<polyline points="${punten.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><i class="o-lijn" hidden></i><i class="o-punt" hidden></i><div class="o-tip" hidden></div></div>
       <div class="o-as"><span>${weken[0].split('-').reverse().slice(0, 2).join('-')}</span><span>${weken[weken.length - 1].split('-').reverse().slice(0, 2).join('-')}</span></div>
-      <div class="o-lijst">${binnen.map((w) => `<div><span class="chip let">${w.datum.split('-').reverse().slice(0, 2).join('-')}</span> ${veilig(w.titel)}</div>`).join('') || '<div class="muted">Geen wijzigingen in deze periode.</div>'}</div>
-      <p class="muted">Een streepje laat zien wanneer, niet dat het daardoor kwam. Bewijs komt uit de A/B-tests.</p>`;
+      ${binnen.length ? `<details ${O_OPEN ? 'open' : ''}><summary>${binnen.length} wijzigingen in deze periode</summary><div class="o-lijst">${binnen.map((w) => `<div><span class="chip let">${w.datum.split('-').reverse().slice(0, 2).join('-')}</span> ${veilig(w.titel)}</div>`).join('')}</div>
+      <p class="muted">Een streepje laat zien wanneer, niet dat het daardoor kwam. Bewijs komt uit de A/B-tests.</p></details>` : ''}`;
+  const det = el('o-grafiek').querySelector('details'); if (det) det.ontoggle = () => { O_OPEN = det.open; };
 }
 // Muis of vinger op de grafiek: de week en de waarde van het dichtstbijzijnde punt.
 function oTip(e) {
   const vlak = e.target.closest('.o-vlak'); if (!vlak) return oTipWeg();
-  const reeks = D.reeksen[O_KEUZE].slice(0, -1), weken = D.weken.slice(0, -1), r = vlak.getBoundingClientRect();
+  const { reeks, weken, eind } = oDeel(), r = vlak.getBoundingClientRect();
   const muis = (e.clientX - r.left) / r.width * (weken.length - 1);
   let i = -1;
   reeks.forEach((v, k) => { if (v != null && (i < 0 || Math.abs(k - muis) < Math.abs(i - muis))) i = k; });
@@ -142,7 +154,7 @@ function oTip(e) {
   const max = Math.max(...reeks.filter((v) => v != null), 0), min = Math.min(...reeks.filter((v) => v != null), 0);
   const links = i / Math.max(1, weken.length - 1) * 100, boven = 96 - (reeks[i] - min) / (max - min || 1) * 92;
   const waarde = ['winst', 'mrr'].includes(O_KEUZE) ? euro(reeks[i]) : O_KEUZE.endsWith('_pct') ? nl(reeks[i], 1) + '%' : nl(reeks[i]);
-  const hier = WIJZIGINGEN.filter((w) => w.datum >= weken[i] && w.datum < D.weken[i + 1]);
+  const hier = WIJZIGINGEN.filter((w) => w.datum >= weken[i] && w.datum < (weken[i + 1] || eind));
   const [lijn, punt, tip] = ['.o-lijn', '.o-punt', '.o-tip'].map((s) => vlak.querySelector(s));
   lijn.style.left = punt.style.left = links + '%'; punt.style.top = boven + '%';
   tip.innerHTML = `<b>${waarde}</b><br>week van ${weken[i].split('-').reverse().join('-')}${hier.map((w) => `<br><span class="muted">${veilig(w.titel)}</span>`).join('')}`;
@@ -154,7 +166,45 @@ const oTipWeg = () => document.querySelectorAll('.o-lijn, .o-punt, .o-tip').forE
 el('o-grafiek').onpointermove = el('o-grafiek').onpointerdown = oTip;
 el('o-grafiek').onpointerleave = (e) => { if (e.pointerType === 'mouse') oTipWeg(); };
 
+el('o-periode').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) { O_WEKEN = +b.dataset.p; toonOntwikkeling(); } };
 el('o-keuze').onclick = (e) => { const b = e.target.closest('[data-o]'); if (b) { O_KEUZE = b.dataset.o; toonOntwikkeling(); } };
+
+// ── Klopt het scherm? ─────────────────────────────────────────────────────
+function toonControle(d) {
+  const c = d.controles || [], knop = el('controle'); knop.hidden = !c.length; if (!c.length) return;
+  const fout = c.filter((x) => x.ok === false), weet = c.filter((x) => x.ok == null);
+  knop.innerHTML = `<span class="stip ${fout.length ? 'uit' : weet.length ? 'let' : ''}"></span>` + (fout.length ? `Klopt niet: ${veilig(fout.map((x) => x.naam).join(', '))}`
+    : weet.length ? `${c.length - weet.length} van ${c.length} controles gelukt` : `Alle ${c.length} controles kloppen`);
+  el('controle-lijst').innerHTML = `<h2>Controle van dit scherm <small>cijfers naast een tweede bron; je krijgt mail als iets zes uur niet klopt</small></h2><table>${[...fout, ...weet, ...c.filter((x) => x.ok)].map((x) =>
+    `<tr><td><span class="chip ${x.ok ? 'goed' : x.ok === false ? 'slecht' : 'let'}">${x.ok ? 'klopt' : x.ok === false ? 'klopt niet' : 'onbekend'}</span></td><td><b>${veilig(x.naam)}</b><br><span class="muted">${veilig(x.uitleg)}</span></td></tr>`).join('')}</table>`;
+}
+el('controle').onclick = () => { const l = el('controle-lijst'); l.hidden = !l.hidden; el('controle').setAttribute('aria-expanded', !l.hidden); };
+
+// ── Geld: wat er aankomt, wat er echt overbleef, waarom mensen gingen ─────
+const dm = (x) => x.split('-').reverse().slice(0, 2).join('-');
+function toonStraks(d) {
+  const g = d.geld; if (!g) { el('straks').innerHTML = ''; return; }
+  const o = g.open || {}, stuk = [];
+  if (o.achterstallig) stuk.push(`<span class="chip slecht">let op</span> ${o.achterstallig} klant${o.achterstallig > 1 ? 'en' : ''} achter met betalen (${euro(o.achterstallig_eur)})`);
+  if (o.terugboekingen) stuk.push(`<span class="chip slecht">let op</span> ${o.terugboekingen} teruggeboekt in 60 dagen (${euro(o.teruggeboekt_eur)})`);
+  if (o.onderweg) stuk.push(`<span class="chip">onderweg</span> ${o.onderweg} incasso${o.onderweg > 1 ? "'s" : ''} (${euro(o.onderweg_eur)})`);
+  const k = g.komend || [];
+  for (const x of k) stuk.push(`<span class="chip ${x.bedrag < 0 ? 'let' : 'goed'}">${dm(x.datum)}</span> ${x.soort === 'opgezegd' ? 'opgezegd' : 'prijsstap'}, ${x.aantal} klant${x.aantal > 1 ? 'en' : ''}: ${x.bedrag < 0 ? '' : '+'}${euro(x.bedrag)} per maand`);
+  const mrr = d.reeksen.mrr[d.reeksen.mrr.length - 1];
+  if (k.length && mrr != null) stuk.push(`<b>samen: MRR ${euro(mrr + k.reduce((s, x) => s + x.bedrag, 0))}</b>`);
+  el('straks').innerHTML = stuk.length ? `<div class="kaart straks">${stuk.map((x) => `<span>${x}</span>`).join('')}</div>` : '';
+}
+function toonGeld(d) {
+  const m = (d.geld?.maanden || []).slice().reverse();
+  const min = (x) => x ? '−' + euro(x) : euro(0);
+  el('geld').innerHTML = m.length ? `<table class="geld"><tr><th>Maand</th><th class="n">Binnen</th><th class="n">Terug</th><th class="n">Stripe</th><th class="n">Kosten</th><th class="n">Over</th></tr>${m.map((r) =>
+    `<tr><td>${new Date(r.maand + '-01').toLocaleDateString('nl-NL', { month: 'short' })}${r.lopend ? ' <span class="muted">loopt</span>' : ''}</td><td class="n">${euro(r.binnen)}</td><td class="n">${min(r.terug)}</td><td class="n">${min(r.stripe)}</td><td class="n">${r.kosten == null ? '—' : min(r.kosten)}</td><td class="n"><b class="${r.over == null ? '' : r.over < 0 ? 'neer' : 'op'}">${r.over == null ? '—' : euro(r.over)}</b></td></tr>`).join('')}</table>` : '<div class="leeg">Geen Stripe-cijfers.</div>';
+}
+const REDEN = { too_expensive: 'te duur', missing_features: 'mist een functie', switched_service: 'ging naar een ander', unused: 'gebruikt het niet', customer_service: 'service', too_complex: 'te lastig', low_quality: 'kwaliteit', other: 'anders' };
+function toonVertrokken(d) {
+  const r = d.geld?.vertrokken;
+  el('vertrokken').innerHTML = !r ? '<div class="leeg">Geen Stripe-cijfers.</div>' : r.length ? r.map((x) => `<div class="item"><div class="kop"><span>${x.reden ? veilig(REDEN[x.reden] || x.reden) : '<span class="muted">geen reden gegeven</span>'}${x.tekst ? `<br><span class="muted">“${veilig(x.tekst)}”</span>` : ''}</span><span class="chip ${x.komt_nog ? 'let' : ''}">${x.komt_nog ? 'stopt ' : ''}${x.datum.split('-').reverse().join('-')}</span></div><div class="muted">${x.dagen} dagen klant</div></div>`).join('') : '<div class="leeg">Nog niemand vertrokken.</div>';
+}
 
 function toonBehoud(d) {
   const rijen = d.behoud || [];
@@ -170,19 +220,20 @@ function toonOpbouw(d) {
   const gemeten = rijen.some((r) => r.upgrade != null);
   el('opbouw').innerHTML = `<div class="opbouw">${rijen.map((r) => { const t = `week van ${r.week.split('-').reverse().join('-')}: nieuw ${euro(r.nieuw)}, weg ${euro(r.weg)}${r.upgrade != null ? `, upgrade ${euro(r.upgrade)}, downgrade ${euro(r.downgrade)}` : ''}`;
     return `<div title="${t}"><span class="erbij"><i class="up" style="height:${(r.upgrade || 0) / max * 100}%"></i><i class="nw" style="height:${r.nieuw / max * 100}%"></i></span><span class="eraf"><i class="wg" style="height:${r.weg / max * 100}%"></i><i class="dn" style="height:${(r.downgrade || 0) / max * 100}%"></i></span></div>`; }).join('')}</div>
-    <p>8 weken: <span class="op">+${euro(som('nieuw'))} nieuw</span> · <span class="neer">−${euro(som('weg'))} vertrokken</span>${gemeten ? ` · +${euro(som('upgrade'))} upgrade · −${euro(som('downgrade'))} downgrade` : ''}</p>
-    ${gemeten ? '' : '<p class="muted">Upgrades en downgrades worden vanaf nu gemeten en verschijnen na twee weken.</p>'}`;
+    <p>8 weken: <span class="op">+${euro(som('nieuw'))} nieuw</span> · <span class="neer">−${euro(som('weg'))} vertrokken</span>${gemeten ? ` · +${euro(som('upgrade'))} upgrade · −${euro(som('downgrade'))} downgrade` : ''}</p>`;
 }
 
 function toonTrechter(d) {
   const nu = d.trechter.nu, was = d.trechter.eerder;
   const rijen = [['bezoek', 'Bezoeken'], ['aanmelding', 'Aanmeldingen'], ['geactiveerd', '30+ artikelen'], ['betaalt', 'Betaalt'], ['blijft', 'Blijft (30 d)']];
   const pct = (t, k) => {
-    const basis = { aanmelding: t.bezoek, geactiveerd: t.aanmelding, betaalt: t.geactiveerd, blijft: t.blijft_basis }[k];
-    return basis && t[k] != null ? t[k] / basis : null;
+    const basis = { aanmelding: t.bezoek, geactiveerd: t.aanmelding, betaalt: t.aanmelding, blijft: t.blijft_basis }[k];
+    return basis && t[k] != null && (k !== 'blijft' || basis >= 10) ? t[k] / basis : null;
   };
-  // Het grootste lek: de laagste doorstroom na het aanmelden (bezoek naar aanmelding is altijd klein).
-  const kand = ['geactiveerd', 'betaalt', 'blijft'].map((k) => [k, pct(nu, k)]).filter((x) => x[1] != null);
+  // Het grootste lek: de laagste doorstroom naar de volgende stap, alleen als er minstens tien
+  // klanten in die stap zaten. Van een of twee klanten valt niets te zeggen.
+  const stap = [['geactiveerd', nu.geactiveerd, nu.aanmelding], ['betaalt', nu.betaalt_van_geactiveerd, nu.geactiveerd], ['blijft', nu.blijft, nu.blijft_basis]];
+  const kand = stap.filter(([, x, basis]) => x != null && basis >= 10).map(([k, x, basis]) => [k, x / basis]);
   const lek = kand.length ? kand.reduce((a, b) => b[1] < a[1] ? b : a)[0] : null;
   // Balken op wortelschaal: anders zijn alle stappen onder de bezoeken onzichtbaar.
   const max = Math.sqrt(Math.max(1, ...rijen.map(([k]) => nu[k] || 0)));
@@ -190,8 +241,8 @@ function toonTrechter(d) {
     const p = pct(nu, k), q = pct(was, k);
     const sub = p == null ? '' : `${nl(p * 100, p < 0.1 ? 1 : 0)}%${q != null ? ' (was ' + nl(q * 100, q < 0.1 ? 1 : 0) + '%)' : ''}`;
     return `<div class="tr ${k === lek ? 'lek' : ''}"><span>${naam}${k === lek ? '<br><span class="chip let">grootste lek</span>' : ''}</span>
-      <div class="spoor">${nu[k] == null ? '' : `<i style="width:${Math.sqrt(nu[k]) / max * 100}%"></i>`}</div>
-      <span class="w">${nl(nu[k])}<br><small>${sub}</small></span></div>`;
+      <div class="spoor">${!nu[k] ? '' : `<i style="width:${Math.sqrt(nu[k]) / max * 100}%"></i>`}</div>
+      <span class="w">${nl(nu[k])}${k === 'blijft' && nu.blijft_basis ? ` van ${nu.blijft_basis}` : ''}<br><small>${sub}</small></span></div>`;
   }).join('') + (nu.blijft_basis === 0 ? '<div class="muted">"Blijft" vult zich zodra betalers 30 dagen klant zijn.</div>' : '');
 }
 
@@ -205,8 +256,8 @@ function toonKanalen(d) {
       <td class="n">${r.laatste4}</td></tr>`).join('') + '</table>';
   if (k.zonder_opgave_pct) h += `<div class="muted" style="margin-top:8px">${k.zonder_opgave_pct}% zonder herkomst: van vóór de automatische meting.</div>`;
   const v = d.verkeer;
-  if (v && v.kanalen) h += `<details><summary>Bezoekers volgens Google Analytics</summary><table>` +
-    v.kanalen.slice(0, 7).map((r) => `<tr><td>${veilig(r.kanaal)}</td><td class="n">${nl(r.sessies)} bezoeken</td><td class="n">${nl(r.conversies)} conversies</td></tr>`).join('') +
+  if (v && v.kanalen) h += `<details><summary>Bezoekers volgens Google Analytics (12 weken, ook ingelogde klanten)</summary><table>` +
+    v.kanalen.slice(0, 7).map((r) => `<tr><td>${veilig(r.kanaal)}</td><td class="n">${nl(r.sessies)} bezoeken</td></tr>`).join('') +
     `</table><table>` + (v.paginas || []).slice(0, 5).map((r) => `<tr><td style="word-break:break-all">${veilig(r.pagina)}</td><td class="n">${nl(r.sessies)}</td><td class="n">${r.betrokken_pct}% blijft</td></tr>`).join('') + '</table></details>';
   el('kanalen').innerHTML = h;
 }
@@ -222,9 +273,14 @@ function toonKlanten(d) {
 
 function toonExperimenten(lijst, metrieken) {
   const kleur = { beter: 'goed', slechter: 'slecht', 'te weinig data': 'let' };
-  el('experimenten').innerHTML = lijst.length ? lijst.map((e) => `<div class="item"><div class="kop"><b>${veilig(e.titel)}</b>
+  const rij = (e) => `<div class="item"><div class="kop"><b>${veilig(e.titel)}</b>
     <span class="chip ${kleur[e.effect.status] || ''}">${e.effect.status}</span></div>
-    <div class="muted">${veilig(e.datum.split('-').reverse().join('-'))} · ${veilig(e.metriek_naam)}: ${nl(e.effect.voor, 1)} → ${e.effect.weken_na ? nl(e.effect.na, 1) : 'nog geen volle week'}</div></div>`).join('') : '<div class="leeg">Nog niets vastgelegd.</div>';
+    <div class="muted">${veilig(e.datum.split('-').reverse().join('-'))} · ${veilig(e.metriek_naam)}: ${nl(e.effect.voor, 1)} → ${e.effect.weken_na ? nl(e.effect.na, 1) : 'nog geen volle week'}</div></div>`;
+  // Eerst wat al iets zegt, dan wat nog loopt.
+  const klaar = lijst.filter((e) => ['beter', 'slechter', 'gelijk', 'geen duidelijk verschil'].includes(e.effect.status)), rest = lijst.filter((e) => !klaar.includes(e));
+  const open = el('experimenten').querySelector('details')?.open;
+  el('experimenten').innerHTML = !lijst.length ? '<div class="leeg">Nog niets vastgelegd.</div>'
+    : klaar.map(rij).join('') + (rest.length ? `<details ${open || !klaar.length ? 'open' : ''}><summary>${rest.length} nog te vroeg of te weinig data</summary>${rest.map(rij).join('')}</details>` : '');
   if (!el('exp-metriek').options.length) el('exp-metriek').innerHTML = Object.entries(metrieken).map(([k, v]) => `<option value="${k}">${veilig(v)}</option>`).join('');
 }
 
@@ -271,7 +327,7 @@ async function laad(ververs) {
     } else {
       const stuk = D.bronnen_stuk || [];
       el('melding').innerHTML = stuk.length ? `<div class="kaart"><span class="chip let">let op</span> Niet bereikbaar: ${stuk.map(veilig).join(', ')}. Die cijfers tonen —.</div>` : '';
-      toonKpis(D); toonTrechter(D); toonKanalen(D); toonKlanten(D);
+      toonControle(D); toonKpis(D); toonStraks(D); toonGeld(D); toonVertrokken(D); toonTrechter(D); toonKanalen(D); toonKlanten(D);
       toonExperimenten(a.experimenten || [], a.metrieken || {});
       WIJZIGINGEN = a.experimenten || []; toonOntwikkeling(); toonBehoud(D); toonOpbouw(D);
       toonStappen(a.stappen || []);

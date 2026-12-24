@@ -950,7 +950,14 @@ def _groei_bewaren(groei: dict | None) -> None:
     """De laatste stand van het groeischerm, zodat het na een uitrol meteen iets toont."""
     if not groei:
         return
-    stand = groei.pop("mrr_stand_nu", None)    # per klant; hoort niet in het antwoord aan de browser
+    act = groei.pop("activiteit", None)        # per klant; hoort niet in het antwoord aan de browser
+    if act:
+        try:
+            get_admin_db().table("leadgen_opslag").upsert(
+                {"naam": "groei_activiteit", "inhoud": act}, on_conflict="naam").execute()
+        except Exception as e:  # noqa: BLE001
+            logger.warning("Klantactiviteit niet bewaard: %s", e)
+    stand = groei.pop("mrr_stand_nu", None)
     if stand is not None:
         try:
             db = get_admin_db()
@@ -1045,12 +1052,17 @@ def week_nu(user=Depends(get_current_user_full)):
     klaar = _uit_cache("week_nu", 30)
     if klaar:
         return klaar
-    from backend.services.week_dashboard import _gebruikers, ts_van
+    from zoneinfo import ZoneInfo
+    from backend.services.week_dashboard import _gebruikers, _pagineer, eigen_ids
     nu = _nu()
-    vandaag = nu.replace(hour=0, minute=0, second=0, microsecond=0)
+    # Vandaag begint om middernacht in Nederland, niet in UTC.
+    vandaag = nu.astimezone(ZoneInfo("Europe/Amsterdam")).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+    eigen: set[str] = set()
     uit: dict = {"tijd": nu.isoformat()}
     try:
         gebruikers = sorted(_gebruikers(), key=lambda u: -(u["aangemeld"] or 0))
+        eigen = eigen_ids(gebruikers)
+        gebruikers = [u for u in gebruikers if u["id"] not in eigen]
         uit["aanmeldingen_vandaag"] = sum(1 for u in gebruikers if (u["aangemeld"] or 0) >= vandaag.timestamp())
         uit["recent"] = [{"email": u["email"], "bron": u["bron"], "aangemeld": datetime.fromtimestamp(
             u["aangemeld"], timezone.utc).isoformat()} for u in gebruikers[:8] if u["aangemeld"]]
@@ -1064,9 +1076,12 @@ def week_nu(user=Depends(get_current_user_full)):
                                       .gte("done_at", sinds.isoformat()).limit(1)).count
         uit["werk_vandaag"] = tel(vandaag)
         uit["werk_24u"] = tel(nu - timedelta(hours=24))
-        rijen = execute_with_retry(db.table("jobs").select("user_id,done_at").eq("status", "done")
-                                   .gte("done_at", vandaag.isoformat()).order("done_at", desc=True).limit(5000)).data or []
-        uit["actief_vandaag"] = len({r["user_id"] for r in rijen if r.get("user_id")})
+        # Per duizend ophalen: de database geeft er nooit meer tegelijk, en verlengingen vulden die
+        # duizend. Alleen plaatsen en weghalen telt als aan het werk, net als bij Actieve klanten.
+        rijen = _pagineer(lambda: db.table("jobs").select("id,user_id,done_at").eq("status", "done")
+                          .in_("action", ["create", "delete"]).gte("done_at", vandaag.isoformat())
+                          .order("done_at", desc=True).order("id"), max_paginas=20)
+        uit["actief_vandaag"] = len({r["user_id"] for r in rijen if r.get("user_id")} - eigen)
         uit["laatste_werk"] = rijen[0]["done_at"] if rijen else None
     except Exception as e:  # noqa: BLE001
         logger.warning("week/nu jobs: %s", e)
