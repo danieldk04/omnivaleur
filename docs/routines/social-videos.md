@@ -23,6 +23,7 @@ Bouw eerst de ideeën die Daniel daar goedkeurde. Heeft hij niets gezegd, kies d
 | je-verhaal (kast, bank, mok) | verkoper tegen Henk | straat, zee, rechtbank | Achird | verontwaardigd |
 | natuurdocumentaire (natuur) | "de reseller" als dier | oerwoud met kledingrekken | Algenib | fluisterend |
 | voorwerp vertelt zelf (trui) | een trui met een gezicht | park, akker, sneeuw, lucht | Puck | warm, zielig |
+| gesprek met twee stemmen (schuur, oma), `sprekers` en `wie` in `scripts.json` | stel, moeder en zoon | tuin bij nacht, eetkamer | Kore met Achird of Puck | betrapt, droog |
 | weekdagen, kind vertelt (mama) | moeder en vader | huis dat leger wordt | Fenrir | doodkalm |
 Hoogstens een je-verhaal met Henk op elke drie video's. Bedenk elke week minstens een NIEUWE vorm en zet hem in deze tabel. Nog niet gebruikt: sportcommentaar, sprookje,
 rampenfilm, rechtszaak, kookprogramma, quiz, detective, handleiding, nieuwsuitzending, brief aan een koper, dagboek van een kat, twee concurrenten.
@@ -34,7 +35,7 @@ mama), nooit in de gesproken tekst, geen eindkaart, geen aanbieding. Voorbeelden
 **Maken**
 - `kit.ts` (figuren; `brow` + is bezorgd, - is boos), `basis.ts` (decorstukken, licht, camera, `zet` voor voorwerpen, `shot` op woordtijden), per verhaal een klasse.
 - Tekst als `nl-<naam>` in `reseller3d/scripts.json` (met `stem` en een eigen `regie`) -> `mkvoice_gemini.py nl-<naam>` (weigert een verkeerd accent; `HERGEBRUIK=1` geeft een
-  ander tempo zonder tegoed) -> `stem.py <naam>` -> klasse, aanmelden in `Kast.tsx`, geluiden in `geluid.py` -> `proef.sh <naam>` -> `maak.sh` of `alles.sh`.
+  ander tempo zonder tegoed; gratis tegoed is 3 per minuut en 10 per dag per model, dus spaar pogingen) -> `stem.py <naam>` -> klasse, aanmelden in `Kast.tsx`, geluiden in `geluid.py` -> `proef.sh <naam>` -> `maak.sh` of `alles.sh`.
 - Nakijken: alle contactbladen. Niemand half buiten beeld, bordjes en prijzen boven de ondertitel (69% van de hoogte), wenkbrauwen passen bij de emotie. Nooit iemand met een
   donkere huid als "dier" of als dader neerzetten. Schrijf de stem terug met faster-whisper en kijk of de zinnen kloppen.
 - Hoogstens twee renders tegelijk, met drie bleef er een hangen. Daniel ziet elke nieuwe STIJL eerst; verhalen in deze stijl plan je zelf in op lege dagen.

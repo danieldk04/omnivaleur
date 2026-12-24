@@ -1,6 +1,6 @@
 """mkvoice_gemini.py <naam> [stem]: noodstem zonder ElevenLabs (24-12-2026). Zelfde uitvoer als mkvoice3.py (voice/<naam>.wav, .words.json, .shots.json),
 maar de stem is Gemini (standaard Achird, door Daniel gekozen) en de woordtijden komen van faster-whisper. Eén aanvraag per video; de zinnen worden daarna op woordtelling gesplitst."""
-import json, os, re, sys, base64, urllib.request, urllib.error, wave, io, difflib, subprocess, numpy as np
+import json, os, re, sys, time, base64, urllib.request, urllib.error, wave, io, difflib, subprocess, numpy as np
 name = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__)); S = json.load(open(f'{here}/scripts.json'))[name]
 voice = sys.argv[2] if len(sys.argv) > 2 else S.get('stem', 'Achird'); TAAL = S.get('taal', 'nl'); HER = os.environ.get('HERGEBRUIK')   # HERGEBRUIK=1: ruwe opname opnieuw gebruiken (ander tempo, geen tegoed)
@@ -16,18 +16,26 @@ from faster_whisper import WhisperModel
 W = WhisperModel('small', compute_type='int8')
 def vraag(m, extra, taal):
     sc = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}, **({"languageCode": {"nl": "nl-NL", "en": "en-GB"}[TAAL]} if taal else {})}
-    body = json.dumps({"contents": [{"parts": [{"text": stijl + extra + "\n\n" + "\n".join(lines)}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": sc}}).encode()
+    tekst = "\n".join(lines)
+    if S.get('sprekers'):   # gesprek: twee stemmen in een opname (S['wie'] zegt per zin wie)
+        sc = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [{"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in S['sprekers'].items()]}, **({"languageCode": "nl-NL" if TAAL == 'nl' else "en-GB"} if taal else {})}
+        delen = [{"text": l, "speechMetadata": {"speaker": w}} for w, l in zip(S['wie'], lines)]   # elk deel een eigen spreker, anders weigert het model
+        if extra: delen[0]["text"] = stijl + extra + "\n\n" + delen[0]["text"]
+    else: delen = [{"text": stijl + extra + "\n\n" + tekst}]
+    body = json.dumps({"contents": [{"parts": delen}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": sc}}).encode()
     d = json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=body, headers={'x-goog-api-key': key, 'content-type': 'application/json'}), timeout=100))
     return base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
 # Gemini leest soms Nederlands met een zwaar Engels accent (24-12-2026, nl-mok). Daarom: taal van de opname meten en weigeren onder de 90% Nederlands.
 ACC = {"nl": " Je bent een geboren Nederlander uit Utrecht: puur Nederlandse uitspraak, geen enkel Engels accent.", "en": " Natural British English accent."}[TAAL]
 pcm = None
-for m, extra, taal in () if HER else (('gemini-3.8-flash-tts', ACC, True), ('gemini-3.8-flash-lite-tts', ACC, True), ('gemini-3.8-flash-lite-tts', ACC, False), ('gemini-3.8-flash-lite-tts', ACC + " ", True)):
+for m, extra, taal in () if HER else (('gemini-3.8-flash-tts', ACC, True), ('gemini-3.8-flash-lite-tts', ACC, True), ('gemini-3.8-flash-lite-tts', ACC, False), ('gemini-3.8-flash-lite-tts', '' if S.get('sprekers') else ACC + " ", True)):
     try: p = vraag(m, extra, taal)
-    except (urllib.error.HTTPError, KeyError, TimeoutError) as e: print('gemini', m, getattr(e, 'code', e), (e.read()[:200] if hasattr(e, 'read') else '')); continue
+    except (urllib.error.HTTPError, KeyError, TimeoutError) as e: print('gemini', m, getattr(e, 'code', e), (re.sub(r'\s+', ' ', e.read().decode())[:420] if hasattr(e, 'read') else '')); time.sleep(21); continue   # gratis: 3 per minuut, 10 per dag
     with wave.open(tmp, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(p)
-    s, i = W.transcribe(tmp); nl = dict(i.all_language_probs or []).get(TAAL, 0); print(m, TAAL, round(nl, 2))
+    s, i = W.transcribe(tmp); gehoord = sum(len(q.text.split()) for q in s); veel = gehoord > 1.3 * len(' '.join(lines).split()) + 4; nl = dict(i.all_language_probs or []).get(TAAL, 0); print(m, TAAL, round(nl, 2))
+    if veel: print('de aanwijzing is meegelezen of er is herhaald:', gehoord, 'woorden'); time.sleep(21); continue
     if nl >= .9: pcm = p; break
+    time.sleep(21)
 if HER: w = wave.open(tmp); pcm = w.readframes(w.getnframes())
 if pcm is None: sys.exit('Geen bruikbare Nederlandse stem; de oude opname is niet overschreven')
 segs, _ = W.transcribe(tmp, language=TAAL, word_timestamps=True, initial_prompt=' '.join(lines))

@@ -12,12 +12,17 @@ met zijn aanhanger. Onze lezing, nog niet door hem bevestigd: hij lacht om KLEIN
 gek precies voorwerp ("zijn eigen gebit van reserve"), en om de paar seconden een zin die zelf al grappig is. Niet: koningen, rampen, wereldvrede, steeds groter. Toets elk script hardop
 zonder beeld: is het dan niet grappig, dan redt de animatie het niet.
 
+**Daniels keuzes tot nu toe (2 ja, 6 nee, 1 niet genoemd):** JA: "Wat zit er in de schuur?" en "De tafel van oma". NEE: de vier grote verhalen, "De spiegel" (gênante foto) en "Eerlijke
+advertenties" (losse opsomming). Wat de twee gemeen hebben: een GESPREK, iemand die kort en slecht liegt ("Niks." "Hij klemt." "Nee."), en een beeld dat hem direct tegenspreekt. Er is
+steeds een volgende onthulling, en de laatste is een mens (Gerrit, oma). Het blijft klein. Dit is nu het beste recept: begin daarmee, maar verander wie liegt, waarover en waar, anders wordt
+dit de volgende herhaling. Twee stemmen in plaats van een verteller. Gerrit mag als vaste figuur af en toe opduiken.
+
 **Regel 1: kies eerst de motor van de grap, dan pas vorm en decor.** Per week gebruikt elke video een andere motor. Schrijf hem in het script (`motor`).
 | Motor | Waarom je lacht | Al gebruikt |
 |---|---|---|
 | De ander is onredelijk en het escaleert | herkenning, ergernis | kast, bank, mok. Hoogstens 1 per twee weken |
 | Gek trekje wordt een talent | iemands gênante gewoonte redt de wereld | nog niet |
-| Leugen die je moet volhouden | je ziet hem dieper zakken | nog niet |
+| Betrapt en slecht liegen, in een gesprek | het beeld spreekt hem tegen | schuur, oma. Door Daniel gekozen |
 | Verkeerd genre, bloedserieus | gewone dingen als misdaadfilm of natuurfilm | natuur |
 | Iemand reageert veel te kalm | het contrast tussen toon en ramp | mama |
 | Letterlijk opvatten | een zin wordt te precies uitgevoerd | nog niet |

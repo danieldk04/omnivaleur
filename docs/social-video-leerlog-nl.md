@@ -3,6 +3,10 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## 24-12-2026 (avond): Daniel kiest twee grappen, schuur en oma
+Van negen grappen op papier koos hij er twee: allebei een gesprek met een slechte leugenaar. Gebouwd in `scripts/video/kast/` (`schuur.ts`, `oma.ts`); de echte stemmen volgen op 25-12 omdat het
+dagtegoed op was (eenmalige taak `omnivaleur-schuur-en-oma-afmaken`), daarna ingepland op 31-12 en 1-1.
+
 ## 24-12-2026 (einde middag): Daniel over de zes video's
 "Opzich prima, maar humor nog steeds niet ideaal, het komt de hele tijd wel een beetje op hetzelfde neer." Ze mogen geplaatst worden. Oorzaak: vorm verschilde, de grap niet (slachtoffer,
 onredelijke ander, steeds groter, zuur slot). Humorgids en routine aangepast, vier ideeën met een andere motor in `docs/social-video-grappen.md`.

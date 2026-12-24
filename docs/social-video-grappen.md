@@ -2,25 +2,25 @@
 
 Eerst op papier, dan pas bouwen. Per idee: motor, script, en Daniels oordeel zodra hij er iets van vindt. Zijn oordeel telt zwaarder dan onze eigen inschatting.
 
-## 24-12-2026 (tweede ronde): vijf kleine, droge grappen, nog niet gebouwd
+## 24-12-2026 (tweede ronde): vijf kleine, droge grappen; Daniel koos 5 en 6
 
-### 5. Wat zit er in de schuur? (motor: betrapt en slecht liegen, twee stemmen) · oordeel: open
+### 5. Wat zit er in de schuur? (motor: betrapt en slecht liegen, twee stemmen) · oordeel: JA (Daniel, 24-12), gebouwd
 Je vriendin vraagt: wat zit er in de schuur? / Niks. / Waarom gaat de deur dan niet open? / Hij klemt. / Ze trekt. Er valt een tuba naar buiten. / Die was er al. /
 Dit is nieuwbouw. / Hij is van de aannemer. / Er zit een prijsje op. / In jouw handschrift. / Dan hoest er iemand, achter in de schuur. / Wie is dat? / Dat is Gerrit. Die kwam dinsdag de tuba ophalen.
 
-### 6. De tafel van oma (motor: familie-app) · oordeel: open
+### 6. De tafel van oma (motor: familie-app) · oordeel: JA (Daniel, 24-12), gebouwd
 Je zet een tafel te koop. / Eerste bericht. Je moeder. Is dat niet de tafel van oma? / Nee. / Oma zit er nog aan. / Je kijkt naar de foto. Oma zit er nog aan. Met soep. /
 Je past de advertentie aan. Oma niet inbegrepen. / Een koper schrijft: jammer.
 
-### 7. De spiegel (motor: gênant, en het werkt) · oordeel: open
+### 7. De spiegel (motor: gênant, en het werkt) · oordeel: NEE (Daniel, 24-12)
 Je verkoopt een spiegel. Je maakt een foto. / Veertig reacties in een uur! / Niemand vraagt naar de spiegel. / Je kijkt nog eens naar de foto. / Je had geen broek aan. /
 Dus je maakt een nieuwe foto. Met broek. / Geen reacties. / De buurvrouw schrijft: de vorige was duidelijker. / Je kijkt naar de spiegel. Je kijkt naar je broek. / Verkocht.
 
-### 8. Eerlijke advertenties (motor: droge opsomming) · oordeel: open
+### 8. Eerlijke advertenties (motor: droge opsomming) · oordeel: NEE (Daniel, 24-12)
 Hometrainer. Twee keer gebruikt. Als kapstok. / Weegschaal. Liegt. / Broodbakmachine. Eén brood gebakken. We praten er niet over. / Gitaar. Moet weg van de buren. /
 Puzzel, duizend stukjes. Negenhonderd negenennegentig. / Drumstel van mijn zoon. Gratis. Vandaag nog. Alsjeblieft. / Boek: opruimen in tien stappen. Drie exemplaren.
 
-### 9. Het pakketpunt (motor: twee mensen die elkaar niet mogen) · oordeel: open
+### 9. Het pakketpunt (motor: twee mensen die elkaar niet mogen) · oordeel: niet genoemd (Daniel, 24-12), niet bouwen zonder zijn ja
 De man van het pakketpunt ziet je aankomen. Hij draait het bordje om. Gesloten. / Je ziet hem staan. Hij ziet jou staan. / Je houdt een pakketje omhoog. Eentje maar. /
 Hij doet open. / Achter je staan er nog zestien. / Hij scant. Hij zucht. Hij scant. / Een vrouw met een envelop vraagt: duurt het nog lang? / Hij zegt: sinds maart. /
 Het laatste pakketje. Hij leest het adres. Het is voor hem.
