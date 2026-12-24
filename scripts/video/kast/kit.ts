@@ -36,13 +36,14 @@ class Limb { // twee botten met gewricht
   }
 }
 export type Pose = { pos?: P3; ry?: number; lean?: number; roll?: number; hip?: number; head?: P3; hl?: P3; hr?: P3; fl?: P3; fr?: P3; world?: boolean; brow?: number; browY?: number; look?: [number, number]; open?: number; smile?: number; lid?: number; squash?: number };
-export type PO = { skin: string; shirt: string; pants: string; hair: string; shoe?: string; kind: "jij" | "koper" | "rechter"; s?: number };
+export type PO = { skin: string; shirt: string; pants: string; hair: string; shoe?: string; vest?: boolean; jurk?: string; kind: "jij" | "koper" | "rechter"; s?: number };
 export class Mens {
   g = new THREE.Group(); up = new THREE.Group(); hd = new THREE.Group(); L: Limb[]; hands: THREE.Object3D[]; feet: THREE.Object3D[]; ey: THREE.Object3D[] = []; pu: THREE.Object3D[] = []; lids: THREE.Object3D[] = []; br: THREE.Object3D[] = []; mo: THREE.Mesh; tong: THREE.Mesh; sm: THREE.Mesh; smG = ""; bel = 0;
   constructor(public o: PO) {
     const { g, up, hd } = this; g.add(up); up.add(hd); const dik = o.kind === "koper" ? 1.28 : 1; this.bel = dik;
     const prof = [[0, 0], [0.2, 0.0], [0.25, 0.06], [0.265, 0.2], [0.25, 0.38], [0.2, 0.52], [0.1, 0.6], [0, 0.61]].map(([r, y]) => new THREE.Vector2(r * (y < 0.4 ? dik : 1), y));
     const torso = sh(new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(40).map((p) => new THREE.Vector2(Math.max(0, p.x), p.y)), 40), mat(o.shirt))); torso.scale.z = 0.82; up.add(torso);
+    if (o.jurk) up.add(cyl(0.3, 0.5, 0.62, o.jurk, [0, -0.12, 0]), box(0.05, 0.5, 0.03, "#d8d2c6", [0, 0.28, 0.285]));
     if (o.kind === "rechter") { up.add(cyl(0.34, 0.5, 0.75, o.shirt, [0, 0.1, 0])); up.add(box(0.2, 0.26, 0.05, "#ffffff", [0, 0.48, 0.21], [-0.2, 0, 0])); }
     g.add(sph(0.235 * dik, o.pants, [0, 0, 0], [1, 0.75, 0.85])); (this as any).bil = g.children[g.children.length - 1];
     hd.position.set(0, 0.62, 0); hd.add(cyl(0.085, 0.1, 0.14, o.skin, [0, 0.02, 0]));
@@ -59,7 +60,7 @@ export class Mens {
     if (o.kind === "koper") { // pet, snor, bodywarmer
       const vp = prof.filter((q) => q.y > 0.05 && q.y < 0.5); const pet = sh(new THREE.Mesh(new THREE.SphereGeometry(0.322, 32, 16, 0, 6.29, 0, 1.3), mat("#d9402f"))); pet.position.set(0, 0.46, -0.015); hd.add(pet); hd.add(box(0.4, 0.035, 0.26, "#b83022", [0, 0.585, 0.35], [0.1, 0, 0], 0.017));
       for (const s of [-1, 1]) { const c = sph(0.085, o.hair, [s * 0.075, 0.222, 0.29], [1.25, 0.5, 0.5]); c.rotation.z = -s * 0.35; hd.add(c); }
-      const vest = sh(new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(vp.map((q) => new THREE.Vector2(q.x + 0.016, q.y))).getPoints(24), 40, 0.42, Math.PI * 2 - 0.84), mat("#5b6b3a", 0.8, { side: THREE.DoubleSide }))); vest.scale.z = 0.84; up.add(vest);
+      const vest = sh(new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(vp.map((q) => new THREE.Vector2(q.x + 0.016, q.y))).getPoints(24), 40, 0.42, Math.PI * 2 - 0.84), mat("#5b6b3a", 0.8, { side: THREE.DoubleSide }))); vest.scale.z = 0.84; if (o.vest !== false) up.add(vest);
     }
     if (o.kind === "rechter") { for (let i = 0; i < 5; i++) for (const s of [-1, 1]) hd.add(cyl(0.07, 0.07, 0.17, "#f1efe8", [s * 0.31, 0.5 - i * 0.12, -0.04], [Math.PI / 2, 0, 0], 16)); for (let i = 0; i < 4; i++) hd.add(cyl(0.075, 0.075, 0.5, "#f1efe8", [0, 0.63 - Math.abs(i - 1) * 0.03, 0.14 - i * 0.13], [0, 0, Math.PI / 2], 16)); }
     const mouw = o.kind === "jij" ? o.skin : o.shirt; this.L = [new Limb(g, 0.062, 0.05, o.shirt, mouw), new Limb(g, 0.062, 0.05, o.shirt, mouw), new Limb(g, 0.095 * Math.sqrt(dik), 0.078, o.pants, o.pants), new Limb(g, 0.095 * Math.sqrt(dik), 0.078, o.pants, o.pants)];

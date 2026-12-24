@@ -7,9 +7,13 @@ mogen wel, getekend en realistisch, "die andere brands gebruiken om viral te gaa
 2. **Alles wat gezegd wordt is te zien**, op het moment dat het gezegd wordt. Een fohn die nooit in beeld komt was de kern van het probleem.
 3. **Elke wending een andere plek**, elke 1 tot 1,5 s een nieuw shot. Handen pakken dingen echt vast. Geen twee shots met dezelfde houding.
 4. **Verhaal:** herkenbare ergernis in zin 1, elke stap volgt uit de vorige, het slot keert zin 1 om. 25 tot 35 s, stiltes eruit. Humorgids: `docs/social-video-humor-gids.md`.
-5. **Voorbeeld en basis:** `scripts/video/kast/` ("Vaste prijs"): `kit.ts` (figuur met armen en benen die reiken), `wereld.ts` (plekken en shots op woordtijden),
-   `proef.sh` (kleine versie met contactbladen, 15 s), `maak.sh` (eindversie, 30 s). Nieuw verhaal = nieuwe map met eigen plekken. Eigen figuren en grappen, nooit die van een ander.
-6. **Leg de contactbladen naast een topvideo** van semigenius (doorsnee 647.300 weergaven) voor je iets laat zien. Daniel ziet elke nieuwe stijl eerst, dan pas inplannen.
+5. **Voorbeeld en basis:** `scripts/video/kast/`. Daniel keurde deze stijl goed op 24-12 ("hierop door"). `kit.ts` (figuur met reikende armen en benen), `basis.ts` (decorstukken,
+   licht, camera, `zet` voor voorwerpen, `shot` op woordtijden), en per verhaal een klasse: `wereld.ts` (Vaste prijs), `bank.ts`, `mok.ts`. Nieuw verhaal maken:
+   tekst als `nl-<naam>` in `reseller3d/scripts.json` -> `mkvoice_gemini.py nl-<naam> Achird` (weigert een stem met Engels accent) -> `stem.py <naam>` (stiltes eruit) ->
+   nieuwe klasse, aanmelden in `Kast.tsx` en geluiden in `geluid.py` -> `proef.sh <naam>` (15 s, contactbladen) -> `maak.sh <naam> <bestand>`.
+   Goede grappen zitten in het verschil tussen wat gezegd wordt en wat je ziet ("ben onderweg" terwijl hij in bad ligt). Laat figuren niet buiten beeld vallen en zet
+   bordjes boven de ondertitel (die staat op 69% van de hoogte).
+6. **Leg de contactbladen naast een topvideo** van semigenius (doorsnee 647.300 weergaven) voor je iets laat zien. Daniel ziet elke nieuwe STIJL eerst; verhalen in een goedgekeurde stijl plan je zelf in op lege dagen.
 Bewijs en cijfers: `docs/social-video-trends-onderzoek.md`, 24-12. Nooit een verzonnen verhaal "gebaseerd op een waar verhaal" noemen.
 
 ## Werkwijze sinds 13-12-2026 (gaat voor alles hieronder; geldt voor EN en NL)

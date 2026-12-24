@@ -3,6 +3,11 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
+## 24-12-2026 (middag): stijl "Vaste prijs" goedgekeurd, drie verhalen ingepland
+Daniel: "Ja, hierop door". Ingepland op de NL-groep, 18:00: Vaste prijs (27-12, afdingen), Ik ben er om acht uur (28-12, niet komen opdagen), Wel goed inpakken, hè? (29-12, verzenden).
+Zelfde stijl, stem en slot; alleen de ergernis en de lengte (29,7 / 21,6 / 21,6 s) verschillen. Te meten: percentage bekeken en gedeeld, tegen de blokvideo's van week 51 en 52.
+Fout onderweg: Gemini las het mok-script met een zwaar Engels accent. Opgemerkt doordat de herkenner Engels hoorde; `mkvoice_gemini.py` meet dit nu en weigert onder 90% Nederlands.
+
 ## 24-12-2026 (later): zeven animaties afgekeurd, eigen opnames ook niet, nieuwe basis gebouwd
 Daniel keurde de blok-, stick-, chat- en tekstvideo's af (AI-slop) en wil ook geen video's van zijn eigen opnames. Wel animatie op het niveau van makers die viraal gaan.
 Nieuw: "Vaste prijs" (29,7 s, 27 shots, 12 plekken, stem Gemini Achird, `scripts/video/kast/`). Nog niet ingepland, wacht op zijn oordeel. Niets hiervan is beluisterd.

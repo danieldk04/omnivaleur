@@ -10,17 +10,25 @@ lines = [clean(l) for l in S['lines']]
 key = re.sub(r'^[A-Za-z_]*=', '', open(os.path.expanduser('~/.omnivaleur/gemini-gratis.txt')).read().strip())
 stijl = S.get('regie') or ("Vertel dit in het Nederlands als een droge, snelle, grappige verteller die een anekdote aan een vriend vertelt. Natuurlijk, spreektaal, "
         "kleine pauzes tussen de zinnen, geen reclametoon. Lees alleen de tekst na de dubbele punt voor.")
-body = json.dumps({"contents": [{"parts": [{"text": stijl + "\n\n" + "\n".join(lines)}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}).encode()
-d = None
-for m in ('gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'):
-    try: d = json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=body, headers={'x-goog-api-key': key, 'content-type': 'application/json'}), timeout=280)); break
-    except urllib.error.HTTPError as e: print('gemini', m, e.code, e.read()[:160])
-if d is None: sys.exit('Gemini-stem mislukt')
-pcm = base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
 tmp = f'{OUT}/_{name}.g.wav'
-with wave.open(tmp, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
 from faster_whisper import WhisperModel
-segs, _ = WhisperModel('small', compute_type='int8').transcribe(tmp, language='nl', word_timestamps=True, initial_prompt=' '.join(lines))
+W = WhisperModel('small', compute_type='int8')
+def vraag(m, extra, taal):
+    sc = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}, **({"languageCode": "nl-NL"} if taal else {})}
+    body = json.dumps({"contents": [{"parts": [{"text": stijl + extra + "\n\n" + "\n".join(lines)}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": sc}}).encode()
+    d = json.load(urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=body, headers={'x-goog-api-key': key, 'content-type': 'application/json'}), timeout=100))
+    return base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+# Gemini leest soms Nederlands met een zwaar Engels accent (24-12-2026, nl-mok). Daarom: taal van de opname meten en weigeren onder de 90% Nederlands.
+ACC = " Je bent een geboren Nederlander uit Utrecht: puur Nederlandse uitspraak, geen enkel Engels accent."
+pcm = None
+for m, extra, taal in (('gemini-3.8-flash-tts', ACC, True), ('gemini-3.8-flash-lite-tts', ACC, True), ('gemini-3.8-flash-lite-tts', ACC, False), ('gemini-3.8-flash-lite-tts', ACC + " Spreek rustig en duidelijk.", True)):
+    try: p = vraag(m, extra, taal)
+    except (urllib.error.HTTPError, KeyError, TimeoutError) as e: print('gemini', m, getattr(e, 'code', e), (e.read()[:200] if hasattr(e, 'read') else '')); continue
+    with wave.open(tmp, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(p)
+    s, i = W.transcribe(tmp); nl = dict(i.all_language_probs or []).get('nl', 0); print(m, 'Nederlands', round(nl, 2))
+    if nl >= .9: pcm = p; break
+if pcm is None: sys.exit('Geen bruikbare Nederlandse stem; de oude opname is niet overschreven')
+segs, _ = W.transcribe(tmp, language='nl', word_timestamps=True, initial_prompt=' '.join(lines))
 heard = [(w.word.strip(), w.start, w.end) for sg in segs for w in sg.words if w.word.strip()]
 nz = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
 sw = ' '.join(lines).split(); a = [nz(x) for x in sw]; b = [nz(x[0]) for x in heard]; tm = [None] * len(sw)
