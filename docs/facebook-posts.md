@@ -3,6 +3,28 @@
 Sinds 22-12-2026 plaatst de sociale ronde de posts zelf (Daniel: "Ik plaats op Facebook helemaal niks zelf"): 2 per dag, elk in 1 groep; de routine zet het volgende cluster klaar (resellers, ondernemers, founders, eigen groep). Regels en schrijfstijl: docs/facebook-lessenbank.md. Groepen per cluster: docs/facebook-groepsscan.md.
 Een zin die niet uit de repo te bewijzen is, gaat eruit; er gaan geen Check-vragen meer naar Daniel.
 
+## 25-12-2026, cluster RESELLERS (EN) [GEPLAATST 25-12 in Reseller Community: Tips & BOLOs, direct zichtbaar]
+Onderwerp: submerk staat niet in de merkenlijst. Geen introductie, geen merknaam, geen link.
+
+> If a marketplace says your brand doesn't exist, try the parent brand before you pick "other". I ran into this with LEGO City on a Dutch site, their list just knows LEGO.
+>
+> So LEGO in the brand field and City in the title. Took me longer to figure out than it should have haha
+>
+> Which brand do you always have to fight the dropdown for?
+
+Bron: docs/facebook-actueel.md, 04-12 (submerk zoals LEGO City valt terug op LEGO).
+
+## 25-12-2026, EIGEN GROEP (EN) [GEPLAATST 25-12 in EU Resellers, direct zichtbaar]
+Onderwerp: van kast opruimen naar bedrijf. Geen introductie.
+
+> Vinted put me on a 5 day restriction once, for commercial selling. I'd uploaded some stuff with the tags still on, so yeah haha
+>
+> I went Pro after that. Probably should have looked into it before they did it for me.
+>
+> When did it stop being "clearing out the closet" for you? And did you go Pro yourself or did Vinted decide
+
+Bron: docs/facebook-reactiebot.md (kaartjes er nog aan) en docs/routines/klachtenronde.md (5 dagen beperking wegens commerciele verkoop, daarna Vinted Pro).
+
 ## 23-12-2026, EIGEN GROEP (EN) [GEPLAATST 23-12 in EU Resellers, direct zichtbaar, AI-label aan]
 Onderwerp: lange video over het Vinted-algoritme (Ve_EFmNLO7Y). Telt als post van de dag voor deze groep, hooguit 1 video per week.
 
