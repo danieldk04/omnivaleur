@@ -146,3 +146,4 @@ Beginstand 03-12 (eerste ronde, via Schedchie): YouTube 1.439 / 734 / 405, Insta
 | Datum | Test | Uitslag |
 |---|---|---|
 | 12-12 | Week A: TikTok NL met de hand tegenover Schedchie | Met de hand (avond, prijs) 0 / 0 weergaven. Via Schedchie (vijf euro, hoodie, voorraadvraag) 0 / 0 / 159. Met de hand is niet beter, dus TikTok NL blijft via Schedchie. Weinig video's; foto (06-12) en uren (10-12) zijn met de hand niet gevonden. |
+| 25-12 | Week C: zonder reclame tegenover met reclame (reclame = "7 dagen gratis" in het bijschrift) | Aanwijzing voor zonder reclame, geen bewijs: de twee uitschieters hadden geen reclame, de andere twee zonder reclame haalden evenveel als met. Instagram zonder: 134 / 5.465 / 195 / 1.423 (plakband, Gerrit, kringloop, kalkoen), met: 136 / 125 (oma, schoonouders). YouTube zonder: 1.067 / 1.621 / 160 / 1.152, met: 742 / 300. TikTok overal 0 of 1. Weinig video's: 4 tegen 2 video's, ander verhaal per video, en de schoonouders duurde 73 s. |
