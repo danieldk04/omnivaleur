@@ -1897,7 +1897,8 @@
     [/ballerina|mary ?jane|bandschoen/i, /^ballerinas/i],
     [/loafer|moccasin|mocassin|bootschoen|boat shoe/i, /^boat shoes/i],
     [/espadrille|ballerina|mary ?jane|bandschoen|loafer|moccasin|mocassin/i, /^flat shoes/i],
-    [/nette schoen|lakschoen|communie|bruids|formal/i, /^formal/i],
+    // Geen "nette schoen": dat zegt meestal iets over de staat ("nette schoentjes, weinig gedragen").
+    [/lakschoen|communie|bruids|formal/i, /^formal/i],
     [/\bhakken\b|\bhakjes|\bheels\b/i, /^heels$/i],
     [/klittenband|velcro/i, /^hook-and-loop/i],
     [/instapper|slip-? ?on/i, /^slip-on/i],

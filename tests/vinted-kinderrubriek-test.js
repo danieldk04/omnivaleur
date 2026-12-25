@@ -67,6 +67,7 @@ const GEVALLEN = [
   ["crocs meisje", schoen("Crocs meisjes", "EU 28"), [], G + "Shoes > Clogs & mules"],
   ["ballerina's", schoen("Ballerina's meisjes H&M", "EU 28"), [], G + "Shoes > Flat shoes > Ballerinas, Mary Janes & T-bar shoes"],
   ["klittenband", schoen("Sneakers met klittenband jongens", "EU 28"), [], B + "Shoes > Trainers > Hook-and-loop trainers"],
+  ["nette schoentjes gaat over de staat", schoen("Nike schoentjes roze", "EU 26", { description: "Nette schoentjes, weinig gedragen." }), [], G + SNEAKER],
   ["maat 18 zonder soort is een babyschoen", schoen("Schoenen Pinocchio schoenmaat 18", "EU 18"), [], B + "Shoes > Baby shoes"],
   ["maat 31 is geen babyschoen, ook niet als Vinted dat voorstelt", schoen("Schoenen Jopper schoenmaat 31", "EU 31"),
     [id("Girls clothing", "Shoes", "Baby shoes")], G + SNEAKER],
