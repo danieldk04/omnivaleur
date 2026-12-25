@@ -22043,3 +22043,5 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 
 ## 25-12-2026: platformcontrole, geen afwijking (Claude, routine)
 - Vinted (7 proefartikelen, kleur, maat, merk en prijs nagelezen in het formulier) en Marktplaats + 2dehands (antennes en masten, antwoordapparaten, autoladers): geen afwijking, niets geplaatst. Nog steeds open sinds 11-12, eigen gedrag en geen platformwijziging: meisjesschoenen komen onder Kids > Boys clothing > Shoes > Baby shoes, een meisjes-winterjas onder Windbreakers.
+
+**25-12 (leadgen aanvullen):** wachtrij voor 46, na 46; script deed niets (drempel 40). Gisteren was het nog 77, dus morgen komt hij waarschijnlijk onder de 40 en vult het script zelf aan. Koude-mailronde draaide de laatste 24 uur (schedule 24-12 13:28 en 19:38 UTC geslaagd, workflow_dispatch 25-12 11:24 UTC loopt), geen seintje nodig.
