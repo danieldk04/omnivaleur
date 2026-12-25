@@ -30,11 +30,7 @@ const VOOR = "92f566e2";
 const OUD = execFileSync("git", ["show", `${VOOR}:extension/content/vinted.js`], { cwd: WORTEL }).toString();
 
 // Het nagebouwde Vinted (boom, kiezer, draai) uit de proef van 15-10, ongewijzigd.
-const HARNAS = fs.readFileSync(path.join(WORTEL, "tests", "vinted-elke-taal-test.js"), "utf8");
-const harnas = HARNAS.slice(HARNAS.indexOf("const boomUit"), HARNAS.indexOf("(async () => {"))
-  .replace(/^let mislukt = 0;[\s\S]*?^}\n/m, "");
-const H = new Function("fs", "path", "vm", "WORTEL",
-  harnas + "\nreturn { maakKiezer, draai, idVoorEngelsPad, engels, isBlad, blokUit };")(fs, path, vm, WORTEL);
+const H = require("./vinted-kiezer-nabouw.js");
 
 let mislukt = 0;
 function check(naam, voorwaarde, uitleg) {
