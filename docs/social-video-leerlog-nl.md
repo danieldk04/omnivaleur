@@ -101,3 +101,5 @@ Daniel startte een NL-lijn: eigen Schedchie-subaccount "Omnivaleur NL", alleen I
 Nog geen NL-data en geen NL-voorbeeldaccounts bekeken. Eerste run: donderdag 03-12-2026.
 
 - 24-12-2026: video in ik-vorm "Nee, nee, nee" (eigen beelden) klaar in twee stemopnames, wacht op keuze van Daniel, niet ingepland. Daniel wil hiervoor een gewone Nederlandse stem, geen kloon van zijn eigen stem. Werkwijze in docs/routines/social-videos.md.
+
+- 25-12-2026: "Nee, nee, nee" was Daniel te overdreven. Twee nieuwe naar zijn voorbeeld "Tijd om rijk te worden": "zoveel kleding" (eigen beelden, 41 s) en "derde keer overtypen" (verzonnen persoon via Flow, 28 s, 40 gratis punten). Wachten op zijn oordeel, niet ingepland.

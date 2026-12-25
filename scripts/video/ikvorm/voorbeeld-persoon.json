@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "Oké, dus als jij je kleding op Vinted en op Marktplaats zet, dan typ je alles dus gewoon twee keer. Waarom doen we dit?",
+  "Want je hebt dus Omnivaleur. Daar vul je het één keer in, je vinkt aan waar je het wil verkopen, en dan zet hij het er gewoon op.",
+  "En het fijnste is, als het op Vinted verkocht is, dan haalt hij het zelf van Marktplaats af. Dus je verkoopt het niet per ongeluk twee keer.",
+  "Je kan het gewoon zeven dagen gratis proberen. Dus kijk maar even. En dan ga ik nu deze trui opvouwen. Denk ik."
+ ],
+ "ondertitels": [
+  "Oké, dus als jij je kleding op Vinted en op Marktplaats zet, dan typ je alles dus gewoon twee keer. Waarom doen we dit?",
+  "Want je hebt dus Omnivaleur. Daar vul je het één keer in, je vinkt aan waar je het wil verkopen, en dan zet hij het er gewoon op.",
+  "En het fijnste is, als het op Vinted verkocht is, dan haalt hij het zelf van Marktplaats af. Dus je verkoopt het niet per ongeluk twee keer.",
+  "Je kan het gewoon 7 dagen gratis proberen. Dus kijk maar even. En dan ga ik nu deze trui opvouwen. Denk ik."
+ ],
+ "clips": [
+  "c1.mp4",
+  "c2.mp4",
+  "c3.mp4",
+  "c4.mp4"
+ ],
+ "knip": [
+  [
+   0.12,
+   0.9
+  ],
+  [
+   0.1,
+   0.25
+  ],
+  [
+   0.1,
+   0.25
+  ],
+  [
+   0.1,
+   1.2
+  ]
+ ],
+ "basis": true,
+ "stijl": "woord",
+ "haak": [
+  "jij die alles voor de derde keer",
+  "zit over te typen 😭"
+ ],
+ "haak_tot": 6.5,
+ "shots": [
+  [
+   0,
+   0,
+   "basis.mp4",
+   0,
+   {}
+  ],
+  [
+   1,
+   0.34,
+   "scherm.MP4",
+   3.6,
+   {
+    "scherm": 1,
+    "v": 1.2
+   }
+  ],
+  [
+   2,
+   0,
+   "basis.mp4",
+   0,
+   {}
+  ]
+ ]
+}

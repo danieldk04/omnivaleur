@@ -38,6 +38,12 @@ emotie en niet met een uitleg, `exaggeration` 0,8 tot 1,3. Neem elke zin twee ke
 **Stem sinds 24-12-2026 (Daniel: "gebruik gewoon normale nederlandse stem ipv mijn stem"):** geen kloon van zijn stem meer, wel een gewone Nederlandse Gemini-stem (Achird). Neem de hele tekst in één
 opname op met `scripts/video/ikvorm/gemini_heel.py`, haal de woordtijden op met `lijn.py` en zet `"heel": "<opname.wav>"` in het script. Modellen met een eigen gratis limiet:
 `gemini-2.5-flash-preview-tts` en `gemini-3.1-flash-tts-preview`.
+**Stijl sinds 25-12-2026 (Daniel stuurde "Tijd om rijk te worden" als voorbeeld: "constante captions in die style en wat minder overdreven"):** praten zoals in een spraakbericht aan een vriend, geen
+uitroepen, geen zooms, geen geluidseffecten, lange rustige shots. `"stijl": "woord"` zet steeds een woord in beeld, klein en wit, de hele video door; `haak` is de donkere balk met een grapje en een emoji.
+Voorbeeld: `scripts/video/ikvorm/voorbeeld-script.json`. Dit vervangt de uitbundige toon hierboven.
+**Variant met een verzonnen persoon in selfiestijl (op zijn verzoek, 25-12):** Google Flow, eerst twee foto's van dezelfde persoon (kost geen tegoed), daarna clips van 8 s met zo'n foto als startbeeld (Veo 3.1
+Lite, 10 van de 50 gratis dagpunten per clip, 22 tot 28 woorden per clip). Een clip als proef, dan pas de rest. Plakken met `persoon.py`, monteren met `montage.py` en `"basis": true`; voorbeeld in
+`voorbeeld-persoon.json`. Regels: nooit een bestaand mens namaken, de persoon doet zich niet voor als klant en noemt geen eigen resultaten, en bij het plaatsen gaat het AI-label aan (YouTube, TikTok, Instagram).
 
 **Omnivaleur: af en toe en heel subtiel.** Hoogstens 1 op de 3 video's. Alleen in beeld, klein en als onderdeel van de grap (het scherm van het slimme exemplaar, de tablet van
 mama), nooit in de gesproken tekst, geen eindkaart, geen aanbieding. Voorbeelden: `natuur.ts` en `mama.ts`. De rest heeft geen product.
