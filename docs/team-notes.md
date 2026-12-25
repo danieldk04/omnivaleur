@@ -22045,3 +22045,8 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 - Vinted (7 proefartikelen, kleur, maat, merk en prijs nagelezen in het formulier) en Marktplaats + 2dehands (antennes en masten, antwoordapparaten, autoladers): geen afwijking, niets geplaatst. Nog steeds open sinds 11-12, eigen gedrag en geen platformwijziging: meisjesschoenen komen onder Kids > Boys clothing > Shoes > Baby shoes, een meisjes-winterjas onder Windbreakers.
 
 **25-12 (leadgen aanvullen):** wachtrij voor 46, na 46; script deed niets (drempel 40). Gisteren was het nog 77, dus morgen komt hij waarschijnlijk onder de 40 en vult het script zelf aan. Koude-mailronde draaide de laatste 24 uur (schedule 24-12 13:28 en 19:38 UTC geslaagd, workflow_dispatch 25-12 11:24 UTC loopt), geen seintje nodig.
+
+## 25-12-2026: Dagelijkse klantfouten (klantronde middag, Claude)
+- 24 uur: 92 gelukte plaatsingen bij 5 klanten, kleur en maat niets verdachts. Open foutsoorten: 2dehands extend 60x bij Goudlief (extensie sinds 21-12 niet gezien, klant-eigen), `about:blank` bij verwijderen (3bfbed2c, 2x per platform, daarna `already_absent`, mechanisme niet bewezen, niet gerepareerd), merk leeg bij Marktplaats-plaatsing (3bfbed2c, 1x), en 1x HTTP 500 `relist-status` statement timeout (24-12 16:00).
+- Nacontrole: geen verschil bij 26cf5471; 3bfbed2c 4 advertenties niet op de openbare lijst (niet nagekeken in browser); 8f91a370 nog 4 oude accessoires in 628; c52b54d8 MIN_BID tegenover vraagprijs.
+- Mail: niemand verdiende een antwoord (alle reacties nee of afgesloten). WhatsApp gelezen: niets nieuws. Nieuwe klanten: geen mail (niets veranderd sinds de ronde van 08:49 UTC).
