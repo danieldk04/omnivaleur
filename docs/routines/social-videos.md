@@ -46,6 +46,8 @@ mama), nooit in de gesproken tekst, geen eindkaart, geen aanbieding. Voorbeelden
 - `kit.ts` (figuren; `brow` + is bezorgd, - is boos), `basis.ts` (decorstukken, licht, camera, `zet` voor voorwerpen, `shot` op woordtijden), per verhaal een klasse.
 - Tekst als `nl-<naam>` in `reseller3d/scripts.json` (met `stem` en een eigen `regie`) -> `mkvoice_gemini.py nl-<naam>` (weigert een verkeerd accent; `HERGEBRUIK=1` geeft een
   ander tempo zonder tegoed; gratis tegoed is 3 per minuut en 10 per dag per model, dus spaar pogingen) -> `stem.py <naam>` -> klasse, aanmelden in `Kast.tsx`, geluiden in `geluid.py` -> `proef.sh <naam>` -> `maak.sh` of `alles.sh`.
+- Gesprek met twee stemmen werkt sinds 25-12: het model leest de regie vaak hardop voor, het script knipt dat weg. Controleer wie wat zegt met een stemherkenner (`VoiceEncoder` van Chatterbox in `~/tts-lokaal/.venv`),
+  toonhoogte alleen is te onzeker. Schedchie-koppeling weg? Plan in via schedchie.com in Daniels Chrome: bestaande post openen, Duplicate, tekst, hashtags, video (onder 10 MB), datum en YouTube-titel wijzigen.
 - Nakijken: alle contactbladen. Niemand half buiten beeld, bordjes en prijzen boven de ondertitel (69% van de hoogte), wenkbrauwen passen bij de emotie. Nooit iemand met een
   donkere huid als "dier" of als dader neerzetten. Schrijf de stem terug met faster-whisper en kijk of de zinnen kloppen.
 - Hoogstens twee renders tegelijk, met drie bleef er een hangen. Daniel ziet elke nieuwe STIJL eerst; verhalen in deze stijl plan je zelf in op lege dagen.
