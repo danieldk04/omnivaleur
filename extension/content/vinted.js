@@ -1839,11 +1839,15 @@
   const KIND_VOORKEUR = [
     [/\b(meisjes?|girls?|dochter)\b/i, /^girls clothing$/i],
     [/\b(jongens?|boys?|zoon)\b/i, /^boys clothing$/i],
-    [/jas\b|jasje|jassen|[a-z]jack\b|\bjackets?\b|\bcoats?\b|\bparka|\bmantel\b|bodywarmer|\bgilet/i, /^outerwear$/i],
+    [/jas\b|jasje|jassen|[a-z]jack\b|\bjackets?\b|\bcoats?\b|\bparka|\bmantel\b|duffel|trenchcoat|peacoat|bodywarmer|\bgilet/i, /^outerwear$/i],
     [/bodywarmer|\bgilet/i, /^gilets/i],
     [/regenjas|regenpak|\brain/i, /^rain/i],
     [/skijas|skibroek|skipak|sneeuwpak|\bsnow/i, /^snow/i],
     [/\bparka|\bmantel\b|duffel|trenchcoat|peacoat|\bcoats?\b/i, /^coats$/i],
+    [/duffel|duffle/i, /^duffle/i],
+    [/\bparka/i, /^parkas/i],
+    [/trenchcoat|\btrench\b/i, /^trench/i],
+    [/peacoat|\bmantel\b/i, /^peacoats/i],
     [/jas\b|jasje|jassen|[a-z]jack\b|\bjackets?\b/i, /^jackets$/i],
     [/gewatteerd|puffer|donsjas/i, /^puffer/i],
     [/fleece/i, /^fleece/i],
@@ -1856,6 +1860,48 @@
     [/\brok\b|rokje|skirt/i, /^skirts/i],
     [/broek|jeans|legging|\bshorts?\b|trousers/i, /^trousers/i],
     [/shirt|blouse|\btop\b|topje|\bpolo/i, /^tops/i],
+  ];
+
+  // KINDERSCHOENEN: WELK BLAD (25-12-2026, platformcontrole).
+  // Links een woord uit het artikel, rechts een regel onder Girls/Boys clothing >
+  // Shoes. Bij elke laag wint de eerste rij waarvan de regel er staat, dus een
+  // laars heeft twee rijen nodig: eerst "Snow boots", dan "Boots". De takken
+  // verschillen: Clogs en Espadrilles staan bij meisjes ergens anders dan bij jongens.
+  const KIND_SCHOEN = [
+    [/snow ?boot|sneeuwlaars|sneeuwlaarz|moon ?boot/i, /^snow boots/i],
+    [/regenlaars|regenlaarz|rubberlaars|rubberlaarz|rubber boot|rain ?boot|kaplaars|kaplaarz|wellies|wellington/i, /^wellington/i],
+    [/enkellaars|enkellaarz|chelsea|ankle ?boot|bottine|veterboot|veterlaars|veterlaarz/i, /^ankle boots/i],
+    [/voetbalschoen|football boot/i, /^football boots/i],
+    [/wandelschoen|bergschoen|hiking/i, /^hiking/i],
+    [/hardloopschoen|running/i, /^running/i],
+    [/balletschoen|dansschoen|dance shoe/i, /^dance/i],
+    [/basketbalschoen|basketball/i, /^basketball/i],
+    [/rolschoen|rolschaats|skeeler|heelys|roller ?skate|inline ?skate/i, /^roller/i],
+    [/\bschaats|ice ?skate/i, /^ice skates/i],
+    [/skischoen|ski ?boot/i, /^ski boots/i],
+    [/snowboardschoen|snowboard ?boot/i, /^snowboard/i],
+    [/waterschoen|zwemschoen|surfschoen|aqua ?shoe|water shoe/i, /^swimming/i],
+    [/voetbalschoen|football boot|wandelschoen|bergschoen|hiking|hardloopschoen|running|balletschoen|dansschoen|dance shoe|basketbalschoen|basketball|rolschoen|rolschaats|skeeler|heelys|roller ?skate|inline ?skate|\bschaats|ice ?skate|skischoen|ski ?boot|snowboardschoen|snowboard ?boot|waterschoen|zwemschoen|surfschoen|aqua ?shoe|water shoe/i, /^sports shoes/i],
+    [/snow ?boot|moon ?boot|laars|laarz|wellies|wellington|chelsea|bottine|veterboot|\bboot(s|je|jes|ies?)?\b/i, /^boots$/i],
+    [/babyschoen|babyslof|baby shoe|newborn|krabbelschoen/i, /^baby shoes/i],
+    [/teenslipper|flip-? ?flop/i, /^flip-flops$/i],
+    [/badslipper|\bslides?\b/i, /^slides$/i],
+    [/sandaal|sandal/i, /^sandals$/i],
+    [/teenslipper|flip-? ?flop|badslipper|\bslides?\b|sandaal|sandal/i, /^flip-flops, sandals/i],
+    [/pantoffel|\bslof|huisschoen/i, /^slippers$/i],
+    [/\bklomp|\bclogs?\b|\bcrocs?\b/i, /^clogs/i],
+    [/\bklomp|\bclogs?\b|\bcrocs?\b/i, /^flip-flops, sandals/i],
+    [/\bslippers?\b/i, /^slides$/i],
+    [/\bslippers?\b/i, /^flip-flops, sandals/i],
+    [/espadrille/i, /^espadrilles$/i],
+    [/ballerina|mary ?jane|bandschoen/i, /^ballerinas/i],
+    [/loafer|moccasin|mocassin|bootschoen|boat shoe/i, /^boat shoes/i],
+    [/espadrille|ballerina|mary ?jane|bandschoen|loafer|moccasin|mocassin/i, /^flat shoes/i],
+    [/nette schoen|lakschoen|communie|bruids|formal/i, /^formal/i],
+    [/\bhakken\b|\bhakjes|\bheels\b/i, /^heels$/i],
+    [/klittenband|velcro/i, /^hook-and-loop/i],
+    [/instapper|slip-? ?on/i, /^slip-on/i],
+    [/sneaker|\bgymp|gymschoen|sportschoen|trainers|klittenband|velcro|instapper|slip-? ?on/i, /^trainers$/i],
   ];
 
   // FLEECEJACK = EIGEN BLAD (27-11-2026, Daniel, artikel 721 Ralph Lauren).
@@ -3752,26 +3798,76 @@
     return null;
   }
 
+  // Jongen of meisje? Het dashboard kent als doelgroep alleen "kinderen", dus het
+  // komt uit de rubriek, dan de titel, dan de omschrijving. null = niet te zeggen:
+  // bij kinderschoenen noemde 881 van de 883 titels het niet (25-12-2026).
+  function kindTak(cat, item) {
+    const bronnen = [cat, item?.gender, `${item?.title || ""} ${item?.title_en || ""}`, item?.description];
+    for (const b of bronnen) {
+      const t = String(b || "").toLowerCase();
+      const meisje = /\bmeisjes?|\bmeiden|\bgirls?\b|\bdochter/.test(t);
+      const jongen = /\bjongens?|\bboys?\b|\bzoon(tje)?\b/.test(t);
+      if (meisje && !jongen) return "Girls clothing";
+      if (jongen && !meisje) return "Boys clothing";
+      if (meisje && jongen) return null;   // "voor jongens en meisjes"
+    }
+    return null;
+  }
+  // Niets bekend en ook geen voorstel van Vinted, maar Vinted eist een tak: roze
+  // naar Girls, de rest naar Boys (zoals sinds 15-10-2026).
+  function kindTakGok(item) {
+    return /\broze\b|\bpink\b|fuchsia/i.test(`${item?.title || ""} ${item?.color || ""}`)
+      ? "Girls clothing" : "Boys clothing";
+  }
+  // Kinderschoenen: de laag onder de tak. Sokken staan in het dashboard vaak ook
+  // onder "kinderen schoenen" (74 van de 883), die horen bij het ondergoed.
+  function kindSchoenLaag(cat, item) {
+    if (cat !== "kinderen schoenen") return null;
+    return /sokken|\bsocks?\b/i.test(item?.title || "") ? ["Underwear & socks", "Socks"] : ["Shoes"];
+  }
+  function kindSchoenMaat(item) {
+    const m = /^\s*(?:eu\s*)?(\d{2})(?!\d)/i.exec(String(item?.size || ""));
+    return m ? parseInt(m[1], 10) : null;
+  }
+
   function kinderPad(cat, item) {
+    if (kindSchoenLaag(cat, item)) {
+      const tak = kindTak(cat, item);
+      return tak ? ["Kids", tak, ...kindSchoenLaag(cat, item)] : ["Kids"];
+    }
     if (cat === "kinderen tassen") {
-      const t = `${item?.title || ""} ${item?.description || ""} ${item?.title_en || ""}`.toLowerCase();
-      const jongen = /\b(jongens?|boys?|zoon)\b/.test(t) && !/\b(meisjes?|girls?|dochter)\b/.test(t);
-      return jongen ? ["Kids", "Boys clothing", "Bags & backpacks"] : null;   // anders V_PAD
+      return kindTak(cat, item) === "Boys clothing" ? ["Kids", "Boys clothing", "Bags & backpacks"] : null;   // anders V_PAD
     }
     if (!KIND_KLEDING.test(cat)) return null;
-    if (/meisjes/.test(cat)) return ["Kids", "Girls clothing"];
-    if (/jongens/.test(cat)) return ["Kids", "Boys clothing"];
-    const t = `${item?.title || ""} ${item?.description || ""} ${item?.title_en || ""}`.toLowerCase();
-    const meisje = /\b(meisjes?|girls?|dochter)\b/.test(t), jongen = /\b(jongens?|boys?|zoon)\b/.test(t);
-    if (meisje && !jongen) return ["Kids", "Girls clothing"];
-    if (jongen && !meisje) return ["Kids", "Boys clothing"];
-    return ["Kids"];
+    const tak = kindTak(cat, item);
+    return tak ? ["Kids", tak] : ["Kids"];
   }
   // Welk kledingstuk is het? Alleen voor kinderkleding, op Vinted's Engelse
-  // namen van de lagen onder Girls/Boys clothing. Een winterjas krijgt hier
-  // bewust geen blad (Coats of Puffer jackets): dat ziet Vinted op de foto beter.
+  // namen van de lagen onder Girls/Boys clothing.
+  // Een winterjas is een zwakke aanwijzing: Vinteds eigen voorstel uit de foto gaat
+  // voor (Coats, Snow gear). Stelt Vinted niets voor, dan Puffer jackets; tot
+  // 25-12-2026 werd dat Windbreakers, een dunne windjas. Een duidelijk woord in de
+  // titel (parka, fleece, bomber) gaat altijd voor.
   // (KIND_VOORKEUR staat boven `await getJob()`, zie daar.)
-  function kiesBladKind(namen, tekst) {
+  function kiesBladKind(namen, tekst, item) {
+    const vind = (re) => namen.findIndex((n) => re.test(n));
+    if (typeof kindSchoenLaag === "function" && kindSchoenLaag(String(item?.category || "").toLowerCase().trim(), item)) {
+      return kiesBladSchoen(namen, item);
+    }
+    const WINTER = /winter[- ]?(jas(je|sen)?|jack(et)?s?|coats?)\b/gi;
+    if (tekst.search(WINTER) >= 0) {
+      const o = vind(/^outerwear$/i);
+      if (o >= 0) { bladReden = "voorkeur"; return o; }
+      if (vind(/^(jackets|puffer jackets|parkas)$/i) >= 0) {
+        const titel = `${item?.title || ""} ${item?.title_en || ""}`.replace(WINTER, " ");
+        for (const [inTekst, inNaam] of KIND_VOORKEUR) {
+          const i = inTekst.test(titel) ? vind(inNaam) : -1;
+          if (i >= 0) { bladReden = "voorkeur"; return i; }
+        }
+        bladReden = "neutraal";
+        return vind(/^(jackets|puffer jackets|parkas)$/i);
+      }
+    }
     for (const [inTekst, inNaam] of KIND_VOORKEUR) {
       if (!inTekst.test(tekst)) continue;
       const i = namen.findIndex((n) => inNaam.test(n));
@@ -3781,10 +3877,36 @@
     // Onder Jackets staat geen "Other …"; zonder enig houvast is een lichte jas
     // (Windbreakers) de keuze zonder aanname, niet de eerste regel (Blazers).
     if (bladReden === "neutraal" && !/^other\b/i.test(namen[i] || "")) {
-      const w = namen.findIndex((n) => /^windbreakers?$/i.test(n));
+      const w = namen.findIndex((n) => /^(windbreakers?|parkas)$/i.test(n));
       if (w >= 0) return w;
     }
     return i;
+  }
+  // Schoenen: eerst de titel, dan de rest. Staat de soort er niet bij ("Schoenen
+  // Jopper maat 31", de meeste), dan Vinteds voorstel uit de foto, en anders een
+  // gewone sneaker; alleen tot en met maat 19 een babyschoen. Vinted biedt onder elk
+  // schoenblad dezelfde maten aan (EU 15 t/m 40, nagemeten), dus de maat past altijd.
+  function kiesBladSchoen(namen, item) {
+    for (const tekst of [item.title, item.title_en, item.description]) {
+      for (const [inTekst, inNaam] of KIND_SCHOEN) {
+        if (!inTekst.test(tekst || "")) continue;
+        const i = namen.findIndex((n) => inNaam.test(n));
+        if (i >= 0) { bladReden = "voorkeur"; return i; }
+      }
+    }
+    bladReden = "neutraal";
+    const maat = kindSchoenMaat(item);
+    const terugval = [
+      ...(maat && maat <= 19 ? [/^baby shoes/i] : []),
+      /^trainers$/i, /^lace-up trainers/i,
+      ...(/laarzen|\blaars\b/i.test(item.title || "") ? [/^mid-calf/i] : []),
+      /^ankle boots/i, /^sandals$/i, /^running/i, /^ballerinas/i,
+    ];
+    for (const re of terugval) {
+      const i = namen.findIndex((n) => re.test(n));
+      if (i >= 0) return i;
+    }
+    return namen.length ? 0 : null;
   }
 
   // WACHT TOT VINTED KLAAR IS MET DE VOLGENDE LAAG (29-11-2026, 96e30080).
@@ -3845,12 +3967,13 @@
     if (!inp) return false;
     const tekst = `${item.title || ""} ${item.description || ""} ${item.title_en || ""}`.toLowerCase();
     const kind = typeof KIND_KLEDING !== "undefined"
-      && KIND_KLEDING.test(String(item.category || "").toLowerCase().trim());
+      && (KIND_KLEDING.test(String(item.category || "").toLowerCase().trim())
+        || (typeof kindSchoenLaag === "function" && !!kindSchoenLaag(String(item.category || "").toLowerCase().trim(), item)));
     for (let i = 0; i < maxNiveaus; i++) {
       const opties = catCellen();
       if (!opties.length) break;
       const namen = opties.map(catTitel);
-      const idx = kind ? kiesBladKind(namen, tekst) : kiesBlad(namen, tekst);
+      const idx = kind ? kiesBladKind(namen, tekst, item) : kiesBlad(namen, tekst);
       const keuze = idx != null ? opties[idx] : opties[0];
       spoor(`Vinted-categorie: subcategorie nodig → "${catTitel(keuze)}" (${idx != null ? bladReden : "eerste"})`);
       const voor = opties.map((e) => (e.textContent || "").trim()).join("|");
@@ -4010,16 +4133,26 @@
     if (voorstelPaden.length) {
       clog(`Vinted stelt zelf voor: ${voorstelPaden.map((p) => p.join(" > ")).join(", ")}`);
     }
-    // Alleen "Kids" (jongen of meisje onbekend) en Vinted stelt niets onder
-    // Girls/Boys clothing voor: dan Boys clothing, met daaronder het juiste stuk.
-    // Eerst stond hier "liever zoeken dan gokken", maar zoeken gokte erger: op een
-    // Nederlandse Vinted gaf "baby" babyfoons, babyschoenen en badspeelgoed, en
-    // live landde een babyjas in "Anders" (15-10-2026). Vinted eist hoe dan ook
-    // jongen of meisje; met foto's volgt hij hierboven Vinteds eigen keuze.
-    if (kind && pad.length === 1 && !voorstelPaden.some((v) => /^(girls|boys) clothing$/i.test(v[0] || ""))) {
-      clog("Vinted-categorie: jongen of meisje onbekend en geen voorstel van Vinted onder Girls/Boys clothing — Boys clothing");
-      pad = [...pad, "Boys clothing"];
-      voorstelPaden.length = 0;   // die lagen niet onder deze tak
+    // Alleen "Kids" (jongen of meisje onbekend): Vinteds voorstel uit de foto beslist
+    // over de tak, liefst een voorstel van dezelfde soort (schoenen). Geen voorstel onder
+    // Girls/Boys clothing: roze naar Girls, anders Boys. Eerst stond hier "liever zoeken
+    // dan gokken", maar zoeken gokte erger: "baby" gaf babyfoons, babyschoenen en
+    // badspeelgoed (15-10-2026). Vinted eist hoe dan ook jongen of meisje.
+    const schoenLaag = typeof kindSchoenLaag === "function" ? kindSchoenLaag(cat, item) : null;
+    if (kind && pad.length === 1) {
+      const onderTak = voorstelPaden.filter((v) => /^(girls|boys) clothing$/i.test(v[0] || ""));
+      const v = (schoenLaag && onderTak.find((x) => x[1] === schoenLaag[0])) || onderTak[0];
+      const tak = v ? (/^girls/i.test(v[0]) ? "Girls clothing" : "Boys clothing") : kindTakGok(item);
+      spoor(`Vinted-categorie: jongen of meisje onbekend, ${v ? "voorstel van Vinted" : "geen voorstel"} — ${tak}`);
+      pad = [...pad, tak, ...(schoenLaag || [])];
+      // Alleen wat onder dit pad ligt telt hieronder nog mee.
+      const over = voorstelPaden.filter((x) => pad.slice(1).every((stap, i) => (x[i] || "").toLowerCase() === stap.toLowerCase()))
+        .map((x) => x.slice(pad.length - 1)).filter((x) => x.length);
+      voorstelPaden.splice(0, voorstelPaden.length, ...over);
+    }
+    // Een schoen boven maat 24 is geen babyschoen, ook niet als Vinted dat voorstelt.
+    if (schoenLaag && kindSchoenMaat(item) > 24) {
+      voorstelPaden.splice(0, voorstelPaden.length, ...voorstelPaden.filter((x) => !/^baby shoes/i.test(x[0] || "")));
     }
 
     for (const stap of pad) {
@@ -4040,7 +4173,7 @@
     for (let i = 0; i < (kind ? 4 : 3) && cellen().length; i++) {
       const opties = cellen();
       const namen = opties.map(titel);
-      const idx = kind ? kiesBladKind(namen, tekst) : kiesBlad(namen, tekst);
+      const idx = kind ? kiesBladKind(namen, tekst, item) : kiesBlad(namen, tekst);
       let keuze = idx != null ? opties[idx] : opties[0];
       let waarom = idx != null ? bladReden : "eerste";
       // VINTED'S EIGEN VOORSTEL GAAT VOOR, MAAR NIET BLIND (05-09-2026).
@@ -4064,7 +4197,7 @@
         const woordenTekst = new Set(tekst.replace(/&/g, " ").split(/[^a-z0-9-]+/)
           .filter(Boolean).map(enkelvoud));
         const bevestigd = kaal(namen[j]).split(" ")
-          .some((w) => w.length > 3 && woordenTekst.has(w));
+          .some((w) => w.length > 3 && !(schoenLaag && w === "shoe") && woordenTekst.has(w));
         if (uitDeTekst && !bevestigd) {
           clog(`Vinted stelt "${namen[j]}" voor, maar de tekst zegt "${namen[idx]}" — de tekst wint`);
           break;
@@ -4370,6 +4503,16 @@
         const isVolwassen = isMenRow || isWomenRow || /\b(heren|dames)\b/.test(t);
         if (isVolwassen && !isKidsRow) return -Infinity;
         if (isKidsRow) s += 3;
+        // Jongen of meisje hoort te kloppen, ook hier. Zonder deze regel won bij een
+        // gelijke stand de kortste tekst: Boys van Girls, en "Baby shoes" van alles.
+        const rijTak = /\b(girls|meisjes)\b/.test(t) ? "Girls clothing" : /\b(boys|jongens)\b/.test(t) ? "Boys clothing" : null;
+        if (rijTak && typeof kindTak === "function") {
+          const tak = kindTak(cat, item);
+          if (tak && tak !== rijTak) return -Infinity;
+          if (rijTak === (tak || kindTakGok(item))) s += 2;
+        }
+        if (cat === "kinderen schoenen" && /^baby shoes/.test(blad)
+            && !/\bbaby/.test(itemText) && !(parseInt(String(item.size || "").replace(/^\s*eu\s*/i, ""), 10) <= 19)) s -= 6;
       }
       if (hints.length === 0 && /shoe|clothing|jacket|dress|jeans/.test(t)) { s += 1; geraakt = true; }
       // EEN BONUSPUNT MAG NOOIT DE KEUZE MAKEN.
@@ -5150,6 +5293,13 @@
         // "Vul je maat in". Vergelijk dus ook zonder "EU" en met punt of komma.
         const kaal = (e) => label(e).replace(/^eu\s*/, "");
         match = opts.find(e => wants.has(kaal(e)) || wants.has(kaal(e).replace(",", ".")));
+      }
+      if (!match && /^\d{2}$/.test(norm)) {
+        // Kindersokken: Vinted biedt daar alleen bereiken aan ("EU 34 - 36").
+        match = opts.find(e => {
+          const m = /^(?:eu\s*)?(\d{2})\s*[-–]\s*(\d{2})$/.exec(label(e));
+          return m && +m[1] <= +norm && +norm <= +m[2];
+        });
       }
       if (!match && /^\d+$/.test(norm)) {
         // Shirt collar sizes read "18 in | 44 cm" — the number IS our size, just
