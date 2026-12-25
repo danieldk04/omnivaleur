@@ -3,7 +3,10 @@
 Bijgehouden door de wekelijkse donderdagroutine `docs/routines/social-videos-nl.md`. Nieuwste bovenaan.
 Metingen: `docs/social-video-metingen-nl.csv`. Het Engelse leerlog (`docs/social-video-leerlog.md`) is startvermoeden, geen bewijs voor NL.
 
-## 25-12-2026: schuur en oma af, met twee echte stemmen
+## 25-12-2026 (later): Daniel keurt schuur en oma af
+"Laat die 2 video's maar zitten want die slaan nergens op." Uit de planning, nooit geplaatst. 31-12 en 1-1 zijn weer leeg op de NL-groep. Les: zijn ja op papier voorspelde zijn oordeel over de video niet.
+
+## 25-12-2026: schuur en oma af, met twee echte stemmen (vervallen, zie hierboven)
 Ingepland: "Wat zit er in de schuur?" (31-12, 21,1 s, 3,45 woorden per seconde) en "De tafel van oma" (1-1, 17,3 s, 3,2), 18:00 op de NL-groep. Te meten: worden deze dialogen vaker gedeeld per weergave dan de je-verhalen?
 Techniek: twee stemmen in een opname werkt, maar het model leest de regieaanwijzing meestal hardop voor. `mkvoice_gemini.py` knipt die nu weg en controleert of het gesprek erna compleet is. Wie wat zegt is
 nagemeten met een stemherkenner (alle 25 zinnen goed). In schuur stond zij in het eerste beeld half buiten beeld; gerepareerd. Niet met het oor beoordeeld.

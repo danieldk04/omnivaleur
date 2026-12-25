@@ -12,17 +12,20 @@ met zijn aanhanger. Onze lezing, nog niet door hem bevestigd: hij lacht om KLEIN
 gek precies voorwerp ("zijn eigen gebit van reserve"), en om de paar seconden een zin die zelf al grappig is. Niet: koningen, rampen, wereldvrede, steeds groter. Toets elk script hardop
 zonder beeld: is het dan niet grappig, dan redt de animatie het niet.
 
-**Daniels keuzes tot nu toe (2 ja, 6 nee, 1 niet genoemd):** JA: "Wat zit er in de schuur?" en "De tafel van oma". NEE: de vier grote verhalen, "De spiegel" (gênante foto) en "Eerlijke
+**25-12-2026, gaat voor de alinea hieronder:** Daniel zag schuur en oma af en keurde ze alsnog af: "laat die 2 video's maar zitten want die slaan nergens op". Ze zijn uit de planning. Het gesprek met de
+slechte leugenaar is dus NIET het beste recept: niet opnieuw bouwen. Een ja op papier is geen ja op de video. Onze lezing, niet door hem bevestigd: losse absurde onthullingen (tuba, Gerrit, oma in de foto)
+zonder reden waarom ze gebeuren, en geen link met wat een verkoper echt meemaakt.
+
+**Daniels keuzes op papier, 24-12 (2 ja, 6 nee, 1 niet genoemd):** JA: "Wat zit er in de schuur?" en "De tafel van oma". NEE: de vier grote verhalen, "De spiegel" (gênante foto) en "Eerlijke
 advertenties" (losse opsomming). Wat de twee gemeen hebben: een GESPREK, iemand die kort en slecht liegt ("Niks." "Hij klemt." "Nee."), en een beeld dat hem direct tegenspreekt. Er is
-steeds een volgende onthulling, en de laatste is een mens (Gerrit, oma). Het blijft klein. Dit is nu het beste recept: begin daarmee, maar verander wie liegt, waarover en waar, anders wordt
-dit de volgende herhaling. Twee stemmen in plaats van een verteller. Gerrit mag als vaste figuur af en toe opduiken.
+steeds een volgende onthulling, en de laatste is een mens (Gerrit, oma). Het blijft klein. (Vervallen op 25-12: dit was toen het beste recept.) Twee stemmen in plaats van een verteller. Gerrit mag als vaste figuur af en toe opduiken.
 
 **Regel 1: kies eerst de motor van de grap, dan pas vorm en decor.** Per week gebruikt elke video een andere motor. Schrijf hem in het script (`motor`).
 | Motor | Waarom je lacht | Al gebruikt |
 |---|---|---|
 | De ander is onredelijk en het escaleert | herkenning, ergernis | kast, bank, mok. Hoogstens 1 per twee weken |
 | Gek trekje wordt een talent | iemands gênante gewoonte redt de wereld | nog niet |
-| Betrapt en slecht liegen, in een gesprek | het beeld spreekt hem tegen | schuur, oma. Door Daniel gekozen |
+| Betrapt en slecht liegen, in een gesprek | het beeld spreekt hem tegen | schuur, oma. Op de video afgekeurd (25-12), niet gebruiken |
 | Verkeerd genre, bloedserieus | gewone dingen als misdaadfilm of natuurfilm | natuur |
 | Iemand reageert veel te kalm | het contrast tussen toon en ramp | mama |
 | Letterlijk opvatten | een zin wordt te precies uitgevoerd | nog niet |

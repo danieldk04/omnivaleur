@@ -4,11 +4,11 @@ Eerst op papier, dan pas bouwen. Per idee: motor, script, en Daniels oordeel zod
 
 ## 24-12-2026 (tweede ronde): vijf kleine, droge grappen; Daniel koos 5 en 6
 
-### 5. Wat zit er in de schuur? (motor: betrapt en slecht liegen, twee stemmen) · oordeel: JA (Daniel, 24-12), gebouwd
+### 5. Wat zit er in de schuur? (motor: betrapt en slecht liegen, twee stemmen) · oordeel: op papier JA (24-12), als video NEE (Daniel, 25-12: "slaan nergens op"), niet plaatsen
 Je vriendin vraagt: wat zit er in de schuur? / Niks. / Waarom gaat de deur dan niet open? / Hij klemt. / Ze trekt. Er valt een tuba naar buiten. / Die was er al. /
 Dit is nieuwbouw. / Hij is van de aannemer. / Er zit een prijsje op. / In jouw handschrift. / Dan hoest er iemand, achter in de schuur. / Wie is dat? / Dat is Gerrit. Die kwam dinsdag de tuba ophalen.
 
-### 6. De tafel van oma (motor: familie-app) · oordeel: JA (Daniel, 24-12), gebouwd
+### 6. De tafel van oma (motor: familie-app) · oordeel: op papier JA (24-12), als video NEE (Daniel, 25-12: "slaan nergens op"), niet plaatsen
 Je zet een tafel te koop. / Eerste bericht. Je moeder. Is dat niet de tafel van oma? / Nee. / Oma zit er nog aan. / Je kijkt naar de foto. Oma zit er nog aan. Met soep. /
 Je past de advertentie aan. Oma niet inbegrepen. / Een koper schrijft: jammer.
 
