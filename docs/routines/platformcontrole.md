@@ -25,7 +25,8 @@ https://raw.githubusercontent.com/danieldk04/omnivaleur/main/frontend/assets/blo
 
 Proefartikelen (payload zoals de server uitdeelt: title, description, size, brand, color, price, condition, category,
 gender, photo_urls). Elke ochtend deze set, één per rubriekgroep, categorie-sleutels uit CAT_HINTS/V_PAD:
-1. kinderen schoenen, maat "EU 26" (zo geeft de server hem uit)
+1. kinderen schoenen, maat "EU 26" (zo geeft de server hem uit), gender "kinderen" (iets anders komt in het echt niet voor).
+   Sinds 1.0.458 hoort daar nooit Baby shoes uit te komen, en met "meisje" in de titel altijd Girls clothing
 2. meisjes kleding (jas), maat "116"
 3. sneakers dames, maat "38"
 4. heren (shirt), maat "M"

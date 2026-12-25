@@ -22050,3 +22050,13 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 - 24 uur: 92 gelukte plaatsingen bij 5 klanten, kleur en maat niets verdachts. Open foutsoorten: 2dehands extend 60x bij Goudlief (extensie sinds 21-12 niet gezien, klant-eigen), `about:blank` bij verwijderen (3bfbed2c, 2x per platform, daarna `already_absent`, mechanisme niet bewezen, niet gerepareerd), merk leeg bij Marktplaats-plaatsing (3bfbed2c, 1x), en 1x HTTP 500 `relist-status` statement timeout (24-12 16:00).
 - Nacontrole: geen verschil bij 26cf5471; 3bfbed2c 4 advertenties niet op de openbare lijst (niet nagekeken in browser); 8f91a370 nog 4 oude accessoires in 628; c52b54d8 MIN_BID tegenover vraagprijs.
 - Mail: niemand verdiende een antwoord (alle reacties nee of afgesloten). WhatsApp gelezen: niets nieuws. Nieuwe klanten: geen mail (niets veranderd sinds de ronde van 08:49 UTC).
+
+## 25-12-2026: kinderschoenen en winterjassen op Vinted in de goede rubriek (Claude, extensie 1.0.458)
+- Oorzaak: kinderschoenen hadden geen vast pad. In de zoekterugval telde jongen of meisje niet mee en won bij gelijke stand de kortste tekst: "boys" van "girls", "baby shoes" van alles. Een winterjas kreeg bij Jackets het vangblad Windbreakers.
+- Gemeten: 883 artikelen in "kinderen schoenen" (875 van 31d28378), doelgroep altijd "kinderen", en 881 titels noemen geen jongen of meisje. Doorgerekend op haar 224 verschillende schoentitels (de helft, zonder Vinted-voorstel): 141 kwamen onder Baby shoes, nu 1 (maat 19).
+- Keuze jongen of meisje: rubriek, titel, omschrijving, dan Vinteds voorstel uit de foto, dan roze naar Girls en anders Boys. Soort: titel, omschrijving, dan Vinteds voorstel, dan Trainers > Lace-up trainers; Baby shoes alleen tot en met maat 19. Elk nagekeken schoenblad biedt EU 15 t/m 40, dus de maat beperkt niets.
+- Sokken die onder "kinderen schoenen" staan (74) gaan naar Underwear & socks > Socks; die rubriek heeft maatbereiken ("EU 34 - 36"), dat kan de extensie nu.
+- Winterjas: Vinteds voorstel gaat voor, zonder voorstel Puffer jackets. Een duidelijk woord in de titel (parka, fleece) wint.
+- "Nette schoentjes" telt bewust niet als formele schoen: het gaat meestal over de staat. Gevonden in de live proef.
+- Bewijs: `tests/vinted-kinderrubriek-test.js` (oude code faalt op de twee gemeten gevallen) en vier proeven op het echte formulier, niets geplaatst. Werkt voor klanten pas als 1.0.458 in de Web Store staat. Advertenties die al online staan zijn niet veranderd.
+- Al langer rood, los hiervan: `tests/vinted-mock/categorie-voorstel-test.js`, `tests/vinted-prijsmelding-test.js` en `test_geen_hulpwaarden_na_de_hoofdstroom` (facebook.js, `comboDiag`).
