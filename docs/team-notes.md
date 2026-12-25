@@ -22040,3 +22040,6 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 - Gebouwd: op het telefoonscherm van de startpoort kiest de klant zelf "Vanavond om 19:30" of "Morgen om 10:00" voor de link (`backend/services/computer_herinnering.py`, elke tien minuten, `leadgen_opslag/computer_herinnering`). Eén mail, niet als de extensie er al is, en dan niet ook de mail na een uur stilstand.
 - Nameten rond 21-01-2027, samen met de telefoonmelding van dezelfde dag; die twee zijn niet los te beoordelen.
 - Zes proeven waren al rood voor deze wijziging en raken hem niet: `test_vinted_eigen_slottekst` (4, de lokale Anthropic-sleutel wordt geweigerd), `test_video_opvolging` (1) en `test_woocommerce_browser_e2e` (1).
+
+## 25-12-2026: platformcontrole, geen afwijking (Claude, routine)
+- Vinted (7 proefartikelen, kleur, maat, merk en prijs nagelezen in het formulier) en Marktplaats + 2dehands (antennes en masten, antwoordapparaten, autoladers): geen afwijking, niets geplaatst. Nog steeds open sinds 11-12, eigen gedrag en geen platformwijziging: meisjesschoenen komen onder Kids > Boys clothing > Shoes > Baby shoes, een meisjes-winterjas onder Windbreakers.
