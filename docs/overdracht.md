@@ -960,3 +960,7 @@ Zie `docs/social-30-dagenplan.md` en team-notes 03-12. Kort: YouTube viel van ~1
 - Beantwoord: zwarteschijf@planet.nl (eBay-kosten en videolink). Geen antwoord nodig bij Boekshare, Basta Nijmegen, Jeremy Schenning (geen interesse) en Papa's Plectrums (opgelost). WhatsApp: toegang geweigerd door het programma in de geplande run.
 - Open (Mac/iedereen): Goudlief (5aae4954) extensie sinds 21-12 20:03 niet gezien, 73 plaatsingen en 74 verwijderingen wachten, 1 delete claimed sinds 21-12 (3cddb27c); nog 113 accessoires in rubriek 628 (basis 115, wacht op verversing zodra de extensie weer draait). Oorzaak extensiestilstand is klant-eigen of onbewezen; niets gewijzigd.
 - Nieuwe klant 81b5c291: geen onboardingmail, 44-uursgrens (Daniel mailde het adres al).
+
+## 26-12-2026 (klantronde ochtend)
+- Beantwoord: Stam Collectibles (vroeg om de video, persoonlijke pagina gestuurd). Geen antwoord nodig bij Boekshare, Basta, Collections Galerie, Cowgirlstore, Brocante Specials, De Vitrine, Snuisterpaleis, Skizaak (geen interesse) en Cecile Thio (bestudeert de pagina). WhatsApp: toegang geweigerd door het programma in de geplande run.
+- Klantfouten: 84 gelukte plaatsingen bij 5 klanten, geen verdachte kleur of maat; open foutsoorten zijn klant-eigen (uitgelogd bij Vinted, extensie stil sinds 21-22-12, Marktplaats betaalde rubriek). Onboarding: geen mail (louai2 al gemaild 24-12, miaak.com is een wegwerpadres, absbreimachines niet bevestigd).

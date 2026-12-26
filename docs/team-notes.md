@@ -22062,3 +22062,6 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 - Al langer rood, los hiervan: `tests/vinted-mock/categorie-voorstel-test.js`, `tests/vinted-prijsmelding-test.js` en `test_geen_hulpwaarden_na_de_hoofdstroom` (facebook.js, `comboDiag`).
 
 **26-12 (klachtenronde, run van 25-12 15:15, ingehaald om 09:39):** 802 YouTube-reacties, 9 Bluesky-posts, 2 webzoekopdrachten en 5 keer Facebook zoeken. 1 lead in de wachtrij (NL), 5 klachten genoteerd, weeksamenvatting in `docs/concurrent-inzichten.md`. Claude in Chrome was de eerste minuten na het ontwaken van de Mac niet verbonden en daarna vanzelf wel: dus even wachten en opnieuw proberen voor je het meldt.
+
+## 26-12-2026: klantronde ochtend (Claude, geplande taak, Daniels hoofdaccount)
+- Mail: Stam Collectibles kreeg zijn persoonlijke pagina (sjabloon 1b); acht andere leads zeiden nee, Cecile Thio bestudeert de pagina. WhatsApp: toegang geweigerd door het programma. Klantfouten: niets in onze code, alles klant-eigen (Vinted uitgelogd, extensie stil, betaalde MP-rubriek); 2b geen afwijking. Nieuwe klanten: geen mail verstuurd. Beelden: alle pagina's hebben er een.
