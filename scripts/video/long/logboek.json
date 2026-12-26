@@ -61,6 +61,17 @@
      "reacties": 1,
      "aanmeldingen": 0,
      "kliks": 0
+    },
+    {
+     "datum": "2026-12-26",
+     "dagen": 4,
+     "weergaven": 19,
+     "likes": 0,
+     "reacties": 1,
+     "aanmeldingen": 0,
+     "kliks": 0,
+     "kijk_pct": 17.6,
+     "kijk_s": 75.0
     }
    ],
    "soort": "vraag",
@@ -142,6 +153,129 @@
    "metingen": [],
    "soort": "vraag",
    "serie": "selling"
+  },
+  {
+   "id": "_G-NIs_BZLA",
+   "titel": "How to Cancel an Order on Vinted Without Bad Feedback",
+   "zoekwoord": "how to cancel an order on vinted",
+   "campagne": "yt-vinted-cancel",
+   "openbaar": "2026-12-31",
+   "varianten": {
+    "stijl": "animatie",
+    "opening": "antwoord",
+    "lengte": "5-7"
+   },
+   "buiten_lengte": true,
+   "duur_s": 198,
+   "idee": "i4",
+   "akkoord": false,
+   "routine": true,
+   "klikideeen": [
+    {
+     "titel": "How to Cancel an Order on Vinted Without Bad Feedback",
+     "thumbnail": "D1: geschrokken gezicht, WAIT!, rode knop Cancel order",
+     "nut": "annuleren zonder dat er een slechte beoordeling op je profiel blijft staan",
+     "gekozen": true
+    },
+    {
+     "titel": "How to Cancel an Order on Vinted: Do This First",
+     "thumbnail": "D2: rode handtas, CANCEL? DO THIS FIRST",
+     "nut": "weten dat het bericht voor de knop komt"
+    },
+    {
+     "titel": "Vinted Order Cancelled? Refund, Feedback and Next Steps",
+     "thumbnail": "D3: bezorgd gezicht, BAD FEEDBACK?",
+     "nut": "wat er na een annulering gebeurt, ook als koper"
+    },
+    {
+     "titel": "Cancel a Vinted Order in 4 Taps",
+     "thumbnail": "telefoon met vier stappen",
+     "nut": "alleen de stappen; dat belooft iedere uitleg al, afgevallen"
+    },
+    {
+     "titel": "Vinted: When You Can't Cancel Anymore",
+     "thumbnail": "slot op de knop",
+     "nut": "te smal voor het zoekwoord, afgevallen"
+    }
+   ],
+   "belofte": "Na deze video kun je op Vinted annuleren zonder dat er slechte feedback blijft staan, volgens Vinteds eigen pagina's.",
+   "shorts": [
+    {
+     "id": "2Z9by1aeIXE",
+     "titel": "Cancelled on Vinted? Who Can Delete the Bad Feedback",
+     "plan": "dag 2 na de lange video, 12:00"
+    },
+    {
+     "id": "Vk81JZPv33I",
+     "titel": "Vinted Refund: How Much You Get Back and How Fast",
+     "plan": "dag 6 na de lange video, 12:00"
+    }
+   ],
+   "tests": [],
+   "metingen": [],
+   "soort": "vraag",
+   "serie": "selling"
+  },
+  {
+   "id": "ImtY363Mw3w",
+   "titel": "Best Time to Post on Vinted: What Vinted Really Says",
+   "zoekwoord": "best time to post on vinted",
+   "campagne": "yt-vinted-time",
+   "openbaar": "2027-01-02",
+   "varianten": {
+    "stijl": "animatie",
+    "opening": "antwoord",
+    "lengte": "5-7"
+   },
+   "duur_s": 375,
+   "opmerking": "Gepland als proef met lengte 8-10. Het eerlijke verhaal was na 6 minuten af; rekken had opvulling gegeven. Lengte is dus nog niet getest.",
+   "akkoord": false,
+   "routine": true,
+   "klikideeen": [
+    {
+     "titel": "Best Time to Post on Vinted: What Vinted Really Says",
+     "thumbnail": "E1: bezorgd gezicht met klok, WRONG TIME?",
+     "nut": "weten welk tijdstip ergens op gebaseerd is en hoe je je eigen tijd vindt",
+     "gekozen": true
+    },
+    {
+     "titel": "Best Time to Post on Vinted? There's Only 1 Real Number",
+     "thumbnail": "E2: 3 AM tegen 7 PM met dezelfde regenjas",
+     "nut": "het ene cijfer dat Vinted zelf gaf"
+    },
+    {
+     "titel": "Best Time to Post on Vinted (and How to Test Yours)",
+     "thumbnail": "E3: lachend gezicht, POST ON SUNDAY?",
+     "nut": "een proef van twee weken voor je eigen kopers"
+    },
+    {
+     "titel": "Best Time to Post on Vinted: Full Week Schedule",
+     "thumbnail": "weekrooster",
+     "nut": "een schema; dat geven anderen ook, zonder bron, afgevallen"
+    },
+    {
+     "titel": "Stop Posting 20 Items on Vinted at Once",
+     "thumbnail": "stapel kleding",
+     "nut": "sterk maar zonder zoekwoord vooraan; is nu een Short"
+    }
+   ],
+   "belofte": "Na deze video weet je wat Vinted zelf over de tijd zegt en vind je in twee weken je eigen beste tijd.",
+   "shorts": [
+    {
+     "id": "b-ZIFOIA-YI",
+     "titel": "Don't Post 20 Items on Vinted at Once",
+     "plan": "dag 2 na de lange video, 12:00"
+    },
+    {
+     "id": "ooi0ffG45CQ",
+     "titel": "Best Time to Post on Vinted: The One Real Number",
+     "plan": "dag 6 na de lange video, 12:00"
+    }
+   ],
+   "tests": [],
+   "metingen": [],
+   "soort": "vraag",
+   "serie": "views"
   }
  ],
  "onderwerpen": [
@@ -437,7 +571,8 @@
    "bron": "5vqpxTVyXKQ",
    "bewijs": "100.586 weergaven, 87 keer het midden van dat kanaal, 2 maanden",
    "verwacht": "meer klikken dan uitleg met een zoekwoord",
-   "op": "2026-12-23"
+   "op": "2026-12-23",
+   "wacht": "vijf waargebeurde verhalen van Daniel uit zijn winkel (kort inspreken of typen)"
   },
   {
    "id": "i2",
@@ -484,6 +619,24 @@
    "verwacht": "meeste weergaven van alles, omdat niemand het kan namaken",
    "op": "2026-12-23",
    "wacht": "echte proef van Daniel: 20 artikelen en een klein bumpbudget"
+  },
+  {
+   "id": "i7",
+   "idee": "Gerucht nagekeken: een bewering die nu rondgaat over Vinted, en wat er echt op Vinteds eigen pagina's staat",
+   "soort": "vorm",
+   "bron": "0_lDsgPaeIM",
+   "bewijs": "Is Vinted Banning Poly Mailers in 2027? Here's What I Found: 23.568 weergaven in 9 dagen, 8,4 keer het midden van dat kanaal",
+   "verwacht": "meer klikken buiten de zoekopdracht, en wij hebben de bronnen al",
+   "op": "2026-12-26"
+  },
+  {
+   "id": "i8",
+   "idee": "Is het de moeite waard? Eerlijke voors en tegens met een rekensom, ook waar het tegen ons product spreekt",
+   "soort": "titel",
+   "bron": "GzGv_D4uHrE",
+   "bewijs": "Is Reselling Actually Worth It? Honest Pros & Cons: 54.690 weergaven, 8,3 keer het midden, 71 dagen",
+   "verwacht": "past op crosslisting; langer kijken omdat de uitkomst pas aan het eind komt",
+   "op": "2026-12-26"
   }
  ]
 }

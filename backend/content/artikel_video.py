@@ -58,6 +58,34 @@ VIDEOS = {
         "duur": "PT5M18S",
         "minuten": 5,
     },
+    "annuleren": {
+        "id": "_G-NIs_BZLA",
+        "kort": "cancel",
+        "campagne": "yt-vinted-cancel",
+        "naar": {"en": "/tools/inventory-profit-spreadsheet", "nl": "/nl/tools/voorraad-winst-spreadsheet"},
+        "titel": "How to Cancel an Order on Vinted Without Bad Feedback",
+        "beschrijving": "The four taps to cancel a Vinted order as a buyer or seller, what to do first so no bad feedback stays "
+                        "on your profile, and what the buyer gets back. Based on Vinted's own help pages.",
+        "beeld": "/assets/blog/video/how-to-cancel-an-order-on-vinted.jpg",
+        # Wacht op akkoord van Daniel; daarna do 31-12-2026 18:00 (Nederlandse tijd).
+        "openbaar": None,
+        "duur": "PT3M18S",
+        "minuten": 3,
+    },
+    "beste-tijd": {
+        "id": "ImtY363Mw3w",
+        "kort": "posting-time",
+        "campagne": "yt-vinted-time",
+        "naar": {"en": "/tools/listing-description-generator", "nl": "/nl/tools/advertentietekst-generator"},
+        "titel": "Best Time to Post on Vinted: What Vinted Really Says",
+        "beschrijving": "The best time to post on Vinted, the one figure Vinted published about it, a plan for the week, and a "
+                        "two-week test to find the best time for your own buyers.",
+        "beeld": "/assets/blog/video/best-time-to-post-on-vinted.jpg",
+        # Wacht op akkoord van Daniel; daarna za 02-01-2027 18:00 (Nederlandse tijd).
+        "openbaar": None,
+        "duur": "PT6M15S",
+        "minuten": 6,
+    },
 }
 
 # (taal, slug zoals in het adres) -> video's op volgorde van voorkeur

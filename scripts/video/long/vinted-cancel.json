@@ -1,0 +1,388 @@
+{
+ "title": "How to cancel an order on Vinted",
+ "voice": "Sadaltager",
+ "style": "Read this as the narrator of a calm, well-researched explainer video for adults who sell second-hand clothes. Sound like an experienced teacher who knows the subject: warm, measured, matter-of-fact, clear articulation, natural pauses, falling intonation at the end of statements. No hype, no suspense, no salesman tone.",
+ "take": [
+  [
+   "intro1",
+   "msg2"
+  ],
+  [
+   "msg3",
+   "wait1"
+  ],
+  [
+   "money1",
+   "recap1"
+  ]
+ ],
+ "source": "gelezen 26-12-2026: vinted.co.uk/help/58, 14, 674, 740, 1250, 750, 465, 340",
+ "lines": [
+  [
+   "intro1",
+   "How do you cancel an order on Vinted? Open the conversation, press the small i in the corner, choose Cancel order, and pick a reason. That's four taps. But if those taps are the first thing the other person hears from you, it can cost you bad feedback."
+  ],
+  [
+   "intro2",
+   "Our example is this red handbag, sold for thirty pounds. Then the seller finds a tear in the lining."
+  ],
+  [
+   "msg1",
+   "So before you cancel, send a message. Vinted's feedback page is clear about this. If you cancel an order manually, as the buyer or as the seller, you receive automatic negative feedback. The same page tells you what to do about it. Let the other person know first, and agree on it together."
+  ],
+  [
+   "msg2",
+   "That matters, because you can't delete that feedback yourself. The other person can. They open your profile, press your star rating, find the feedback, and choose Edit, or Delete."
+  ],
+  [
+   "msg3",
+   "So keep it short and honest. Something like: Hi, I found a tear in the lining. Shall I cancel, so you get all your money back?"
+  ],
+  [
+   "step1",
+   "When they've answered, cancel it. Open the conversation. Press the i, in the top right corner. Choose Cancel order. Then pick the reason that's true, or choose Other, and explain it."
+  ],
+  [
+   "gone1",
+   "Both sides can do this, but only before the item is shipped. Once the barcode has been scanned, and the order says Shipped, you can't cancel it yourself anymore. Did you close the locker with nothing in it? Then contact Vinted, and a support agent cancels it for you."
+  ],
+  [
+   "gone2",
+   "There's one stage in between. The parcel has gone, but there's no tracking yet. If the buyer cancels then, the seller has to confirm it."
+  ],
+  [
+   "wait1",
+   "Can't you just wait? Yes, but it doesn't help you. After five business days without shipping, Vinted cancels the order by itself, and the seller gets negative feedback for that too. If you only need more time, ask for three or five extra business days. The buyer has to agree."
+  ],
+  [
+   "money1",
+   "Then the money. The buyer gets everything back. The price, the shipping, and the Vinted fee. If they paid with their Vinted Balance, it takes a few hours. With a card, Apple Pay, or Google Pay, it takes up to five business days."
+  ],
+  [
+   "buyer1",
+   "Are you the buyer, and did you change your mind? Then be quick. Once it's on its way, a bag you simply don't like isn't covered by Vinted's refund policy."
+  ],
+  [
+   "again1",
+   "And the handbag? After you cancel, there's a button in the same conversation: Re-upload item. That puts it back on sale. So mention the tear, and add a photo of it. If you had paid for a Bump, it carries on until its original end date."
+  ],
+  [
+   "omni1",
+   "Some cancellations you can prevent. If the bag was also for sale somewhere else, and it sold there first, one buyer loses out. That's what we built Omnivaleur for. When an item sells, it takes down your other listings. The link is below, and the first seven days are free."
+  ],
+  [
+   "recap1",
+   "So, message first. Then the i, Cancel order, and the true reason. Do it before the parcel is scanned. The buyer gets everything back, and you can put the bag back on sale. When is the best time to do that? That's the question for the next video."
+  ]
+ ],
+ "geluid": [
+  [
+   "intro1",
+   "four",
+   0,
+   "pop"
+  ],
+  [
+   "intro1",
+   "bad",
+   0,
+   "thud"
+  ],
+  [
+   "intro2",
+   "thirty",
+   0,
+   "ding"
+  ],
+  [
+   "intro2",
+   "tear",
+   0,
+   "thud"
+  ],
+  [
+   "msg1",
+   "message",
+   0,
+   "pop"
+  ],
+  [
+   "msg1",
+   "negative",
+   0,
+   "thud"
+  ],
+  [
+   "msg1",
+   "agree",
+   0,
+   "ding"
+  ],
+  [
+   "msg2",
+   "profile",
+   0,
+   "tick"
+  ],
+  [
+   "msg2",
+   "star",
+   0,
+   "tick"
+  ],
+  [
+   "msg2",
+   "edit",
+   0,
+   "tick"
+  ],
+  [
+   "msg2",
+   "delete",
+   1,
+   "pop"
+  ],
+  [
+   "msg3",
+   "hi",
+   0,
+   "pop"
+  ],
+  [
+   "step1",
+   "open",
+   0,
+   "tick"
+  ],
+  [
+   "step1",
+   "press",
+   0,
+   "tick"
+  ],
+  [
+   "step1",
+   "choose",
+   0,
+   "tick"
+  ],
+  [
+   "step1",
+   "true",
+   0,
+   "tick"
+  ],
+  [
+   "gone1",
+   "scanned",
+   0,
+   "ding"
+  ],
+  [
+   "gone1",
+   "cant",
+   0,
+   "thud"
+  ],
+  [
+   "gone1",
+   "contact",
+   0,
+   "pop"
+  ],
+  [
+   "gone2",
+   "confirm",
+   0,
+   "tick"
+  ],
+  [
+   "wait1",
+   "five",
+   0,
+   "pop"
+  ],
+  [
+   "wait1",
+   "negative",
+   0,
+   "thud"
+  ],
+  [
+   "wait1",
+   "three",
+   0,
+   "pop"
+  ],
+  [
+   "wait1",
+   "agree",
+   0,
+   "ding"
+  ],
+  [
+   "money1",
+   "price",
+   0,
+   "tick"
+  ],
+  [
+   "money1",
+   "shipping",
+   0,
+   "tick"
+  ],
+  [
+   "money1",
+   "fee",
+   0,
+   "tick"
+  ],
+  [
+   "money1",
+   "hours",
+   0,
+   "pop"
+  ],
+  [
+   "money1",
+   "five",
+   0,
+   "pop"
+  ],
+  [
+   "buyer1",
+   "isnt",
+   0,
+   "thud"
+  ],
+  [
+   "again1",
+   "reupload",
+   0,
+   "ding"
+  ],
+  [
+   "again1",
+   "photo",
+   0,
+   "tick"
+  ],
+  [
+   "omni1",
+   "sold",
+   0,
+   "ding"
+  ],
+  [
+   "omni1",
+   "down",
+   0,
+   "whoosh"
+  ],
+  [
+   "recap1",
+   "message",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "cancel",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "before",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "everything",
+   0,
+   "tick"
+  ],
+  [
+   "recap1",
+   "sale",
+   0,
+   "ding"
+  ]
+ ],
+ "muziek": [
+  [
+   "intro1",
+   "msg1",
+   "mixkit-480-chill.mp3"
+  ],
+  [
+   "msg1",
+   "gone1",
+   "mixkit-282-lofi.mp3"
+  ],
+  [
+   "gone1",
+   "money1",
+   "mixkit-135-lofi.mp3"
+  ],
+  [
+   "money1",
+   "omni1",
+   "mixkit-480-chill.mp3"
+  ],
+  [
+   "omni1",
+   null,
+   "mixkit-282-lofi.mp3"
+  ]
+ ],
+ "youtube": {
+  "titel": "How to Cancel an Order on Vinted Without Bad Feedback",
+  "alternatieven": [
+   "How to Cancel an Order on Vinted: Do This First",
+   "Vinted Order Cancelled? Refund, Feedback and Next Steps"
+  ],
+  "beschrijving": "",
+  "tags": "how to cancel an order on vinted, cancel vinted order, vinted cancel order seller, vinted cancel order buyer, vinted negative feedback, vinted refund, vinted order cancelled, vinted for sellers",
+  "hoofdstukken": [
+   [
+    "intro1",
+    "How to cancel an order on Vinted"
+   ],
+   [
+    "msg1",
+    "Avoid the automatic bad feedback"
+   ],
+   [
+    "step1",
+    "The steps in the app"
+   ],
+   [
+    "gone1",
+    "When you can't cancel anymore"
+   ],
+   [
+    "wait1",
+    "What happens if you just wait"
+   ],
+   [
+    "money1",
+    "Refund: how much and how long"
+   ],
+   [
+    "again1",
+    "Put the item back on sale"
+   ],
+   [
+    "omni1",
+    "Prevent a double sale"
+   ],
+   [
+    "recap1",
+    "The short version"
+   ]
+  ]
+ }
+}

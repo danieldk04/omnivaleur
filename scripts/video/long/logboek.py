@@ -74,7 +74,7 @@ def advies(d: dict, dagen: int = 7) -> dict:
         maat = MAAT[factor]
         rij = {}
         for v in varianten:
-            punten = [(x, m) for x in d["videos"] if x["varianten"].get(factor) == v
+            punten = [(x, m) for x in d["videos"] if x["varianten"].get(factor) == v and not (factor == "lengte" and x.get("buiten_lengte"))
                       and (m := bij_leeftijd(x, dagen, maat)) and m.get("weergaven", 0) >= MIN_WEERGAVEN]
             rij[v] = {"videos": len(punten),
                       maat: round(statistics.median(m[maat] for _, m in punten), 1) if punten else None,

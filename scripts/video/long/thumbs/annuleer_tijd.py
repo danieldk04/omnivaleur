@@ -1,0 +1,31 @@
+"""Thumbnails voor annuleren (D1-D3) en beste tijd (E1-E3): python3.13 annuleer_tijd.py <werkmap>. Gebruikt de gezichten uit verzend.py."""
+import os,re,sys
+from PIL import Image
+from playwright.sync_api import sync_playwright
+H=os.path.dirname(os.path.abspath(__file__)); UIT=sys.argv[1]
+exec(open(H+'/verzend.py').read().split('T={}')[0].split('\n',1)[1])
+def svg(bestand,naam):   # tekening uit de video hergebruiken: JSX naar gewone svg
+    s=open(f'{H}/../remotion/{bestand}.tsx').read(); s=s[s.index(f'export const {naam}:'):]; s=s[s.index('<svg'):s.index('</svg>')+6]
+    s=re.sub(r'\{\[([\d, ]+)\]\.map\(\((\w)\) => (<circle.*?/>)\)\}',lambda m:''.join(m[3].replace('key={%s}'%m[2],'').replace('{%s}'%m[2],'"%s"'%v.strip()) for v in m[1].split(',')),s)
+    for a,b in (('{RD}','"#d43d3d"'),('{RDD}','"#a62626"'),('{GO}','"#f2c14e"'),('{GR}','"#2f9e68"'),('{GRD}','"#1f7a4e"'),('transform={`rotate(${swing} 200 170)`}',''),('width={w}','width="100%"')): s=s.replace(a,b)
+    s=re.sub(r'style=\{\{.*?\}\}','style="display:block;overflow:visible"',s,1); return re.sub(r'(strokeWidth|strokeLinejoin|strokeLinecap|strokeDasharray)',lambda m:re.sub('([A-Z])',lambda q:'-'+q[1].lower(),m[1]),re.sub(r'=\{([\d.]+)\}',r'="\1"',s))
+tas=lambda w:f'<div style="width:{w}px">{svg("cancel","Tas")}</div>'; jas=lambda w:f'<div style="width:{w}px">{svg("time","Regenjas")}</div>'
+def klok(w,u): return f'<svg width="{w}" viewBox="0 0 200 200" style="display:block"><circle cx="100" cy="100" r="92" fill="#fff" stroke="{K}" stroke-width="13"/>'+''.join(f'<path d="M100 18V{32 if i%3==0 else 26}" stroke="{K}" stroke-width="{8 if i%3==0 else 5}" stroke-linecap="round" transform="rotate({i*30} 100 100)"/>' for i in range(12))+f'<path d="M100 106V58" stroke="{K}" stroke-width="14" stroke-linecap="round" transform="rotate({u%12*30} 100 100)"/><path d="M100 108V34" stroke="#e02d3c" stroke-width="9" stroke-linecap="round" transform="rotate({u%1*360} 100 100)"/><circle cx="100" cy="100" r="9" fill="{K}"/></svg>'
+SCHEEF='<path d="M250 398C272 366 328 366 350 398" fill="none" stroke-width="14"/>'; LACH='<path d="M238 366C262 420 338 420 362 366Z" fill="#7b1530"/>'
+knop=lambda t,s,r=0,c='#e02d3c':f'<div style="background:{c};color:#fff;border:9px solid {K};border-radius:34px;font-size:{s}px;padding:{s*.22}px {s*.4}px {s*.38}px;white-space:nowrap;transform:rotate({r}deg);box-shadow:0 12px 0 {K}">{t}</div>'
+pijl=lambda w:f'<svg width="{w}" viewBox="0 0 40 52"><path d="M3 2L3 38L12 30L18 46L26 43L20 28L33 28Z" fill="#fff" stroke="{K}" stroke-width="3.4" stroke-linejoin="round"/></svg>'
+V=lambda x,y,s,bg=K,c='#fff':f'<div class="p" style="left:{x}px;top:{y}px;background:{bg};color:{c};font-size:{s}px">VINTED</div>'
+T={}
+T['D1']=f'''<div class="t" style="background:#1fb58f"><svg style="left:0;top:0" width="1280" height="720"><circle cx="960" cy="390" r="430" fill="#4fd0ae"/></svg><svg style="left:660px;top:10px" width="620" viewBox="0 0 600 710">{gezicht('#e2a63b','#d43d3d',OPEN,'#f7cda6')}{handen('#f7cda6','#d43d3d')}</svg>
+<div style="left:44px;top:44px;font-size:200px;color:#fff">WAIT!</div><div style="left:44px;top:276px">{knop('Cancel order',94,-3)}</div><div style="left:560px;top:380px">{pijl(110)}</div>{V(44,548,104)}</div>'''
+T['D2']=f'''<div class="t" style="background:#ffd23f"><div style="left:690px;top:50px;transform:rotate(6deg)">{tas(560)}</div><div style="left:44px;top:56px;font-size:158px;color:{K}">CANCEL?</div><div style="left:44px;top:216px;font-size:158px;color:{K}">DO THIS</div><div style="left:44px;top:376px;font-size:158px;color:#e02d3c">FIRST</div>{V(44,556,96,'#1436c4')}</div>'''
+T['D3']=f'''<div class="t" style="background:#1436c4"><svg style="left:0;top:0" width="1280" height="720"><circle cx="960" cy="380" r="410" fill="#2c50e6"/></svg><svg style="left:660px;top:20px" width="610" viewBox="0 0 600 710">{gezicht('#2b1a14','#ffd23f',SCHEEF,'#b9784c').replace('#dfa273','#9c5f38')}</svg><div style="left:44px;top:60px;font-size:168px;color:#fff">BAD</div><div class="p" style="left:34px;top:226px;background:#e02d3c;color:#fff;font-size:124px;transform:rotate(-3deg)">FEEDBACK?</div>{V(44,520,112,'#ffd23f',K)}</div>'''
+T['E1']=f'''<div class="t" style="background:#ff6b4a"><svg style="left:560px;top:20px" width="600" viewBox="0 0 600 710">{gezicht('#1d2440','#2f9e68',SCHEEF,'#f3bd90')}</svg><div style="left:930px;top:300px;transform:rotate(7deg)">{klok(340,15)}</div><div style="left:44px;top:56px;font-size:150px;color:#fff">WRONG</div><div style="left:44px;top:208px;font-size:196px;color:#ffd23f">TIME?</div>{V(44,520,112)}</div>'''
+T['E2']=f'''<div class="t" style="background:linear-gradient(90deg,#101b4d 50%,#ffb84d 50%)"><div style="left:120px;top:70px;font-size:170px;color:#fff">3 AM</div><div style="left:760px;top:70px;font-size:170px;color:{K}">7 PM</div><div style="left:140px;top:270px;opacity:.55">{jas(360)}</div><div style="left:800px;top:240px">{jas(400)}</div><div style="left:470px;top:200px">{klok(340,19)}</div><div style="left:462px;top:560px" class="p"><div class="p" style="background:#1436c4;color:#fff;font-size:92px">VINTED</div></div></div>'''
+T['E3']=f'''<div class="t" style="background:#ffd23f"><svg style="left:0;top:0" width="1280" height="720"><circle cx="950" cy="390" r="420" fill="#ffe27e"/></svg><svg style="left:660px;top:20px" width="610" viewBox="0 0 600 710">{gezicht('#c65a1e','#1436c4',LACH,'#f7cda6')}</svg><div style="left:44px;top:52px;font-size:150px;color:{K}">POST ON</div><div class="p" style="left:34px;top:212px;background:#e02d3c;color:#fff;font-size:164px;transform:rotate(-3deg)">SUNDAY?</div>{V(44,520,112)}</div>'''
+open(UIT+'/t.html','w').write(f'<meta charset=utf-8><style>{CSS}</style>'+''.join(f'<div id={k}>{v}</div>' for k,v in T.items()))
+with sync_playwright() as p:
+    br=p.chromium.launch(channel='chrome');g=br.new_page(viewport={'width':1280,'height':800});g.goto('file://'+UIT+'/t.html');g.wait_for_timeout(700)
+    for k in T: g.locator('#'+k+'>.t').screenshot(path=f'{UIT}/{k}.png'); Image.open(f'{UIT}/{k}.png').convert('RGB').save(f'{H}/{k}.jpg',quality=90)
+    br.close()
+W=Image.new('RGB',(3*645,2*365),'white'); [W.paste(Image.open(f'{H}/{k}.jpg').resize((640,360)),(i%3*645,i//3*365)) for i,k in enumerate(T)]; W.save(UIT+'/zes.png')

@@ -1,0 +1,271 @@
+1
+00:00:00,470 --> 00:00:03,029
+How do you cancel an order on Vinted?
+
+2
+00:00:03,029 --> 00:00:06,469
+Open the conversation, press the small i in the corner,
+
+3
+00:00:06,469 --> 00:00:09,109
+choose Cancel order, and pick a reason.
+
+4
+00:00:09,109 --> 00:00:12,470
+That's four taps. But if those taps are the first thing the
+
+5
+00:00:12,470 --> 00:00:15,788
+other person hears from you, it can cost you bad feedback.
+
+6
+00:00:16,088 --> 00:00:19,888
+Our example is this red handbag, sold for thirty pounds.
+
+7
+00:00:19,888 --> 00:00:22,361
+Then the seller finds a tear in the lining.
+
+8
+00:00:23,440 --> 00:00:26,400
+So before you cancel, send a message.
+
+9
+00:00:26,400 --> 00:00:29,120
+Vinted's feedback page is clear about this.
+
+10
+00:00:29,120 --> 00:00:33,040
+If you cancel an order manually, as the buyer or as the seller,
+
+11
+00:00:33,040 --> 00:00:36,000
+you receive automatic negative feedback.
+
+12
+00:00:36,000 --> 00:00:38,161
+The same page tells you what to do about it.
+
+13
+00:00:38,161 --> 00:00:41,186
+Let the other person know first, and agree on it together.
+
+14
+00:00:41,487 --> 00:00:44,807
+That matters, because you can't delete that feedback yourself.
+
+15
+00:00:44,807 --> 00:00:46,326
+The other person can.
+
+16
+00:00:46,326 --> 00:00:49,046
+They open your profile, press your star rating,
+
+17
+00:00:49,046 --> 00:00:52,060
+find the feedback, and choose Edit, or Delete.
+
+18
+00:00:52,359 --> 00:00:54,479
+So keep it short and honest.
+
+19
+00:00:54,479 --> 00:00:57,920
+Something like: Hi, I found a tear in the lining.
+
+20
+00:00:57,920 --> 00:01:00,670
+Shall I cancel, so you get all your money back?
+
+21
+00:01:01,829 --> 00:01:04,390
+When they've answered, cancel it.
+
+22
+00:01:04,390 --> 00:01:05,829
+Open the conversation.
+
+23
+00:01:05,829 --> 00:01:08,310
+Press the i, in the top right corner.
+
+24
+00:01:08,310 --> 00:01:10,230
+Choose Cancel order.
+
+25
+00:01:10,230 --> 00:01:12,870
+Then pick the reason that's true, or choose Other,
+
+26
+00:01:12,870 --> 00:01:14,216
+and explain it.
+
+27
+00:01:15,296 --> 00:01:19,216
+Both sides can do this, but only before the item is shipped.
+
+28
+00:01:19,216 --> 00:01:22,576
+Once the barcode has been scanned, and the order says Shipped,
+
+29
+00:01:22,576 --> 00:01:24,897
+you can't cancel it yourself anymore.
+
+30
+00:01:24,897 --> 00:01:27,376
+Did you close the locker with nothing in it?
+
+31
+00:01:27,376 --> 00:01:31,322
+Then contact Vinted, and a support agent cancels it for you.
+
+32
+00:01:31,623 --> 00:01:33,662
+There's one stage in between.
+
+33
+00:01:33,662 --> 00:01:36,862
+The parcel has gone, but there's no tracking yet.
+
+34
+00:01:36,862 --> 00:01:40,728
+If the buyer cancels then, the seller has to confirm it.
+
+35
+00:01:41,528 --> 00:01:43,088
+Can't you just wait?
+
+36
+00:01:43,088 --> 00:01:45,489
+Yes, but it doesn't help you.
+
+37
+00:01:45,489 --> 00:01:47,649
+After five business days without shipping,
+
+38
+00:01:47,649 --> 00:01:51,168
+Vinted cancels the order by itself, and the seller gets negative
+
+39
+00:01:51,168 --> 00:01:53,088
+feedback for that too.
+
+40
+00:01:53,088 --> 00:01:57,009
+If you only need more time, ask for three or five extra business
+
+41
+00:01:57,009 --> 00:01:58,748
+days. The buyer has to agree.
+
+42
+00:01:59,828 --> 00:02:03,269
+Then the money. The buyer gets everything back.
+
+43
+00:02:03,269 --> 00:02:06,228
+The price, the shipping, and the Vinted fee.
+
+44
+00:02:06,228 --> 00:02:08,068
+If they paid with their Vinted Balance,
+
+45
+00:02:08,068 --> 00:02:09,429
+it takes a few hours.
+
+46
+00:02:09,429 --> 00:02:13,429
+With a card, Apple Pay, or Google Pay, it takes up to five business
+
+47
+00:02:13,429 --> 00:02:14,128
+days.
+
+48
+00:02:14,856 --> 00:02:17,576
+Are you the buyer, and did you change your mind?
+
+49
+00:02:17,576 --> 00:02:21,097
+Then be quick. Once it's on its way, a bag you simply don't
+
+50
+00:02:21,097 --> 00:02:23,608
+like isn't covered by Vinted's refund policy.
+
+51
+00:02:24,768 --> 00:02:28,367
+And the handbag? After you cancel, there's a button in the same
+
+52
+00:02:28,367 --> 00:02:30,848
+conversation: Re-upload item.
+
+53
+00:02:30,848 --> 00:02:32,608
+That puts it back on sale.
+
+54
+00:02:32,608 --> 00:02:35,568
+So mention the tear, and add a photo of it.
+
+55
+00:02:35,568 --> 00:02:38,608
+If you had paid for a Bump, it carries on until its original
+
+56
+00:02:38,608 --> 00:02:39,307
+end date.
+
+57
+00:02:40,192 --> 00:02:42,592
+Some cancellations you can prevent.
+
+58
+00:02:42,592 --> 00:02:44,752
+If the bag was also for sale somewhere else,
+
+59
+00:02:44,752 --> 00:02:47,872
+and it sold there first, one buyer loses out.
+
+60
+00:02:47,872 --> 00:02:50,192
+That's what we built Omnivaleur for.
+
+61
+00:02:50,192 --> 00:02:53,151
+When an item sells, it takes down your other listings.
+
+62
+00:02:53,151 --> 00:02:55,457
+The link is below, and the first seven days are free.
+
+63
+00:02:56,617 --> 00:03:00,937
+So, message first. Then the i, Cancel order,
+
+64
+00:03:00,937 --> 00:03:02,538
+and the true reason.
+
+65
+00:03:02,538 --> 00:03:04,937
+Do it before the parcel is scanned.
+
+66
+00:03:04,937 --> 00:03:07,578
+The buyer gets everything back, and you can put the bag back
+
+67
+00:03:07,578 --> 00:03:10,698
+on sale. When is the best time to do that?
+
+68
+00:03:10,698 --> 00:03:12,282
+That's the question for the next video.
