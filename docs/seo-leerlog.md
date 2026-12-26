@@ -161,3 +161,15 @@ Zes aangevraagd, geen quotummelding gezien. De rest stond al in Google en is ove
 
 - De zes van 23-12 (/features, /features/cross-listing, /nl/functies/crosslisten, /marketplaces, /marketplaces/vinted, /nl/marketplaces/marktplaats) zijn niet opnieuw bekeken: die waren al aangevraagd.
 - Voor de ronde van 26-12: vraag /nl/over-ons aan (stond op geen lijst, "URL is onbekend bij Google") en /nl/marketplaces opnieuw (Google kent de nieuwe titel nog niet). Kijk daarna of de zes aangevraagde adressen erin staan; niet nog eens aanvragen, dat verandert de wachtrij niet.
+
+### Indexering bij Google, uitkomst 26-12-2026 (URL-inspectie)
+Eén aangevraagd, geen quotummelding. Beide lijsten zijn af: elk adres erop staat in Google.
+
+| Adres | Stand op 26-12 | Uitkomst 26-12 |
+|---|---|---|
+| /nl/marketplaces | geïndexeerd, laatste crawl nog 14-12 (versie van voor 23-12) | opnieuw aangevraagd, bevestigd ("Indexering aangevraagd") |
+| /nl/over-ons | geïndexeerd (was 24-12 nog onbekend) | overgeslagen |
+| Aangevraagd op 24-12: /nl/gidsen/beste-crosslisting-apps, /nl/gidsen/wat-is-crosslisten, /nl/functies/automatisch-herplaatsen, /nl/functies/webshop-koppelen, /nl/functies/berichten-en-biedingen, /nl/functies/winst-en-omzet | alle zes geïndexeerd | niets nodig |
+| Aangevraagd op 23-12: /features, /features/cross-listing, /nl/functies/crosslisten, /marketplaces (crawl 23-12), /marketplaces/vinted, /nl/marketplaces/marktplaats | alle zes geïndexeerd | niets nodig |
+
+- Volgende SEO-ronde: alleen nog kijken of /nl/marketplaces een crawldatum na 26-12 heeft. Niet eerder opnieuw aanvragen.
