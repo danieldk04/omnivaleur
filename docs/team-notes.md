@@ -22065,3 +22065,10 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 
 ## 26-12-2026: klantronde ochtend (Claude, geplande taak, Daniels hoofdaccount)
 - Mail: Stam Collectibles kreeg zijn persoonlijke pagina (sjabloon 1b); acht andere leads zeiden nee, Cecile Thio bestudeert de pagina. WhatsApp: toegang geweigerd door het programma. Klantfouten: niets in onze code, alles klant-eigen (Vinted uitgelogd, extensie stil, betaalde MP-rubriek); 2b geen afwijking. Nieuwe klanten: geen mail verstuurd. Beelden: alle pagina's hebben er een.
+
+## 26-12-2026: leadgen aanvullen (Claude, routine)
+- Wachtrij voor 28, na 49. Marktplaats +2, 2dehands +0, OpenStreetMap +57 waarvan 38 weer weggehaald (netto +19), Serper-rondes 0. Koude-mailronde draaide de laatste 24 uur (25-12 11:24, 13:17, 19:24 en 23:30 UTC, 26-12 08:38 UTC liep nog); geen seintje nodig. Die van 11:24 en 23:30 UTC zijn na 2 uur afgebroken op de tijdslimiet.
+- De 38 waren vooral autobedrijven (garages, occasions, caravans, motoren), plus machines, witgoed, twee goede doelen en een kerk. Geen van de 38 stond in `mail_state`. Kopie van de lijst ervoor: `~/.omnivaleur/backups/extra_leads-voor-opschoning-osm-26-12.json`. Een klassiekerhandelaar (Gallery Aaldering) stond al in `mail_state` en is niet weggehaald.
+- Oorzaak, niet gerepareerd: `scripts/leadgen_osm.py` vraagt ook `second_hand=only` met elk soort winkel op, en `NIET` kent wel "auto" maar niet "cars", "garage", "occasion", "motors". Zonder reparatie komen er bij een volgende OSM-ronde weer autobedrijven in de verzendlijst, ook deze 38.
+- Ook niet gerepareerd: `leadgen_aanvullen.py` draaide beide Serper-rondes terwijl de OSM-stap net "wachtrij nu 87" meldde. Vermoedelijk telt het hoofdproces met een oude leadlijst; niet bewezen.
+- Zoeken op Marktplaats en 2dehands gaf na ongeveer 900 tot 1.200 van de 23.457 verzoeken alleen nog lege pagina's (26.010 en 28.597 advertenties). Vermoedelijk geknepen, zelfde beeld als eerder bij 2dehands. "+2" zegt dus niet dat de bron leeg is. De twee sites liepen deze keer naast elkaar, na een kort afgebroken eerste start.
