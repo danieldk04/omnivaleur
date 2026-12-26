@@ -22060,3 +22060,5 @@ Grens: wat nooit gemeten is (herkomst van vroege aanmeldingen, bezoek van voor d
 - "Nette schoentjes" telt bewust niet als formele schoen: het gaat meestal over de staat. Gevonden in de live proef.
 - Bewijs: `tests/vinted-kinderrubriek-test.js` (oude code faalt op de twee gemeten gevallen) en vier proeven op het echte formulier, niets geplaatst. Werkt voor klanten pas als 1.0.458 in de Web Store staat. Advertenties die al online staan zijn niet veranderd.
 - Al langer rood, los hiervan: `tests/vinted-mock/categorie-voorstel-test.js`, `tests/vinted-prijsmelding-test.js` en `test_geen_hulpwaarden_na_de_hoofdstroom` (facebook.js, `comboDiag`).
+
+**26-12 (klachtenronde, run van 25-12 15:15, ingehaald om 09:39):** 802 YouTube-reacties, 9 Bluesky-posts, 2 webzoekopdrachten en 5 keer Facebook zoeken. 1 lead in de wachtrij (NL), 5 klachten genoteerd, weeksamenvatting in `docs/concurrent-inzichten.md`. Claude in Chrome was de eerste minuten na het ontwaken van de Mac niet verbonden en daarna vanzelf wel: dus even wachten en opnieuw proberen voor je het meldt.
