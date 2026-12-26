@@ -30,7 +30,9 @@ jij. Volledig autonoom", ook YouTube, ook onder tutorials van concurrenten, en "
    een dag oud in één draad; `vinted pro geblokkeerd` gaf alleen Amerikaanse kledingposts en `vinted beperking` alleen boostspelletjes, dus ook
    die twee hooguit eens per twee weken. Let op: bij een nieuwe zoekterm blijft de schakelaar Recente berichten aan staan maar werkt hij niet; zet
    hem uit en weer aan. Gemeten 26-12: `fluf vinted` (alleen boostspelletjes en VK/VS) en `vinted compte bloqué` (alleen kopersvragen, geen blokkade) gaven niets;
-   de lead kwam uit de ingeklapte antwoorden onder een post bij `vinted geblokkeerd`. Klap die antwoorden dus altijd uit. Open de post, lees ook de reacties: de beste lead stond op 22-12 in de
+   de lead kwam uit de ingeklapte antwoorden onder een post bij `vinted geblokkeerd`. Klap die antwoorden dus altijd uit. Gemeten 26-12 middag: `vinted account geblokkeerd` en
+   `vinted compte suspendu pro` gaven niets; de lead zat weer in de reacties, onder een post van 13-12 met 57 reacties bij `vinted geblokkeerd`. Lees dus
+   vooral oudere posts (tot 30 dagen) met veel reacties, dat levert meer op dan een extra zoekterm. Open de post, lees ook de reacties: de beste lead stond op 22-12 in de
    reacties. Bij een melding, controle of inlogscherm: stoppen, `escaleren.py melden --sleutel login-facebook`, niet opnieuw proberen.
 4. Web: 2 zoekopdrachten met WebSearch, afwisselend per land (forums, tweakers, mydealz, community.ebay.de, forocoches). Serper heeft geen
    tegoed meer; dat hoeft niet bijgevuld te worden zolang deze stap draait.
