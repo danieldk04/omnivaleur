@@ -55,9 +55,11 @@ import json
 import re
 from html import unescape
 import sys
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import lru_cache
 from pathlib import Path
+from threading import Event
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
@@ -190,6 +192,12 @@ ZOEKWOORDEN = (
 ZOEK_DIEPTE = 900
 API_CAP = 5000          # 50 pagina's; daarboven geeft de API lege lijsten terug
 MAX_FAILS = 3
+# De site knijpt (26-12-2026: na 900 tot 1.200 van 23.457 verzoeken alleen nog lege
+# pagina's, zonder melding). Dan stoppen we. Niet omzeilen: een volgende ronde verder.
+KNIJPCODES = {403, 429}
+GEKNEPEN = 3            # exitcode van discover; leadgen_aanvullen.py leest hem
+FOUTEN_OP_RIJ = 20
+LEEG_OP_RIJ = 40        # voorbij het eind van een rubriek is het ook leeg: eerst controleren
 
 
 def _client() -> httpx.Client:
@@ -210,7 +218,9 @@ def _save(path: Path, rows: list) -> None:
 
 
 def _search(client: httpx.Client, l1: int | None, l2: int | None, offset: int,
-            zoek: str = "") -> list[dict]:
+            zoek: str = "") -> tuple[list[dict], int | str]:
+    """(advertenties, status). Status is de HTTP-code of de naam van de fout, zodat
+    een lege pagina en een weigering niet meer hetzelfde lijken."""
     params = {"limit": PAGE, "offset": offset}
     if l1:
         params["l1CategoryId"] = l1
@@ -223,22 +233,60 @@ def _search(client: httpx.Client, l1: int | None, l2: int | None, offset: int,
     try:
         r = client.get(API, params=params)
         if r.status_code != 200:
-            return []
-        return r.json().get("listings") or []
-    except Exception:  # noqa: BLE001 — één lege pagina mag de sweep niet stoppen
-        return []
+            return [], r.status_code
+        return r.json().get("listings") or [], 200
+    except Exception as e:  # noqa: BLE001 — één fout mag de sweep niet stoppen
+        return [], type(e).__name__
+
+
+class Knijpwacht:
+    """Kijkt per antwoord of de site nog echt antwoord geeft. `reden` is leeg zolang
+    het goed gaat. `controle` haalt een pagina op die altijd advertenties heeft."""
+
+    def __init__(self, controle):
+        self.controle = controle
+        self.statussen: Counter = Counter()
+        self.reden = ""
+        self._fout = self._leeg = 0
+
+    def zie(self, aantal: int, status: int | str) -> None:
+        self.statussen["200 leeg" if status == 200 and not aantal else status] += 1
+        if self.reden:
+            return
+        if status in KNIJPCODES:
+            self.reden = f"HTTP {status}"
+        elif status != 200:
+            self._fout += 1
+            if self._fout >= FOUTEN_OP_RIJ:
+                self.reden = f"{self._fout} fouten op rij, laatste: {status}"
+        elif aantal:
+            self._fout = self._leeg = 0
+        else:
+            self._fout = 0
+            self._leeg += 1
+            if self._leeg >= LEEG_OP_RIJ:
+                self._leeg = 0
+                rijen, code = self.controle()
+                if not rijen:
+                    self.reden = f"alleen lege pagina's, ook op een volle rubriek (status {code})"
 
 
 def _subcategories(client: httpx.Client, l1: int) -> list[tuple[int, str]]:
     try:
-        d = client.get(API, params={"l1CategoryId": l1, "limit": 1}).json()
-    except Exception:  # noqa: BLE001
+        r = client.get(API, params={"l1CategoryId": l1, "limit": 1})
+        if r.status_code != 200:
+            print(f"  subrubrieken van {l1} niet gelezen: HTTP {r.status_code}", flush=True)
+            return []
+        d = r.json()
+    except Exception as e:  # noqa: BLE001
+        print(f"  subrubrieken van {l1} niet gelezen: {type(e).__name__}", flush=True)
         return []
     return [(o["id"], o.get("name") or "") for o in (d.get("searchCategoryOptions") or [])
             if o.get("id") and o["id"] != l1]
 
 
-def discover(args) -> None:
+def discover(args) -> int:
+    """Geeft GEKNEPEN terug als de site ons afkapte, anders 0."""
     existing = _load(SELLERS)
     by_id = {r["seller_id"]: r for r in existing}
     print(f"{len(existing)} verkopers al verzameld\n")
@@ -262,14 +310,36 @@ def discover(args) -> None:
         print(f"{len(jobs)} verzoeken over "
               f"{len(args.categories or CATEGORIES)} rubrieken…")
 
-        seen_ads = added = 0
+        seen_ads = added = gedaan = 0
+        wacht = Knijpwacht(lambda: _search(client, CATEGORIES["kleding-dames"], None, 0))
+        stop, gemeld = Event(), False
+
+        def haal(*vraag):
+            if stop.is_set():
+                return None
+            uit = _search(client, *vraag)
+            if uit[1] in KNIJPCODES:     # hier al, anders vragen de anderen nog door
+                stop.set()
+            return uit
+
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(_search, client, l1, l2, off,
+            futures = {pool.submit(haal, l1, l2, off,
                                    "" if l1 else src.split("/", 1)[1]): src
                        for l1, l2, off, src in jobs}
-            for i, future in enumerate(as_completed(futures), 1):
+            for future in as_completed(futures):
                 src = futures[future]
-                for listing in future.result():
+                uit = future.result()
+                if uit is None:          # na het stoppen niet meer gevraagd
+                    continue
+                gedaan += 1
+                rijen, status = uit
+                wacht.zie(len(rijen), status)
+                if wacht.reden and not gemeld:
+                    gemeld = True
+                    stop.set()
+                    print(f"  GESTOPT na {gedaan} van {len(jobs)} verzoeken, de site knijpt: "
+                          f"{wacht.reden}", flush=True)
+                for listing in rijen:
                     seen_ads += 1
                     s = listing.get("sellerInformation") or {}
                     sid = s.get("sellerId")
@@ -294,15 +364,19 @@ def discover(args) -> None:
                     by_id[sid] = row
                     existing.append(row)
                     added += 1
-                if i % 200 == 0:
-                    print(f"  {i}/{len(jobs)} verzoeken, {seen_ads:,} advertenties, "
+                if gedaan % 200 == 0:
+                    print(f"  {gedaan}/{len(jobs)} verzoeken, {seen_ads:,} advertenties, "
                           f"{added} nieuwe verkopers", flush=True)
 
     _save(SELLERS, existing)
     print(f"\n{seen_ads:,} advertenties bekeken → {added} nieuwe zakelijke verkopers "
           f"({len(existing)} totaal) → {SELLERS}")
+    print("antwoorden:", ", ".join(f"{k}: {n}" for k, n in wacht.statussen.most_common()))
+    if wacht.reden:
+        print(f"NIET AF: {len(jobs) - gedaan} verzoeken niet gedaan ({wacht.reden})")
     for row in existing[-12:]:
         print(f"  {row['name'][:34]:36s} {row['source']}")
+    return GEKNEPEN if wacht.reden else 0
 
 
 # ------------------------------------------------------------------ enrich
@@ -332,7 +406,8 @@ def _profile(client: httpx.Client, sid: int) -> tuple[dict | None, bool]:
     except Exception:  # noqa: BLE001
         return None, True
     if r.status_code != 200:
-        return None, r.status_code >= 500
+        # 429 is "even niet", geen lege verkoper: anders wordt die voorgoed afgeschreven.
+        return None, r.status_code >= 500 or r.status_code == 429
     t = _text(r.text)
     # BE-profielen op 2dehands tonen "KBO-nummer" (10 cijfers, soms met punten)
     # en Belgische telefoonnummers (+32); verder is de pagina identiek aan MP.
@@ -1085,12 +1160,12 @@ def markeer(args) -> None:
         print("niet gezet omdat de kolom niet bestaat: " + ", ".join(sorted(blad.gemist)))
 
 
-def run(args) -> None:
+def run(args) -> int:
     if not args.dry_run:
         ig._need(ls.SLEUTEL_ENV)
 
     print("── 1/5 zoeken ─────────────────────────────────────────────")
-    discover(args)
+    code = discover(args)
     print("\n── 2/5 bedrijfsprofielen ──────────────────────────────────")
     enrich(args)
     print("\n── 3/5 verkoopkanalen ─────────────────────────────────────")
@@ -1099,6 +1174,7 @@ def run(args) -> None:
     classify(args)
     print("\n── 5/5 naar de spreadsheet ────────────────────────────────")
     push(args)
+    return code
 
 
 def main() -> None:
@@ -1170,7 +1246,7 @@ def main() -> None:
 
     args = ap.parse_args()
     _activate(getattr(args, "site", "marktplaats"))
-    args.func(args)
+    sys.exit(args.func(args) or 0)
 
 
 if __name__ == "__main__":

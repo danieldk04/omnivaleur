@@ -255,6 +255,8 @@ def lees_site(domein: str) -> dict | None:
             systeem = next((n for n, p in SHOPSYSTEMEN if re.search(p, home, re.I)), "")
             titel = re.search(r"<title[^>]*>(.*?)</title>", home, re.I | re.S)
             tekst = (titel.group(1) if titel else "") + " " + re.sub(r"<[^>]+>", " ", home)[:6000]
+            zichtbaar = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", home)
+            zichtbaar = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", zichtbaar))[:8000]
             mail = ""
             for pad in PADEN:
                 try:
@@ -270,6 +272,7 @@ def lees_site(domein: str) -> dict | None:
                     mail = eigen[0]
                     break
             return {"orig": domein, "domein": host, "systeem": systeem, "tekst": tekst, "email": mail,
+                    "zichtbaar": zichtbaar,
                     "titel": (titel.group(1).strip()[:80] if titel else host)}
     except Exception:  # noqa: BLE001
         return None

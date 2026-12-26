@@ -404,6 +404,12 @@ class OpslagOnbereikbaar(RuntimeError):
 _GELEZEN: dict[str, object] = {}
 
 
+def vergeet_gelezen() -> None:
+    """Voor een proces dat andere scripts laat draaien (leadgen_aanvullen): wat die
+    in Supabase zetten staat niet in onze kopie, dus daarna opnieuw lezen."""
+    _GELEZEN.clear()
+
+
 def _db_lees(naam: str, standaard):
     verbinding = _supabase()
     if not verbinding:

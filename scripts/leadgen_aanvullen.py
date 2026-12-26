@@ -36,30 +36,46 @@ def _env() -> None:
     os.environ["GOOGLE_SHEETS_SLEUTEL"] = sleutel.read_text()
 
 
-def _stap(*args: str) -> None:
+GEKNEPEN = 3   # exitcode van `leadgen_marktplaats.py discover`, zelfde getal als daar
+
+
+def _stap(*args: str) -> int:
     print("→", " ".join(args), flush=True)
-    subprocess.run([sys.executable, *args], cwd=REPO, check=False)
+    return subprocess.run([sys.executable, *args], cwd=REPO, check=False).returncode
+
+
+def _wacht(lm) -> int:
+    """De wachtrij zoals hij NU in Supabase staat. Elke stap is een los proces en
+    leadgen_mail onthoudt wat het las: op 26-12-2026 bleef de teller daardoor op de
+    stand van vóór de OSM-stap en draaiden beide Serper-rondes voor niets."""
+    lm.vergeet_gelezen()
+    return len(lm._wachtrij(lm._db_lees("mail_state", {}) or {}, 10 ** 6))
 
 
 def main() -> None:
     _env()
     import leadgen_mail as lm
 
-    st = lm._db_lees("mail_state", {}) or {}
-    wacht = len(lm._wachtrij(st, 10 ** 6))
+    wacht = _wacht(lm)
     print(f"wachtrij: {wacht}")
     if wacht >= DREMPEL and "--altijd" not in sys.argv:
         print("genoeg leads, niets te doen")
         return
 
+    geknepen = []
     for site in ("marktplaats", "2dehands"):
-        _stap("scripts/leadgen_marktplaats.py", "discover", "--site", site)
+        if _stap("scripts/leadgen_marktplaats.py", "discover", "--site", site) == GEKNEPEN:
+            geknepen.append(site)
         _stap("scripts/leadgen_marktplaats.py", "enrich", "--site", site)
         _stap("scripts/leadgen_marktplaats.py", "crosslist", "--site", site)
         _stap("scripts/leadgen_classify_cli.py", "classify", "--only-email",
               "--min-ads", "3", "--site", site)
         _stap("scripts/leadgen_marktplaats.py", "push", "--site", site)
 
+    # Vers lezen: het zoeken duurt lang en we schrijven de hele lijst terug. Met de
+    # kopie van het begin zou een lead die er intussen bij kwam weer verdwijnen.
+    lm.vergeet_gelezen()
+    st = lm._db_lees("mail_state", {}) or {}
     mp = lm._db_lees("mp_leads", []) or []
     dh = lm._db_lees("2dh_leads", []) or []
     ex = lm._db_lees("extra_leads", []) or []
@@ -73,21 +89,24 @@ def main() -> None:
         lm._db_schrijf("mp_leads", mp + nieuw_mp)
     if nieuw_dh:
         lm._db_schrijf("2dh_leads", dh + nieuw_dh)
-    wacht = len(lm._wachtrij(lm._db_lees("mail_state", {}) or {}, 10 ** 6))
+    wacht = _wacht(lm)
     print(f"nieuw: {len(nieuw_mp)} Marktplaats, {len(nieuw_dh)} 2dehands; wachtrij nu {wacht}")
     if wacht < DREMPEL:
         # Marktplaats en 2dehands zijn bijna leeggetrokken (29-11-2026): eerst
         # OpenStreetMap (gratis, 12-12-2026), dan pas Serper (betaald tegoed).
         _stap("scripts/leadgen_osm.py", "--schrijf")
-        wacht = len(lm._wachtrij(lm._db_lees("mail_state", {}) or {}, 10 ** 6))
+        wacht = _wacht(lm)
+        print(f"wachtrij na OpenStreetMap: {wacht}")
     if wacht < DREMPEL:
         from datetime import date
         _stap("scripts/leadgen_serper.py", "--ronde", f"auto {date.today():%d-%m}",
               "--max", "60", "--schrijf")
-        wacht = len(lm._wachtrij(lm._db_lees("mail_state", {}) or {}, 10 ** 6))
-        if wacht < DREMPEL:
+        if _wacht(lm) < DREMPEL:
             _stap("scripts/leadgen_serper.py", "--ronde", f"auto-steden {date.today():%d-%m}",
                   "--steden", "--max", "60", "--schrijf")
+    if geknepen:
+        print(f"LET OP: zoeken is afgekapt door de site ({', '.join(geknepen)}); "
+              "weinig nieuwe leads zegt dus niet dat de bron leeg is")
 
 
 if __name__ == "__main__":

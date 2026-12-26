@@ -42,9 +42,37 @@ SERVERS = ("https://overpass-api.de/api/interpreter",
 NIET = re.compile(
     r"kringloop|kringwinkel|leger des heils|rode kruis|oxfam|emmaus|terre des hommes|"
     r"stichting|vzw|meubel|fiets|auto|camper|dorcas|sam sam|kilo ?shop|2switch|"
-    r"het goed|rataplan|de arm|diaconie|parochie|weggeef|ruilwinkel|speelgoedbank|kledingbank|"
+    r"het ?goed|rataplan|de arm|diaconie|parochie|weggeef|ruilwinkel|speelgoedbank|kledingbank|"
     r"interkerk|woord en daad|woordendaad|kringloper|eco-?shop|revalo|opnieuwenco|opnieuw & co|les3r|"
-    r"debiehal|yuman|\btroc|happy-troc|popmart|rezippons", re.I)
+    r"debiehal|yuman|\btroc|happy-troc|popmart|rezippons|"
+    r"cars\b|garage|occasion|motors\b|motoren|caravan|bedrijfswagen|witgoed|"
+    r"dress ?for ?success|\bgain\b|gainhelpt", re.I)
+# `second_hand=only` staat op de kaart vooral bij autobedrijven (26-12-2026: 38 van
+# de 57 nieuwe leads moesten weer weg). Daarom alleen winkelsoorten die in een
+# pakket passen; een onbekende soort valt af.
+SOORTEN = {"second_hand", "antiques", "vintage", "collector", "clothes", "shoes", "bag",
+           "boutique", "fashion", "fashion_accessories", "leather", "jewelry", "watches",
+           "books", "comics", "music", "musical_instrument", "video", "video_games",
+           "games", "toys", "baby_goods", "model", "art", "gift", "houseware",
+           "interior_decoration"}
+# Tweede controle, voor een autobedrijf dat als gewone tweedehandswinkel op de kaart
+# staat. Pas bij twee verschillende woorden: één ervan komt ook bij goede winkels voor
+# (gemeten op 200 sites van eerdere OSM-leads: 9 keer één, nooit twee).
+VOERTUIG = re.compile(
+    r"\b(?:(occasions)|(autobedrij(?:f|ven))|(auto'?s)|(bedrijfswagens?)|(bestelwagens?)|"
+    r"(voertuig(?:en)?)|(garage(?:bedrijf)?)|(apk)|(bouwjaar)|(kilometerstand)|"
+    r"(caravans?)|(campers?)|(motorfiets(?:en)?|motoren)|(youngtimers?)|(oldtimers?)|"
+    r"(cabrio'?s?)|(witgoed)|(was(?:machines?|drogers?))|(heftrucks?))\b", re.I)
+
+
+def soort_past(tags: dict) -> bool:
+    """Alle soorten van de winkel ("clothes;shoes") moeten in een pakket passen."""
+    soorten = [s.strip() for s in (tags.get("shop") or "").lower().split(";") if s.strip()]
+    return bool(soorten) and all(s in SOORTEN for s in soorten)
+
+
+def verkoopt_voertuigen(tekst: str) -> bool:
+    return len({m.lastindex for m in VOERTUIG.finditer(tekst)}) >= 2
 
 
 def haal_winkels() -> list[dict]:
@@ -99,7 +127,8 @@ def main() -> None:
         naam = t.get("name", "")
         site = t.get("website") or t.get("contact:website") or t.get("url") or ""
         mail = (t.get("email") or t.get("contact:email") or "").split(";")[0].strip().lower()
-        if not naam or not (site or mail) or NIET.search(f"{naam} {site} {mail}"):
+        if not naam or not (site or mail) or not soort_past(t) \
+                or NIET.search(f"{naam} {site} {mail}"):
             continue
         dom = domein_van(site) if site else ""
         if (dom and (dom in bekend_dom or S.BLOK_DOMEINEN.search(dom))) or mail in bekend_mail:
@@ -112,6 +141,7 @@ def main() -> None:
         s = S.lees_site(k["domein"]) if k["domein"] else None
         k["systeem"] = s["systeem"] if s else ""
         k["tekst"] = s["tekst"].lower() if s else ""
+        k["zichtbaar"] = s["zichtbaar"] if s else ""
         k["mail"] = k["mail"] or (s["email"] if s else "")
         return k
 
@@ -123,7 +153,7 @@ def main() -> None:
         m = k["mail"]
         if not re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", m) or S.JUNK_MAIL.search(m):
             continue
-        if m in bekend_mail or NIET.search(m):
+        if m in bekend_mail or NIET.search(m) or verkoopt_voertuigen(k["zichtbaar"]):
             continue
         # De mail is Nederlands: een Belgische winkel telt alleen met een Nederlandstalige site.
         if k["land"] == "BE" and not nederlands(k["tekst"]):
