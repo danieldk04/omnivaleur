@@ -71,7 +71,9 @@
      "aanmeldingen": 0,
      "kliks": 0,
      "kijk_pct": 17.6,
-     "kijk_s": 75.0
+     "kijk_s": 75.0,
+     "ctr": 25.0,
+     "vertoningen": 16.0
     }
    ],
    "soort": "vraag",

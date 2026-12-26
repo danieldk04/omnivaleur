@@ -66,6 +66,13 @@ Daniel vond de proefjes "top" en vroeg twee volledige video's: stijl 1 en 2 geco
 - Vinteds hulppagina's hebben dichtgeklapte stukken: klik alle knoppen in het artikel open voor je leest. Bedragen verschillen per land (.com, .co.uk, .nl).
 - Studio, ondertitelbestand: vang de klik op het bestandsveld op, maar verander het id van dat veld niet, anders gebeurt er na het kiezen niets.
 
+### Lessen van 26-12-2026
+- Geen woorden als "this week" of "last year" in de stem: de video staat er jaren. Een datum hoort in beeld.
+- Een woord uit de stem knippen kan als de daglimiet op is: knip op het stilste punt, laat het terugluisteren, en sla het op onder de naam die bij de nieuwe tekst hoort.
+- `at('alinea', 'woord')` pakt het eerste voorkomen. Bij "in", "and", "says" en "find" altijd het volgnummer controleren, anders wisselt een scène te vroeg.
+- Vier Shorts uit twee video's in een bestand: `remotion/kort.tsx`. Thumbnails met tekeningen uit de video zelf: `thumbs/annuleer_tijd.py`.
+- Studio, eindscherm: "Importeren uit meest recente video" neemt de juiste tijd en vakken over. Studio, taal van de video: wacht tot de video verwerkt is, anders wordt de keuze niet bewaard.
+
 ### Talen en Shorts (22-12-2026)
 - Studio, Talen, Taal toevoegen: eerst titel en beschrijving, dan "Handmatige ondertiteling", Bestand uploaden, Met timing. Na Publiceren staat er "1 gepubliceerd".
   De bestandskiezer opent een venster van de Mac: vang `HTMLInputElement.prototype.click` op en vul het invoerveld met `file_upload`.
